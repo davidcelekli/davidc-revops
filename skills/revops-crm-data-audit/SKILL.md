@@ -68,7 +68,8 @@ can be ISO, US, day-first or text ("Mar 10, 2026"); the day/month order and the 
 for amounts are detected once per file (config `date_order`: `dmy` or `mdy` settles the order when the
 report says it can't be decided). Files are read as UTF-8; a line that isn't UTF-8 is read as
 Windows-1252 (what Excel often saves), and the report says how many lines in which file. If a required column is missing,
-ask for it by name; don't guess.
+ask for it by name; don't guess. When nothing in the export states a currency, amounts are plain numbers and
+the report says so; set `currency` in the config (`"EUR"`) if the user knows it.
 
 ## Your names: the prep run
 

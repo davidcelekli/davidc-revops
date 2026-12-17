@@ -23,6 +23,11 @@ export const DEFAULT_LINT: LintConfig = {
   require_for: ["order_form"],
 };
 
+/** Said to the seller, never printed on the document: the starters' clauses are examples nobody's lawyer has read. */
+export const EXAMPLE_TERMS = "the clauses are the starter template's example terms, not legal advice: replace them with your own reviewed wording, or have your lawyer approve them as they are, before the customer gets this document";
+/** The drafter's note the starters printed under the title until that warning took its place: older copies still hold it. */
+const DRAFT_NOTE = /\bexample terms, not legal advice\b/i;
+
 /** Placeholders in the text as read. TODO and TBD in capitals only: "todo" is an ordinary word in some languages. */
 const PLACEHOLDERS: RegExp[] = [/\[fill:[^\]\n]*\]?/gi, /\b(?:TODO|TBD)\b/g];
 /** A live variable: braces no backslash escapes (one the template left unfilled). */
@@ -76,6 +81,7 @@ export function lintText(markdown: string, options: { template: string; parties:
     // A value's own braces are shown as typed: a warning, since they read like a placeholder but are data.
     const literal = [...scan.matchAll(LITERAL_BRACES)].length - live.length;
     if (literal > 0) warnings.push(`line ${index + 1}: text in braces ({{...}}) from a value reads like a placeholder; check it is meant`);
+    if (DRAFT_NOTE.test(scan)) warnings.push(`line ${index + 1}: a note to whoever drafts the document ("Example terms, not legal advice") is in the text the customer reads; take it out`);
     const lower = scan.toLowerCase();
     for (const claim of options.config.claims) {
       if (claim.trim() !== "" && phrase(claim).test(lower)) warnings.push(`line ${index + 1}: "${claim}" is urgency or a claim nobody can check; say the real date and reason, or cut it`);

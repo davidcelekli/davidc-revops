@@ -63,6 +63,27 @@ class Reader(unittest.TestCase):
         self.assertIn("no source", text, p.stdout)
         self.assertEqual(reader_leaks(text), [])
 
+    def test_money_is_shown_in_the_currency_it_is_stated_in(self):
+        os.makedirs(os.path.join(self.d, "data"))
+        with open(os.path.join(self.d, "data", "deals.csv"), "w") as fh:
+            fh.write("segment,amount\nEnterprise,1500000\nSmall,415000\n")
+        with open(os.path.join(self.d, "doc.md"), "w") as fh:
+            fh.write("# Q\n\nBookings were SEK 1.92M.\n\n| Segment | Bookings |\n|---|---|\n| Enterprise | 1.50M |\n"
+                     "| Small | 0.42M |\n| Total | 2.14M |\n")
+        src = {"file": "deals.csv", "agg": "sum", "measure": "amount"}
+        claims = [{"id": "all", "text": "Bookings were SEK 1.92M.", "value": "SEK 1.92M", "unit": "currency", "metric": "bookings", "source": src},
+                  {"id": "ent", "text": "| Enterprise | 1.50M |", "value": "1.50M", "unit": "currency", "metric": "bookings",
+                   "source": dict(src, filter={"segment": "Enterprise"})}]
+        with open(os.path.join(self.d, "claims.json"), "w") as fh:
+            json.dump({"claims": claims}, fh)
+        subprocess.run([sys.executable, CHECK, "--doc", os.path.join(self.d, "doc.md"), "--claims", os.path.join(self.d, "claims.json"),
+                        "--data", os.path.join(self.d, "data"), "--out", os.path.join(self.d, "o")], capture_output=True, text=True)
+        text = read(self.d, "o", "claim_check.md")
+        self.assertIn("| SEK 1,915,000 | +SEK 5,000 |", text)
+        self.assertIn("| SEK 1,500,000 | +SEK 0 |", text)   # the table's own cells name no currency
+        self.assertIn("total 2,140,000", text)
+        self.assertNotRegex(text, r"\de\+\d")
+
     def test_every_built_in_definition(self):
         d = cc.Definitions()
         self.assertEqual(reader_leaks(json.dumps([x for x in vars(d).values()], default=str)), [])

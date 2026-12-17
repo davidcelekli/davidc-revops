@@ -284,7 +284,7 @@ export function sentenceEnd(text: string, from: number): number {
   re.lastIndex = from;
   for (let m = re.exec(text); m !== null; m = re.exec(text)) {
     // "No. 5", "e.g." and decimals are not sentence ends.
-    if (m[0] === "." && /\b(no|e\.g|i\.e|inc|ltd|co|art|sec|approx)$/i.test(text.slice(Math.max(0, m.index - 6), m.index))) continue;
+    if (m[0] === "." && /\b(no|e\.g|i\.e|inc|ltd|ltda|co|art|sec|approx)$/i.test(text.slice(Math.max(0, m.index - 6), m.index))) continue;
     return m[0] === "\n\n" ? m.index : m.index + 1;
   }
   return text.length;
@@ -295,7 +295,7 @@ export function sentenceStart(text: string, at: number): number {
     const ch = text[i];
     if (ch === "\n" && text[i - 1] === "\n") return i + 1;
     if ((ch === "." || ch === ";" || ch === "!" || ch === "?") && /\s/.test(text[i + 1] ?? " ")) {
-      if (ch === "." && /\b(no|e\.g|i\.e|inc|ltd|co|art|sec|approx)$/i.test(text.slice(Math.max(0, i - 6), i))) continue;
+      if (ch === "." && /\b(no|e\.g|i\.e|inc|ltd|ltda|co|art|sec|approx)$/i.test(text.slice(Math.max(0, i - 6), i))) continue;
       return i + 1;
     }
   }

@@ -55,7 +55,17 @@ test("sample trees: clean where the structure is sound, and tree_issues reach tr
   const doc = await parseBytes(toc.file, toc.build(), DEFAULT_LIMITS);
   const built = buildAll(doc, schema, "t");
   assert.deepEqual(built.tree.tree_issues, ["pages covered by no section: 1 (the contents pages are not counted)"]);
-  assert.match(renderReport(doc, built.tree, built.chunks, built.fields), /## Tree checks[\s\S]*pages covered by no section: 1/);
+  assert.match(renderReport(doc, built.tree, built.fields), /## Tree checks[\s\S]*pages covered by no section: 1/);
+});
+
+test("the report tells its reader about the contract, not how it was cut up for search", async () => {
+  for (const f of FIXTURES.filter((x) => ["order_form.pdf", "msa_excerpt.pdf", "printed_toc.pdf", "order_form.md", "scanned.pdf"].includes(x.file))) {
+    const doc = await parseBytes(f.file, f.build(), DEFAULT_LIMITS);
+    const built = buildAll(doc, schema, "t");
+    const report = renderReport(doc, built.tree, built.fields);
+    assert.doesNotMatch(report, /tree\.json|chunk|characters a token|by its span|Parser notes/i, f.file);
+    assert.doesNotMatch(report, /## Reading notes\n\n(?!- )/, `${f.file}: a heading with nothing under it`);
+  }
 });
 
 test("an outline entry that points back before the previous one is reported", async () => {

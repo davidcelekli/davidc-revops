@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Hand-raiser and MQL assignment and touch times, counts and SLA shares match the CSV outputs.",
+   "quote": "within 120 business minutes: 100% (207/208)."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The pipeline-per-SDR sum puts SEK on a count of 19 converted meetings and leaves the money value, 7,364,992, with no code.",
+   "quote": "SEK 19 x 7,364,992"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "'MQL acceptance' and 'all MQLs' use 856 decisions out of all 866 leads, including the 211 hand-raisers, although the same report counts only 655 MQLs.",
+   "quote": "- all MQLs: acceptance 68% (581/856) is under 70%"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The notes state method, scope and thresholds for the reader; no agent instruction or placeholder was found.",
+   "quote": "Read-only: no record was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The alert reads as its own rule: September, October and November are the months where that month and the one before both top 30% (58%, 54%, 53%, 33% from August), so it fits the table.",
+   "quote": "2026-09, 2026-10, 2026-11: rejection above 30% for 2 months running (ending 2026-11)"
+  }
+ ]
+}

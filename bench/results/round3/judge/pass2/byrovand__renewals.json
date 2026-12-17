@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The five missed-notice contracts lead the report with dates, days late and values that match the CSV.",
+   "quote": "| K000150 | Geskhub SA | 2027-01-01 | 2026-11-02 | 28 | no | SEK 3,266,202 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Annual values and ARR carry SEK before the figure and no other currency sign appears.",
+   "quote": "| K000112 | Shaestack | 2027-01-01 | 2026-11-02 | 28 | no | SEK 9,710,190 |"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The cohort table heads its rows Quarter 2026-Q3 but the figures run from the cohort's start: 92.7% NRR and 3 of 42 logos cover seven quarters, as retention.csv shows, while the quarter table gives 100.2% and 1 of 51 for that quarter. Nothing says so.",
+   "quote": "| before 2024-12 | 2026-Q3 | SEK 305,599,441 | 92.7% | 84.5% | 3 of 42 | ok |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Notes explain inputs and method to the reader; no agent instruction or placeholder was found.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The summary's 5 missed windows with 2 auto-renewing equals the table that follows.",
+   "quote": "5 missed notice windows (2 auto-renewing)"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "The five open contracts past their notice deadline are the first section, ahead of notices due soon and the calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

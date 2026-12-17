@@ -188,7 +188,7 @@ Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside
 - Point estimate: **$4,652,746**, the median of 3 model method(s); they span $2,313,647 to $5,161,379. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
 - Simulated range: P10 **$4,237,900**, P50 $4,661,900, P90 **$5,067,000** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. The simulation has not been back-tested, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
 - The rep call is $461,046 below the model point.
-- Commit deals driving the gap (expected shortfall = amount x (1 - stage win probability)): OP01555 Account 630 $100,788 of $227,000 at Proposal sent (56%); OP01619 Account 396 $46,494 of $212,300 at Negotiation (78%); OP01567 Account 119 $41,273 of $69,600 at Demo scheduled (41%); OP01559 Account 399 $41,019 of $187,300 at Negotiation (78%); OP01540 Account 563 $39,464 of $180,200 at Negotiation (78%).
+- Open deals outside commit that the model still counts on (expected value = amount x stage win probability); the call may leave them out: OP01552 Account 297 $105,584 of $189,900 at Proposal sent (56%); OP01612 Account 683 $101,791 of $250,100 at Demo scheduled (41%); OP01566 Account 417 $92,129 of $165,700 at Proposal sent (56%); OP01551 Account 338 $65,242 of $160,300 at Demo scheduled (41%); OP01517 Account 217 $50,086 of $55,100 at Contract sent (91%).
 
 ### 2027-Q1 (next)
 
@@ -348,7 +348,7 @@ Is the weekly forecast call run on current data, do the categories follow their 
 
 1. **What changed since 2026-11-23:** 2 deals created ($284,600), 52 stage moves, 1 won and 0 lost.
 2. **Swing deals:** OP01612 Account 683 $250,100 (Demo scheduled, best case); OP01509 Account 394 $228,500 (Contract sent, commit); OP01555 Account 630 $227,000 (Proposal sent, commit); OP01619 Account 396 $212,300 (Negotiation, commit); OP01552 Account 297 $189,900 (Proposal sent, best case).
-3. **Call vs model:** rep call $4,191,700 vs model $4,652,746. Go through the commit deals listed under Forecast.
+3. **Call vs model:** rep call $4,191,700 vs model $4,652,746. Go through the open deals listed under Forecast.
 4. **Aged and pushed deals:** aged 23; pushed 8. Take the top of `deal_risks.csv` and ask each deal's review question.
 5. **Next quarter's pipeline:** $1,247,200 closing in 2027-Q1, 0.4x of its target vs your 3.5x; $10,213,801 more needed in 2027-Q1 by week 3.
 6. **No next step, no deal:** any deal without a dated next step with the buyer gets one this week or is closed lost.

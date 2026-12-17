@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings agree with the CSVs: 2 changed credits (O000124, O000166), 45 of 251 = 17.9%, 1 set late (O000162), Organic 89 of 133 = 66.9%, and one self-serve account typed new business.",
+   "quote": "channel,Organic,137,89,44,2,2,66.9,58.5,74.3"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Company money is in KRW with converted rows disclosed; USD is used only for outside benchmarks marked as US figures.",
+   "quote": "spend.csv: 27 amount(s) converted into KRW at the configured fx rates"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Blended CAC 534,889,489/18 = 29,716,083, CAC ratio 1.5, spend 200.4m/3,283.8m = 6.1%, sourced shares total 71 deals; each matches its stated formula.",
+   "quote": "trailing,trailing 4 quarters,,2025-10-01 to 2026-09-30,2025-07 to 2026-06,18,356582647.32,534889488.64,29716082.7,1.5"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Some evidence prints as raw lists, which is untidy, but there is no agent instruction, skill-file note or placeholder.",
+   "quote": "Every figure below names its rule; attribution models describe influence and are never presented as who sourced a deal."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Under a table holding only four magic numbers, a note says \"the 12 and 24 month figures are measured; the lifespan one is a projection\". No such figures exist: the report says lifetime value is not assessed.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input."
+  }
+ ]
+}

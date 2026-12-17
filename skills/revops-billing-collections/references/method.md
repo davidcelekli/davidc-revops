@@ -121,7 +121,7 @@ value of the wrong kind or an unknown time zone stops the run with a JSON error 
 ## Days sales outstanding
 
 A month counts as complete only when the as-of date is after its last day. With an as-of date that is itself a month end,
-that month is still open: DSO, bookings, billings, revenue and RPO stop at the month before, and a data note says so
+that month is still open: DSO, bookings, billings, revenue, RPO and commitment burn stop at the month before, and a data note says so
 (`last_complete_month` in the JSON). Run as of the next day to include it.
 
 Per currency, at each of the last `dso_months` month ends before the as-of date:
@@ -192,6 +192,7 @@ The same formula and defaults as `revops-renewals` (consumption here is valued a
   last whole month of usage; **run-out** = that date + (committed - consumed) / average daily
   consumption over the last `burn_window_months` (3) months. The wiki's own definition (unsourced);
   MongoDB annualises 90 days of usage for direct customers [filing].
+  `counted_to` is the day both shares run to, so usage in a month still open is in neither.
 - **Flags:** Commitment used up (overage now); Early renewal (ratio >= `burn_fast` 1.2, or run-out more
   than `burn_runout_margin_days` 30 before the period ends); Slow burn (ratio <= `burn_slow` 0.8); On
   pace; Pay as you go (no commitment: watch the trend). 1.2, 0.8 and 30 are [pack default]; the wiki

@@ -96,7 +96,7 @@ describe("tracked changes", () => {
     assert.ok(hits.abstained, "no chunk holds the struck clause");
   });
   test("report lists revisions and says pages are approximate", () => {
-    const report = renderReport(doc, built.tree, built.chunks, built.fields);
+    const report = renderReport(doc, built.tree, built.fields);
     assert.match(report, /## Revisions \(tracked changes\)/);
     assert.match(report, /deletion by Sam Okafor/);
     assert.match(report, /struck price_uplift_cap = 5%/);
@@ -112,7 +112,7 @@ describe("tracked changes", () => {
     const d = await parseBytes("p.docx", docxPackage(wPara(wRun("Payment terms: Net 30."))), DEFAULT_LIMITS);
     assert.deepEqual(d.revisions, []);
     const b = buildAll(d, schema, "t");
-    assert.doesNotMatch(renderReport(d, b.tree, b.chunks, b.fields), /## Revisions/);
+    assert.doesNotMatch(renderReport(d, b.tree, b.fields), /## Revisions/);
   });
 });
 

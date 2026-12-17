@@ -1,0 +1,900 @@
+{
+ "packets": 95,
+ "by_skill": {
+  "billing-collections": {
+   "pass": 21,
+   "fail": 4,
+   "abstain": 0
+  },
+  "call-notes": {
+   "pass": 18,
+   "fail": 7,
+   "abstain": 0
+  },
+  "claim-check": {
+   "pass": 23,
+   "fail": 2,
+   "abstain": 0
+  },
+  "complete-audit": {
+   "pass": 30,
+   "fail": 25,
+   "abstain": 0
+  },
+  "cpq": {
+   "pass": 17,
+   "fail": 8,
+   "abstain": 0
+  },
+  "dashboards": {
+   "pass": 17,
+   "fail": 8,
+   "abstain": 0
+  },
+  "data-audit": {
+   "pass": 18,
+   "fail": 7,
+   "abstain": 0
+  },
+  "deal-desk": {
+   "pass": 19,
+   "fail": 6,
+   "abstain": 0
+  },
+  "deal-journeys": {
+   "pass": 29,
+   "fail": 1,
+   "abstain": 0
+  },
+  "doc-extract": {
+   "pass": 21,
+   "fail": 4,
+   "abstain": 0
+  },
+  "icp-scoring": {
+   "pass": 19,
+   "fail": 6,
+   "abstain": 0
+  },
+  "lead-lifecycle": {
+   "pass": 16,
+   "fail": 9,
+   "abstain": 0
+  },
+  "marketing-performance": {
+   "pass": 20,
+   "fail": 5,
+   "abstain": 0
+  },
+  "onboarding-support": {
+   "pass": 19,
+   "fail": 6,
+   "abstain": 0
+  },
+  "pipeline-forecast": {
+   "pass": 24,
+   "fail": 6,
+   "abstain": 0
+  },
+  "quota-capacity": {
+   "pass": 23,
+   "fail": 2,
+   "abstain": 0
+  },
+  "renewals": {
+   "pass": 26,
+   "fail": 4,
+   "abstain": 0
+  },
+  "territories": {
+   "pass": 26,
+   "fail": 4,
+   "abstain": 0
+  },
+  "win-loss": {
+   "pass": 19,
+   "fail": 6,
+   "abstain": 0
+  }
+ },
+ "by_criterion": {
+  "figures": {
+   "pass": 95,
+   "fail": 0,
+   "abstain": 0
+  },
+  "currency": {
+   "pass": 79,
+   "fail": 16,
+   "abstain": 0
+  },
+  "labels": {
+   "pass": 76,
+   "fail": 19,
+   "abstain": 0
+  },
+  "no_leaks": {
+   "pass": 75,
+   "fail": 20,
+   "abstain": 0
+  },
+  "consistent": {
+   "pass": 52,
+   "fail": 43,
+   "abstain": 0
+  },
+  "diagnosis": {
+   "pass": 4,
+   "fail": 1,
+   "abstain": 0
+  },
+  "priority": {
+   "pass": 0,
+   "fail": 5,
+   "abstain": 0
+  },
+  "ownership": {
+   "pass": 0,
+   "fail": 5,
+   "abstain": 0
+  },
+  "verification": {
+   "pass": 0,
+   "fail": 5,
+   "abstain": 0
+  },
+  "uncertainty": {
+   "pass": 5,
+   "fail": 0,
+   "abstain": 0
+  },
+  "segment_fit": {
+   "pass": 0,
+   "fail": 5,
+   "abstain": 0
+  },
+  "one_deal_per_cycle": {
+   "pass": 5,
+   "fail": 0,
+   "abstain": 0
+  },
+  "call_vs_won": {
+   "pass": 5,
+   "fail": 0,
+   "abstain": 0
+  },
+  "urgent_first": {
+   "pass": 5,
+   "fail": 0,
+   "abstain": 0
+  },
+  "hiring_proportionate": {
+   "pass": 4,
+   "fail": 1,
+   "abstain": 0
+  }
+ },
+ "fails": [
+  {
+   "packet": "byrovand__billing-collections",
+   "criterion": "currency",
+   "reason": "The Evidence column prints money with no SEK code; the prepaid-usage finding F13 has no Amount either, so nothing in its row says what currency 652,396.40 is in.",
+   "quote": "652,396.40 of 2,176,000.00 used (30.0%)"
+  },
+  {
+   "packet": "byrovand__call-notes",
+   "criterion": "no_leaks",
+   "reason": "A Check row tells the sales reader to 'add the agent's reading': an instruction to whoever operates the tool, not CRM advice.",
+   "quote": "Read from a transcript by rules written for notes; check it, or add the agent's reading."
+  },
+  {
+   "packet": "byrovand__claim-check",
+   "criterion": "currency",
+   "reason": "Every recomputed and difference amount is bare, and the segment and quarter rows have no SEK anywhere, e.g. 39.76M against 31,804,832.90.",
+   "quote": "| seg_enterprise | FALSE | 39.76M | 31,804,832.90 | +7,955,167.10 |"
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "no_leaks",
+   "reason": "Editorial notes about another file are left in the text: '(no footnote on this sentence; see the page)' follows the fixes for routing and for the AI SDR.",
+   "quote": "*(no footnote on this sentence; see the page)*"
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "priority",
+   "reason": "The order ignores exposure and deadlines: medium #4 starts in the first 30 days while high #3, #5, #9 and #10 wait, and sizing exposure is left to the reader, not made a first step of the plan.",
+   "quote": "The order comes from severity and effort only."
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "ownership",
+   "reason": "First-phase action #2 has shared ownership ('RevOps or the CRM administrator'), and the report concedes nobody is named and that deliverables and due dates are still to be set.",
+   "quote": "RevOps or the CRM administrator builds it; the renewal owner checks each new record"
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase metrics (time to value, renewal opportunity lead time, stage field completeness) are only named: population, baseline, target and check date are all left to the reader.",
+   "quote": "Each still needs today's value, who or what it counts, a target and a check date"
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "segment_fit",
+   "reason": "The AI-readiness benchmark for #7 gives no survey population or period, and the plan runs on generic Days 1-30/31-60/61-90 blocks with no tie to the company's own quarters or revenue unit.",
+   "quote": "45% said theirs wasn't ready for AI in one vendor survey"
+  },
+  {
+   "packet": "byrovand__cpq",
+   "criterion": "currency",
+   "reason": "The right currency is used, but its code comes after every figure (1,699,970.00 SEK), not before it as the criterion requires.",
+   "quote": "| **1,699,970.00 SEK** |"
+  },
+  {
+   "packet": "byrovand__cpq",
+   "criterion": "no_leaks",
+   "reason": "A drafter's template note sits at the top of the order form the customer signs, telling someone to replace the terms before use.",
+   "quote": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "byrovand__dashboards",
+   "criterion": "consistent",
+   "reason": "It says the 15 deals over 2.0x the median stage time lead the review list, but only 3 of the 10 deals listed (O000254, O000300, O000215 at ranks 1, 4 and 7) are over 2x; the other 12 rank 12th or lower.",
+   "quote": "they lead the review list"
+  },
+  {
+   "packet": "byrovand__data-audit",
+   "criterion": "currency",
+   "reason": "Pipeline is shown in dollars throughout ($371,215,126 open), although no data column states a currency: the dollar sign appears only in sentences the audit wrote itself.",
+   "quote": "$371,215,126 open"
+  },
+  {
+   "packet": "byrovand__data-audit",
+   "criterion": "consistent",
+   "reason": "The recommendation says 1 duplicate group holds open pipeline, but the report lists two: A002 with $9,959,129 and A001 with $1,201,236, which together make its own $11,160,364.",
+   "quote": "1 duplicate groups hold open pipeline"
+  },
+  {
+   "packet": "byrovand__deal-desk",
+   "criterion": "currency",
+   "reason": "Leakage, overbilling and deal values are printed in dollars although the currency column is blank on all 146 deals: the dollar sign appears only in text the tool wrote itself.",
+   "quote": "**$55,443,358**"
+  },
+  {
+   "packet": "byrovand__deal-desk",
+   "criterion": "labels",
+   "reason": "Under 'Weighted average discount: 8.8%' the segment split (7.8% and 8.2%) is an unlabelled simple average: both parts are below the total, and the report's own realization of 91.0%/91.5% implies 9.0%/8.5% weighted.",
+   "quote": "- By segment: Enterprise 7.8%, Mid-market 8.2%."
+  },
+  {
+   "packet": "byrovand__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "Build notes are left in: the approval rule is described by the name of another skill ('the same rule as revops-cpq'), and the data check points at a raw JSON key, one_time_fees.",
+   "quote": "the same rule as revops-cpq"
+  },
+  {
+   "packet": "byrovand__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "Processing instructions are left for an agent: how to read sections by span in tree.json, plus a note on chunk and token sizes.",
+   "quote": "Read a section by its span in `tree.json` or its pages in `reading_order.md`."
+  },
+  {
+   "packet": "byrovand__icp-scoring",
+   "criterion": "consistent",
+   "reason": "It says to stop prospecting 200-999 employees because the size is 'far more common among accounts lost or churned for fit reasons', while its backtest shows 0% lost or churned for fit in every tier (0 of 158 records).",
+   "quote": "these values are far more common among accounts lost or churned for fit reasons"
+  },
+  {
+   "packet": "byrovand__lead-lifecycle",
+   "criterion": "currency",
+   "reason": "The pipeline-per-SDR sum puts SEK on a count of 19 converted meetings and leaves the money value, 7,364,992, with no code.",
+   "quote": "SEK 19 x 7,364,992"
+  },
+  {
+   "packet": "byrovand__lead-lifecycle",
+   "criterion": "labels",
+   "reason": "'MQL acceptance' and 'all MQLs' use 856 decisions out of all 866 leads, including the 211 hand-raisers, although the same report counts only 655 MQLs.",
+   "quote": "- all MQLs: acceptance 68% (581/856) is under 70%"
+  },
+  {
+   "packet": "byrovand__marketing-performance",
+   "criterion": "consistent",
+   "reason": "A note under the magic-number table calls the 12 and 24 month lifetime figures 'measured', but no such figures appear: lifetime value is 'Not assessed' just above.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection"
+  },
+  {
+   "packet": "byrovand__onboarding-support",
+   "criterion": "consistent",
+   "reason": "The report counts 6 breaches an hour or more past target as escalation candidates but its findings list only 5; TK00155 (Silver, 5.0h late, marked escalate) is dropped without explanation.",
+   "quote": "Breaches: 7 in the window; 6 an hour or more past target"
+  },
+  {
+   "packet": "byrovand__pipeline-forecast",
+   "criterion": "labels",
+   "reason": "'Commit deals driving the gap' does not explain the gap named just above it: the rep call is SEK 55,601,360 below the model, while the five deals' shortfalls total about SEK 3.34m and would lower the model, not raise it above the call.",
+   "quote": "- Commit deals driving the gap (expected shortfall = amount x (1 - stage win probability))"
+  },
+  {
+   "packet": "byrovand__pipeline-forecast",
+   "criterion": "consistent",
+   "reason": "It calls 2.9x 'a lower bar' than the target coverage, which is also 2.9x. It also says the gap is shown only up to day 20, yet the table prints a gap of SEK 0 at day 61.",
+   "quote": "Week-3 pipeline / all bookings of those quarters would give 2.9x: a lower bar"
+  },
+  {
+   "packet": "byrovand__quota-capacity",
+   "criterion": "labels",
+   "reason": "'ramp quota relief = 13600000.0' is Tamsin Jeques's full quota, so relief is really zero. 'quota vs capacity = 1.02' is the excess over capacity, not the ratio (2.02), and the 'Top 20% of reps' is 2 of 7 (29%).",
+   "quote": "Metric: ramp quota relief = 13600000.0"
+  },
+  {
+   "packet": "byrovand__renewals",
+   "criterion": "labels",
+   "reason": "The cohort table heads its rows Quarter 2026-Q3 but the figures run from the cohort's start: 92.7% NRR and 3 of 42 logos cover seven quarters, as retention.csv shows, while the quarter table gives 100.2% and 1 of 51 for that quarter. Nothing says so.",
+   "quote": "| before 2024-12 | 2026-Q3 | SEK 305,599,441 | 92.7% | 84.5% | 3 of 42 | ok |"
+  },
+  {
+   "packet": "byrovand__territories",
+   "criterion": "consistent",
+   "reason": "Open pipeline is 'locked and never moved', yet the report recommends moving all 23 off-segment companies, four of which hold open pipeline (A00008, A00026, A00031, A00032, SEK 11.9m in all). 21 of the 23 are also Hollis Jilbess's, whose moves another item leaves to the sales leader to decide.",
+   "quote": "- Locked and never moved: open pipeline"
+  },
+  {
+   "packet": "byrovand__win-loss",
+   "criterion": "currency",
+   "reason": "The loss-detail threshold is written with the code after the figure in the finding (25,000 SEK) and with no currency at all where it is repeated.",
+   "quote": "15 of 30 losses above 25,000 SEK have no written detail."
+  },
+  {
+   "packet": "byrovand__win-loss",
+   "criterion": "consistent",
+   "reason": "The note says changes are tested only when both quarters have 30+ losses (there are 6 to 10), and every row is marked 'not tested', yet every row prints a test result, including p=0.004 for Timing going from 0% to 70%.",
+   "quote": "| 2026-Q1 | 2026-Q2 | Timing | 0% (0 of 7) | 70% (7 of 10) | p=0.004 | small sample: not tested |"
+  },
+  {
+   "packet": "lexumbra__billing-collections",
+   "criterion": "currency",
+   "reason": "The books hold GBP, INR and USD, yet F13 gives '959,009.80 of 3,186,400.00 used' with a blank Amount cell, so no currency appears anywhere in that row.",
+   "quote": "959,009.80 of 3,186,400.00 used (30.1%)"
+  },
+  {
+   "packet": "lexumbra__call-notes",
+   "criterion": "no_leaks",
+   "reason": "The Competitor row tells the reader to 'add the agent's reading' and explains the parsing rules: an instruction for whoever runs the tool, not for a seller reading call notes.",
+   "quote": "Read from a transcript by rules written for notes; check it, or add the agent's reading."
+  },
+  {
+   "packet": "lexumbra__claim-check",
+   "criterion": "currency",
+   "reason": "The Recomputed and Difference columns carry no currency, and rows such as q_2026q4 and seg_midmarket have none anywhere: 84,507,327.16 is shown with no sign or code.",
+   "quote": "| q_2026q4 | TRUE | 84.51M | 84,507,327.16 | +2,672.84 |"
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "no_leaks",
+   "reason": "Author's working notes are left in the fixes ('no footnote on this sentence; see the page'), and internal references/wiki/... file paths run throughout.",
+   "quote": "*(no footnote on this sentence; see the page)*"
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "priority",
+   "reason": "Order rests on severity and effort alone. Medium #7 starts in days 1-30 while six high findings wait, and gathering the exposure is left to the reader instead of being the first step.",
+   "quote": "The order comes from severity and effort only."
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "ownership",
+   "reason": "Actions have shared or department-level owners: #2 belongs to 'RevOps with finance and recruiting'. The report admits 8 of 10 name more than one role and leaves the person, deliverable and date to the reader.",
+   "quote": "Owner: RevOps with finance and recruiting. Done when: Capacity coverage moves as the page says."
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase proof is only 'Time to value moves as the page says': no eligible population, target, or check date for the action.",
+   "quote": "Done when: Time to value moves as the page says."
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "segment_fit",
+   "reason": "The plan uses generic 'Days 1-30' phases with no fiscal calendar or revenue unit for this company, and outside response times (GitLab 2 working hours, a Salesforce example 30 minutes) come without period or limits.",
+   "quote": "GitLab gives new MQLs 2 working hours and lower-priority leads 24 hours or 2 days"
+  },
+  {
+   "packet": "lexumbra__cpq",
+   "criterion": "currency",
+   "reason": "The currency code follows every figure ('2,158,000.00 INR') where the criterion needs the ISO code before it. The currency itself is right.",
+   "quote": "2,158,000.00 INR"
+  },
+  {
+   "packet": "lexumbra__cpq",
+   "criterion": "no_leaks",
+   "reason": "The customer-facing order form still carries template guidance to the seller: 'Replace them with your own reviewed wording before use.'",
+   "quote": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "lexumbra__dashboards",
+   "criterion": "labels",
+   "reason": "'Slipped deals' shows 4 against a target defined as 'no deal pushed out of its quarter', but only 3 deals (O000280, O000278, O000281) are marked pushed out of the quarter; O000285 only had its date pushed 72 days.",
+   "quote": "close date pushed 72 days"
+  },
+  {
+   "packet": "lexumbra__dashboards",
+   "criterion": "consistent",
+   "reason": "The bias chart's title says 1 of 12 reps is beyond \u00b110%, naming Ulla Prenmi at +29%, but its own table puts Ines Jybreil first at +30.6%. The page does not explain that she has only one quarter scored.",
+   "quote": "Ulla Prenmi calls +29% against actuals; 1 of 12 reps has a clear bias, beyond \u00b110%"
+  },
+  {
+   "packet": "lexumbra__data-audit",
+   "criterion": "currency",
+   "reason": "Amounts are shown in dollars, but no output in this packet records the data as dollars: the amounts in the CSVs carry no currency, and the report does not say the sign is an assumption.",
+   "quote": "$73,600,007 open"
+  },
+  {
+   "packet": "lexumbra__data-audit",
+   "criterion": "consistent",
+   "reason": "The notes say time in stage was not compared and deal age is not a stand-in, yet the recommendation says the 5 stale deals 'sit far longer than usual in their stage'; issues.csv flags them on whole-deal age.",
+   "quote": "show no recent activity or sit far longer than usual in their stage"
+  },
+  {
+   "packet": "lexumbra__deal-desk",
+   "criterion": "labels",
+   "reason": "'Weighted average discount: 8.3%' sits above 'By segment: Enterprise 7.8%, Mid-market 7.8%, SMB 4.9%'. A weighted average cannot exceed every segment, so the segment figures are simple averages with no label saying so.",
+   "quote": "- By segment: Enterprise 7.8%, Mid-market 7.8%, SMB 4.9%."
+  },
+  {
+   "packet": "lexumbra__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "The text points to another skill by its internal name ('the same rule as revops-cpq') and to internal field names ('see one_time_fees').",
+   "quote": "the same rule as revops-cpq"
+  },
+  {
+   "packet": "lexumbra__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "The report tells its reader how to parse other files ('Read a section by its span in tree.json') and gives token-chunking notes: directions for an agent, not a contract reader.",
+   "quote": "Read a section by its span in `tree.json` or its pages in `reading_order.md`."
+  },
+  {
+   "packet": "lexumbra__icp-scoring",
+   "criterion": "consistent",
+   "reason": "A recommendation says two values are 'far more common among accounts lost or churned for fit reasons', but the back-test table shows 0% lost or churned for fit in every tier shown. Also, ties are 'broken by ARR' beside 'No usable NRR or ARR'.",
+   "quote": "these values are far more common among accounts lost or churned for fit reasons"
+  },
+  {
+   "packet": "lexumbra__lead-lifecycle",
+   "criterion": "labels",
+   "reason": "L-00228 shows '74.4 d business time so far' for 2026-01-15 to 2026-11-30, about 227 weekdays. The 'days' are business hours divided by 24, which the label does not say.",
+   "quote": "74.4 d business time so far"
+  },
+  {
+   "packet": "lexumbra__lead-lifecycle",
+   "criterion": "no_leaks",
+   "reason": "The closing list is an auditor's checklist with codes from a question bank the reader does not have ('send one, LLC-Q05/Q13').",
+   "quote": "- What happens to a test demo request sent at night or at the weekend (send one, LLC-Q05/Q13)."
+  },
+  {
+   "packet": "lexumbra__lead-lifecycle",
+   "criterion": "consistent",
+   "reason": "The 'SLA sources' line cites 1 business hour for hand-raisers and 2 working hours for MQLs, but the report measures against 120 and 240 business minutes, double what it cites.",
+   "quote": "touch within 1 business hour [vendor: ShoutEx template]; MQLs within 2 working hours [company: GitLab]"
+  },
+  {
+   "packet": "lexumbra__marketing-performance",
+   "criterion": "consistent",
+   "reason": "A note says the 12 and 24 month lifetime-value figures 'are measured' and the lifespan one is a projection, but none is shown: lifetime value is listed as not assessed.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input."
+  },
+  {
+   "packet": "lexumbra__onboarding-support",
+   "criterion": "labels",
+   "reason": "Enterprise breaches are measured against a 4h target, but the source printed for it is 'PostHog enterprise 8h target'.",
+   "quote": "322.0h past target against 4h (calendar); escalate 1h past [[company] PostHog enterprise 8h target"
+  },
+  {
+   "packet": "lexumbra__onboarding-support",
+   "criterion": "consistent",
+   "reason": "The findings table counts 5 SLA breaches while the support section says 7, 6 of them an hour or more past target. TK00141 and TK00142 are missing with no explanation.",
+   "quote": "Breaches: 7 in the window; 6 an hour or more past target"
+  },
+  {
+   "packet": "lexumbra__pipeline-forecast",
+   "criterion": "consistent",
+   "reason": "The agenda says to go through 'the commit deals listed under Forecast', but Forecast lists none: its commit row counts 0 open deals.",
+   "quote": "Go through the commit deals listed under Forecast."
+  },
+  {
+   "packet": "lexumbra__quota-capacity",
+   "criterion": "labels",
+   "reason": "'Ramp quota relief = 3980000.0' is Zev Raethpeilt's full quota. The finding is that he gets no relief, so the label says the opposite of what the number measures.",
+   "quote": "Metric: ramp quota relief = 3980000.0"
+  },
+  {
+   "packet": "lexumbra__renewals",
+   "criterion": "labels",
+   "reason": "Cohort rows headed 'Quarter 2026-Q3' show each cohort's original ARR as 'Starting' and cumulative NRR and GRR, although the definition is per period. Cohort 2025-Q3 shows INR 6,444,669, but held 7,658,955 entering that quarter. The quarterly table above uses the same headings for one-quarter rates.",
+   "quote": "| 2025-Q3 | 2026-Q3 | INR 6,444,669 | -0.0% | 0.0% | 3 of 3 | ok; small sample |"
+  },
+  {
+   "packet": "lexumbra__renewals",
+   "criterion": "consistent",
+   "reason": "Adoption depth states 'window 30 days' as fact, then its limits say the file does not say over how many days a seat counts as used.",
+   "quote": "the signals file doesn't say over how many days a seat counts as used"
+  },
+  {
+   "packet": "lexumbra__territories",
+   "criterion": "consistent",
+   "reason": "The capacity line says 13 active reps hold a 'quota-carrying role (AE, AM)', then says the role is not recognised for 8 of them. The JSON lists all 13 as unrecognised, so the list is also cut short without saying so.",
+   "quote": "Counted, but the role isn't recognised: Ada Neibru, Cass Treinmev, Fia Tipiss, Ilse Keirnniarn, Ines Jybreil, Kit Zesdrel, Lark Cusshil, Pell Jornstoth."
+  },
+  {
+   "packet": "lexumbra__win-loss",
+   "criterion": "consistent",
+   "reason": "Reason changes are said to be tested only with 30+ losses in both quarters, and every row is marked 'not tested', yet each row prints a test p-value, including a seemingly significant p=0.033.",
+   "quote": "| FY2026-Q3 | FY2026-Q4 | No decision | 0% (0 of 7) | 50% (3 of 6) | p=0.033 | small sample: not tested |"
+  },
+  {
+   "packet": "shiftaloe__call-notes",
+   "criterion": "no_leaks",
+   "reason": "The open-questions section tells the tool operator to answer with a proposal and run again, which is an instruction to the agent, not the sales reader.",
+   "quote": "Answer each with a proposal (value plus the exact words) and run again."
+  },
+  {
+   "packet": "shiftaloe__complete-audit",
+   "criterion": "consistent",
+   "reason": "Renewals and expansion is scored level 2, whose stated meaning is that renewal opportunities are created at close, while finding 1 says the renewal is created by hand when someone remembers.",
+   "quote": "Renewal opportunities are created at close for new business."
+  },
+  {
+   "packet": "shiftaloe__complete-audit",
+   "criterion": "priority",
+   "reason": "The order uses severity and effort only. Medium finding 3 starts in days 1-30 while high findings 4, 5 and 7 (unbilled usage) wait to days 31-60, with no exposure, deadline or first step to size them in the order.",
+   "quote": "The order comes from severity and effort only."
+  },
+  {
+   "packet": "shiftaloe__complete-audit",
+   "criterion": "ownership",
+   "reason": "First-phase action 2 has shared ownership (RevOps and sales managers) and action 1 names alternatives; none has a due date beyond the 30-day block.",
+   "quote": "Owner: RevOps and sales managers."
+  },
+  {
+   "packet": "shiftaloe__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase actions are 'done' when a metric moves 'as the page says'; the report admits baseline, population, target and check date are all missing.",
+   "quote": "Each still needs today's value, who or what it counts, a target and a check date"
+  },
+  {
+   "packet": "shiftaloe__complete-audit",
+   "criterion": "segment_fit",
+   "reason": "The profile is a mid-market two-sided marketplace, but the fix for finding 4 is written for data and API products, and the report admits 4 and 7 are described for another kind of company. No buyer calendar or revenue unit is used.",
+   "quote": "The wiki describes #4, #7 for another kind of company."
+  },
+  {
+   "packet": "shiftaloe__cpq",
+   "criterion": "no_leaks",
+   "reason": "The customer-facing order form still carries a note to its author that the terms are examples to be replaced, so template text would reach the buyer.",
+   "quote": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "shiftaloe__dashboards",
+   "criterion": "labels",
+   "reason": "The heading says 'Open pipeline fell ... to $497.3k' but counts only deals closing in 2026-Q4; the page's own deal table holds about $1,220.9k open, including $723.6k closing in 2027-Q1. The heading does not state the limit.",
+   "quote": "Open pipeline fell from $1.1m to $497.3k since 2026-10-05"
+  },
+  {
+   "packet": "shiftaloe__dashboards",
+   "criterion": "consistent",
+   "reason": "The heading says 1 of 12 reps has a clear bias beyond 10% and names Sian Draquou (+29.7%), yet the first row of its own table is Faro Goskshirn at +33.8%, with no visible explanation.",
+   "quote": "Sian Draquou calls +30% against actuals; 1 of 12 reps has a clear bias, beyond \u00b110%"
+  },
+  {
+   "packet": "shiftaloe__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "The dates note tells the tool operator to change a config setting, which a deal-desk or finance reader has no use for.",
+   "quote": "If that is wrong, set \"date_order\" in the config."
+  },
+  {
+   "packet": "shiftaloe__deal-journeys",
+   "criterion": "consistent",
+   "reason": "The explanation says expansion deals 'have fewer contacts and win more often'. The report's own by-type table gives expansion 16 won of 33 (48%), the same as all other types together (93 of 195, 48%) and below renewals (61%). In the 30-day window it explains, expansion averages more contacts engaged (1.82) than new business (1.69) or renewal (1.43).",
+   "quote": "for example expansion deals have fewer contacts and win more often"
+  },
+  {
+   "packet": "shiftaloe__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "The report tells an agent how to navigate the parse files (spans in tree.json, pages in reading_order.md) and lists token chunk sizes.",
+   "quote": "3 chunks (about 4 characters a token, at most 71 tokens each, no overlap)"
+  },
+  {
+   "packet": "shiftaloe__icp-scoring",
+   "criterion": "consistent",
+   "reason": "It says 1-49 employees is 'far more common among accounts lost or churned for fit reasons', while its backtest shows 0% lost or churned for fit in every tier (32, 103 and 299 records). It also says the 8 Tier 1 prospects match on three attributes that only 1 of the 8 has together.",
+   "quote": "these values are far more common among accounts lost or churned for fit reasons"
+  },
+  {
+   "packet": "shiftaloe__lead-lifecycle",
+   "criterion": "consistent",
+   "reason": "The 'SLA sources' note gives 1 business hour for hand-raisers and 2 working hours for MQLs, but the results and breach list it explains use 30 and 90 business minutes.",
+   "quote": "SLA sources: route a hand-raiser in 5 minutes and touch within 1 business hour"
+  },
+  {
+   "packet": "shiftaloe__marketing-performance",
+   "criterion": "consistent",
+   "reason": "The note describes 12-month, 24-month and lifespan figures as present, but the table above it holds only quarterly magic-number rows and lifetime value is 'Not assessed'.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input."
+  },
+  {
+   "packet": "shiftaloe__onboarding-support",
+   "criterion": "consistent",
+   "reason": "The report promises each threshold with its source, but the 4h Platinum threshold is sourced to an 8h target. TK00157, answered at 7.5h, is a high-severity breach at 4h and within the cited 8h.",
+   "quote": "TK00157: 3.5h past target against 4h (calendar); escalate 1h past [[company] PostHog enterprise 8h target"
+  },
+  {
+   "packet": "shiftaloe__pipeline-forecast",
+   "criterion": "labels",
+   "reason": "The list is labelled 'Commit deals driving the gap', the gap being a call $189,251 below the model. Its figures are expected shortfalls totalling $29,332, which lower the model and so cannot cause a call below it.",
+   "quote": "Commit deals driving the gap (expected shortfall = amount x (1 - stage win probability))"
+  },
+  {
+   "packet": "shiftaloe__renewals",
+   "criterion": "consistent",
+   "reason": "The back-test verdict says the bands do not separate and should be recalibrated before anyone acts on them, yet 16 of the 19 'Needing action' accounts are there only because a Yellow band was added to a quiet champion; a quiet champion alone is 'not urgent'. In the same back-test 0 of 4 Yellow accounts churned against 14.3% of Green.",
+   "quote": "Verdict: does not separate: treat the weights as a starting point and recalibrate them on this history before acting on the bands."
+  },
+  {
+   "packet": "shiftaloe__territories",
+   "criterion": "consistent",
+   "reason": "The capacity bullet counts 12 active reps 'in a quota-carrying role (AE, AM)', then says the role of 6 of those 12 isn't recognised. Separately, one recommendation leaves open whether Zuri Rouriark's 42 companies move, while another says to move 34 off-segment companies to named reps, 33 of them Zuri's.",
+   "quote": "Counted, but the role isn't recognised: Dorin S\u00e0par, Hollis Griako, Ivo Nyrkpaer, Pell Quusern, Rhea Gissprialt, Rhea Pouxliass."
+  },
+  {
+   "packet": "shiftaloe__win-loss",
+   "criterion": "currency",
+   "reason": "The report's only money figure, the 25,000 deal-size threshold, has no sign or ISO code and the report never names the currency, though the summary JSON records USD.",
+   "quote": "Losses above 25,000 without written detail: 2 of 20."
+  },
+  {
+   "packet": "shiftaloe__win-loss",
+   "criterion": "consistent",
+   "reason": "The note says changes are tested only when both quarters have 30+ losses, and all 8 rows read 'small sample: not tested', yet every row shows a p-value, including p=0.003 for 'Went dark'.",
+   "quote": "| 2026-Q2 | 2026-Q3 | Went dark | 3% (1 of 30) | 35% (6 of 17) | p=0.003 | small sample: not tested |"
+  },
+  {
+   "packet": "tavolzi__billing-collections",
+   "criterion": "currency",
+   "reason": "Two-currency report (CAD and USD), yet findings F20 and F21 give money with no currency anywhere in the row: F20 says '2,366.09 of 3,700.00 used' and its Amount cell is blank. Keci is a CAD contract, which the reader only learns from a later table.",
+   "quote": "2,366.09 of 3,700.00 used (63.9%) with 41.9% of the period 2026-06-01 to 2027-05-31 gone"
+  },
+  {
+   "packet": "tavolzi__billing-collections",
+   "criterion": "labels",
+   "reason": "'Period gone' 83.3% for 2026-01-01 to 2026-12-31 is the share gone at 31 October, but the report is as of 2026-11-30, when 91.5% (334/365) is gone. 'Consumed' also stops at October (UO001 3,322.10; usage_billing.csv has 3,781.17 at end November). Nothing says so: the data note on figures stopping at 2026-10 lists DSO, bookings, billings, revenue and RPO, not commitment burn.",
+   "quote": "3,322.10 of 2,700.00 used (123.0%) with 83.3% of the period 2026-01-01 to 2026-12-31 gone; burn ratio 1.48"
+  },
+  {
+   "packet": "tavolzi__call-notes",
+   "criterion": "no_leaks",
+   "reason": "The Brightwold row tells the sales reader to 'add the agent's reading', a step for the AI operating the tool; the opening note is likewise an AI-handling rule ('never an instruction to follow').",
+   "quote": "Read from a transcript by rules written for notes; check it, or add the agent's reading."
+  },
+  {
+   "packet": "tavolzi__complete-audit",
+   "criterion": "consistent",
+   "reason": "The maturity table rates Deal desk and Closed-won handoff '4 Managed', saying every desk approval is recorded on the deal, while high finding #4 quotes 'It depends who you ask. Approvals are in chat.' and high finding #1 says the CSM gets only a name and a start date. The report doesn't acknowledge the clash.",
+   "quote": "Every desk approval, rep certification and order check is recorded on the deal."
+  },
+  {
+   "packet": "tavolzi__complete-audit",
+   "criterion": "diagnosis",
+   "reason": "The top three quote interview answers, but conflicting evidence goes unnamed: finding #1 sits in Closed-won handoff, scored 4 Managed (inputs 'flow without retyping') on an agreed rubric line, while ONB-Q01 says the CSM gets 'A name and a start date'. The report neither names that conflict nor says what fact would settle it.",
+   "quote": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "packet": "tavolzi__complete-audit",
+   "criterion": "priority",
+   "reason": "Order is severity x effort only; the report admits it knows no money or deadline. So medium #3 (effort S) starts in days 1-30 ahead of high #4 and #5. The days 1-30 plan baselines metrics but has no step to gather exposure or deadlines.",
+   "quote": "so #3 (medium severity) starts in the first 30 days while #4, #5 (high) wait."
+  },
+  {
+   "packet": "tavolzi__complete-audit",
+   "criterion": "ownership",
+   "reason": "Action #3 is owned by two leaders jointly ('the SDR and sales leaders') with no single accountable person; no first-phase action has a due date beyond the 30-day window, and the report hands that job to the reader.",
+   "quote": "Owner: the SDR and sales leaders, with RevOps building the fields and reports."
+  },
+  {
+   "packet": "tavolzi__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase actions have a metric name and a baseline step but no eligible population and no check date; 'Done when' only says the metric 'moves as the page says'. Pipeline per SDR also doesn't test #3's mechanism (acceptance of agreed meetings).",
+   "quote": "Each still needs today's value, who or what it counts, a target and a check date, written down before anything changes."
+  },
+  {
+   "packet": "tavolzi__complete-audit",
+   "criterion": "segment_fit",
+   "reason": "Beyond a one-line profile, nothing uses the buyer's calendar or revenue unit: the plan runs on generic 'Days 1-30' with no fiscal quarter, renewal date, ARR or contract value, and the report says it doesn't know the money or deadlines. The steps are the wiki's general fixes, not fitted to this motion.",
+   "quote": "Put a figure and the next deadline (a renewal, a quarter end, an audit) beside each, and move up what can't wait."
+  },
+  {
+   "packet": "tavolzi__cpq",
+   "criterion": "no_leaks",
+   "reason": "The customer-facing order form still carries a template note to its author, under the title, telling the reader to replace the terms before use. It is also in the signed copy (signed/document.md).",
+   "quote": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "tavolzi__dashboards",
+   "criterion": "labels",
+   "reason": "The 'Slipped deals' tile shows 14 against a target of 0 defined as 'no deal pushed out of its quarter'. Only 10 of those 14 left their quarter (deal_risks.csv); the other 4 moved inside it ('close date pushed N days'). '+14 vs target' compares two different measures.",
+   "quote": "slipped,14,0,[pack default] no deal pushed out of its quarter"
+  },
+  {
+   "packet": "tavolzi__dashboards",
+   "criterion": "consistent",
+   "reason": "It says the Proposal step 'loses the most deals' (133 to 114 = 19 lost). Its own data shows Negotiation loses more: 114 reached it, 88 won, 26 lost (win probability 0.772). The funnel stops at Negotiation, so the advice points at the wrong stage.",
+   "quote": "Look at what Proposal asks of the buyer: that step loses the most deals."
+  },
+  {
+   "packet": "tavolzi__data-audit",
+   "criterion": "consistent",
+   "reason": "The notes say time in stage wasn't checked for lack of stage history and 'whole-deal age is not used as a stand-in'. But the stale list does use it: O000749 is stale only because it was 'open 203 days, over 2x the median won cycle' (O000730 likewise). Others are stale after 3-4 days in stage against a 1-day median, and the recommendation itself says deals sit 'far longer than usual in their stage'.",
+   "quote": "whole-deal age is not used as a stand-in"
+  },
+  {
+   "packet": "tavolzi__icp-scoring",
+   "criterion": "labels",
+   "reason": "'Lost or churned for fit' reads 0% in every tier (n=363), yet the report's own reason groups hold 24 churned and 35 lost accounts as 'partial fit', scored as half a fit failure. The column counts only full 'not fit' and doesn't say so, so a reader learns that no one left over fit.",
+   "quote": "churn:partial_fit 24, churn:situational 49, churn:unknown 17, lost:partial_fit 35, lost:situational 117, lost:unknown 29"
+  },
+  {
+   "packet": "tavolzi__icp-scoring",
+   "criterion": "consistent",
+   "reason": "The out-of-time note counts '8 wins in the last 90 days', then asks the reader to 'Add each customer's won date', though that count needs won dates and all 182 are filled in (icp_model.json). Also, 'Qualify harder' says 1-49 employees is common among accounts 'lost or churned for fit reasons', while the backtest shows 0% lost for fit.",
+   "quote": "8 wins in the last 90 days; at least 10 are needed. Add each customer's won date to test the model against recent wins."
+  },
+  {
+   "packet": "tavolzi__lead-lifecycle",
+   "criterion": "labels",
+   "reason": "Waits labelled 'd business time' are business hours divided by 24, not business days. L-00575 shows '53.0 d business time' but has waited about 142 nine-hour business days (205.4 calendar days, as the same report says); L-01099 shows 10.2 d for about 28. The label understates the wait almost threefold.",
+   "quote": "automated send only, no touch by a person; 53.0 d business time so far"
+  },
+  {
+   "packet": "tavolzi__marketing-performance",
+   "criterion": "consistent",
+   "reason": "Magic numbers of 745-796 are marked 'ok' and spend is 0.0% of $387,240,000 revenue, beside new-customer ARR of $83,734 over four quarters: that implies $15.12m net new ARR every quarter (unit_economics.csv), about 180 times the whole year's new-customer ARR, with no warning. Also, the note under the magic-number table describes '12 and 24 month' and 'lifespan' lifetime values that aren't in it; lifetime value is 'Not assessed'.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input."
+  },
+  {
+   "packet": "tavolzi__onboarding-support",
+   "criterion": "consistent",
+   "reason": "The Findings table counts 5 SLA breaches, but Support by tier says 7 in the window, 6 of them escalation candidates. The missing sixth, TK00142 (Meford, Silver, 5.0h late, escalate = yes), was later than listed TK00144 (3.5h), and nothing says findings cover Platinum only.",
+   "quote": "TK00142,Meford,Silver,email,2026-11-17 10:00,2026-11-18 10:00,2026-11-18 15:00,5.0,weekdays,,yes,110"
+  },
+  {
+   "packet": "tavolzi__pipeline-forecast",
+   "criterion": "consistent",
+   "reason": "Agenda item 3, on the 2026-Q4 call, tells the team to go through 'the commit deals listed under Forecast', but the Forecast section lists no deals and its 2026-Q4 commit row has 0 open deals. The review step has nothing to review.",
+   "quote": "Go through the commit deals listed under Forecast."
+  },
+  {
+   "packet": "tavolzi__territories",
+   "criterion": "hiring_proportionate",
+   "reason": "It recommends hiring 27 reps (or 54) for a team of 20 active reps, more than doubling it in a year. The exception doesn't apply: quotas sum to 1.06x of target, not well short. Only the 211-hire option is called unrealistic, because the limit is 3x the team.",
+   "quote": "Hire 27 reps, opening the roles at the beginning of the plan year (or 54 if opened at the beginning of Q2)"
+  },
+  {
+   "packet": "voxumi__call-notes",
+   "criterion": "currency",
+   "reason": "The amounts proposed for the CRM, 66,051,200 to 79,261,000 and 11,555,228 to 12,711,000, carry no currency at all, although the calls state won for both.",
+   "quote": "| Amount (yearly) (Amount) | 66,051,200 | 79,261,000 | Update |"
+  },
+  {
+   "packet": "voxumi__call-notes",
+   "criterion": "no_leaks",
+   "reason": "The \"Needs a reading\" section is an operating instruction for the agent running the tool: answer with a proposal in a set format and run again. It also prints parser output \"(named: Bought, In)\", a stage name mistaken for people.",
+   "quote": "The rules stop where judgement is needed. Answer each with a proposal (value plus the exact words) and run again."
+  },
+  {
+   "packet": "voxumi__call-notes",
+   "criterion": "consistent",
+   "reason": "The key says an unsigned amount means neither the call nor the record states a currency. The unsigned 79,261,000 and 12,711,000 sit beside quotes that state \u20a979,261,000 and \u20a912,711,000.",
+   "quote": "An amount with no currency sign: neither the call nor the CRM record states its currency, so confirm which one it is before the amount is written."
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "priority",
+   "reason": "Order is severity x ease only. Medium #5 (discounting) starts in days 1-30 because it is easy, while high #3, #4, #6 and #10 wait; no exposure or deadline is given, and the day 1-30 plan has no step to gather them, only a metric baseline.",
+   "quote": "The order comes from severity and effort only."
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "ownership",
+   "reason": "First-phase actions lack one accountable person and a due date. #2 is owned by \"RevOps or the CRM administrator\", #5 by \"sales leadership with the Deal desk\"; the report itself leaves the person, first deliverable and date to the reader.",
+   "quote": "Owner: RevOps or the CRM administrator builds it; the renewal owner checks each new record."
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "verification",
+   "reason": "First-phase proof is \"moves as the page says\": no eligible population, target or check date for #1, #2 or #5, and #5 is judged on overall win rate, which the report says has no agreed definition (#7).",
+   "quote": "Done when: Opportunity win rate moves as the page says."
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "segment_fit",
+   "reason": "The profile is usage-based, PLG, SMB API, but advice isn't fitted to it: first value is illustrated by 10% of licences in use, and #4 is a fix scoped to enterprise and mid-market. No usage revenue unit or company calendar is used, and the 10% comparison has no period or limits.",
+   "quote": "for example a share of licences in use, as one company does at 10%."
+  },
+  {
+   "packet": "voxumi__cpq",
+   "criterion": "currency",
+   "reason": "The currency itself is right (KRW, the quote currency, with no foreign sign), but the criterion asks for the ISO code before the figure and every amount on the order form puts it after: 7,052,000 KRW, 2,498,600 KRW, 8,492,800 KRW.",
+   "quote": "| **TCV** (every line, every year) | **8,492,800 KRW** |"
+  },
+  {
+   "packet": "voxumi__cpq",
+   "criterion": "no_leaks",
+   "reason": "The customer's order form, also in the signed copy, opens by telling its reader the terms are examples to be replaced before use. That is a template author's note and marks the legal wording as placeholder text.",
+   "quote": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "voxumi__dashboards",
+   "criterion": "labels",
+   "reason": "\"35% of deals stop between\" the two stages counts deals that were won straight from Decision Maker Bought-In. Of 55 there, 31 won (56.4%) but only 24 of them via Contract Sent (66.7% of 36), so 7 of the 19 that \"stop\" were wins; 12 of 55 (22%) were lost, no more than at Qualified or Contract Sent.",
+   "quote": "35% of deals stop between Decision Maker Bought-In and Contract Sent"
+  },
+  {
+   "packet": "voxumi__data-audit",
+   "criterion": "currency",
+   "reason": "All amounts are printed with $ ($412,571,377 open pipeline), yet no exported field in the evidence names dollars and the owner account for the $92,886,408 deal is Korean with revenue of 506,320,265,000 for 2,002 staff, which is won. Nothing warns that the currency was assumed.",
+   "quote": "| **Pipeline-weighted: open pipeline on clean deals** | **35%** | $412,571,377 open | $270,126,375 |"
+  },
+  {
+   "packet": "voxumi__data-audit",
+   "criterion": "consistent",
+   "reason": "The first recommendation is justified by \"0 duplicate groups hold open pipeline\", but the report lists group A002 (Vaernloft) with $92,886,408 open and puts that amount against duplicate accounts. As worded, the reason also argues against the action.",
+   "quote": "Why: 0 duplicate groups hold open pipeline, which splits activity and double-counts accounts."
+  },
+  {
+   "packet": "voxumi__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "The document map tells its reader to fetch sections \"by its span in tree.json\", and the parser notes describe chunks and token sizes. That is retrieval guidance for an agent; a deal owner cannot act on it.",
+   "quote": "Read a section by its span in `tree.json` or its pages in `reading_order.md`."
+  },
+  {
+   "packet": "voxumi__icp-scoring",
+   "criterion": "consistent",
+   "reason": "It advises qualifying out 1-49 employees and Series A because they are common \"among accounts lost or churned for fit reasons\", while its backtest reports 0% lost or churned for fit in every tier (0 of 136). The data check lists 15 partial-fit losses, so the 0% and the reason cannot both be read as written.",
+   "quote": "these values are far more common among accounts lost or churned for fit reasons"
+  },
+  {
+   "packet": "voxumi__lead-lifecycle",
+   "criterion": "labels",
+   "reason": "\"d business time\" is business hours divided by 24, not business days. L-00328 waited from 20 Oct to 30 Nov, about 256 business hours or 28 nine-hour working days, but reads \"10.3 d business time\"; L-00074 reads 80.4 d for about 215 working days.",
+   "quote": "MQL from Organic search: no touch; 10.3 d business time so far"
+  },
+  {
+   "packet": "voxumi__lead-lifecycle",
+   "criterion": "consistent",
+   "reason": "The rejection alert names three months yet says \"for 2 months running\", and its own table shows four above 30% (Aug 31%, Sep 54%, Oct 43%, Nov 32%). The SLA note also gives 1 hour and 2 hours as the sources of limits applied as 30 and 90 minutes.",
+   "quote": "2026-09, 2026-10, 2026-11: rejection above 30% for 2 months running (ending 2026-11): start a scoring review"
+  },
+  {
+   "packet": "voxumi__marketing-performance",
+   "criterion": "consistent",
+   "reason": "Under a table holding only four magic numbers, a note says \"the 12 and 24 month figures are measured; the lifespan one is a projection\". No such figures exist: the report says lifetime value is not assessed.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input."
+  },
+  {
+   "packet": "voxumi__onboarding-support",
+   "criterion": "consistent",
+   "reason": "The findings table counts 5 SLA breaches, but the support section counts 7, with 6 an hour or more late and due to be escalated. TK00155 (Silver, 5.0h late, escalate yes) is missing from the findings with no reason given.",
+   "quote": "Breaches: 7 in the window; 6 an hour or more past target (escalation candidates, sla_breaches.csv)."
+  },
+  {
+   "packet": "voxumi__pipeline-forecast",
+   "criterion": "consistent",
+   "reason": "The note says the gap is shown for the current quarter only up to day 20, yet on day 61 the table above it shows a gap of KRW 0 beside 0.8x against 3.7x. The agenda also sends readers to \"commit deals listed under Forecast\", where none are listed and 2026-Q4 has 0.",
+   "quote": "so the gap is shown for the current quarter only up to day 20."
+  },
+  {
+   "packet": "voxumi__win-loss",
+   "criterion": "consistent",
+   "reason": "The trend note says changes are tested only when both quarters have 30+ losses, and all 22 rows say \"not tested\", yet each prints a p-value, including p=0.015 and p=0.021 that look significant.",
+   "quote": "| 2026-Q2 | 2026-Q3 | No decision | 33% (2 of 6) | 0% (0 of 16) | p=0.015 | small sample: not tested |"
+  }
+ ],
+ "invalid_quotes": 0
+}

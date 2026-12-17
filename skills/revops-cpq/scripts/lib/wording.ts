@@ -43,11 +43,11 @@ const PRODUCT_TITLES = ["custom product desk", "custom products desk", "head of 
  */
 export const STARTER_HASHES: Readonly<Record<string, readonly string[]>> = {
   // the one in templates/, then the earlier releases in scripts/earlier_templates/, oldest first
-  order_form: ["a8dabf66a96e0d759ebc86403322a2df6656599928b76deb6f9080aec8c50304", "621ff2e9b164640d39875935eb67d1619e665ed5ac4876636e5e5ccff07255a5", "b34779d5573f51cf5a967b5bcbd62954bae2276956bfd9e214bc0330ff8e16a0",
+  order_form: ["0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314", "a8dabf66a96e0d759ebc86403322a2df6656599928b76deb6f9080aec8c50304", "621ff2e9b164640d39875935eb67d1619e665ed5ac4876636e5e5ccff07255a5", "b34779d5573f51cf5a967b5bcbd62954bae2276956bfd9e214bc0330ff8e16a0",
     "66bb8acbee5d11ca54ce8634cfac2cf990136f7eb06aadbe43cfb23fb63f91a7", "1fb026ca5abe3950c695401b2cd9e310d7877e4413ea2974cd9d723e1028841d", "61d486f33d7edc43a1951ba0622e0cf11cf8698affb6096bdb7eba795056589a"],
-  amendment: ["c848f386a2e0432dd846b2da4d7ecd57e33106a1da0393cc8159b8e70ac12bc1"],
-  enterprise_agreement: ["78a5d0fd784433fff29ceb263fa345fe3dfe25b868ee3c90d5c20936b0e7c967"],
-  dpa: ["d41b79464a2060307f2f33d44c0dee2fba453bec026251b18dbadead978ec133"],
+  amendment: ["4142a0ec660ff70731192a3a3c0bca6443e76b32785fb03ae8faa7541667977f", "c848f386a2e0432dd846b2da4d7ecd57e33106a1da0393cc8159b8e70ac12bc1"],
+  enterprise_agreement: ["ef1c7f3fcf6ecdd2ff73f05098467841271fd5136fcafb5c9722ef7a686cb198", "78a5d0fd784433fff29ceb263fa345fe3dfe25b868ee3c90d5c20936b0e7c967"],
+  dpa: ["b6a875ac1fd12a5a3dd4ea251515da0dbd0615c1eb5567af8435de2667447bbd", "d41b79464a2060307f2f33d44c0dee2fba453bec026251b18dbadead978ec133"],
 };
 
 /** The facts that are not terms, by the variable that prints them. Nothing else is exempt. */
@@ -350,6 +350,10 @@ export function wordingPolicy(rules: readonly Rule[]): WordingPolicy {
 }
 const allowedHashes = (policy: WordingPolicy, slug: string): readonly string[] => (Object.hasOwn(policy.approved_templates, slug) ? policy.approved_templates[slug]! : Object.hasOwn(STARTER_HASHES, slug) ? STARTER_HASHES[slug]! : []);
 export const isApprovedTemplate = (policy: WordingPolicy, template: { slug: string; sections: readonly Section[] }): boolean => allowedHashes(policy, template.slug).includes(templateWordingHash(template.sections));
+
+/** Are the clauses a starter's, as released, with no word that anyone approved them? Listing the hash in a legal_wording rule says so. */
+export const exampleTerms = (slug: string, hash: string | undefined, policy: WordingPolicy = DEFAULT_WORDING_POLICY): boolean =>
+  hash !== undefined && !Object.hasOwn(policy.approved_templates, slug) && Object.hasOwn(STARTER_HASHES, slug) && STARTER_HASHES[slug]!.includes(hash);
 
 const title = wholeTitle;
 /** The titles a list of approvers stands for: a default stands for the usual names of that desk. */

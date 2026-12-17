@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The headline figures (bookings 53.1m, forecast 61.4m, win rate 43.9%, 4 slipped, coverage) match the data CSVs.",
+   "quote": "Event holds 72% of pipeline closing in FY2027-Q3"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "INR is stated in the text, KPI title, chart subtitle or axis title; the by-source chart's axis reads 'Open pipeline (INR)'. No other currency's sign appears.",
+   "quote": "Open pipeline (INR)"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "'Slipped deals' shows 4 against a target defined as 'no deal pushed out of its quarter', but only 3 deals (O000280, O000278, O000281) are marked pushed out of the quarter; O000285 only had its date pushed 72 days.",
+   "quote": "close date pushed 72 days"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or unfilled placeholders in the visible text.",
+   "quote": "Review these 7 deals first: INR 64.5m at risk"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The bias chart's title says 1 of 12 reps is beyond ±10%, naming Ulla Prenmi at +29%, but its own table puts Ines Jybreil first at +30.6%. The page does not explain that she has only one quarter scored.",
+   "quote": "Ulla Prenmi calls +29% against actuals; 1 of 12 reps has a clear bias, beyond ±10%"
+  }
+ ]
+}

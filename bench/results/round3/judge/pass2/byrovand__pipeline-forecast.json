@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The leading results (54,650,153 won, 100,944,104 open, 2.9x coverage, stage counts) match pipeline_summary.json and the CSVs.",
+   "quote": "| 2026-Q4 | SEK 35,349,500 | SEK 54,650,153 | SEK 100,944,104 | 2.9x | 4.4x |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts carry SEK before the figure throughout and no other sign is used.",
+   "quote": "- Amounts are in SEK (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "'Commit deals driving the gap' does not explain the gap named just above it: the rep call is SEK 55,601,360 below the model, while the five deals' shortfalls total about SEK 3.34m and would lower the model, not raise it above the call.",
+   "quote": "- Commit deals driving the gap (expected shortfall = amount x (1 - stage win probability))"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Data notes address the person who supplied the export; no agent instruction or placeholder was found.",
+   "quote": "add a type column to split them."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "It calls 2.9x 'a lower bar' than the target coverage, which is also 2.9x. It also says the gap is shown only up to day 20, yet the table prints a gap of SEK 0 at day 61.",
+   "quote": "Week-3 pipeline / all bookings of those quarters would give 2.9x: a lower bar"
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The rep call of 54,998,854 is above the 54,650,153 already won, so there is nothing to flag, and the summary records that the check ran.",
+   "quote": "\"call_below_won\": false"
+  }
+ ]
+}

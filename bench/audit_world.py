@@ -1748,6 +1748,21 @@ def run_generator(cmd_tpl, slug, out_dir, timeout):
     return sha256_file(match[0]), ""
 
 
+# Six skills were renamed on 11 December 2026. Worlds written before that name the old folders in their plants'
+# source notes; nothing else in them changed, so their files (and the keys' fingerprints) were left as they were.
+RENAMED = {"revops-pipeline-forecast/": "revops-pipeline-health-forecast/", "revops-data-audit/": "revops-crm-data-audit/",
+           "revops-deal-journeys/": "revops-stage-conversion/", "revops-doc-extract/": "revops-contract-extract/",
+           "revops-claim-check/": "revops-board-deck-check/", "revops-call-notes/": "revops-call-notes-to-crm/"}
+
+
+def renamed_sha(path):
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    for old, new in RENAMED.items():
+        text = text.replace(old, new)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def check_determinism(a, slug, committed_path, cmd_tpl, timeout, tmp_root):
     fps = []
     for i in (1, 2):
@@ -1767,7 +1782,7 @@ def check_determinism(a, slug, committed_path, cmd_tpl, timeout, tmp_root):
     if committed_path and os.path.exists(committed_path):
         cf = sha256_file(committed_path)
         a.metrics["determinism"]["committed"] = cf
-        if cf != fps[0]:
+        if cf != fps[0] and renamed_sha(committed_path) != fps[0]:
             a.fail("determinism", "committed_stale", f"committed world.json {cf[:12]} != regenerated {fps[0][:12]}")
     a.mark("determinism")
 

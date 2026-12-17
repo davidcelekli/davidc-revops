@@ -805,10 +805,9 @@ def money_any(x, cur=None):
     return money(x, cur)
 
 
-def money(x, cur=None, currencies_in_run=False):
-    """Whole units with the currency: $ for USD, or when no file writes a currency (as before); no symbol for an
-    amount whose currency is unknown in a run that does write currencies; else the code."""
-    if cur == "USD" or (not cur and not currencies_in_run):
+def money(x, cur=None):
+    """Whole units with the currency the files state: $ for USD, else the code; a plain number when none is stated."""
+    if cur == "USD":
         return f"${x:,.0f}"
     return f"{x:,.0f}" if cur in (None, "", "unstated") else f"{cur} {x:,.0f}"
 
@@ -1656,7 +1655,7 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None, run_cur
     run_cur = sorted(run_currencies)
 
     def mo(x):
-        return money(x, dcur, bool(run_cur))
+        return money(x, dcur)
 
     def add(d, kind, label, amount, detail):
         ex.append({"deal_id": d["deal_id"], "account": d.get("account", ""), "check": kind, "label": label,
@@ -2034,6 +2033,8 @@ def run(a):
         as_of = max(all_dates) if all_dates else None
 
     has_status = "status" in dcols
+    if not run_currencies:
+        notes["no_currency_stated"] = True
     deals = build_deals(lines, book, policy, notes, has_status=has_status, currencies=run_currencies)
     won = [d for d in deals.values() if d["outcome"] == "won"]
     lost = [d for d in deals.values() if d["outcome"] == "lost"]
@@ -2176,9 +2177,9 @@ def run(a):
     with open(os.path.join(a.out, "deal_desk_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes, counts,
-                               my_base, analysis, recon_reason, exceptions, leak, timing, over, unmatched, rstats,
-                               small, recs, a, repeats, real)
+        fh.write(plain_dates(render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes,
+                                           counts, my_base, analysis, recon_reason, exceptions, leak, timing, over,
+                                           unmatched, rstats, small, recs, a, repeats, real))
                  + ("\n".join(extra_lines) + "\n" if extra_lines else ""))
     return {"out": os.path.abspath(a.out), "won": len(won), "lost": len(lost), "open": len(opened),
             "rule_counts": counts, "reconciliation": summary["reconciliation"]}
@@ -2192,7 +2193,7 @@ def recommendations(policy, won, counts, under, exceptions, leak, analysis, smal
                      "measure": "share of deals approved at the right level", "owner": "RevOps", "effort": "M"})
     if counts["approver_unrecognised"]:
         recs.append({"when": "this week", "what": "Give every approver value a level in your approval ranks (or make the approver field a picklist of roles)",
-                     "why": f"{counts['approver_unrecognised']} deals have an approver the script can't rank, so their approval wasn't checked",
+                     "why": f"{counts['approver_unrecognised']} deals have an approver whose level isn't known, so their approval wasn't checked",
                      "measure": "deals with an unrecognised approver", "owner": "RevOps", "effort": "S"})
     late = counts.get("nonstandard_unapproved") or 0
     after = counts.get("approved_after_close") or 0
@@ -2283,6 +2284,20 @@ def pct_or_dash(v):
     return "-" if v is None else f"{v}%"
 
 
+DATE_WORDS = (   # date_order's notes name the setting, for whoever runs this; a report's reader gets the question instead
+    (r'Set "\w+" in the config to "dmy" \(day first\) or "mdy" \(month first\), or export', "Say which comes first, the day or the month, or export"),
+    (r'If that is wrong, set "\w+" in the config\.', "If that is wrong, say which comes first, the day or the month."),
+    (r"\(as set in the config\)", "(the order you gave)"),
+    (r'The columns may be written in different orders: "\w+": "auto" reads each its own way\.',
+     "The columns may be written in different orders: if so, ask for each to be read its own way."))
+
+
+def plain_dates(text):
+    for pattern, words in DATE_WORDS:
+        text = re.sub(pattern, words, text)
+    return text
+
+
 def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes, counts, my_base,
                   analysis, recon_reason, exceptions, leak, timing, over, unmatched, rstats, small, recs, a, repeats=None,
                   real=None):
@@ -2317,7 +2332,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         part = any(one_counts.get(p, {}).get("one_time", 0) < one_counts.get(p, {}).get("lines", 0)
                    for p in notes["one_time_products"])
         L.append("- Lines read as one-time (unit, charge type or product name; billed once, so reconciliation keeps them out of the "
-                 "contract years, and they are left out of net_annual, the annual recurring value; see one_time_fees): "
+                 "contract years and the annual recurring value): "
                  + ", ".join(share(p) for p in notes["one_time_products"]) + "."
                  + (" Their other lines are recurring and stay in the contract years." if part else ""))
     if notes.get("assumed_recurring"):
@@ -2348,6 +2363,8 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                  + (". With more than one, value-weighted figures and totals are given per currency, and checks that "
                     "compare deal, price book and invoice amounts in different currencies are \"not assessed: currency "
                     "mismatch\"." if len(dc) > 1 and not notes.get("fx_rates") else "."))
+    if notes.get("no_currency_stated"):
+        L.append("- The export states no currency, so amounts are plain numbers.")
     for f, odd in (notes.get("currency_not_read") or {}).items():
         L.append(f"- **Currencies not read** in the {f} file: " + ", ".join(f"{k} ({n} rows)" for k, n in list(odd.items())[:10])
                  + ". Those amounts count as having no currency stated; write a three-letter code such as EUR.")
@@ -2364,7 +2381,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
     tl = ", ".join(f"{t['approver']} up to {t['max_discount']}%" for t in policy["tiers"][:-1])
     L += ["", "## Rule checks", "",
           f"Approval tiers: {tl}, {policy['tiers'][-1]['approver']} above; a discount exactly at a limit stays in "
-          f"the lower tier (\"reps up to 20%\", Larkin [research]; the same rule as revops-cpq). Bands {LABEL}, "
+          f"the lower tier (\"reps up to 20%\", Larkin [research]). Bands {LABEL}, "
           f"shaped like HubSpot [company] and Resonate [vendor] examples; 30% line: McKinsey [practitioner]."
           + (f" Segments with their own tiers: {', '.join(sorted(policy['tiers_by_segment']))}."
              if policy.get("tiers_by_segment") else "")]
@@ -2384,7 +2401,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
           f"reason on every discount): **{counts['no_reason_code']}**",
           f"- List price more than {policy['price_tolerance_pct']}% {LABEL} off the price book, or net more than "
           f"{policy['net_math_tolerance_pct']}% {LABEL} off list x (1 - discount): **{counts['price_errors']}**",
-          f"- Non-standard terms needing review: **{counts['non_standard_terms']}**",
+          f"- Special terms needing review (free months, opt-outs and the like; payment terms and lengths are counted below): **{counts['non_standard_terms']}**",
           f"- Products not in the price book, read as custom (non-catalogue) lines that need a recorded approval and "
           f"a feasibility check: **{counts['custom_lines']}**",
           f"- Approved after the deal closed (`approved_at` later than the close date): "
@@ -2422,7 +2439,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                                                           analysis["weighted_discount_by_currency"].items()))
            + f"; median {analysis['median_discount']}%; {analysis['share_discounted']:.0%} of deals discounted."),
           "- By band: " + ", ".join(f"{b} {analysis['bands'].get(b, 0)}" for b in ("0%", "0-10%", "10-20%", "20-30%", "30%+")) + ".",
-          "- By segment: " + ", ".join(f"{s} {v}%" for s, v in sorted(analysis["by_segment"].items())) + ".",
+          "- By segment (each deal counted once, not by value): " + ", ".join(f"{s} {v}%" for s, v in sorted(analysis["by_segment"].items())) + ".",
           "- By product (weighted): " + ", ".join(f"{p} {v['weighted_discount']}% ({v['deals']} deals)"
                                                  if v["weighted_discount"] is not None else
                                                  f"{p} not assessed: currency mismatch ({v['deals']} deals)"
@@ -2579,7 +2596,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
             L.append(f"- {rstats['credits_without_invoice']} credit notes belong to deals with no invoice and were not used.")
         L.append("")
         for e in exceptions[:10]:
-            L.append(f"- {e['deal_id']} ({e['account']}): {e['check']}, {e['label']}, {money(e['amount_at_stake'], e.get('currency'), bool(rstats.get('currencies_in_run')))}. {e['detail']}.")
+            L.append(f"- {e['deal_id']} ({e['account']}): {e['check']}, {e['label']}, {money(e['amount_at_stake'], e.get('currency'))}. {e['detail']}.")
     L += ["", "## Recommendation candidates", ""]
     for r in recs:
         dec = " **(decision for you)**" if r.get("decision") else ""

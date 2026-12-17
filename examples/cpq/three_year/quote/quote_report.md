@@ -2,6 +2,8 @@
 
 Status: **ready**. Template order\_form, USD, 36 months from 2027-02-01.
 
+**Before you send it:** the clauses are the starter template's example terms, not legal advice: replace them with your own reviewed wording, or have your lawyer approve them as they are, before the customer gets this document.
+
 ## Totals
 
 | Measure | Amount |
@@ -133,7 +135,7 @@ Quote hash: `7ce833d9d206d57714e0943019d9d11eeeb757eae75833232964e2b1acfabba8`. 
 | Year 2, API-CALLS, unused commitment | expires at the end of each contract year |
 | Year 3, API-CALLS, unused commitment | expires at the end of each contract year |
 
-Wording hash: `2bde58e071112c5d298e794b7c4097bfd650917fe7ccafcf3ff3e9ce51c5cb2f`. A legal approval is year all, sku legal\_wording, discount_percent 0, with this `wording_hash` and the approver's title as `role`. Any change to the wording changes the hash. The commercial terms have their own: `quote_hash`, or `terms_hash` (`42c92feaf934dc79720b7ebfa025aec22a942fd04cdda4adca4c015bf430847b`), which a new contact, address, tax id or PO number does not change.
+Wording hash: `a7ef1a5848131ed3b2610e4718a887ebd650917fe7ccafcf3ff3e9ce51c5cb2f`. A legal approval is year all, sku legal\_wording, discount_percent 0, with this `wording_hash` and the approver's title as `role`. Any change to the wording changes the hash. The commercial terms have their own: `quote_hash`, or `terms_hash` (`42c92feaf934dc79720b7ebfa025aec22a942fd04cdda4adca4c015bf430847b`), which a new contact, address, tax id or PO number does not change.
 
 ## Warnings
 

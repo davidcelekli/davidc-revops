@@ -440,6 +440,27 @@ class Support(Workdir):
                         {"Premium": {"hours": 24, "clock": "calendar"}, "Plus": {"hours": 8, "clock": "business"}}):
             self.assertEqual(self.order_notes(targets), [])
 
+    def test_breaches_left_out_of_the_findings_are_named(self):
+        low = {"account": "Small", "tier": "Self-serve"}
+        t = [tk("T1", reply="2026-11-02 19:30"), tk("T2", reply="2026-11-02 18:30"),
+             tk("T3", created="2026-11-02 10:00", reply="2026-11-10 10:00", **low)]
+        s, b, out = self.go(t)
+        self.assertEqual(sorted(b), ["T1", "T2", "T3"])
+        self.assertEqual(codes(s)["sla_breach"], ["T1"])
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("The findings list 1 of them", text)
+        self.assertIn("1 to be escalated, but not in the top tier: T3 (Self-serve", text)
+        self.assertIn("1 not yet late enough to escalate: T2 (Enterprise", text)
+
+    def test_the_source_named_is_of_the_target_applied(self):
+        src = lambda s: next(f for f in s["findings"] if f["code"] == "sla_breach")["threshold_source"]  # noqa: E731
+        s, _, _ = self.go([tk("T1", reply="2026-11-02 19:30")])
+        self.assertIn("PostHog's published enterprise target, 8h", src(s))
+        s, _, _ = self.go([tk("T1", reply="2026-11-02 19:30")], cfg={"support_targets": {"Enterprise": 4}})
+        self.assertIn("target from your settings", src(s))
+        self.assertNotIn("8h", src(s))
+
     def test_auto_reply_does_not_stop_the_clock(self):
         s, b, _ = self.go([tk("T1", reply="2026-11-02 10:05", first_response_by="auto",
                               first_human_response_at="2026-11-03 10:00")])

@@ -1571,9 +1571,18 @@ def _md(s):
     return str(s if s is not None else "").replace("|", "\\|").replace("\n", " ")
 
 
+# A currency written as a code before the amount ("SEK 54.65M"); a fixed list, so "ARR 48,000" is not read as one.
+CODE_RE = re.compile(r"(?<![A-Za-z])(AED|ARS|AUD|BRL|CAD|CHF|CLP|CNY|COP|CZK|DKK|EUR|GBP|HKD|HUF|IDR|ILS|INR|JPY|KRW|MXN|MYR|NOK|NZD|"
+                     r"PHP|PLN|RON|SAR|SEK|SGD|THB|TRY|TWD|USD|VND|ZAR)\s?(?=[-+−]?\d)")
+
+
 def _stated_cur(r):
+    """The currency a money claim is written in, as it goes before a figure: "CA$", or "SEK " for a code."""
     tok = parse_stated(r["stated"])
-    return tok["cur"] if tok else ""
+    if tok and tok["cur"]:
+        return tok["cur"]
+    code = CODE_RE.search(str(r["stated"]))
+    return code.group(1) + " " if code else ""
 
 
 def run_currency(claims):
@@ -1588,6 +1597,11 @@ def _money(x, cur, plus=False, places=4):
     body = f"{abs(x):,.{places}f}"
     body = body[:-3] if places == 2 and body.endswith(".00") else body if places == 2 else body.rstrip("0").rstrip(".")
     return ("-" if x < 0 else "+" if plus else "") + cur + body
+
+
+def _in_full(x):
+    """A total in full ("2,140,000", "0.05"), never as 2.14e+06."""
+    return _money(float(x), "")
 
 
 def report_md(res, doc_name, names=None):
@@ -1628,8 +1642,8 @@ def report_md(res, doc_name, names=None):
                 L.append(f"- {f['where']}: {f['problem']}")
                 continue
             label = f" ({f['column']}, row {f['row']})" if "column" in f else ""
-            L.append(f"- {f['where']}{label}: parts sum to {f['parts_sum']:,.6g}, total {f['total']:,.6g}, "
-                     f"rounding allows ±{f['tolerance']:,.6g}: " + ("foots" if f["ok"] else "**does not foot**"))
+            L.append(f"- {f['where']}{label}: parts sum to {_in_full(f['parts_sum'])}, total {_in_full(f['total'])}, "
+                     f"rounding allows ±{_in_full(f['tolerance'])}: " + ("foots" if f["ok"] else "**does not foot**"))
     else:
         L.append("- None declared (no claim lists parts, no table has a Total row).")
     for f in res.get("footing_skipped", []):

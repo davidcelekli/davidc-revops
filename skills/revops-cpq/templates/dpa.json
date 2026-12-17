@@ -9,7 +9,6 @@
   "sections": [
     { "kind": "header", "name": "{{seller_name}}", "lines": ["{{seller_address}}"] },
     { "kind": "title", "text": "Data Processing Addendum" },
-    { "kind": "text", "body": "**Example terms, not legal advice.** The laws that apply to your data decide what this document must say; have a lawyer write or review it." },
     { "kind": "table", "title": "What is processed", "columns": ["Item", "Description"], "rows": [
       ["Purpose", "Providing the services in the customer's order forms."],
       ["Personal data", "Account and contact details of the customer's users, and personal data the customer puts into the services."],

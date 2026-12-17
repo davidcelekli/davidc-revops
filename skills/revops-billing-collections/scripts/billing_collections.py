@@ -1455,27 +1455,27 @@ def usage_billing(contracts, usage, ledger, as_of, cfg):
                 row["flag"] = f"not assessed: {gap}" if gap else "not assessed: no overage rate on the contract"
                 rows.append(row)
                 continue
-            t = tol(billable, cfg)
+            t, ccy = tol(billable, cfg), c["currency"]
             if billable <= t and abs(x) <= t:
                 row["flag"] = "Within commitment" if com is not None else "Billed"
             elif abs(x - billable) <= t:
                 row["flag"] = "Billed"
             elif x > billable + t:
                 row["flag"] = "Billed above usage"
-                row["what"] = f"invoiced {x:,.2f} against {billable:,.2f} billable: check the meter and the rate"
+                row["what"] = f"invoiced {money(x, ccy, 2)} against {money(billable, ccy, 2)} billable: check the meter and the rate"
             elif not closed:
                 row["flag"] = "Not yet due"
                 row["what"] = (f"due on an invoice by {(month_last(m) + dt.timedelta(days=cfg['usage_billing_lag_days'])).isoformat()}")
             elif abs(x) <= t:
                 row["flag"] = "Unbilled usage"
                 row["unbilled"] = round(billable, 2)
-                row["what"] = (f"{over_units:,.0f} billable units at {rate} = {billable:,.2f}, no usage invoice for "
+                row["what"] = (f"{units(round(over_units, 4))} billable units at {rate} = {money(billable, ccy, 2)}, no usage invoice for "
                                "the month")
             else:
                 row["flag"] = "Underbilled usage"
                 row["unbilled"] = round(billable - x, 2)
                 implied = x / over_units if over_units else None
-                row["what"] = (f"invoiced {x:,.2f} against {billable:,.2f}" +
+                row["what"] = (f"invoiced {money(x, ccy, 2)} against {money(billable, ccy, 2)}" +
                                (f": an implied rate of {implied:.4g} against the contract's {rate}" if implied else ""))
             rows.append(row)
     rate = {}
@@ -1511,7 +1511,7 @@ def commitment_burn(contracts, usage, as_of, cfg):
         row = {"contract_id": c["contract_id"], "account": c["account"], "currency": c["currency"],
                "commitment": c["commitment"] if c["commitment"] is not None else "", "period_start": "",
                "period_end": "", "consumed": "", "consumed_pct": "", "period_elapsed_pct": "", "burn_ratio": "",
-               "daily_rate": "", "projected_run_out": "", "flag": "", "what": ""}
+               "daily_rate": "", "projected_run_out": "", "flag": "", "what": "", "counted_to": ""}
         if problem:
             row["flag"] = f"not assessed: {problem}"
             out.append(row)
@@ -1555,7 +1555,8 @@ def commitment_burn(contracts, usage, as_of, cfg):
         ratio = round(su / st, 2)
         row.update({"period_start": ps.isoformat(), "period_end": pe.isoformat(), "consumed": round(used, 2),
                     "consumed_pct": round(100 * su, 1), "period_elapsed_pct": round(100 * st, 1),
-                    "burn_ratio": ratio, "daily_rate": round(rate_d, 2) if rate_d else ""})
+                    "burn_ratio": ratio, "daily_rate": round(rate_d, 2) if rate_d else "",
+                    "counted_to": end_through.isoformat()})
         if used >= c["commitment"] - 0.005:
             row["flag"] = "Commitment used up"
             row["what"] = (f"{round(100 * su)}% of the commitment used with {round(100 * (1 - st))}% of the period "
@@ -1703,7 +1704,7 @@ def contract_schedule(contracts, ledger, as_of, cfg):
         extra = sum(i["amount"] for i in loose)
         if full - sched > t and abs(billed - full) <= tol(full, cfg) and not missing and not (untyped and is_usage_contract(c)):
             row["flag"] = "Short last period"
-            row["what"] = (f"{diff:,.2f} above the pro-rata schedule: the last period is shorter than a full one: check whether "
+            row["what"] = (f"{money(diff, c['currency'], 2)} above the pro-rata schedule: the last period is shorter than a full one: check whether "
                            "the contract bills it in full")
         elif diff < -t and extra and diff + extra >= -t:      # short without them, not short with them
             row["flag"] = f"not assessed: {len(loose)} invoice(s) on it have no known charge type"
@@ -1711,16 +1712,16 @@ def contract_schedule(contracts, ledger, as_of, cfg):
             row["flag"] = f"not assessed: {len(untyped)} invoice(s) on it have no known charge type"
         elif not invs and sched > t:
             row["flag"] = "Billing not set up"
-            row["what"] = f"{len(due)} period(s) due, {sched:,.2f} scheduled, no recurring invoice"
+            row["what"] = f"{len(due)} period(s) due, {money(sched, c['currency'], 2)} scheduled, no recurring invoice"
         elif abs(diff) <= t:
             row["flag"] = "Matches"
         elif diff < 0:
             row["flag"] = "Schedule underbilled"
-            row["what"] = f"{-diff:,.2f} short of the schedule" + (f"; no invoice for the period(s) starting "
+            row["what"] = f"{money(-diff, c['currency'], 2)} short of the schedule" + (f"; no invoice for the period(s) starting "
                                                                   f"{', '.join(missing)}" if missing else "")
         else:
             row["flag"] = "Schedule overbilled"
-            row["what"] = (f"{diff:,.2f} above the schedule: more invoiced than the contract sets (usage invoices are "
+            row["what"] = (f"{money(diff, c['currency'], 2)} above the schedule: more invoiced than the contract sets (usage invoices are "
                            "not counted)")
         rows.append(row)
     return rows
@@ -2091,7 +2092,7 @@ def remaining_obligations(contracts, deals, ledger, finance, last_month, cfg):
                     "of_which_billed_in_arrears": round(arrears, 2), "contracts_counted": n,
                     "contracts_left_out": "; ".join(left), "delivered_not_billed": round(given, 2),
                     "invoices_not_counted": "; ".join(f"{i['invoice_id']} ('{i['charge_raw'].strip() or 'blank'}', "
-                                                      f"{i['amount']:,.2f}, on {i['contract_id']})" for i in loose)})
+                                                      f"{money(i['amount'], ccy, 2)}, on {i['contract_id']})" for i in loose)})
         soon = next((v.get("deferred_revenue_12m") for (mm, c), v in sorted(finance.items())
                      if c in keys and mm == m and v["deferred_revenue"] is not None), None)
         if soon is None and bal[m] == 0:
@@ -2322,12 +2323,14 @@ def finding(kind, subject, evidence, currency="", amount=None):
 
 
 def collect_findings(age, dso_res, ub, burn, sched, dbl, fi, b3, terms_missing, long_terms, cfg):
+    def exact(x, r):
+        return money(x, r["currency"], 2)
     out = []
     for r in age["rows"]:
         for k in ("Not chased", "No owner", "Failed payment", "Disputed"):
             if k in r["flags"]:
                 out.append(finding(k, f"{r['invoice_id']} ({r['account']})",
-                                   f"{r['open_balance']:,.2f} open, {r['days_past_due']} days past due "
+                                   f"{exact(r['open_balance'], r)} open, {r['days_past_due']} days past due "
                                    f"(due {r['due_date']}); owner: {r['owner'] or 'none'}; last chase: "
                                    f"{r['last_chase'] or 'none'}", r["currency"], r["open_balance"]))
     for ccy, r in dso_res.get("latest", {}).items():
@@ -2335,30 +2338,30 @@ def collect_findings(age, dso_res, ub, burn, sched, dbl, fi, b3, terms_missing, 
         if cb != "" and cb > cfg["dso_benchmark_median"]:
             out.append(finding("DSO above median", ccy or "no currency",
                                f"countback DSO {cb} days at {r['month_end']} (simple {r['dso_simple']}); AR "
-                               f"{r['ar']:,.2f}; average terms {r['avg_terms_days']} days", ccy, r["ar"]))
+                               f"{money(r['ar'], ccy, 2)}; average terms {r['avg_terms_days']} days", ccy, r["ar"]))
     for r in ub["rows"]:
         if r["flag"] in ("Unbilled usage", "Underbilled usage", "Billed above usage"):
             amt = r["unbilled"] if r["unbilled"] != "" else r["invoiced"] - r["billable"]
             out.append(finding(r["flag"], f"{r['contract_id']} ({r['account']}) {r['month']}",
                                f"{units(r['billable_units'])} billable units at {r['contract_rate']} = "
-                               f"{r['billable']:,.2f}; "
-                               f"invoiced {r['invoiced']:,.2f} ({r['invoices'] or 'no invoice'})", r["currency"], amt))
+                               f"{exact(r['billable'], r)}; "
+                               f"invoiced {exact(r['invoiced'], r)} ({r['invoices'] or 'no invoice'})", r["currency"], amt))
     for r in burn:
         if r["flag"] in ("Commitment used up", "Early renewal", "Slow burn"):
             out.append(finding(r["flag"], f"{r['contract_id']} ({r['account']})",
-                               f"{r['consumed']:,.2f} of {r['commitment']:,.2f} used ({r['consumed_pct']}%) with "
+                               f"{exact(r['consumed'], r)} of {exact(r['commitment'], r)} used ({r['consumed_pct']}%) with "
                                f"{r['period_elapsed_pct']}% of the period {r['period_start']} to {r['period_end']} "
-                               f"gone; burn ratio {r['burn_ratio']}" +
+                               f"gone by {r['counted_to']}; burn ratio {r['burn_ratio']}" +
                                (f"; run-out {r['projected_run_out']}" if r["projected_run_out"] else ""),
                                r["currency"], r["consumed"] - r["commitment"] if r["flag"] == "Commitment used up"
                                else None))
     for r in sched:
         if r["flag"] in ("Schedule underbilled", "Schedule overbilled", "Billing not set up", "Short last period"):
             out.append(finding(r["flag"], f"{r['contract_id']} ({r['account']})",
-                               f"scheduled {r['scheduled_to_date']:,.2f} over {r['periods_due']} period(s), recurring "
-                               f"billed {r['recurring_billed']:,.2f}" +
+                               f"scheduled {exact(r['scheduled_to_date'], r)} over {r['periods_due']} period(s), recurring "
+                               f"billed {exact(r['recurring_billed'], r)}" +
                                (f"; missing period(s) {r['missing_periods']}" if r["missing_periods"] else "") +
-                               (f"; usage billed {r['usage_billed_not_compared']:,.2f} not compared"
+                               (f"; usage billed {exact(r['usage_billed_not_compared'], r)} not compared"
                                 if r["usage_billed_not_compared"] else "") +
                                ("; the last period is shorter than a full one: check whether the contract bills it in full"
                                 if r["flag"] == "Short last period" else ""), r["currency"], r["difference"]))
@@ -2373,7 +2376,7 @@ def collect_findings(age, dso_res, ub, burn, sched, dbl, fi, b3, terms_missing, 
                                (f" ({r['days_to_first_invoice']} days)" if r["days_to_first_invoice"] != "" else "")))
     for g in b3["gaps"]:
         out.append(finding("Reconciliation gap", f"{g['period']} ({g['currency']})",
-                           f"billings {g['billings']:,.2f} vs revenue + change in deferred {g['implied']:,.2f}",
+                           f"billings {exact(g['billings'], g)} vs revenue + change in deferred {exact(g['implied'], g)}",
                            g["currency"], g["gap"]))
     for r in terms_missing:
         out.append(finding("Usage terms missing", f"{r['contract_id']} ({r['account']})", f"missing: {r['missing']}"))
@@ -2424,12 +2427,12 @@ def instruction_like(raw_tables):
 SIGNS = {"USD": "$", "EUR": "€", "GBP": "£"}
 
 
-def money(x, ccy=""):
+def money(x, ccy="", places=0):
     """The pack's convention: $, € and £ as signs, any other currency as its ISO code before the figure."""
     if x in ("", None) or not isinstance(x, (int, float)):
         return str(x) if x not in (None, "") else "-"
-    fig = f"{abs(x):,.0f}"
-    sign = "-" if x < 0 and fig != "0" else ""
+    fig = f"{abs(x):,.{places}f}"
+    sign = "-" if x < 0 and fig.strip("0.") else ""
     if ccy in SIGNS:
         return f"{sign}{SIGNS[ccy]}{fig}"
     return f"{sign}{ccy} {fig}" if ccy else f"{sign}{fig}"
@@ -2535,10 +2538,12 @@ def report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b
           "the month before the invoice date). Months still inside the billing lag are \"Not yet due\".", ""]
     L += ["## Commitment burn", ""]
     if burn:
-        L += table(["Contract", "Account", "Commitment", "Consumed", "Period gone", "Burn ratio", "Run-out", "Flag"],
+        L += ["Consumed and period gone are both counted to the end of the last full month with usage, so later use is not in "
+              "either.", ""]
+        L += table(["Contract", "Account", "Commitment", "Consumed", "Period gone", "Counted to", "Burn ratio", "Run-out", "Flag"],
                    [[r["contract_id"], r["account"], money(r["commitment"], r["currency"]),
                      f"{r['consumed_pct']}%" if r["consumed_pct"] != "" else "",
-                     f"{r['period_elapsed_pct']}%" if r["period_elapsed_pct"] != "" else "", r["burn_ratio"],
+                     f"{r['period_elapsed_pct']}%" if r["period_elapsed_pct"] != "" else "", r["counted_to"], r["burn_ratio"],
                      r["projected_run_out"], r["flag"]] for r in burn])
     else:
         L.append("No open usage commitment with usage rows.")
@@ -2588,9 +2593,14 @@ def report(as_of, cfg, inputs, F, age, dres, ub, burn, sched, dbl, fi, fstats, b
                      money(r["billings_usage"], ccy), money(r["revenue"], ccy), money(r["implied_billings"], ccy),
                      money(r["gap"], ccy), r["flag"]] for r in rs])
         L.append("")
+    ends = sorted({r["as_at"] for r in obl["rows"] if r["as_at"]} - {str(as_of)})
     L += ["## RPO inputs", "",
           "RPO = deferred revenue + unbilled non-cancellable contract value. This lists the unbilled contracted value "
-          "per contract for finance; it is not RPO, and usage above commitments and pay-as-you-go are outside it.", ""]
+          "per contract for finance; it is not RPO, and usage above commitments and pay-as-you-go are outside it. "
+          f"Counted at {as_of}" + (f"; the next section is at {' or '.join(ends)}. A contract signed in between adds to the "
+                                   "unbilled value here, and an invoice sent in between lowers it." if ends else ".")
+          + (" Contracts that don't say whether they can be cancelled are in here and not in the next section."
+             if any(r["in_rpo_input"] == "confirm" for r in rpo) else ""), ""]
     tot = defaultdict(lambda: [0.0, 0.0, 0])
     for r in rpo:
         if r["in_rpo_input"] in ("yes", "confirm") and r["unbilled_contracted"] != "":
@@ -2907,7 +2917,7 @@ def run(a):
     last_month = add_months(month_start(as_of), -1)
     if as_of == month_last(as_of):
         notes.append(f"the as-of date is the last day of {month_label(as_of)}, a month still open on that day: DSO, "
-                     f"bookings, billings, revenue and RPO stop at {month_label(last_month)}; run as of "
+                     f"bookings, billings, revenue, RPO and commitment burn stop at {month_label(last_month)}; run as of "
                      f"{(as_of + dt.timedelta(days=1)).isoformat()} to include {month_label(as_of)}")
     rpo = rpo_inputs(contracts, ledger, as_of)
     obl = remaining_obligations(contracts, deals, ledger, finance, last_month, cfg)

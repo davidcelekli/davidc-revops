@@ -132,7 +132,7 @@ For each full quarter in the window: each primary reason's share of that quarter
 For each pair of consecutive quarters, a reason whose share moved `shift_min_points` (10 points) or more is
 listed; it is a **shift** (WL-TRD-1) only when both quarters have `trend_min_losses` (30) or more losses and the
 pooled two-proportion z-test gives p < 0.05 [pack default thresholds; research test]. Fewer losses: "small sample:
-not tested". The wiki says to review results each quarter (`connective/pipeline-management.md`).
+not tested", and no p-value is given. The wiki says to review results each quarter (`connective/pipeline-management.md`).
 
 ## Why we win
 

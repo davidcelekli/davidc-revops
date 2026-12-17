@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first recommendations for O000330 (stage, amount 1,166,000, next step, date, competitor) and the 6/1/3 counts match recommendations.csv and summary.json.",
+   "quote": "**6 Update**, **1 Check**, 0 already right, 3 held back"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "CRM and recommended amounts are shown as SEK before the figure, as the calls state them.",
+   "quote": "| Amount (yearly) (Yearly Value) | SEK 971,604.20 | SEK 1,166,000 | Update |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Columns separate the CRM value, the recommended value, the status and the quoted words, and the rows hold exactly that.",
+   "quote": "| Field | In the CRM now | Recommended | Status | From the call |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "A Check row tells the sales reader to 'add the agent's reading': an instruction to whoever operates the tool, not CRM advice.",
+   "quote": "Read from a transcript by rules written for notes; check it, or add the agent's reading."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Statuses follow the report's own definitions: the Brightwold mention is a Check, quoted statements are Updates, and the header counts equal the rows.",
+   "quote": "- **Check**: a person should confirm it before it is written."
+  }
+ ]
+}

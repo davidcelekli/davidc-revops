@@ -1791,7 +1791,7 @@ def health(signal_rows, champ, as_of, cfg, new=()):
     return out
 
 
-def at_risk(rows, hl, champ, cfg, reds=None, maybe_new=None):
+def at_risk(rows, hl, champ, cfg, reds=None, maybe_new=None, trust_bands=True):
     """Accounts that are red, or whose champion or sponsor left or went quiet; with the soonest open renewal."""
     by_acct = (champ or {}).get("by_account", {})
     soon = {}
@@ -1821,16 +1821,22 @@ def at_risk(rows, hl, champ, cfg, reds=None, maybe_new=None):
         for r in rs:
             if isinstance(r["annual_value"], (int, float)):
                 vals[r["currency"]] += r["annual_value"]
+        then = [r["annual_value"] for r in rs if first and r["renewal_date"] == first["renewal_date"]
+                and r["currency"] == first["currency"] and isinstance(r["annual_value"], (int, float))]
         acct = names.get(k) or st.get("account") or (first["account"] if first else k)
         band = h["band"] if h else "not assessed: no signals"
         # a single signal scoring under the red line (the champion's own score aside) counts as a kind of signal
         weak = [f"{s} {fmt_value(v)}" for s, v in ((h or {}).get("signals") or {}).items()
-                if s != "champion" and v is not None and v < (reds or {}).get(k, cfg["health_red"])] if band != "Red" else []
+                if s != "champion" and v is not None and v < (reds or {}).get(k, cfg["health_red"])] \
+            if band != "Red" or not trust_bands else []
         if weak:
             reasons.append("weak signal: " + ", ".join(weak))
-        signals = bool(h and h["band"] == "Red") + bool(st["left"] and cfg["champion_left_is_risk"]) + \
+        signals = bool(trust_bands and h and h["band"] == "Red") + bool(st["left"] and cfg["champion_left_is_risk"]) + \
             bool(st["inactive"]) + bool(weak)   # kinds of signal, not contacts: two quiet champions are one
-        act = band in ("Red", "Yellow") or bool(st["left"] and cfg["champion_left_is_risk"]) or signals >= 2
+        # a band the back-test says not to act on yet puts no account in "action" by itself; the low signals under it can
+        if not trust_bands:
+            signals += max(0, len(weak) - 1)
+        act = (trust_bands and band in ("Red", "Yellow")) or bool(st["left"] and cfg["champion_left_is_risk"]) or signals >= 2
         out.append({"account": acct, "tier": "action" if act else "watch",
                     "health_score": h["score"] if h and h["score"] is not None else "",
                     "band": band, "coverage": h["coverage"] if h else "",
@@ -1844,6 +1850,8 @@ def at_risk(rows, hl, champ, cfg, reds=None, maybe_new=None):
                     "signals": "; ".join(f"{s} {v}" for s, v in (h["signals"].items() if h else []) if v is not None),
                     "signals_date": h["as_of"] if h else "",
                     "notice_window": notice_window(first)})
+        if len(vals) == 1 and then and abs(sum(then) - sum(vals.values())) >= 0.01:
+            out[-1]["renewing_then"] = round(sum(then), 2)   # only part of the account's value renews on that date
     out.sort(key=lambda x: (x["tier"] != "action", x["days_to_renewal"] == "",
                             x["days_to_renewal"] if x["days_to_renewal"] != "" else 0, x["account"]))
     return out
@@ -1851,6 +1859,12 @@ def at_risk(rows, hl, champ, cfg, reds=None, maybe_new=None):
 
 AT_RISK_COLS = ["account", "health_score", "band", "coverage", "reasons", "renewal_date", "days_to_renewal", "bucket",
                 "owner", "annual_value", "currency", "signals", "signals_date", "tier", "notice_window"]
+
+
+def risk_value(r):
+    """The account's annual value over all its open contracts, and how much of it renews on the date shown."""
+    t, part = money(r["annual_value"], r["currency"]), r.get("renewing_then")
+    return t if part is None else f"{t} ({money(part, r['currency'])} renews then)"
 
 
 def notice_window(r):
@@ -2032,7 +2046,7 @@ def ratios(st, exp, con, chu):
     """NRR and GRR in percent, rounded as revops-dashboards' revenue_types.py rounds them."""
     if not st:
         return "", ""
-    return round((st + exp - con - chu) / st * 100, 1), round((st - con - chu) / st * 100, 1)
+    return round((st + exp - con - chu) / st * 100, 1) + 0.0, round((st - con - chu) / st * 100, 1) + 0.0   # never -0.0
 
 
 def balances(moves):
@@ -4204,7 +4218,9 @@ def customer_checks_md(ad, cg, cc, cfg):
     say = lambda s: s[0].upper() + s[1:]  # noqa: E731
     L = ["## Adoption depth, contact and churn reasons", "", "### Product adoption depth", ""]
     if ad["by_unit"]:
-        L += [say(ad["definition"]) + f". Source: {ad['source']}; window {ad['window_days']} days. Left out: "
+        L += [say(ad["definition"]) + f". Source: {ad['source']}; "
+              + (f"it doesn't state a window, so each figure is taken as covering {ad['window_days']} days"
+                 if ad["source"].startswith("seats_used") else f"window {ad['window_days']} days") + ". Left out: "
               f"{ad['left_out']['onboarding']} still onboarding (under {cfg['adoption_onboarding_days']} days [pack default] "
               f"or marked so), {ad['left_out']['test_or_sandbox_rows']} test or sandbox rows.", ""]
         L += table(["Unit", "Accounts", "Bought", "In active use", "Depth", "Median account"],
@@ -4579,9 +4595,6 @@ def run(a):
             col = matrix["segments"]["columns_read"].get(source)
             if col and key in inputs:
                 inputs[key]["not_matched"] = [h for h in inputs[key]["not_matched"] if h != col]
-    risk = at_risk(rows, hl, champ, cfg, reds, maybe_new)
-    if seg_accounts is not None:
-        rank_by_band(risk, seg_accounts)
     moves, info = moves
     ret = {"rows": [], "notes": [], "months": []}
     if a.arr_movements:
@@ -4611,6 +4624,11 @@ def run(a):
     else:
         bt = {"status": "not tested on your data: " + absent("--signals", "no signals file") + ", so there is no score to "
                                                                                          "test"}
+    # the pack's back-test speaks for the pack's bands; a fitted matrix has its own calibration
+    trust = (matrix is not None and not matrix.get("_legacy")) or bt.get("verdict") != "does not separate"
+    risk = at_risk(rows, hl, champ, cfg, reds, maybe_new, trust)
+    if seg_accounts is not None:
+        rank_by_band(risk, seg_accounts)
     if usage_info is not None:
         inputs["usage"] = {k: v for k, v in usage_info.items() if k != "raw"}
         raw.append((usage_info["file"], usage_info["raw"]))
@@ -4881,14 +4899,20 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
             L[-4:-4] = ["Accounts in a segment are scored with that segment's own matrix and bands (By segment, below); the "
                         "weights here are the company-wide ones, for accounts with no usable segment. " +
                         matrix["segments"]["caution"] + " (one currency at a time).", ""]
+    trust = matrix is not None or bt.get("verdict") != "does not separate"
+    if not trust:
+        L += ["Because the back-test finds that the bands don't tell churn from renewal here, a red or yellow band alone puts "
+              "no account in the action list, only the signals behind it do; the band is shown for information.", ""]
     if action:
-        L.append(f"Needing action ({len(action)}): of the listed accounts, those that are red or yellow, lost a champion "
-                 "or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under "
-                 f"{fmt_value(cfg['health_red'])}); " + ("red first, then the largest annual value" if matrix is not None and
+        L.append(f"Needing action ({len(action)}): of the listed accounts, those that "
+                 + ("are red or yellow, lost a champion or sponsor, or " if trust else "lost a champion or sponsor, or ") +
+                 "show two kinds of signal (a quiet champion plus a single signal scoring under "
+                 f"{fmt_value(cfg['health_red'])}" + ("" if trust else ", or two single signals under it") + "); " + ("red first, then the largest annual value" if matrix is not None and
                                                          matrix.get("segments") else "soonest renewal first") +
                  ". Notice window, read as the vendor: while it "
                  "is open the customer can still give notice, so the save work is most urgent there; once it has "
-                 "passed, an auto-renewing contract renews unless its own terms say otherwise.")
+                 "passed, an auto-renewing contract renews unless its own terms say otherwise. Annual value adds up all the "
+                 "account's open contracts; Renewal is the first of them.")
         L.append("")
         by_seg = matrix is not None and matrix.get("segments")
         L += table(["Account"] + (["Matrix"] if by_seg else []) +
@@ -4896,7 +4920,7 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
                    [[r["account"]] + ([r["matrix_used"]] if by_seg else []) +
                     [r["health_score"] if r["health_score"] != "" else "-", r["band"], r["reasons"],
                      r["renewal_date"] or "-", r["bucket"] or "-", r["notice_window"],
-                     money(r["annual_value"], r["currency"])]
+                     risk_value(r)]
                     for r in action])
     elif watch:
         L.append("No account needs action now.")
@@ -4905,9 +4929,11 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     else:
         L.append("No account is red or has a champion flag.")
     if watch:
-        L += ["", f"Watch list: {plural(len(watch), 'more account')}, green or unscored, whose only signal is a "
-                  f"champion or sponsor quiet for more than {cfg['champion_inactive_days']} days. They are under Watch "
-                  "list below and in at_risk.csv (tier watch)."]
+        L += ["", f"Watch list: {plural(len(watch), 'more account')}, " + (
+                  f"green or unscored, whose only signal is a champion or sponsor quiet for more than {cfg['champion_inactive_days']} days"
+                  if trust else f"with one kind of signal only: a champion or sponsor quiet for more than "
+                  f"{cfg['champion_inactive_days']} days, or a low health score") +
+              ". They are under Watch list below and in at_risk.csv (tier watch)."]
     open_keys = {norm_key(r["account"]) for r in rows if is_open(r) or r["status"].startswith("past renewal")}
     left_out = sorted(a for a in hl if norm_key(a) not in open_keys)
     if left_out:
@@ -5026,11 +5052,12 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     # 7. watch list
     if watch:
         L += ["## Watch list", "",
-              "Green or unscored accounts whose only signal is a quiet champion or sponsor. Worth a check-in before the "
-              "renewal; not urgent on this evidence.", ""]
+              ("Green or unscored accounts whose only signal is a quiet champion or sponsor." if trust else
+               "Accounts with one kind of signal only: a quiet champion or sponsor, or a low health score.") +
+              " Worth a check-in before the renewal; not urgent on this evidence.", ""]
         L += table(["Account", "Score", "Band", "Reasons", "Renewal", "Bucket", "Annual value"],
                    [[r["account"], r["health_score"] if r["health_score"] != "" else "-", r["band"], r["reasons"],
-                     r["renewal_date"] or "-", r["bucket"] or "-", money(r["annual_value"], r["currency"])]
+                     r["renewal_date"] or "-", r["bucket"] or "-", risk_value(r)]
                     for r in watch])
         L.append("")
     # 8. retention
@@ -5060,8 +5087,11 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
         for r in coh:
             latest[r["cohort"]] = r
         if latest:
-            L += ["", "By start cohort (latest quarter each):", ""]
-            L += table(["Cohort", "Quarter", "Starting", "NRR", "GRR", "Logos left", "Status"],
+            L += ["", "By start cohort, the quarter in which an account's first ARR was added. These rates run from the cohort's start "
+                  "to the end of the quarter shown, not over one quarter like the table above. ARR at start is what the cohort "
+                  "held at the end of its first quarter or, for accounts already there when the file begins, at the "
+                  "beginning of the file.", ""]
+            L += table(["Cohort", "Up to the end of", "ARR at start", "NRR since start", "GRR since start", "Logos lost since start", "Status"],
                        [[r["cohort"], r["period"] or "-", money(r["start"], ccy), pct(r["nrr_pct"]), pct(r["grr_pct"]),
                          f"{r['logos_churned']} of {r['logos_start']}" if r["logos_churned"] != "" else "-",
                          r["status"]] for r in latest.values()])
@@ -5108,7 +5138,7 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
 
 
 def pct(v):
-    return "-" if v in ("", None) else f"{v}%"
+    return "-" if v in ("", None) else f"{v if v else abs(v)}%"   # never "-0.0%"
 
 
 if __name__ == "__main__":

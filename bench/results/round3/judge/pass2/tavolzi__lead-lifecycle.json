@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Breach facts for L-00371 (179 min = 3.0 h), L-00575, L-00702 (38 min), L-00740 (45 min) and L-00770 match findings.csv F-001 to F-005; tier counts 391 and 802 add up by source.",
+   "quote": "Hand-raiser: assigned 38 min after it became routable (SLA 5 min)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "SDR pipeline is shown as CAD and USD separately with ISO codes before the figure, never added.",
+   "quote": "| Hana Brothou | no | 20 | 17 | 0 | 3 | 0 | 85% (17/20) | 1.0 | CAD 38,067; USD 66,958 |"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Waits labelled 'd business time' are business hours divided by 24, not business days. L-00575 shows '53.0 d business time' but has waited about 142 nine-hour business days (205.4 calendar days, as the same report says); L-01099 shows 10.2 d for about 28. The label understates the wait almost threefold.",
+   "quote": "automated send only, no touch by a person; 53.0 d business time so far"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Question codes such as LLC-Q01 are references; the not-assessed list tells the reader what to check. No agent instructions.",
+   "quote": "Read-only: no record was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "MQL decisions add up (1,183 decided + 4 undecided + 6 in window = 1,193); SDR rows add to 59 of 83; the three unassigned leads are the same in every section.",
+   "quote": "Acceptance: 82% (970/1183) against a target of 70% or more"
+  }
+ ]
+}

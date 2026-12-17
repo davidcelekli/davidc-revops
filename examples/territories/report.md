@@ -90,10 +90,11 @@ Per rep before and after: `before_after.csv`. Apply moves at the start of a quar
 
 ## Capacity
 
-- Capacity for the next 12 months: **$30,093,339** = quota × attainment (96%, trailing 12 months, median of reps ramped for the whole window) × ramp (6.2-month linear ramp [research firm: Bridge Group average; linear is a pack default]), for 22 active reps with a quota in a quota-carrying role (AE, AM; capacity is counted by role [practitioner: Kellogg]).
+- Capacity for the next 12 months: **$30,093,339** = quota × attainment (96%, trailing 12 months, median of reps ramped for the whole window) × ramp (6.2-month linear ramp [research firm: Bridge Group average; linear is a pack default]), for 22 active reps with a quota. Capacity is counted by role [practitioner: Kellogg]: 22 in a quota-carrying role (AE, AM).
 - Attainment counts only reps fully ramped for the whole 12-month window (start at least the ramp period before the window opens) [practitioner: Kellogg, ramped rep equivalents]; still ramping in the window and left out: R07, R09, R10, R12, R16, R21.
 - Attrition: no attrition assumed. Supply your own trailing rep attrition rate to add backfills (the pack sets no default rate). For scale: each rep who leaves costs about $447,487 of capacity this year, with a 3-month gap before the backfill starts and its ramp.
 - Target $30,000,000: covered with $93,339 to spare.
+  - The target is below the $33,852,200 these reps booked in the last 12 months: confirm it is the right target (period, scope, currency) before reading the gap.
 - Quota assigned vs target: 1.05x (sum of active reps' quotas ÷ target; under 0.8x it leads this section [pack default]).
 - Median quota-to-OTE: 4.62x. Bands by segment: 2.5-3.5x for SMB and startup reps, 4-5x otherwise [practitioner: Lemkin, about 3x SMB and 4-5x mid-market and enterprise; Bridge Group's 2026 median is 4.6x]. Outside their band: R17 4.09x (Startups), R18 4.09x (Startups), R19 4.09x (Startups), R20 4.09x (Startups), R21 4.09x (Startups), R22 4.09x (Startups).
 - Median quota $1,200,000. Reference only (Bridge Group 2026): 48% of reps reach quota; median SaaS quota $875K; average ramp 6.2 months.

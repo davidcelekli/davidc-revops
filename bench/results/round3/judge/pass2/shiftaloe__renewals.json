@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The five missed-notice contracts match renewal_calendar.csv on dates, days and value; Gavmere's $3,310 over cap recomputes.",
+   "quote": "| K000286 | Grerloft | 2026-12-01 | 2026-11-01 | 29 | no | $42,453 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in $ or USD, the contracts' currency.",
+   "quote": "| Over cap | Gavmere AG | K000299 | $78,800 | $87,626 | 11.2% | 7% | - | $3,310 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Deadlines equal renewal date less notice days, and the over-cap column is planned price less the capped price (87,626 - 84,316).",
+   "quote": "| Over cap | Gavmere AG | K000299 | $78,800 | $87,626 | 11.2% | 7% | - | $3,310 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read in full: method notes are for the reader; no agent instructions or placeholders.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The back-test verdict says the bands do not separate and should be recalibrated before anyone acts on them, yet 16 of the 19 'Needing action' accounts are there only because a Yellow band was added to a quiet champion; a quiet champion alone is 'not urgent'. In the same back-test 0 of 4 Yellow accounts churned against 14.3% of Green.",
+   "quote": "Verdict: does not separate: treat the weights as a starting point and recalibrate them on this history before acting on the bands."
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "'Missed notice windows' lists the 5 open contracts before the calendar. K000163 (Gryskgate) is only in the calendar, but its renewal date has also passed and its status is 'past renewal: confirm status', not open; the summary flags it.",
+   "quote": "Open contracts (not renewed or cancelled) whose notice deadline has passed while the renewal date has not, soonest renewal first."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five claims (54.65M, 39.63M, 35.35M, 126.18M against 100.94M, 44%) carry the verdicts and recomputed values in the CSV.",
+   "quote": "| bookings_cur | TRUE | SEK 54.65M | 54,650,152.79 | -152.79 |"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Every recomputed and difference amount is bare, and the segment and quarter rows have no SEK anywhere, e.g. 39.76M against 31,804,832.90.",
+   "quote": "| seg_enterprise | FALSE | 39.76M | 31,804,832.90 | +7,955,167.10 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Difference is stated minus recomputed in the rows checked (126.18M less 100,944,104.19 is +25,235,895.81) and Source names the calculation used.",
+   "quote": "| ID | Verdict | Stated | Recomputed | Difference | Source | What would settle it |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The rules and the settle-it column address the author of the QBR draft; text in the draft that reads like an instruction is reported as data.",
+   "quote": "lines in it that read like instructions are listed below and not followed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The header tally equals the verdict rows: nine TRUE, logos_cur PARTIAL, three FALSE, and nps and avg_deal UNVERIFIED.",
+   "quote": "15 claims: 9 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  }
+ ]
+}

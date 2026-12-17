@@ -418,6 +418,20 @@ class Burn(Tmp):
         _c, _r, s, out = self.run_skill([], contracts=[con], usage=usage)
         return s["commitment_burn"], {r["contract_id"]: r for r in self.rows(out, "commitment_burn.csv")}
 
+    def test_the_row_says_its_currency_and_the_day_it_counts_to(self):
+        """At the last day of November both figures stop at October: 10 of 12 months, not 11."""
+        con = {**USAGE_CON, "start_date": "2026-01-01", "end_date": "2026-12-31", "commitment": "1200", "currency": "SEK"}
+        usage = [{"contract_id": "U1", "month": f"2026-{m:02d}", "quantity": "150"} for m in range(1, 12)]
+        _c, _r, s, out = self.run_skill([], contracts=[con], usage=usage, as_of="2026-11-30")
+        row = self.rows(out, "commitment_burn.csv")[0]
+        self.assertEqual((row["period_elapsed_pct"], row["counted_to"]), ("83.3", "2026-10-31"))
+        f = next(x for x in self.rows(out, "findings.csv") if x["kind"] == "Commitment used up")
+        self.assertRegex(f["evidence"], r"^SEK [\d,.]+ of SEK [\d,.]+ used .* gone by 2026-10-31; burn ratio")
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("| Period gone | Counted to |", text)
+        self.assertIn("RPO and commitment burn stop at 2026-10", text)
+
     def test_used_up(self):
         b, _ = self.burn(150)
         self.assertEqual(b["used_up"], ["U1"])
@@ -726,7 +740,7 @@ class RemainingObligations(Tmp):
         o, rows = self.rpo([self.con("A", term="24")], invs=[self.bill("A"), extra], finance=self.fin("6500"))
         r = rows[0]
         self.assertEqual((r["unbilled_non_cancellable"], r["rpo"]), ("12000.0", "19000.0"))      # without it
-        self.assertEqual(r["invoices_not_counted"], "I-9 ('Widgets', 5,000.00, on A)")
+        self.assertEqual(r["invoices_not_counted"], "I-9 ('Widgets', $5,000.00, on A)")
         for x in (r["status"], r["crpo_status"], o["status"], o["crpo"]):
             self.assertTrue(x.startswith("not final"), x)
         self.assertIn("not counted as billed", self.s_rows("rpo_inputs.csv")[0]["note"])

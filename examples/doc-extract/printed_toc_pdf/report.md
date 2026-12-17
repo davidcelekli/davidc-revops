@@ -60,7 +60,7 @@ Every piece of body text is counted once: 1 under a known term, 0 to read above,
 
 ## Document map
 
-Tree from the printed table of contents on page 2 (printed page = PDF page - 2). Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the printed table of contents on page 2 (printed page = PDF page - 2).
 
 - `n0001` 1. Fees (printed p.1, PDF p.3): Product \| Quantity \| Net Price Platform subscription \| 250 \| $30,000.00 Total \| 250 \| $30,000.00
 - `n0002` 2. Term and Renewal (printed p.2, PDF p.4): The Subscription Term is twenty-four (24) months from the Effective Date.
@@ -77,9 +77,8 @@ The map may mislead here; read the pages around these sections in `reading_order
 
 - pages covered by no section: 1 (the contents pages are not counted)
 
-## Parser notes
+## Reading notes
 
-- 8 chunks (about 4 characters a token, at most 72 tokens each, no overlap); tables are chunks of their own.
 - 1 table(s) on page 3; cells are separated by " \| " in the text.
 - Body text size 10 pt; headings found by size, bold font names and numbering.
 - Printed table of contents on page 2: its lines are kept as text but give no field value or search hit; printed page = PDF page - 2.

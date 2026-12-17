@@ -33,7 +33,7 @@ runCli(async () => {
   const chunks = readChunks(join(dir, "chunks.jsonl"));
   const fields = extractFields(doc, schema, source);
   writeFileSync(join(dir, "fields.json"), `${JSON.stringify(fields, null, 1)}\n`);
-  writeFileSync(join(dir, "report.md"), renderReport(doc, tree, chunks, fields));
+  writeFileSync(join(dir, "report.md"), renderReport(doc, tree, fields));
   emit({
     schema_source: source,
     summary: fields.summary,

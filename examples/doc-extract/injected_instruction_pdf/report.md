@@ -74,13 +74,12 @@ Kept as document content. No field value was taken from them.
 
 ## Document map
 
-Tree from the detected headings. Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the detected headings.
 
 - `n0001` Renewal Amendment (p1): Amendment No. 2 to Order Form OF-2026-0142 between Contoso Cloud Inc. and Northwind Analytics Ltd.
 
-## Parser notes
+## Reading notes
 
-- 1 chunks (about 4 characters a token, at most 88 tokens each, no overlap); tables are chunks of their own.
 - Body text size 10 pt; headings found by size, bold font names and numbering.
 - 6 match(es) on instruction-like lines were ignored.
 

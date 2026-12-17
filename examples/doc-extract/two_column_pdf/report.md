@@ -64,15 +64,14 @@ Every piece of body text is counted once: 3 under a known term, 0 to read above,
 
 ## Document map
 
-Tree from the detected headings. Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the detected headings.
 
 - `n0001` Renewal Quote Summary for Fabrikam Retail GmbH (p1)
   - `n0002` Fees (p1): The annual fee for the renewal term is USD 42,000.00 payable each year in advance. Payment terms: Net 30 from the invoice date of each invo…
   - `n0003` Term (p1): The renewal term is twelve (12) months starting on the first of July 2026. Prices may increase by up to 3% at the next renewal of this subs…
 
-## Parser notes
+## Reading notes
 
-- 3 chunks (about 4 characters a token, at most 39 tokens each, no overlap); tables are chunks of their own.
 - Two columns detected on page 1: read left column, then right.
 - Body text size 10 pt; headings found by size, bold font names and numbering.
 

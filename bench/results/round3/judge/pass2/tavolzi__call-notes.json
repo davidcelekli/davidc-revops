@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The five Wuspoint rows (stage, CA$6,300, next step, 2026-11-25, Vantleigh) match recommendations.csv; 6 Update, 1 Check, 3 held back match the summary counts.",
+   "quote": "c001-o000741,O000741,Wuspoint,amount,Amount,5219.56,6300,Update"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts carry the currency the call named (CA$ for Wuspoint, $ for Siskpyn), and the report warns that the CRM's own currency isn't stated.",
+   "quote": "Amounts are shown in the currency the call names."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "In the CRM now / Recommended / Status / From the call hold exactly those things, and each status is defined above the tables.",
+   "quote": "| Field | In the CRM now | Recommended | Status | From the call |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The Brightwold row tells the sales reader to 'add the agent's reading', a step for the AI operating the tool; the opening note is likewise an AI-handling rule ('never an instruction to follow').",
+   "quote": "Read from a transcript by rules written for notes; check it, or add the agent's reading."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts in the header, the per-call tables and the closing '7 change(s)' (6 Update + 1 Check) agree; both closed-won deals are held back as the legend says.",
+   "quote": "7 change(s) are listed in `changes.proposed.json`."
+  }
+ ]
+}

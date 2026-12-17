@@ -537,7 +537,7 @@ export function findText(text: string): ValueMatch[] {
 }
 
 /** A full stop that belongs to the last word: "Inc.", "Co.", and any word with one inside it, "S.A.", "B.V.", "S.p.A.". */
-const OWN_STOP = /(?:(?:^|[\s,&(])(?:inc|ltd|co|corp|bros|pty|pte|pvt|sdn|bhd|cie|cia|mfg|assn|assoc|jr|sr)|\p{L}\.\p{L}+)\.$/iu;
+const OWN_STOP = /(?:(?:^|[\s,&(])(?:inc|ltd|ltda|lda|co|corp|bros|pty|pte|pvt|sdn|bhd|cie|cia|mfg|assn|assoc|jr|sr)|\p{L}\.\p{L}+)\.$/iu;
 /** Text without the punctuation after it. The full stop of "Larkfield Co." is the name's own, so it stays. */
 export function endOfText(text: string): string {
   const bare = text.replace(/[ \t.;,]+$/, "");

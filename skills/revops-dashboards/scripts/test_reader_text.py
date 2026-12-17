@@ -60,6 +60,8 @@ class RepBias(Base):
         self.assertTrue(w["title"].startswith("Cy calls -20%"), w["title"])
         self.assertIn("1 of 2 reps has a clear bias", w["title"])
         self.assertEqual(w["highlight"], ["Cy"])
+        self.assertIn("Ada (+38%", w["so_what"])          # the longer bar is on the chart: say why it isn't the one named
+        self.assertIn("to call it a bias", w["so_what"])
         self.assertIn("Cy", take)
         self.assertNotIn("Discount", w["so_what"])        # he calls under what closes: the fix is to add, not to discount
         self.assertIn("Cy", risk["claim"])

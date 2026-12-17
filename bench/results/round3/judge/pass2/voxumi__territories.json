@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Lead figures match the scorecard: SMB books 2,333,006,000 and 1,286,698,000 (+29%/-29%, ratio 1.81), five moves of 278,771,000, and +/-14% afterwards.",
+   "quote": "Alder Zaeltvox,SMB,23,18,23,18,2333006000,2054235000,-278771000"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Company amounts are KRW; the one USD figure is an outside survey quota marked as not converted.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coverage is pipeline over remaining quota (162,977,477/161,196,000 = 1.01x), needed 2.2x = 1/44.7%, and quota cover 725.4m/1,131.0m = 0.64x, all as described.",
+   "quote": "Ada Stuvfia,APAC-MM-01,Mid-market,Mid-market,yes,yes,100,161196000.0"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Notes tell the sales leader what to confirm or supply; no agent instruction, skill-file note or unfilled text.",
+   "quote": "Items marked **(decision for you)** need your call before anything changes."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The 2.2x rule uses the count rate and says so, only the two-rep SMB group gets balance moves, and hire counts are qualified the same way in the section and the recommendation.",
+   "quote": "the lower count rate, 44.7%, sets the multiple."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The capacity section opens by saying quotas cover only 0.64x of target and should be raised before hiring; the 18 and 69 hire lines are marked as not a plan for a five-rep team.",
+   "quote": "**Quota check: quotas cover only 0.64x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

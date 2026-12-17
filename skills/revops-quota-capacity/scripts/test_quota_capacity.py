@@ -265,6 +265,8 @@ class Quotas(Base):
         reps = [ae("A", quota=1100000), ae("B", quota=1100000), ae("C", quota=1100000)]
         s = self.go(reps, THREE_BOOKED, {"target": 2700000})
         f = next(f for f in s["findings"] if f["id"] == "QC-QUO-2")   # 3.3M / 2.4M = +37.5%
+        self.assertIn("Metric: quota above capacity = 37.5%", self.report)
+        self.assertNotIn("Top 20% of reps", self.report)                   # 1 of 3 reps is not 20%
         self.assertEqual(f["value"], 0.375)
         s = self.go(reps, THREE_BOOKED, {"target": 2700000, "planned_hires": [
             {"role": "AE", "approved": "2027-01-01", "count": 2}]})
@@ -275,6 +277,9 @@ class Quotas(Base):
         reps = THREE + [ae("New", start="2026-11-02"), ae("Ramp", start="2026-10-01", quota=500000)]
         s = self.go(reps, THREE_BOOKED)
         self.assertEqual(s["full_quota_ramping"], ["New"])
+        # the figure is the quota carried, not relief given, and it reads as money
+        self.assertIn("Metric: quota carried while ramping = $", self.report)
+        self.assertNotIn("ramp quota relief", self.report)
 
     def test_quota_to_ote_by_segment(self):
         reps = THREE + [ae("Smb3", seg="SMB", quota=600000, ote=200000), ae("Com", seg="Commercial", quota=720000,

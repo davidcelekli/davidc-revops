@@ -75,7 +75,7 @@ Window 2026-09-03 to 2026-12-01: 436 tickets; 30 without an account (6.9%). Firs
 | Standard | 10 | 22.7% | 7.8% | 52 | 12.8% | 5.2 | 48h weekdays | 22.1 | 38.3 | 100.0% of 44 |
 | Self-serve | 16 | 36.4% | 1.6% | 200 | 49.3% | 12.5 | 72h weekdays | 33.9 | 54.7 | 100.0% of 165 |
 
-Breaches: 8 in the window; 7 an hour or more past target (escalation candidates, sla_breaches.csv).
+Breaches: 8 in the window, all in sla_breaches.csv; 7 of them by 1h or more, so to be escalated. The findings list 5 of them: the top tier's that missed by 1h or more. Left out of the findings: 2 to be escalated, but not in the top tier: T-9102 (Premium, 3.0h late), T-9101 (Premium, 6.0h late); 1 not yet late enough to escalate: T-9004 (Enterprise, 0.5h late).
 
 ### AI in support
 
@@ -91,11 +91,11 @@ CSAT 81.5% satisfied (233 responses, response rate 53.7%); AI-resolved 78.6%, hu
 - **First value overdue** (high) D-3109: 82 days, no first value against 30 days (workflow) [[company] GitLab: first value within 30 days of start (override per product type)]. Evidence: deals row 10; onboarding.csv row 32.
 - **No handoff record** (high) D-3113: no record against a package for every sales-assisted won deal [[company] GitLab handoff fields, via the wiki template]. Evidence: deals row 14.
 - **SLA below goal** (high) Enterprise: 91.8% of 73 against 95.0% within 8h (weekdays) [[company] GitLab: a 95% goal on support first response]. Evidence: 6 breaches in sla_breaches.csv.
-- **SLA breach** (high) T-9001: 20.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 364 (Thorne Capital).
-- **SLA breach** (high) T-9002: 2.5h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 166 (Islay Data Co).
-- **SLA breach** (high) T-9003: 3.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 221 (Orrin Logistics).
-- **SLA breach** (high) T-9005: 3.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 416 (Gorsey Energy).
-- **SLA breach** (high) T-9006: 30.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog enterprise 8h target; GitLab escalates 1h past target]. Evidence: tickets.csv row 438 (Bexley Tools).
+- **SLA breach** (high) T-9001: 20.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 364 (Thorne Capital).
+- **SLA breach** (high) T-9002: 2.5h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 166 (Islay Data Co).
+- **SLA breach** (high) T-9003: 3.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 221 (Orrin Logistics).
+- **SLA breach** (high) T-9005: 3.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 416 (Gorsey Energy).
+- **SLA breach** (high) T-9006: 30.0h past target against 8h (weekdays); escalate 1h past [[company] PostHog's published enterprise target, 8h; escalation GitLab's rule, 1h past target]. Evidence: tickets.csv row 438 (Bexley Tools).
 - **Won without provisioning** (high) D-3101: 29 bdays past due 2026-10-20 against provisioned within 0 bdays [[operator] standard products provisioned the same day (wiki: time-to-provision)]. Evidence: deals row 2 (Granby Analytics, owner Rep A): no provisioning record.
 - **Won without provisioning** (high) D-3102: 20 bdays past due 2026-11-02 against provisioned within 0 bdays [[operator] standard products provisioned the same day (wiki: time-to-provision)]. Evidence: deals row 3 (Hexmoor Freight, owner Rep B): provisioning.csv row 2: status 'failed'.
 - **Exit without first value** (medium) D-3109: exit 2026-10-30, no first value against exit on criteria: first value reached [[company] GitLab and [operator]: exit on criteria, not a date]. Evidence: deals row 10; onboarding.csv row 32.

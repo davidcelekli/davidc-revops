@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "F01-F05 ($1,400 / CAD 10,604 / $8,635 / $12,722 / $11,740, with days past due and last chase) equal findings.csv rows F01-F05 and the ageing table.",
+   "quote": "F02,Not chased,INV0001465 (Geigrove),CAD,10604.0"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Two-currency report (CAD and USD), yet findings F20 and F21 give money with no currency anywhere in the row: F20 says '2,366.09 of 3,700.00 used' and its Amount cell is blank. Keci is a CAD contract, which the reader only learns from a later table.",
+   "quote": "2,366.09 of 3,700.00 used (63.9%) with 41.9% of the period 2026-06-01 to 2027-05-31 gone"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "'Period gone' 83.3% for 2026-01-01 to 2026-12-31 is the share gone at 31 October, but the report is as of 2026-11-30, when 91.5% (334/365) is gone. 'Consumed' also stops at October (UO001 3,322.10; usage_billing.csv has 3,781.17 at end November). Nothing says so: the data note on figures stopping at 2026-10 lists DSO, bookings, billings, revenue and RPO, not commitment burn.",
+   "quote": "3,322.10 of 2,700.00 used (123.0%) with 83.3% of the period 2026-01-01 to 2026-12-31 gone; burn ratio 1.48"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Reader-facing text only: wiki codes are source citations and the read-only line addresses the reader. No agent steps or placeholders found.",
+   "quote": "Read-only: nothing was sent, chased or changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Checked totals agree: schedule statuses add to 172 contracts, ageing buckets add to the open balances, and the small gap between DSO 'Billed' and 'Billings' (1,579 vs 1,731 for CAD 2026-09) is explained by card invoices left out of DSO.",
+   "quote": "6 invoice(s) paid by card on the day they were issued are left out of DSO (card payments settled at purchase)"
+  }
+ ]
+}

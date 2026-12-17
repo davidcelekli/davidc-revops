@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First findings check out: Brightwold on 8 recent deals with no card, competitor on 48/63 = 76% of losses and 10/39 = 26% of wins, 31/71 = 44% blank or catch-all, and O000178 \"Too expensive\" at Qualified as the one misfit.",
+   "quote": "Brightwold,12,2,10,0,yes,0.1667,0.047,0.448,0.1667,0.1667,True,False,0.25,8,0.0,4,,not tested: too few,8"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts are printed, and the report explains that KRW and USD are never added.",
+   "quote": "Several currencies (KRW, USD): win rates by value and amounts are not assessed"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Broad 39/110 = 35% and narrow 39/102 = 38% follow their definitions, stage losses sum to 63 plus 8 no-decisions, and share of lost uses the 63.",
+   "quote": "all,all,39,63,8,broad,0.3545,0.2714,0.4475,110"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Two thresholds print as raw setting text, which is untidy, but nothing instructs an agent or is left unfilled.",
+   "quote": "The CRM reason is never overwritten: interviews_compare.csv keeps both, so the truth rate can be tracked."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The trend note says changes are tested only when both quarters have 30+ losses, and all 22 rows say \"not tested\", yet each prints a p-value, including p=0.015 and p=0.021 that look significant.",
+   "quote": "| 2026-Q2 | 2026-Q3 | No decision | 33% (2 of 6) | 0% (0 of 16) | p=0.015 | small sample: not tested |"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five finding groups (2 overdue, 1 without handoff, Platinum, 5 breaches, 3 unprovisioned) match findings.csv.",
+   "quote": "| high | Won without provisioning | 3 | PO0001, PO0002, PO0003 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report has no money amounts and no currency sign appears.",
+   "quote": "| high | First value overdue | 2 | PO0020, PO0024 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The SLA shares follow their label: 85.3% of 34 Platinum tickets is 29 met and 5 missed; automation and involvement rates state their denominators.",
+   "quote": "Automation rate (resolved by AI without a person, over all 166 conversations): 0.6%."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Text is limited to inputs, thresholds and evidence rows for the reader; no agent instruction or placeholder was found.",
+   "quote": "Every finding names its metric, the threshold with its source, and the rows behind it (findings.csv)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The report counts 6 breaches an hour or more past target as escalation candidates but its findings list only 5; TK00155 (Silver, 5.0h late, marked escalate) is dropped without explanation.",
+   "quote": "Breaches: 7 in the window; 6 an hour or more past target"
+  }
+ ]
+}

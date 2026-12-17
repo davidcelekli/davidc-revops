@@ -227,7 +227,9 @@ discount. Never compute a price or a discount yourself; every amount comes from 
 - **Quote lint.** `problems` lists any placeholder left in the filled document (`[fill: ...]`,
   `TODO`, `TBD`, live `{{...}}`) and, for an order form, a missing price total, start date or
   term, payment terms or party name. `lint_warnings` flags urgency and claims nobody can check
-  ("act now", "guaranteed", "#1"); cut them or back them up. `lint_scope` says what was
+  ("act now", "guaranteed", "#1"); cut them or back them up. `before_you_send` (and the top of
+  `quote_report.md`) says when the clauses are still a starter's example terms: tell the seller before
+  anything goes out. The document itself never says so. `lint_scope` says what was
   checked: `no_essentials` means the template is not on the list (your own copy of the order
   form under a new slug needs adding), `not_run` means fix Document readiness first. The lists
   change with `--lint`; pass the same file to `price.ts` and `document.ts`
@@ -320,7 +322,9 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
   again what it can (status, problems, the years against the term, signers and their fields),
   but re-run `price.ts` after any hand edit.
 - **Template text.** The starter templates are short example terms, not legal advice. Have your
-  own lawyer write or review what you send.
+  own lawyer write or review what you send. The document carries no note about it; the warning is in
+  `before_you_send` and the quote report, until a `legal_wording` rule lists the template's hash under
+  `approved_templates`.
 - **Catalogue edits.** `catalogue_edit.ts` refuses a catalogue with a SKU listed twice or a rules
   file with a rule that does not read, rather than drop them; fix those rows by hand first. It
   also refuses to write any cell a spreadsheet would run as a formula (one starting `=`, `+`,

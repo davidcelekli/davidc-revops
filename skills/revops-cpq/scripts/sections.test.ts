@@ -58,11 +58,12 @@ test("pricing tables compute their totals and show one-time items and the net", 
   assert.deepEqual(sectionProblems(sections, { year_1: [{ description: "x", quantity: "a", unit_price: "1" }], year_9: [] }), ['pricing table "year_1", line 1: quantity "a" is not a number', 'there is no pricing table with the key "year_9"']);
 });
 
-test("templates: every starter reads, names only declared signer roles, and says it is example terms", () => {
+test("templates: every starter reads, names only declared signer roles, and says it is example terms to the seller only", () => {
   for (const name of ["order_form", "amendment", "enterprise_agreement", "dpa"]) {
     const template = loadTemplate(name);
     assert.ok(template.roles.length >= 2);
-    assert.match(compileSections(template.sections), /Example terms, not legal advice/);
+    assert.match(template.note ?? "", /Example terms, not legal advice/);
+    assert.doesNotMatch(compileSections(template.sections), /Example terms|legal advice|lawyer/);
   }
   assert.throws(() => readTemplate({ slug: "x", name: "X", roles: [{ slug: "a", name: "A" }], sections: [{ kind: "signatures", parties: [{ role: "b", label: "B" }] }] }, "t"), /does not declare/);
   assert.throws(() => readTemplate({ slug: "x", name: "X", roles: [{ slug: "a", name: "A", kind: "cc" }], sections: [{ kind: "signatures", parties: [{ role: "a", label: "A" }] }] }, "t"), /cc roles never sign/);

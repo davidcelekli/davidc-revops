@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Top five issues match fix_plan.csv and issues.csv: 8 stale deals 238,427,667; 8 duplicate accounts 92,886,408; 7 orphans 44,573,332; 2 without next step 39,642,292; 1 past date 24,026,413.",
+   "quote": "1,stale_deal,\"Managers review stale deals with each rep: re-engage, re-date or close\",8,238427667.27"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "All amounts are printed with $ ($412,571,377 open pipeline), yet no exported field in the evidence names dollars and the owner account for the $92,886,408 deal is Korean with revenue of 506,320,265,000 for 2,002 staff, which is won. Nothing warns that the currency was assumed.",
+   "quote": "| **Pipeline-weighted: open pipeline on clean deals** | **35%** | $412,571,377 open | $270,126,375 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scores are failing over checked records (1 - 180/1062 = 83%; 1 - 118/655 = 82%), and the priority order follows open amount x stage weight / effort as stated.",
+   "quote": "Each score is the share of records that pass every check in that dimension."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Guidance is to the CRM owner (review merges, mask and delete the rollback file); no agent directions, skill notes or unfilled text.",
+   "quote": "Read-only: nothing was changed in the CRM. Merges are proposals for you to review and apply."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The first recommendation is justified by \"0 duplicate groups hold open pipeline\", but the report lists group A002 (Vaernloft) with $92,886,408 open and puts that amount against duplicate accounts. As worded, the reason also argues against the action.",
+   "quote": "Why: 0 duplicate groups hold open pipeline, which splits activity and double-counts accounts."
+  }
+ ]
+}

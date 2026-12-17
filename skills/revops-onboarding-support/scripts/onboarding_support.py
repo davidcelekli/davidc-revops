@@ -1492,7 +1492,7 @@ def support(tickets, accts, acct_src, as_of, cfg, clock, notes):
                 findings.append(finding("sla_breach", "high", t["ticket_id"], "first_response_time",
                                         f"{r1(t.get('late_h'))}h past target", f"{targets[order[0]]['hours']:g}h "
                                         f"({t['clock']}); escalate {cfg['escalate_after_hours']:g}h past",
-                                        "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
+                                        target_source(cfg, t["tier"], targets[order[0]]),
                                         f"{t['_file']} row {t['_row']} ({t['account']})" +
                                         ("; an automatic reply came first and did not stop the clock"
                                          if t["auto_first"] else "")))
@@ -1539,6 +1539,32 @@ def support(tickets, accts, acct_src, as_of, cfg, clock, notes):
             "unlinked_share": share(len(unlinked), total), "due_in_window": len(due_win),
             "compliance_all": share(sum(t["sla"] == "within" for t in due_win), len(due_win)),
             "features": features, "window": [start.date().isoformat(), as_of.isoformat()]}, findings
+
+
+def target_source(cfg, tier, target):
+    """Where the target a breach is judged by comes from: the settings when they differ from this pack's example."""
+    default = next((h for k, h in DEFAULTS["support_targets"].items() if norm_key(k) == norm_key(tier)), None)
+    if target["hours"] == default and target["clock"] == cfg["support_clock"]:
+        own = f"[company] PostHog's published enterprise target, {default:g}h" if norm_key(tier) == "enterprise" else \
+            "[pack default] target"
+    else:
+        own = "target from your settings"
+    after = "escalation GitLab's rule, 1h past target" if cfg["escalate_after_hours"] == 1 else "escalation time from your settings"
+    return f"{own}; {after}"
+
+
+def breach_split(breaches, findings, late):
+    """Why the findings hold fewer breaches than this section: they take the top tier's, once late enough to escalate."""
+    listed = {f["subject"] for f in findings if f["code"] == "sla_breach"}
+    rest = [b for b in breaches if b["ticket_id"] not in listed]
+    if not rest:
+        return ""
+    show = lambda bs: ", ".join(f"{b['ticket_id']} ({b['tier']}, {b['hours_late']}h late)" for b in bs[:8]) + (  # noqa: E731
+        f" and {len(bs) - 8} more" if len(bs) > 8 else "")
+    parts = [("to be escalated, but not in the top tier", [b for b in rest if b["escalate"]]),
+             ("not yet late enough to escalate", [b for b in rest if not b["escalate"]])]
+    return (f" The findings list {len(listed)} of them: the top tier's that missed {late}. Left out of the findings: "
+            + "; ".join(f"{len(bs)} {why}: {show(bs)}" for why, bs in parts if bs) + ".")
 
 
 def ai_metrics(ts, cfg):
@@ -1742,8 +1768,9 @@ def report(as_of, inputs, prov, pstat, onb, ostat, ho, hstat, sup, findings, not
                      f"{t['tickets']} | {pct(t['ticket_share'])} | {fmt(r1(t['tickets_per_account']))} | {tgt} | "
                      f"{fmt(t['frt_median_h'])} | {fmt(t['frt_p90_h'])} | {pct(t['sla_compliance'])} of {t['due']} |")
         esc = [b for b in sup["breaches"] if b["escalate"]]
-        L += ["", f"Breaches: {len(sup['breaches'])} in the window; {len(esc)} an hour or more past target "
-              "(escalation candidates, sla_breaches.csv).", ""]
+        late = f"by {cfg['escalate_after_hours']:g}h or more"
+        L += ["", f"Breaches: {len(sup['breaches'])} in the window, all in sla_breaches.csv; {len(esc)} of them {late}, so to be escalated."
+              + breach_split(sup["breaches"], findings, late), ""]
         ai = sup["ai"]
         L += ["### AI in support", ""]
         if ai["status"] != "assessed":

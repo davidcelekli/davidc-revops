@@ -170,7 +170,8 @@ Hand back the `territories-report/` folder and a summary in chat:
    (above 40% flags a concentrated book), % vs the peer mean and the ±15% band. Per group: CV,
    max/min and the verdict.
 3. **Move list** (`moves.csv`): account, from, to, reason, potential, handover note. Roll-ups and
-   holds are listed too, plus `review` rows: off-segment companies with a suggested rep, and
+   holds are listed too, plus `review` rows: off-segment companies with a suggested rep (spread over the
+   group; a house owner's or non-seller's companies wait for the decision on that owner), and
    companies missing the segment value.
 4. **Before/after** (`before_after.csv`): each rep's book before and after.
 5. **Capacity check**: capacity vs target for quota-carrying roles, the gap, quota assigned vs
@@ -182,8 +183,9 @@ Hand back the `territories-report/` folder and a summary in chat:
    five or fewer quota reps. Ask for their trailing rep attrition; never supply a rate. Bridge Group reference numbers
    are shown as reference only. When quotas cover under 0.8x of the target the report leads with
    "set or raise quotas before hiring" and shows hire counts only as conditional on quotas staying
-   as they are; counts above 3x the current team are marked "not a plan". Lead with the quota
-   point, not the hire count.
+   as they are; counts above 3x the current team are marked "not a plan". Hires that would take the
+   team past 1.5x today's are shown as the size of the gap: first check target, quotas and ramp. Lead
+   with the quota point or that check, not the hire count.
 6. **Rules of engagement draft.**
 7. **Recommendations**: at most 3 "this week", the rest "this quarter". Each has what, why (the
    finding), expected effect as a direction or range (never an invented number), owner, effort

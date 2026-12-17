@@ -559,6 +559,21 @@
    "findings": []
   }
  ],
+ "level_conflicts": [
+  {
+   "area": "Deal desk",
+   "level": 2,
+   "level_name": "Written",
+   "observed": "a written matrix and standard exist; requests go through one channel; turnaround is roughly known.[operator: operator][unsourced]",
+   "findings": [
+    {
+     "rank": 6,
+     "finding": "Unclear discount authority",
+     "heard": "Discount comes up on the first call when buyers ask about price. Managers approve in chat."
+    }
+   ]
+  }
+ ],
  "findings": [
   {
    "rank": 1,
@@ -2414,10 +2429,33 @@
    "notes": []
   }
  ],
+ "calendar": [
+  "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR, contract value or usage revenue)."
+ ],
  "plan_30_60_90": [
   {
    "window": "Days 1-30",
    "steps": [
+    {
+     "action": "Size the findings before fixing them: beside each one, the high ones first, write what it is worth, how many customers or deals it touches, the next deadline it could hurt (a renewal, a quarter end, an audit) and the name of the one person who answers for it. Then move up any finding whose deadline comes before its place in this plan",
+     "accountable": "RevOps leader",
+     "due": "2026-12-17 (day 7)",
+     "sizes": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      13,
+      3,
+      8,
+      10,
+      11,
+      12
+     ]
+    },
     {
      "action": "Take a baseline of the signal metrics and of the metrics that prove each fix, before changing anything",
      "metrics": [
@@ -2497,7 +2535,9 @@
        "path": "references/wiki/metrics/metric-definition-coverage.md",
        "title": "Metric definition coverage"
       }
-     ]
+     ],
+     "accountable": "RevOps leader",
+     "due": "2026-12-17 (day 7)"
     },
     {
      "finding": "Stale pipeline left open",
@@ -2507,6 +2547,15 @@
      "page": "references/wiki/failure-modes/stale-pipeline.md",
      "done_when": [
       "Close-date push rate"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-01-09 (day 30)",
+     "check_on": "2027-02-08 (day 60)",
+     "measured_on": [
+      {
+       "metric": "Close-date push rate",
+       "group": "open opportunities"
+      }
      ]
     },
     {
@@ -2517,9 +2566,33 @@
      "page": "references/wiki/failure-modes/early-discounting.md",
      "done_when": [
       "Opportunity win rate"
+     ],
+     "accountable": "head of sales",
+     "due": "2027-01-09 (day 30)",
+     "check_on": "2027-02-08 (day 60)",
+     "measured_on": [
+      {
+       "metric": "Opportunity win rate",
+       "group": "opportunities closed in the period"
+      }
      ]
     }
-   ]
+   ],
+   "why_lower_first": {
+    "lower": [
+     8
+    ],
+    "high_later": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     9,
+     13
+    ],
+    "reason": "#2, #4, #5, #6, #7, #9, #13 take longer (effort M or L)"
+   }
   },
   {
    "window": "Days 31-60",
@@ -2532,6 +2605,15 @@
      "page": "references/wiki/failure-modes/seller-activity-stages.md",
      "done_when": [
       "Opportunity stage conversion"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Opportunity stage conversion",
+       "group": "opportunities that entered each stage in the same period"
+      }
      ]
     },
     {
@@ -2542,6 +2624,15 @@
      "page": "references/wiki/failure-modes/unenforced-stage-requirements.md",
      "done_when": [
       "Stage field completeness"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Stage field completeness",
+       "group": "opportunities in each stage"
+      }
      ],
      "prerequisites": [
       {
@@ -2561,6 +2652,15 @@
      "page": "references/wiki/failure-modes/forecast-without-category-rules.md",
      "done_when": [
       "Forecast accuracy"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Forecast accuracy",
+       "group": "each past period's forecast against its actual"
+      }
      ]
     },
     {
@@ -2572,6 +2672,19 @@
      "done_when": [
       "Time to provision",
       "Won without provisioning"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Time to provision",
+       "group": "won deals provisioned in the period"
+      },
+      {
+       "metric": "Won without provisioning",
+       "group": "won deals whose set-up time limit has passed"
+      }
      ]
     },
     {
@@ -2582,6 +2695,15 @@
      "page": "references/wiki/failure-modes/unclear-discount-authority.md",
      "done_when": [
       "Average discount by band"
+     ],
+     "accountable": "deal desk lead",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Average discount by band",
+       "group": "won deals in the quarter, by size band"
+      }
      ]
     },
     {
@@ -2592,6 +2714,15 @@
      "page": "references/wiki/failure-modes/booked-deal-differs-from-contract.md",
      "done_when": [
       "Booking accuracy"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Booking accuracy",
+       "group": "won deals sent for the booking check in the period"
+      }
      ],
      "prerequisites": [
       {
@@ -2609,6 +2740,15 @@
      "page": "references/wiki/failure-modes/health-score-not-validated.md",
      "done_when": [
       "Health score churn lift"
+     ],
+     "accountable": "CS operations lead",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Health score churn lift",
+       "group": "accounts with a renewal due after the snapshot date"
+      }
      ]
     },
     {
@@ -2619,6 +2759,15 @@
      "page": "references/wiki/failure-modes/renewals-worked-late.md",
      "done_when": [
       "Renewal opportunity lead time"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Renewal opportunity lead time",
+       "group": "renewal opportunities, against each contract's end date"
+      }
      ],
      "prerequisites": [
       {
@@ -2636,6 +2785,15 @@
      "page": "references/wiki/failure-modes/marketing-measured-on-lead-volume.md",
      "done_when": [
       "Sourced pipeline share"
+     ],
+     "accountable": "head of marketing",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Sourced pipeline share",
+       "group": "opportunities created in the period, renewals left out"
+      }
      ]
     },
     {
@@ -2647,9 +2805,34 @@
      "done_when": [
       "Forecast accuracy",
       "Metric definition coverage"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-02-08 (day 60)",
+     "check_on": "2027-03-10 (day 90)",
+     "measured_on": [
+      {
+       "metric": "Forecast accuracy",
+       "group": "each past period's forecast against its actual"
+      },
+      {
+       "metric": "Metric definition coverage",
+       "group": "every metric shown in the latest leadership dashboards and decks"
+      }
      ]
     }
-   ]
+   ],
+   "why_lower_first": {
+    "lower": [
+     3,
+     10,
+     11,
+     12
+    ],
+    "high_later": [
+     13
+    ],
+    "reason": "#13 takes longer (effort L)"
+   }
   },
   {
    "window": "Days 61-90",
@@ -2662,10 +2845,19 @@
      "page": "references/wiki/failure-modes/self-serve-and-sales-split.md",
      "done_when": [
       "PQA conversion to opportunity"
+     ],
+     "accountable": "RevOps leader",
+     "due": "2027-03-10 (day 90)",
+     "check_on": "2027-04-09 (day 120)",
+     "measured_on": [
+      {
+       "metric": "PQA conversion to opportunity",
+       "group": "accounts that passed the product-usage threshold in the period"
+      }
      ]
     },
     {
-     "action": "Re-score maturity with the same rubric and read the proof metrics against the day-30 baseline",
+     "action": "Re-score maturity with the same rubric and read the proof metrics against the baseline from the first week",
      "metrics": [
       {
        "path": "references/wiki/metrics/close-date-push-rate.md",
@@ -2738,6 +2930,7 @@
     "finding": "Stale pipeline left open",
     "window": "Days 1-30",
     "owner": "RevOps and sales managers.",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 1,
     "severity": "high",
@@ -2752,6 +2945,7 @@
     "finding": "Stages describe seller activity, not buyer progress",
     "window": "Days 31-60",
     "owner": "RevOps with sales leadership.",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 2,
     "severity": "high",
@@ -2766,6 +2960,7 @@
     "finding": "Stage requirements that aren't enforced",
     "window": "Days 31-60",
     "owner": "RevOps, with the CRM administrator.",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 2,
     "severity": "medium",
@@ -2780,6 +2975,7 @@
     "finding": "Forecast by gut, with no category rules",
     "window": "Days 31-60",
     "owner": "RevOps with sales leadership.",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 1,
     "severity": "high",
@@ -2794,6 +2990,7 @@
     "finding": "Manual provisioning after close",
     "window": "Days 31-60",
     "owner": "RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 1,
     "severity": "high",
@@ -2809,6 +3006,7 @@
     "finding": "Unclear discount authority",
     "window": "Days 31-60",
     "owner": "the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]",
+    "accountable": "deal desk lead",
     "shared_owner": true,
     "answers": 1,
     "severity": "high",
@@ -2823,6 +3021,7 @@
     "finding": "Booked deal differs from the contract",
     "window": "Days 31-60",
     "owner": "RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 1,
     "severity": "high",
@@ -2837,6 +3036,7 @@
     "finding": "Discounting before value is agreed",
     "window": "Days 1-30",
     "owner": "sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.",
+    "accountable": "head of sales",
     "shared_owner": true,
     "answers": 1,
     "severity": "medium",
@@ -2851,6 +3051,7 @@
     "finding": "Renewals worked late, through new-business stages",
     "window": "Days 31-60",
     "owner": "RevOps with customer success.",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 1,
     "severity": "high",
@@ -2865,6 +3066,7 @@
     "finding": "Health score never tested against churn",
     "window": "Days 31-60",
     "owner": "CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]",
+    "accountable": "CS operations lead",
     "shared_owner": true,
     "answers": 1,
     "severity": "medium",
@@ -2879,6 +3081,7 @@
     "finding": "Marketing measured on lead volume",
     "window": "Days 31-60",
     "owner": "the head of marketing and the CRO, with RevOps defining the measures.",
+    "accountable": "head of marketing",
     "shared_owner": true,
     "answers": 1,
     "severity": "medium",
@@ -2893,6 +3096,7 @@
     "finding": "RevOps run as a ticket queue",
     "window": "Days 31-60",
     "owner": "the RevOps leader (references/wiki/roles/revops-leader.md), with the executive they report to.",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 1,
     "severity": "medium",
@@ -2908,6 +3112,7 @@
     "finding": "Self-serve and sales run as separate funnels",
     "window": "Days 61-90",
     "owner": "RevOps, with product and data teams.",
+    "accountable": "RevOps leader",
     "shared_owner": true,
     "answers": 1,
     "severity": "high",

@@ -128,10 +128,6 @@
         "text": "Order Form"
       },
       {
-        "kind": "text",
-        "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
-      },
-      {
         "kind": "details",
         "title": "Customer and order",
         "columns": 2,
@@ -420,7 +416,7 @@
         "by": "Lee Park",
         "role": "General Counsel",
         "at": "2026-10-22",
-        "wording_hash": "2bde58e071112c5d298e794b7c4097bfd650917fe7ccafcf3ff3e9ce51c5cb2f",
+        "wording_hash": "a7ef1a5848131ed3b2610e4718a887ebd650917fe7ccafcf3ff3e9ce51c5cb2f",
         "terms_hash": "42c92feaf934dc79720b7ebfa025aec22a942fd04cdda4adca4c015bf430847b"
       }
     ],
@@ -493,7 +489,7 @@
     ],
     "starter": "order_form",
     "file": null,
-    "sha256": "01f2ff3240e6c72f782f1b8fa76da119c8b8ed3ac58c754e1f3cbe9f1f971c2f"
+    "sha256": "4713404fe92cdc2f3d8fd0985601132c329cce077e73f700fdf42e1d8af5ba91"
   },
   "priced": {
     "years": [
@@ -865,12 +861,12 @@
   "changes_applied": 3,
   "quote_hash": "7ce833d9d206d57714e0943019d9d11eeeb757eae75833232964e2b1acfabba8",
   "terms_hash": "42c92feaf934dc79720b7ebfa025aec22a942fd04cdda4adca4c015bf430847b",
-  "wording_hash": "2bde58e071112c5d298e794b7c4097bfd650917fe7ccafcf3ff3e9ce51c5cb2f",
+  "wording_hash": "a7ef1a5848131ed3b2610e4718a887ebd650917fe7ccafcf3ff3e9ce51c5cb2f",
   "wording": {
-    "hash": "2bde58e071112c5d298e794b7c4097bfd650917fe7ccafcf3ff3e9ce51c5cb2f",
+    "hash": "a7ef1a5848131ed3b2610e4718a887ebd650917fe7ccafcf3ff3e9ce51c5cb2f",
     "template": "order_form",
     "template_approved": true,
-    "template_hash": "a8dabf66a96e0d759ebc86403322a2df6656599928b76deb6f9080aec8c50304",
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314",
     "policy": {
       "approver": [
         "General Counsel",
@@ -1033,6 +1029,7 @@
     ]
   },
   "approvals_refused": [],
+  "before_you_send": "the clauses are the starter template's example terms, not legal advice: replace them with your own reviewed wording, or have your lawyer approve them as they are, before the customer gets this document",
   "lint_warnings": [],
   "lint_scope": "all"
 }

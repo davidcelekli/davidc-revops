@@ -36,7 +36,7 @@ Health score: each signal on 0-100, weighted usage 30 (25%), seat_utilisation 25
 
 Back-test on your history (each account's band 120 days before its outcome: a churn, or still holding ARR at the end of the movements file): 58 accounts tested, 11 churned; base rate 19.0% (11 of 58; 95% CI 10.9-30.9%), counting churns from 2025-01 to 2026-11 (a longer file gives a higher base rate). Red: 9 of 10 churned (90.0%, lift 4.75, 81.8% of all churn). Green: 2 of 48 churned (4.2%, lift 0.22, 18.2% of all churn). Missed churn (green at that snapshot, then churned): 2; false alarms (red at that snapshot, then stayed; not every account that was ever red): 1. AUC 0.92 (0.5 is a coin toss; about 0.7 or more is useful, a practitioner bar from simulated data). The usage trend alone (logins this 30 days vs the last) scores AUC 0.92: it does as well as the score, so use the simpler rule or rework the weights. Left out: 1 unavoidable churn (U-codes, acquired, closed down). Verdict: separates: red accounts churned more often than the base rate, green less, and the ranking clears the AUC bar. Champion status is current only, so the back-test leaves it out.
 
-Needing action (2): of the listed accounts, those that are red or yellow, lost a champion or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under 60); soonest renewal first. Notice window, read as the vendor: while it is open the customer can still give notice, so the save work is most urgent there; once it has passed, an auto-renewing contract renews unless its own terms say otherwise.
+Needing action (2): of the listed accounts, those that are red or yellow, lost a champion or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under 60); soonest renewal first. Notice window, read as the vendor: while it is open the customer can still give notice, so the save work is most urgent there; once it has passed, an auto-renewing contract renews unless its own terms say otherwise. Annual value adds up all the account's open contracts; Renewal is the first of them.
 
 | Account | Score | Band | Reasons | Renewal | Bucket | Notice window | Annual value |
 |---|---|---|---|---|---|---|---|
@@ -192,9 +192,9 @@ Amounts in USD.
 | 2026-Q2 | $2,390,100 | 95.6% | 94.8% | 3 of 53 (5.7%, 95% CI 1.9%-15.4%) | 4.6% | ok |
 | 2026-Q3 | $2,284,400 | 96.2% | 94.5% | 3 of 50 (6.0%, 95% CI 2.1%-16.2%) | 5.1% | ok |
 
-By start cohort (latest quarter each):
+By start cohort, the quarter in which an account's first ARR was added. These rates run from the cohort's start to the end of the quarter shown, not over one quarter like the table above. ARR at start is what the cohort held at the end of its first quarter or, for accounts already there when the file begins, at the beginning of the file.
 
-| Cohort | Quarter | Starting | NRR | GRR | Logos left | Status |
+| Cohort | Up to the end of | ARR at start | NRR since start | GRR since start | Logos lost since start | Status |
 |---|---|---|---|---|---|---|
 | before 2025-01 | 2026-Q3 | $2,467,200 | 82.7% | 74.0% | 12 of 55 | ok |
 | 2025-Q2 | 2026-Q3 | $93,000 | 112.5% | 93.9% | 0 of 2 | ok; small sample |
@@ -220,7 +220,7 @@ Renewed or ended contracts, for the record; nothing here needs a notice.
 
 ### Product adoption depth
 
-Units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract. Source: seats_used / seats_purchased in the signals file; window 30 days. Left out: 5 still onboarding (under 90 days [pack default] or marked so), 0 test or sandbox rows.
+Units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract. Source: seats_used / seats_purchased in the signals file; it doesn't state a window, so each figure is taken as covering 30 days. Left out: 5 still onboarding (under 90 days [pack default] or marked so), 0 test or sandbox rows.
 
 | Unit | Accounts | Bought | In active use | Depth | Median account |
 |---|---|---|---|---|---|

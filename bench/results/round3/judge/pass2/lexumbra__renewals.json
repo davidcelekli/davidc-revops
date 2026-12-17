@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The missed window, two notices due, two accounts at risk and the over-cap quote match the CSVs and JSON.",
+   "quote": "| K000039 | Brandhub | 2027-02-01 | 2026-11-18 | 12 | yes |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Each amount carries its contract's currency (INR, GBP or USD), or a Currency column states it.",
+   "quote": "| T-90 | GBP | 1 | 106,464 | 3,194 | 0 (0) |"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Cohort rows headed 'Quarter 2026-Q3' show each cohort's original ARR as 'Starting' and cumulative NRR and GRR, although the definition is per period. Cohort 2025-Q3 shows INR 6,444,669, but held 7,658,955 entering that quarter. The quarterly table above uses the same headings for one-quarter rates.",
+   "quote": "| 2025-Q3 | 2026-Q3 | INR 6,444,669 | -0.0% | 0.0% | 3 of 3 | ok; small sample |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Adoption depth states 'window 30 days' as fact, then its limits say the file does not say over how many days a seat counts as used.",
+   "quote": "the signals file doesn't say over how many days a seat counts as used"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "Missed notice windows is the first section, ahead of the renewal calendar, and lists the one open contract past its deadline (K000039).",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

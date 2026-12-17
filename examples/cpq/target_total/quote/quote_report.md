@@ -2,6 +2,8 @@
 
 Status: **ready**. Template order\_form, USD, 12 months from 2027-01-01.
 
+**Before you send it:** the clauses are the starter template's example terms, not legal advice: replace them with your own reviewed wording, or have your lawyer approve them as they are, before the customer gets this document.
+
 ## Totals
 
 | Measure | Amount |
@@ -77,7 +79,7 @@ The wording is the approved template's (order\_form), with nothing added. It nee
 | signatory provider, title | VP Sales |
 | signatory provider, email | sam.okafor@example.org |
 
-Wording hash: `ae43df3471ca74147d25c1340141c78ec72d5aa1098ee3018b7c64a2ef0d905c`. A legal approval is year all, sku legal\_wording, discount_percent 0, with this `wording_hash` and the approver's title as `role`. Any change to the wording changes the hash. The commercial terms have their own: `quote_hash`, or `terms_hash` (`90d1095e532836efd81df9a6da6f19595a601e9486a9acf1d9fb52b2c56e64b1`), which a new contact, address, tax id or PO number does not change.
+Wording hash: `2b865e0e56a4984b164ed914089aa483c72d5aa1098ee3018b7c64a2ef0d905c`. A legal approval is year all, sku legal\_wording, discount_percent 0, with this `wording_hash` and the approver's title as `role`. Any change to the wording changes the hash. The commercial terms have their own: `quote_hash`, or `terms_hash` (`90d1095e532836efd81df9a6da6f19595a601e9486a9acf1d9fb52b2c56e64b1`), which a new contact, address, tax id or PO number does not change.
 
 ## Warnings
 

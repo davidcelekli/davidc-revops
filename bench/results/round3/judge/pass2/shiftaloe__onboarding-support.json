@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "PO0020 at 53 days, PO0024 and the Platinum SLA findings match findings.csv.",
+   "quote": "PO0020: 53 days, no first value against 30 days (seat)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amounts and no currency sign appear in the report, so none conflicts with the data's.",
+   "quote": "Complete packages: 59 of 63 sales-assisted won deals (93.7%)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "59 of 63 is 93.7% and 140 of 147 is 95.2%, as labelled.",
+   "quote": "First-response compliance over all tiers 95.2% of 147 due (goal 95.0%)."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "File and row references are evidence pointers; no agent instructions found.",
+   "quote": "automatic acknowledgements do not stop the clock."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The report promises each threshold with its source, but the 4h Platinum threshold is sourced to an 8h target. TK00157, answered at 7.5h, is a high-severity breach at 4h and within the cited 8h.",
+   "quote": "TK00157: 3.5h past target against 4h (calendar); escalate 1h past [[company] PostHog enterprise 8h target"
+  }
+ ]
+}

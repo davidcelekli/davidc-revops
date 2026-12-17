@@ -20,7 +20,7 @@ Score from the health matrix, fitted to your profile (see the Health matrix sect
 
 Calibration of the health matrix (120 days ahead, against churn, or a month's contraction of 20% or more of the account's ARR): the score with the start weights has AUC 0.98 (predicts), and with the recommended weights now in use AUC 1.00 (in-sample: it flatters them). Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. api_keys_active alone (AUC 1.00) does as well as the whole score (AUC 0.98): the simpler rule is the better tool. The pack's back-test of the built-in signals alone: tested: does not separate.
 
-Needing action (3): of the listed accounts, those that are red or yellow, lost a champion or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under 60); soonest renewal first. Notice window, read as the vendor: while it is open the customer can still give notice, so the save work is most urgent there; once it has passed, an auto-renewing contract renews unless its own terms say otherwise.
+Needing action (3): of the listed accounts, those that are red or yellow, lost a champion or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under 60); soonest renewal first. Notice window, read as the vendor: while it is open the customer can still give notice, so the save work is most urgent there; once it has passed, an auto-renewing contract renews unless its own terms say otherwise. Annual value adds up all the account's open contracts; Renewal is the first of them.
 
 | Account | Score | Band | Reasons | Renewal | Bucket | Notice window | Annual value |
 |---|---|---|---|---|---|---|---|
@@ -138,9 +138,9 @@ Amounts in USD.
 | 2026-Q2 | $595,000 | 83.4% | 83.4% | 6 of 40 (15.0%, 95% CI 7.1%-29.1%) | 16.6% | ok |
 | 2026-Q3 | $496,000 | 83.5% | 83.5% | 6 of 34 (17.6%, 95% CI 8.3%-33.5%) | 16.5% | ok |
 
-By start cohort (latest quarter each):
+By start cohort, the quarter in which an account's first ARR was added. These rates run from the cohort's start to the end of the quarter shown, not over one quarter like the table above. ARR at start is what the cohort held at the end of its first quarter or, for accounts already there when the file begins, at the beginning of the file.
 
-| Cohort | Quarter | Starting | NRR | GRR | Logos left | Status |
+| Cohort | Up to the end of | ARR at start | NRR since start | GRR since start | Logos lost since start | Status |
 |---|---|---|---|---|---|---|
 | before 2025-06 | 2026-Q3 | $595,000 | 69.6% | 69.6% | 12 of 40 | ok |
 
@@ -207,7 +207,7 @@ Expansion ownership (5 open expansion opportunities; no written rule given, so o
 
 ### Product adoption depth
 
-Units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract. Source: seats_used / seats_purchased in the signals file; window 30 days. Left out: 0 still onboarding (under 90 days [pack default] or marked so), 0 test or sandbox rows.
+Units in active use in the window / units bought, per account and unit (wiki working definition): licences with a qualifying action / licensed seats, products above a minimum use / products on the contract. Source: seats_used / seats_purchased in the signals file; it doesn't state a window, so each figure is taken as covering 30 days. Left out: 0 still onboarding (under 90 days [pack default] or marked so), 0 test or sandbox rows.
 
 | Unit | Accounts | Bought | In active use | Depth | Median account |
 |---|---|---|---|---|---|

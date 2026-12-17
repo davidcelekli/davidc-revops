@@ -49,6 +49,16 @@ class RequiredCoverage(unittest.TestCase):
                           row["won_before_snapshot"]), (200, 400, 100, 50))
         self.assertIn("Won, created later", report)
 
+    def test_the_other_bar_is_called_lower_only_when_it_is(self):
+        _, report = self.case()
+        self.assertRegex(report, r"would give 1\.[23]x: a lower bar")
+        with tempfile.TemporaryDirectory() as tmp:       # only A wins, from the week-3 pipeline: both ways give 5.0x
+            rc, _, report, out = run_case(tmp, [dict(d, amount=200) if d["opportunity_id"] == "A" else d for d in self.DEALS
+                                                if d["opportunity_id"] in "ABO"], extra={"--snapshots": self.SNAPS[:2]})
+        self.assertEqual(rc, 0, out)
+        self.assertIn("would give 5.0x: the same", report)
+        self.assertNotIn("a lower bar", report)
+
     def test_the_old_figure_keeps_its_own_name(self):
         s, _ = self.case()
         cov = s["coverage"]

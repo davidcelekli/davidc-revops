@@ -80,4 +80,4 @@ These are the pack's own choices; no source sets them:
   (`order_form`), and the claim phrases.
 
 The starter templates are the pack's own example wording, written for it. They are short,
-marked "example terms, not legal advice", and not usable as contracts.
+labelled "example terms, not legal advice" in each template's `note` and in the warnings a seller gets, and not usable as contracts.

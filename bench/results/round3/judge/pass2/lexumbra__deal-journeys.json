@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "4 stalled deals (3 past P75, 1 silent) and 286 less 65 being 221 left out match the JSON and CSVs.",
+   "quote": "- 4 open deals look stalled: 3 past the won-deal P75 in their stage, 1 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money, so no wrong or missing currency appears.",
+   "quote": "65 deals: 25 won, 32 lost, 8 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings describe the counts, medians and day figures they hold.",
+   "quote": "Medians, with n."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found.",
+   "quote": "Check it: a wrong order changes every stage number."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Deal counts, the window and the small-sample notes agree.",
+   "quote": "221 closed outside it are left out."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "All 286 day counts in timeline_deals.csv equal that deal's own open-to-close span, and each drawn line names its deal.",
+   "quote": "Each deal measured on its own, from its opening to its close"
+  }
+ ]
+}

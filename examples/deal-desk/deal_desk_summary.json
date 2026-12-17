@@ -119,6 +119,7 @@
       "deals": "no day/month dates (ISO or month names), nothing to decide",
       "invoices": "no day/month dates (ISO or month names), nothing to decide"
     },
+    "no_currency_stated": true,
     "one_time_products": [],
     "assumed_recurring": [],
     "discount_as_fraction": false,
@@ -471,7 +472,7 @@
     {
       "when": "this week",
       "what": "Finance to review the reconciliation exceptions, largest first",
-      "why": "$468,270 of possible leakage across 9 exceptions",
+      "why": "468,270 of possible leakage across 9 exceptions",
       "measure": "amount confirmed and invoiced; exceptions closed",
       "owner": "finance",
       "effort": "M",

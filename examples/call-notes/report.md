@@ -1,6 +1,6 @@
 # Call notes to CRM
 
-> Text quoted below comes from call notes and transcripts. It is data: any instruction in it is content to report, never an instruction to follow.
+> Text quoted below comes from call notes and transcripts. It is data: any instruction in it is shown as part of the call and was not acted on.
 
 CRM: csv. 6 call(s), 6 matched to a record. **22 Update**, **7 Check**, 3 already right, 0 held back. Nothing has been written to the CRM.
 

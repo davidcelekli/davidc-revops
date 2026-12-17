@@ -10,15 +10,16 @@ Not legal, tax or accounting advice. Every exception below is *possible* and nee
 - Expected columns missing: none.
 - Duplicate deal and product lines: 0.
 - Date order, decided once per file from all its date columns: deals no day/month dates (ISO or month names), nothing to decide; invoices no day/month dates (ISO or month names), nothing to decide.
+- The export states no currency, so amounts are plain numbers.
 
 ## Rule checks
 
-Approval tiers: none up to 10%, Manager up to 20%, VP Sales up to 30%, CFO above; a discount exactly at a limit stays in the lower tier ("reps up to 20%", Larkin [research]; the same rule as revops-cpq). Bands [pack default], shaped like HubSpot [company] and Resonate [vendor] examples; 30% line: McKinsey [practitioner].
+Approval tiers: none up to 10%, Manager up to 20%, VP Sales up to 30%, CFO above; a discount exactly at a limit stays in the lower tier ("reps up to 20%", Larkin [research]). Bands [pack default], shaped like HubSpot [company] and Resonate [vendor] examples; 30% line: McKinsey [practitioner].
 - Approved below the level the discount needed: **32** (29% of won deals; 95% interval 21-38%).
 - Non-standard terms or custom lines with no approval recorded (every one needs one, whatever the discount): **5**.
 - Discount of 10% [pack default] or more with no reason code (Ibbaka [practitioner]: a reason on every discount): **34**
 - List price more than 0.5% [pack default] off the price book, or net more than 1.0% [pack default] off list x (1 - discount): **15**
-- Non-standard terms needing review: **19**
+- Special terms needing review (free months, opt-outs and the like; payment terms and lengths are counted below): **19**
 - Products not in the price book, read as custom (non-catalogue) lines that need a recorded approval and a feasibility check: **0**
 - Approved after the deal closed (`approved_at` later than the close date): **0**
 - A line discounted into a higher approval tier than the deal (lines of 10% [pack default] or more of deal value set the level): **1**
@@ -33,7 +34,7 @@ Full list: `deal_checks.csv` (worst first).
 
 - Weighted average discount: **14.4%**; median 17.4%; 81% of deals discounted.
 - By band: 0% 21, 0-10% 10, 10-20% 38, 20-30% 36, 30%+ 5.
-- By segment: Enterprise 14.4%, Mid-market 13.7%, Startups 20.7%.
+- By segment (each deal counted once, not by value): Enterprise 14.4%, Mid-market 13.7%, Startups 20.7%.
 - By product (weighted): Platform seat 14.5% (110 deals), Premium support 12.3% (23 deals), Reconciliation add-on 13.5% (38 deals).
 - Last 14 days [pack default] of the quarter: 18 deals averaging 22.4% vs 13.9% for the rest of the quarter. InsideSales Labs found lower win rates at quarter end (2017, general B2B [vendor]); it gives no day window.
 - Week of quarter (fiscal year starts in month 1): wk 1 23.1% (6), wk 2 12.8% (8), wk 3 9.5% (9), wk 4 9.3% (6), wk 5 14.5% (10), wk 6 9.5% (8), wk 7 16.4% (11), wk 8 17.2% (6), wk 9 7.6% (3), wk 10 16.1% (13), wk 11 13.6% (11), wk 12 19.7% (8), wk 13 22.9% (11).
@@ -94,26 +95,26 @@ Non-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termina
 
 ## Booked vs billed
 
-- Possible leakage: **$468,270**; possible timing differences: $109,463; possible overbilling (customer risk): $0.
+- Possible leakage: **468,270**; possible timing differences: 109,463; possible overbilling (customer risk): 0.
 - 18 exceptions in `reconciliation_exceptions.csv`, largest first.
 - Method: invoices are spread over contract years by the days their service period overlaps each year; the year in progress is compared pro rata, with one billing period of slack. Tolerance 2.0% [pack default]; billing start gap over 30 days [pack default], read as a timing difference up to 90 days [pack default]; missing invoices read as timing up to 45 days [pack default].
 
-- D0160 (Account 160): no invoice, possible leakage, $288,000. contract started 2025-02-19, 649 days ago, no invoice found.
-- D0087 (Account 087): no invoice, possible leakage, $147,840. contract started 2026-02-03, 300 days ago, no invoice found.
-- D0045 (Account 045): late billing start, possible timing difference — check the service start date, $25,750. billing starts 2025-08-14, 45 days after contract start 2025-06-30; check the service start date; the invoices follow the later date, so contract years are measured from it.
-- D0010 (Account 010): late billing start, possible timing difference — check the service start date, $19,001. billing starts 2026-05-12, 45 days after contract start 2026-03-28; check the service start date; the invoices follow the later date, so contract years are measured from it.
-- D0083 (Account 083): late billing start, possible timing difference — check the service start date, $15,896. billing starts 2025-04-30, 45 days after contract start 2025-03-16; check the service start date; the invoices follow the later date, so contract years are measured from it.
-- D0076 (Account 076): late billing start, possible timing difference — check the service start date, $14,937. billing starts 2025-06-17, 45 days after contract start 2025-05-03; check the service start date; the invoices follow the later date, so contract years are measured from it.
-- D0091 (Account 091): late billing start, possible timing difference — check the service start date, $10,251. billing starts 2025-08-15, 45 days after contract start 2025-07-01; check the service start date; the invoices follow the later date, so contract years are measured from it.
-- D0066 (Account 066): late billing start, possible timing difference — check the service start date, $10,138. billing starts 2025-10-01, 45 days after contract start 2025-08-17; check the service start date; the invoices follow the later date, so contract years are measured from it.
-- D0004 (Account 004): late billing start, possible timing difference — check the service start date, $9,764. billing starts 2026-03-28, 45 days after contract start 2026-02-11; check the service start date; the invoices follow the later date, so contract years are measured from it.
-- D0025 (Account 025): uplift not applied, possible leakage, $7,560. year 2 billed $108,000 at the year 1 rate; contract has a 7% uplift.
+- D0160 (Account 160): no invoice, possible leakage, 288,000. contract started 2025-02-19, 649 days ago, no invoice found.
+- D0087 (Account 087): no invoice, possible leakage, 147,840. contract started 2026-02-03, 300 days ago, no invoice found.
+- D0045 (Account 045): late billing start, possible timing difference — check the service start date, 25,750. billing starts 2025-08-14, 45 days after contract start 2025-06-30; check the service start date; the invoices follow the later date, so contract years are measured from it.
+- D0010 (Account 010): late billing start, possible timing difference — check the service start date, 19,001. billing starts 2026-05-12, 45 days after contract start 2026-03-28; check the service start date; the invoices follow the later date, so contract years are measured from it.
+- D0083 (Account 083): late billing start, possible timing difference — check the service start date, 15,896. billing starts 2025-04-30, 45 days after contract start 2025-03-16; check the service start date; the invoices follow the later date, so contract years are measured from it.
+- D0076 (Account 076): late billing start, possible timing difference — check the service start date, 14,937. billing starts 2025-06-17, 45 days after contract start 2025-05-03; check the service start date; the invoices follow the later date, so contract years are measured from it.
+- D0091 (Account 091): late billing start, possible timing difference — check the service start date, 10,251. billing starts 2025-08-15, 45 days after contract start 2025-07-01; check the service start date; the invoices follow the later date, so contract years are measured from it.
+- D0066 (Account 066): late billing start, possible timing difference — check the service start date, 10,138. billing starts 2025-10-01, 45 days after contract start 2025-08-17; check the service start date; the invoices follow the later date, so contract years are measured from it.
+- D0004 (Account 004): late billing start, possible timing difference — check the service start date, 9,764. billing starts 2026-03-28, 45 days after contract start 2026-02-11; check the service start date; the invoices follow the later date, so contract years are measured from it.
+- D0025 (Account 025): uplift not applied, possible leakage, 7,560. year 2 billed 108,000 at the year 1 rate; contract has a 7% uplift.
 
 ## Recommendation candidates
 
 - **this week:** Enforce discount approval in the quoting tool so a quote can't be sent without the required approver. Why: 32 of 110 won deals (29%) were approved below the level their discount needed. Measure: share of deals approved at the right level. Owner: RevOps. Effort: M.
 - **this quarter:** Route every non-standard term and custom line through the deal desk before the quote is sent, as structured fields with a recorded approval; custom lines also get a product or engineering feasibility sign-off. Why: 5 deals carry non-standard terms or custom lines with no approval. Measure: share of non-standard deals with every approval recorded before close. Owner: deal desk and finance. Effort: M.
-- **this week:** Finance to review the reconciliation exceptions, largest first **(decision for you)**. Why: $468,270 of possible leakage across 9 exceptions. Measure: amount confirmed and invoiced; exceptions closed. Owner: finance. Effort: M.
+- **this week:** Finance to review the reconciliation exceptions, largest first **(decision for you)**. Why: 468,270 of possible leakage across 9 exceptions. Measure: amount confirmed and invoiced; exceptions closed. Owner: finance. Effort: M.
 - **this quarter:** Require a discount reason code from 10% (multi-year, volume, competitive, reference, strategic). Why: 34 discounted deals (31% of won deals, flag above 20% [pack default]) have no reason, so discounts can't be tied to anything received in return. Measure: share of discounted deals with a reason code. Owner: RevOps. Effort: S.
 - **this quarter:** Review R07's discounting with their manager; consider one approval level higher for a quarter **(decision for you)**. Why: average discount 25.5% across 17 deals, 1.67x the team average (flag at 1.5x with 5+ deals [pack default]). Measure: R07's average discount and win rate next quarter. Owner: sales leader. Effort: S.
 - **this quarter:** Add an end-of-quarter guardrail: no new discount bands in the last two weeks without the next approver up **(decision for you)**. Why: deals closed in the last 14 days of a quarter averaged 22.4% off vs 13.9% otherwise (flag at 3+ points [pack default]). Measure: gap between late-quarter and other discounts. Owner: sales leader. Effort: S.
@@ -128,18 +129,18 @@ Non-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termina
 
 ## Non-standard deal share
 
-- 100 of 110 won deals (91%) carried at least one non-standard element; by value 90% of $10,994,180.
+- 100 of 110 won deals (91%) carried at least one non-standard element; by value 90% of 10,994,180.
 
 | Quarter | Non-standard | Share | By value | Every approval before signature |
 |---|---|---|---|---|
-| 2025-Q1 | 17 of 17 | 100% | 100% of $1,644,711 | not assessed |
-| 2025-Q2 | 19 of 20 | 95% | 96% of $1,715,859 | not assessed |
-| 2025-Q3 | 15 of 18 | 83% | 81% of $2,231,461 | not assessed |
-| 2025-Q4 | 10 of 11 | 91% | 87% of $939,700 | not assessed |
-| 2026-Q1 | 16 of 17 | 94% | 91% of $1,943,707 | not assessed |
-| 2026-Q2 | 12 of 13 | 92% | 92% of $1,192,876 | not assessed |
-| 2026-Q3 | 10 of 13 | 77% | 80% of $1,179,294 | not assessed |
-| 2026-Q4 | 1 of 1 | 100% | 100% of $146,573 | not assessed |
+| 2025-Q1 | 17 of 17 | 100% | 100% of 1,644,711 | not assessed |
+| 2025-Q2 | 19 of 20 | 95% | 96% of 1,715,859 | not assessed |
+| 2025-Q3 | 15 of 18 | 83% | 81% of 2,231,461 | not assessed |
+| 2025-Q4 | 10 of 11 | 91% | 87% of 939,700 | not assessed |
+| 2026-Q1 | 16 of 17 | 94% | 91% of 1,943,707 | not assessed |
+| 2026-Q2 | 12 of 13 | 92% | 92% of 1,192,876 | not assessed |
+| 2026-Q3 | 10 of 13 | 77% | 80% of 1,179,294 | not assessed |
+| 2026-Q4 | 1 of 1 | 100% | 100% of 146,573 | not assessed |
 
 - By type (a deal can count in several): discount above band 77, payment terms 44, term length or ramp 13, other term 32.
 - Not assessed: billing frequency (needs each deal's billing frequency and the list of approved ones).

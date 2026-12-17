@@ -314,9 +314,11 @@ class Quality(Run):
         self.assertIn("no line is set for amounts in SEK", q["detail_note"])
         self.assertIn("a US figure, not converted", self.report)
         self.run_wl(big, config={"detail_required_above": 20000})       # set by the company: used
+        self.assertIn("Losses above SEK 20,000 without written detail", self.report)
         self.assertIn("WL-LRQ-5", self.ids)
         self.run_wl([{**d, "currency": "USD"} for d in big])
         self.assertEqual(self.s["loss_reason_quality"]["detail_line"], 25000)
+        self.assertIn("Losses above $25,000 without written detail", self.report)   # the amount names its currency
         self.assertIn("WL-LRQ-5", self.ids)
 
     def test_stage_fit(self):
@@ -433,6 +435,11 @@ class Trend(Run):
         self.assertNotIn("WL-TRD-1", self.ids)
         self.assertTrue(all(s["status"] == "small sample: not tested" for s in self.s["reason_shifts"]
                             if s["from"] == "2026-Q2"))
+        # a row that was not tested shows no p-value, in the summary or in the report
+        self.assertTrue(all(s["p"] is None for s in self.s["reason_shifts"] if s["status"].endswith("not tested")))
+        rows = [x for x in self.report.splitlines() if "not tested |" in x]
+        self.assertTrue(rows)
+        self.assertFalse([x for x in rows if "p=" in x or "p<" in x])
 
 
 class Battlecards(Run):

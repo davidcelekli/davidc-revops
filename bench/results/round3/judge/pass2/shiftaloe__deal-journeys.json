@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "9 stalled deals is 7 plus 2 as in the CSV, and the 52% and 79% touchpoint win rates match.",
+   "quote": "9 open deals look stalled: 7 past the won-deal P75 in their stage, 2 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amounts and no currency sign appear in the report, so none conflicts with the data's.",
+   "quote": "9 open deals look stalled"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Duration and win-rate columns recompute from the deal rows as labelled.",
+   "quote": "O000023 (New business): opened 2022-02-18, closed won 2022-03-14 after 24 days."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read in full: no agent instructions or placeholders.",
+   "quote": "Read it by type before acting."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The explanation says expansion deals 'have fewer contacts and win more often'. The report's own by-type table gives expansion 16 won of 33 (48%), the same as all other types together (93 of 195, 48%) and below renewals (61%). In the 30-day window it explains, expansion averages more contacts engaged (1.82) than new business (1.69) or renewal (1.43).",
+   "quote": "for example expansion deals have fewer contacts and win more often"
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Each example cycle names one deal ID with its own open and close dates; 2022-02-18 to 2022-03-14 is 24 days.",
+   "quote": "O000023 (New business): opened 2022-02-18, closed won 2022-03-14 after 24 days."
+  }
+ ]
+}

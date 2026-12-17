@@ -216,7 +216,8 @@ With `exclude_house_owners` true (the default), flagged owners are left out of t
 CV, verdict, fair share, the off-segment suggested rep and balance moves (as donor and recipient).
 Their own `potential_vs_peer_mean` and `in_band` are read against the other reps' mean, so a
 catch-all book shows how far it sits from a real rep's book. Roll-ups and off-segment `review`
-rows still apply to their companies. Ordinary reps keep the same `in_band` rule; only the mean they
+rows still apply to their companies, but those rows wait for the decision on that owner: they are not in
+the off-segment recommendation. Ordinary reps keep the same `in_band` rule; only the mean they
 are compared with no longer includes the house book. Set `exclude_house_owners` to false to
 balance flagged owners like any rep (they stay flagged).
 
@@ -359,6 +360,11 @@ capacity-coverage page. Set it to 0 to read the lines as start dates.
   (`exceeds_team_multiple` on that line, `capacity.max_plausible_hires`) and marked "not a plan":
   no team absorbs that many hires in a year. Such counts stay in `capacity.hires` for the
   arithmetic but are never put forward as a recommendation.
+- Two or more hires that take the team past `hire_team_multiple` (1.5, [pack default]) × today's active
+  team (`shows_gap_only` and `team_after` on that line) are shown as the size of the gap, not as a hiring
+  recommendation. The first step becomes: check the target, the quotas, the ramp and the attainment; the gap that
+  is left is then the hiring plan, or the target comes down (wiki capacity-coverage).
+- A target below what the same reps booked in the last 12 months is named, so it can be confirmed first.
 
 Bridge Group's 48% of reps at quota is shown as a reference, never used as a default.
 
@@ -428,11 +434,12 @@ needed    = 1 ÷ the team's win rate on deals closed in the last 12 months
 | Specialise within a group | a secondary dimension was found (section 3) |
 | Named tier | top 5% hold 25%+ of potential |
 | Hire | capacity gap above zero and quotas cover at least `quota_cover_min` of target (hiring lines include backfills; options above `max_hire_multiple` × the team are not proposed) |
+| Check target, quotas and ramp first (decision) | as Hire, but the hires would take the team past `hire_team_multiple` × today's |
 | Set or raise quotas first | capacity gap above zero and quotas cover under `quota_cover_min` of target |
 | Confirm a house owner (decision) | an owner flagged as a likely house or catch-all owner (section 4) |
 | Plan backfills | attrition input above 0 and the target is covered |
 | Named-account owner or co-owner | a book where one company holds more than 40% of its potential |
-| Off-segment clean-up | any company listed in `moves.csv` as an off-segment `review` row with a suggested rep |
+| Off-segment clean-up | any company listed in `moves.csv` as an off-segment `review` row with a suggested rep. Left out: companies of a house owner or non-seller (they wait for that decision). Locked companies are counted apart and stay until the lock ends |
 | Infer company type / use case | coverage under 80% |
 | Pipeline generation | coverage assessed (section 6b) and active reps below the multiple their own win rate needs |
 | Stay on round robin (decision) | `round_robin_max_reps` or fewer quota-carrying reps |
@@ -451,7 +458,7 @@ At most 3 are "this week"; the rest move to "this quarter" [pack rule from the s
 `ramp_months`, `ramp_months_by_role`, `quota_roles`, `hire_lead_months`, `backfill_lead_months`, `idle_days`,
 `round_robin_max_reps`, `pricing_model`, `expected_attainment`, `target`, `rep_attrition_pct`, `concentration_share`,
 `quota_ote_range`, `quota_ote_range_smb`, `small_sample`, `currency` (ISO code; `--currency` wins), `quota_cover_min`,
-`max_hire_multiple`, `exclude_house_owners`, `date_order`.
+`max_hire_multiple`, `hire_team_multiple`, `exclude_house_owners`, `date_order`.
 
 ## CSV formula safety
 

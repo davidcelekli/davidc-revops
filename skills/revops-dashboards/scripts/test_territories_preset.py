@@ -138,6 +138,16 @@ class CapacityTile(TerritoriesBase):
         spec, _ = self.build(self.copy(os.path.join(EXAMPLES, FOLDERS["territories"]), with_gap))
         self.assertEqual(self.tile(spec)["detail"], "1 hire(s) close the gap")
 
+    def test_hires_that_would_remake_the_team_read_as_the_gap(self):
+        def edit(s):
+            with_gap(s)
+            s["capacity"]["hires"][0].update(hires_needed=27, shows_gap_only=True)
+            s["capacity"]["reps_active"] = 20
+        spec, _ = self.build(self.copy(os.path.join(EXAMPLES, FOLDERS["territories"]), edit))
+        d = self.tile(spec)["detail"]
+        self.assertIn("27 hires for a team of 20", d)
+        self.assertIn("check the target, quotas and ramp first", d)
+
     def test_older_output_without_the_new_fields_keeps_the_hire_count(self):
         def edit(s):
             with_gap(s)

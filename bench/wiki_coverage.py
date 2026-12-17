@@ -20,6 +20,7 @@ Writes <out>/WIKI.md and wiki.json (default bench/reports/wiki). Exit 0 when no 
 import argparse
 import importlib
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -133,7 +134,7 @@ def markdown(rows, short, companies, grades, keys):
     table = Counter((folder(r["page"]), r["status"]) for r in rows)
     kinds = sorted({k for k, _ in table}, key=lambda k: (-table[k, "tested"], -table[k, "audit_interview"], k))
     out = ["# What the bench tests of the RevOps wiki", "",
-           f"Counted from the answer keys of {companies} companies in {' and '.join(f'`{k}`' for k in keys)}. " + (f"{len(short)} short." if short else "No page is short."), "",
+           f"Counted from the answer keys of {companies} companies in {' and '.join(f'`{os.path.relpath(k, os.path.dirname(BENCH))}`' for k in keys)}. " + (f"{len(short)} short." if short else "No page is short."), "",
            "| Pages | " + " | ".join(LABEL[s] for s in STATUSES) + " |", "|---|---:|---:|---:|"]
     out += [f"| {k} | " + " | ".join(str(table[k, s]) for s in STATUSES) + " |" for k in kinds]
     out += ["| **all** | " + " | ".join(f"**{sum(r['status'] == s for r in rows)}**" for s in STATUSES) + " |", ""]

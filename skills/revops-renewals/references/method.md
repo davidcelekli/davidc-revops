@@ -260,7 +260,11 @@ count as current):
   Green or unscored accounts whose only signal is a quiet champion or sponsor. Which accounts are
   listed is unchanged (Red, or a champion flag); a Yellow account with no champion flag is not listed. A departed champion is
   action even on a Green account (a green score with a champion gone is the case the skill warns
-  about). Action rows come first. JSON: `at_risk` (all, as before), `at_risk_action`, `watch_list`.
+  about). When the back-test verdict is "does not separate" and no fitted matrix is used, a band alone puts no
+  account in `action` (the report tells the reader not to act on the bands yet): a champion who left or two kinds of
+  signal still do, and there each single signal under `health_red` counts as its own kind (low usage and late payment are two). Action rows come first.
+  `annual_value` adds up all the account's open contracts; when only part of it renews on `renewal_date`, the report
+  shows that part too (JSON `renewing_then`). JSON: `at_risk` (all, as before), `at_risk_action`, `watch_list`.
 
 ## Champion and sponsor flags
 
@@ -579,7 +583,8 @@ matched to that contract, else by account):
   month are "before <month>"; unknown openings are "start not found" (listed, not dropped). A cohort's
   base is its ARR at the end of its start quarter (or the start of the file); later rows add up
   expansion, contraction and churn from that base. New ARR from an account already in the cohort
-  counts as expansion.
+  counts as expansion. So a cohort row is cumulative: its rates run from that base to the end of the quarter shown
+  ("since start" in the report), unlike a quarter row, which covers one quarter.
 - **Logo churn:** accounts above 0 at the start that end the period at 0, with a 95% Wilson interval.
   **Revenue churn:** churned ARR / starting ARR. Wilson applies to the share of accounts only; GRR and
   NRR are ratios of money and get no interval.

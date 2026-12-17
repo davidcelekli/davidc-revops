@@ -8,24 +8,24 @@ Inputs: contracts (contracts.csv, 30 rows); invoices (invoices.csv, 162 rows); p
 
 | ID | Finding | Subject | Evidence | Amount |
 |---|---|---|---|---|
-| F01 | Not chased | INV-6005 (Elmstead) | 30,000.00 open, 75 days past due (due 2026-09-17); owner: Ana Ruiz; last chase: none | $30,000 |
-| F02 | No owner | INV-6004 (Dunmore) | 36,000.00 open, 61 days past due (due 2026-10-01); owner: none; last chase: 2026-11-25 | $36,000 |
-| F03 | Failed payment | INV-6020 (Marlow) | 400.00 open, 26 days past due (due 2026-11-05); owner: none; last chase: none | $400 |
-| F04 | Disputed | INV-6013 (Northgate) | 15,000.00 open, 31 days past due (due 2026-10-31); owner: Chloe Park; last chase: 2026-11-20 | $15,000 |
-| F05 | Unbilled usage | U-2001 (Brookvale Data) 2026-09 | 60,000 billable units at 0.12 = 7,200.00; invoiced 0.00 (no invoice) | $7,200 |
-| F06 | Underbilled usage | U-2002 (Tarnby Labs) 2026-06 | 80,000 billable units at 0.08 = 6,400.00; invoiced 4,000.00 (INV-6234) | $2,400 |
-| F07 | Commitment used up | U-2001 (Brookvale Data) | 154,000.00 of 120,000.00 used (128.3%) with 91.5% of the period 2026-01-01 to 2026-12-31 gone; burn ratio 1.4 | $34,000 |
-| F08 | Commitment used up | U-2007 (Hollins) | 57,200.00 of 48,000.00 used (119.2%) with 91.5% of the period 2026-01-01 to 2026-12-31 gone; burn ratio 1.3 | $9,200 |
-| F09 | Slow burn | U-2005 (Fernhill) | 40,000.00 of 200,000.00 used (20.0%) with 66.8% of the period 2026-04-01 to 2027-03-31 gone; burn ratio 0.3; run-out 2029-07-28 |  |
-| F10 | Schedule underbilled | C-3002 (Brisklane) | scheduled 60,000.00 over 4 period(s), recurring billed 45,000.00; missing period(s) 2026-10-01 | -$15,000 |
-| F11 | Billing not set up | C-3009 (Ivydale) | scheduled 25,000.00 over 1 period(s), recurring billed 0.00; missing period(s) 2026-10-01 | -$25,000 |
+| F01 | Not chased | INV-6005 (Elmstead) | $30,000.00 open, 75 days past due (due 2026-09-17); owner: Ana Ruiz; last chase: none | $30,000 |
+| F02 | No owner | INV-6004 (Dunmore) | $36,000.00 open, 61 days past due (due 2026-10-01); owner: none; last chase: 2026-11-25 | $36,000 |
+| F03 | Failed payment | INV-6020 (Marlow) | $400.00 open, 26 days past due (due 2026-11-05); owner: none; last chase: none | $400 |
+| F04 | Disputed | INV-6013 (Northgate) | $15,000.00 open, 31 days past due (due 2026-10-31); owner: Chloe Park; last chase: 2026-11-20 | $15,000 |
+| F05 | Unbilled usage | U-2001 (Brookvale Data) 2026-09 | 60,000 billable units at 0.12 = $7,200.00; invoiced $0.00 (no invoice) | $7,200 |
+| F06 | Underbilled usage | U-2002 (Tarnby Labs) 2026-06 | 80,000 billable units at 0.08 = $6,400.00; invoiced $4,000.00 (INV-6234) | $2,400 |
+| F07 | Commitment used up | U-2001 (Brookvale Data) | $154,000.00 of $120,000.00 used (128.3%) with 91.5% of the period 2026-01-01 to 2026-12-31 gone by 2026-11-30; burn ratio 1.4 | $34,000 |
+| F08 | Commitment used up | U-2007 (Hollins) | $57,200.00 of $48,000.00 used (119.2%) with 91.5% of the period 2026-01-01 to 2026-12-31 gone by 2026-11-30; burn ratio 1.3 | $9,200 |
+| F09 | Slow burn | U-2005 (Fernhill) | $40,000.00 of $200,000.00 used (20.0%) with 66.8% of the period 2026-04-01 to 2027-03-31 gone by 2026-11-30; burn ratio 0.3; run-out 2029-07-28 |  |
+| F10 | Schedule underbilled | C-3002 (Brisklane) | scheduled $60,000.00 over 4 period(s), recurring billed $45,000.00; missing period(s) 2026-10-01 | -$15,000 |
+| F11 | Billing not set up | C-3009 (Ivydale) | scheduled $25,000.00 over 1 period(s), recurring billed $0.00; missing period(s) 2026-10-01 | -$25,000 |
 | F12 | Possible double billing | Kestrel (C-3011) | self-serve invoices INV-6125 INV-6126 INV-6127 cover 2026-08 2026-09 2026-10, inside the contract |  |
 | F13 | Won, not invoiced | D-502 (Ivydale) | closed 2026-09-20, billing start 2026-10-01, first invoice none |  |
 | F14 | Late first invoice | D-501 (Harrowgate) | closed 2026-06-10, billing start 2026-06-15, first invoice 2026-07-30 (45 days) |  |
-| F15 | Reconciliation gap | 2026-08 (USD) | billings 109,300.00 vs revenue + change in deferred 124,300.00 | -$15,000 |
+| F15 | Reconciliation gap | 2026-08 (USD) | billings $109,300.00 vs revenue + change in deferred $124,300.00 | -$15,000 |
 | F16 | Usage terms missing | U-2006 (Gorsedale) | missing: overage_rate, commitment_period (read as the whole term), rollover |  |
 | F17 | Long payment terms | C-3014 (Oakridge) | net 60 on 1 invoice(s) |  |
-| F18 | DSO above median | USD | countback DSO 63.3 days at 2026-11-30 (simple 64.7); AR 126,500.00; average terms 27.5 days | $126,500 |
+| F18 | DSO above median | USD | countback DSO 63.3 days at 2026-11-30 (simple 64.7); AR $126,500.00; average terms 27.5 days | $126,500 |
 
 **Definitions used**
 
@@ -116,22 +116,24 @@ Benchmark: SaaS median about 59 days, top quartile 38 (Upflow 2024, vendor platf
 
 | Contract | Month | Billable units | Rate | Billable | Invoiced | Flag | What |
 |---|---|---|---|---|---|---|---|
-| U-2001 | 2026-09 | 60,000 | 0.12 | $7,200 | $0 | Unbilled usage | 60,000 billable units at 0.12 = 7,200.00, no usage invoice for the month |
-| U-2002 | 2026-06 | 80,000 | 0.08 | $6,400 | $4,000 | Underbilled usage | invoiced 4,000.00 against 6,400.00: an implied rate of 0.05 against the contract's 0.08 |
+| U-2001 | 2026-09 | 60,000 | 0.12 | $7,200 | $0 | Unbilled usage | 60,000 billable units at 0.12 = $7,200.00, no usage invoice for the month |
+| U-2002 | 2026-06 | 80,000 | 0.08 | $6,400 | $4,000 | Underbilled usage | invoiced $4,000.00 against $6,400.00: an implied rate of 0.05 against the contract's 0.08 |
 
 Arrears overage billed the next month is matched to its service month (the invoice's period, else the month before the invoice date). Months still inside the billing lag are "Not yet due".
 
 ## Commitment burn
 
-| Contract | Account | Commitment | Consumed | Period gone | Burn ratio | Run-out | Flag |
-|---|---|---|---|---|---|---|---|
-| U-2001 | Brookvale Data | $120,000 | 128.3% | 91.5% | 1.4 |  | Commitment used up |
-| U-2007 | Hollins | $48,000 | 119.2% | 91.5% | 1.3 |  | Commitment used up |
-| U-2005 | Fernhill | $200,000 | 20.0% | 66.8% | 0.3 | 2029-07-28 | Slow burn |
-| U-2002 | Tarnby Labs | $36,000 | 41.7% | 41.9% | 0.99 | 2027-07-01 | On pace |
-| U-2004 | Eastcote | $100,000 | 99.0% | 91.5% | 1.08 | 2026-12-04 | On pace |
-| U-2006 | Gorsedale | $50,000 | 70.0% | 83.0% | 0.84 | 2027-04-09 | On pace |
-| U-2003 | Dellowmere Metering | - |  |  |  |  | Pay as you go |
+Consumed and period gone are both counted to the end of the last full month with usage, so later use is not in either.
+
+| Contract | Account | Commitment | Consumed | Period gone | Counted to | Burn ratio | Run-out | Flag |
+|---|---|---|---|---|---|---|---|---|
+| U-2001 | Brookvale Data | $120,000 | 128.3% | 91.5% | 2026-11-30 | 1.4 |  | Commitment used up |
+| U-2007 | Hollins | $48,000 | 119.2% | 91.5% | 2026-11-30 | 1.3 |  | Commitment used up |
+| U-2005 | Fernhill | $200,000 | 20.0% | 66.8% | 2026-11-30 | 0.3 | 2029-07-28 | Slow burn |
+| U-2002 | Tarnby Labs | $36,000 | 41.7% | 41.9% | 2026-11-30 | 0.99 | 2027-07-01 | On pace |
+| U-2004 | Eastcote | $100,000 | 99.0% | 91.5% | 2026-11-30 | 1.08 | 2026-12-04 | On pace |
+| U-2006 | Gorsedale | $50,000 | 70.0% | 83.0% | 2026-11-30 | 0.84 | 2027-04-09 | On pace |
+| U-2003 | Dellowmere Metering | - |  |  |  |  |  | Pay as you go |
 
 ## Contract billing schedule
 
@@ -139,8 +141,8 @@ Billing not set up: 1; Matches: 26; Schedule underbilled: 1; Starts later: 1. Re
 
 | Contract | Account | Scheduled | Billed | Difference | Flag | What |
 |---|---|---|---|---|---|---|
-| C-3002 | Brisklane | $60,000 | $45,000 | -$15,000 | Schedule underbilled | 15,000.00 short of the schedule; no invoice for the period(s) starting 2026-10-01 |
-| C-3009 | Ivydale | $25,000 | $0 | -$25,000 | Billing not set up | 1 period(s) due, 25,000.00 scheduled, no recurring invoice |
+| C-3002 | Brisklane | $60,000 | $45,000 | -$15,000 | Schedule underbilled | $15,000.00 short of the schedule; no invoice for the period(s) starting 2026-10-01 |
+| C-3009 | Ivydale | $25,000 | $0 | -$25,000 | Billing not set up | 1 period(s) due, $25,000.00 scheduled, no recurring invoice |
 
 ## Possible double billing: self-serve charges on top of a contract
 
@@ -185,7 +187,7 @@ Bookings: won deal value by close month (as in the deals file). Billings: invoic
 
 ## RPO inputs
 
-RPO = deferred revenue + unbilled non-cancellable contract value. This lists the unbilled contracted value per contract for finance; it is not RPO, and usage above commitments and pay-as-you-go are outside it.
+RPO = deferred revenue + unbilled non-cancellable contract value. This lists the unbilled contracted value per contract for finance; it is not RPO, and usage above commitments and pay-as-you-go are outside it. Counted at 2026-12-01; the next section is at 2026-11-30. A contract signed in between adds to the unbilled value here, and an invoice sent in between lowers it.
 
 **EUR**: €7,500 unbilled contracted on 2 contract(s), €7,500 of it scheduled to bill in the next 12 months.
 **USD**: $72,000 unbilled contracted on 20 contract(s), $32,000 of it scheduled to bill in the next 12 months.

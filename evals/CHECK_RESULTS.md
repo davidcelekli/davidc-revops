@@ -236,7 +236,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `quillmesh-PF-latemover` | revops-pipeline-health-forecast | PASS | late_moving = [true, true, true, true, true, true] |
 | `quillmesh-DB-pipeline` | revops-dashboards | PASS | revops-dashboards exit code 0 / dashboard/dashboard.html written |
 | `quillmesh-CPQ-ready` | revops-cpq | PASS | status = ready; approvals pending: 0; problems: [] |
-| `quillmesh-CPQ-approval` | revops-cpq | PASS | status = needs_approval; approvals pending: 2; problems: [] |
+| `quillmesh-CPQ-approval` | revops-cpq | PASS | status = needs_approval; approvals pending: 3; problems: [] |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 

@@ -192,7 +192,7 @@ Read skips with care (Qualified -> Proposal): a deal that skips a stage needs to
 
 Scope: deals open on 2026-12-01; the benchmarks come from won deals among deals closed 2025-10-01 to 2026-09-30.
 
-An open deal is stalled when its days in the current stage pass the won-deal P75 for that stage and deal type (stage alone when the type has fewer than 10 won visits), or when it has had no communication for longer than 17 days (P75 of won deals' longest silence). Age alone is not a stall. 7 of 73 open deals flagged; list in `stalled_open_deals.csv`.
+An open deal is stalled when its days in the current stage pass the won-deal P75 for that stage and deal type (stage alone when the type has fewer than 10 won visits), or when it has had no communication for longer than 17 days (P75 of won deals' longest silence). Age alone is not a stall. 7 of 73 open deals flagged; they are in `stalled_open_deals.csv`.
 
 | Deal | Type | Stage | Days in stage | Days quiet | Why |
 |---|---|---|---|---|---|

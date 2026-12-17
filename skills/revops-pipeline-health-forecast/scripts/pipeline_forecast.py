@@ -942,7 +942,7 @@ def stage_table(hist, deals_by_id, order, cfg):
             "order": i + 1, "stage": s, "reached": reached[s], "entered": entered[s],
             "skipped_share": round(skipped[s] / later[s], 3) if later[s] else None,
             "conversion_to_next": round(reached[nxt] / reached[s], 3) if nxt and reached[s] else None,
-            "win_probability": round(won[s] / reached[s], 3) if reached[s] else None,
+            "won": won[s], "win_probability": round(won[s] / reached[s], 3) if reached[s] else None,
             "trusted": reached[s] >= cfg["min_stage_n"]})
         conv = ci(reached[nxt], reached[s]) if nxt else (None, None)
         winp = ci(won[s], reached[s])
@@ -1141,6 +1141,13 @@ def fixed_point_conversion(snap, s0, qs, qe, by_id, won_deals):
     return {"pipeline": pipe, "won": total, "won_from_pipeline": kept, "conversion": kept / pipe,
             "won_created_later": parts["late"], "won_before_snapshot": parts["before"], "won_pulled_in": parts["pulled"],
             "bookings_to_pipeline": total / pipe}
+
+
+def deals_behind_call(f):
+    """Which deal list speaks to the gap between the call and the model: below the model, the open deals the model
+    counts on outside commit; otherwise the commit deals most likely to fall short. None when that list is empty."""
+    key = "model_deals" if (f.get("call_vs_model") or 0) < 0 else "gap_drivers"
+    return key if f.get(key) else None
 
 
 def target_coverage(conversion):
@@ -3130,10 +3137,17 @@ def run():
                                        f"P90 {money(sim['p90'])}; not back-tested; not in the point estimate"
                                        + (f"; {len(miss)} open deals have no rate and never win" if miss else "")})
         if stage_prob is not None and key == "current":
+            # two lists for two questions: commit deals most likely to fall short (a call above the model), and the
+            # open deals outside commit the model still counts on (a call below it: the call may leave them out)
             f["gap_drivers"] = sorted(
                 ({"id": d["id"], "account": d["account"], "owner": d["owner"], "stage": d["stage"], "amount": amt(d),
                   "stage_probability": stage_prob.get(d["stage"]), "shortfall": amt(d) * (1 - stage_prob.get(d["stage"], 0))}
                  for d in oq if d["category"] == "commit"), key=lambda x: (-x["shortfall"], x["id"]))[:5]
+            f["model_deals"] = sorted(
+                ({"id": d["id"], "account": d["account"], "owner": d["owner"], "stage": d["stage"], "amount": amt(d),
+                  "category": d["category"], "stage_probability": stage_prob[d["stage"]],
+                  "expected": amt(d) * stage_prob[d["stage"]]}
+                 for d in oq if d["category"] != "commit" and amt(d) * (stage_prob.get(d["stage"]) or 0) > 0), key=lambda x: (-x["expected"], x["id"]))[:5]
         fcs[key] = f
 
     # ----- accuracy -----
@@ -3278,7 +3292,7 @@ def run():
               ["order", "stage", "reached", "entered", "skipped_share", "conversion_to_next", "win_probability",
                "trusted", "median_days", "open_deals", "open_amount", "below_earlier_stage", "conversion_n",
                "conversion_low", "conversion_high", "win_probability_low", "win_probability_high", "small_sample",
-               "km_median_days", "km_p75_days", "km_n", "km_censored"])
+               "km_median_days", "km_p75_days", "km_n", "km_censored", "won"])
     if slip_basis and prates:
         write_csv(os.path.join(a.out, "close_date_push_rate.csv"), prates, PUSH_RATE_HEAD)
     write_csv(os.path.join(a.out, "losses_by_reason.csv"), loss_rows or [],
@@ -3650,8 +3664,10 @@ def run():
         L += [f"| {r['quarter']} | {money(r['pipeline'])} | {money(r['won_from_pipeline'])} | {pct(r['conversion'])} | "
               f"{money(r['won_created_later'])} | {money(r['won_pulled_in'])} | {money(r['won_before_snapshot'])} |"
               for r in conv_rows]
-        L += ["", f"Week-3 pipeline / all bookings of those quarters would give {ratio(target_coverage(all_bookings))}: "
-              "a lower bar that only holds if as much is created and won inside the quarter again.", ""]
+        all_cov = ratio(target_coverage(all_bookings))
+        L += ["", f"Week-3 pipeline / all bookings of those quarters would give {all_cov}: "
+              + ("the same, as hardly any of those bookings came from outside that pipeline." if all_cov == ratio(tcov) else
+                 "a lower bar that only holds if as much is created and won inside the quarter again."), ""]
     L += [          "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target. "
           "To-go coverage = open pipeline / (target - won so far).", "",
           "| Quarter | Target | Won so far | Open pipeline | Open coverage | Won + open coverage | To-go coverage | "
@@ -3660,7 +3676,7 @@ def run():
     for key in ("current", "next"):
         c = cov[key]
         to_go = "target met" if c["target_met"] else ratio(c["to_go"])
-        gap = "past week 3: use the forecast" if c["late"] else money(c["gap"])
+        gap = "none: target met" if c["target_met"] else "past week 3: use the forecast" if c["late"] else money(c["gap"])
         L.append(f"| {c['period']} | {money(c['target'])} | {money(c['won'])} | {money(c['open_pipeline'])} | "
                  f"{ratio(c['total'])} | {ratio(c['won_plus_open'])} | {to_go} | {ratio(tcov)} | {gap} |")
     L += ["", "Target coverage applies to the pipeline at week 3 of a quarter, so the gap is shown for the current quarter "
@@ -3834,8 +3850,14 @@ def run():
         if f["call_vs_model"] is not None and key == "current":
             L.append(f"- The {f['call_basis']} is {money(abs(f['call_vs_model']))} "
                      f"{'above' if f['call_vs_model'] > 0 else 'below'} the model point.")
-        if f.get("gap_drivers"):
-            L.append(f"- {nm('commit', 'Commit')} deals driving the gap (expected shortfall = amount x (1 - stage win "
+        kind = deals_behind_call(f)
+        if kind == "model_deals":
+            L.append(f"- Open deals outside {nm('commit', 'commit')} that the model still counts on (expected value = amount x stage "
+                     "win probability); the call may leave them out: " + "; ".join(
+                f"{g['id']} {g['account']} {money(g['expected'])} of {money(g['amount'])} at {g['stage']} "
+                f"({pct(g['stage_probability'])})" for g in f["model_deals"]) + ".")
+        elif kind:
+            L.append(f"- {nm('commit', 'Commit')} deals most likely to fall short (expected shortfall = amount x (1 - stage win "
                      "probability)): " + "; ".join(
                 f"{g['id']} {g['account']} {money(g['shortfall'])} of {money(g['amount'])} at {g['stage']} "
                 f"({pct(g['stage_probability'])})" for g in f["gap_drivers"]) + ".")
@@ -3978,7 +4000,12 @@ def run():
                                       f"vs model {money(fcs['current']['point'])}. "
                                       + ("The call is below what has already closed won: get a fresh call first. "
                                          if fcs["current"].get("call_below_won") else "")
-                                      + f"Go through the {nm('commit', 'commit')} deals listed under Forecast."
+                                      + {"model_deals": "Go through the open deals listed under Forecast.",
+                                         "gap_drivers": f"Go through the {nm('commit', 'commit')} deals listed under Forecast.",
+                                         None: (f"No open deal outside {nm('commit', 'commit')} explains the difference" if (fcs["current"].get("call_vs_model") or 0) < 0 else
+                                                f"No {nm('commit', 'commit')} deal is open to back the difference")
+                                               + ": ask each rep for an updated call."
+                                         }[deals_behind_call(fcs["current"])]
                                       if fcs["current"]["call_vs_model"] is not None else "not assessed."),
           (f"4. **Aged and pushed deals:** aged {aging['flag'] if aging['basis'] else 'not assessed'}; "
            f"pushed {slippage['flagged'] if slip_basis else 'not assessed'}. "

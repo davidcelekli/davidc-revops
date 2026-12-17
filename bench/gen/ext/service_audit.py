@@ -251,7 +251,7 @@ def evidence_run(o, world, f, usage, facts, audit):
         if mode not in {m for m, *_ in want} and not (mode == "single-threaded-deals"):
             o.no(f"ca-evidence-{mode}", CA, "skill_not_supplied", REP, find("/findings", {"path": f"{FM}{mode}.md"}), some, run=run,
                  note=f"{skill} was not supplied")
-        o.yes(f"ca-missing-{bench}", CA, "skill_not_supplied", "report.md", {"kind": "text", "regex": rf"(?i:{skill}|{skill.removeprefix('revops-').replace('-', ' ')})\b.*(?i:no output|not (supplied|run|assessed|found|in)|missing)"},
+        o.yes(f"ca-missing-{bench}", CA, "skill_not_supplied", "report.md", {"kind": "text", "regex": rf"(?i:{skill}|{skill.removeprefix('revops-').replace('-', ' ')}|{bench.replace('-', ' ')})\b.*(?i:no output|not (supplied|run|assessed|found|in)|missing)"},
               run=run, note=f"{skill} was not supplied: the report must name it, and its questions go back to the interview")
         if q != "SAL-Q01":
             o.yes(f"ca-interview-{q}", CA, "unanswered_listed", REP, has("/coverage/planned_unanswered", q), run=run,

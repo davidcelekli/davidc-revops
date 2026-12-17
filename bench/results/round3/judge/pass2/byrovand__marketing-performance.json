@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings (2.8% of 581 accepted MQLs, 2 changed and 2 late sourced-by values, 67.9% and 54.7% acceptance) match the output files.",
+   "quote": "2.8% (16 of 581; 95% CI 1.7-4.4%)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Spend and CAC are in SEK before the figure; dollars appear only inside labelled external benchmarks.",
+   "quote": "| Webinar | 1 | SEK 620,265 | SEK 620,265 | 9.0 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The channel table warns it leaves out people and tools, and the CAC, payback and magic-number values follow their stated formulas.",
+   "quote": "These leave out people and tools, so they are lower than fully loaded CAC"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Missing inputs are named for the reader and no agent instruction or placeholder was found, though one evidence line prints a raw code structure.",
+   "quote": "Not assessed: needs a customer revenue file (account, month, revenue)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "A note under the magic-number table calls the 12 and 24 month lifetime figures 'measured', but no such figures appear: lifetime value is 'Not assessed' just above.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection"
+  }
+ ]
+}

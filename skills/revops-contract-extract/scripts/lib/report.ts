@@ -1,7 +1,7 @@
 /** report.md and reading_order.md. Document text is escaped for Markdown tables and marked as data. Pure. */
 import { RELATIONS } from "./relations.ts";
 import type { FieldsJson, FieldResult } from "./fields.ts";
-import type { Chunk, DocumentJson, TreeJson, TreeNode } from "./model.ts";
+import type { DocumentJson, TreeJson, TreeNode } from "./model.ts";
 
 /** The raw text is read by an agent, so its first line speaks to one. */
 export const READING_BANNER =
@@ -32,7 +32,7 @@ function mapLines(node: TreeNode, depth: number, out: string[]): void {
   for (const child of node.children) mapLines(child, node.level > 0 ? depth + 1 : depth, out);
 }
 
-export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[], fields: FieldsJson): string {
+export function renderReport(doc: DocumentJson, tree: TreeJson, fields: FieldsJson): string {
   const out: string[] = [];
   // The banner comes before any document text, the title included.
   out.push("# Document extract", "", DATA_BANNER, "", `Title: ${cell(doc.title, 120)}`, "");
@@ -185,7 +185,7 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
         : tree.source === "headings"
           ? "detected headings"
           : "page text (no headings found)";
-  out.push("## Document map", "", `Tree from the ${from}. Read a section by its span in \`tree.json\` or its pages in \`reading_order.md\`.`, "");
+  out.push("## Document map", "", `The sections and their pages, from the ${from}.`, "");
   const lines: string[] = [];
   mapLines(tree.root, 1, lines);
   out.push(...(lines.length > 0 ? lines : ["- (no sections)"]), "");
@@ -200,15 +200,13 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     out.push("");
   }
 
-  out.push("## Parser notes", "");
-  out.push(`- ${chunks.length} chunks (about 4 characters a token, at most ${chunks.reduce((m, c) => Math.max(m, c.tokens), 0)} tokens each, no overlap); tables are chunks of their own.`);
-  for (const note of doc.notes) out.push(`- ${cell(note, 240)}`);
+  const notes = doc.notes.map((note) => `- ${cell(note, 240)}`);
   if (doc.removed.length > 0) {
     const kinds = [...new Set(doc.removed.map((r) => `"${cell(r.text, 60)}"`))].slice(0, 6);
-    out.push(`- Dropped ${doc.removed.length} running header/footer line(s): ${kinds.join(", ")}.`);
+    notes.push(`- Dropped ${doc.removed.length} running header/footer line(s): ${kinds.join(", ")}.`);
   }
-  if (fields.ignored_on_instruction_like_lines > 0) out.push(`- ${fields.ignored_on_instruction_like_lines} match(es) on instruction-like lines were ignored.`);
-  out.push("");
+  if (fields.ignored_on_instruction_like_lines > 0) notes.push(`- ${fields.ignored_on_instruction_like_lines} match(es) on instruction-like lines were ignored.`);
+  if (notes.length > 0) out.push("## Reading notes", "", ...notes, "");
   out.push("## Before using a value", "", "The values above were read by rules and are leads, not answers. Confirm each value against its quoted text on the cited page of `reading_order.md` before relying on it, weak and conflicting values first.", "");
   return out.join("\n");
 }

@@ -572,7 +572,7 @@
   "not_assessed": {},
   "notes": [
     "27 of 78 closed-lost deals (35%) have no real loss reason (blank or a placeholder such as Other or N/A). Win/loss analysis and ICP scoring depend on these.",
-    "No stage history export, so time in stage wasn't compared with the 75th percentile of won deals' time in that stage (RevOps wiki, stale pipeline). Add a stage history export to check it; whole-deal age is not used as a stand-in.",
+    "No stage history export, so time in stage wasn't compared with the 75th percentile of won deals' time in that stage (RevOps wiki, stale pipeline). Add a stage history export to check it. Stale deals here are judged on last activity, on days in stage against other open deals at that stage, and on the deal's whole age against how long won deals took to close, whichever the export allows.",
     "Stage use is measured from each deal's current stage. Stage history would show stages deals skip, which current stage can't."
   ],
   "motion": {
@@ -580,6 +580,7 @@
     "source": "assumed: no contact source or sign-up date column to detect sign-ups from",
     "matching_backlog_contacts": 0
   },
+  "currency": null,
   "issue_counts": {
     "account_hierarchy": 4,
     "bounced_email": 1,
@@ -1027,7 +1028,7 @@
       "check": "past_close_date",
       "when": "this week",
       "what": "Reps update or close the 8 open deals with a past close date",
-      "why": "they carry $481,500 of open pipeline that the forecast still counts",
+      "why": "they carry 481,500 of open pipeline that the forecast still counts",
       "measure": "open deals with a past close date, checked every Monday",
       "owner": "sales managers",
       "effort": "S",
@@ -1037,7 +1038,7 @@
       "check": "duplicate_account",
       "when": "this week",
       "what": "Review and apply the 3 account merge proposals, largest pipeline first; leave the 1 marked review, don't merge until checked",
-      "why": "3 duplicate groups hold open pipeline, which splits activity and double-counts accounts",
+      "why": "4 duplicate groups hold open pipeline (3 to merge, 1 marked review), which splits activity and double-counts accounts",
       "measure": "duplicate account groups: 4 \u2192 0",
       "owner": "RevOps",
       "effort": "M",
@@ -1057,7 +1058,7 @@
       "check": "stale_deal",
       "when": "this quarter",
       "what": "Schedule a weekly stale-deal sweep: auto-close early-stage deals inactive for 90 days, with a manager override, and warn on later stages first",
-      "why": "8 open deals ($561,500) show no recent activity or sit far longer than usual in their stage",
+      "why": "8 open deals (561,500) show no recent activity or have sat far longer than usual in their stage",
       "measure": "stale open deals and their share of pipeline",
       "owner": "RevOps",
       "effort": "M",
@@ -1087,7 +1088,7 @@
       "check": "single_threaded",
       "when": "this quarter",
       "what": "Require 2 contact roles before a deal enters a late stage",
-      "why": "7 late-stage deals ($367,500) rely on one contact or none",
+      "why": "7 late-stage deals (367,500) rely on one contact or none",
       "measure": "late-stage deals with 2+ contacts",
       "owner": "sales leader",
       "effort": "M",
@@ -1107,7 +1108,7 @@
       "check": "duplicate_deal",
       "when": "this quarter",
       "what": "Check the 2 likely duplicate deals with their owners",
-      "why": "they hold $101,000 of open pipeline that may be counted twice",
+      "why": "they hold 101,000 of open pipeline that may be counted twice",
       "measure": "likely duplicate deals: 0",
       "owner": "sales managers",
       "effort": "S",

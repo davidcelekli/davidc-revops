@@ -28,6 +28,7 @@ Method: ../references/method.md. Exit codes: 0 ok, 1 bad input, 2 usage.
 import argparse
 import csv
 import datetime as dt
+import functools
 import json
 import math
 import os
@@ -965,21 +966,27 @@ NO_TALK = re.compile(r"\b(web|website|web ?page|page|site page)s? visit|\b(data|
 def comm_kind(t, cfg):
     """email, call or meeting when the activity type contains one of that kind's words; None otherwise. A phrase
     ("video call") wins over a single word, and "=teams" matches only the whole type."""
+    return _comm_kind(t, tuple((k, tuple(cfg["comm_types"].get(k, []))) for k in ("email", "call", "meeting")))
+
+
+@functools.lru_cache(maxsize=4096)     # an export has few activity types and many activities
+def _comm_kind(t, words):
     tt = _text(t)
     if NO_TALK.search(tt):
         return None
-    for k in ("email", "call", "meeting"):
-        for w in cfg["comm_types"].get(k, []):
+    for k, ws in words:
+        for w in ws:
             if (w.startswith("=") and tt == _text(w[1:])) or \
                     (" " in _text(w) and re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", tt)):
                 return k
-    for k in ("email", "call", "meeting"):
-        for w in cfg["comm_types"].get(k, []):
+    for k, ws in words:
+        for w in ws:
             if re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", tt):
                 return k
     return None
 
 
+@functools.lru_cache(maxsize=4096)
 def direction(s):
     t = _text(s)
     if re.match(r"(in|inb\w*|incom\w*|received|reply|replied)\b(?! person| progress)", t):
@@ -1392,7 +1399,7 @@ def engagement_vs_outcome(recs, cfg):
             if v["verdict"] != "differs":
                 continue
             # a pooled gap counts only when it also holds inside the deal types (new business, expansion, renewal):
-            # expansion deals have fewer contacts and win more often, so type mix alone can make a gap
+            # types can differ both in activity and in win rate, so type mix alone can make a gap
             tables = within_types(v["_pop"], v["_key"], v["_bounds"], v["_scale"], v["low_band"], v["high_band"])
             v["within_types"] = ("not checked: no deal type values" if set(tables) <= {"(blank)"}
                                  else "one deal type")
@@ -1889,6 +1896,12 @@ def plain_dates(text):
     return text
 
 
+def type_rates(types):
+    """The win rates the deal-type mix rests on, from this data: " (won: Expansion 16 of 33, ...)"."""
+    got = [f"{t or 'no type'} {x['high'][0] + x['low'][0]} of {x['high'][1] + x['low'][1]}" for t, x in sorted(types.items())]
+    return f" (won in these two groups: {', '.join(got)})" if got else ""
+
+
 def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     small, n_days = cfg["small_sample_n"], cfg["early_window_days"]
     dl = S["deals"]
@@ -1922,8 +1935,8 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     for x in S["engagement"]["type_mix"]:
         L.append(f"- Not a finding: in the first {n_days} days, deals with {x['high_band']} {x['label']} won "
                  f"{rate_txt(x['high_won'], x['high_n'], small)} vs {rate_txt(x['low_won'], x['low_n'], small)} with "
-                 f"{x['low_band']}, but the gap does not hold inside each deal type: it is explained by deal-type mix "
-                 "(for example expansion deals have fewer contacts and win more often). Read it by type before acting.")
+                 f"{x['low_band']}, but the gap does not hold inside each deal type: it is explained by deal-type mix"
+                 + type_rates(x.get("types") or {}) + ". Read it by type before acting.")
     overall = {r["stage"]: r["conversion"] for r in conv if r["group_by"] == "overall"}
     beats = {f"{r['group_by']} {r['group']} at {r['stage']}" for r in conv if r.get("verdict") == "mostly skipped"
              and all(r["conversion"] > x for x in (overall.get(r["stage"]), r["rest_conversion"]) if x is not None)}
@@ -2104,7 +2117,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
           f"that stage and deal type (stage alone when the type has fewer than {cfg['stall_min_visits']} won visits), or "
           f"when it has had no communication for longer than {num(st['silence_threshold_days'])} days "
           f"({st['silence_basis']}). Age alone is not a stall. {st['flagged']} of {st['open_deals']} open deals flagged; "
-          "list in `stalled_open_deals.csv`.", ""]
+          + ("the 15 largest are below, all are" if len(stalled) > 15 else "they are") + " in `stalled_open_deals.csv`.", ""]
     if stalled:
         typed = data["type_known"] and any(r["type"] for r in stalled)   # no empty Type column
         L += ["| Deal |" + (" Type |" if typed else "") + " Stage | Days in stage | Days quiet | Why |",

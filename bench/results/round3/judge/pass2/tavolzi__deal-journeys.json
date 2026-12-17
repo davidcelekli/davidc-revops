@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings recomputed: new business 33/44 = 75% vs 100/103 = 97%; renewal 78/80 = 98% vs 55/67 = 82%; 6 stalled deals (3 on stage time, 4 silent) match stalled_open_deals.csv.",
+   "quote": "- Type New business converts 75% (61%-85%, n=44) at Qualified vs 97% (92%-99%, n=103) for all others"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report contains no money figures, and no currency sign appears.",
+   "quote": "Each deal measured on its own, from its opening to its close"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Reached, Advanced, Conversion and 'Died there, of closed deals that entered it' are defined and the ratios follow (26/114 = 23%).",
+   "quote": "| Negotiation | 26 | 36% | 23% (16%-31%, n=114) |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Data section describes the columns read for the reader's check; no agent instructions or placeholders.",
+   "quote": "Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Deal counts agree across sections (161 closed + 35 open = 196; 88 won, 73 lost) and the full-life 'differs' rows are explicitly declared not findings.",
+   "quote": "Not a finding: win rates by touchpoints differ over the full life and per week, but not in the first 30 days"
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Account timelines list each deal by ID with its own open and close dates; the type medians match one row per deal in timeline_deals.csv.",
+   "quote": "O000312 (Renewal): opened 2024-01-31, closed won 2024-04-15 after 75 days."
+  }
+ ]
+}

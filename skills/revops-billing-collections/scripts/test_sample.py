@@ -8,6 +8,7 @@ import filecmp
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -112,6 +113,15 @@ class Sample(unittest.TestCase):
             "Underbilled usage": 1, "Commitment used up": 2, "Slow burn": 1, "Schedule underbilled": 1,
             "Billing not set up": 1, "Possible double billing": 1, "Won, not invoiced": 1, "Late first invoice": 1,
             "Reconciliation gap": 1, "Usage terms missing": 1, "Long payment terms": 1, "DSO above median": 1})
+
+    def test_the_two_unbilled_figures_say_their_dates(self):
+        part = self.report.split("## RPO inputs")[1].split("\n## ")[0]
+        self.assertIn("Counted at 2026-12-01; the next section is at 2026-11-30. A contract signed in between adds to", part)
+
+    def test_money_in_a_sentence_carries_its_currency(self):
+        """Every figure with cents in the report is money here, except a unit rate."""
+        bare = re.findall(r"(?<![$€£\d,.-])(?<![A-Z]{3} )\d[\d,]*\.\d\d(?![\d%])", self.report)
+        self.assertEqual([x for x in bare if "," in x], [])
 
     def test_every_finding_carries_definition_and_evidence(self):
         for f in self.s["findings"]:

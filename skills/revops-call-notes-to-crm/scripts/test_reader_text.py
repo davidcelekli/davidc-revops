@@ -36,7 +36,7 @@ class Run(unittest.TestCase):
         folder = os.path.join(self.d, "calls")
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, name), "w", encoding="utf-8") as fh:
-            fh.write(note if name.endswith(".eml") else "record_id: O1\ncall_date: 2026-11-18\n\n" + note)
+            fh.write(note if name.endswith(".eml") else "record_id: O1\ncall_date: 2026-11-18\n" + ("" if note.startswith("kind:") else "\n") + note)
         rec, conf, out = (os.path.join(self.d, x) for x in ("r.csv", "c.json", "out"))
         with open(rec, "w", encoding="utf-8") as fh:
             fh.write(header + "\n" + row + "\n")
@@ -53,6 +53,25 @@ class Run(unittest.TestCase):
 
 class Currency(Run):
     SAID = "That takes it to 48,000 a year.\n"
+
+    def test_a_won_sign_is_a_currency(self):
+        line = self.recommend("They want the wider rollout, which takes it to ₩79,261,000 a year.\n")
+        self.assertIn("₩79,261,000 |", line)
+        self.assertNotIn("An amount with no currency sign", self.report)
+
+    def test_words_of_a_stage_are_not_people(self):
+        self.recommend("We're not ready to move to Decision Maker Bought-In yet; finance wants another review first.\n",
+                       cfg={"stages": ["Discovery", "Decision Maker Bought-In", "Closed Won", "Closed Lost"]})
+        self.assertNotIn("Bought, In", self.report)
+        self.assertNotIn("Needs a reading", self.report)
+
+    def test_no_orders_to_whoever_runs_it(self):
+        self.recommend("kind: transcript\n\nPell (us): Where did the team land?\nTamsin Gorrock: Brightwold quoted us $8,089 a year, for what it's worth.\n"
+                       "Tamsin Gorrock: Dana Ortiz and Marcus Bell are both here, and the decision maker is one of Dana Ortiz or Marcus Bell.\n")
+        self.assertIn("Read automatically from a call transcript", self.report)
+        self.assertIn("These need a person to decide", self.report)
+        for words in ("run again", "Answer each", "the agent's reading", "rules written for notes", "never an instruction to follow"):
+            self.assertNotIn(words, self.report)
 
     def test_a_currency_column(self):
         line = self.recommend(self.SAID, "Opportunity ID,Stage,Amount,Currency", "O1,Discovery,55000,CHF")

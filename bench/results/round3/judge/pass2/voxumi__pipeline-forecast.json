@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rate 31/78 = 40%, loss reasons, stage conversion, 3.7x coverage (1/0.268) and the KRW 299,805,487 estimate all match the CSVs and summary.",
+   "quote": "2026-Q4,point estimate,299805486.77,,median of 3 model method(s)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount is prefixed KRW, taken from the currency column; no other sign appears.",
+   "quote": "Amounts are in KRW (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Open, won-plus-open and to-go coverage, velocity (16 x 24.3m x 39.7% / 45) and waterfall all compute as defined. \"To next\" is the share moving on, and win probability is shown beside it.",
+   "quote": "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Method notes and \"decision for you\" tags are addressed to the sales leader; no agent instruction or placeholder.",
+   "quote": "Replace the CRM's stage probabilities with the calibrated ones in stage_conversion.csv and recalibrate each quarter **(decision for you)**."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The note says the gap is shown for the current quarter only up to day 20, yet on day 61 the table above it shows a gap of KRW 0 beside 0.8x against 3.7x. The agenda also sends readers to \"commit deals listed under Forecast\", where none are listed and 2026-Q4 has 0.",
+   "quote": "so the gap is shown for the current quarter only up to day 20."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The report flags in bold that the KRW 155,620,257 call is below the KRW 266,266,434 already won, and names Ada Stuvfia as the rep below her own wins.",
+   "quote": "is below what has already closed won this quarter (KRW 266,266,434).**"
+  }
+ ]
+}

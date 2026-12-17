@@ -55,6 +55,7 @@ const CASES: [string, Record<string, unknown>][] = [
   ["Customer: Larkfield Tejidos S.A. de C.V.", { customer_name: "Larkfield Tejidos S.A. de C.V." }],
   ["Customer: Larkfield Co., Ltd.;", { customer_name: "Larkfield Co., Ltd." }],
   ["Customer: Larkfield Inc. Provider: Ashdown Ltd", { customer_name: "Larkfield Inc." }],
+  ["Customer: Larkfield Tejidos Ltda.", { customer_name: "Larkfield Tejidos Ltda." }],
   ["Customer: Larkfield Mills.", { customer_name: "Larkfield Mills" }],
   ["Customer: Larkfield Tobacco.", { customer_name: "Larkfield Tobacco" }],
   // thresholds and earlier paper

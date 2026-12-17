@@ -80,7 +80,7 @@ Every piece of body text is counted once: 6 under a known term, 2 to read above,
 
 ## Document map
 
-Tree from the detected headings. Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the detected headings.
 
 - `n0001` Order Form (p1-2): Order Form No. OF-2026-0142 Customer: Northwind Analytics Ltd. Order Date: March 3, 2026 Subscription Start Date: April 1, 2026 Subscriptio…
   - `n0001.0` Order Form (intro) (p1): Order Form No. OF-2026-0142 Customer: Northwind Analytics Ltd. Order Date: March 3, 2026 Subscription Start Date: April 1, 2026 Subscriptio…
@@ -89,9 +89,8 @@ Tree from the detected headings. Read a section by its span in `tree.json` or it
   - `n0004` 3. Payment (p2): 3.1 Payment terms: Net 45 from the invoice date. Fees are invoiced annually in advance. 3.2 Prices exclude taxes.
   - `n0005` 4. Signatures (p2): Signed for Northwind Analytics Ltd. by Dana Whitfield, VP Finance. Signed for Contoso Cloud Inc. by Sam Okafor, Chief Revenue Officer.
 
-## Parser notes
+## Reading notes
 
-- 7 chunks (about 4 characters a token, at most 99 tokens each, no overlap); tables are chunks of their own.
 - 1 table(s) on page 1; cells are separated by " \| " in the text.
 - Body text size 10 pt; headings found by size, bold font names and numbering.
 

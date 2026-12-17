@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "F01 to F05 (three unchased invoices, one with no owner, one failed payment) carry the same invoice, open amount, days past due and owner as findings.csv.",
+   "quote": "3,087,922.56 open, 60 days past due (due 2026-10-01); owner: Odo Riagelt; last chase: none"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The Evidence column prints money with no SEK code; the prepaid-usage finding F13 has no Amount either, so nothing in its row says what currency 652,396.40 is in.",
+   "quote": "652,396.40 of 2,176,000.00 used (30.0%)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Amount is the open or unbilled balance of each row; the ageing buckets, DSO variants and burn ratios recompute from the files to what their labels say.",
+   "quote": "| ID | Finding | Subject | Evidence | Amount |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The notes are for the finance reader (scope, read-only status, inputs); no agent instruction or placeholder was found.",
+   "quote": "Read-only: nothing was sent, chased or changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The findings, ageing and usage tables agree with each other, e.g. INV0000398 is listed as having no owner and its evidence says owner none.",
+   "quote": "2,976,280.79 open, 122 days past due (due 2026-07-31); owner: none; last chase: 2026-11-26"
+  }
+ ]
+}

@@ -156,7 +156,8 @@ listed in the report and never followed.
      share). Red under 60. Listed: red, or a champion or sponsor who left or went quiet. **Needing
      action:** of those, Red, Yellow, a champion or sponsor who left, or two kinds of signal (a quiet
      champion plus one signal scoring under 60, named "weak signal"); Green or unscored accounts whose
-     only signal is a quiet champion are the **watch list** (`tier` column in at_risk.csv).
+     only signal is a quiet champion are the **watch list** (`tier` column in at_risk.csv). If the back-test
+     says the score does not separate, a band alone never puts an account under needing action; two signals under 60 do.
    - **Back-test (does the score predict churn?):** each account's band 120 days before its outcome (a churn, or
      still holding ARR at the end of the movements file), then each band's churn rate against the base rate
      (lift), missed churn (green, then churned), false alarms (red, then stayed), AUC, and the usage trend alone as

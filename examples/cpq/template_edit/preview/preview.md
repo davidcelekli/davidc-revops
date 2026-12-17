@@ -11,8 +11,6 @@
 
 # Reseller Order Form
 
-**Example terms, not legal advice.** Replace them with your own reviewed wording before use.
-
 ## Customer and order
 
 :::details

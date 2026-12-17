@@ -43,13 +43,9 @@ Every piece of body text is counted once: 0 under a known term, 0 to read above,
 
 ## Document map
 
-Tree from the page text (no headings found). Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the page text (no headings found).
 
 - (no sections)
-
-## Parser notes
-
-- 0 chunks (about 4 characters a token, at most 0 tokens each, no overlap); tables are chunks of their own.
 
 ## Before using a value
 

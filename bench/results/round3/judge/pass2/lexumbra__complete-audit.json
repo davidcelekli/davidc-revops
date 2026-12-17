@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "19 answered of 282 planned leaves 263, which equals the unanswered IDs listed; severities match the findings.",
+   "quote": "19 of 282 planned questions were answered"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no amounts of the company's money, so no wrong or missing currency appears.",
+   "quote": "It doesn't know the money, the customers or the deadline behind a finding"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Table headings (when, owner, metric, evidence) describe their cells.",
+   "quote": "| 7 | Win rate without a definition | Days 1-30 | RevOps | Opportunity win rate | 1 answer |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Author's working notes are left in the fixes ('no footnote on this sentence; see the page'), and internal references/wiki/... file paths run throughout.",
+   "quote": "*(no footnote on this sentence; see the page)*"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts, severities and phases agree; the report itself states that a medium item starts before high ones.",
+   "quote": "so #7 (medium severity) starts in the first 30 days while"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three findings each quote the interview answer showing the mechanism, with its question ID.",
+   "quote": "- Heard in **CWH-Q10**"
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "Order rests on severity and effort alone. Medium #7 starts in days 1-30 while six high findings wait, and gathering the exposure is left to the reader instead of being the first step.",
+   "quote": "The order comes from severity and effort only."
+  },
+  {
+   "id": "ownership",
+   "decision": "fail",
+   "reason": "Actions have shared or department-level owners: #2 belongs to 'RevOps with finance and recruiting'. The report admits 8 of 10 name more than one role and leaves the person, deliverable and date to the reader.",
+   "quote": "Owner: RevOps with finance and recruiting. Done when: Capacity coverage moves as the page says."
+  },
+  {
+   "id": "verification",
+   "decision": "fail",
+   "reason": "First-phase proof is only 'Time to value moves as the page says': no eligible population, target, or check date for the action.",
+   "quote": "Done when: Time to value moves as the page says."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 282 answered and 10 of 10 findings on one answer, says to ask a second person before spending, and says unassessed is not healthy.",
+   "quote": "These areas are not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "The plan uses generic 'Days 1-30' phases with no fiscal calendar or revenue unit for this company, and outside response times (GitLab 2 working hours, a Salesforce example 30 minutes) come without period or limits.",
+   "quote": "GitLab gives new MQLs 2 working hours and lower-priority leads 24 hours or 2 days"
+  }
+ ]
+}

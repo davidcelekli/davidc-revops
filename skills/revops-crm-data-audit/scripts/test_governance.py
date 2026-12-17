@@ -76,7 +76,7 @@ PINNED = {
     # re-pinned 2026-12-11: won_cycle_multiple / won_stage_percentile config and the won_deal_age basis; again
     # for consistency check D3 (the basis now says "over every won deal in the file, no window"; wording only:
     # with the old basis string the new output hashes to the previous pin 16a20660...)
-    "audit_summary.json": "7cff86069296790f14778263973b06490b6ca618c852a70afd7cb7f3c8d62df5",
+    "audit_summary.json": "17a979727a86744f0beef7b8f1933a65fd5bd6969e6aa422f6120eb54c5a9398",
     "data_dictionary_draft.csv": "e5f7fbaaa8aa58bdf3de6a44756b5c43444fa24622a20db4268fe3b9ac046753",
     "fix_plan.csv": "0ec269363591696f18d73edcdbdd0c3ac65be561d9f8486f8844f80058ed3d9b",
     "issues.csv": "2ef5443ba77470e2ba9f3c4c7e4fbabf48811f9f52a20a5cbd5d10589384129c",
@@ -84,8 +84,10 @@ PINNED = {
     "merge_rollback.csv": "72cd7c9d3f339feab72aa1a6a9f0d203ceb5c0367e5418b1ff0ac7247461e3a8",
     "prevention_rules.md": "02d8e619a7fde8006af7f246c8c86e050b74511a7577282076b6c2b4ca50e6fd",
     # re-pinned 2026-12-16: one added sentence over the Stages table saying which open deals it counts (nothing else
-    # changed; the report before it hashes to 959a26eb...)
-    "report.md": "012a8a1626e92c11a7df27d1315374a54eb3ae60ff0b0b6cd395d6fafbd9ceb8",
+    # changed; the report before it hashes to 959a26eb...). Again the same day, with the summary above: no dollar sign
+    # when no currency is stated, one sentence and a "currency" key saying so, and a stale reason that names only what
+    # was found (every figure is the same).
+    "report.md": "d20e4582624c5eb36ae630fd30b698b39fc5d1f6e18c7d92ead7b38d08c1a7bc",
 }
 
 

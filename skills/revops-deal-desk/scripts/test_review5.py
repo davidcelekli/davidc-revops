@@ -74,7 +74,7 @@ class OtherFiles(unittest.TestCase):
         top = report.split("## Data check")[1].strip().splitlines()[0]
         self.assertIn("approval requests", top)
         self.assertIn("6 dates with two readings (such as 03/04/2026), in 3 of 3 rows, were assumed to be month first", top)
-        self.assertIn('"date_order"', top)
+        self.assertIn("Say which comes first, the day or the month", top)
 
     def test_dotted_dates_are_assumed_day_first(self):
         s, f = run(deals(2), booking_checks=[check("D1", "02.03.2026", "Accepted")])

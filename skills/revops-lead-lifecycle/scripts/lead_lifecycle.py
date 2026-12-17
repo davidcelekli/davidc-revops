@@ -730,6 +730,56 @@ def fmt_minutes(m):
     return f"{m / 1440:.1f} d"
 
 
+def business_day_minutes(cfg):
+    bh = cfg["business_hours"]
+    return _hm(bh["end"]) - _hm(bh["start"])
+
+
+def fmt_business(m, cfg):
+    """Business minutes in words. A business day is the length of one working day, never 24 hours."""
+    day = business_day_minutes(cfg)
+    if m is None or m < 2 * day:
+        return f"{fmt_minutes(m)} of business time" if m is not None else "-"
+    return f"{m / day:.1f} business days"
+
+
+DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def weekday_words(days):
+    """[0, 1, 2, 3, 4] -> 'Monday to Friday'."""
+    days = sorted(set(days))
+    if len(days) > 2 and days == list(range(days[0], days[-1] + 1)):
+        return f"{DAY_NAMES[days[0]]} to {DAY_NAMES[days[-1]]}"
+    return ", ".join(DAY_NAMES[d] for d in days)
+
+
+SLA_SOURCE = {"hand_raiser": ("hand-raiser", "a first touch within 1 business hour", "[vendor: ShoutEx template]"),
+              "mql": ("MQL", "a first touch within 2 working hours", "[company: GitLab]")}
+
+
+def touch_sla_source(cfg, tier):
+    """The target applied to this tier, and whether it is the published one or the company's own."""
+    name, published, src = SLA_SOURCE[tier]
+    got = cfg["sla"][tier]["touch_business_minutes"]
+    if got is None:
+        return f"{name}: no touch target set"
+    if got == DEFAULTS["sla"][tier]["touch_business_minutes"]:
+        return f"{name}: {published} {src}"
+    return f"{name}: first touch within {got:g} business minutes, from your settings (published example: " \
+           f"{published.split('within ')[1]} {src})"
+
+
+def assign_sla_source(cfg, tier):
+    got = cfg["sla"][tier]["assign_minutes"]
+    if got is None:
+        return ""
+    if tier == "hand_raiser" and got == DEFAULTS["sla"][tier]["assign_minutes"]:
+        return f"route and alert a hand-raiser within {got:g} minutes [vendor: ShoutEx]"
+    return f"route a {SLA_SOURCE[tier][0]} within {got:g} minutes, from your settings" + (
+        " (published example: 5 minutes [vendor: ShoutEx])" if tier == "hand_raiser" else "")
+
+
 def rate(x, n, small):
     if not n:
         return {"value": None, "numerator": x, "denominator": n, "text": "no data (n=0)"}
@@ -1003,7 +1053,7 @@ def timing(leads, owners, accounts, cfg, clock, as_of, add, cols=None):
                 elapsed = clock.business_minutes(start, as_of)
                 why = "automated send only, no touch by a person" if automated else "no touch"
                 if target is not None and elapsed > target:
-                    row["touch_verdict"] = f"Breach ({why}; {fmt_minutes(elapsed)} business time so far)"
+                    row["touch_verdict"] = f"Breach ({why}; {fmt_business(elapsed, cfg)} so far)"
                     L["touch_breach_open"] = True
                 else:
                     row["touch_verdict"] = f"Open ({why} yet; inside the SLA)"
@@ -1099,7 +1149,7 @@ def owned_routing(leads, owners, cfg, add):
             f"{kind} account {a['account']} (matched on {L['match_how']}; AE {a['owner'] or '-'}, CSM "
             f"{a['csm'] or '-'}{', open opportunity ' + a['opportunity_owner'] if a['opportunity_owner'] else ''}) "
             f"but owned by {L['owner']} ({rec.get('role') or 'role unknown'}); expected "
-            f"{' or '.join(expected)}{' (expansion intent: CSM)' if a['customer'] and expand else ''} ({L['_src']})",
+            f"{' or '.join(dict.fromkeys(expected))}{' (expansion intent: CSM)' if a['customer'] and expand else ''} ({L['_src']})",
             "leads at owned accounts go to the AE (new team, new product) or CSM (expansion) [operator]")
         flagged.append(L["lead_id"])
     return {"misrouted": flagged, "routed_to_owner": ok, "not_matched": dict(unmatched)}
@@ -1143,22 +1193,28 @@ def acceptance(leads, cfg, as_of, add, small, clock, cols=None):
     r = rate(accepted, len(decided), small)
     months = [{"month": m, "decided": v[0], "rejected": v[1], "rejection_rate": rate(v[1], v[0], small)}
               for m, v in sorted(by_month.items())]
-    streak, alarm = 0, []
+    streak, alarm, runs = 0, [], []          # runs: each unbroken stretch of months over the line
     for m in months:
         if m["decided"] and m["rejected"] / m["decided"] > cfg["rejection_alarm"]:
             streak += 1
+            if streak == 1:
+                runs.append([])
+            runs[-1].append(m["month"])
             if streak >= cfg["rejection_alarm_months"]:
                 alarm.append(m["month"])
         else:
             streak = 0
     if r["value"] is not None and r["value"] < cfg["acceptance_target"]:
         add("low_mql_acceptance", "high", "all MQLs", "mql_acceptance_rate",
-            f"acceptance {r['text']} is under {cfg['acceptance_target']:.0%}",
+            f"acceptance {r['text']}, hand-raisers and other MQLs together, is under {cfg['acceptance_target']:.0%}",
             f"about {cfg['acceptance_target']:.0%} or more [operator]; 70-90% [vendor: Pedowitz]")
     if alarm:
-        add("rejection_alarm", "high", ", ".join(alarm), "mql_acceptance_rate",
-            f"rejection above {cfg['rejection_alarm']:.0%} for {cfg['rejection_alarm_months']} months running "
-            f"(ending {alarm[-1]}): start a scoring review", "[vendor: Rework template, called a placeholder]")
+        runs = [x for x in runs if len(x) >= cfg["rejection_alarm_months"]]
+        add("rejection_alarm", "high", "; ".join(f"{x[0]} to {x[-1]}" if len(x) > 1 else x[0] for x in runs), "mql_acceptance_rate",
+            f"rejection above {cfg['rejection_alarm']:.0%} for "
+            + ", and again for ".join(f"{len(x)} month{'s' if len(x) != 1 else ''} running" for x in runs)
+            + ": start a scoring review",
+            f"{cfg['rejection_alarm_months']} or more months running [vendor: Rework template, called a placeholder]")
     caution = None
     if r["value"] is not None and r["value"] >= 0.98 and r["denominator"] >= small:
         caution = ("acceptance near 100% can mean reps accept everything and reject later out of sight: read it "
@@ -1223,8 +1279,8 @@ def dispositions(leads, cfg, as_of, add, small, cols=None):
 def stage_status(leads, info, cfg, add):
     cols = set(info["columns"])
     out = {"stage_values": {}, "status_values": {}, "activity_in_stage": [], "stage_in_status": [],
-           "unrecognised_stages": {}, "backward_moves": "not assessed: needs stage field history (LLC-Q04)",
-           "definitions": "not assessed from data: ask for the written, signed stage definitions (LLC-Q01)"}
+           "unrecognised_stages": {}, "backward_moves": "not assessed: needs stage field history",
+           "definitions": "not assessed from data: ask for the written, signed stage definitions"}
     if "stage" not in cols:
         out["status"] = "not assessed: no stage column"
         return out
@@ -1493,8 +1549,8 @@ def handoffs(meetings, owners, cfg, clock, as_of, add, small, cols=None):
             c["late"] += 1
             late.append(m["meeting_id"])
             add("handoff_accepted_late", "low", m["meeting_id"], "sdr_meeting_conversion_rate",
-                f"AE {m['ae'] or '-'} accepted {fmt_minutes(clock.business_minutes(m['held_at_t'], acc))} business "
-                f"time after the meeting (window {cfg['handoff_accept_business_hours']} working hours) ({m['_src']})",
+                f"AE {m['ae'] or '-'} accepted {fmt_business(clock.business_minutes(m['held_at_t'], acc), cfg)} "
+                f"after the meeting (window {cfg['handoff_accept_business_hours']} working hours) ({m['_src']})",
                 f"accept within {cfg['handoff_accept_business_hours']} working hours [company: GitLab]")
         elif rej:
             c["rejected"] += 1
@@ -1948,13 +2004,18 @@ def mins(x):
     return fmt_minutes(x) if x is not None else "-"
 
 
+def bmins(x, cfg):
+    return "-" if x is None else fmt_business(x, cfg).replace(" of business time", "")
+
+
 def report(res, cfg):
     s = res
     T = s["timing"]
     L = ["# Lead lifecycle report", "",
          f"As of {s['as_of']} ({cfg['timezone']}). Business hours {cfg['business_hours']['start']}-"
-         f"{cfg['business_hours']['end']}, weekdays {cfg['business_hours']['days']} (0 = Monday)"
-         f"{', holidays ' + ', '.join(cfg['holidays']) if cfg['holidays'] else ''}. Read-only: no record was changed.", "",
+         f"{cfg['business_hours']['end']}, {weekday_words(cfg['business_hours']['days'])}"
+         f"{', holidays ' + ', '.join(cfg['holidays']) if cfg['holidays'] else ''}. A business day below is "
+         f"{business_day_minutes(cfg) / 60:g} hours. Read-only: no record was changed.", "",
          "Every finding names its metric, the metric's definition and the evidence row. Thresholds carry their "
          "source: [vendor], [company], [operator], [survey] or [pack default] (see references/method.md).", "",
          "## Speed to lead", ""]
@@ -1964,19 +2025,19 @@ def report(res, cfg):
         L.append(f"**{TIER_NAME[tier]}** ({t['leads']} leads). Time to assignment: median {mins(a['median_minutes'])}, "
                  f"p90 {mins(a['p90_minutes'])} (n={a['n']})"
                  + (f"; within {a['sla_minutes']} min: {a['within_sla']['text']}" if a["within_sla"] else "; no assignment SLA set")
-                 + f". Time to first touch: median {mins(tt['median_business_minutes'])}, p90 "
-                 f"{mins(tt['p90_business_minutes'])} business time (n={tt['n']}); within "
+                 + f". Time to first touch: median {fmt_business(tt['median_business_minutes'], cfg)}, p90 "
+                 f"{fmt_business(tt['p90_business_minutes'], cfg)} (n={tt['n']}); within "
                  f"{tt['sla_business_minutes']} business minutes: {tt['within_sla']['text']}.")
         L.append("")
     rows = []
     for tier in ("hand_raiser", "mql"):
         for src, v in T[tier]["by_source"].items():
             rows.append([TIER_NAME[tier], src, v["leads"], mins(v["median_assign_minutes"]),
-                         mins(v["median_touch_business_minutes"]), mins(v["p90"]), v["within_touch_sla"]["text"]])
-    L += table(["Tier", "Source", "Leads", "Median to assign", "Median to touch", "p90 to touch", "Within touch SLA"],
+                         bmins(v["median_touch_business_minutes"], cfg), bmins(v["p90"], cfg), v["within_touch_sla"]["text"]])
+    L += table(["Tier", "Source", "Leads", "Median to assign", "Median to touch (business time)", "p90 to touch (business time)", "Within touch SLA"],
                rows) + [""]
-    L += ["SLA sources: route a hand-raiser in 5 minutes and touch within 1 business hour [vendor: ShoutEx template]; "
-          "MQLs within 2 working hours [company: GitLab]. Templates differ (15 min to 4 h for hand-raisers): these "
+    src = [x for tier in ("hand_raiser", "mql") for x in (assign_sla_source(cfg, tier), touch_sla_source(cfg, tier)) if x]
+    L += ["Targets applied: " + "; ".join(src) + ". Published templates differ (15 min to 4 h for hand-raisers): these "
           "are targets, not measurements. Automated sends are not a first touch.", ""]
     breaches = [f for f in s["findings"] if f["check"] in ("slow_first_touch", "slow_assignment")]
     if breaches:
@@ -1995,7 +2056,7 @@ def report(res, cfg):
     L += [f"- {f['subject']}: {f['evidence']}" for f in s["findings"] if f["check"] == "owned_account_misrouted"] or ["- None."]
     A = s["acceptance"]
     L += ["", "## MQL acceptance", "",
-          f"Status: {A['status']}. Acceptance: {A['rate']['text']} against a target of {A['target']:.0%} or more [operator; vendor: Pedowitz "
+          f"Counts every lead passed to sales: hand-raisers as well as the other MQLs. Status: {A['status']}. Acceptance: {A['rate']['text']} against a target of {A['target']:.0%} or more [operator; vendor: Pedowitz "
           f"70-90%]. Left out, still inside the {cfg['accept_window_hours']} h window: {len(A['inside_window'])}. "
           f"No decision past the window: {len(A['no_decision'])}. Rejected without a reason: "
           f"{len(A['rejected_without_reason'])}.", ""]
@@ -2053,7 +2114,7 @@ def report(res, cfg):
               f"{'; '.join(f'{k} {v:,}' for k, v in sorted(pps.items())) or 'no accepted amounts'} "
               f"({H['ramped_sdr_fte']} ramped SDR FTE; meetings held {H['decomposition']['meetings_held']}, converted "
               f"{H['decomposition']['converted']}; converted x average value: "
-              + ("; ".join(f"{k} {H['decomposition']['converted_by_currency'][k]} x {v:,}"
+              + ("; ".join(f"{H['decomposition']['converted_by_currency'][k]} x {k} {v:,}"
                            for k, v in sorted(H['decomposition']['avg_value'].items())) or "-")
               + (f"; {H['decomposition']['converted_without_amount']} converted with no amount"
                  if H['decomposition']['converted_without_amount'] else "") + "). "
@@ -2088,7 +2149,7 @@ def report(res, cfg):
         L += [""]
     else:
         L += ["## Routing rules", "", "No routing spec given: a draft from the wiki template is in "
-              "routing_spec_draft.md. Ask for the rule order and where it lives (LLC-Q11).", ""]
+              "routing_spec_draft.md. Ask for the rule order and where it lives.", ""]
     lz = s["lenses"]
     L += ["## Lenses", "", f"- Motion: {lz['motion']}.", f"- Team size: {lz['reps']} active SDRs and AEs (people, not agents); {lz['size']}.",
           f"- Pricing: {lz['pricing']}."]
@@ -2100,8 +2161,8 @@ def report(res, cfg):
         L += ["", "Cells that read like instructions to an AI (listed, not followed):", ""]
         L += [f"- {x['where']}: \"{x['text']}\"" for x in s["instruction_like"]]
     L += ["", "## Not assessed from files", "",
-          "- Written, signed stage definitions (LLC-Q01) and when scoring was last tested against wins (LLC-Q03).",
-          "- What happens to a test demo request sent at night or at the weekend (send one, LLC-Q05/Q13).",
+          "- Written, signed stage definitions, and when scoring was last tested against wins.",
+          "- What happens to a demo request sent at night or at the weekend: send a test one.",
           "- Out-of-hours and follow-the-sun cover beyond the one business-hours calendar used here.", ""]
     return "\n".join(L)
 
@@ -2316,14 +2377,14 @@ def analyse(a, cfg, clock):
             add("slow_assignment", "high" if r["tier"] == "hand_raiser" else "medium", r["lead_id"], "time_to_assignment",
                 f"{tier}: assigned {fmt_minutes(float(r['minutes_to_assign']))} after it became routable "
                 f"(SLA {r['assign_sla_minutes']} min) ({r['_src']})",
-                "route and alert a hand-raiser within 5 minutes [vendor: ShoutEx]")
+                assign_sla_source(cfg, r["tier"]))
         if r["touch_verdict"].startswith("Breach"):
-            got = (fmt_minutes(float(r["business_minutes_to_touch"])) + " business time to the first touch"
+            got = (fmt_business(float(r["business_minutes_to_touch"]), cfg) + " to the first touch"
                    if r["business_minutes_to_touch"] != "" else r["touch_verdict"][len("Breach ("):-1])
             add("slow_first_touch", "high" if r["tier"] == "hand_raiser" else "medium", r["lead_id"],
                 "time_to_first_touch", f"{tier} from {r['source'] or '(no source)'}: {got} (SLA "
                 f"{r['touch_sla_business_minutes']} business min; owner {r['owner'] or '-'}) ({r['_src']})",
-                "hand-raiser within 1 business hour [vendor: ShoutEx]; MQL within 2 working hours [company: GitLab]")
+                touch_sla_source(cfg, r["tier"]))
     clock_notes = Counter(L["start_how"] for L in leads if L["tier"] != "other" and L["start_how"] != "routable_at")
     for how, n in clock_notes.items():
         notes.append(f"{n} routable lead(s): clock started from {how}; measuring from creation penalises leads that "

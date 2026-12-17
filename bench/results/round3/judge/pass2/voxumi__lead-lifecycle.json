@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five breaches (L-00070 108 min, L-00074 no human touch, L-00192 38 min, L-00211, L-00328) match findings.csv, and 113/117 and 231/232 fit the breaches listed.",
+   "quote": "Hand-raiser from Pricing request: 108 min business time to the first touch (SLA 30 business min; owner Esme Betro) (leads.csv row 71)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Pipeline is shown in KRW and USD separately, as the hand-off file has it, and the US survey median is marked as not converted.",
+   "quote": "\"KRW 215,870,881; USD 13,297\""
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "\"d business time\" is business hours divided by 24, not business days. L-00328 waited from 20 Oct to 30 Nov, about 256 business hours or 28 nine-hour working days, but reads \"10.3 d business time\"; L-00074 reads 80.4 d for about 215 working days.",
+   "quote": "MQL from Organic search: no touch; 10.3 d business time so far"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Question codes are cited as references for what files cannot show; no agent instruction or unfilled text found.",
+   "quote": "Read-only: no record was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The rejection alert names three months yet says \"for 2 months running\", and its own table shows four above 30% (Aug 31%, Sep 54%, Oct 43%, Nov 32%). The SLA note also gives 1 hour and 2 hours as the sources of limits applied as 30 and 90 minutes.",
+   "quote": "2026-09, 2026-10, 2026-11: rejection above 30% for 2 months running (ending 2026-11): start a scoring review"
+  }
+ ]
+}

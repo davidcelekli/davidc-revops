@@ -13,7 +13,7 @@ Win rate definition (the same as the pipeline health forecast review): won / (wo
 - **medium** `WL-INT-1` Buyers confirmed the CRM loss reason in 9 of 30 interviewed losses (30%, 95% interval 17%-48%). Read the CRM loss reasons as the reps' view, not the buyers'. *Metric:* loss reason quality: truth rate. *Threshold:* 50% [pack default]; vendors report 15% agreement (Clozd) and 50-70% disagreement (Corporate Visions). *Source:* RevOps wiki: loss reason quality (truth rate, Corporate Visions, vendor).
 - **medium** `WL-INT-2` 5 losses recorded as lost to a competitor were, to the buyer, no decision. They inflate competitive losses and hide no-decisions from the broad win rate. *Metric:* competitive losses that were no decision. *Threshold:* any [vendor: Corporate Visions found 24%]. *Source:* RevOps wiki: pipeline management (Corporate Visions, vendor).
 - **medium** `WL-LRQ-1` 23% of losses in the window have a blank or catch-all reason (19 blank, 35 catch-all such as "Other"). *Metric:* loss reason quality: reason recorded. *Threshold:* 20% [pack default]. *Source:* RevOps wiki: unreliable loss reasons (signal: most losses coded to a few broad reasons or "other"; Clozd, vendor).
-- **medium** `WL-LRQ-5` 43 of 143 losses above 25,000 USD have no written detail. *Metric:* loss reason quality: required detail. *Threshold:* 20% [pack default]; the line 25,000 [company: GitLab, USD 25,000]. *Source:* RevOps wiki: gitlab handbook GTM stages.
+- **medium** `WL-LRQ-5` 43 of 143 losses above $25,000 have no written detail. *Metric:* loss reason quality: required detail. *Threshold:* 20% [pack default]; the line $25,000 [company: GitLab, USD 25,000]. *Source:* RevOps wiki: gitlab handbook GTM stages.
 - **medium** `WL-LRQ-6` 12 of 47 losses give a reason that can't apply at the stage they were lost at (e.g. price lost in Discovery, before any proposal). *Metric:* reason fits the stage lost at. *Threshold:* 10% [pack default]; stage rules {"Price": "Proposal", "Terms and procurement": "Negotiation"} [pack default]. *Source:* pack default reasoning on RevOps wiki: unreliable loss reasons (reps pick "price" to close the record).
 - **medium** `WL-TRD-1` Price moved from 11% of losses in 2026-Q2 to 32% in 2026-Q3 (8 of 70 to 24 of 74, p=0.002). Check what changed before acting on it: a new picklist, a price change, a competitor, or reps' habits. *Metric:* loss reason share by quarter. *Threshold:* 10% change and p < 0.05, each quarter with 30+ losses [pack default]. *Source:* RevOps wiki: pipeline management (review results each quarter); two-proportion z-test [research].
 - **review** `WL-BC-3` 3 battlecard(s) need an update, an owner or a review: Brightlark (no owner), Corvane (updated 407 days ago, over the 180-day limit; review was due 2026-05-01), Quillon (updated 562 days ago, over the 180-day limit). *Metric:* battlecard owner and review date. *Threshold:* 180 days [pack default]. *Source:* RevOps wiki: stale playbooks and battlecards (fix: an owner and a review date for every page).
@@ -45,7 +45,7 @@ Win rate definition (the same as the pipeline health forecast review): won / (wo
 - Of recorded reasons: cause 68%, outcome 16% (one vendor found 44% outcomes), more than one reason 3%.
 - Two largest reasons: No decision, Price (43%).
 - No-decision reasons: 53.
-- Losses above 25,000 without written detail: 43 of 143.
+- Losses above $25,000 without written detail: 43 of 143.
 - Reasons that don't fit the stage lost at: 12 of 47 of losses with a stage rule ({"Price": "Proposal", "Terms and procurement": "Negotiation"}). Rows in lost_deals.csv.
 
 | Reason | Kind | Losses | Share | Values |
@@ -96,7 +96,7 @@ Quarter-on-quarter changes of 10+ points in a reason's share; tested only when b
 
 | From | To | Reason | Share then | Share now | p | Status |
 |---|---|---|---|---|---|---|
-| 2025-Q4 | 2026-Q1 | Timing | 33% (8 of 24) | 6% (4 of 70) | p<0.001 | small sample: not tested |
+| 2025-Q4 | 2026-Q1 | Timing | 33% (8 of 24) | 6% (4 of 70) | - | small sample: not tested |
 | 2026-Q2 | 2026-Q3 | Price | 11% (8 of 70) | 32% (24 of 74) | p=0.002 | shift |
 
 ## Why we win

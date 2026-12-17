@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Book sizes, +31% / -31% / +40% / -86%, 34 balance moves (9 + 25) and capacity match the CSVs.",
+   "quote": "| Enterprise (indicative only) | 2 | $14,887,350 | 0.31 | 1.9 | 2 | rebalance | 0.204, 2 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in $, and the report states USD.",
+   "quote": "Amounts are in USD (from the currency you gave)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coverage is pipeline over remaining quota (372,993 / 587,000 = 0.64) and needed coverage is 1 / 46.3%, as labelled.",
+   "quote": "Needed: 2.2x = 1 ÷ your 46.3% win rate by count (114 of 246 closed deals won)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read in full: requests for missing data are addressed to the reader; no agent instructions or placeholders.",
+   "quote": "Amounts are in USD (from the currency you gave)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The capacity bullet counts 12 active reps 'in a quota-carrying role (AE, AM)', then says the role of 6 of those 12 isn't recognised. Separately, one recommendation leaves open whether Zuri Rouriark's 42 companies move, while another says to move 34 off-segment companies to named reps, 33 of them Zuri's.",
+   "quote": "Counted, but the role isn't recognised: Dorin Sàpar, Hollis Griako, Ivo Nyrkpaer, Pell Quusern, Rhea Gissprialt, Rhea Pouxliass."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The section opens by saying quotas cover 0.38x of target and to fix them before hiring; larger hire counts are marked as not a plan.",
+   "quote": "**Quota check: quotas cover only 0.38x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

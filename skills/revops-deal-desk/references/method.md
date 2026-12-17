@@ -104,7 +104,8 @@ reported as "approver not recognised".
     assessed: currency mismatch". Rates and shares counted from deals are unaffected.
   - deals with no currency written join the run's only currency; when the files hold two or more,
     they are keyed "unstated" everywhere, also when the price book states a currency (exception `currency`, `realization.csv`, every per-currency
-    figure), and their amounts are shown with no symbol. Whenever more than one currency appears
+    figure), and their amounts are shown with no symbol. When no file states a currency at all, every amount is a plain
+    number and the Data check says so. Whenever more than one currency appears
     anywhere in the run (deals, price book, invoices or amendments), the leakage, timing and
     overbilling totals are `null` with `reconciliation.by_currency` beside them, even if only one
     currency has exceptions; `reconciliation.currencies_in_run` lists them.

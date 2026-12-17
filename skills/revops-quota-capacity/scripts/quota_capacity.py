@@ -783,6 +783,20 @@ def finding(fid, area, severity, text, metric, definition, value, threshold, sou
             "evidence": evidence}
 
 
+SHARE_METRICS = {"quota above capacity", "quota over-assignment", "capacity coverage", "share at quota", "SPIFF cost share",
+                 "double credit share"}
+
+
+def shown_value(f, ccy):
+    """A finding's value as a reader writes it: money with its currency, a share in percent."""
+    v = f["value"]
+    if not isinstance(v, (int, float)):
+        return v
+    if f["metric"] == "quota carried while ramping":
+        return money(v, ccy)
+    return f"{round(v * 100, 1):g}%" if f["metric"] in SHARE_METRICS else v
+
+
 # ---------------------------------------------------------------- credited bookings
 
 
@@ -857,7 +871,7 @@ def attainment(reps, bookings, cfg, w0, w1):
              "share_at_quota": (sum(1 for a in att if a >= 1.0) / len(att)) if att else None,
              "median": median(att), "p25": pct(att, 0.25), "p75": pct(att, 0.75),
              "mean": (sum(att) / len(att)) if att else None,
-             "top_20pct_share": (sum(top[:k]) / total) if total > 0 else None,
+             "top_20pct_reps": k, "top_20pct_share": (sum(top[:k]) / total) if total > 0 else None,
              "small_sample": len(inc) < cfg["small_sample"],
              "uses_roster_quota": sorted(r["rep"] for r in inc if r["quota_source"] == "quota"),
              "excluded": {r["rep"]: r["reason"] for r in rows if not r["included"]}}
@@ -1646,7 +1660,7 @@ def analyse(a, cfg, as_of):
             "QC-CAP-1", "capacity", "high", f"the team can deliver about {share(coverage)} of the target: a gap of "
             f"{money(gap, ccy)}" + (f", about {hires_needed} more {hire_role} hire(s) approved now" if hires_needed
                                     else ""),
-            "capacity coverage", D_CAP, r2(coverage, 3), "under 1", "Kellogg (practitioner); RevOps Impact "
+            "capacity coverage", D_CAP, r2(coverage, 3), "under 100%", "Kellogg (practitioner); RevOps Impact "
             "(practitioner); wiki capacity-coverage", [f"capacity {money(cap_net, ccy)} net, {money(cap_gross, ccy)} "
                                                         f"gross; target {money(target, ccy)}",
                                                         f"one {hire_role} hire approved at plan start adds "
@@ -1668,7 +1682,7 @@ def analyse(a, cfg, as_of):
         if cap_seated > 0 and quota_sum / cap_seated - 1 > hi + 1e-6:
             findings.append(finding(
                 "QC-QUO-2", "quotas", "high", f"quotas are {quota_sum / cap_seated * 100 - 100:.0f}% above what the "
-                "reps holding them can deliver: quota was not set from capacity", "quota vs capacity",
+                "reps holding them can deliver: quota was not set from capacity", "quota above capacity",
                 "sum of quotas of reps in seat at plan start / their net capacity - 1 (planned hires carry no quota "
                 "yet, so their capacity is left out)", r2(quota_sum / cap_seated - 1, 3),
                 f"above {hi * 100:g}% [pack default edge]", "Kellogg: quota = productivity capacity + an explicit "
@@ -1677,7 +1691,7 @@ def analyse(a, cfg, as_of):
     for x in fq:
         findings.append(finding(
             "QC-QUO-3", "quotas", "medium", f"{x['rep']} ({x['role']}, {x['segment']}) carries a full quota while "
-            f"ramping until {x['ramped_by']}", "ramp quota relief", "a rep ramping at plan start whose quota is at "
+            f"ramping until {x['ramped_by']}", "quota carried while ramping", "a rep ramping at plan start whose quota is at "
             "or above the median quota of ramped peers in the same role and segment", x["quota"],
             f"below {money(x['peer_median_quota'], ccy)} (peer median)", "comp one-pager: quota relief for new hires; "
             "Kellogg: ramping reps against full quota", [f"quota {money(x['quota'], ccy)}, peer median "
@@ -1878,7 +1892,7 @@ def report(R, cfg):
     if not R["findings"]:
         L.append("None.")
     for f in R["findings"]:
-        L.append(f"- **{f['severity']}** ({f['id']}) {f['finding']}. Metric: {f['metric']} = {f['value']} "
+        L.append(f"- **{f['severity']}** ({f['id']}) {f['finding']}. Metric: {f['metric']} = {shown_value(f, ccy)} "
                  f"(threshold {f['threshold']}; {f['source']}).")
     L += ["", "## Top-down vs bottom-up", ""]
     td = R["topdown"]
@@ -1935,7 +1949,7 @@ def report(R, cfg):
     if s["reps"]:
         L += [f"{s['reps']} reps{' (small sample)' if s['small_sample'] else ''}: {share(s['share_at_quota'])} at or "
               f"above quota; median {share(s['median'])}, 25th-75th percentile {share(s['p25'])}-{share(s['p75'])}, "
-              f"mean {share(s['mean'])}. Top 20% of reps brought {share(s['top_20pct_share'])} of credited bookings. "
+              f"mean {share(s['mean'])}. The top {s['top_20pct_reps']} of {s['reps']} reps brought {share(s['top_20pct_share'])} of credited bookings. "
               "For context: 48% of AEs at quota (Bridge Group 2026, survey); about a fifth in CRM vendor data that "
               "counts every seller.", ""]
         if s["uses_roster_quota"]:

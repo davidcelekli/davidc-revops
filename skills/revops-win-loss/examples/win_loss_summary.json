@@ -211,6 +211,7 @@
       "Price"
     ],
     "detail_line": 25000,
+    "detail_line_text": "$25,000",
     "large_losses": 143,
     "large_without_detail": 43,
     "detail_missing_share": 0.3007,
@@ -352,7 +353,7 @@
       "to_share": 0.0571,
       "from_losses": "8 of 24",
       "to_losses": "4 of 70",
-      "p": 0.0005,
+      "p": null,
       "status": "small sample: not tested"
     },
     {
@@ -615,11 +616,11 @@
       "id": "WL-LRQ-5",
       "area": "loss reasons",
       "severity": "medium",
-      "finding": "43 of 143 losses above 25,000 USD have no written detail.",
+      "finding": "43 of 143 losses above $25,000 have no written detail.",
       "metric": "loss reason quality: required detail",
-      "definition": "losses above 25,000 with a blank detail / losses above 25,000",
+      "definition": "losses above $25,000 with a blank detail / losses above $25,000",
       "value": 0.3007,
-      "threshold": "20% [pack default]; the line 25,000 [company: GitLab, USD 25,000]",
+      "threshold": "20% [pack default]; the line $25,000 [company: GitLab, USD 25,000]",
       "source": "wiki sources/gitlab-handbook-gtm-stages.md",
       "evidence": {
         "deals": [

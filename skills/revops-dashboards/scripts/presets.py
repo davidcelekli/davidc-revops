@@ -431,7 +431,8 @@ def pipeline(c):
         # total is open pipeline / target (won is not in it). Past week 3 of a quarter the week-3 multiple no
         # longer applies (the pipeline skill says "past week 3: use the forecast"), so a late quarter gets no
         # "needed" tick; to_go (open / target still to close) is the number that still means something.
-        rows = [[p["period"], p.get("total"), None if p.get("late") else p.get("target_coverage"), p.get("to_go"),
+        # A quarter whose target is already met needs no coverage either.
+        rows = [[p["period"], p.get("total"), None if p.get("late") or p.get("target_met") else p.get("target_coverage"), p.get("to_go"),
                  p.get("open_pipeline"), p.get("won"), p.get("target"), p.get("won_plus_open")] for p in periods]
         data = c.write("coverage.csv", ["period", "total", "target_coverage", "to_go", "open_pipeline", "won", "target",
                                         "won_plus_open"], rows)
@@ -448,20 +449,23 @@ def pipeline(c):
               detail=None if pace_id else "No pacing chart: this dashboard was built without each won deal's close date")
         cp = cur if not cur.get("late") else (periods[1] if len(periods) > 1 else None)
         if cp:
-            c.kpi("coverage", f"Pipeline coverage, {cp['period']}", cp.get("total"), cp.get("target_coverage"),
+            need_cp = None if cp.get("target_met") else cp.get("target_coverage")
+            c.kpi("coverage", f"Pipeline coverage, {cp['period']}", cp.get("total"), need_cp,
                   "[your history] " + (g(cov, "conversion_basis") or "week-3 conversion")
-                  if cp.get("target_coverage") is not None else None, "0.0x",
+                  if need_cp is not None else None, "0.0x",
                   explains="why" if pace_id else "where",
                   target_label="Needed at week 3", period=cp["period"], neutral=(cp is not cur) or None,
                   missing=f"{cp['period']} has no target" if cp.get("target") is None else None,
-                  detail=(f"{cur['period']} is past week 3; {cp['period']} has not reached it yet" if cp is not cur else None))
+                  detail=(f"{cur['period']} is past week 3; {cp['period']} has not reached it yet" if cp is not cur else
+                          "Target already met: this pipeline comes on top" if cp.get("target_met") else None))
         else:
             c.kpi("coverage", "Pipeline coverage", cur.get("total"), None, None, "0.0x", explains="where",
                   period=cur["period"], detail="Past week 3: judge the quarter by the forecast")
         x = lambda v: "no figure" if v is None else fmt.format_value(v, "0.0x")
         # with no multiple from their own history there is nothing to compare with: say why, never "0.0x"
         no_need = (g(cov, "target_coverage_why_not") or "there is no week-3 conversion history").rstrip(".")
-        needs = lambda p: p.get("target_coverage") is not None
+        needs = lambda p: p.get("target_coverage") is not None and not p.get("target_met")
+        met = bool(cur.get("target_met"))
         nxt = periods[1] if len(periods) > 1 else None
         # no coverage figure (no target for the quarter) is not 0.0x
         nxt_none = bool(nxt) and nxt.get("total") is None
@@ -475,6 +479,9 @@ def pipeline(c):
                    f"Open pipeline covers {x(cur.get('total'))} of {cur['period']}'s target")
         if cur_none:
             cur_txt = cur_cov
+        elif met:
+            cur_txt = cur_cov = (f"{cur['period']}'s target is already met; open pipeline worth {x(cur.get('total'))} of "
+                                 "it comes on top")
         elif cur.get("late"):
             cur_txt = (cur_cov
                        + (f" and {x(cur.get('to_go'))} of what is left to close" if cur.get("to_go") is not None else "")
@@ -486,21 +493,24 @@ def pipeline(c):
                                 f"; {nxt['period']} has {x(nxt.get('total'))}"))
         cov_next = ("Check the forecast for the rest of the quarter." if not nxt else
                     f"{nxt['period']} {why_none(nxt)} yet, so its coverage can't be judged." if nxt_none else
+                    f"{nxt['period']}'s target is already met." if nxt.get("target_met") else
                     f"How much {nxt['period']} needs is not assessed: {no_need}." if not needs(nxt) else
                     f"{nxt['period']} needs {x(nxt.get('target_coverage'))} by its week 3: build pipeline for it now.")
         wpo = "; ".join(f"{p['period']} {x(p['won_plus_open'])}" for p in periods if p.get("won_plus_open") is not None)
         facts["cov_txt"] = cov_title
+        needs_any = any(needs(p) for p in periods)
         bars = (dict(type="bullet", category="period", value="total", value_label="Open coverage", target="target_coverage",
-                     target_label="Needed at week 3") if any(needs(p) for p in periods) else
+                     target_label="Needed at week 3") if needs_any else
                 dict(type="column", x="period", y="total", y_label="Open coverage", sort="none"))
         c.add(id="coverage", title=cov_title, data=data, format="0.0x", **bars,
               subtitle="Open pipeline ÷ target (x)" + ("; the tick is the multiple your week-3 conversion history needs"
-                                                       if any(needs(p) for p in periods) else ""),
+                                                       if needs_any else ""),
               so_what=(f"Past week 3 the week-3 multiple no longer applies, so {cur['period']} is judged by the forecast. "
                        if cur.get("late") else "") + cov_next, position={"sizeX": 6, "sizeY": 7},
               note=("Coverage is open pipeline divided by target; won deals are not counted in it."
                     + (f" Won + open coverage (won so far plus open pipeline, divided by target): {wpo}." if wpo else "")
-                    + (f" No 'needed' tick on {cur['period']}: the quarter is past week 3." if cur.get("late") else "")))
+                    + (f" No 'needed' tick on {cur['period']}: its target is already met." if met and needs_any else
+                       f" No 'needed' tick on {cur['period']}: the quarter is past week 3." if cur.get("late") else "")))
         take.append(cur_txt + (f"; {nxt_txt}." if nxt else "."))
     else:
         c.missing("Coverage: the summary has no coverage section (targets or snapshots were missing).")
@@ -520,9 +530,13 @@ def pipeline(c):
               detail=f"{nm('commit', 'Commit')} {c.money(fcur.get('low'))} · {nm('best case', 'best case')} {c.money(fcur.get('high'))}")
     else:
         c.kpi("forecast", "Forecast", None, missing="the pipeline run produced no forecast")
-    sl = g(s, "slippage", "flagged")
-    c.kpi("slipped", "Slipped deals", sl, 0, "[pack default] no deal pushed out of its quarter", "0,0",
+    # the target is about deals that left their quarter, so only those are counted; the other late dates go beside it
+    seen = g(s, "slippage", "basis") is not None
+    sl, every = (g(s, "slippage", k) if seen else None for k in ("out_of_quarter", "flagged"))
+    inside = (every or 0) - (sl or 0)
+    c.kpi("slipped", "Slipped deals (out of their quarter)", sl, 0, "[pack default] no deal pushed out of its quarter", "0,0",
           explains="act", delta_good="down", period="open deals",
+          detail=(f"{inside} more had the close date pushed inside the quarter" if sl is not None and inside > 0 else None),
           missing="no close-date history or snapshots to see pushes")
     fc = c.table("forecast.csv")
     if fc:
@@ -585,15 +599,34 @@ def pipeline(c):
             ra, rb = tables.to_num(a.get("reached")), tables.to_num(b.get("reached"))
             if ra and rb is not None:
                 drops.append((1 - rb / ra, a["stage"], b["stage"]))
-        worst = max(drops) if drops else None
-        c.add(type="funnel", id="stage-funnel",
-              title=(f"{pct(worst[0])} of deals stop between {worst[1]} and {worst[2]}" if worst
-                     else f"{tables.to_num(first.get('reached')) or 0:,.0f} deals reached {first.get('stage')}"),
-              data="data/stage_conversion.csv", step="stage", value="reached", format="0,0",
-              subtitle="Deals that reached each stage, from closed history",
-              so_what=(f"Look at what {worst[1]} asks of the buyer: that step loses the most deals." if worst
-                       else "Only one stage has history."),
-              position={"sizeX": 6, "sizeY": 7})
+        steps = funnel_steps(sc["rows"])
+        if steps:
+            data = c.write("stage_funnel.csv", ["stage", "deals"], [[st, n] for st, n, _ in steps["bars"]])
+            top = max(steps["lost"].values())
+            most = [st for st, n in steps["lost"].items() if n == top]
+            names = most[0] if len(most) == 1 else ", ".join(most[:-1]) + " and " + most[-1]
+            allost = sum(steps["lost"].values())
+            c.add(type="funnel", id="stage-funnel",
+                  title=(f"No closed deal was lost: all {steps['bars'][-1][1]:,.0f} were won" if not top else
+                         f"{names} loses the most deals: {top:,.0f} of the {allost:,.0f} that were not won" if len(most) == 1 else
+                         f"{names} tie for the most deals lost: {top:,.0f} each of the {allost:,.0f} that were not won"),
+                  data=data, step="stage", value="deals", format="0,0",
+                  subtitle="Closed deals that reached each stage or were won without it, down to the deals won",
+                  so_what=(f"Look at what {names} {'asks' if len(most) == 1 else 'ask'} of the buyer before adding "
+                           "pipeline." if top else "Nothing to fix here."),
+                  note=(f"{steps['skipped']:,.0f} of the won deals skipped one or more later stages; they are counted as passing "
+                        "them, so every drop is a deal that was not won." if steps["skipped"] else None),
+                  position={"sizeX": 6, "sizeY": 7})
+        else:   # a run without wins per stage: say what moved on, not what was lost
+            worst = max(drops) if drops else None
+            c.add(type="funnel", id="stage-funnel",
+                  title=(f"{pct(worst[0])} of deals that reached {worst[1]} closed before {worst[2]}, won or lost" if worst
+                         else f"{tables.to_num(first.get('reached')) or 0:,.0f} deals reached {first.get('stage')}"),
+                  data="data/stage_conversion.csv", step="stage", value="reached", format="0,0",
+                  subtitle="Deals that reached each stage, from closed history",
+                  so_what=(f"Check how many of the deals that end at {worst[1]} were won before changing that step." if worst
+                           else "Only one stage has history."),
+                  position={"sizeX": 6, "sizeY": 7})
     else:
         c.missing("Stage funnel: stage_conversion.csv is not in the folder.")
 
@@ -644,6 +677,11 @@ def pipeline(c):
                  f"actuals{quarters(wide[0])}, which is not enough to act on" if wide else f": all {len(rows)} call within {band} "
                  "of actuals, over too few quarters to rely on"))
         facts["flag"] = flag
+        # a bar longer than the named rep's is in the chart: say why it isn't called a bias
+        longer = [r for r in wide if off and abs(r[1]) > abs(off[0][1])]
+        unsure = ("" if not longer else " " + ", ".join(f"{r[0]} ({fmt.format_value(r[1], '+0%')}{quarters(r)})" for r in longer)
+                  + (" shows a longer bar, but their" if len(longer) == 1 else " show longer bars, but their")
+                  + " quarters are too few or too mixed to call it a bias.")
         c.add(type="hbar", id="rep-bias",
               title=(f"{off[0][0]} calls {fmt.format_value(off[0][1], '+0%')} against actuals; {len(off)} of {len(rows)} reps "
                      f"{'has' if len(off) == 1 else 'have'} a clear bias, beyond {band}" if off else
@@ -652,7 +690,7 @@ def pipeline(c):
               diverging=True, band=[-flag, flag], diverging_labels=["Called under actual", "Called over actual"], format="+0.0%",
               y_label="Bias (% of actual)", subtitle=f"Each rep's forecast call against what closed, {_quarters_span(rows)} (%)",
               so_what=((f"Discount {off[0][0]}'s {nm('commit', 'commit')} by that margin until it comes back inside the band."
-                        if off[0][1] > 0 else f"{off[0][0]} closes more than the call says: ask what is being held back.") if off
+                        if off[0][1] > 0 else f"{off[0][0]} closes more than the call says: ask what is being held back.") + unsure if off
                        else "Rep calls can be taken at face value." if all_in
                        else "Take each call as given for now, and look again when more quarters have closed."),
               position={"sizeX": 6, "sizeY": 7})
@@ -675,7 +713,7 @@ def pipeline(c):
               subtitle="Open deals by time in their current stage, against that stage's median",
               so_what=f"{ag.get('flag') or 0} open deals have sat in their stage over "
                       f"{fmt.format_value(cfg.get('aging_flag', 2), '0.0[0]')}x the stage's usual (median) time: "
-                      "they lead the review list ↓",
+                      "ask each owner what it is waiting for. The review list ranks them with every other warning sign ↓",
               note=(ag.get("basis") or "")[:1].upper() + (ag.get("basis") or "")[1:] or None, position={"sizeX": 6, "sizeY": 7})
     else:
         c.missing("Aging: no stage history or stage-entered dates to measure time in stage.")
@@ -688,12 +726,14 @@ def pipeline(c):
                  ("Pushed out", -(wf.get("pushed_out") or 0)), ("End", wf.get("end"))]
         data = c.write("pipeline_waterfall.csv", ["step", "amount"], steps)
         facts["wf"] = wf
+        wq = wf.get("period") or g(s, "current_quarter") or (periods[0]["period"] if periods else "this quarter")
+        facts["wq"] = wq
         c.add(type="waterfall", id="pipeline-movement",
-              title=f"Open pipeline fell from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}"
+              title=f"Pipeline closing in {wq} fell from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}"
                     if (wf.get("end") or 0) < wf["start"] else
-                    f"Open pipeline grew from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}",
+                    f"Pipeline closing in {wq} grew from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}",
               data=data, x="step", y="amount", totals=["Start", "End"], format=c.mfmt,
-              subtitle=f"What added and took away open pipeline, {wf.get('from')} to {wf.get('to')} ({c.unit})",
+              subtitle=f"Open deals due to close in {wq}: what added and took away, {wf.get('from')} to {wf.get('to')} ({c.unit})",
               so_what=(f"Lost deals took out {c.money(wf.get('lost'))}, more than the {c.money(wf.get('new'))} added: "
                        "what is left has to cover the quarter →"
                        if (wf.get("lost") or 0) > (wf.get("new") or 0) else
@@ -797,6 +837,25 @@ def pipeline_losses(c):
           position={"sizeX": 6, "sizeY": 7})
 
 
+def funnel_steps(rows):
+    """The stage funnel down to the win, from stage_conversion.csv: {"bars": [(stage, deals, won)], "lost": {stage:
+    deals not won whose furthest stage it was}, "skipped": wins that skipped a later stage}. A deal won straight from an earlier stage
+    counts as passing the ones it skipped, so each drop is a deal that was not won. Wins come from the won column, or
+    from the win probability (older runs); None without either."""
+    got = []
+    for r in rows:
+        n, w, p = (tables.to_num(r.get(k)) for k in ("reached", "won", "win_probability"))
+        if n is None or (w is None and p is None):
+            return None
+        got.append((r["stage"], n, w if w is not None else round(n * p)))
+    wins = got[0][2] if got else 0
+    if not got or not got[0][1]:
+        return None
+    left = [n - w for _, n, w in got] + [0]
+    return {"bars": [(st, n + wins - w, w) for st, n, w in got] + [("Won", wins, wins)],
+            "lost": {st: left[i] - left[i + 1] for i, (st, _, _) in enumerate(got)}, "skipped": wins - got[-1][2]}
+
+
 def upper1(text):
     """First letter upper case, the rest as the team wrote it."""
     return text[:1].upper() + text[1:]
@@ -895,7 +954,7 @@ def _pipeline_story(c, f):
     c.section("where", "Where we are", where,
               ["bookings-pace", "forecast-range"] if pace else ["coverage", "forecast-range"])
     wf = f.get("wf")
-    why = (f"Lost deals took {c.money(wf.get('lost'))} out of open pipeline since {wf.get('from')}, against "
+    why = (f"Lost deals took {c.money(wf.get('lost'))} out of the pipeline closing in {f['wq']} since {wf.get('from')}, against "
            f"{c.money(wf.get('new'))} added." if wf else
            f"{f['cov_txt']}." if f.get("cov_txt") else
            f"The model expects {c.money(f.get('point'))} for {cur}" + (f" against a {c.money(f['target'])} target." if f.get("target") else "."))
@@ -1656,6 +1715,9 @@ def capacity_detail(cap):
     if not hires:
         return None
     ok = [h for h in hires if not h.get("exceeds_team_multiple")]
+    if ok and ok[0].get("shows_gap_only"):
+        return (f"Closing it by hiring alone implies {ok[0]['hires_needed']} hires for a team of {cap.get('reps_active')}: "
+                "check the target, quotas and ramp first")
     if ok:
         return f"{ok[0]['hires_needed']} hire(s) close the gap"
     most = cap.get("max_plausible_hires")

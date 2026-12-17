@@ -101,7 +101,7 @@ DEFAULTS = {
     "concentration_share": 40,
     "quota_ote_range": [4, 5], "quota_ote_range_smb": [2.5, 3.5],
     "small_sample": 30,
-    "date_order": "auto", "currency": None, "quota_cover_min": 0.8, "max_hire_multiple": 3, "exclude_house_owners": True,
+    "date_order": "auto", "currency": None, "quota_cover_min": 0.8, "max_hire_multiple": 3, "hire_team_multiple": 1.5, "exclude_house_owners": True,
 }
 # A cell a spreadsheet would run as a formula; plain numbers such as "-12%" or "+15%" are left alone.
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
@@ -1377,6 +1377,15 @@ def idle_owned(accts, acc_cols, as_of, cfg, median_cycle, inactive=(), dates=Non
             "by_rep": {k: {**v, "rate": round(v["idle"] / v["owned"], 3)} for k, v in sorted(by_rep.items())}}
 
 
+def some(names, n):
+    """The first n names, and how many more there are."""
+    return ", ".join(names[:n]) + (f" and {len(names) - n} more" if len(names) > n else "")
+
+
+def unit_load(unit, metric):
+    return unit["tier_w" if metric == "tier_weighted" else metric]
+
+
 def territories_premature(n_quota_reps, cfg):
     """A few reps are healthy on round robin; territories added too early is a known failure (wiki:
     icp-segmentation-territories)."""
@@ -1515,6 +1524,10 @@ def capacity(reps, history, p, cfg, as_of, target):
     res["max_plausible_hires"] = math.floor(cfg["max_hire_multiple"] * len(act))
     for h in hires:
         h["exceeds_team_multiple"] = h["hires_needed"] is not None and h["hires_needed"] > res["max_plausible_hires"]
+        # a team past hire_team_multiple x today's size: the count says how big the gap is, not whom to hire
+        n = h["hires_needed"]
+        h["team_after"] = None if n is None else len(act) + n
+        h["shows_gap_only"] = n is not None and n > 1 and len(act) + n > cfg["hire_team_multiple"] * len(act)
     res["hires"] = hires
     res["status"] = "gap" if res["gap"] > 0 else "covered"
     return res
@@ -2045,6 +2058,18 @@ def main(argv=None):
     for rid in active:
         if rid not in excluded:
             by_group[reps[rid]["peer_primary"]].append(rid)
+    # suggestions are spread: each one counts toward the next (largest first), one rep per company, and a rep who
+    # hands companies over in the balance moves is asked last, so no rep is told both to give and to take
+    givers = {m["from_rep"] for m in moves if m["type"] == "balance"}
+    pending = set(house) | set(non_sellers)   # owners whose books wait on a decision of their own
+    load, pick = {r: after[r][metric] for r in active}, {}
+    off_units = {x["root"]: keys.get(x["root"]) for aid, x in accts.items() if owner_after[aid] in active and
+                 keys.get(x["root"]) not in ("(missing)", reps[owner_after[aid]]["peer_primary"])}
+    for uid in sorted(off_units, key=lambda u: (-unit_load(units[u], metric), u)):
+        reps_in = [r for r in by_group.get(off_units[uid], []) if r not in givers] or by_group.get(off_units[uid])
+        if reps_in:
+            pick[uid] = min(reps_in, key=lambda r: (load[r], r))
+            load[pick[uid]] += unit_load(units[uid], metric)
     for aid, x in sorted(accts.items()):
         o, uid = owner_after[aid], x["root"]
         k = keys.get(uid)
@@ -2054,10 +2079,12 @@ def main(argv=None):
             review.append({**base, "type": "missing segment value", "to_rep": "", "peer_group": "",
                            "reason": f"no {applied} value: fill it (or infer it, labelled inferred), then assign it to a rep in the matching group"})
         elif o in active and k != reps[o]["peer_primary"] and by_group.get(k):
-            to = min(by_group[k], key=lambda r: (after[r][metric], r))
+            to, lock = pick[uid], units[uid]["lock_reason"]
+            when = (f"move only if {o}'s companies are to change hands: see the decision on {o}" if o in pending else
+                    "move at the next planning cycle")
             review.append({**base, "type": "off-segment", "to_rep": to, "peer_group": k,
                            "reason": f"{applied} is {k} but {o} works {reps[o]['peer_primary']}; suggested: {to}, the "
-                                     f"least-loaded {k} rep. One rep, one segment: move at the next planning cycle"})
+                                     f"least-loaded {k} rep, counting the other suggestions. One rep, one segment: {when}" + (f", and not while it is locked ({lock})" if lock else "")})
         elif o in active and k != reps[o]["peer_primary"]:
             review.append({**base, "type": "off-segment, no rep in group", "to_rep": "", "peer_group": k,
                            "reason": f"{applied} is {k} but no active rep works {k}: decide whether to staff it or keep it with {o}"})
@@ -2164,6 +2191,12 @@ def main(argv=None):
     n_quota_reps = cap.get("reps_with_quota", 0)
     premature = territories_premature(n_quota_reps, cfg)
 
+    off_rows = {r["company_id"]: r for r in review if r["type"] == "off-segment"}
+
+    def off_hint(owners):
+        n = sum(r["from_rep"] in owners for r in off_rows.values())
+        return f" (if they move, `moves.csv` suggests a rep for the {n} outside the owner's segment)" if n else ""
+
     # recommendations
     recs = []
     if premature:
@@ -2204,14 +2237,14 @@ def main(argv=None):
                      "owner": "sales leader", "effort": "S", "decision": True})
     if house:
         recs.append({"when": "this quarter", "what": f"Confirm whether {', '.join(house)} {'is a house or catch-all owner' if len(house) == 1 else 'are house or catch-all owners'}; "
-                     "if so, decide which of those companies go to segment reps and which stay as house accounts",
+                     "if so, decide which of those companies go to segment reps and which stay as house accounts" + off_hint(house),
                      "why": "no quota, no roster segment and the largest book in the peer group"
                             + ("; left out of the peer means and balance moves until you decide" if house_out else ""),
                      "measure": "companies held by owners with no quota", "owner": "sales leader and RevOps",
                      "effort": "S", "decision": True})
     if non_sellers:
         n = sum(before[k]["companies"] for k in non_sellers)
-        recs.append({"when": "this quarter", "what": f"Decide who takes the {n} compan{'y' if n == 1 else 'ies'} owned by {', '.join(sorted(non_sellers))}, or confirm that they sell them or that the accounts stay there",
+        recs.append({"when": "this quarter", "what": f"Decide who takes the {n} compan{'y' if n == 1 else 'ies'} owned by {', '.join(sorted(non_sellers))}, or confirm that they sell them or that the accounts stay there" + off_hint(non_sellers),
                      "why": "; ".join(f"{k}: {v}" for k, v in sorted(non_sellers.items())),
                      "measure": "companies held by owners with no quota", "owner": "sales leader and RevOps",
                      "effort": "S", "decision": True})
@@ -2241,8 +2274,11 @@ def main(argv=None):
     hires_ok = [h for h in cap.get("hires", []) if h["hires_needed"] is not None]
     plausible = [h for h in hires_ok if not h["exceeds_team_multiple"]]
     if cap.get("status") == "gap" and cap.get("quota_shortfall"):
-        cond = (f"if quotas stay as they are, {plausible[0]['hires_needed']} hire(s) opened at the {plausible[0]['start']} "
-                "would close the gap" if plausible else
+        cond = ((f"if quotas stay as they are, the gap equals {plausible[0]['hires_needed']} hires for a team of "
+                 f"{cap['reps_active']}, a sign to check the target, quotas and ramp, not a hiring plan"
+                 if plausible[0]["shows_gap_only"] else
+                 f"if quotas stay as they are, {plausible[0]['hires_needed']} hire(s) opened at the {plausible[0]['start']} "
+                 "would close the gap") if plausible else
                 f"if quotas stay as they are, every hiring option needs more than {cfg['max_hire_multiple']}x the current "
                 f"team of {cap['reps_active']} active reps, which is not a plan")
         recs.append({"when": "this quarter", "what": "Set or raise quotas to cover the target before deciding on hires",
@@ -2250,9 +2286,19 @@ def main(argv=None):
                             f"{money(cap['gap'])} gap is quota nobody carries; {cond}",
                      "measure": "quota assigned vs target, then capacity vs target", "owner": "sales leader and finance",
                      "effort": "M", "decision": True})
+    elif cap.get("status") == "gap" and hires_ok and hires_ok[0]["shows_gap_only"]:
+        h, sold = hires_ok[0], sum(v["bookings"] for v in (cap.get("trailing_12m") or {}).values())
+        recs.append({"when": "this quarter", "what": "Check the target, the quotas and the ramp and attainment behind the "
+                     f"{money(cap['gap'])} capacity gap before planning any hires",
+                     "why": f"capacity {money(cap['capacity'])} vs target {money(target)}"
+                            + (f" ({money(sold)} booked in the last 12 months)" if sold else "")
+                            + f": closing the gap by hiring alone would mean {h['hires_needed']} hires on a team of "
+                            f"{cap['reps_active']}, opened at the {h['start']}, which shows the size of the gap, not a plan",
+                     "measure": "capacity vs target once target, quotas and ramp are confirmed; then agree a hiring number "
+                                "or a lower target", "owner": "sales leader and finance", "effort": "M", "decision": True})
     elif cap.get("status") == "gap" and plausible:
         h = plausible[0]
-        h2 = plausible[1] if len(plausible) > 1 else None
+        h2 = plausible[1] if len(plausible) > 1 and not plausible[1]["shows_gap_only"] else None
         recs.append({"when": "this quarter", "what": f"Hire {h['hires_needed']} rep{'s' if h['hires_needed'] != 1 else ''}, opening the roles at the {h['start']}"
                      + (f" (or {h2['hires_needed']} if opened at the {h2['start']})" if h2 else "")
                      + (f"; they start about {cap['hire_lead_months']:g} months after the role opens" if cap.get("hire_lead_months") else ""),
@@ -2264,10 +2310,21 @@ def main(argv=None):
                      "why": f"at your attrition input of {cap['attrition']['rate']:.0%} a year, {cap['attrition']['expected_departures']:g} reps are expected to leave",
                      "measure": "open seats and days each seat stays empty", "owner": "sales leader and finance",
                      "effort": "M", "decision": True})
-    offs = len({r["company_id"] for r in review if r["type"] == "off-segment"})
+    off_rows = {r["company_id"]: r for r in review if r["type"] == "off-segment"}
+    offs = len(off_rows)
+    # a company waits when its owner's whole book is up for a decision, or while it is locked
+    off_wait = {c: r["from_rep"] for c, r in off_rows.items() if r["from_rep"] in pending}
+    off_locked = {c for c in off_rows if c not in off_wait and units[c]["lock_reason"]}
+    off_go = offs - len(off_wait) - len(off_locked)
     offs_norep = len({r["company_id"] for r in review if r["type"] == "off-segment, no rep in group"})
-    if offs:
-        recs.append({"when": "this quarter", "what": f"Move the {offs} off-segment companies listed in `moves.csv` (action review) to the suggested reps in their segment at the next planning cycle",
+    if off_go or off_locked:
+        recs.append({"when": "this quarter", "what": (
+                         f"Move {off_go} off-segment compan{'y' if off_go == 1 else 'ies'} listed in `moves.csv` (action review) to the "
+                         f"suggested {'rep in its' if off_go == 1 else 'reps in their'} segment at the next planning cycle" if off_go else
+                         f"Plan the move of {len(off_locked)} off-segment compan{'y' if len(off_locked) == 1 else 'ies'} listed in "
+                         "`moves.csv` (action review) once no longer locked")
+                     + (f"; {len(off_locked)} more {'waits' if len(off_locked) == 1 else 'wait'} until the open deal closes or the lock ends" if off_go and off_locked else "")
+                     + (f". The other {len(off_wait)} wait for the decision on {', '.join(sorted(set(off_wait.values())))}" if off_wait else ""),
                      "why": "one rep, one segment", "measure": "reps with accounts in more than one segment", "owner": "RevOps",
                      "effort": "M"})
     low_cov = [r["dimension"] for r in explorer if r["coverage"] < cfg["min_coverage"] and r["dimension"] in ("company_type", "use_case")]
@@ -2540,7 +2597,11 @@ def main(argv=None):
                  "enterprise 15-40 [practitioner, no source cited]).")
     if offs:
         L.append(f"Off-segment companies (rep owns accounts outside their peer group): {offs}, listed in `moves.csv` "
-                 "as `action = review`, type `off-segment`, each with a suggested rep. One rep, one segment [practitioner].")
+                 "as `action = review`, type `off-segment`, each with a suggested rep. One rep, one segment [practitioner]."
+                 + (f" {len(off_wait)} of them belong to {', '.join(sorted(set(off_wait.values())))} and move only if you decide "
+                    "that those companies change hands." if off_wait else "")
+                 + (f" {len(off_locked)} more {'is' if len(off_locked) == 1 else 'are'} locked today (open pipeline or a lock in "
+                    f"the file) and {'stays' if len(off_locked) == 1 else 'stay'} until that ends." if off_locked else ""))
     if offs_norep:
         L.append(f"Off-segment companies whose group has no active rep: {offs_norep}, listed in `moves.csv` as type "
                  "`off-segment, no rep in group`: staff the group or keep them where they are.")
@@ -2576,7 +2637,10 @@ def main(argv=None):
           "large accounts lost sales after reassignment unless a handover was run]."
           + (" Balancing on pipeline: accounts with open pipeline are locked by rule, so only the rest can move, "
              "and pipeline balance can improve only by moving companies with no pipeline." if metric == "pipeline" else ""),
-          "- Where each group stopped: " + "; ".join(f"{g}: {s}" for g, s in sorted(stop.items())) + ".", ""]
+          "- Where each group stopped: " + "; ".join(
+              f"{g}: {s}" + (f", so {gstats_after[g]['outside_band']} of {gstats_after[g]['reps']} reps are still outside the "
+                             "band after these moves" if g in gstats_after and gstats_after[g].get("outside_band") else "")
+              for g, s in sorted(stop.items())) + ".", ""]
     for m in (moves + holds)[:15]:
         L.append(f"- {m['action']} {m['account_id']} ({m['account_name']}) {m['from_rep']} → {m['to_rep'] or '-'}: {m['reason']}.")
     if len(moves + holds) > 15:
@@ -2594,14 +2658,16 @@ def main(argv=None):
                else cap["attainment_source"])
         L.append(f"- Capacity for the next 12 months: **{money(cap['capacity'])}** = quota × attainment ({cap['attainment']:.0%}, "
                  f"{src}) × ramp ({cfg['ramp_months']}-month linear ramp [research firm: Bridge Group average; linear is a pack default]), "
-                 f"for {cap['reps_with_quota']} active reps with a quota in a quota-carrying role "
-                 f"({', '.join(cap['quota_roles']) or 'none set'}; capacity is counted by role [practitioner: Kellogg])."
-                 + (f" Left out as non-quota roles: {', '.join(cap['roles_excluded'])}." if cap["roles_excluded"] else "")
-                 + (f" Counted, but the role isn't recognised: {', '.join(cap['roles_unknown_counted'][:8])}." if cap["roles_unknown_counted"] else ""))
+                 f"for {cap['reps_with_quota']} active reps with a quota. Capacity is counted by role [practitioner: "
+                 f"Kellogg]: {cap['reps_with_quota'] - len(cap['roles_unknown_counted'])} in a quota-carrying role "
+                 f"({', '.join(cap['quota_roles']) or 'none set'})"
+                 + (f" and {len(cap['roles_unknown_counted'])} whose role is blank or not one of those, counted because they "
+                    f"carry a quota: {some(cap['roles_unknown_counted'], 8)}." if cap["roles_unknown_counted"] else ".")
+                 + (f" Left out as non-quota roles: {', '.join(cap['roles_excluded'])}." if cap["roles_excluded"] else ""))
         if cap["attainment_source"] != "config":
             L.append("- Attainment counts only reps fully ramped for the whole 12-month window (start at least the ramp "
                      "period before the window opens) [practitioner: Kellogg, ramped rep equivalents]"
-                     + (f"; still ramping in the window and left out: {', '.join(cap['ramping_in_window'][:8])}." if cap.get("ramping_in_window") else "."))
+                     + (f"; still ramping in the window and left out: {some(cap['ramping_in_window'], 8)}." if cap.get("ramping_in_window") else "."))
         at = cap["attrition"]
         if at["rate"]:
             L.append(f"- Attrition buffer: {at['rate']:.0%} of reps a year (your input, not a benchmark) = "
@@ -2614,6 +2680,10 @@ def main(argv=None):
                      f"of capacity this year, with a {at['backfill_lead_months']:g}-month gap before the backfill starts and its ramp.")
         if target is not None:
             L.append(f"- Target {money(target)}: " + (f"**gap of {money(cap['gap'])}**." if cap["gap"] > 0 else f"covered with {money(-cap['gap'])} to spare."))
+            sold = sum(v["bookings"] for v in (cap.get("trailing_12m") or {}).values())
+            if sold > target:
+                L.append(f"  - The target is below the {money(sold)} these reps booked in the last 12 months: confirm it is the "
+                         "right target (period, scope, currency) before reading the gap.")
             short = cap.get("quota_shortfall")
             if cap.get("hires"):
                 L.append(f"  - Hiring lead time: {cap['hire_lead_months']:g} months from opening a role to the start date "
@@ -2624,6 +2694,12 @@ def main(argv=None):
                      else f"{h['hires_needed']} (") + f"each adds about {money(h['contribution_each'])} this year)."
                     if h["hires_needed"] is not None else "not assessed (a hire at this point adds nothing this year).")
                     + (f" Not a plan: more than {cfg['max_hire_multiple']}x the current team." if h.get("exceeds_team_multiple") else ""))
+            grow = next((h for h in cap.get("hires", []) if h.get("shows_gap_only")), None)
+            if grow:
+                L.append(f"  - {grow['hires_needed']} hires would take the team from {cap['reps_active']} to {grow['team_after']}. "
+                         f"Past {cfg['hire_team_multiple']:g}x today's team [pack default], a hire count shows how big the gap "
+                         "is, not a plan: check the target, the quotas and the ramp first, then make the gap that is left a "
+                         "hiring plan or lower the target.")
             big = [h for h in cap.get("hires", []) if h.get("exceeds_team_multiple")]
             if big:
                 L.append(f"  - {len(big)} of these option(s) need more than {cfg['max_hire_multiple']}x the current team of "

@@ -263,6 +263,9 @@ class StratifiedByType(unittest.TestCase):
         mix = {x["variable"]: x for x in res["type_mix"]}
         self.assertIn("contacts_engaged", mix)
         self.assertGreater(mix["contacts_engaged"]["stratified_p_value"], 0.05)
+        # the report explains the mix with this data's own rates, not with what is usual elsewhere
+        self.assertEqual(m.type_rates(mix["contacts_engaged"]["types"]),
+                         " (won in these two groups: Expansion 140 of 200, New business 40 of 200)")
 
     def test_type_mix_verdict_never_says_differs(self):
         """Round 2: the finding was dropped but the verdict (summary, engagement_vs_outcome.csv, report table) still

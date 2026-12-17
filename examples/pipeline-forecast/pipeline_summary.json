@@ -896,6 +896,58 @@
           "stage_probability": 0.781,
           "shortfall": 39463.799999999996
         }
+      ],
+      "model_deals": [
+        {
+          "id": "OP01552",
+          "account": "Account 297",
+          "owner": "R06",
+          "stage": "Proposal sent",
+          "amount": 189900.0,
+          "category": "best case",
+          "stage_probability": 0.556,
+          "expected": 105584.40000000001
+        },
+        {
+          "id": "OP01612",
+          "account": "Account 683",
+          "owner": "R05",
+          "stage": "Demo scheduled",
+          "amount": 250100.0,
+          "category": "best case",
+          "stage_probability": 0.407,
+          "expected": 101790.7
+        },
+        {
+          "id": "OP01566",
+          "account": "Account 417",
+          "owner": "R04",
+          "stage": "Proposal sent",
+          "amount": 165700.0,
+          "category": "best case",
+          "stage_probability": 0.556,
+          "expected": 92129.20000000001
+        },
+        {
+          "id": "OP01551",
+          "account": "Account 338",
+          "owner": "R02",
+          "stage": "Demo scheduled",
+          "amount": 160300.0,
+          "category": "pipeline",
+          "stage_probability": 0.407,
+          "expected": 65242.1
+        },
+        {
+          "id": "OP01517",
+          "account": "Account 217",
+          "owner": "R06",
+          "stage": "Contract sent",
+          "amount": 55100.0,
+          "category": "best case",
+          "stage_probability": 0.909,
+          "expected": 50085.9
+        }
       ]
     },
     "next": {

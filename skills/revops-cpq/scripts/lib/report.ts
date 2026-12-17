@@ -16,6 +16,7 @@ export function quoteReport(file: PricedFile): string {
   L.push(`# Quote: ${say(quote.name ?? file.template.name)}`, "");
   L.push(`Status: **${file.status.replace(/_/g, " ")}**. Template ${say(file.template.slug)}, ${say(quote.currency)}, ${quote.term_months} months${quote.start_on === null ? "" : ` from ${quote.start_on}`}.`, "");
   if (file.opportunity_id !== undefined || file.opportunity_stage !== undefined) L.push(`CRM opportunity: ${file.opportunity_id === undefined ? "not given" : say(file.opportunity_id)}${file.opportunity_stage === undefined ? "" : `, stage ${say(file.opportunity_stage)}`}.`, "");
+  if (file.before_you_send !== undefined) L.push(`**Before you send it:** ${file.before_you_send}.`, "");
   if (file.status === "needs_approval") L.push("The document is refused until the discounts below are approved (add them to the quote's `approved` list) or lowered.", "");
   if (file.status === "missing_values") L.push("The document is refused until every template variable below has a value.", "");
   if (file.status === "problems") L.push("The document is refused until the problems under Document readiness are fixed.", "");

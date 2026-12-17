@@ -564,6 +564,10 @@ class Retention(Tmp):
         before = self.get(out, "cohort", "2025-Q2", "before 2025-01")
         self.assertEqual(before["nrr_pct"], 105.0)
 
+    def test_a_cohort_that_lost_everything_reads_zero_not_minus_zero(self):
+        self.assertEqual([str(v) for v in rn.ratios(300.3, 0.1, 0.2, 300.2000001)], ["0.0", "0.0"])
+        self.assertEqual(rn.pct(-0.0), "0.0%")
+
     def test_unknown_opening_is_not_assessed_never_zero(self):
         out = self.ret(BOOK + [["E", "2025-03", "", "0", "50", "0", "0"]])
         self.assertTrue(self.get(out, "quarter", "2025-Q2")["status"].startswith("not assessed"))
@@ -906,6 +910,34 @@ class Backtest(Tmp):
         self.assertEqual((bt["missed_churn"], bt["false_alarms"]), (12, 3))
         self.assertLess(bt["auc"], 0.5)
         self.assertNotIn("validated", json.dumps(bt))
+
+    def test_a_seat_count_with_no_stated_window_is_not_given_one_as_fact(self):
+        self.build(self.CH12, self.ST28)
+        c = write_csv(os.path.join(self.d, "c.csv"), H, [[a, "K" + a, "2026-01-01", "2027-01-15", "12", "no", "", "", "1000",
+                                                        "USD", "x"] for a in self.ST28])
+        out = os.path.join(self.d, "seats")
+        run("--contracts", c, "--signals", os.path.join(self.d, "s.csv"), "--as-of", AS_OF.isoformat(), "--out", out)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("it doesn't state a window, so each figure is taken as covering 30 days", text)
+        self.assertNotIn("; window 30 days", text)
+
+    def test_a_run_whose_score_does_not_separate_lists_a_red_account_without_calling_for_action(self):
+        for red, tier in ((lambda a, d: a in ("S00", "S01", "S02"), "watch"),                    # red stayed: no signal in it
+                          (lambda a, d: a.startswith("C") or a == "S00", "action")):              # red churned: it separates
+            self.build(self.CH12, self.ST28, red=red)
+            with open(os.path.join(self.d, "s.csv"), "a", newline="", encoding="utf-8") as fh:   # today: red on one low signal
+                csv.writer(fh).writerow(["S00", "2026-11-30", "60", "100", "0", "50", "2", "8", "0"])
+            c = write_csv(os.path.join(self.d, "c.csv"), H, [[a, "K" + a, "2026-01-01", "2027-01-15", "12", "no", "", "", "1000",
+                                                            "USD", "x"] for a in self.ST28])
+            out = os.path.join(self.d, "o_" + tier)
+            code, res = run("--contracts", c, "--arr-movements", os.path.join(self.d, "m.csv"), "--signals", os.path.join(self.d, "s.csv"),
+                    "--as-of", AS_OF.isoformat(), "--out", out)
+            self.assertEqual(code, 0, res)
+            with open(os.path.join(out, "at_risk.csv"), newline="", encoding="utf-8") as fh:
+                self.assertEqual({r["account"]: r["tier"] for r in csv.DictReader(fh)}["S00"], tier)
+            with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+                self.assertEqual("puts no account in the action list" in fh.read(), tier == "watch")
 
     def test_small_sample_is_the_verdict_with_few_churns(self):
         bt = self.bt(["C1", "C2", "C3", "C4"], ["S1", "S2", "S3"], red=lambda a, d: a.startswith("C"))
@@ -1381,6 +1413,16 @@ class AtRiskTiers(Tmp):
         self.assertEqual(risk["RED"]["band"], "Red")                          # rn_at_risk reads account + band
         order = [r["tier"] for r in rn.at_risk(cal, h, champ, cfg)]
         self.assertEqual(order, sorted(order))                                # action rows first
+        # the back-test says not to act on the bands: a band alone is listed, not in the action list
+        calm = {k: {**v, "signals": {s: 100.0 for s in v["signals"]}} for k, v in h.items()}
+        loose = {r["account"]: r["tier"] for r in rn.at_risk(cal, calm, champ, cfg, trust_bands=False)}
+        self.assertEqual(loose, {"RED": "watch", "YEL": "watch", "LEFT": "action", "GRN": "watch", "NOSIG": "watch"})
+        weak = {k: {**v, "signals": {"usage": 10.0}} if v["band"] == "Red" else v for k, v in calm.items()}
+        weak["YEL"] = {**calm["YEL"], "signals": {"usage": 10.0}}            # quiet champion + a weak signal: two kinds
+        loose = {r["account"]: r["tier"] for r in rn.at_risk(cal, weak, champ, cfg, trust_bands=False)}
+        self.assertEqual((loose["RED"], loose["YEL"]), ("watch", "action"))
+        weak["RED"] = {**calm["RED"], "signals": {"usage": 10.0, "late_payment": 10.0}}     # two low signals: evidence, not the band
+        self.assertEqual({r["account"]: r["tier"] for r in rn.at_risk(cal, weak, champ, cfg, trust_bands=False)}["RED"], "action")
         self.assertIn("tier", rn.AT_RISK_COLS)
         self.assertEqual(rn.AT_RISK_COLS[:13], ["account", "health_score", "band", "coverage", "reasons", "renewal_date",
                                                 "days_to_renewal", "bucket", "owner", "annual_value", "currency",
@@ -1399,6 +1441,16 @@ class AtRiskTiers(Tmp):
         self.assertEqual((risk["Q"]["tier"], risk["P"]["tier"]), ("action", "watch"))   # champion's own 40 isn't extra
         self.assertIn("weak signal: late_payment 10", risk["Q"]["reasons"])
         self.assertNotIn("weak signal", risk["P"]["reasons"])
+
+    def test_the_part_of_an_account_that_renews_first_is_shown_beside_its_total(self):
+        cal = self.contracts(H, [["K", "C1", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"],
+                                 ["K", "C2", "2026-01-01", "2027-12-15", "24", "no", "", "", "9000", "USD", "x"],
+                                 ["L", "C3", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"]])
+        champ = {"by_account": {k.lower(): {"account": k, "left": [], "inactive": ["x, 90 days"], "active": []} for k in "KL"}}
+        risk = {r["account"]: r for r in rn.at_risk(cal, {}, champ, rn.config())}
+        self.assertEqual((risk["K"]["annual_value"], risk["K"]["renewing_then"]), (10000, 1000))
+        self.assertEqual(rn.risk_value(risk["K"]), "$10,000 ($1,000 renews then)")
+        self.assertEqual(rn.risk_value(risk["L"]), "$1,000")
 
     def test_two_signals_on_a_green_account_need_action(self):
         cal = self.contracts(H, [["TWO", "C1", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"]])
@@ -1431,6 +1483,30 @@ class WeightsStated(Tmp):
         text = self.report_text(rn.config({"health_weights": w}))
         self.assertIn("sum to 100", text)
         self.assertNotIn("sum to 120", text)
+
+    def test_cohort_table_says_its_rates_run_since_the_start(self):
+        ret = Retention.ret(self, BOOK)
+        text = "\n".join(rn.report(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []},
+                                   [], None, {}, {"status": "not tested on your data: x"}, ret, [], [], [], rn.config()))
+        head = next(x for x in text.splitlines() if x.startswith("| Cohort"))
+        for word in ("ARR at start", "NRR since start", "GRR since start", "Logos lost since start"):
+            self.assertIn(word, head)
+        self.assertIn("not over one quarter like the table above", text)
+
+    def test_a_failed_back_test_is_named_above_the_action_list(self):
+        row = {"account": "A", "health_score": "", "band": "Yellow", "reasons": "x", "renewal_date": "2027-01-15",
+               "bucket": "", "notice_window": "", "annual_value": 3000.0, "renewing_then": 1000.0, "currency": "USD", "owner": "",
+               "coverage": "", "days_to_renewal": 45, "signals": "", "signals_date": ""}
+        rows = [{**row, "tier": "action"}, {**row, "account": "B", "tier": "watch"}]
+        args = (AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []}, rows, {}, {})
+        tail = ({"rows": [], "notes": [], "months": []}, [], [], [], rn.config())
+        no = "\n".join(rn.report(*args, {"status": "tested: does not separate", "verdict": "does not separate"}, *tail))
+        self.assertIn("a red or yellow band alone puts no account in the action list", no)
+        self.assertNotIn("those that are red or yellow", no)
+        self.assertIn("$3,000 ($1,000 renews then)", no)                     # all contracts, and what renews on that date
+        yes = "\n".join(rn.report(*args, {"status": "tested: separates", "verdict": "separates"}, *tail))
+        self.assertIn("those that are red or yellow", yes)
+        self.assertNotIn("puts no account in the action list", yes)
 
     def test_summary_carries_the_sum(self):
         s = rn.build_summary(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []}, [], None,

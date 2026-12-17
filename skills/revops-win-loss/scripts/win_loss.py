@@ -1358,6 +1358,7 @@ def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
                                 f"converted; set detail_required_above to your own amount in {ccy}")
         elif value_ok:
             q["detail_line"] = line
+            q["detail_line_text"] = at = amount_text(line, ccy or (None if cfg["detail_required_above"] else "USD"))
             large = [d for d in lost if (d["amount"] or 0) > line]
             no_detail = [d for d in large if not d["loss_detail"].strip()]
             q.update(large_losses=len(large), large_without_detail=len(no_detail),
@@ -1365,11 +1366,11 @@ def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
             if large and len(no_detail) / len(large) >= cfg["detail_missing_flag"]:
                 findings.append(finding(
                     "WL-LRQ-5", "loss reasons", "medium",
-                    f"{nofm(len(no_detail), len(large))} losses above {line:,.0f}{' ' + ccy if ccy else ''} have no "
+                    f"{nofm(len(no_detail), len(large))} losses above {at} have no "
                     "written detail.", "loss reason quality: required detail",
-                    f"losses above {line:,.0f} with a blank detail / losses above {line:,.0f}",
+                    f"losses above {at} with a blank detail / losses above {at}",
                     r4(len(no_detail) / len(large)), f"{pct(cfg['detail_missing_flag'])} [pack default]; the "
-                    f"line {line:,.0f} {source}", "wiki sources/gitlab-handbook-gtm-stages.md",
+                    f"line {at} {source}", "wiki sources/gitlab-handbook-gtm-stages.md",
                     {"deals": [d["id"] for d in no_detail][:15]}))
         else:
             q["detail_note"] = "not assessed: several currencies"
@@ -1556,6 +1557,12 @@ def competitors(closed, closed_all, deals, lost_w, won_w, wr, cfg, nd_known, val
     return out
 
 
+def amount_text(x, ccy):
+    """One way to print an amount in the report: "$25,000", "SEK 25,000", or the bare number with no currency."""
+    sign = {"USD": "$", "EUR": "€", "GBP": "£"}.get(ccy or "")
+    return f"{sign}{x:,.0f}" if sign else f"{ccy + ' ' if ccy else ''}{x:,.0f}"
+
+
 def reason_trend(lost, quarters, cfg, findings):
     labels = [q[0] for q in quarters]
     per_q = {lab: [d for d in lost if d["quarter"] == lab] for lab in labels}
@@ -1580,7 +1587,7 @@ def reason_trend(lost, quarters, cfg, findings):
             diff = sb - sa
             if abs(diff) < cfg["shift_min_points"]:
                 continue
-            p = two_proportion_p(xb, nb, xa, na)
+            p = None if small else two_proportion_p(xb, nb, xa, na)   # not tested: no p-value to misread
             status = ("small sample: not tested" if small else
                       "shift" if p is not None and p < cfg["alpha"] else "no clear change")
             shifts.append({"from": a_lab, "to": b_lab, "category": cat, "from_share": r4(sa), "to_share": r4(sb),
@@ -2109,7 +2116,7 @@ def report(R, cfg):
               f"- Two largest reasons: {', '.join(q['top_two'])} ({pct(q['top_two_share'])}).",
               f"- No-decision reasons: {q['no_decision_reason']}."]
         if "large_losses" in q:
-            L.append(f"- Losses above {q['detail_line']:,.0f} without written detail: "
+            L.append(f"- Losses above {q['detail_line_text']} without written detail: "
                      f"{nofm(q['large_without_detail'], q['large_losses'])}.")
         elif q.get("detail_note"):
             L.append(f"- Written detail on large losses: {q['detail_note']}.")
@@ -2158,7 +2165,7 @@ def report(R, cfg):
         L += ["| From | To | Reason | Share then | Share now | p | Status |", "|---|---|---|---|---|---|---|"]
         for s in R["trend"]["shifts"]:
             L.append(f"| {s['from']} | {s['to']} | {s['category']} | {pct(s['from_share'])} ({s['from_losses']}) | "
-                     f"{pct(s['to_share'])} ({s['to_losses']}) | {'' if s['p'] is None else 'p' + p_fmt(s['p'])} | "
+                     f"{pct(s['to_share'])} ({s['to_losses']}) | {'-' if s['p'] is None else 'p' + p_fmt(s['p'])} | "
                      f"{s['status']} |")
     else:
         L.append("No reason moved 10 points between quarters.")

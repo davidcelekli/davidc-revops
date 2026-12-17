@@ -202,10 +202,12 @@ test("an older document on a company's own template is signed only against an ap
 
 test("a quote made on an earlier release of the starter keeps its wording without approval", () => {
   const dir = scratch();
-  for (const number of [1, 2, 3, 4, 5]) {
+  for (const number of [1, 2, 3, 4, 5, 6]) {
     const path = join(SKILL_DIR, "scripts", "earlier_templates", `order_form.${number}.json`);
     const quote = readyQuote({ sections: (JSON.parse(readFileSync(path, "utf8")) as { sections: unknown }).sections });
     const run = cli("price.ts", ["--catalogue", join(SAMPLES, "products.csv"), "--rules", writeText(dir, "r.csv", "name,kind,skus,families,priority,active,starts_on,ends_on,config\n"), "--quote", writeJson(dir, "q.json", quote), "--out", join(dir, `p${number}`)]);
     assert.deepEqual(run.json["wording_changes"], 0, `release ${number}: ${JSON.stringify(run.json["approvals_pending"])}`);
+    // Its own copy still prints the drafter's note: the seller is told to take it out.
+    assert.match(JSON.stringify(run.json["lint_warnings"]), /a note to whoever drafts the document/);
   }
 });

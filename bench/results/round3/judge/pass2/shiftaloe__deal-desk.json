@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "9,594.44 + 1,707.65 + 795.99 = 12,098, and overbilling of 27,966 matches the CSV.",
+   "quote": "Possible leakage: **$12,098**; possible timing differences: $0; possible overbilling (customer risk): $27,966."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts are in $, the data's currency.",
+   "quote": "Possible leakage: **$12,098**; possible timing differences: $0; possible overbilling (customer risk): $27,966."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "86 of 375 is 23%; discount bands and leakage recompute as labelled.",
+   "quote": "net_45 on 86 of 375 (23%, 95% interval 19-27%) won deals."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The dates note tells the tool operator to change a config setting, which a deal-desk or finance reader has no use for.",
+   "quote": "If that is wrong, set \"date_order\" in the config."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The $12,098 leakage is the same in the reconciliation section and in the recommendation.",
+   "quote": "Possible leakage: **$12,098**; possible timing differences: $0; possible overbilling (customer risk): $27,966."
+  }
+ ]
+}

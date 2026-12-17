@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings (4 changed, 3.5%, 3 set later, 68.0%, 57.8%) match the outputs and their fractions.",
+   "quote": "3.5% (28 of 807; 95% CI 2.4-5.0%)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "INR is declared and used; USD appears only in labelled outside benchmarks.",
+   "quote": "Currency: INR."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Each metric is given with a definition its numbers follow.",
+   "quote": "Definition: Of accepted MQLs, the share linked to an opportunity in the export."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found.",
+   "quote": "attribution models describe influence and are never presented as who sourced a deal"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "A note says the 12 and 24 month lifetime-value figures 'are measured' and the lifespan one is a projection, but none is shown: lifetime value is listed as not assessed.",
+   "quote": "The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input."
+  }
+ ]
+}

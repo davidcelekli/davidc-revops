@@ -1,0 +1,33 @@
+{
+  "slug": "enterprise_agreement",
+  "name": "Enterprise agreement",
+  "note": "Example terms, not legal advice. A short illustration of where legal terms go; it is not a usable contract.",
+  "roles": [
+    { "slug": "client", "name": "Customer", "kind": "signer", "step": 1 },
+    { "slug": "provider", "name": "Provider", "kind": "signer", "step": 2 }
+  ],
+  "sections": [
+    { "kind": "header", "name": "{{seller_name}}", "lines": ["{{seller_address}}"] },
+    { "kind": "title", "text": "Enterprise Agreement" },
+    { "kind": "text", "body": "**Example terms, not legal advice.** This short text only shows where legal terms sit. It is not a usable contract: have a lawyer write or review yours." },
+    { "kind": "details", "rows": [
+      { "label": "Customer", "value": "{{customer.name}}" },
+      { "label": "Provider", "value": "{{seller_name}}" },
+      { "label": "Effective date", "value": "{{start_on}}" },
+      { "label": "Customer address", "value": "{{customer.billing_address}}" }
+    ] },
+    { "kind": "terms", "title": "Terms", "clauses": [
+      { "heading": "Scope", "text": "Order forms signed under this agreement say what the customer buys, for how long and at what price. This agreement holds the terms they share." },
+      { "heading": "Use", "text": "The customer may use the services named in its order forms during their terms, for its own business." },
+      { "heading": "Payment", "text": "The customer pays the fees in each order form when they fall due." },
+      { "heading": "Confidential information", "text": "Each party keeps what it learns about the other in confidence and uses it only for this agreement." },
+      { "heading": "Data", "text": "The customer's data stays the customer's. Personal data is handled under a separate data processing addendum where one is needed." },
+      { "heading": "Liability", "text": "Each party's liability is limited as the parties set out here after legal review. This example sets no figure." },
+      { "heading": "Ending the agreement", "text": "Either party may end this agreement as the parties set out here after legal review, and the customer can take its data out when it ends." }
+    ] },
+    { "kind": "signatures", "title": "Signatures", "parties": [
+      { "role": "client", "label": "{{customer.name}}", "lines": ["name", "title", "signature", "date"] },
+      { "role": "provider", "label": "{{seller_name}}", "lines": ["name", "title", "signature", "date"] }
+    ] }
+  ]
+}

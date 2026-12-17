@@ -668,7 +668,8 @@ def non_standard_report(ns, money):
                  + ", ".join(f"{k} ({n})" for k, n in ns["redlined_not_read"].items()) + ".")
     c = a["approval_completeness"]
     L.append(f"- Approvals: {c['not_assessed']}." if "not_assessed" in c else
-             f"- Every required approval dated on or before signature: {c['k']} of {c['n']} non-standard deals.")
+             f"- Every required approval dated on or before signature: {c['k']} of {c['n']} non-standard deals; "
+             f"{c['n'] - c['k']} {'has' if c['n'] - c['k'] == 1 else 'have'} no such approval on record.")
     L.append(f"- Automatic renewals on unchanged terms: {ns['auto_renewals']}"
              + (f" ({len(ns['auto_renewed_left_out'])})" if ns["auto_renewed_left_out"] else "") + ".")
     L.append("- A low share can mean terms are agreed off the record: sample signed contracts each quarter.")

@@ -9,7 +9,6 @@
   "sections": [
     { "kind": "header", "name": "{{seller_name}}", "lines": ["{{seller_address}}"], "reference": "Amendment {{order_number}}" },
     { "kind": "title", "text": "Amendment" },
-    { "kind": "text", "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use." },
     { "kind": "details", "rows": [
       { "label": "Customer", "value": "{{customer.name}}" },
       { "label": "Agreement dated", "value": "{{agreement_date}}" },

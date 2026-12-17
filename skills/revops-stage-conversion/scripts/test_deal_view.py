@@ -314,7 +314,7 @@ class Cli(unittest.TestCase):
         tl_sec = rep.split("## Account timelines", 1)[1]
         self.assertIn("every deal up to the as-of date", tl_sec.split("\n\n", 2)[1])
 
-    def stall_files(self, with_type):
+    def stall_files(self, with_type, stalled=1):
         """Twelve closed deals and one open deal stuck in Demo; no type column unless asked for."""
         order = ["Discovery", "Demo", "Proposal", "Negotiation"]
         opps, hist = [], []
@@ -327,6 +327,9 @@ class Cli(unittest.TestCase):
                 hist.append([oid, "Proposal", "2026-03-01"])
             if won or i == 5:
                 hist.append([oid, "Negotiation", "2026-04-01"])
+        for k in range(2, stalled + 1):
+            opps.append([f"OPEN{k}", f"AOPEN{k}"] + (["New"] if with_type else []) + ["2026-01-05", "", "Demo", "open"])
+            hist += [[f"OPEN{k}", "Discovery", "2026-01-05"], [f"OPEN{k}", "Demo", "2026-02-01"]]
         opps.append(["OPEN1", "AOPEN"] + (["New"] if with_type else []) + ["2026-01-05", "", "Demo", "open"])
         hist += [["OPEN1", "Discovery", "2026-01-05"], ["OPEN1", "Demo", "2026-02-01"]]
         head = ["opportunity_id", "account_id"] + (["type"] if with_type else []) + \
@@ -347,6 +350,11 @@ class Cli(unittest.TestCase):
         self.assertIn("type", row)   # the CSV keeps its columns
         self.assertTrue(row["reasons"].endswith("(Demo)"), row["reasons"])
         self.assertNotRegex(row["reasons"], r", \)")
+
+    def test_a_cut_stalled_table_says_so(self):
+        rep = self.stall_files(with_type=True, stalled=17)
+        self.assertEqual(rep.count("| OPEN"), 15)
+        self.assertIn("17 of 17 open deals flagged; the 15 largest are below, all are in `stalled_open_deals.csv`.", rep)
 
     def test_stalled_table_keeps_type_when_there_is_one(self):
         rep = self.stall_files(with_type=True)

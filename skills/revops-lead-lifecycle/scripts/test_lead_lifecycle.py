@@ -334,6 +334,39 @@ class Metrics(Tmp):
         s, f, _ = self.go(acc + [rej(2, "04")])                                # one month only
         self.assertEqual(s["acceptance"]["rejection_alarm_months"], [])
 
+    def test_an_alarm_names_the_whole_run_of_months(self):
+        def rej(i, m):
+            return ok_lead(i, mql_at=f"2026-0{m}-02 10:00", assigned_at=f"2026-0{m}-02 10:01", first_touch_at=f"2026-0{m}-02 10:20",
+                           accepted_at="", rejected_at=f"2026-0{m}-02 12:00", reject_reason="Too small", sql_at="",
+                           disposition="", disposition_at="")
+        s, f, _ = self.go([rej(1, 2), rej(2, 3), rej(3, 4), rej(4, 5)])
+        a = next(x for x in f if x["check"] == "rejection_alarm")
+        self.assertEqual(a["subject"], "2026-02 to 2026-05")
+        self.assertIn("for 4 months running:", a["evidence"])
+        self.assertEqual(s["acceptance"]["rejection_alarm_months"], ["2026-03", "2026-04", "2026-05"])   # the data keeps its meaning
+
+    def test_long_waits_are_in_business_days_of_the_days_own_length(self):
+        lead = ok_lead(1, mql_at="2026-06-01 09:00", first_touch_at="", accepted_at="2026-06-01 12:00")
+        _, f, out = self.go([lead], as_of="2026-06-15")                                  # ten working days of 8 hours
+        e = next(x["evidence"] for x in f if x["check"] == "slow_first_touch")
+        self.assertIn("10.0 business days so far", e)
+        _, f, _ = self.go([lead], as_of="2026-06-15", config={"business_hours": {"start": "08:00", "end": "18:00"}})
+        self.assertIn("9.9 business days so far", next(x["evidence"] for x in f if x["check"] == "slow_first_touch"))
+        with open(os.path.join(out, "report.md")) as fh:
+            self.assertNotIn(" d business time", fh.read())
+
+    def test_the_source_named_is_of_the_target_applied(self):
+        lead = ok_lead(1, first_touch_at="")
+        _, f, out = self.go([lead])
+        self.assertIn("2 working hours [company: GitLab]", next(x["threshold"] for x in f if x["check"] == "slow_first_touch"))
+        _, f, out = self.go([lead], config={"sla": {"mql": {"touch_business_minutes": 240}}})
+        self.assertIn("240 business minutes, from your settings", next(x["threshold"] for x in f if x["check"] == "slow_first_touch"))
+        with open(os.path.join(out, "report.md")) as fh:
+            text = fh.read()
+        self.assertIn("MQL: first touch within 240 business minutes, from your settings (published example: 2 working hours", text)
+        self.assertIn("Monday to Friday", text)
+        self.assertNotRegex(text, r"LLC-Q|\[0, 1")
+
     def test_disposition_window(self):
         leads = [ok_lead(1),
                  ok_lead(2, sql_at="", disposition="", disposition_at=""),                       # day 10 passed
@@ -360,6 +393,12 @@ class Metrics(Tmp):
         self.assertIn("personal email domain: send to review, not matched by name", s["owned_accounts"]["not_matched"])
         hit = next(x for x in f if x["check"] == "owned_account_misrouted")
         self.assertEqual(hit["severity"], "high")
+
+    def test_one_person_in_two_roles_is_expected_once(self):
+        path = write(self.d, "twice.csv", [ACCOUNTS[0], ["A1", "Acme", "acme.example", "Cat", "Cee", "yes", "Cat"]])
+        _, f, _ = self.go([ok_lead(1, email="a@acme.example")], extra=("--accounts", path))
+        hit = next(x for x in f if x["check"] == "owned_account_misrouted")
+        self.assertIn("expected Cat or Cee (", hit["evidence"])
 
     def test_expansion_at_a_customer_sent_to_the_ae_is_flagged(self):
         s, f, _ = self.go([ok_lead(1, email="b@acme.example", intent="Upsell", owner="Cat")])
@@ -574,7 +613,7 @@ class Meetings(Tmp):
         self.assertEqual((d["converted"], d["converted_by_currency"], d["converted_without_amount"]),
                          (4, {"USD": 2, "CAD": 1}, 1))
         with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
-            self.assertIn("CAD 1 x 8,000; USD 2 x 20,000; 1 converted with no amount", fh.read())
+            self.assertIn("1 x CAD 8,000; 2 x USD 20,000; 1 converted with no amount", fh.read())
 
     def test_one_currency_with_every_amount_is_the_plain_average(self):
         ok = [[f"M{i}", "", "Ann", "Cat", f"2026-06-0{i} 10:00", "Held", f"2026-06-0{i} 12:00", "", "", str(v), "USD", "SDR"]

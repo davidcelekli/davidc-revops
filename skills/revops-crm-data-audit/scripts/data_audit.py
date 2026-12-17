@@ -769,8 +769,73 @@ def user_active(v):
     return str(v or "").strip().lower() not in INACTIVE_WORDS
 
 
+# The run's currency, set once from the config, a currency column or the signs on the amounts (resolve_currency),
+# as in pipeline-forecast and icp-scoring. With none stated, amounts are plain numbers and the report says so.
+CURRENCY = {"code": None, "mixed": False, "bare_dollar": False}
+SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
+# a sign in front of an amount that names one currency; a bare $ names no country, so it states no currency
+SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "₩": "KRW", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
+                 "C$": "CAD", "NZ$": "NZD", "HK$": "HKD", "SG$": "SGD", "S$": "SGD", "MX$": "MXN", "R$": "BRL"}
+CURRENCY_COLUMNS = ("currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
+                    "deal_currency", "amount_currency", "account_currency")
+
+
+def norm_currency(v):
+    """A three-letter code from 'eur' or '€'; None when the text is not a currency."""
+    v = str(v or "").strip().upper()
+    return SIGN_CURRENCY.get(v) or (v if re.fullmatch(r"[A-Z]{3}", v) else None)
+
+
+def cell_currency(v):
+    """The currency an amount cell names by its sign or code ('€1,200', 'MX$900', '1200 EUR'), or None."""
+    s = str(v or "").strip().strip("()").strip()
+    if num(s) is None:
+        return None
+    mm = re.match(r"-?\s*((?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$|[€£¥₩])", s, re.I)
+    if mm:
+        return SIGN_CURRENCY.get(mm.group(1).upper())
+    mm = re.match(r"([A-Za-z]{3})\s*-?[\d.]", s) or re.search(r"[\d.]\s*([A-Za-z]{3})$", s)
+    return mm.group(1).upper() if mm else None
+
+
+def resolve_currency(opps, accounts, stated=""):
+    """The run's currency: the config's first, else the one the deals state (column or signs), else the one the accounts
+    state. Two or more are 'mixed': the audit adds amounts as written, so they get no sign and the report says so."""
+    def column(rows):
+        return {norm_currency(r["_raw"].get(c)) for r in rows or () for c in CURRENCY_COLUMNS} - {None}
+    own = column(opps)
+    signs = {cell_currency(o.get("amount")) for o in opps} - {None}
+    found, source = sorted(own | signs), "currency column" if own else "signs on the amounts"
+    if not found:
+        found, source = sorted(column(accounts)), "currency on the accounts"
+    bare = not found and any(re.match(r"\(?-?\s*\$", str(o.get("amount") or "").strip()) for o in opps)
+    code = norm_currency(stated)
+    if code:
+        return {"code": code, "source": "currency you gave", "found": found, "mixed": False, "bare_dollar": False}
+    return {"code": found[0] if len(found) == 1 else None, "source": source if found else "not stated", "found": found,
+            "mixed": len(found) > 1, "bare_dollar": bare}
+
+
+def currency_note(cur):
+    """The report line that says what currency the amounts are in and where that came from."""
+    others = [c for c in cur["found"] if c != cur["code"]]
+    if cur["code"]:
+        return f"Amounts are in {cur['code']} (from the {cur['source']})." + (
+            f" The export also states {', '.join(others)}: check that every amount is in {cur['code']}." if others else "")
+    if cur["mixed"]:
+        return (f"Amounts in {len(others)} currencies ({', '.join(others)}) are added as written, not converted, and shown with no "
+                "sign. Convert them to one currency before comparing amounts.")
+    if cur["bare_dollar"]:
+        return "Amounts are shown with $, as the export writes them; it does not say which dollar."
+    return "The export states no currency, so amounts are plain numbers."
+
+
 def money(x):
-    return f"${x:,.0f}"
+    """Whole units: $, € or £ as a sign, any other code before the figure, a plain number when no currency is stated."""
+    code = CURRENCY["code"]
+    if code and code not in SYMBOL:
+        return f"{code} {x:,.0f}"
+    return f"{SYMBOL.get(code) or ('$' if CURRENCY['bare_dollar'] else '')}{x:,.0f}"
 
 
 def mask_email(v):
@@ -1828,8 +1893,10 @@ class Audit:
         if not hist and med is not None and any(o.get("_dis") is not None for o in self.open_opps):
             self.notes.append(f"No stage history export, so time in stage wasn't compared with the "
                               f"{self.cfg['won_stage_percentile']:g}th percentile of won deals' time in that stage "
-                              "(RevOps wiki, stale pipeline). Add a stage history export to check it; whole-deal age "
-                              "is not used as a stand-in.")
+                              "(RevOps wiki, stale pipeline). Add a stage history export to check it. Stale deals here are "
+                              "judged on last activity, on days in stage against other open deals at that stage, and "
+                              "on the deal's whole age against how long won deals took to close, whichever the "
+                              "export allows.")
         if hist:
             short = sorted({o.get("stage") for o in self.open_opps if o.get("stage")
                             and o["stage"].lower() not in stage_p})
@@ -2974,6 +3041,16 @@ def text_vars(audit):
                                 "the parent)" if cfg.get("child_owner_follows_parent") else "")}
 
 
+def stale_why(audit):
+    """What makes the stale deals stale, from the reasons this run found: no activity, time in stage, the deal's age."""
+    text = [i["detail"] for i in audit.issues if i["check"] == "stale_deal"]
+    found = [words for words, test in (("show no recent activity", "no activity"),
+                                       ("have sat far longer than usual in their stage", "days in stage"),
+                                       ("have been open far longer than won deals took to close", "median won cycle"))
+             if any(test in t for t in text)]
+    return " or ".join(filter(None, [", ".join(found[:-1]), *found[-1:]]))
+
+
 def recommendations(audit, plan, sc):
     cnt = {r["check"]: r for r in plan}
     tv = text_vars(audit)
@@ -2988,7 +3065,7 @@ def recommendations(audit, plan, sc):
         return cnt[c]["records"] if c in cnt else 0
 
     def amt(c):
-        return money(cnt[c]["open_amount"]) if c in cnt else "$0"
+        return money(cnt[c]["open_amount"] if c in cnt else 0)
 
     rec("past_close_date", "this week", f"Reps update or close the {n('past_close_date')} open deals with a past close date",
         f"they carry {amt('past_close_date')} of open pipeline that the forecast still counts",
@@ -3002,11 +3079,17 @@ def recommendations(audit, plan, sc):
     to_merge = [m for m in acc_groups if m.get("verdict") != "review"]
     to_review = len(acc_groups) - len(to_merge)
     if to_merge:
-        with_pipe = sum(1 for m in to_merge if m["open_pipeline"])
+        with_pipe = sum(1 for m in acc_groups if m["open_pipeline"])
+        holds = sum(1 for m in to_merge if m["open_pipeline"])
+        split = "which splits activity and double-counts accounts"
+        why = f"{plural(with_pipe, 'duplicate group')} {'holds' if with_pipe == 1 else 'hold'} open pipeline" + (
+            f" ({holds} to merge, {with_pipe - holds} marked review)" if with_pipe > holds else "") + f", {split}"
+        if not with_pipe:
+            why = f"the CRM holds more than one record for {len(acc_groups)} of its companies, {split}"
         rec("duplicate_account", "this week", f"Review and apply the {plural(len(to_merge), 'account merge proposal')}, "
             "largest pipeline first" + (f"; leave the {to_review} marked review, don't merge until checked"
                                         if to_review else ""),
-            f"{with_pipe} duplicate groups hold open pipeline, which splits activity and double-counts accounts",
+            why,
             f"duplicate account groups: {len(acc_groups)} → {target_for(len(acc_groups))}", "RevOps", "M")
     elif to_review:
         rec("duplicate_account", "this week", f"Review the {plural(to_review, 'account group')} marked review, "
@@ -3019,7 +3102,7 @@ def recommendations(audit, plan, sc):
         "RevOps", "S", True)
     rec("stale_deal", "this quarter", f"Schedule a weekly stale-deal sweep: auto-close early-stage deals inactive for "
         f"{audit.cfg['auto_close_days']} days, with a manager override, and warn on later stages first",
-        f"{n('stale_deal')} open deals ({amt('stale_deal')}) show no recent activity or sit far longer than usual in their stage",
+        f"{n('stale_deal')} open deals ({amt('stale_deal')}) {stale_why(audit)}",
         "stale open deals and their share of pipeline", "RevOps", "M", True)
     rec("repeat_pushes", "this quarter", f"Add a push counter that increments on each close-date push; review {tv['push_flag']}+ in the forecast call",
         f"{n('repeat_pushes')} deals have been pushed {audit.cfg['push_flag']} or more times",
@@ -3387,6 +3470,8 @@ def readiness(data, as_of=None, as_of_source=None):
         for r in rows:
             head.update(r["_raw"])
         known = {n for names in ALIASES[kind].values() for n in names}
+        if kind in ("opportunity", "account"):
+            known |= set(CURRENCY_COLUMNS)   # read by resolve_currency
         ids = Counter(r.get("id") for r in rows if r.get("id")) if "id" in ALIASES[kind] else Counter()
         dates = [date(r.get(c)) for r in rows for c in ("created_date", "close_date") if r.get(c)]
         dates = [d for d in dates if d]
@@ -3686,7 +3771,7 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         L.append(f"| {d.capitalize()} | {share_pct(x['passed'], x['records']) if x else 'not assessed'} | {x['records'] if x else '-'} | "
                  f"{'-' if x else why} |")
     L += ["", "The pipeline-weighted score counts open deals only. Deals with no amount carry no weight, so they "
-          "show up in the overall score and the zero-amount check instead."]
+          "show up in the overall score and the zero-amount check instead. " + currency_note(CURRENCY)]
     L += ["", "## Change since last run", ""]
     if not change:
         L.append("First run: no earlier audit was given to compare with, so there is nothing to compare.")
@@ -4021,6 +4106,11 @@ def main(argv=None):
         except InputError as e:
             print(json.dumps({"error": str(e)}))
             return 1
+    stated = cfg.pop("currency", "")
+    if stated and not norm_currency(stated):
+        print(json.dumps({"error": f"config: currency '{stated}' is not a three-letter code such as USD or EUR"}))
+        return 1
+    CURRENCY.update(resolve_currency(opps, data.get("account"), stated))
     audit = Audit(data, cfg, as_of)
     audit.notes.extend(READ_NOTES + empty)
     audit.run()
@@ -4068,6 +4158,7 @@ def main(argv=None):
                "scores": sc, "not_assessed": audit.not_assessed, "notes": audit.notes,
                "motion": {"value": audit.motion[0], "source": audit.motion[1],
                           "matching_backlog_contacts": audit.matching_backlog},
+               "currency": CURRENCY["code"],
                "issue_counts": counts, "change_since_last_run": change or "first run",
                "loss_reasons": audit.loss_reason_stats,
                "duplicate_rates": duplicate_rates(audit), "stage_completeness": stage_completeness(audit),

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Leading findings match: 0 of 2 ramped reps at quota, 594.7m/762m = 0.78 with a gap of 167,299,804, quotas 1,128m/594.7m = 90% above capacity, accelerator 3x, no clawback.",
+   "quote": "AE,SMB,2,0,0,2.0,148675049.0,median of 2 ramped AEs,297350098.0,297350098.0,564000000.0"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Plan figures are KRW; the one $ amount is a booking the data holds in another currency, reported as left out and not converted.",
+   "quote": "bookings in another currency, left out (never converted or added): $66,081,702 (1 rows)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Deals needed (762m/17.67m = 43.1), utilisation 381.6m/484.6m, SPIFF share 35.7m/188m and quota-to-potential ratios follow their stated formulas.",
+   "quote": "Alder Zaeltvox,AE,SMB,SMB,282000000.0,157000000.0,1.7962,2.5,3.5,below band"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction or unfilled text in the report; blanks exist only in the separate draft one-pager it points to.",
+   "quote": "Read-only: nothing was changed and no plan was sent."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Findings, capacity table, comp audit and SPIFF rows repeat the same numbers and flags, and 48% over target versus 90% over capacity are named as different bases.",
+   "quote": "quotas sum to KRW 1,128,000,000, +48% against the target"
+  }
+ ]
+}

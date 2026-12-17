@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Lead figures match the JSON and CSVs: win rate 55% (88/161), coverage 0.3x, closed won $148,776, point $168,506, 22 risk deals worth $136,447.",
+   "quote": "closed won to date,148775.53"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts are in $, stated as USD from the currency column.",
+   "quote": "- Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coverage variants, broad and narrow win rate, accuracy and bias are each defined and recompute (39,553/138,450 = 0.3x; won plus open 1.4x).",
+   "quote": "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Agenda and recommendations are for the sales team; no agent text or placeholder wording.",
+   "quote": "## Weekly review agenda"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Agenda item 3, on the 2026-Q4 call, tells the team to go through 'the commit deals listed under Forecast', but the Forecast section lists no deals and its 2026-Q4 commit row has 0 open deals. The review step has nothing to review.",
+   "quote": "Go through the commit deals listed under Forecast."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "Bea Taerbru's call ($16,776) below her closed won ($23,966) is flagged; the JSON lists her as the only such rep, and the total call ($155,188) is above closed won.",
+   "quote": "Bea Taerbru called $16,776 with $23,966 already won."
+  }
+ ]
+}

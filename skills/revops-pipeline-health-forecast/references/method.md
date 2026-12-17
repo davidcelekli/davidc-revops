@@ -295,7 +295,8 @@ gap              = target coverage x (target - won so far) - open pipeline
   [vendor]. The recommendation says "1 / win rate" was used and that it ignores how far deals
   have progressed.
 - The gap is shown for the next quarter and for the current quarter only until day 20, because
-  target coverage is a start-of-quarter measure [pack default]. The next-quarter need is a target
+  target coverage is a start-of-quarter measure [pack default]; once the target is met it reads
+  "none: target met". The next-quarter need is a target
   for week 3 of that quarter (a "this quarter" item, not "this week"), compared with the average
   pipeline created per quarter over the history window.
 - 3x appears as a reference only [vendor rule of thumb]. Tunguz argues for at least 5x

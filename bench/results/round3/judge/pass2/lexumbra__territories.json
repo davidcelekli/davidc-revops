@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Peer-group means, CVs, out-of-band reps, moves and the capacity gap match the scorecard and summary JSON.",
+   "quote": "| Mid-market (indicative only) | 5 | INR 540,378,800 | 0.321 | 2.31 | 3 | rebalance | 0.1, 1 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "INR precedes the company's amounts; USD appears only in a labelled US reference figure.",
+   "quote": "Target INR 377,244,000: **gap of INR 155,380,555**."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Balance, coverage and attainment labels state how they are calculated, and the figures checked follow.",
+   "quote": "Quota assigned vs target: 0.93x (sum of active reps' quotas"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, skill-file notes or placeholders found; the prompts are decisions for the reader.",
+   "quote": "Items marked **(decision for you)** need your call before anything changes."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The capacity line says 13 active reps hold a 'quota-carrying role (AE, AM)', then says the role is not recognised for 8 of them. The JSON lists all 13 as unrecognised, so the list is also cut short without saying so.",
+   "quote": "Counted, but the role isn't recognised: Ada Neibru, Cass Treinmev, Fia Tipiss, Ilse Keirnniarn, Ines Jybreil, Kit Zesdrel, Lark Cusshil, Pell Jornstoth."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The 99, 200 and 787 hire figures are each marked not a plan against a team of 14, and no recommendation asks for hiring.",
+   "quote": "so they are shown for the arithmetic, not as options"
+  }
+ ]
+}

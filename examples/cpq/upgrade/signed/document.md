@@ -9,8 +9,6 @@
 
 # Amendment
 
-**Example terms, not legal advice.** Replace them with your own reviewed wording before use.
-
 :::details
 
 | **Customer** | Harbor Lane Analytics | **Agreement dated** | 2026-11-02 |

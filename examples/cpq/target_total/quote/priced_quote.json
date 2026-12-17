@@ -69,10 +69,6 @@
         "text": "Order Form"
       },
       {
-        "kind": "text",
-        "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
-      },
-      {
         "kind": "details",
         "title": "Customer and order",
         "columns": 2,
@@ -381,7 +377,7 @@
     ],
     "starter": "order_form",
     "file": null,
-    "sha256": "01f2ff3240e6c72f782f1b8fa76da119c8b8ed3ac58c754e1f3cbe9f1f971c2f"
+    "sha256": "4713404fe92cdc2f3d8fd0985601132c329cce077e73f700fdf42e1d8af5ba91"
   },
   "priced": {
     "years": [
@@ -499,12 +495,12 @@
   "changes_applied": 0,
   "quote_hash": "d8541adfdf143d2c9a5386312ed329ca1e24eca7032ca062ca874fa33d72d416",
   "terms_hash": "90d1095e532836efd81df9a6da6f19595a601e9486a9acf1d9fb52b2c56e64b1",
-  "wording_hash": "ae43df3471ca74147d25c1340141c78ec72d5aa1098ee3018b7c64a2ef0d905c",
+  "wording_hash": "2b865e0e56a4984b164ed914089aa483c72d5aa1098ee3018b7c64a2ef0d905c",
   "wording": {
-    "hash": "ae43df3471ca74147d25c1340141c78ec72d5aa1098ee3018b7c64a2ef0d905c",
+    "hash": "2b865e0e56a4984b164ed914089aa483c72d5aa1098ee3018b7c64a2ef0d905c",
     "template": "order_form",
     "template_approved": true,
-    "template_hash": "a8dabf66a96e0d759ebc86403322a2df6656599928b76deb6f9080aec8c50304",
+    "template_hash": "0e95ca9d031fee38ab74886dfc787824800002aed27107d2cf52234d7abbf314",
     "policy": {
       "approver": [
         "General Counsel",
@@ -647,6 +643,7 @@
     ]
   },
   "approvals_refused": [],
+  "before_you_send": "the clauses are the starter template's example terms, not legal advice: replace them with your own reviewed wording, or have your lawyer approve them as they are, before the customer gets this document",
   "lint_warnings": [],
   "lint_scope": "all"
 }

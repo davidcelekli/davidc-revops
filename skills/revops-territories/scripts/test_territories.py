@@ -434,6 +434,7 @@ class Capacity(unittest.TestCase):
         self.assertEqual(c["hires"][0]["hires_needed"], 2)    # 500K each from day one
         self.assertEqual(c["hires"][1]["hires_needed"], 3)    # 375K each from Q2
         self.assertEqual(c["quota_to_ote"], 4.55)
+        self.assertEqual((c["hires"][0]["team_after"], c["hires"][0]["shows_gap_only"]), (4, True))   # 2 hires on 2 reps
 
     def test_attainment_one_or_more_is_a_percentage(self):
         # the percent rule: values of 1 or more are percentages (105 = 105%, 1 = 1%), under 1 fractions
@@ -643,6 +644,83 @@ class EdgeCases(unittest.TestCase):
             s = json.load(fh)
         with open(os.path.join(self.d, "o", "report.md")) as fh:
             return s, fh.read()
+
+    def test_hires_past_one_and_a_half_teams_are_the_gap_not_a_plan(self):
+        rows = [acct(f"A{i}", f"R{i % 4}", 100 + i) for i in range(40)]
+        reps = [{"rep": f"R{i}", "role": "AE", "quota": 100000, "start_date": "2020-01-01"} for i in range(4)]
+        cfg = {"target": 480000, "expected_attainment": 100, "ramp_months": 0, "hire_lead_months": 0}
+        s, report = self.go(rows, cfg=cfg, reps=reps)                    # 1 hire closes it: an ordinary plan
+        self.assertFalse(s["capacity"]["hires"][0]["shows_gap_only"])
+        self.assertIn("Hire 1 rep", report)
+        # 3 hires on 4 reps (7, past 6): with quotas at 0.8x of target or more
+        s, report = self.go(rows, cfg={**cfg, "target": 500000, "expected_attainment": 50}, reps=reps)
+        h = s["capacity"]["hires"][0]
+        self.assertGreater(h["team_after"], 6)
+        self.assertTrue(h["shows_gap_only"])
+        self.assertFalse(h["exceeds_team_multiple"])
+        self.assertNotRegex(report, r"\*\* Hire \d|Hire \d+ reps? ")
+        self.assertIn("Check the target, the quotas and the ramp", report)
+        self.assertIn(f"would take the team from 4 to {h['team_after']}", report)
+
+    def test_a_group_left_outside_its_band_says_so_beside_the_reason(self):
+        rows = [acct(f"A{i}", "R1" if i < 30 else "R2", 100) for i in range(40)]
+        s, report = self.go(rows)
+        left = next(iter(s["balance"]["after"].values()))["outside_band"]
+        self.assertGreater(left, 0)
+        line = next(x for x in report.splitlines() if "Where each group stopped" in x)
+        self.assertIn(f"so {left} of 2 reps are still outside the band after these moves", line)
+
+    def test_a_role_list_cut_short_says_how_many_more(self):
+        rows = [acct(f"A{i}", f"R{i % 12}", 100 + i) for i in range(60)]
+        reps = [{"rep": f"R{i}", "role": "Closer" if i else "AE", "quota": 100000, "start_date": "2020-01-01"} for i in range(12)]
+        _, report = self.go(rows, cfg={"target": 1200000, "expected_attainment": 100}, reps=reps)
+        line = next(x for x in report.splitlines() if "Capacity for the next 12 months" in x)
+        self.assertIn("1 in a quota-carrying role (AE, AM) and 11 whose role is blank or not one of those", line)
+        self.assertIn("and 3 more", line)
+
+    def test_a_target_below_last_years_bookings_is_named(self):
+        rows = [acct(f"A{i}", f"R{i % 3}", 100 + i) for i in range(30)]
+        reps = [{"rep": f"R{i}", "role": "AE", "quota": 100000, "start_date": "2020-01-01"} for i in range(3)]
+        hist = [{"deal_id": f"D{i}", "account_id": f"A{i}", "owner": f"R{i % 3}", "amount": 50000, "status": "won",
+                 "close_date": "2026-06-01"} for i in range(9)]
+        s, report = self.go(rows, "--history", self.write("h.csv", hist), cfg={"target": 400000, "expected_attainment": 50},
+                            reps=reps)
+        self.assertIn("The target is below the 450,000 these reps booked", report.replace("$", ""))
+
+    def off_rows(self, cfg=None, house=False):
+        """A Mid-market owner holding SMB companies, with four SMB reps to take them."""
+        rows = [acct(f"S{i}", f"SMB{i % 4}", 20 + i % 5, employees=20, open_pipeline=0) for i in range(40)]
+        rows += [acct(f"M{i}", f"MM{i % 2}", 400 + i) for i in range(20)]
+        rows += [acct(f"X{i:02d}", "House" if house else "MM0", 20, employees=20, open_pipeline=5000 if i == 0 else 0) for i in range(12)]
+        rows += [acct(f"H{i:02d}", "House", 400 + i) for i in range(30)] if house else []
+        reps = [{"rep": r, "role": "AE", "quota": 100000, "segment": seg, "start_date": "2020-01-01"}
+                for r, seg in [(f"SMB{i}", "SMB") for i in range(4)] + [("MM0", "Mid-market"), ("MM1", "Mid-market")]]
+        if house:
+            reps.append({"rep": "House", "role": "", "quota": "", "segment": "", "start_date": "2020-01-01"})
+        s, report = self.go(rows, cfg=cfg, reps=reps)
+        with open(os.path.join(self.d, "o", "moves.csv"), newline="") as fh:
+            return s, report, [r for r in csv.DictReader(fh) if r["type"] == "off-segment" and r["account_id"][0] == "X"]
+
+    def test_off_segment_suggestions_are_spread_and_locked_ones_wait(self):
+        s, report, off = self.off_rows()
+        self.assertEqual(len(off), 12)
+        per = [sum(r["to_rep"] == f"SMB{i}" for r in off) for i in range(4)]
+        self.assertLess(max(per), 12, per)                               # not all on one rep
+        self.assertGreaterEqual(sum(n > 0 for n in per), 3, per)
+        givers = {m["from_rep"] for m in s["moves"].get("list", []) if m.get("type") == "balance"}
+        self.assertFalse(givers & {r["to_rep"] for r in off})
+        self.assertIn("not while it is locked (open pipeline)", next(r for r in off if r["account_id"] == "X00")["reason"])
+        rec = next(x for x in report.splitlines() if "off-segment compan" in x and x.startswith("- **"))
+        self.assertIn("Move 11 off-segment companies", rec)
+        self.assertIn("1 more waits until the open deal closes", rec)
+
+    def test_a_house_owners_companies_wait_for_the_decision_on_that_owner(self):
+        s, report, off = self.off_rows(house=True)
+        self.assertEqual(s["balance"]["house_owners"] and [h if isinstance(h, str) else h["rep"] for h in s["balance"]["house_owners"]],
+                         ["House"])
+        self.assertTrue(all("only if House's companies are to change hands" in r["reason"] for r in off))
+        self.assertNotRegex(report, r"Move \d+ off-segment")             # the decision item alone speaks for them
+        self.assertIn("suggests a rep for the 12 outside the owner's segment", report)
 
     def test_share_keys_follow_the_percent_rule(self):
         rows = [acct(f"A{i}", f"R{i % 3}", 100 + i) for i in range(30)]

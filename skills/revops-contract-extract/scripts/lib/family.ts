@@ -37,7 +37,7 @@ export interface FamilyJson {
   checks: string[];
 }
 
-const norm = (name: string): string => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\b(?:inc|ltd|limited|llc|corp|corporation|gmbh|plc|co|company|sa|ag|bv)\b/g, "").replace(/\s+/g, " ").trim();
+const norm = (name: string): string => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\b(?:inc|ltd|ltda|limited|llc|corp|corporation|gmbh|plc|co|company|sa|ag|bv)\b/g, "").replace(/\s+/g, " ").trim();
 const ORDER_NO = /\border(?:\s+form)?\s+(?:no\.?\s*|number\s*|#\s*)?([A-Z]{0,6}-?\d[\w-]*)/gi;
 
 export function readFamily(members: readonly Member[], schema: Schema): FamilyJson {

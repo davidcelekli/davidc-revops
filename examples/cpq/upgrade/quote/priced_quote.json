@@ -50,10 +50,6 @@
         "text": "Amendment"
       },
       {
-        "kind": "text",
-        "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
-      },
-      {
         "kind": "details",
         "columns": 2,
         "rows": [
@@ -175,7 +171,7 @@
     ],
     "starter": "amendment",
     "file": null,
-    "sha256": "0b84e04a3e22d4e1d25fc410d13979b75c21e3fe94470dfa9852a29a75190a4e"
+    "sha256": "11f840b92c5b7461e1d4d4f03709d897a575a9bfe5a7de46faa913b119639780"
   },
   "priced": {
     "years": [
@@ -269,12 +265,12 @@
   "changes_applied": 0,
   "quote_hash": "8c16de0d22f8e3249ad74dc802ce389fb4626286292564c869cdda14b66098ce",
   "terms_hash": "ae5eed462c9061978dda65715e1139e25e62f8f0b2ae10ff9702a6110ddd23ed",
-  "wording_hash": "8675d4e2eb33c736fb0c1240460ac377de76d9e4267932a05419cd2b348197c1",
+  "wording_hash": "f12c125e7ce89609432740e75a63f074de76d9e4267932a05419cd2b348197c1",
   "wording": {
-    "hash": "8675d4e2eb33c736fb0c1240460ac377de76d9e4267932a05419cd2b348197c1",
+    "hash": "f12c125e7ce89609432740e75a63f074de76d9e4267932a05419cd2b348197c1",
     "template": "amendment",
     "template_approved": true,
-    "template_hash": "c848f386a2e0432dd846b2da4d7ecd57e33106a1da0393cc8159b8e70ac12bc1",
+    "template_hash": "4142a0ec660ff70731192a3a3c0bca6443e76b32785fb03ae8faa7541667977f",
     "policy": {
       "approver": [
         "General Counsel",
@@ -355,6 +351,7 @@
     ]
   },
   "approvals_refused": [],
+  "before_you_send": "the clauses are the starter template's example terms, not legal advice: replace them with your own reviewed wording, or have your lawyer approve them as they are, before the customer gets this document",
   "lint_warnings": [],
   "lint_scope": "no_essentials"
 }

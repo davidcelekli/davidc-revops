@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first checks (3 approved below level, 0 missing reasons, 0 off price book, 0 term reviews, 1 late approval) match the CSV and JSON.",
+   "quote": "- Approved below the level the discount needed: **3** (2% of won deals; 95% interval 1-6%)."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Leakage, overbilling and deal values are printed in dollars although the currency column is blank on all 146 deals: the dollar sign appears only in text the tool wrote itself.",
+   "quote": "**$55,443,358**"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Under 'Weighted average discount: 8.8%' the segment split (7.8% and 8.2%) is an unlabelled simple average: both parts are below the total, and the report's own realization of 91.0%/91.5% implies 9.0%/8.5% weighted.",
+   "quote": "- By segment: Enterprise 7.8%, Mid-market 8.2%."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Build notes are left in: the approval rule is described by the name of another skill ('the same rule as revops-cpq'), and the data check points at a raw JSON key, one_time_fees.",
+   "quote": "the same rule as revops-cpq"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Exception counts, leakage and the recommendation agree: the same 55,443,358 over 5 exceptions in both places.",
+   "quote": "of possible leakage across 5 exceptions."
+  }
+ ]
+}

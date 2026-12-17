@@ -45,6 +45,42 @@ def run(d, lines, *extra):
         return text, json.load(fh)
 
 
+class ReaderFigures(unittest.TestCase):
+    def test_no_currency_stated_no_dollar_sign(self):
+        with tempfile.TemporaryDirectory() as d:
+            inv = os.path.join(d, "inv.csv")
+            write(inv, [{"invoice_id": "I1", "deal_id": "D1", "period_start": "2026-01-01", "period_end": "2026-12-31", "amount": 10}])
+            text, _ = run(d, [line("D1", "Retainer", "recurring")], "--invoices", inv)
+            stated, _ = run(d, [dict(line("D1", "Retainer", "recurring"), currency="USD")], "--invoices", inv)
+        self.assertNotIn("$", text)
+        self.assertEqual(text.count("The export states no currency, so amounts are plain numbers."), 1)
+        self.assertRegex(stated, r"Possible leakage: \*\*\$\d")
+        self.assertNotIn("states no currency", stated)
+
+    def test_segment_split_says_it_is_not_weighted(self):
+        with tempfile.TemporaryDirectory() as d:
+            text, _ = run(d, [line("D1", "Retainer", "recurring")])
+        self.assertIn("- By segment (each deal counted once, not by value): ", text)
+        self.assertNotIn("revops-cpq", text)
+        self.assertNotIn("one_time_fees", text)
+
+    def test_date_note_asks_the_reader_a_question(self):
+        with tempfile.TemporaryDirectory() as d:
+            am = os.path.join(d, "am.csv")
+            write(am, [{"deal_id": "D1", "effective_date": "03/04/2026", "annual_change": 5}])
+            rows = [dict(line("D1", "Retainer", "recurring"), close_date="01/25/2026", contract_start="01/26/2026")]
+            text, _ = run(d, rows, "--amendments", am)
+        self.assertNotIn("date_order", text)
+        self.assertIn("If that is wrong, say which comes first, the day or the month.", text)
+
+    def test_non_standard_deals_without_approval_are_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            rows = [dict(line("D1", "Retainer", "recurring"), payment_terms="net_90", approver_role="", approved_at="")]
+            text, _ = run(d, rows)
+        self.assertIn("Special terms needing review (free months, opt-outs and the like; payment terms and lengths are counted below)", text)
+        self.assertIn("0 of 1 non-standard deals; 1 has no such approval on record", text)
+
+
 class NoAgentText(unittest.TestCase):
     """1. Text meant for the agent stays out of the report (it lives in SKILL.md)."""
 

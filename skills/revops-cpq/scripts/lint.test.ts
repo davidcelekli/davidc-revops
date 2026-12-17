@@ -129,3 +129,26 @@ test("the report and price.ts say when lint did not run, or ran without the esse
   assert.match(missing.report, /Quote lint did not run/);
   assert.doesNotMatch(missing.report, /No urgency or unprovable claim found/);
 });
+
+test("the clauses being examples is said to the seller everywhere, and to the customer nowhere", () => {
+  const dir = scratch();
+  const header = "name,kind,skus,families,priority,active,starts_on,ends_on,config\n";
+  const price = (rules: string, out: string, quote = readyQuote()) => cli("price.ts", ["--catalogue", join(SAMPLES, "products.csv"), "--rules", writeText(dir, `${out}.csv`, header + rules), "--quote", writeJson(dir, `${out}.json`, quote), "--out", join(dir, out)]);
+  const said = /starter template's example terms, not legal advice: replace them/;
+  const run = price("", "p");
+  assert.match(String(run.json["before_you_send"]), said);
+  assert.deepEqual(run.json["lint_warnings"], [], "lint_warnings stay about the words in the text");
+  const report = readFileSync(join(dir, "p", "quote_report.md"), "utf8");
+  assert.match(report.split("## Totals")[0]!, /\*\*Before you send it:\*\* the clauses are the starter template's example terms/);
+  // Still said when the document is not whole yet.
+  assert.match(String(price("", "unfilled", readyQuote({ values: {} })).json["before_you_send"]), said);
+  const doc = cli("document.ts", ["--quote", join(dir, "p", "priced_quote.json"), "--out", join(dir, "doc")]);
+  assert.equal(doc.code, 0, doc.stdout);
+  assert.match(String(doc.json["before_you_send"]), said);
+  assert.match(JSON.stringify(cli("lint.ts", ["--document", join(dir, "doc")]).json["warnings"]), said);
+  for (const name of ["document.md", "document.html"]) assert.doesNotMatch(readFileSync(join(dir, "doc", name), "utf8"), /example terms|reviewed wording/i);
+  // A company that approved the starter as it stands is not told again.
+  const hash = String(cli("template.ts", ["show", "--template", "order_form"]).json["wording_hash"]);
+  const approved = price(`Legal,legal_wording,,,0,true,,,"${JSON.stringify({ approved_templates: { order_form: [hash] } }).replace(/"/g, '""')}"\n`, "ok");
+  assert.deepEqual([approved.json["status"], approved.json["before_you_send"]], ["ready", undefined]);
+});

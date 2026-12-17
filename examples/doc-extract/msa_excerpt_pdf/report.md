@@ -82,7 +82,7 @@ Every piece of body text is counted once: 3 under a known term, 5 to read above,
 
 ## Document map
 
-Tree from the PDF outline. Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the PDF outline.
 
 - `n0001` Master Subscription Agreement (p1-4): This Master Subscription Agreement is entered into by Contoso Cloud Inc. and Fabrikam Retail GmbH.
   - `n0001.0` Master Subscription Agreement (intro) (p1): This Master Subscription Agreement is entered into by Contoso Cloud Inc. and Fabrikam Retail GmbH.
@@ -91,9 +91,8 @@ Tree from the PDF outline. Read a section by its span in `tree.json` or its page
   - `n0004` ARTICLE III TERM AND TERMINATION (p3): 3.1 This Agreement starts on the Effective Date and continues for an initial term of twenty-four (24) months. 3.2 Either party may terminat…
   - `n0005` ARTICLE IV GENERAL (p4): 4.1 This Agreement is governed by the laws of the State of New York. Effective Date: 2026-02-01
 
-## Parser notes
+## Reading notes
 
-- 5 chunks (about 4 characters a token, at most 75 tokens each, no overlap); tables are chunks of their own.
 - Body text size 10 pt; headings found by size, bold font names and numbering.
 - Dropped 8 running header/footer line(s): "Master Subscription Agreement - Confidential", "Page 1 of 4", "Page 2 of 4", "Page 3 of 4", "Page 4 of 4".
 

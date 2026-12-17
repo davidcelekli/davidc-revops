@@ -6,9 +6,9 @@ Lenses: scaling, hybrid (self-serve and sales), seat or subscription pricing.
 
 ## Findings
 
-- **high** (QC-ATT-1) only 11% of ramped reps reached quota (median 74%): review quotas before blaming sellers. Metric: share at quota = 0.111 (threshold under 30%; Cichelli (practitioner) review trigger; Bridge Group 2026: 48% of AEs at quota).
-- **high** (QC-CAP-1) the team can deliver about 94% of the target: a gap of $908,003, about 4 more AE hire(s) approved now. Metric: capacity coverage = 0.939 (threshold under 1; Kellogg (practitioner); RevOps Impact (practitioner); wiki capacity-coverage).
-- **high** (QC-QUO-2) quotas are 35% above what the reps holding them can deliver: quota was not set from capacity. Metric: quota vs capacity = 0.354 (threshold above 25% [pack default edge]; Kellogg: quota = productivity capacity + an explicit over-assignment).
+- **high** (QC-ATT-1) only 11% of ramped reps reached quota (median 74%): review quotas before blaming sellers. Metric: share at quota = 11.1% (threshold under 30%; Cichelli (practitioner) review trigger; Bridge Group 2026: 48% of AEs at quota).
+- **high** (QC-CAP-1) the team can deliver about 94% of the target: a gap of $908,003, about 4 more AE hire(s) approved now. Metric: capacity coverage = 93.9% (threshold under 100%; Kellogg (practitioner); RevOps Impact (practitioner); wiki capacity-coverage).
+- **high** (QC-QUO-2) quotas are 35% above what the reps holding them can deliver: quota was not set from capacity. Metric: quota above capacity = 35.4% (threshold above 25% [pack default edge]; Kellogg: quota = productivity capacity + an explicit over-assignment).
 - **medium** (QC-COMP-accelerators) AE accelerator reaches 2.5x the base rate. Metric: top accelerator = tiers: 1.5x above 100%, 2.5x above 150% (threshold 2x the base rate or less [pack default edge]; Larkin (steep accelerators led reps to time deals and discount); Battery tiers 1.25/1.35/1.5x; the 2x edge is a pack default).
 - **medium** (QC-COMP-credit:auto_renewal) AE plan pays on automatic renewals, which need no seller work. Metric: credit rate on automatic renewals = credit rate 1 on automatic renewals; $440,000 of automatic renewals last year, about $44,000 in commission at the 10% base rate (threshold 0; operator credit table (pay nothing on automatic renewals and contracted step-ups)).
 - **medium** (QC-COMP-credit:renewal_basis) AE plan credits renewals on the full amount, not the increase. Metric: renewal credit basis = renewals last year $1,040,000; the increase on them $90,000 (threshold the increase only; operator credit table (renewal with more spend: the increase only)).
@@ -18,8 +18,8 @@ Lenses: scaling, hybrid (self-serve and sales), seat or subscription pricing.
 - **medium** (QC-PAY-1) bookings bunch in the last weeks of the quarter with deeper discounts. Metric: end-of-quarter bunching = 3.59 (threshold 2x [pack default]; Larkin (research): deals timed to accelerators, deeper discounts; wiki comp-pays-wrong-behaviour).
 - **medium** (QC-SPIFF-1) SPIFF Analytics add-on: 10.0 weeks, longer than the typical 2-4. Metric: SPIFF length = 10.0 (threshold 4 weeks or less, with an end; Forma.ai (vendor): typically 2-4 weeks; an always-on SPIFF becomes part of the plan).
 - **medium** (QC-SPIFF-1) SPIFF Multi-year bonus: no end date (an always-on SPIFF becomes part of the plan). Metric: SPIFF length = None (threshold 4 weeks or less, with an end; Forma.ai (vendor): typically 2-4 weeks; an always-on SPIFF becomes part of the plan).
-- **medium** (QC-SPIFF-2) SPIFFs cost 12.5% of the commission budget. Metric: SPIFF cost share = 0.125 (threshold 10% or less; Forma.ai (vendor): 5-10% of the commission budget).
-- **medium** (QC-QUO-3) Uma Castell (AE, Mid-market) carries a full quota while ramping until 2027-05-09. Metric: ramp quota relief = 900000.0 (threshold below $900,000 (peer median); comp one-pager: quota relief for new hires; Kellogg: ramping reps against full quota).
+- **medium** (QC-SPIFF-2) SPIFFs cost 12.5% of the commission budget. Metric: SPIFF cost share = 12.5% (threshold 10% or less; Forma.ai (vendor): 5-10% of the commission budget).
+- **medium** (QC-QUO-3) Uma Castell (AE, Mid-market) carries a full quota while ramping until 2027-05-09. Metric: quota carried while ramping = $900,000 (threshold below $900,000 (peer median); comp one-pager: quota relief for new hires; Kellogg: ramping reps against full quota).
 - **medium** (QC-SEA-1) the quarterly quota split doesn't follow past seasonality: Q1 plan 25% vs history 21%, Q2 plan 25% vs history 22%, Q3 plan 25% vs history 24%, Q4 plan 25% vs history 33%. Metric: quarterly split vs weighted seasonality = 7.8 (threshold 5 points [pack default]; operator: split by weighted past quarters; Guidewire 10-K: a Q4 peak from annual incentives).
 - **review** (QC-COMP-deal_cap) AE has accelerators and no cap on credit from one large deal. Metric: single-deal credit cap = single-deal cap not set (threshold a cap when accelerators exist; comp one-pager pitfall: accelerators with no cap on single large deals).
 - **review** (QC-POT-1) Odile Marsh carries 3% of quota on 2% of potential. Metric: quota share vs potential share = 1.64 (threshold within +-15%; Alexander Group: next year's quota from territory potential; balance band of the territory review).
@@ -64,7 +64,7 @@ Survey cross-checks: AE ramp 6.2 months (Bridge Group 2026), SDR ramp 3.0 months
 
 ## Attainment (ramped reps, whole period)
 
-18 reps: 11% at or above quota; median 74%, 25th-75th percentile 72%-76%, mean 78%. Top 20% of reps brought 31% of credited bookings. For context: 48% of AEs at quota (Bridge Group 2026, survey); about a fifth in CRM vendor data that counts every seller.
+18 reps: 11% at or above quota; median 74%, 25th-75th percentile 72%-76%, mean 78%. The top 4 of 18 reps brought 31% of credited bookings. For context: 48% of AEs at quota (Bridge Group 2026, survey); about a fifth in CRM vendor data that counts every seller.
 
 1 of 18 reps have no prior_quota, so last year is measured against their roster (plan-year) quota: Pia Lund. Add prior_quota if their quotas changed.
 

@@ -23,15 +23,16 @@ def reader_leaks(text, settings=()):
     return sorted(set(SKILL_WORDS.findall(text))) + keys
 
 
-def scored(test, drop=(), dates=None):
+def scored(test, drop=(), dates=None, few_arr=False):
     """report.md for the sample customers without the dropped columns."""
     d = tempfile.mkdtemp()
     test.addCleanup(__import__("shutil").rmtree, d)
     with open(os.path.join(SAMPLE, "customers.csv"), newline="", encoding="utf-8-sig") as fh:
         rows = list(csv.DictReader(fh))
-    if "nrr_pct" in drop and "arr" in drop:
+    if "nrr_pct" in drop and ("arr" in drop or few_arr):
         for i, r in enumerate(rows):
             r["lifetime_revenue"] = str(1000 * (i + 1))
+            r["arr"] = r["arr"] if i % 5 == 0 else ""
     if dates:
         for i, r in enumerate(rows):
             r["first_closed_won_date"] = dates[i % len(dates)]
@@ -57,6 +58,27 @@ class Outcome(unittest.TestCase):
         self.assertIn("No usable NRR or ARR, so lifetime revenue was used", got)
         self.assertNotIn("so ARR was used", got)
         self.assertNotIn("ties broken by ARR", got)
+
+    def test_the_poor_fit_side_is_named_by_its_reasons(self):
+        mix = m.poor_fit_mix({"reason_groups": {"churn:partial_fit": 3, "lost:partial_fit": 17, "lost:unknown": 21, "lost:situational": 51},
+                              "active": 55, "best": 22}, m.DEFAULTS)
+        self.assertEqual(mix, "counted as poorer: 20 a partial fit (weight 0.5), 21 with no usable reason (weight 0.2), "
+                              "33 active but not among the best (weight 0.3)")
+        text = scored(self)
+        self.assertNotIn("for fit reasons", text)
+        self.assertIn("Lost or churned as not a fit |", text)
+        self.assertNotIn("they match your best customers on", text)                  # few Tier 1 prospects have every value
+
+    def test_a_won_date_is_only_asked_for_when_there_is_none(self):
+        oot = {"days": 90, "verdict": "not assessed", "why": "8 wins in the last 90 days; at least 10 are needed"}
+        self.assertNotIn("Add each customer", "\n".join(m.oot_lines(dict(oot, latest_date="2026-11-30"), {})))
+        self.assertIn("Add each customer", "\n".join(m.oot_lines(dict(oot, latest_date=None), {})))
+
+    def test_an_arr_column_too_empty_to_rank_on(self):
+        got = self.line(scored(self, ("nrr_pct",), few_arr=True))
+        self.assertIn("ties broken by ARR", got)
+        self.assertIn("too few customers have an ARR to rank on it", got)
+        self.assertNotIn("No usable NRR or ARR", got)
 
     def test_arr(self):
         got = self.line(scored(self, ("nrr_pct",)))

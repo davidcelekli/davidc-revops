@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first findings match findings.csv, and the hand-raiser and MQL shares recompute (323/326, 860/861).",
+   "quote": "within 120 business minutes: 99% (323/326)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Each currency in the data (GBP, INR, USD) is shown apart with its code before the figure.",
+   "quote": "GBP 165,720; INR 21,853,752; USD 33,904"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "L-00228 shows '74.4 d business time so far' for 2026-01-15 to 2026-11-30, about 227 weekdays. The 'days' are business hours divided by 24, which the label does not say.",
+   "quote": "74.4 d business time so far"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The closing list is an auditor's checklist with codes from a question bank the reader does not have ('send one, LLC-Q05/Q13').",
+   "quote": "- What happens to a test demo request sent at night or at the weekend (send one, LLC-Q05/Q13)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The 'SLA sources' line cites 1 business hour for hand-raisers and 2 working hours for MQLs, but the report measures against 120 and 240 business minutes, double what it cites.",
+   "quote": "touch within 1 business hour [vendor: ShoutEx template]; MQLs within 2 working hours [company: GitLab]"
+  }
+ ]
+}

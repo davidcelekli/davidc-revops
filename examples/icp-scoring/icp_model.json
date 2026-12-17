@@ -671,8 +671,8 @@
   "recommendations": [
     {
       "when": "this week",
-      "what": "Work the 17 Tier 1 prospects first (at the suggested Tier 1 cutoff of 76.2)",
-      "why": "they match your best customers on employees = 200-999, GTM share of headcount = over 20%, funding stage = Series C+",
+      "what": "Work the 17 Tier 1 prospects first (at the suggested Tier 1 cutoff of 76.2; 31 at the current 70)",
+      "why": "they score highest overall; the strongest signs of a good fit are employees = 200-999, GTM share of headcount = over 20%, funding stage = Series C+ (not every Tier 1 prospect has all 3)",
       "measure": "meetings and pipeline from Tier 1 vs other tiers over the next 60 days",
       "owner": "sales leader",
       "effort": "S"
@@ -680,7 +680,7 @@
     {
       "when": "this quarter",
       "what": "Qualify harder (or stop prospecting) where: employees = 50-199; GTM share of headcount = under 10%; funding stage = Series A",
-      "why": "these values are far more common among accounts lost or churned for fit reasons (WoE below -0.7 [pack default])",
+      "why": "these values are far more common among your poorer accounts than your best customers (counted as poorer: 34 not a fit (weight 1), 32 a partial fit (weight 0.5), 21 with no usable reason (weight 0.2), 66 active but not among the best (weight 0.3)) (WoE below -0.7 [pack default])",
       "measure": "share of new pipeline in these groups; their churn rate",
       "owner": "RevOps",
       "effort": "S",

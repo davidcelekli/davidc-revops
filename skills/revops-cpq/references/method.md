@@ -766,7 +766,13 @@ report's Document lint section:
 - an urgency or unprovable claim, matched as whole words in any case. The default list [pack
   default]: act now, last chance, limited time, today only, guaranteed, risk-free, #1, best in
   the industry;
-- braces a value holds as text (escaped, so shown as typed), since they read like a placeholder.
+- braces a value holds as text (escaped, so shown as typed), since they read like a placeholder;
+- clauses that are still a starter's example terms, as released. Only the seller is told, never the customer: in
+  `before_you_send` (stdout and `priced_quote.json`), at the top of `quote_report.md`, and in `lint.ts` warnings. Once your lawyer has approved them as they are, list the starter's
+  `wording_hash` under `approved_templates` in a `legal_wording` rule and the warning stops (`lint.ts` reads no
+  rules file, so it still says it);
+- the drafter's note "Example terms, not legal advice" printed in the document itself. The starters carried it until
+  December 2026, so a quote or a template copied from one before then still does: take the section out.
 
 `lint_scope` (stdout and `priced_quote.json`; `document.ts` stdout too) says what lint covered:
 `all`; `no_essentials` (the template is not on `require_for`; the report says so); or `not_run`

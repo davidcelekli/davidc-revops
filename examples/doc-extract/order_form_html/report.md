@@ -50,16 +50,15 @@ Every piece of body text is counted once: 0 under a known term, 0 to read above,
 
 ## Document map
 
-Tree from the detected headings. Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the detected headings.
 
 - `n0001` Order Form (p1): Customer: Northwind Analytics Ltd. Order Date: March 3, 2026
   - `n0001.0` Order Form (intro) (p1): Customer: Northwind Analytics Ltd. Order Date: March 3, 2026
   - `n0002` 1. Fees (p1): Product \| List Price \| Net Price Analytics Platform \| $60,000.00 \| $48,000.00 Total \| $60,000.00 \| $48,000.00
   - `n0003` 2. Term (p1): The Subscription Term is thirty-six (36) months. Payment terms: Net 45.
 
-## Parser notes
+## Reading notes
 
-- 4 chunks (about 4 characters a token, at most 28 tokens each, no overlap); tables are chunks of their own.
 - 1 table(s) on page 1; cells are separated by " \| " in the text.
 
 ## Before using a value

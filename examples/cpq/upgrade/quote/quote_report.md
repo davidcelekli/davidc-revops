@@ -2,6 +2,8 @@
 
 Status: **ready**. Template amendment, USD, 8 months from 2027-05-01.
 
+**Before you send it:** the clauses are the starter template's example terms, not legal advice: replace them with your own reviewed wording, or have your lawyer approve them as they are, before the customer gets this document.
+
 ## Totals
 
 | Measure | Amount |
@@ -62,7 +64,7 @@ The wording is the approved template's (amendment), with nothing added. It needs
 | signatory provider, title | VP Sales |
 | signatory provider, email | sam.okafor@example.org |
 
-Wording hash: `8675d4e2eb33c736fb0c1240460ac377de76d9e4267932a05419cd2b348197c1`. A legal approval is year all, sku legal\_wording, discount_percent 0, with this `wording_hash` and the approver's title as `role`. Any change to the wording changes the hash. The commercial terms have their own: `quote_hash`, or `terms_hash` (`ae5eed462c9061978dda65715e1139e25e62f8f0b2ae10ff9702a6110ddd23ed`), which a new contact, address, tax id or PO number does not change.
+Wording hash: `f12c125e7ce89609432740e75a63f074de76d9e4267932a05419cd2b348197c1`. A legal approval is year all, sku legal\_wording, discount_percent 0, with this `wording_hash` and the approver's title as `role`. Any change to the wording changes the hash. The commercial terms have their own: `quote_hash`, or `terms_hash` (`ae5eed462c9061978dda65715e1139e25e62f8f0b2ae10ff9702a6110ddd23ed`), which a new contact, address, tax id or PO number does not change.
 
 ## Warnings
 

@@ -77,7 +77,8 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    user. Contents lines never give a value or a search hit. A section with text before its first sub-section has a
    first child "<title> (intro)" for that text. If the report has a "Tree checks" section (sections out of order,
    pages no section covers), don't trust the map there: read those pages. Pick the sections that should hold each term (fees,
-   term and renewal, payment, termination) instead of reading everything.
+   term and renewal, payment, termination) instead of reading everything: read one by its span in `tree.json`, or
+   its pages in `reading_order.md`.
 3. **Search for what the map doesn't show.**
    ```bash
    node scripts/search.ts --doc extract/ --q "notice non-renewal days"

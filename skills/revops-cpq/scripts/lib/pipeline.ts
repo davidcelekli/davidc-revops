@@ -6,7 +6,7 @@ import { approvalCovers, BOUND_BASES, MARGIN_PREFIX, priceQuote, rulesInForce, s
 import type { Refused } from "./approvals.ts";
 import { bindingProblem, checkApprovals } from "./approvals.ts";
 import type { LintConfig, LintScope } from "./lint.ts";
-import { DEFAULT_LINT, lintText, partiesOf, readLintConfig, scopeOf } from "./lint.ts";
+import { DEFAULT_LINT, EXAMPLE_TERMS, lintText, partiesOf, readLintConfig, scopeOf } from "./lint.ts";
 import type { Turnaround } from "./policy.ts";
 import { approvalTurnaround, earlyDiscountWarnings, NO_POLICY, opportunityProblems, readPolicy } from "./policy.ts";
 import { array, date, InputError, object, text } from "./check.ts";
@@ -20,7 +20,7 @@ import { applyChanges, quoteSections, quoteValues, readChanges, servicesOf } fro
 import { compileSections, fillVariables, readTemplate, sectionProblems } from "./sections.ts";
 import { personName } from "./facts.ts";
 import { plainWording } from "./grants.ts";
-import { approvedFreeText, checkWording, DEFAULT_WORDING_POLICY, freeHalf, freeTextOf, isApprovedTemplate, isOlder, recordProblem, speaksForSpecialTerms, STARTER_HASHES, templateWordingHash, textSeen, WORDING_SKU, wordingOf, wordingPolicy, wordingRecord } from "./wording.ts";
+import { approvedFreeText, checkWording, DEFAULT_WORDING_POLICY, exampleTerms, freeHalf, freeTextOf, isApprovedTemplate, isOlder, recordProblem, speaksForSpecialTerms, STARTER_HASHES, templateWordingHash, textSeen, WORDING_SKU, wordingOf, wordingPolicy, wordingRecord } from "./wording.ts";
 import type { Wording, WordingChange, WordingCheck, WordingPolicy } from "./wording.ts";
 import { NOT_ASSESSED, olderChanges, signedTextProblem } from "./older.ts";
 import { renderHtml } from "./html.ts";
@@ -177,6 +177,7 @@ export interface PricedFile {
   /** Approvals that match a discount but do not hold: expired, or given for a quote whose content has changed. */
   approvals_refused: Refused[];
   /** Quote lint warnings on the filled document: urgency and claims nobody can check (its errors are in `problems`). */
+  before_you_send?: string;
   lint_warnings: string[];
   /** What quote lint covered (lint.ts): all, no_essentials (the template is not on require_for) or not_run. */
   lint_scope: LintScope;
@@ -263,6 +264,8 @@ const withTextSeen = (pending: readonly Approval[], wording: { hash: string }, t
 function lintBody(body: string, quote: Quote, template: string, config: LintConfig) {
   return lintText(body, { template, parties: partiesOf(quote), config });
 }
+/** What the seller has to do before sending, whatever lint finds in the text: the clauses are still only examples. */
+const beforeSending = (wording: Wording) => (exampleTerms(wording.template, wording.template_hash, wording.policy) ? { before_you_send: EXAMPLE_TERMS } : {});
 
 export function price(options: { catalogue: string; rules: string; quote: string; changes?: string; lint?: string; policy?: string; out: string }): Record<string, unknown> {
   const lintConfig = options.lint === undefined ? DEFAULT_LINT : readLintConfig(options.lint);
@@ -317,7 +320,7 @@ export function price(options: { catalogue: string; rules: string; quote: string
     format: PRICED_FORMAT, status: statusOf(pending, checked.missing, checked.problems), quote,
     template: { slug: template.slug, name: template.name, roles: template.roles, ...templateSource(quote.template) }, priced, services, approvals_pending: pending,
     missing_values: checked.missing, problems: checked.problems, rules_not_read: ruleSet.problems.map((one) => ({ row: one.row, name: one.name, reason: one.reason })), changes_applied: changes.length,
-    quote_hash: engine.quote_hash, terms_hash: engine.terms_hash, wording_hash: wording.hash, wording, approvals_refused: refused, lint_warnings: lint.warnings, lint_scope: scopeOf(linted), ...dealProcess, ...billed,
+    quote_hash: engine.quote_hash, terms_hash: engine.terms_hash, wording_hash: wording.hash, wording, approvals_refused: refused, ...beforeSending(wording), lint_warnings: lint.warnings, lint_scope: scopeOf(linted), ...dealProcess, ...billed,
   };
   const dir = outDir(options.out);
   write(dir, "priced_quote.json", `${JSON.stringify(file, null, 2)}\n`);
@@ -331,7 +334,7 @@ export function price(options: { catalogue: string; rules: string; quote: string
     currency: quote.currency, years: priced.years.map((year) => ({ label: year.label, net: year.net })),
     tcv: priced.totals.tcv, acv: priced.totals.acv, effective_discount_percent: priced.totals.effective_discount_percent,
     warnings: priced.warnings.length, problems: checked.problems, rules_skipped: priced.skipped_rules.length, approvals_pending: pending, missing_values: checked.missing, changes_applied: changes.length,
-    quote_hash: engine.quote_hash, terms_hash: engine.terms_hash, wording_hash: wording.hash, wording_changes: wording.changes.length, free_text: wording.free_text, facts: wording.facts, approvals_refused: refused, lint_warnings: lint.warnings, lint_scope: file.lint_scope, ...dealProcess, ...(invoices === null ? {} : { invoices: invoices.length }), ...(priced.margin === undefined ? {} : { margin_percent: priced.margin.margin_percent }),
+    quote_hash: engine.quote_hash, terms_hash: engine.terms_hash, wording_hash: wording.hash, wording_changes: wording.changes.length, free_text: wording.free_text, facts: wording.facts, approvals_refused: refused, ...beforeSending(wording), lint_warnings: lint.warnings, lint_scope: file.lint_scope, ...dealProcess, ...(invoices === null ? {} : { invoices: invoices.length }), ...(priced.margin === undefined ? {} : { margin_percent: priced.margin.margin_percent }),
   };
 }
 
@@ -441,7 +444,7 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
     ok: true, out: options.out, files: ["document.md", "document.html", "document.pdf", "document.json", "document.sha256", "audit.json"],
     title, template: template.slug, sections_from: own ? "quote" : "template", pages: pdf.pages, document_sha256: manifest.files["document.pdf"],
     signers: template.roles.filter((role) => role.kind === "signer").map((role) => ({ role: role.slug, step: role.step })),
-    replaced_characters: pdf.replaced, wording_hash: wording.hash, wording_approval: worded.held === null ? "not_needed" : "approved", free_text: wording.free_text, facts: wording.facts, lint_warnings: lint.warnings, lint_scope: scopeOf(linted),
+    replaced_characters: pdf.replaced, wording_hash: wording.hash, wording_approval: worded.held === null ? "not_needed" : "approved", free_text: wording.free_text, facts: wording.facts, ...beforeSending(wording), lint_warnings: lint.warnings, lint_scope: scopeOf(linted),
   };
 }
 

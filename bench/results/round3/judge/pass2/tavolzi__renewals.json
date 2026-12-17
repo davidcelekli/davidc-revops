@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Opening figures hold against the calendar: 93 open contracts, K000278 missed by 17 days, 10 notices due in 14 days, 21 action and 41 watch accounts (at_risk.csv).",
+   "quote": "Summary: 93 open contracts; 1 missed notice window (1 auto-renewing); 10 notices due in the next 14 days"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "USD contracts show $, CAD ones the code before the figure, and the bucket totals are split by a currency column, never added.",
+   "quote": "| T-90 | CAD | 3 | 15,829 | 649 | 5,046 (1) |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Cap versus escalator is explained and the over-cap amount recomputes (5,046 - 4,672 x 1.05 = 140).",
+   "quote": "| Over cap | Treixworks | K000383 | CAD 4,672 | CAD 5,046 | 8.0% | 5% | - | CAD 140 | - | CAD 234 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Guidance is for the renewal owner; no agent instructions, file notes or placeholders.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary counts equal their tables (buckets 0/1/17/75 = 93), and the health score's weak back-test is stated next to the bands it qualifies.",
+   "quote": "Verdict: does not separate: treat the weights as a starting point"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "'Missed notice windows', with K000278 and the two probable business-day cases, is the first section, well before the Renewal calendar.",
+   "quote": "| K000278 | Mussgia Inc | 2027-02-01 | 2026-11-13 | 17 | yes | $3,507 |"
+  }
+ ]
+}

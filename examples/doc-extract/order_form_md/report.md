@@ -70,7 +70,7 @@ Every piece of body text is counted once: 4 under a known term, 1 to read above,
 
 ## Document map
 
-Tree from the detected headings. Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the detected headings.
 
 - `n0001` Order Form (p1): Order Form No. OF-2026-0142 Customer: Northwind Analytics Ltd. Order Date: March 3, 2026 Subscription Start Date: April 1, 2026 Subscriptio…
   - `n0001.0` Order Form (intro) (p1): Order Form No. OF-2026-0142 Customer: Northwind Analytics Ltd. Order Date: March 3, 2026 Subscription Start Date: April 1, 2026 Subscriptio…
@@ -78,9 +78,8 @@ Tree from the detected headings. Read a section by its span in `tree.json` or it
   - `n0003` 2. Term and Renewal (p1): 2.1 The Subscription Term is thirty-six (36) months from the Subscription Start Date.
   - `n0004` 3. Payment (p1): 3.1 Payment terms: Net 45 from the invoice date.
 
-## Parser notes
+## Reading notes
 
-- 6 chunks (about 4 characters a token, at most 99 tokens each, no overlap); tables are chunks of their own.
 - 1 table(s) on page 1; cells are separated by " \| " in the text.
 
 ## Before using a value

@@ -604,6 +604,24 @@ class UnitEconomics(Base):
         s = self.go(self.wins("A"), "--customer-revenue", self.cust([("A", (2025, 2), 22, 1000)]))
         self.assertIn("no gross margin", s["unit_economics"]["lifetime_value"]["status"])
 
+    def report(self):
+        with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_an_implausible_magic_number_is_not_ok(self):
+        s = self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(arr=lambda i: 10 ** 8 + 10 ** 6 * i))
+        m = self.rows(s, "magic_number")[("magic number", "net new ARR", "2026-Q3")]
+        self.assertEqual(m["value"], 500)                     # the figure stays, its status says why not to trust it
+        self.assertIn("same unit and currency", m["status"])
+        self.assertEqual(s["unit_economics"]["magic_number"]["status"], "assessed")
+        s = self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(arr=lambda i: 100000 + 1000 * i))
+        self.assertEqual(self.rows(s, "magic_number")[("magic number", "net new ARR", "2026-Q3")]["status"], "ok")
+
+    def test_the_lifetime_value_note_needs_a_lifetime_value(self):
+        self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(arr=lambda i: 100000 + 1000 * i))
+        self.assertNotIn("12 and 24 month figures", self.report())
+        self.assertNotIn("{'", self.report())
+
     def test_magic_number_versions(self):
         s = self.go(self.wins("A"), "--spend", self.spend(), "--revenue", self.rev(arr=lambda i: 100000 + 1000 * i, revenue=9000))
         m = self.rows(s, "magic_number")[("magic number", "net new ARR", "2026-Q3")]

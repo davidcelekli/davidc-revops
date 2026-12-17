@@ -147,7 +147,7 @@ function* pieces(text: string, from: number, to: number): Generator<[number, num
   re.lastIndex = from;
   for (let m = re.exec(text); m !== null && m.index < to; m = re.exec(text)) {
     const before = text.slice(Math.max(0, m.index - 8), m.index);
-    if (m[0] === "." && (/\b(?:nos?|refs?|e\.g|i\.e|inc|ltd|co|corp|art|sec|approx|llc)$/i.test(before) || /(?:^|\s)\(?(?:\d{1,2}(?:\.\d{1,2})*|[a-z])$/.test(before))) continue;
+    if (m[0] === "." && (/\b(?:nos?|refs?|e\.g|i\.e|inc|ltd|ltda|co|corp|art|sec|approx|llc)$/i.test(before) || /(?:^|\s)\(?(?:\d{1,2}(?:\.\d{1,2})*|[a-z])$/.test(before))) continue;
     yield [at, m[0].startsWith("\n") ? m.index : m.index + 1];
     at = m.index + m[0].length;
   }

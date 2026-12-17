@@ -56,16 +56,15 @@ Every piece of body text is counted once: 0 under a known term, 0 to read above,
 
 ## Document map
 
-Tree from the detected headings. Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the detected headings.
 
 - `n0001` Order Form (p1-2): Customer: Northwind Analytics Ltd. Subscription Start Date: April 1, 2026
   - `n0001.0` Order Form (intro) (p1): Customer: Northwind Analytics Ltd. Subscription Start Date: April 1, 2026
   - `n0002` 1. Fees (p1): Product \| Quantity \| Net Price Analytics Platform \| 50 \| $48,000.00 Total \| 50 \| $48,000.00
   - `n0003` 2. Term (p2): The Subscription Term is thirty-six (36) months. Payment terms: Net 45 from the invoice date.
 
-## Parser notes
+## Reading notes
 
-- 4 chunks (about 4 characters a token, at most 27 tokens each, no overlap); tables are chunks of their own.
 - Text from OCR (a saved Firecrawl response): every value is flagged ocr_source and kept at pattern confidence or lower; check values against the scan.
 - 1 table(s) on page 1; cells are separated by " \| " in the text.
 

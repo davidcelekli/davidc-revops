@@ -84,7 +84,7 @@ Inserted text is read as current text; deleted text is not, and cannot be quoted
 
 ## Document map
 
-Tree from the detected headings. Read a section by its span in `tree.json` or its pages in `reading_order.md`.
+The sections and their pages, from the detected headings.
 
 - `n0001` Order Form (p1-2): Customer: Northwind Analytics Ltd.
   - `n0001.0` Order Form (intro) (p1): Customer: Northwind Analytics Ltd.
@@ -92,9 +92,8 @@ Tree from the detected headings. Read a section by its span in `tree.json` or it
   - `n0003` 2. Term and Renewal (p2): The Subscription Term is thirty-six (36) months from the Subscription Start Date. Renewal pricing may increase by no more than seven percen…
   - `n0004` 3. Payment (p2): Payment terms: Net 45 from the invoice date.
 
-## Parser notes
+## Reading notes
 
-- 6 chunks (about 4 characters a token, at most 45 tokens each, no overlap); tables are chunks of their own.
 - Word document: pages are approximate, taken from the page breaks saved in the file (explicit breaks and Word's last rendered layout); headers, footers, footnotes and comments are not read.
 - 1 table(s) on page 1; cells are separated by " \| " in the text.
 - 5 tracked change(s): inserted text is read as current text, deleted text is not; see the revisions list.

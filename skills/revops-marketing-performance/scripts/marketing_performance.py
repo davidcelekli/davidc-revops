@@ -1615,6 +1615,12 @@ def lifetime_value(by, opps, cac, margin, as_of, cfg, money_ok):
     return rows, "assessed"
 
 
+# [pack default] Above this a magic number is an input error until shown otherwise: the wiki's best quartile sustains 1.5.
+MAGIC_IMPLAUSIBLE = 10
+MAGIC_CHECK = ("check the inputs: above {:g} is not plausible for sales and marketing efficiency; check that the revenue and spend "
+               "files use the same unit and currency and cover the same company").format(MAGIC_IMPLAUSIBLE)
+
+
 def magic_number(revenue, cols, spend, as_of, cfg, ok):
     """Per complete quarter [wiki: magic-number]: net new ARR / the quarter before's S&M; with no ARR column, the change in
     quarterly revenue x 4 / the quarter before's S&M."""
@@ -1649,11 +1655,27 @@ def magic_number(revenue, cols, spend, as_of, cfg, ok):
         why = "not assessed: ARR or revenue missing for a month it needs" if gain is None else \
             "not assessed: the quarter before has months with no S&M" if not cost else ""
         rows.append(unit_row("magic number", basis, label, per, why) if why else
-                    unit_row("magic number", basis, label, per, "ok", num=gain, den=cost, value=gain / cost))
-    return rows, "assessed" if any(x["status"] == "ok" for x in rows) else rows[-1]["status"]
+                    unit_row("magic number", basis, label, per, MAGIC_CHECK if gain / cost > MAGIC_IMPLAUSIBLE else "ok",
+                             num=gain, den=cost, value=gain / cost))
+    return rows, "assessed" if any(x["value"] != "" for x in rows) else rows[-1]["status"]
 
 
-def unit_economics_md(u, base):
+def magic_against_new_customers(rows, cac, base):
+    """Why the magic number and the CAC payback can disagree: one is on all net new ARR, the other on new customers' ARR."""
+    got = [x for x in rows if x["value"] != "" and x["basis"] == "net new ARR"]
+    t = next((x for x in cac["rows"] if x["grain"] == "trailing"), None) if cac else None
+    if not got or len(got) != len(rows) or not t or not t["new_customer_arr"]:
+        return []
+    net = sum(x["numerator"] for x in got)
+    return [f"Read beside CAC payback: the magic number uses all net new ARR in the revenue file ({money(net, base)} over these "
+            f"{len(got)} quarters: new customers plus expansion, less churn); CAC payback uses only the ARR of new customers in the "
+            f"opportunities file ({money(t['new_customer_arr'], base)}). "
+            + ("The first is over three times the second, so either most growth is expansion or the two files don't cover the same "
+               "business: settle that before quoting either." if net > 3 * t["new_customer_arr"] else
+               "So the two can point different ways."), ""]
+
+
+def unit_economics_md(u, base, cac=None):
     L = ["## Gross margin, lifetime value and magic number", ""]
     m = u["margin_used"]
     L += [f"Gross margin used for payback and lifetime value: {pct(m['value'])} ({m['basis']})." if m["value"] is not None else
@@ -1672,7 +1694,11 @@ def unit_economics_md(u, base):
                    [[x["measure"], x["basis"], x["scope"], fig(x), x["customers"] if x["customers"] != "" else "-",
                      x["status"] + ("; small sample" if x["small_sample"] is True else "")] for x in rows])
         L.append("")
-    return L + ["The 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input. The "
+        if key == "magic_number":
+            L += magic_against_new_customers(rows, cac, base)
+    if not any(x["value"] != "" for x in u["lifetime_value"]["rows"]):
+        return L
+    return L + ["Lifetime value: the 12 and 24 month figures are measured; the lifespan one is a projection and moves with every input. The "
                 "3:1 guideline (Skok, 2013) is for whole-lifetime value, so don't hold a 12-month ratio to it.", ""]
 
 
@@ -2225,7 +2251,9 @@ def report_md(R, F, cfg):
               f"source: {f['threshold_source']})", f"  - Definition: {f['definition']}"]
         ev = f["evidence"][:8]
         for e in ev:
-            L.append("  - Evidence: " + "; ".join(f"{k} {v}" for k, v in e.items()))
+            L.append("  - Evidence: " + "; ".join(
+                f"{k.replace('_', ' ')}: " + (", ".join(f"{a} ({b})" for a, b in v.items()) if isinstance(v, dict) else ", ".join(map(str, v)) if isinstance(v, (list, tuple)) else f"{v}")
+                for k, v in e.items()))
         if len(f["evidence"]) > 8:
             L.append(f"  - and {len(f['evidence']) - 8} more (marketing_summary.json)")
     L.append("")
@@ -2323,6 +2351,9 @@ def report_md(R, F, cfg):
         else:
             L += [f"- Marketing spend, trailing twelve months: {money(r['marketing_spend'], base)} = "
                   f"**{pct(r['marketing_ratio'])}** of {r['basis']} ({money(r['denominator'], base)})."]
+            if (r["sm_ratio"] if r["sm_ratio"] is not None else r["marketing_ratio"]) < 0.005:
+                L.append("- **Check the inputs:** under 0.5% is too low to be a full year's spend [pack default]. Check that the spend and "
+                         "revenue files use the same unit and currency and cover the same company.")
             if r["sm_ratio"] is not None:
                 L.append(f"- Sales and marketing: {money(r['sm_spend'], base)} = **{pct(r['sm_ratio'])}**.")
             L.append("- Stock-based compensation: " + ("included." if r["sbc"] is True else "excluded." if r["sbc"] is False
@@ -2375,7 +2406,7 @@ def report_md(R, F, cfg):
                 L.append(f"Spend channels with no matching opportunity channel: {', '.join(c['unmatched_spend_channels'])}.")
             L.append("")
     if any(R["unit"][k]["rows"] for k in ("gross_margin", "lifetime_value", "magic_number")):
-        L += unit_economics_md(R["unit"], base)
+        L += unit_economics_md(R["unit"], base, R["cac"])
     if R["plg"]:
         p = R["plg"]
         f2 = p["free_to_paid"]

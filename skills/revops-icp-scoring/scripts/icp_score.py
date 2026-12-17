@@ -949,6 +949,23 @@ def tier1_caveat(bt, floor_lowered, cfg):
     return ""
 
 
+GROUP_WORDS = {"not_fit": "not a fit", "partial_fit": "a partial fit", "unknown": "with no usable reason",
+               "situational": "for a situational reason"}
+
+
+def poor_fit_mix(notes, cfg):
+    """Which accounts the values are compared against: lost and churned ones by reason, and the active customers
+    who aren't among the best, each with the weight it carries."""
+    n = Counter()
+    for k, v in notes["reason_groups"].items():
+        n[k.split(":")[-1]] += v
+    parts = [f"{n[g]} {GROUP_WORDS.get(g, g)} (weight {w:g})" for g, w in cfg["group_weights"].items() if w > 0 and n[g]]
+    rest, w = notes.get("active", 0) - notes.get("best", 0), cfg["weights"]["other_active"]
+    if rest > 0 and w > 0:
+        parts.append(f"{rest} active but not among the best (weight {w:g})")
+    return "counted as poorer: " + ", ".join(parts) if parts else "counted as poorer: lost and churned accounts"
+
+
 def canonical_order(recs):
     """The records in an order that depends on their content, not on the order of rows in the file.
 
@@ -1717,8 +1734,9 @@ def run(a):
     if n_t1:
         recs_out.append({"when": "this week",
                          "what": f"Work the {n_t1} Tier 1 prospects first"
-                         + (f" (at the suggested Tier 1 cutoff of {cut['tier1']:g})" if cut else ""),
-                         "why": "they match your best customers on " + ", ".join(top)
+                         + (f" (at the suggested Tier 1 cutoff of {cut['tier1']:g}; {tiers['Tier 1']} at the current {cfg['tiers']['tier1']:g})" if cut else ""),
+                         "why": "they score highest overall; the strongest signs of a good fit are " + ", ".join(top)
+                         + f" (not every Tier 1 prospect has all {len(top)})" * (len(top) > 1)
                          + tier1_caveat(bt, floor_lowered, cfg),
                          "measure": "meetings and pipeline from Tier 1 vs other tiers over the next 60 days",
                          "owner": "sales leader", "effort": "S"})
@@ -1729,7 +1747,7 @@ def run(a):
             worst.append(f"{attr_label(s['attr'])} = {v}")
     if worst:
         recs_out.append({"when": "this quarter", "what": "Qualify harder (or stop prospecting) where: " + "; ".join(worst[:3]),
-                         "why": f"these values are far more common among accounts lost or churned for fit reasons "
+                         "why": f"these values are far more common among your poorer accounts than your best customers ({poor_fit_mix(notes, cfg)}) "
                                 f"(WoE below {cfg['worst_value_woe']} [pack default])",
                          "measure": "share of new pipeline in these groups; their churn rate", "owner": "RevOps",
                          "effort": "S", "decision": True})
@@ -1869,10 +1887,13 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
     else:
         L.append(f"- Best customers: top {notes['best']} active customers ({cfg['best_share']:.0%} [pack default]) by "
                  f"{outcome_text}, ties broken by " + ("ARR, then " if notes["outcome_field"] != "arr" and notes["arr_known"] else "")
-                 + "shorter sales cycle." + {
+                 + "shorter sales cycle." + (
+                     " No usable NRR, and too few customers have an ARR to rank on it, so lifetime revenue was used: the ICP will lean "
+                     "toward customers who have bought most, often the oldest ones."
+                     if notes["outcome_field"] == "lifetime_revenue" and notes["arr_known"] else {
                      "nrr_pct": "", "arr": " No usable NRR, so ARR was used: the ICP will lean toward big deals.",
                      "lifetime_revenue": " No usable NRR or ARR, so lifetime revenue was used: the ICP will lean toward "
-                                         "customers who have bought most, often the oldest ones."}[notes["outcome_field"]])
+                                         "customers who have bought most, often the oldest ones."}[notes["outcome_field"]]))
     if notes["reason_groups"]:
         L.append("- Lost and churn reasons by group: " + ", ".join(f"{k} {v}" for k, v in notes["reason_groups"].items()) + ".")
     if notes["unmapped_reasons"]:
@@ -1958,11 +1979,15 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
     L += routing_lines(extra or {})
     L += ["", f"## Backtest ({bt['folds']}-fold: attributes were chosen and weighted inside each fold, so each record "
           "is scored by a model that never saw it)", "",
-          "| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |",
+          "| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned as not a fit |",
           "|---|---|---|---|---|---|"]
     for r in bt["tiers"]:
         L.append(f"| {r['tier']} | {r['records']} | {pc(r['win_rate']) if has_lost else 'n/a'} | "
                  f"{pc(r['win_rate_fit_losses_only']) if has_lost else 'n/a'} | {pc(r['retention'])} | {pc(r['fit_failure_rate'])} |")
+    partial = sum(v for k, v in notes["reason_groups"].items() if k.endswith(":partial_fit"))
+    if partial:
+        L += ["", f"The last column counts only accounts whose reason says they were not a fit. {partial} more left or were lost over a "
+              "partial fit: they count against a value in the scoring, at a lower weight, but not in this column."]
     flag = bc["capture_flag"]
     gaps = ", ".join("-" if g is None else f"{g * 100:+.0f}" for g in bt["shuffled_retention_gaps"])
     real_gap = "not enough data" if bt["retention_gap"] is None else f"{bt['retention_gap'] * 100:+.0f} points"
@@ -2031,7 +2056,8 @@ def oot_lines(oot, cfg):
          "the buyers are changing and the model needs recalibrating [operator practice, via the RevOps wiki's "
          "stale-scoring-model page].", ""]
     if oot["verdict"] == "not assessed":
-        L.append(f"- Not assessed: {oot['why']}. Add each customer's won date to test the model against recent wins.")
+        L.append(f"- Not assessed: {oot['why']}."
+                 + ("" if oot["latest_date"] else " Add each customer's won date to test the model against recent wins."))
         return L
     L.append(f"- Recent wins in Tier 1-2: {oot['recent_wins_tier12']:.0%} of {oot['recent_wins']} (wins after "
              f"{oot['latest_date']} minus {oot['days']} days). Earlier wins, cross-validated: "
@@ -2075,7 +2101,7 @@ def interval_lines(bt, cfg):
     """Wilson intervals per tier, then the verdict: passed, inconclusive or NOT passed."""
     small = cfg["small_sample"]
     L = ["", f"95% Wilson intervals (n, interval; under {small} records is a small sample [pack default]):", "",
-         "| Tier | Win rate | Retention | Lost or churned for fit |", "|---|---|---|---|"]
+         "| Tier | Win rate | Retention | Lost or churned as not a fit |", "|---|---|---|---|"]
     for r in bt["tiers"]:
         def cell(rate, n, c):
             if rate is None:

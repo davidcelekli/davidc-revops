@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "F01-F05 (7,500; 6,952,554; 33,545,700; 17,442,396; 36,302,200, with days past due 58, 76, 60, 137, 16) agree with findings.csv and ar_ageing.csv.",
+   "quote": "F03,Not chased,INV0000250 (Brovuth),KRW,33545700.0"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Won is written KRW before the figure; $ appears only on contracts and invoices the CSVs carry as USD, and the two are never added together.",
+   "quote": "BI00107 (Cuvgrove Oy),USD,7500.0"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Recomputed: ageing buckets sum to KRW 231,530,425, simple DSO 229,442,453/43,928,976x31 = 161.9, unbilled rate 1,397,305/8,471,244 = 16.49%, RPO = deferred + unbilled - delivered. Headings match the sums.",
+   "quote": "**KRW** unbilled usage rate: 16.49% (KRW 1,397,305 of KRW 8,471,244 billable at contract rates, 10 closed month(s))"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Definitions are given in days and percentages rather than setting names, and the data notes speak to the reader about their own files; no agent instruction or placeholder found.",
+   "quote": "An open invoice more than 30 days past due with no chase recorded since its due date, or none in 14 days."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "September gaps of 1.0% go unflagged under the stated 2% rule, schedule flags total 73 contracts, and the double-billing section separates itself from K000037 overbilling. The two unbilled totals ($101,793 and $11,639) are at different dates with contracts starting in December.",
+   "quote": "Billings differ from revenue + change in deferred revenue (- change in unbilled receivables) by more than 2.0% of billings."
+  }
+ ]
+}
