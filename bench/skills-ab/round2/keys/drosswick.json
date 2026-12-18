@@ -1,0 +1,38 @@
+{
+ "slug": "drosswick",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Early-stage, Inside sales, Product-led growth (PLG), Hybrid motion, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with customer success",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [],
+   "note": "They use the new-business stages, and the record is opened a couple of weeks before the date."
+  },
+  {
+   "title": "Loss reasons nobody can learn from",
+   "description": "Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or product marketing",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "A free text box. Most say Price or Other, and nobody reads them."
+  }
+ ],
+ "healthy_notes": [
+  "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+  "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause."
+ ]
+}

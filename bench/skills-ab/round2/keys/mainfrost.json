@@ -1,0 +1,50 @@
+{
+ "slug": "mainfrost",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Usage-based, Software platform, Complex deals",
+ "problems": [
+  {
+   "title": "Stage and status mixed up",
+   "description": "One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-disposition-coverage"
+   ],
+   "leads_to": [
+    "No path back from nurture"
+   ],
+   "note": "There is one field. It says MQL, Called twice, Qualified or On holiday."
+  },
+  {
+   "title": "Loss reasons nobody can learn from",
+   "description": "Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or product marketing",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "Seven say Other. We'd have to ask the CSM, and two of those have left."
+  },
+  {
+   "title": "Stale scoring model",
+   "description": "Lead and account scores were set once and never tested against wins, and engagement never decays.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins."
+  }
+ ],
+ "healthy_notes": [
+  "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
+  "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand."
+ ]
+}

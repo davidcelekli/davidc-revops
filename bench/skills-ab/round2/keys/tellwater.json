@@ -1,0 +1,53 @@
+{
+ "slug": "tellwater",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Inside sales, Product-led growth (PLG), Hybrid motion, Hybrid pricing, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Support reads the contract and types it into the admin screen, in a day or a week."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Nobody does. Finance finds one when the customer complains about the invoice."
+  },
+  {
+   "title": "Unbalanced territories",
+   "description": "Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "territory-potential-balance"
+   ],
+   "leads_to": [],
+   "note": "On nothing. They follow who joined first, and two reps have most of the good accounts."
+  }
+ ],
+ "healthy_notes": [
+  "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+  "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts."
+ ]
+}

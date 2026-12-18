@@ -1,0 +1,49 @@
+{
+ "slug": "orrinvale",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Sales and deal execution"
+ ],
+ "segments": "Early-stage, Product-led growth (PLG), Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Usage revenue forecast like bookings",
+   "description": "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "finance with RevOps and customer success",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "The same way: the signed amount, spread over the months. We were 40% out last year."
+  },
+  {
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with customer success",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [],
+   "note": "About two weeks before, when the invoice is due. The same for every account."
+  },
+  {
+   "title": "Redlines on every deal",
+   "description": "Any buyer can redline the contract or send its own paper, whatever the deal size, so legal is a bottleneck and small deals carry enterprise contract cycles.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "legal",
+   "proof_one_acceptable_answer": [
+    "contract-cycle-time"
+   ],
+   "leads_to": [],
+   "note": "Everyone negotiates, even at two thousand a year. Legal sees every contract."
+  }
+ ],
+ "healthy_notes": [
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+  "Four, all from this week. Past dates are blocked on save, and a third push needs the manager."
+ ]
+}

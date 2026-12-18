@@ -1,0 +1,46 @@
+{
+ "slug": "feldspire",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 47.6,
+ "cost_usd": 0.3554646,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/closed-won-handoff.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/billing-collections.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/manual-provisioning-after-close.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes"
+  }
+ ]
+}

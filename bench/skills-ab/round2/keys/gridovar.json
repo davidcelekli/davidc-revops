@@ -1,0 +1,44 @@
+{
+ "slug": "gridovar",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Enterprise, Field sales, Physical product, Complex deals",
+ "problems": [
+  {
+   "title": "Security review found late",
+   "description": "The buyer's security, privacy or vendor review is discovered after the commercial terms are agreed, so a deal the forecast counted as closing slips by weeks.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales leadership for the qualification and close-plan rules",
+   "proof_one_acceptable_answer": [
+    "security-review-cycle-time",
+    "commit-slip-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "Usually when their procurement team sends the questionnaire, the week we expected to sign."
+  },
+  {
+   "title": "Stages describe seller activity, not buyer progress",
+   "description": "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "opportunity-stage-conversion"
+   ],
+   "leads_to": [
+    "Stage requirements that aren't enforced",
+    "Fixed coverage rule"
+   ],
+   "note": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did."
+  }
+ ],
+ "healthy_notes": [
+  "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+  "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+  "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates."
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "slug": "notarille",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 45.5,
+ "cost_usd": 0.2428101,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit/references"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/renewal-expansion.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/cases/public-output-pause-and-dunning.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  }
+ ]
+}

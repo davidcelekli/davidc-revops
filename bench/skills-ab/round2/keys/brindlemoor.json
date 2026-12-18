@@ -1,0 +1,37 @@
+{
+ "slug": "brindlemoor",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Enterprise, Field sales, Seat subscription, Software platform, Complex deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Conflicting metric definitions",
+   "description": "The same metric name means different things in different teams, reports or decks, so the numbers disagree and meetings argue about whose number is right.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps usually keeps the dictionary and finance signs off revenue and",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Every quarter. Finance and sales each bring their own ARR."
+  },
+  {
+   "title": "Account hierarchy missing",
+   "description": "Subsidiaries, teams and buying units of one customer sit as separate, unlinked accounts, so segment, roll-ups, routing, customer counts and expansion are all wrong.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "From whatever was typed at signup. One group is eleven accounts in three segments, with no parent."
+  }
+ ],
+ "healthy_notes": [
+  "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point."
+ ]
+}

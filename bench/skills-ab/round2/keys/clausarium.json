@@ -1,0 +1,51 @@
+{
+ "slug": "clausarium",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Hybrid pricing, Seat subscription, Software platform, Sensitive data",
+ "problems": [
+  {
+   "title": "Redlines on every deal",
+   "description": "Any buyer can redline the contract or send its own paper, whatever the deal size, so legal is a bottleneck and small deals carry enterprise contract cycles.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "legal",
+   "proof_one_acceptable_answer": [
+    "contract-cycle-time"
+   ],
+   "leads_to": [],
+   "note": "Everyone negotiates, even at two thousand a year. Legal sees every contract."
+  },
+  {
+   "title": "Fixed coverage rule",
+   "description": "Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "pipeline-coverage"
+   ],
+   "leads_to": [],
+   "note": "Three times quota, for every team, because that is the rule everyone uses."
+  },
+  {
+   "title": "Stages describe seller activity, not buyer progress",
+   "description": "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "opportunity-stage-conversion"
+   ],
+   "leads_to": [
+    "Stage requirements that aren't enforced",
+    "Fixed coverage rule"
+   ],
+   "note": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did."
+  }
+ ],
+ "healthy_notes": [
+  "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+  "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval."
+ ]
+}

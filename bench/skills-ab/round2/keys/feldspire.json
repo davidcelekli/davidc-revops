@@ -1,0 +1,54 @@
+{
+ "slug": "feldspire",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Field sales, Hybrid pricing, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  },
+  {
+   "title": "ICP not usable in data",
+   "description": "The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Stale scoring model",
+    "Segments that don't predict the deal"
+   ],
+   "note": "We know them when we see them; none of it is a field."
+  },
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  }
+ ],
+ "healthy_notes": [
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it."
+ ]
+}

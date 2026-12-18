@@ -1,0 +1,54 @@
+{
+ "slug": "tutoriqa",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 37.5,
+ "cost_usd": 0.196965,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit/references/wiki/**"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  }
+ ]
+}

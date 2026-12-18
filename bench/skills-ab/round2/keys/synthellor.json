@@ -1,0 +1,37 @@
+{
+ "slug": "synthellor",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Early-stage, Small business (SMB), Hybrid motion, Data product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Pipeline credit disputed between teams",
+   "description": "Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Sales and marketing each claim the same deals; the last campaign import overwrote the source."
+  },
+  {
+   "title": "Stale scoring model",
+   "description": "Lead and account scores were set once and never tested against wins, and engagement never decays.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins."
+  }
+ ],
+ "healthy_notes": [
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+  "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+  "We count leads, but the target and the bonus are on pipeline that sales accepted."
+ ]
+}

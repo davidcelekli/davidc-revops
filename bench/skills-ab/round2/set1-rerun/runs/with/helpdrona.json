@@ -1,0 +1,66 @@
+{
+ "slug": "helpdrona",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 63.1,
+ "cost_usd": 0.5080795,
+ "tool_uses": [
+  {
+   "tool": "Glob",
+   "target": "<outside the skills folder>"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/SKILL.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/sdr-bdr.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/marketing.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/renewals-expansion.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/renewal-expansion.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/marketing-demand.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  }
+ ]
+}

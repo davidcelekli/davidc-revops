@@ -1,5 +1,22 @@
 # Do the skills help? A paired test on the 100 demo companies
 
+**Latest: [round 2](round2/README.md).** After a second round of fixes, on 100 new scenarios, plans with the skills passed 566 of 600 checks and 79 of 100 passed all six, against 282 of 600 and 0 of 100 without. The judge preferred the plan with the skills in 98 of 100 pairs.
+
+Every round so far, newest first. Each row links to its method, rubric, data and verdicts.
+
+| Round | Model | Scenarios | Checks passed, with / without | All six, with / without | Preferred with the skills |
+|:--|:--|:--|--:|--:|--:|
+| [Round 2, set 2](round2/README.md) | Claude Sonnet 5.5 | 100 new pairings | 566 / 282 of 600 | 79 / 0 | 98 of 100 |
+| [Round 2, set 1 rerun](round2/set1-rerun/) | Claude Sonnet 5.5 | the 100 below | 580 / 275 of 600 | 84 / 0 | 99 of 100 |
+| [Round 1 after the fix](#retest-after-fixing-what-this-found) | Claude Sonnet 5.5 | the 100 below | 556 / 312 of 600 | 63 / 0 | 98 of 100 |
+| [Round 1, kept-aside 50 after the fix](#retest-after-fixing-what-this-found) | Claude Sonnet 5.5 | 50 of the 100 | 275 / 153 of 300 | 30 / 0 | 49 of 50 |
+| [First run](#first-run) | Claude Sonnet 5.5 | 100 demo companies | 493 / 351 of 600 | 37 / 4 | 91 of 100 |
+| [Earlier evaluation](../HELD-OUT-LIVE-RETRIEVAL.md) | GPT-6.2 Sol | 50 new scenarios | 291 / 229 of 300 | 42 / 3 of 50 | 49 of 50 |
+
+Other tests in this repo: every skill's unit tests (`tools/run_tests.sh`), the [wiki correctness evals](../../evals/wiki/RESULTS.md) with deliberately broken skills, and the [bench](../README.md) of 100 simulated companies with its own benchmarks. Scores across rows use different rubrics or scenarios where noted, so compare within a row.
+
+## First run
+
 On 17 December 2026, Claude Sonnet 5.5 (low effort) wrote two 90-day RevOps plans for each of the 100 simulated companies in `bench/`. It wrote one plan with the RevOps skills and wiki installed and one plan without them. A separate run of the same model graded each pair blind. The skills were taken from `main` at `46974329`.
 
 | | With the skills | Without |

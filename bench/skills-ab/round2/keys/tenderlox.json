@@ -1,0 +1,39 @@
+{
+ "slug": "tenderlox",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Early-stage, Small business (SMB), Field sales, Physical product, Complex deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Stage and status mixed up",
+   "description": "One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-disposition-coverage"
+   ],
+   "leads_to": [
+    "No path back from nurture"
+   ],
+   "note": "There is one field. It says MQL, Called twice, Qualified or On holiday."
+  },
+  {
+   "title": "Unbalanced territories",
+   "description": "Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "territory-potential-balance"
+   ],
+   "leads_to": [],
+   "note": "On nothing. They follow who joined first, and two reps have most of the good accounts."
+  }
+ ],
+ "healthy_notes": [
+  "We count leads, but the target and the bonus are on pipeline that sales accepted.",
+  "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose."
+ ]
+}

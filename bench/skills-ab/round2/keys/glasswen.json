@@ -1,0 +1,52 @@
+{
+ "slug": "glasswen",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Inside sales, Seat subscription, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and sales managers",
+   "proof_one_acceptable_answer": [
+    "close-date-push-rate"
+   ],
+   "leads_to": [
+    "Fixed coverage rule"
+   ],
+   "note": "A third of open deals have a close date in the past. We tidy up at quarter end."
+  },
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "stage-field-completeness"
+   ],
+   "leads_to": [
+    "Loss reasons nobody can learn from"
+   ],
+   "note": "The guide lists five fields. Nothing stops you, so most deals in proposal have two of them."
+  }
+ ],
+ "healthy_notes": [
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+  "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+  "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name."
+ ]
+}

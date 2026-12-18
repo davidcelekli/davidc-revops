@@ -1,0 +1,63 @@
+{
+ "slug": "thistlegrid",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Software platform, Complex deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Forecast by gut, with no category rules",
+   "description": "Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "Each manager calls a number from experience; commit means whatever they need it to mean."
+  },
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Nobody does. Finance finds one when the customer complains about the invoice."
+  },
+  {
+   "title": "Unclear discount authority",
+   "description": "Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk or sales operations writes and maintains the matrix",
+   "proof_one_acceptable_answer": [
+    "average-discount-by-band"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "It depends who you ask. Approvals are in chat."
+  }
+ ],
+ "healthy_notes": [
+  "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates."
+ ]
+}

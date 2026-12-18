@@ -1,0 +1,40 @@
+{
+ "slug": "grisholt",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Fixed coverage rule",
+   "description": "Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "pipeline-coverage"
+   ],
+   "leads_to": [],
+   "note": "Three times quota, for every team, because that is the rule everyone uses."
+  },
+  {
+   "title": "Unclear discount authority",
+   "description": "Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk or sales operations writes and maintains the matrix",
+   "proof_one_acceptable_answer": [
+    "average-discount-by-band"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "It depends who you ask. Approvals are in chat."
+  }
+ ],
+ "healthy_notes": [
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it."
+ ]
+}

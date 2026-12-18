@@ -1,0 +1,42 @@
+{
+ "slug": "caskwell",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Transactional, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  },
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  }
+ ],
+ "healthy_notes": [
+  "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose.",
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+  "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week.",
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it."
+ ]
+}

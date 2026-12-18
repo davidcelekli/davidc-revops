@@ -1,0 +1,43 @@
+{
+ "slug": "amalgora",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Hybrid motion, Inside sales, Seat subscription, Software platform, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  },
+  {
+   "title": "Renewal not created when the deal closes",
+   "description": "Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps or the CRM administrator builds it",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nothing. The renewal is created by hand when someone remembers."
+  }
+ ],
+ "healthy_notes": [
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
+  "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time."
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "fernhollow",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Early-stage, Inside sales, Services-heavy, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Undefined lifecycle stages",
+   "description": "MAL, MQL, SAL and SQL have no written, agreed definitions, so each team counts them differently.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Stage and status mixed up",
+    "Stale scoring model"
+   ],
+   "note": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers."
+  },
+  {
+   "title": "Churn not classified",
+   "description": "Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "customer success leadership",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "We know the total. The reason is blank on most of them."
+  }
+ ],
+ "healthy_notes": [
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+  "We count leads, but the target and the bonus are on pipeline that sales accepted.",
+  "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it."
+ ]
+}

@@ -1,0 +1,817 @@
+{
+ "schema": "gradia.dataset-quality.v1",
+ "method": "reference-self-check-and-input-surface.v1",
+ "source_sha256": "3530273050218693c2efb0b0aafab803626acb934dde1e5a84c8fe4b916b17be",
+ "total_cases": 100,
+ "selected_cases": 100,
+ "unique_selected_inputs": 100,
+ "declared_selected_families": 0,
+ "scenario_coverage": {},
+ "review_ready": true,
+ "blockers": [],
+ "warnings": [],
+ "cases": [
+  {
+   "case_id": "agrisolvy",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "amalgora",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "ambershale",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "ashgrove",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "betonrix",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "brackenvoe",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "brindlemoor",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "brushkettle",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "byrovand",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "caskwell",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "cindermoss",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "civarno",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "clausarium",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "corbelite",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "crewmundo",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "drosswick",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "dunmarrow",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "elmbriar",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "feldspire",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "fernhollow",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "firmadello",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "fraxolog",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "glasswen",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "grantolio",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "gridovar",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "grisholt",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "halverine",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "harrowgate",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "haulbrix",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "helpdrona",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "hotelvyn",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "ivorypike",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "kafferino",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "kestrelane",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "ketterow",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "kioskara",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "korvanta",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "lexumbra",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "lindqvarr",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "locksmara",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "lumenquay",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "mainfrost",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "marrowstack",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "medrovik",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "mopsworth",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "nebuvia",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "nettlebank",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "nimbrook",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "notarille",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "oddfathom",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "ombrefield",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "orbisuite",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "orrinvale",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "ostravane",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "otavelle",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "pallisade",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "parrowind",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "pawmetrik",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "pellmora",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "pixelorne",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "plumeroot",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "podrelle",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "portalune",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "quenby",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "quessling",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "quillfen",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "rimehollow",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "sablecourt",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "sallowmere",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "satellune",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "scaffoldine",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "semvektra",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "shiftaloe",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "skolvente",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "slotmeadow",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "solanque",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "spotvelde",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "stroudline",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "sundrelle",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "synthellor",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "tarnwick",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "tavishmere",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "tavolzi",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "tellwater",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "telquora",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "tenderlox",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "thistlegrid",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "thornquay",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "tokenwharf",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "tradozzle",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "trialvane",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "tutoriqa",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "underwrixa",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "vantorel",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "vexarbor",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "vialtrop",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "voltumi",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "voxumi",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "wistmoor",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  },
+  {
+   "case_id": "wrenhalt",
+   "selected": true,
+   "reference_check": "pass",
+   "scenario_id": null,
+   "family": null,
+   "reference_status": "human-supplied"
+  }
+ ],
+ "claim": "Mechanical diagnostics only. A self-passing reference can still be wrong; family labels and surface checks do not prove realism, independence or semantic diversity.",
+ "report_sha256": "2af538dc9f1eddac4cb3347d7ba6a3513163804ed5e5cdfbbc1919dfa2f3f2bf"
+}

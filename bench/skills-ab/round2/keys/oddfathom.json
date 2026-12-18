@@ -1,0 +1,37 @@
+{
+ "slug": "oddfathom",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success"
+ ],
+ "segments": "Early-stage, Product-led growth (PLG), Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "To the web form, so it lands with a random new-business rep and takes a week to come back."
+  },
+  {
+   "title": "Support load with no tiers",
+   "description": "Every customer shares one support queue with one target, so low-revenue accounts take most support time while high-revenue accounts wait.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of support",
+   "proof_one_acceptable_answer": [
+    "tickets-per-account-by-tier",
+    "first-response-time",
+    "customer-satisfaction-score"
+   ],
+   "leads_to": [],
+   "note": "Everyone waits in one queue; the biggest customers wait as long as the free ones."
+  }
+ ],
+ "healthy_notes": [
+  "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them."
+ ]
+}

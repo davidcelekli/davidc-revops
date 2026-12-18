@@ -1,0 +1,39 @@
+{
+ "slug": "slotmeadow",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Product-led growth (PLG), Seat subscription, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  },
+  {
+   "title": "Stale scoring model",
+   "description": "Lead and account scores were set once and never tested against wins, and engagement never decays.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins."
+  }
+ ],
+ "healthy_notes": [
+  "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do."
+ ]
+}

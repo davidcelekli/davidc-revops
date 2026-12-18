@@ -1,0 +1,42 @@
+{
+ "slug": "notarille",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Seat subscription, Software platform, Simple deals",
+ "problems": [
+  {
+   "title": "AI SDR deployed without a baseline",
+   "description": "An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR leader",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "An agent has written to every lead since May. Nobody noted what people converted before that."
+  },
+  {
+   "title": "Renewal not created when the deal closes",
+   "description": "Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps or the CRM administrator builds it",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nothing. The renewal is created by hand when someone remembers."
+  }
+ ],
+ "healthy_notes": [
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
+  "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute."
+ ]
+}

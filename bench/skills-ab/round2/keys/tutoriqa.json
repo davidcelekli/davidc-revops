@@ -1,0 +1,41 @@
+{
+ "slug": "tutoriqa",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Hybrid pricing, Seat subscription, Vertical SaaS",
+ "problems": [
+  {
+   "title": "ICP not usable in data",
+   "description": "The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Stale scoring model",
+    "Segments that don't predict the deal"
+   ],
+   "note": "We know them when we see them; none of it is a field."
+  },
+  {
+   "title": "Usage revenue forecast like bookings",
+   "description": "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "finance with RevOps and customer success",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "We put the commitment in the month it was signed, like any booking, and call that the revenue."
+  }
+ ],
+ "healthy_notes": [
+  "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week."
+ ]
+}

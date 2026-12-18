@@ -1,0 +1,89 @@
+{
+ "n": 100,
+ "with": {
+  "diagnosis": 92,
+  "priority": 97,
+  "ownership": 88,
+  "verification": 97,
+  "uncertainty": 93,
+  "business_fit": 99,
+  "total": 566,
+  "all_six": 79,
+  "preferred": 98,
+  "median_s": 37.3,
+  "cost_usd": 21.95,
+  "searched": 2,
+  "read_skills": 100,
+  "by_stage": {
+   "Contract to cash and revenue recognition": "95/96",
+   "Renewal and expansion": "94/96",
+   "Delivery and customer success": "83/102",
+   "Sales and deal execution": "99/102",
+   "The RevOps operating system": "99/102",
+   "Marketing and demand": "96/102"
+  }
+ },
+ "without": {
+  "diagnosis": 7,
+  "priority": 72,
+  "ownership": 21,
+  "verification": 8,
+  "uncertainty": 88,
+  "business_fit": 86,
+  "total": 282,
+  "all_six": 0,
+  "preferred": 2,
+  "median_s": 19.1,
+  "cost_usd": 2.5,
+  "searched": 0,
+  "by_stage": {
+   "Contract to cash and revenue recognition": "43/96",
+   "Renewal and expansion": "48/96",
+   "Delivery and customer success": "53/102",
+   "Sales and deal execution": "47/102",
+   "The RevOps operating system": "49/102",
+   "Marketing and demand": "42/102"
+  }
+ },
+ "swapped_grading": {
+  "n": 100,
+  "with": {
+   "diagnosis": 90,
+   "priority": 96,
+   "ownership": 90,
+   "verification": 100,
+   "uncertainty": 95,
+   "business_fit": 100,
+   "total": 571,
+   "all_six": 80,
+   "preferred": 98,
+   "by_stage": {
+    "Contract to cash and revenue recognition": "92/96",
+    "Renewal and expansion": "93/96",
+    "Delivery and customer success": "90/102",
+    "Sales and deal execution": "99/102",
+    "The RevOps operating system": "97/102",
+    "Marketing and demand": "100/102"
+   }
+  },
+  "without": {
+   "diagnosis": 4,
+   "priority": 69,
+   "ownership": 23,
+   "verification": 4,
+   "uncertainty": 93,
+   "business_fit": 87,
+   "total": 280,
+   "all_six": 0,
+   "preferred": 2,
+   "by_stage": {
+    "Contract to cash and revenue recognition": "40/96",
+    "Renewal and expansion": "49/96",
+    "Delivery and customer success": "50/102",
+    "Sales and deal execution": "48/102",
+    "The RevOps operating system": "48/102",
+    "Marketing and demand": "45/102"
+   }
+  }
+ }
+}

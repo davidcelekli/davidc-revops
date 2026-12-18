@@ -1,0 +1,27 @@
+{
+ "slug": "orbisuite",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success"
+ ],
+ "segments": "Enterprise, Hybrid motion, Partner and channel, Seat subscription, Complex deals, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Health score never tested against churn",
+   "description": "The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "CS operations or RevOps",
+   "proof_one_acceptable_answer": [
+    "health-score-churn-lift"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Logins and a gut feel. We never checked it against who left."
+  }
+ ],
+ "healthy_notes": [
+  "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
+  "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design."
+ ]
+}

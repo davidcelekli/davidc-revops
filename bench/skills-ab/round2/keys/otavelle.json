@@ -1,0 +1,46 @@
+{
+ "slug": "otavelle",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Hybrid motion, Hybrid pricing, Physical product, Sensitive data",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters."
+  },
+  {
+   "title": "Conflicting metric definitions",
+   "description": "The same metric name means different things in different teams, reports or decks, so the numbers disagree and meetings argue about whose number is right.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps usually keeps the dictionary and finance signs off revenue and",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Every quarter. Finance and sales each bring their own ARR."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "A person ticks a box. The amount on the deal is the rep's last guess, and the contract says something else."
+  }
+ ],
+ "healthy_notes": [
+  "Thursday 17:00. Later changes count for next week, and we list who was late."
+ ]
+}

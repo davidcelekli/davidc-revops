@@ -1,0 +1,40 @@
+{
+ "slug": "marrowstack",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Segments that don't predict the deal",
+   "description": "Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Unbalanced territories"
+   ],
+   "note": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups."
+  },
+  {
+   "title": "Pipeline credit disputed between teams",
+   "description": "Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Sales and marketing each claim the same deals; the last campaign import overwrote the source."
+  }
+ ],
+ "healthy_notes": [
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+  "We count leads, but the target and the bonus are on pipeline that sales accepted."
+ ]
+}

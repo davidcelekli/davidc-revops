@@ -1,0 +1,40 @@
+{
+ "slug": "underwrixa",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Hybrid pricing, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Ramp and attrition left out of the plan",
+   "description": "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with finance and recruiting",
+   "proof_one_acceptable_answer": [
+    "capacity-coverage"
+   ],
+   "leads_to": [
+    "Quotas set top-down without a capacity check"
+   ],
+   "note": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one."
+  }
+ ],
+ "healthy_notes": [
+  "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+  "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause."
+ ]
+}

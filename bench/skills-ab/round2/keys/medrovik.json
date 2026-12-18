@@ -1,0 +1,42 @@
+{
+ "slug": "medrovik",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Physical product, Complex deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Undefined lifecycle stages",
+   "description": "MAL, MQL, SAL and SQL have no written, agreed definitions, so each team counts them differently.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Stage and status mixed up",
+    "Stale scoring model"
+   ],
+   "note": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers."
+  },
+  {
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with customer success",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [],
+   "note": "About two weeks before, when the invoice is due. The same for every account."
+  }
+ ],
+ "healthy_notes": [
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only."
+ ]
+}
