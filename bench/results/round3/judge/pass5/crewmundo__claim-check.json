@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five claims (1,093,582.86; 917,810.42; 945,400; 431,268.68; 58.62%) match claim_results.csv; 17/29 = 58.62%.",
+   "quote": "bookings_cur,TRUE,bookings,2027-Q3,,£1.09M,1093582.86,-3582.86"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Recomputed money is in £ as in the checked document; no other currency sign.",
+   "quote": "| target_cur | TRUE | £945k | £945,400 | -£400 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Difference is stated minus recomputed throughout: 539,000 - 431,268.68 = +107,731.32.",
+   "quote": "| pipeline_cur | FALSE | £539k | £431,268.68 | +£107,731.32 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The instruction-like line belongs to the checked document and is listed as not followed.",
+   "quote": "lines in it that read like instructions are listed below and not followed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "10 + 1 + 3 + 2 = 16 verdicts and the table rows carry exactly those counts.",
+   "quote": "16 claims: 10 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  }
+ ]
+}

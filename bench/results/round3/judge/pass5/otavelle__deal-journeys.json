@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The 5 stalled deals (4 past P75, 2 silent, one in both) and the sample-size findings match the stalled and conversion CSVs.",
+   "quote": "5 open deals look stalled: 4 past the won-deal P75 in their stage, 2 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no money, so no currency is missing or wrong.",
+   "quote": "106 deals: 41 won, 48 lost, 17 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Share is defined as the share of moves out of the 'from' stage, and 84 of 106 gives the printed 79%.",
+   "quote": "| Appointment Scheduled | Qualified To Buy | forward | 84 | 79% |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Column mappings tell the reader what was read; there is no agent note or placeholder.",
+   "quote": "Check it: a wrong order changes every stage number."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "41 + 48 + 17 equals the 106 deals in scope, and the excluded closed deals are explained.",
+   "quote": "292 closed outside it are left out."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Cycle statements name one deal and run from its own opening to its own close; 2023-08-28 to 2024-05-21 is 267 days.",
+   "quote": "O000120 (New business): opened 2023-08-28, closed won 2024-05-21 after 267 days."
+  }
+ ]
+}

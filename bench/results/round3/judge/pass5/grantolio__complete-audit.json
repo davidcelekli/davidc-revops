@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, answers and windows of #1-#5 match report.json (#1, #2 high/S/9; #3, #4 high/M/6; #5 medium/S/6). 246 planned, 19 answered, 227 open and 6 high, 4 medium tie too.",
+   "quote": "246 questions planned for this profile, 19 answered, 227 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Searched the full report: no money amount, currency sign or code appears, so no other currency is introduced; the unit is left open between ARR and contract value.",
+   "quote": "the first step has to settle which unit the figures use (for example ARR or contract value)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means recompute (customer success 1 and support 0 = 0.5; marketing 0 and SDR 0 = 0.0). Outcome cells carry the date from which a figure is agreed, and #8 says 'none named' instead of inventing a metric.",
+   "quote": "No outcome metric is named for #8: use the first proof, or choose one."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read through and searched: no agent instructions, SKILL.md notes or placeholders. The 'treat as a hypothesis' tag in #8 is a caution to the reader.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The day-7 baseline lists MQL acceptance rate and Forecast category conversion as readable now. The same bullet says Commit slip rate and Forecast accuracy have no agreed figure without one written rule for commit, and Lead stage conversion none without shared lead stages. #1 says sales and marketing give two answers on a qualified lead; #4 says commit means something else on each team. Both listed metrics rest on those missing definitions, so the two lists conflict.",
+   "quote": "these metrics: MQL acceptance rate, Close-date push rate, Quota attainment, Forecast category conversion, Lead reassignment rate, Duplicate record rate."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 no agreed lead definitions, #2 no update cutoff, #3 full commission on renewals nobody worked: each quotes an answer and its question number. The Marketing level clash (no source fields against a locked source field) names the count that settles it.",
+   "quote": "Finance sees one total a year. It turned out we paid full commission on renewals nobody worked."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Days 1-30 hold the two top-scored high findings. The report explains why #10 (high, effort L) waits behind #5, #8 and #9, puts #6 after #8 and #10, and opens with a step that sizes value and deadlines and can change the order.",
+   "quote": "Why #5, #8, #9 start before #10 (high): #10 takes longer (effort L). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing, baseline, #1 and #2 all have the RevOps leader, with first steps and due dates on day 7 or day 30. #2 says sales managers enforce the cutoff, and the commit rule its outcome needs is owned under #4.",
+   "quote": "Answers for it: the RevOps leader (the wiki's split: RevOps sets the cutoff and reports; sales managers enforce it). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1 uses a sample of 50 leads from the last 30 days; #2 uses open deals due to close this quarter. Both have a day-7 baseline, a day-60 check and a share that tests the mechanism.",
+   "quote": "Proof: the share that sales and marketing put in the same stage when asked separately, measured on a sample of 50 leads from the last 30 days, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 246 answered, one answer per finding, a second-source check before spending, doubts about whether #7 and #8 apply to this company, and a warning that unanswered is not healthy.",
+   "quote": "The wiki describes #7, #8 for another kind of company. Confirm the fix fits this one."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Counts days, offers ARR or contract value, and covers the product-led motion (signups never reaching sales, accounts typed at signup). #7's fix is reworded from usage to contract months, and scope mismatches are flagged. The survey cited in #7 gives year, sample and who ran it.",
+   "quote": "a 2026 survey of 150+ B2B software leaders, run by an investor in its own network"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five fields (customer, order, start and end dates, term) match fields.json and the quoted order form.",
+   "quote": "| term_length | 24 months | 2 | Subscription Term is twenty-four (24) months |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts keep the DKK code before the figure, as in the source document.",
+   "quote": "| total_contract_value | DKK 1,853,169.20 | 1 | Total Contract Value: DKK 1,853,169.20 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "List price less 7.1% gives the net price, and twice the annual fee gives total contract value.",
+   "quote": "| net_price | DKK 926,584.60 | 1 | Net Price: DKK 926,584.60 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The warning on instruction-like sentences explains handling; no instruction or placeholder leaks.",
+   "quote": "Sentences in it that read like instructions are listed, never followed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The 14-field count matches the table, and the piece counts agree with the sections.",
+   "quote": "14 found: 0 weak, 0 with conflicting values."
+  }
+ ]
+}

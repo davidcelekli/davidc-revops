@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five claims' verdicts, actual values and differences match the check output; the open pipeline claim of A$1.40M is 278,895.29 above the 1,121,104.71 found.",
+   "quote": "| pipeline_cur | FALSE | A$1.40M | A$1,121,104.71 | +A$278,895.29 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Claims and actuals are in the company's Australian dollars throughout; no foreign sign is introduced.",
+   "quote": "| bookings_cur | TRUE | A$2.00M | A$1,999,877.05 | +A$122.95 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Claimed, actual and difference columns hold exactly those: 1,400,000 less 1,121,104.71 is the 278,895.29 shown.",
+   "quote": "pipeline_cur,FALSE,open pipeline,2027-Q2,,A$1.40M,1121104.71,278895.29"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Gaps are stated to the reader as what would settle the claim, such as supplying nps.csv; no agent instructions or placeholder text.",
+   "quote": "nps.csv is not in the data folder: supply nps.csv"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The 15 claims split into 9 TRUE, 1 PARTIAL, 3 FALSE and 2 UNVERIFIED in both the summary and the rows, and each verdict fits its difference.",
+   "quote": "15 claims: 9 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  }
+ ]
+}

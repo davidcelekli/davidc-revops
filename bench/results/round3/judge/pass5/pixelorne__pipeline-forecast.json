@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rates (75 of 137 = 55%; 75 of 131 = 57%) and the leading coverage, forecast and risk figures match pipeline_summary.json and the CSVs.",
+   "quote": "Broad (counting 6 no-decisions): **55%** by count (95% CI 46%-63%, n=137), 57% by value."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The data is in USD and only $ is used.",
+   "quote": "Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Narrow and broad win rate are defined and follow their definitions; the loss table's scope (all 248 losses since 2023) is stated.",
+   "quote": "Every deal closed lost from 2023-01-11 to 2026-11-25 (248 deals, $107,680)."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Notes on unread values and inputs address the data owner; no agent instruction or placeholder.",
+   "quote": "Values that could not be read (left blank, not guessed): targets.period 2."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "14 open + 231 won + 248 lost = 493 rows, the open stages (4+3+4+3) total 14, and 2027-Q1 coverage is unassessed throughout.",
+   "quote": "Opportunities: 493 rows, 493 unique IDs (14 open, 231 won, 248 lost)."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "Both reps whose call is under their closed won ($6,093 < $6,811; $963 < $1,163) are flagged; no other rep in forecast_calls is below won.",
+   "quote": "Rep calls below their own closed won this quarter (stale or wrong calls): Amos Nehex called $6,093 with $6,811 already won; Perrin Bondbiax called $963 with $1,163 already won."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The order form's lines match priced_quote.json: 30,400 less 10% is 27,360, plus 30 x 345 = 10,350 gives A$37,710.00.",
+   "quote": "| **Net total** | **A$37,710.00** |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every price is in A$, and the form states its currency as AUD.",
+   "quote": "| SCF-SITE-USER | Site user | 30 | A$345.00 | - | A$10,350.00 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Unit price, discount and total follow the arithmetic: 30,400.00 at 10% off is 27,360.00, and the list price row is 30,400 + 10,350 = 40,750.",
+   "quote": "| SCF-PROJE-PLAN | Project plan | 1 | A$30,400.00 | 10% | A$27,360.00 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The signature and details tags are working form fields that render for the customer, not leftover placeholders or agent notes.",
+   "quote": "[[signature:client]]"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "List price 40,750 less the 3,040 discount is the 37,710 net total, and start, end and 12-month term agree.",
+   "quote": "|  |  |  |  | Discount | -A$3,040.00 |"
+  }
+ ]
+}

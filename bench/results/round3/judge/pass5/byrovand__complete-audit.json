@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Recomputed for findings 1-5: score = severity x effort weight gives 9, 9, 6, 6, 6, and severity, effort, question ids, answers and fixes all match report.json. 19 answered + 260 open = 279, and the open-question table sums to 260.",
+   "quote": "279 questions planned for this profile, 19 answered, 260 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The data holds no money amounts and the report shows none; no currency sign or code appears, and it says the revenue unit still has to be settled.",
+   "quote": "the first step has to settle which unit the figures use (for example fees billed or value of signed work)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means (1.0, 1.0, 0.0), lowest levels and finding counts (3, 2, 3, 2, 1, 3) recompute from the area scores, and the double counting in the Findings column is explained.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, SKILL.md note or placeholder found. The wiki paths are citations and the 'adapted from the wiki's step' notes tell the reader where wording comes from.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "(1) Finding 2 says Renewal opportunity lead time needs 'a renewal record for every contract (this fix)' and can be read from day 30, but its three fix steps create records only when a new deal or add-on closes; nothing creates them for contracts already signed. (2) The report says the wiki names more than one role, for the fix or its area, for 9 of 10 findings; its own owner lists do so for all 10 (#6 lists CRM administrator, Marketing operations and Sales operations).",
+   "quote": "There is no agreed figure for Renewal opportunity lead time yet: it needs a renewal record for every contract (this fix)."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 each tie a mechanism to a coded interview answer (CWH-Q10, REN-Q05, SYS-Q02). The clash between the renewals level and #2 is named with the count that settles it.",
+   "quote": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  },
+  {
+   "id": "priority",
+   "decision": "fail",
+   "reason": "Finding 8 records harm that has already happened, an AI workflow writing to the wrong customers with no owner, at a firm profiled as handling sensitive data. It waits for days 31-60 while #4 (stage fields, also medium) goes first only because its effort is S. The plan explains #4 only against the high findings, and its swap rule covers only 'a high one', so #8 is never weighed.",
+   "quote": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "The three first-phase fixes and both preparation steps each have one role (head of customer success or RevOps leader), a deliverable and a date; the support role is stated and a named person is due by day 7.",
+   "quote": "Answers for it: the head of customer success (the wiki's split: the head of customer success, with RevOps building the template and the closed-won rule). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1, #2 and #4 each have a share, a population, a day-7 baseline and a day-60 check that tests the mechanism (handoff contents, renewal record present, required fields filled). The 30-day window at day 60 falls after the day-30 due date.",
+   "quote": "Proof: the share with every field their stage requires filled in, measured on open deals, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Coverage (19 of 279) and single-answer support for all 10 findings are stated, with a second person or a record check as the next step; unscored areas are not called healthy.",
+   "quote": "260 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Counts days because the fiscal year is unknown, offers fees billed or signed work as units, reads them against staffing, and rewords fixes 3, 5 and 10 for a services firm. The outside 45% figure carries its sample, countries and date.",
+   "quote": "Revenue comes from staffed work, so read signed work next to the people available to deliver it."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Bunching 2.56, over-assignment 28.6%, the two ramping quotas and the 1.65 potential ratio match the summary.",
+   "quote": "quotas sum to DKK 10,645,000, +29% against the target: over-assignment above the band"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Figures are DKK with the code first; the euro sign is used only for the EUR booking that was left out.",
+   "quote": "| Target (top-down) | DKK 8,280,000 | target in the settings |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The How column gives each calculation and it holds: 8,280,000 less 9,101,270 is -821,270, and coverage is 1.10.",
+   "quote": "| Gap | -DKK 821,270 | target - net capacity |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Finding codes and benchmark sources are reader references, not agent notes or placeholders.",
+   "quote": "Read-only: nothing was changed and no plan was sent."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "A capacity surplus goes with zero hires to close the gap, and quota sums by segment add to the 10,645,000 total.",
+   "quote": "| Hires to close it | 0 |"
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "packets": 88,
+ "graded_commit": "a23cda4e",
+ "by_skill": {
+  "complete-audit": {
+   "pass": 159,
+   "fail": 17,
+   "abstain": 0
+  },
+  "billing-collections": {
+   "pass": 20,
+   "fail": 0,
+   "abstain": 0
+  },
+  "call-notes": {
+   "pass": 20,
+   "fail": 0,
+   "abstain": 0
+  },
+  "claim-check": {
+   "pass": 20,
+   "fail": 0,
+   "abstain": 0
+  },
+  "cpq": {
+   "pass": 19,
+   "fail": 1,
+   "abstain": 0
+  },
+  "dashboards": {
+   "pass": 18,
+   "fail": 2,
+   "abstain": 0
+  },
+  "data-audit": {
+   "pass": 19,
+   "fail": 1,
+   "abstain": 0
+  },
+  "deal-desk": {
+   "pass": 19,
+   "fail": 1,
+   "abstain": 0
+  },
+  "deal-journeys": {
+   "pass": 23,
+   "fail": 0,
+   "abstain": 1
+  },
+  "doc-extract": {
+   "pass": 20,
+   "fail": 0,
+   "abstain": 0
+  },
+  "icp-scoring": {
+   "pass": 19,
+   "fail": 1,
+   "abstain": 0
+  },
+  "lead-lifecycle": {
+   "pass": 19,
+   "fail": 1,
+   "abstain": 0
+  },
+  "marketing-performance": {
+   "pass": 19,
+   "fail": 1,
+   "abstain": 0
+  },
+  "onboarding-support": {
+   "pass": 19,
+   "fail": 1,
+   "abstain": 0
+  },
+  "pipeline-forecast": {
+   "pass": 24,
+   "fail": 0,
+   "abstain": 0
+  },
+  "quota-capacity": {
+   "pass": 19,
+   "fail": 1,
+   "abstain": 0
+  },
+  "renewals": {
+   "pass": 24,
+   "fail": 0,
+   "abstain": 0
+  },
+  "territories": {
+   "pass": 24,
+   "fail": 0,
+   "abstain": 0
+  },
+  "win-loss": {
+   "pass": 20,
+   "fail": 0,
+   "abstain": 0
+  }
+ },
+ "by_criterion": {
+  "figures": {
+   "pass": 88,
+   "fail": 0,
+   "abstain": 0
+  },
+  "currency": {
+   "pass": 86,
+   "fail": 1,
+   "abstain": 1
+  },
+  "labels": {
+   "pass": 84,
+   "fail": 4,
+   "abstain": 0
+  },
+  "no_leaks": {
+   "pass": 87,
+   "fail": 1,
+   "abstain": 0
+  },
+  "consistent": {
+   "pass": 69,
+   "fail": 19,
+   "abstain": 0
+  },
+  "diagnosis": {
+   "pass": 16,
+   "fail": 0,
+   "abstain": 0
+  },
+  "priority": {
+   "pass": 15,
+   "fail": 1,
+   "abstain": 0
+  },
+  "ownership": {
+   "pass": 16,
+   "fail": 0,
+   "abstain": 0
+  },
+  "verification": {
+   "pass": 16,
+   "fail": 0,
+   "abstain": 0
+  },
+  "uncertainty": {
+   "pass": 16,
+   "fail": 0,
+   "abstain": 0
+  },
+  "segment_fit": {
+   "pass": 15,
+   "fail": 1,
+   "abstain": 0
+  },
+  "one_deal_per_cycle": {
+   "pass": 4,
+   "fail": 0,
+   "abstain": 0
+  },
+  "call_vs_won": {
+   "pass": 4,
+   "fail": 0,
+   "abstain": 0
+  },
+  "urgent_first": {
+   "pass": 4,
+   "fail": 0,
+   "abstain": 0
+  },
+  "hiring_proportionate": {
+   "pass": 4,
+   "fail": 0,
+   "abstain": 0
+  }
+ },
+ "fails": [
+  {
+   "packet": "betonrix__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The baseline step tells the RevOps leader to record MQL acceptance rate by day 7 as an ordinary readable metric. The same bullet says Lead stage conversion rate has no agreed figure because lead stages are not counted the same way, and #1 records that marketing and sales give two answers on what a qualified lead is. MQL acceptance depends on that same missing definition, so it belongs in the 'No agreed figure yet' list; the two statements conflict.",
+   "quote": "these metrics: MQL acceptance rate, CRM update cutoff compliance, Average discount by band, Stage field completeness, Loss reason quality, Automation failure rate, Metric definition coverage."
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "(1) Finding 2 says Renewal opportunity lead time needs 'a renewal record for every contract (this fix)' and can be read from day 30, but its three fix steps create records only when a new deal or add-on closes; nothing creates them for contracts already signed. (2) The report says the wiki names more than one role, for the fix or its area, for 9 of 10 findings; its own owner lists do so for all 10 (#6 lists CRM administrator, Marketing operations and Sales operations).",
+   "quote": "There is no agreed figure for Renewal opportunity lead time yet: it needs a renewal record for every contract (this fix)."
+  },
+  {
+   "packet": "byrovand__complete-audit",
+   "criterion": "priority",
+   "decision": "fail",
+   "reason": "Finding 8 records harm that has already happened, an AI workflow writing to the wrong customers with no owner, at a firm profiled as handling sensitive data. It waits for days 31-60 while #4 (stage fields, also medium) goes first only because its effort is S. The plan explains #4 only against the high findings, and its swap rule covers only 'a high one', so #8 is never weighed.",
+   "quote": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was."
+  },
+  {
+   "packet": "crewmundo__deal-desk",
+   "criterion": "labels",
+   "decision": "fail",
+   "reason": "The data check says the 349 deals \"closed\" from 2022-01-31 to 2027-02-15, but the report is as of 2026-11-30. No won deal in deal_checks.csv closes after 2026-11-30 and none is lost, so the end date is an open deal's planned close date. The label claims closings that have not happened.",
+   "quote": "Deals file: 1096 rows, 349 deals, closed 2022-01-31 to 2027-02-15."
+  },
+  {
+   "packet": "grantolio__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The day-7 baseline lists MQL acceptance rate and Forecast category conversion as readable now. The same bullet says Commit slip rate and Forecast accuracy have no agreed figure without one written rule for commit, and Lead stage conversion none without shared lead stages. #1 says sales and marketing give two answers on a qualified lead; #4 says commit means something else on each team. Both listed metrics rest on those missing definitions, so the two lists conflict.",
+   "quote": "these metrics: MQL acceptance rate, Close-date push rate, Quota attainment, Forecast category conversion, Lead reassignment rate, Duplicate record rate."
+  },
+  {
+   "packet": "kioskara__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The day-7 baseline lists MQL acceptance rate as readable now, while the same bullet says Lead stage conversion rate has no agreed figure because it needs lead stages everyone counts the same way. #1 records two different answers on what a qualified lead is, so the share of MQLs accepted lacks the same definition; the two lists conflict.",
+   "quote": "these metrics: MQL acceptance rate, Close-date push rate, Quota attainment, Non-standard deal share, Stage field completeness, Loss reason quality, Time to first touch, Deal desk turnaround time."
+  },
+  {
+   "packet": "lexumbra__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The report says that for 8 of 10 findings the wiki names more than one role, for the fix or for its area. Its own owner lists do so for all 10: #3 lists RevOps leader and Sales operations, and #7 lists CRM administrator, RevOps analyst and Sales operations. The count that tells the reader how many owners are unsettled is therefore wrong.",
+   "quote": "for 8 of 10 it names more than one role, for the fix or for its area, so the plan picks one to answer"
+  },
+  {
+   "packet": "mainfrost__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "Two defects. (1) The note says 9 of 10 findings name more than one role for the fix or its area, but #6, the one left out, lists three area owners, so it is 10 of 10. (2) CPQ level 3 says billing parameters flow downstream without retyping, while #3 says overage is typed by hand and its first step is to load commitment, contract rate and overage rate into billing; the report does not flag this and says nothing speaks against #3.",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "packet": "otavelle__complete-audit",
+   "criterion": "no_leaks",
+   "decision": "fail",
+   "reason": "Finding 2 prints an instruction meant for whoever runs the audit, inside the question the company was supposedly asked: \"Ask PLN-Q01 instead when auditing planning in full.\"",
+   "quote": "(Ask PLN-Q01 instead when auditing planning in full.)"
+  },
+  {
+   "packet": "otavelle__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The settling note says 9 of 10 findings name more than one role \"for the fix or for its area\", but all 10 do: finding 6, the only candidate for the exception, lists three area owners (CRM administrator, Marketing operations, Sales operations).",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "packet": "otavelle__cpq",
+   "criterion": "currency",
+   "decision": "fail",
+   "reason": "Every price puts the ISO code after the figure, for example \"253,000.00 DKK\" and a total of \"346,190.00 DKK\"; the criterion asks for the sign or the code before it.",
+   "quote": "253,000.00 DKK"
+  },
+  {
+   "packet": "otavelle__dashboards",
+   "criterion": "labels",
+   "decision": "fail",
+   "reason": "\"Open deals pushed to a later period: 47.1%\" (8 of 17) does not measure that: every Period on the page is a quarter, and the Slipped tile says only 3 deals left their quarter while 5 moved inside it. The push count means a later month or quarter, which the page never says.",
+   "quote": "Open deals pushed to a later period: 47.1%"
+  },
+  {
+   "packet": "otavelle__data-audit",
+   "criterion": "labels",
+   "decision": "fail",
+   "reason": "In the scorecard, the pipeline-weighted row puts money (15,246,040 and 11,467,251) under the headings \"Records\" and \"Failing\", which hold record counts everywhere else (1810, 422).",
+   "quote": "| **Pipeline-weighted: open pipeline on clean deals** | **25%** | 15,246,040 open | 11,467,251 |"
+  },
+  {
+   "packet": "otavelle__lead-lifecycle",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The distribution table gives Una Bofoux a ratio of 0.8 in both months but the verdict \"under\" in 2026-07 and \"in band\" in 2026-09. No band or unrounded ratio is given, so the two flags contradict.",
+   "quote": "| SDR EMEA | 2026-07 | Una Bofoux | 9 | 11.3 | 0.8 | no | 12 | under |"
+  },
+  {
+   "packet": "otavelle__marketing-performance",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "Paid social has 0 wins from 4 closed new-business deals in the channel table but 2 new customers in the CAC-by-channel table; Events shows 1 win against 2 customers. The tables use different date windows and neither says so.",
+   "quote": "| Paid social | 2 | DKK 681,906 | DKK 340,953 | 19.1 |"
+  },
+  {
+   "packet": "otavelle__onboarding-support",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "Inputs says onboarding.csv has 31 rows, but the evidence cites rows 81, 93, 67, 72 and others of that same file, so the reader cannot trust either the count or the references.",
+   "quote": "- onboarding: onboarding.csv (31 rows)"
+  },
+  {
+   "packet": "pixelorne__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The note on owners says 9 of 10 findings name more than one role for the fix or its area. All 10 do: the one left out, #3, has Owner 'RevOps' but lists three area owners (CRM administrator, RevOps analyst, Sales operations). The count contradicts the findings it describes. The deal desk clash is declared properly.",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "packet": "pixelorne__deal-journeys",
+   "criterion": "currency",
+   "decision": "abstain",
+   "reason": "The report shows no money figures at all, so there is nothing in the evidence to judge currency display on.",
+   "quote": ""
+  },
+  {
+   "packet": "pixelorne__icp-scoring",
+   "criterion": "labels",
+   "decision": "fail",
+   "reason": "The label says the win rate leaves out 'situational losses (competitor, timing)', but the calculation leaves out 92 losses (lost:situational 92; 260 backtest records fall to 168). Lost reasons hold only 26 Timing and 18 Competitor deals, 44 in all, so about half of what was removed is for other reasons the label does not name.",
+   "quote": "Win rate, leaving out situational losses (competitor, timing), Tier 1 minus Tier 3: +22 points"
+  },
+  {
+   "packet": "pixelorne__quota-capacity",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "One finding says no role is credited on renewal or expansion (comp_one_pager.md lists expansion under 'What gets no credit'), yet the report says credited bookings, attainment, productivity and capacity 'count new business and expansion'. Expansion cannot both earn no credit and be a credited booking; the note beside it tells the reader to check only renewals, not expansion, against the plan.",
+   "quote": "Credited bookings, attainment, productivity and capacity count new business and expansion only (the quota types in the settings)."
+  },
+  {
+   "packet": "quillfen__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The note on owners says 9 of 10 findings name more than one role for the fix or its area. All 10 do: the one left out, #8, has Owner 'RevOps' but lists three area owners (CRM administrator, Marketing operations, Sales operations). The count contradicts the findings it describes. The billing clash, by contrast, is declared properly.",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "packet": "scaffoldine__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The note on owners says 9 of 10 findings name more than one role for the fix or its area. All 10 do: the one left out, #2, has Owner 'RevOps' but lists three area owners (CRM administrator, Marketing operations, Sales operations). The count contradicts the findings it describes. The billing clash is declared properly.",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "packet": "scaffoldine__dashboards",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The pipeline chart says lost deals took out AUD 1.1m, 'more than the AUD 1.0m added'. That counts only the New step (1,026,470). The chart, subtitled 'what added and took away', also adds Pulled in (161,014), so AUD 1,187,484 was added, more than the 1,126,189 lost. The stated comparison is the wrong way round against its own table.",
+   "quote": "Lost deals took out AUD 1.1m, more than the AUD 1.0m added"
+  },
+  {
+   "packet": "shiftaloe__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "(1) Finding 1 says Renewal opportunity lead time needs 'a renewal record for every contract (this fix)' with an agreed figure on day 30, but its steps create records only when a new deal or add-on closes, so contracts already signed stay without one. (2) The report counts 8 of 10 findings with more than one role named for the fix or its area; its owner lists do so for all 10 (#3 lists two, #10 lists three).",
+   "quote": "it needs a renewal record for every contract (this fix)"
+  },
+  {
+   "packet": "tavolzi__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The report says that for 9 of 10 findings the wiki names more than one role, for the fix or for its area. Its own owner lists do so for all 10: the one left out, #2, lists CRM administrator, Marketing operations and Sales operations. The level-4 scores that clash with #1 and #4 are openly flagged and are not counted here.",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area, so the plan picks one to answer"
+  },
+  {
+   "packet": "underwrixa__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "The day-7 baseline lists Forecast category conversion as readable now, while the same bullet says Commit slip rate and Forecast accuracy have no agreed figure until there is one written rule for commit. #3 records that commit means something else on each team, so conversion by forecast category is no more countable than commit slip; the two lists conflict.",
+   "quote": "these metrics: Rep ramp time, Seller attrition rate, Close-date push rate, Forecast category conversion, Lead reassignment rate, Renewal opportunity lead time,"
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "consistent",
+   "decision": "fail",
+   "reason": "(1) Finding 2 says Renewal opportunity lead time needs 'a renewal record for every contract (this fix)' and is readable from day 30, but its steps create records only when a new deal or add-on closes, leaving contracts already signed without one. (2) The report counts 8 of 10 findings with more than one role named for the fix or its area; its owner lists do so for all 10 (#3 lists two, #7 lists three).",
+   "quote": "Renewal opportunity lead time (needs a renewal record for every contract, #2, 2026-12-29 (day 30))"
+  },
+  {
+   "packet": "voxumi__complete-audit",
+   "criterion": "segment_fit",
+   "decision": "fail",
+   "reason": "The profile is a product-led, usage-based API company selling to small businesses, but after that line product-led growth, signups and self-serve never appear. The ICP proof covers only accounts with an open deal, so self-serve customers go uncounted, and the first-value example is a share of licences in use, not API usage. The report neither adapts the plan to the motion nor says it has not.",
+   "quote": "Define first value per product as a recorded event, for example a share of licences in use, as one company does at 10%."
+  }
+ ]
+}

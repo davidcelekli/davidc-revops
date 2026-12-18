@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first findings (36 of 594, 2 late credits, Paid social 68.8%, Partner referral 68.9%) match mql_acceptance.csv and the summary.",
+   "quote": "| channel Paid social | 66 | 44 | 20 | 2 | 68.8% (44 of 64; 95% CI 56.6-78.8%) |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Company money is DKK with the code first; USD appears only in a benchmark marked as not converted.",
+   "quote": "11 months under USD 5K ACV and 22 at USD 50-100K (Aleph x Benchmarkit; US figures, not converted)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "CAC, CAC ratio and payback follow their printed formulas; 8,236,337 over 13 customers is 633,564.",
+   "quote": "| trailing 4 quarters | 13 | DKK 8,539,892 | DKK 8,236,337 | DKK 633,564 | 0.964 | 14.8 | ok |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Wiki references explain definitions to the reader; no agent instruction or placeholder.",
+   "quote": "attribution models describe influence and are never presented as who sourced a deal."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Paid social has 0 wins from 4 closed new-business deals in the channel table but 2 new customers in the CAC-by-channel table; Events shows 1 win against 2 customers. The tables use different date windows and neither says so.",
+   "quote": "| Paid social | 2 | DKK 681,906 | DKK 340,953 | 19.1 |"
+  }
+ ]
+}

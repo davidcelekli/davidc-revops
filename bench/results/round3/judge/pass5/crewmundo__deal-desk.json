@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "345 won, 6 approved below level, 7 approved late, leakage GBP 571,462 over 4 exceptions and 129 non-standard deals match the JSON and CSVs.",
+   "quote": "\"won_deals\": 345,"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money uses the GBP code before the figure throughout.",
+   "quote": "Possible leakage: **GBP 571,462**; possible timing differences: GBP 0; possible overbilling (customer risk): GBP 83,255."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The data check says the 349 deals \"closed\" from 2022-01-31 to 2027-02-15, but the report is as of 2026-11-30. No won deal in deal_checks.csv closes after 2026-11-30 and none is lost, so the end date is an open deal's planned close date. The label claims closings that have not happened.",
+   "quote": "Deals file: 1096 rows, 349 deals, closed 2022-01-31 to 2027-02-15."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Source tags and file names are explained references for the reader; no agent directions or placeholders.",
+   "quote": "Every exception below is *possible* and needs finance to confirm."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "129 of 345 is 37%, 54 approved plus 75 without approval is 129, and bands 67+211+65+1+1 sum to 345.",
+   "quote": "54 of 129 non-standard deals; 75 have no such approval on record."
+  }
+ ]
+}

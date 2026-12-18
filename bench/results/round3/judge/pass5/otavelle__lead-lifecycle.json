@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "SLA, acceptance and ownership figures match the summary and timing files: 314 of 318 assigned in 5 minutes, 594 of 829 accepted.",
+   "quote": "Acceptance: 72% (594/829) against a target of 70% or more"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Pipeline per rep keeps DKK, EUR and SEK apart with each code before its figure, as in the data; the one USD figure is a labelled external benchmark.",
+   "quote": "DKK 4,829,705; EUR 1,261,804; SEK 3,311,744"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Business time, tiers and expected share are defined beside the tables and recompute.",
+   "quote": "Expected share = weight x available business days x ramp fraction (linear over 3 months), within the team"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Lead rows are evidence for the reader; nothing addresses an agent.",
+   "quote": "Read-only: no record was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The distribution table gives Una Bofoux a ratio of 0.8 in both months but the verdict \"under\" in 2026-07 and \"in band\" in 2026-09. No band or unrounded ratio is given, so the two flags contradict.",
+   "quote": "| SDR EMEA | 2026-07 | Una Bofoux | 9 | 11.3 | 0.8 | no | 12 | under |"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings #1-#5 (scores 6, 6, 6, 4, 4), answers, owners and proofs match report.json; 278/19/259 and 2 high/8 medium recompute, and the open-question table sums to 259.",
+   "quote": "- 10 failure modes found: 2 high, 8 medium."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts of money, currency signs or codes appear; the report asks which unit applies to a usage business.",
+   "quote": "the first step has to settle which unit the figures use (for example usage revenue or committed spend)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scores follow the stated weights, stage means recompute (four sales areas at 3 = 3.0; SDR at 4 = 4.0), and 'agreed figure from' tells when an outcome column can first be read.",
+   "quote": "| 2. Sales and deal execution | 4 | 3.0 | 3 | 4 | Pipeline: stages, hygiene, coverage and win/loss, Revenue forecasting |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders. Mentions of AI agents are the subject of finding #7 and the SDR rubric.",
+   "quote": "This audit's own rule: effort sets the starting window (S in 30 days, M in 60, L in 90)"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Two defects. (1) The note says 9 of 10 findings name more than one role for the fix or its area, but #6, the one left out, lists three area owners, so it is 10 of 10. (2) CPQ level 3 says billing parameters flow downstream without retyping, while #3 says overage is typed by hand and its first step is to load commitment, contract rate and overage rate into billing; the report does not flag this and says nothing speaks against #3.",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (commit has no fixed meaning), #2 (week-three calls a quarter too high for four quarters) and #3 (overage typed, rate never compared) each cite a question and answer; the SDR conflict has a settling count.",
+   "quote": "the answer was: \"Someone exports the meter and types the overage. Nobody compares it with the rate in the contract.\""
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "No exposure figure exists, so the first window sizes each finding, high ones first, and reorders by deadline. The two high findings lead by score or dependency, and the low-effort #2 is held back behind #1 instead of jumping ahead.",
+   "quote": "After: #1 Forecast by gut, with no category rules (deferred from Days 1-30)."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Days 1-30 holds only sizing and baseline, each with the RevOps leader and a day 7 due date. The next fixes have one role each with plausible authority, such as the billing operations lead for unbilled usage with RevOps and engineering as suppliers.",
+   "quote": "Answers for it: the billing operations lead (the wiki's split: billing operations, with RevOps owning the contract-rate data and engineering the meter). Due 2027-01-28 (day 60)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "The first window is itself the sizing and baseline step. The leading fixes then have a population, baseline and day 90 check; #3 compares billed quantity and rate with usage and contract, which is the mechanism found.",
+   "quote": "Proof: the share where the billed quantity and rate match the delivery or usage record and the contract, measured on invoice lines for usage or extra work last month, against the baseline, on 2027-02-27 (day 90)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 278 answered, one answer per finding, and six metrics that cannot be read yet with the fix and date each waits for; unanswered topics are called not assessed.",
+   "quote": "Commit slip rate (needs one written rule for commit, #1, 2027-01-28 (day 60))"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Fits an enterprise usage business: commitments, overage and contract rates lead the billing fix, usage revenue or committed spend is the unit, and day windows replace an unknown fiscal calendar. Outside practices are attributed and labelled by source type.",
+   "quote": "- Fix: Load the commitment, contract rate, overage rate and rollover rule into billing at provisioning, from the booked deal.[operator: operator][unsourced]"
+  }
+ ]
+}

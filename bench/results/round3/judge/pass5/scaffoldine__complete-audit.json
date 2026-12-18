@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings #1-#5 (scores 9, 9, 6, 6, 6), answers, owners and proofs match report.json; 272/19/253 and 4 high/6 medium recompute, and the open-question table sums to 253.",
+   "quote": "- 272 questions planned for this profile, 19 answered, 253 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts of money, currency signs or codes appear; the unit is left to be settled in step one.",
+   "quote": "the first step has to settle which unit the figures use (for example ARR or contract value)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scores follow the stated weights, stage means recompute (2, 3 and 2 = 2.3; 2 and 2 = 2.0), and #7's proof is correctly marked as one that should fall.",
+   "quote": "| 2. Sales and deal execution | 3 | 2.3 | 2 | 4 | Sales, Pipeline: stages, hygiene, coverage and win/loss, Revenue forecasting |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders found; bracketed ids and paths are explained as citations at the top.",
+   "quote": "Brackets after a statement give the wiki's footnote id and evidence label"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The note on owners says 9 of 10 findings name more than one role for the fix or its area. All 10 do: the one left out, #2, has Owner 'RevOps' but lists three area owners (CRM administrator, Marketing operations, Sales operations). The count contradicts the findings it describes. The billing clash is declared properly.",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (no cutoff, half the pipeline updated during the call), #2 (unmatched leads have no owner, ninety found) and #3 or #4 each cite a question and answer; the billing conflict names the count that resolves it.",
+   "quote": "the answer was: \"It sits with no owner. We found ninety of them last month.\""
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Two high findings (#1, #2) start first; medium #4 ahead of high #3 and #8 is explained, with a swap rule. Sizing by value and next deadline comes first, and #5 waits for #1 and #3.",
+   "quote": "Why #4 starts before #3, #8 (high): #3, #8 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 and #2 go to the RevOps leader and #4 to the SDR leader, each with a concrete deliverable (weekly cutoff, fallback owner and queue, written definition) due day 30; managers' enforcement and RevOps' field work are named.",
+   "quote": "Answers for it: the SDR leader (the wiki's split: the SDR and sales leaders, with RevOps building the fields and reports). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1, #2 and #4 each have a population, a day 7 baseline and a day 60 check that tests the mechanism: freshness before the call, an owner within a working day, and a recorded reason the meeting qualifies.",
+   "quote": "Proof: the share with a named owner within one working day, measured on leads created in the last 30 days, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 272 answered and one answer per finding, gives what each unreadable metric still needs, and treats unanswered topics as not assessed.",
+   "quote": "Ask a second person, or check the records, before spending money on one of those."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Splits partner and direct deals in every baseline, uses ARR or contract value and day windows, and rewrites the usage fix for contracts covering months. Survey figures give sample and date, for example 351 companies in February 2025.",
+   "quote": "Part of the selling is done by partners, so count partner deals and direct deals apart in every baseline, and say for each fix whether partners have to follow it too."
+  }
+ ]
+}

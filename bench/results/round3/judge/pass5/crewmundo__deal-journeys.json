@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Five stalled deals (2 past stage P75, 3 silent) match stalled_open_deals.csv and the small-sample cells match conversion_by_type.csv.",
+   "quote": "no communication for 123 days (threshold 30)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money amounts and no currency sign, so nothing can be in the wrong currency.",
+   "quote": "As of 2026-11-30. 139 deals: 75 won, 46 lost, 18 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Share is the share of moves out of the 'from' stage as stated: 116 of 139 = 84%.",
+   "quote": "Appointment Scheduled,Qualified To Buy,forward,116,116,0.835,139,0.7639,0.8871"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Column-mapping notes tell the reader what was read; no agent directions or placeholders.",
+   "quote": "Everything here is association, not cause."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "75+46+18 = 139 and lost exits 5+13+12+16 = 46 match the header.",
+   "quote": "As of 2026-11-30. 139 deals: 75 won, 46 lost, 18 open."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Accounts with several deals list each deal ID with its own opened date, closed date and days; 2022-07-23 to 2022-08-29 is 37 days.",
+   "quote": "O000073 (New business): opened 2022-07-23, closed won 2022-08-29 after 37 days."
+  }
+ ]
+}

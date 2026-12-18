@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 recompute to 9, 9, 6, 6, 6 (#3 is medium/S; #4 and #5 high/M). Quoted figures such as a third of open deals and 900 accounts with 40 called match report.json; 19 + 262 = 281.",
+   "quote": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amounts in the data or report and no currency sign or code; the report leaves the revenue unit to be settled in step one.",
+   "quote": "for example gross sales through the marketplace, fees earned or order value"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The delivery mean of 2.3 is the average of levels 2, 2 and 3; finding counts 2, 2, 4, 1, 1, 3 match the JSON and the overlap is explained.",
+   "quote": "| 4. Delivery and customer success | 3 | 2.3 | 2 | 1 | - |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, SKILL.md note or placeholder. The 'confirm it applies here' notes are caveats meant for the reader.",
+   "quote": "The wiki describes #4, #7 for another kind of company. Confirm the fix fits this one."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "(1) Finding 1 says Renewal opportunity lead time needs 'a renewal record for every contract (this fix)' with an agreed figure on day 30, but its steps create records only when a new deal or add-on closes, so contracts already signed stay without one. (2) The report counts 8 of 10 findings with more than one role named for the fix or its area; its owner lists do so for all 10 (#3 lists two, #10 lists three).",
+   "quote": "it needs a renewal record for every contract (this fix)"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 name mechanisms backed by coded answers (REN-Q05, SAL-Q04, ICP-Q05). The level-2 claim that renewals are created at close is set against the interview answer, with the count that settles it.",
+   "quote": "**Renewals and expansion is scored level 2 Written**, which says \"Renewal opportunities are created at close for new business\"."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "The first step sizes findings by value, customers and next deadline and moves up any with an earlier one. The plan says why medium #3 precedes high #4, #5 and #7 and allows a swap; no answer records a dated or quantified loss on those.",
+   "quote": "Why #3 starts before #4, #5, #7 (high): #4, #5, #7 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "All first-phase work has one accountable role, the RevOps leader, with a deliverable and date; the renewal owner's check and the sales managers' part are stated. Nothing in the evidence gives that authority to someone else.",
+   "quote": "Answers for it: the RevOps leader (the wiki's split: RevOps and sales managers). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "Each first-phase fix has a share, population, day-7 baseline and day-60 check that follows the mechanism, with direction stated (past close dates and idle accounts should fall). It warns that the push rate may rise at first.",
+   "quote": "Proof: the share with a close date in the past, measured on open deals, against the baseline, on 2027-01-28 (day 60). It should fall."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "19 of 281 coverage and single-answer support are stated. The clash between #5 and the two-of-140 weekly comparison is shown with the count that resolves it.",
+   "quote": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Offers marketplace units, asks for buyers and sellers to be counted apart in every baseline, uses day windows because the fiscal year is unknown, and flags the two findings the wiki scopes to other business types.",
+   "quote": "A marketplace has two sides, so count buyers and sellers apart in every baseline."
+  }
+ ]
+}

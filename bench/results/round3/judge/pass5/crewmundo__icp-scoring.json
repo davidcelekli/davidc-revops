@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "85 active and 55 churned customers, top 34 best, 129 lost, IV 0.91/0.26/0.15 and tiers 16/16/51 match icp_model.json.",
+   "quote": "| employees | 0.91 | 5,000+ (3.9x), 1,000-4,999 (2.3x) | 1-49 (5.1x), 50-199 (2.6x) |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are stated to be GBP and no other currency sign appears.",
+   "quote": "Amounts are in GBP (from the currency in the run's settings)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Tier 1-2 share follows its label: (16+16)/83 tiered = 39%.",
+   "quote": "Tier 1-2 share of tiered prospects: 39%"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Guidance on reason maps and fields is for the operations reader; no agent directions or placeholders.",
+   "quote": "Use the tiers as a starting hypothesis, not for routing."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The weak-model verdict agrees with the failed backtest, and 16+16+51+1 = 84 prospects.",
+   "quote": "**The model is weak:** the backtest did not pass."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The five breaches (L-00064, L-00236, L-00237, L-00271, L-00277) match findings.csv, including 221.0, 78.0 and 39.0 business days, 97 min and 3.8 h.",
+   "quote": "L-00237: Hand-raiser from Pricing request: 97 min of business time to the first touch"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Values in three currencies are listed separately by ISO code and not added.",
+   "quote": "BRL 13,601; INR 428,550; USD 14,968"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The business-time basis is defined and the SLA shares are the stated counts: 79/81 = 98%, 227/230 = 99%.",
+   "quote": "within 30 business minutes: 98% (79/81)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The holiday list and method notes explain the figures to the reader; no agent instruction or placeholder.",
+   "quote": "Read-only: no record was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The 2 leads with system owners are the same two in the breach list and in the unassigned rate.",
+   "quote": "Unassigned lead rate: 1% (2/314) (assessed). By state: default 2."
+  }
+ ]
+}

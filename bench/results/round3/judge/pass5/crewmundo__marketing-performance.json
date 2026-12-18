@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "4 credit changes, 27 of 866 = 3.1%, Events 69 of 100, Organic 345 of 497 and the three monthly rejection shares match the CSV/JSON outputs.",
+   "quote": "3.1% (27 of 866; 95% CI 2.2-4.5%)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Currency is declared GBP and amounts use £ only.",
+   "quote": "Currency: GBP."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The index follows its stated rule: Outbound 36.8% win rate, average won value and cycle recompute to 0.76.",
+   "quote": "Outbound,1,True,0,1,21,1003815.45,7,12,36.8,19.1,59.0,58282.83,58,0.757,"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Findings carry definitions, evidence and sources for a marketing leader; no agent directions or placeholders.",
+   "quote": "attribution models describe influence and are never presented as who sourced a deal."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Channels under 10 closed deals are left unranked as the rule says, and the 62 opportunities agree across sections.",
+   "quote": "fewer than 10 closed: not ranked"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The leading findings match the files: size_band separates deal size 2.4x, top 18 hold 26%, SMB CV 0.232 and max/min 1.67, Hale Braequy +32%, Nyla Peixjy -21%.",
+   "quote": "| SMB (indicative only) | 3 | $147,000 | 0.232 | 1.67 | 2 | rebalance | 0.091, 0 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts use $, and the run's currency is USD.",
+   "quote": "Target $79,800: **gap of $32,879**."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Formulas given beside labels hold: quotas 38,500/79,800 = 0.48x, 69/140 = 49.3%, and Amos's 22,425/18,400 = 122%.",
+   "quote": "Quota assigned vs target: 0.48x (sum of active reps' quotas"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Open choices are marked as decisions for the sales leader; no agent instruction or placeholder.",
+   "quote": "Items marked **(decision for you)** need your call before anything changes."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Five moves, seven off-segment companies and the 0.48x quota check read the same in the body, the recommendations and moves.csv; hire counts are consistently called a gap size, not a plan.",
+   "quote": "Balance moves: **5** companies (1.4% of companies, 3.6% of potential)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The capacity section opens by saying quotas cover 0.48x of target and should be fixed before hiring; 7 hires for a team of 4 is then called not a plan.",
+   "quote": "**Quota check: quotas cover only 0.48x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

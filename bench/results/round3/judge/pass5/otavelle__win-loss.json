@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Competitor fill (33 of 33 losses, 2 of 18 wins), the 32% outcome share, battlecard ages and single-reason count match the CSVs.",
+   "quote": "32% of recorded loss reasons name an outcome (lost to a competitor, went dark), not a cause"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts are shown, because the report refuses to add across DKK, EUR and SEK.",
+   "quote": "Several currencies (DKK, EUR, SEK): win rates by value and amounts are not assessed (never added across currencies)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Broad and narrow rates follow their definitions: 18 of 54 and 18 of 51. The table base of 36 losses is stated.",
+   "quote": "The shares in the table below are of all 36 losses."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Method notes and next inputs are for the reader; no agent instruction or placeholder.",
+   "quote": "The CRM reason is never overwritten"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Reasons add to 36 losses and stages to 33 plus 3, and the interview agreement of 20 of 24 matches its file.",
+   "quote": "- Truth rate (buyer interviews and surveys): 20 of 24 (83%, 64%-93%)"
+  }
+ ]
+}

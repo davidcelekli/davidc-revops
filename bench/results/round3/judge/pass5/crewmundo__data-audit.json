@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Top issues (1 past close date 113,650; 6 stale 573,886; 5 orphans 165,667) match fix_plan.csv and the scores match audit_summary.json.",
+   "quote": "stale deals: 6 → 0"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The export names no currency, so the report shows plain numbers, says so, and uses no sign.",
+   "quote": "The export states no currency, so amounts are plain numbers."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Pipeline-weighted score follows its label: (1,165,836 - 687,536)/1,165,836 = 41%.",
+   "quote": "| **Pipeline-weighted: open pipeline on clean deals** | **41%** | 1,165,836 open | 687,536 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Advice on renaming export columns is for the CRM owner; no agent directions or placeholder text.",
+   "quote": "Merges are proposals for you to review and apply."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "321 of 2,061 failing gives the 84% headline, and the issue counts agree with the fix plan.",
+   "quote": "| **Overall: records with no issues** | **84%** | 2061 | 321 |"
+  }
+ ]
+}

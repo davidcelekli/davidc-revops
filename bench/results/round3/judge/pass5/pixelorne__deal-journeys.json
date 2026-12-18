@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "5 stalled deals (3 past P75, 3 silent, one in both) match stalled_open_deals.csv, and the other findings match the JSON and conversion_by_type.csv.",
+   "quote": "5 open deals look stalled: 3 past the won-deal P75 in their stage, 3 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "abstain",
+   "reason": "The report shows no money figures at all, so there is nothing in the evidence to judge currency display on.",
+   "quote": ""
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Share is the share of moves out of the 'from' stage as defined: Trial Started gives 113+12+1+22+3 = 151, and 113/151 = 75%.",
+   "quote": "Share = share of moves out of the 'from' stage."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The column mappings and the 'check the stage order' note are for the data owner; no agent instruction or placeholder.",
+   "quote": "Check it: a wrong order changes every stage number."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "151 deals = 75 won + 62 lost + 14 open in the header, the transitions and the conversion table alike.",
+   "quote": "151 deals: 75 won, 62 lost, 14 open."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Each drawn journey names one deal ID, and its day count equals that deal's own created-to-closed dates in timeline_deals.csv.",
+   "quote": "O000073 (New business): opened 2023-10-07, closed won 2023-10-21 after 14 days."
+  }
+ ]
+}

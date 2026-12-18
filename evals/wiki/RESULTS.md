@@ -1,6 +1,6 @@
 # Wiki correctness evals: results
 
-Run 2026-12-17 against `revops-skills` at commit `120e23c2`.
+Run 2026-12-17 against `revops-skills` at commit `ab466d93`.
 
 | Skill | Cases | Pass | Pass rate | Clean controls passed | Never-flag baseline | Always-flag baseline |
 |---|---|---|---|---|---|---|

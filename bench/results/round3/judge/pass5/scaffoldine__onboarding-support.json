@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first findings match the output files: 3 of 33 won deals without provisioning is 9.1% and 140 of 147 is 95.2% compliance.",
+   "quote": "- Won without provisioning: 3 of 33 deals past their service level in the last 90 days (9.1%): PO0003, PO0001, PO0002."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amount carries a foreign sign; the report names AUD and NZD as the data's currencies and declines to add them.",
+   "quote": "- accounts mix currencies (AUD, NZD): revenue share is not assessed; ARR is never summed across currencies"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The handoff completeness definition says blanks and TBD do not count, and the 15/18 shown for PO0028 follows it.",
+   "quote": "15/18 fields against every required field"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "TBD appears only as a quoted bad value in the customer's handoff record, which the finding is about; no agent instructions.",
+   "quote": "missing billing_contact, success_criteria ('TBD'), stakeholders ('see notes')"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The 7 breaches split into 5 listed, 1 outside the top tier and 1 not late enough, and 140 of 147 on time leaves the same 7.",
+   "quote": "Breaches: 7 in the window, all in sla_breaches.csv; 6 of them by 1h or more"
+  }
+ ]
+}

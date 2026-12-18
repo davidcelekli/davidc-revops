@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings (PO0020/PO0024, PO0027, Priority, five tickets, PO0001-3) match findings.csv.",
+   "quote": "high,first_value_overdue,PO0020,Time to value,\"53 days, no first value\""
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money amounts and no currency sign, so nothing can be in the wrong currency.",
+   "quote": "- deals: deals.csv (71 rows)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Won-without-provisioning is 3 of 32 deals past service level = 9.4%, as labelled.",
+   "quote": "3 of 32 deals past their service level in the last 90 days (9.4%)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Links go to reference pages for the metrics; no agent directions or placeholders.",
+   "quote": "Every finding names its metric, the threshold with its source, and the rows behind it (findings.csv)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Finding counts agree with the sections below, e.g. three deals without provisioning in both.",
+   "quote": "| high | Won without provisioning | 3 | PO0001, PO0002, PO0003 |"
+  }
+ ]
+}

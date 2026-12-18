@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rate (41 won, 45 lost, 3 no-decision), loss reasons, stage conversion and forecast rows match the summary and CSVs.",
+   "quote": "(95% CI 37%-58%, n=86), 66% by value (41 won, 45 lost)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount is in DKK with the code first and no other sign is used.",
+   "quote": "- Amounts are in DKK (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coverage, velocity and waterfall follow their printed formulas; the waterfall runs from 25,715,821 to 8,859,179.",
+   "quote": "| DKK 25,715,821 | DKK 4,377,957 | DKK 0 | DKK 0 | DKK 0 | DKK 7,317,252 | DKK 12,190,978 | DKK 1,726,369 | DKK 8,859,179 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read in full: agenda items and deal questions are for the sales team, with no agent instruction or placeholder.",
+   "quote": "6. **No next step, no deal:** any deal without a dated next step with the buyer gets one this week or is closed lost."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The range, point estimate and above-best-case verdict agree, and bias flags follow the stated rule (Cass Fossta: 5 quarters, all positive).",
+   "quote": "| Cass Fossta | 5 | 70% | +30% | +28% to +33% | 30% | +5.0 (flag) | over-optimistic |"
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The one rep whose call is below their own won total in the summary is flagged; the team call of 9,455,553 is above the 7,317,252 won.",
+   "quote": "Wren Teisqual called DKK 857,910 with DKK 1,225,585 already won."
+  }
+ ]
+}
