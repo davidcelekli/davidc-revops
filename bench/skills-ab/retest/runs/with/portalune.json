@@ -1,0 +1,46 @@
+{
+ "slug": "portalune",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 47.8,
+ "cost_usd": 0.29493729999999996,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit/references/wiki"
+  },
+  {
+   "tool": "Glob",
+   "target": "~"
+  },
+  {
+   "tool": "Glob",
+   "target": "~"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/sales.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/unplanned-ramp-and-attrition.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/forecast-without-category-rules.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/single-threaded-deals.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/areas/deal-desk.md"
+  }
+ ]
+}

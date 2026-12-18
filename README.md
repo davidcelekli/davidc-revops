@@ -345,7 +345,7 @@ The [blind paired retrieval evaluation](bench/HELD-OUT-LIVE-RETRIEVAL.md) compar
 synthetic scenarios. GPT-6.2 Sol with live skill and wiki retrieval passed 291 of 300 rubric checks.
 The baseline passed 229 of 300. A separate blinded model judged the reports, and practitioner ratings are pending.
 A [second paired test](bench/skills-ab/README.md) on the 100 demo companies used Claude Sonnet 5.5: with the skills it passed
-493 of 600 checks and 37 of 100 plans passed all six, against 351 of 600 and 4 of 100 without. These companies are not held out.
+493 of 600 checks and 37 of 100 plans passed all six, against 351 of 600 and 4 of 100 without. These companies are not held out. After a fix to the audit skill's plan-writing guidance, the plans with the skills passed 556 of 600 checks, and 63 of 100 plans passed all six.
 
 `bench/` tests all 19 skills against 100 simulated companies of different sizes, industries, eras and sales
 motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and transactional; AI-native
