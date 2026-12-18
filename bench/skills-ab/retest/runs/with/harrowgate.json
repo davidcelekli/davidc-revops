@@ -1,0 +1,42 @@
+{
+ "slug": "harrowgate",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 41.8,
+ "cost_usd": 0.3097054,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/sales.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/forecast-accuracy.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/close-date-push-rate.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/forecast-without-category-rules.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/seller-activity-stages.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/forecast-bias.md"
+  }
+ ]
+}

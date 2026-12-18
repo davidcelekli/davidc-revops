@@ -30,6 +30,36 @@ On 17 December 2026, Claude Sonnet 5.5 (low effort) wrote two 90-day RevOps plan
 
 The skills mattered most on diagnosis, verification and ownership. Without them, 81 of 83 failed diagnoses called a practice broken although the notes showed it working, or added a problem the notes did not support. Plans without the skills more often gave a group or a shared owner. They also more often gave a check with no measure or no date. Without the skills the model was better at uncertainty (93 against 81). Plans with the skills more often stated outside figures as facts. Both arms almost always fitted the company's profile.
 
+## Retest after fixing what this found
+
+The judge's reasons pointed to five gaps in the skills' guidance for writing a plan from interview notes:
+- plans doubted practices the notes showed working
+- owners were left "to be confirmed" or shared
+- outside figures were stated as facts
+- cheap fixes were put first
+- small items had no measure
+
+Commit `615232ee` adds a rule for each to the complete-audit skill, the one every plan written with the skills opened. The companies were split 50/50 within each stage ([`retest/split.json`](retest/split.json)). The rules were written from the other half, and the model then wrote new plans with the skills for the 50 kept aside. Each new plan was graded blind against the same plan without the skills as before, with the same keys and judge.
+
+| On the 50 companies kept aside | Before the fix | After |
+|:--|--:|--:|
+| Rubric checks passed (with the skills) | 252 of 300 | 275 of 300 |
+| Plans passing all six checks | 23 of 50 | 30 of 50 |
+| Judge preferred the plan with the skills | 45 of 50 | 49 of 50 |
+| Diagnosis | 35 | 46 |
+| Priority | 39 | 48 |
+| Ownership | 37 | 44 |
+| Verification | 47 | 48 |
+| Uncertainty | 44 | 40 |
+| Business fit | 50 | 49 |
+
+How to read it:
+- **Judge noise.** The plans without the skills were not rewritten, yet regrading them moved their score from 174 to 153 of 300. Differences of a few points on one check are noise.
+- **Uncertainty did not improve.** Most remaining failures there cite a benchmark that the wiki itself sources, such as a named survey. The rule allows that when the source is given, but this judge counts any figure not in the notes as unsupported.
+- **Before the split.** The five gaps were first spotted in a sample of reasons drawn from all 100 companies, before the split, so the kept-aside half is not fully unseen.
+
+Verdicts and run logs: [`retest/`](retest/).
+
 ## Method
 
 - **Scenarios.** Each company gets one revenue stage, balanced across the six stages (17 per stage, 15 for renewals). The stage is the one where its interviews hold the most notes. Each scenario gives the company's profile and 3 to 9 lines of interview notes. Each line is labelled by the part of the business it covers, not by a question-bank id. The notes come from the bench's audit plan for each company (`bench/gen/ext/service_catalog.py`). Some notes show a planted problem, and the rest describe a practice that works. That gives 274 planted problems and 282 healthy notes. [`build.py`](build.py) writes them, and [`frozen.json`](frozen.json) holds each scenario's and key's hash, fixed before any plan was written.

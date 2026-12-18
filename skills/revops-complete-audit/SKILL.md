@@ -87,11 +87,12 @@ could change the decision.
 
 For a focused question or the final audit summary, use the [action review](references/wiki/connective/operating-cadences.md#reviewing-recommendations) and the matching domain page. Apply the six checks in the action review. State the decision, then separate observed facts, plausible explanations and the evidence that would change the decision.
 
-Rank up to three actions by the next deadline, exposure and dependency. Resolve checks that could reverse a decision before approval, or mark the decision provisional. For each action, name one accountable role, its first deliverable and its due date. If a prerequisite
+Rank up to three actions by the harm each problem does, then by what other fixes depend on; a deadline breaks a tie. A cheap or quick fix can run alongside the first action but never takes its place. Resolve checks that could reverse a decision before approval, or mark the decision provisional. For each action, name one accountable role, its first deliverable and its due date. If a prerequisite
 can block the decision, name the role that controls it, what it must hand over and by when. Name the
 decision owner and the interim decision if the handoff slips. Collapse these assignments when one
-person has the necessary authority, as in a founder-led team. If ownership is unknown, assign an
-available decision maker to confirm it by a date.
+person has the necessary authority, as in a founder-led team. If ownership is unknown, still name
+one role as the owner now (the wiki page's owner line is a good default) and say who covers it until
+that role is filled. Never leave an owner "to be confirmed", "to be named" or shared between two roles.
 
 Use an outcome metric that would detect the original harm. Specify its numerator, eligible population, measurement cutoff, baseline or first collection step, and review date. Track coverage separately when records are incomplete. A queue-clearing or documentation metric can show progress, while a separate outcome metric proves the fix.
 
@@ -108,6 +109,23 @@ propose the responsible role and have the known decision owner confirm it before
 When a blocker clears, say who can proceed. When it slips or the metric is inconclusive, say who
 holds, escalates, or extends the review. Keep the evidence cutoff, decision date and customer
 commitments visible in the same action.
+
+### Writing a plan from interview notes
+
+When the evidence is interview notes rather than data, five rules keep the plan honest:
+
+1. **Leave working practices alone.** When a note describes a practice that works, say so in one line
+   and build no fix on it. A doubt about it goes under "what I'd check before acting", never under
+   what is going wrong. Raise a problem only when a note shows it.
+2. **One owner per fix.** Every fix, including small ones, has one accountable role (see above).
+3. **No outside figures as facts.** Use a benchmark, survey number or another company's result only
+   when a wiki page gives it with its source, and label it as an outside benchmark with that source.
+   Never use a figure from memory. Company numbers come only from the notes.
+4. **First fix by harm.** Put first the problem doing the most harm, or the one other fixes depend on,
+   and say why in one sentence. The wiki page's severity is a good first reading.
+5. **A measure for every item.** Every fix in the plan has a measure (what is counted, against what
+   baseline or target) and a read date. An item without one is left out of the plan, not listed as
+   housekeeping.
 
 ## Use a worked case
 
