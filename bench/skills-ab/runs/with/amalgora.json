@@ -1,0 +1,46 @@
+{
+ "slug": "amalgora",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 62.7,
+ "cost_usd": 0.4941845,
+ "tool_uses": [
+  {
+   "tool": "Glob",
+   "target": ".claude/skills/revops-complete-audit/**/*"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/SKILL.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/cpq-quoting.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/deal-desk.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/sales.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/pipeline-coverage.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/loss-reason-quality.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/rep-ramp-time.md"
+  }
+ ]
+}

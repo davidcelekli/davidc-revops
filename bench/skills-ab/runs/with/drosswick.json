@@ -1,0 +1,42 @@
+{
+ "slug": "drosswick",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 42.5,
+ "cost_usd": 0.3593797000000001,
+ "tool_uses": [
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": ".claude/skills/revops-onboarding-support/**/*"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/SKILL.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/customer-support.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/customer-success.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/onboarding-implementation.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/untiered-support-load.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/onboarding-without-success-criteria.md"
+  }
+ ]
+}

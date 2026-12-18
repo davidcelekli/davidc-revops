@@ -1,0 +1,63 @@
+{
+ "slug": "kafferino",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Partner and channel, Transactional, Physical product",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "A person ticks a box. The amount on the deal is the rep's last guess, and the contract says something else."
+  },
+  {
+   "title": "Reviews without actions",
+   "description": "Hygiene reviews, lookbacks and QBRs end in discussion, not in CRM changes or owned commitments, so the same problems return.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the meeting's chair for actions",
+   "proof_one_acceptable_answer": [
+    "crm-update-cutoff-compliance"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down."
+  },
+  {
+   "title": "Automation changes made without testing",
+   "description": "CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or sales systems",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "Straight in production on a Friday. We found out on Monday."
+  }
+ ],
+ "healthy_notes": [
+  "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late."
+ ]
+}

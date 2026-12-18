@@ -1,0 +1,46 @@
+{
+ "slug": "voltumi",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 43.0,
+ "cost_usd": 0.2676343,
+ "tool_uses": [
+  {
+   "tool": "Glob",
+   "target": "."
+  },
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/marketing-demand.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/marketing.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/pqa-to-opportunity-rate.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/idle-owned-account-rate.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/stale-scoring-model.md"
+  }
+ ]
+}

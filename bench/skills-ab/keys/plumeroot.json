@@ -1,0 +1,53 @@
+{
+ "slug": "plumeroot",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Early-stage, Inside sales, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "It goes round robin like any other lead, and the account owner hears about it from the customer."
+  },
+  {
+   "title": "Segments that don't predict the deal",
+   "description": "Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Unbalanced territories"
+   ],
+   "note": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups."
+  },
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  }
+ ],
+ "healthy_notes": [
+  "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+  "We count leads, but the target and the bonus are on pipeline that sales accepted.",
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it."
+ ]
+}

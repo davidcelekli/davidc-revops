@@ -1,0 +1,43 @@
+{
+ "slug": "locksmara",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Partner and channel, Hybrid pricing, Physical product, Sensitive data",
+ "problems": [
+  {
+   "title": "SDR handoff without agreed criteria",
+   "description": "SDRs hand meetings to account executives with no written definition of a qualified meeting and no acceptance step, so many are rejected or quietly dropped.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR and sales leaders",
+   "proof_one_acceptable_answer": [
+    "pipeline-per-sdr"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "If they turned up, it counts. AEs say half of them were a waste of time."
+  },
+  {
+   "title": "ICP not usable in data",
+   "description": "The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Stale scoring model",
+    "Segments that don't predict the deal"
+   ],
+   "note": "We know them when we see them; none of it is a field."
+  }
+ ],
+ "healthy_notes": [
+  "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should."
+ ]
+}

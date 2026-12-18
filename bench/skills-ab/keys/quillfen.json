@@ -1,0 +1,65 @@
+{
+ "slug": "quillfen",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Early-stage, Small business (SMB), Field sales, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "A person ticks a box. The amount on the deal is the rep's last guess, and the contract says something else."
+  },
+  {
+   "title": "Decks built by hand",
+   "description": "All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the dashboard and finance reconciles revenue",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [
+    "Conflicting metric definitions"
+   ],
+   "note": "An analyst, from eight exports, for four days. The two decks had different churn last time."
+  },
+  {
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and sales managers",
+   "proof_one_acceptable_answer": [
+    "close-date-push-rate"
+   ],
+   "leads_to": [
+    "Fixed coverage rule"
+   ],
+   "note": "Nothing changed. The same forty deals with last quarter's dates are on the list again."
+  }
+ ],
+ "healthy_notes": [
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+  "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October."
+ ]
+}

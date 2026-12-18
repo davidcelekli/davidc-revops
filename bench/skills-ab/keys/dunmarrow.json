@@ -1,0 +1,36 @@
+{
+ "slug": "dunmarrow",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success"
+ ],
+ "segments": "Enterprise, Field sales, Usage-based, API product, Complex deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "To the web form, so it lands with a random new-business rep and takes a week to come back."
+  },
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  }
+ ],
+ "healthy_notes": [
+  "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design."
+ ]
+}

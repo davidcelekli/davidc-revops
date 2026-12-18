@@ -1,0 +1,43 @@
+{
+ "slug": "orbisuite",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Hybrid motion, Partner and channel, Seat subscription, Complex deals, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Pipeline credit disputed between teams",
+   "description": "Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Sales and marketing each claim the same deals; the last campaign import overwrote the source."
+  },
+  {
+   "title": "Undefined lifecycle stages",
+   "description": "MAL, MQL, SAL and SQL have no written, agreed definitions, so each team counts them differently.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Stage and status mixed up",
+    "Stale scoring model"
+   ],
+   "note": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers."
+  }
+ ],
+ "healthy_notes": [
+  "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
+  "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
+  "We count leads, but the target and the bonus are on pipeline that sales accepted.",
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week."
+ ]
+}

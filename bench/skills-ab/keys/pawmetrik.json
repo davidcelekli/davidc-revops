@@ -1,0 +1,25 @@
+{
+ "slug": "pawmetrik",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Software platform, Simple deals, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Quote, order and invoice don't match",
+   "description": "The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": null,
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [],
+   "note": "Typed from the order form. One in ten has a different quantity from the quote."
+  }
+ ],
+ "healthy_notes": [
+  "The meter writes the line at the contract rate, and finance samples ten a month.",
+  "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise."
+ ]
+}

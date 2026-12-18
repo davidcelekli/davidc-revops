@@ -1,0 +1,51 @@
+{
+ "slug": "marrowstack",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Side terms agreed outside the deal desk",
+   "description": "Reps agree terms by email, in side letters or by hand on the order form, so finance, billing and revenue recognition never see them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk runs the process",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share"
+   ],
+   "leads_to": [],
+   "note": "Yes, by email. Finance heard of one when the customer stopped paying and quoted it back."
+  },
+  {
+   "title": "Unclear discount authority",
+   "description": "Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk or sales operations writes and maintains the matrix",
+   "proof_one_acceptable_answer": [
+    "average-discount-by-band"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "It depends who you ask. Approvals are in chat."
+  },
+  {
+   "title": "Discounting before value is agreed",
+   "description": "Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership with the Deal desk",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "On the first call, usually before anyone asks. It gets the next meeting."
+  }
+ ],
+ "healthy_notes": [
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+  "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+  "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates."
+ ]
+}

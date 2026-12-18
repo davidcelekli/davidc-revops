@@ -1,0 +1,77 @@
+{
+ "slug": "hotelvyn",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Hybrid motion, Seat subscription, Software platform, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Renewal not created when the deal closes",
+   "description": "Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps or the CRM administrator builds it",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nothing. The renewal is created by hand when someone remembers."
+  },
+  {
+   "title": "Single-threaded deals",
+   "description": "Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales managers",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "One contact each, in all six. We met the person who signs on the last call, if at all."
+  },
+  {
+   "title": "Fixed coverage rule",
+   "description": "Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "pipeline-coverage"
+   ],
+   "leads_to": [],
+   "note": "Three times quota, for every team, because that is the rule everyone uses."
+  },
+  {
+   "title": "Security review found late",
+   "description": "The buyer's security, privacy or vendor review is discovered after the commercial terms are agreed, so a deal the forecast counted as closing slips by weeks.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales leadership for the qualification and close-plan rules",
+   "proof_one_acceptable_answer": [
+    "security-review-cycle-time",
+    "commit-slip-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "Usually when their procurement team sends the questionnaire, the week we expected to sign."
+  }
+ ],
+ "healthy_notes": [
+  "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+  "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason."
+ ]
+}

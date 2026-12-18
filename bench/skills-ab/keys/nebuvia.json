@@ -1,0 +1,56 @@
+{
+ "slug": "nebuvia",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Hybrid motion, Hybrid pricing, Data product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Security review found late",
+   "description": "The buyer's security, privacy or vendor review is discovered after the commercial terms are agreed, so a deal the forecast counted as closing slips by weeks.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales leadership for the qualification and close-plan rules",
+   "proof_one_acceptable_answer": [
+    "security-review-cycle-time",
+    "commit-slip-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "Usually when their procurement team sends the questionnaire, the week we expected to sign."
+  },
+  {
+   "title": "Churn not classified",
+   "description": "Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "customer success leadership",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "We know the total. The reason is blank on most of them."
+  },
+  {
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and sales managers",
+   "proof_one_acceptable_answer": [
+    "close-date-push-rate"
+   ],
+   "leads_to": [
+    "Fixed coverage rule"
+   ],
+   "note": "A third of open deals have a close date in the past. We tidy up at quarter end."
+  }
+ ],
+ "healthy_notes": [
+  "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+  "120 days, or 180 for anything marked at risk. One started at two weeks last quarter: the customer had signed a 60-day pilot.",
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+  "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
+  "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval."
+ ]
+}

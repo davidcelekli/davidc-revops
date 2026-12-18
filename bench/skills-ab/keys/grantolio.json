@@ -1,0 +1,55 @@
+{
+ "slug": "grantolio",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Early-stage, Small business (SMB), Product-led growth (PLG), Seat subscription, Software platform, Simple deals",
+ "problems": [
+  {
+   "title": "Undefined lifecycle stages",
+   "description": "MAL, MQL, SAL and SQL have no written, agreed definitions, so each team counts them differently.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Stage and status mixed up",
+    "Stale scoring model"
+   ],
+   "note": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers."
+  },
+  {
+   "title": "Self-serve and sales run as separate funnels",
+   "description": "Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "pqa-to-opportunity-rate"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "It doesn't. Signups live in the product database, and sales finds out when the customer mentions it."
+  },
+  {
+   "title": "No path back from nurture",
+   "description": "Leads that say \"not now\" go into nurture and never come back to sales, or come back without their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "marketing operations",
+   "proof_one_acceptable_answer": [
+    "recycled-lead-reactivation-rate"
+   ],
+   "leads_to": [],
+   "note": "It is closed as lost and nobody looks again."
+  }
+ ],
+ "healthy_notes": [
+  "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose.",
+  "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it."
+ ]
+}

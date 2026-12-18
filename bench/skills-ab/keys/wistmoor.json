@@ -1,0 +1,25 @@
+{
+ "slug": "wistmoor",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion"
+ ],
+ "segments": "Small business (SMB), Inside sales, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with customer success",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [],
+   "note": "About two weeks before, when the invoice is due. The same for every account."
+  }
+ ],
+ "healthy_notes": [
+  "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
+  "All three, with a reason on every lost account. 'Other' is 4% and shrinking."
+ ]
+}

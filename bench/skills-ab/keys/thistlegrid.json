@@ -1,0 +1,52 @@
+{
+ "slug": "thistlegrid",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Software platform, Complex deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  },
+  {
+   "title": "Loss reasons nobody can learn from",
+   "description": "Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or product marketing",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "Seven say Other. We'd have to ask the CSM, and two of those have left."
+  },
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "It goes round robin like any other lead, and the account owner hears about it from the customer."
+  }
+ ],
+ "healthy_notes": [
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only."
+ ]
+}

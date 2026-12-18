@@ -1,0 +1,47 @@
+{
+ "slug": "mopsworth",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Partner and channel, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Support reads the contract and types it into the admin screen, in a day or a week."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Nobody does. Finance finds one when the customer complains about the invoice."
+  },
+  {
+   "title": "Usage delivered but not billed",
+   "description": "The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "billing operations",
+   "proof_one_acceptable_answer": [
+    "unbilled-usage-rate"
+   ],
+   "leads_to": [],
+   "note": "Someone exports the meter and types the overage. Nobody compares it with the rate in the contract."
+  }
+ ],
+ "healthy_notes": []
+}

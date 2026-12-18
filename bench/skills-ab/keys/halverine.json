@@ -1,0 +1,50 @@
+{
+ "slug": "halverine",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Inside sales, Services-heavy, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Slow or untiered lead response",
+   "description": "Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "SDR or sales leadership",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It waits in a shared inbox until someone looks, usually two days."
+  },
+  {
+   "title": "Churn not classified",
+   "description": "Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "customer success leadership",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "We know the total. The reason is blank on most of them."
+  },
+  {
+   "title": "No path back from nurture",
+   "description": "Leads that say \"not now\" go into nurture and never come back to sales, or come back without their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "marketing operations",
+   "proof_one_acceptable_answer": [
+    "recycled-lead-reactivation-rate"
+   ],
+   "leads_to": [],
+   "note": "It is closed as lost and nobody looks again."
+  }
+ ],
+ "healthy_notes": [
+  "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
+  "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
+  "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
+  "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week."
+ ]
+}

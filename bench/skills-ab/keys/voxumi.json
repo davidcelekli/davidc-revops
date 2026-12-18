@@ -1,0 +1,63 @@
+{
+ "slug": "voxumi",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Early-stage, Small business (SMB), Product-led growth (PLG), Usage-based, API product",
+ "problems": [
+  {
+   "title": "Quotes built outside the CRM",
+   "description": "Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quote, order and invoice don't match"
+   ],
+   "note": "Accounts and deals are in the CRM. Quotes are in documents on people's drives."
+  },
+  {
+   "title": "Win rate without a definition",
+   "description": "Win rate is reported without saying whether it counts deals or value, where counting starts, or how no-decision deals are treated, so it can't be compared or trusted.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "Everyone knows what ARR and retention are, and those are written. Win rate isn't; each dashboard has its own."
+  },
+  {
+   "title": "Decks built by hand",
+   "description": "All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the dashboard and finance reconciles revenue",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [
+    "Conflicting metric definitions"
+   ],
+   "note": "An analyst, from eight exports, for four days. The two decks had different churn last time."
+  },
+  {
+   "title": "Stale playbooks and battlecards",
+   "description": "Rules of engagement, SOPs, playbooks and battlecards were never written, or have no owner, review date or refresh trigger, so they drift from current processes, prices and competitors, and reps stop using them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": null,
+   "proof_one_acceptable_answer": [
+    "enablement-content-usage",
+    "competitive-win-rate"
+   ],
+   "leads_to": [],
+   "note": "In a shared drive, with no owner. The main battlecard is about a product they stopped selling in 2023."
+  }
+ ],
+ "healthy_notes": [
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception."
+ ]
+}

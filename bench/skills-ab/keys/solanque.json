@@ -1,0 +1,41 @@
+{
+ "slug": "solanque",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Partner and channel, Physical product",
+ "problems": [
+  {
+   "title": "No path back from nurture",
+   "description": "Leads that say \"not now\" go into nurture and never come back to sales, or come back without their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "marketing operations",
+   "proof_one_acceptable_answer": [
+    "recycled-lead-reactivation-rate"
+   ],
+   "leads_to": [],
+   "note": "It is closed as lost and nobody looks again."
+  },
+  {
+   "title": "ICP not usable in data",
+   "description": "The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Stale scoring model",
+    "Segments that don't predict the deal"
+   ],
+   "note": "We know them when we see them; none of it is a field."
+  }
+ ],
+ "healthy_notes": [
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping."
+ ]
+}

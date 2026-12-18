@@ -1,0 +1,28 @@
+{
+ "slug": "elmbriar",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion"
+ ],
+ "segments": "Mid-market, Product-led growth (PLG), Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Customers contacted only at renewal",
+   "description": "Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the CS leader sets cadence",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate",
+    "gross-revenue-retention"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nobody calls between onboarding and the renewal notice."
+  }
+ ],
+ "healthy_notes": [
+  "120 days, or 180 for anything marked at risk. One started at two weeks last quarter: the customer had signed a 60-day pilot.",
+  "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand."
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "helpdrona",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Usage-based, Software platform, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Segments that don't predict the deal",
+   "description": "Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Unbalanced territories"
+   ],
+   "note": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups."
+  },
+  {
+   "title": "Churn not classified",
+   "description": "Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "customer success leadership",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "We know the total. The reason is blank on most of them."
+  },
+  {
+   "title": "SDR handoff without agreed criteria",
+   "description": "SDRs hand meetings to account executives with no written definition of a qualified meeting and no acceptance step, so many are rejected or quietly dropped.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR and sales leaders",
+   "proof_one_acceptable_answer": [
+    "pipeline-per-sdr"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "If they turned up, it counts. AEs say half of them were a waste of time."
+  },
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  }
+ ],
+ "healthy_notes": [
+  "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts."
+ ]
+}

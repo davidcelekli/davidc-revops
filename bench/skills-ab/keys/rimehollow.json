@@ -1,0 +1,49 @@
+{
+ "slug": "rimehollow",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success"
+ ],
+ "segments": "Enterprise, Field sales, Usage-based, Data product, Complex deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Context lost at the CS handoff",
+   "description": "The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value"
+   ],
+   "leads_to": [
+    "Onboarding without success criteria"
+   ],
+   "note": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  },
+  {
+   "title": "Support load with no tiers",
+   "description": "Every customer shares one support queue with one target, so low-revenue accounts take most support time while high-revenue accounts wait.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of support",
+   "proof_one_acceptable_answer": [
+    "tickets-per-account-by-tier",
+    "first-response-time",
+    "customer-satisfaction-score"
+   ],
+   "leads_to": [],
+   "note": "Everyone waits in one queue; the biggest customers wait as long as the free ones."
+  }
+ ],
+ "healthy_notes": []
+}

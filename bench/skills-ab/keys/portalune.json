@@ -1,0 +1,43 @@
+{
+ "slug": "portalune",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Data product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Forecast by gut, with no category rules",
+   "description": "Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "Each manager calls a number from experience; commit means whatever they need it to mean."
+  },
+  {
+   "title": "Single-threaded deals",
+   "description": "Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales managers",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "One contact each, in all six. We met the person who signs on the last call, if at all."
+  }
+ ],
+ "healthy_notes": [
+  "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+  "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+  "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year."
+ ]
+}

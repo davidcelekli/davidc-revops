@@ -1,0 +1,65 @@
+{
+ "slug": "tutoriqa",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Hybrid pricing, Seat subscription, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Unclear discount authority",
+   "description": "Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk or sales operations writes and maintains the matrix",
+   "proof_one_acceptable_answer": [
+    "average-discount-by-band"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "It depends who you ask. Approvals are in chat."
+  },
+  {
+   "title": "Ramp and attrition left out of the plan",
+   "description": "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with finance and recruiting",
+   "proof_one_acceptable_answer": [
+    "capacity-coverage"
+   ],
+   "leads_to": [
+    "Quotas set top-down without a capacity check"
+   ],
+   "note": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one."
+  },
+  {
+   "title": "Side terms agreed outside the deal desk",
+   "description": "Reps agree terms by email, in side letters or by hand on the order form, so finance, billing and revenue recognition never see them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk runs the process",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share"
+   ],
+   "leads_to": [],
+   "note": "Yes, by email. Finance heard of one when the customer stopped paying and quoted it back."
+  },
+  {
+   "title": "Loss reasons nobody can learn from",
+   "description": "Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or product marketing",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "A free text box. Most say Price or Other, and nobody reads them."
+  }
+ ],
+ "healthy_notes": [
+  "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+  "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+  "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked."
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "slug": "agrisolvy",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Field sales, Hybrid pricing, Physical product, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Quotes built outside the CRM",
+   "description": "Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quote, order and invoice don't match"
+   ],
+   "note": "In a spreadsheet on the rep's laptop; most are never linked to a deal."
+  },
+  {
+   "title": "Churn not classified",
+   "description": "Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "customer success leadership",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "We know the total. The reason is blank on most of them."
+  },
+  {
+   "title": "Customers contacted only at renewal",
+   "description": "Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the CS leader sets cadence",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate",
+    "gross-revenue-retention"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nobody calls between onboarding and the renewal notice."
+  }
+ ],
+ "healthy_notes": [
+  "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
+  "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
+  "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+  "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it."
+ ]
+}
