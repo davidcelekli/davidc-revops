@@ -91,8 +91,8 @@ Rank up to three actions by the harm each problem does, then by what other fixes
 can block the decision, name the role that controls it, what it must hand over and by when. Name the
 decision owner and the interim decision if the handoff slips. Collapse these assignments when one
 person has the necessary authority, as in a founder-led team. If ownership is unknown, still name
-one role as the owner now (the wiki page's owner line is a good default) and say who covers it until
-that role is filled. Never leave an owner "to be confirmed", "to be named" or shared between two roles.
+one role as the owner now (the wiki page's owner line is a good default), with no fallback. Never
+leave an owner "to be confirmed", "to be named" or shared between two roles.
 
 Use an outcome metric that would detect the original harm. Specify its numerator, eligible population, measurement cutoff, baseline or first collection step, and review date. Track coverage separately when records are incomplete. A queue-clearing or documentation metric can show progress, while a separate outcome metric proves the fix.
 
@@ -112,20 +112,37 @@ commitments visible in the same action.
 
 ### Writing a plan from interview notes
 
-When the evidence is interview notes rather than data, five rules keep the plan honest:
+When the evidence is interview notes rather than data, follow these rules. Each one closes a gap that
+blind grading of 200 plans found.
 
-1. **Leave working practices alone.** When a note describes a practice that works, say so in one line
-   and build no fix on it. A doubt about it goes under "what I'd check before acting", never under
-   what is going wrong. Raise a problem only when a note shows it.
-2. **One owner per fix.** Every fix, including small ones, has one accountable role (see above).
-3. **No outside figures as facts.** Use a benchmark, survey number or another company's result only
-   when a wiki page gives it with its source, and label it as an outside benchmark with that source.
-   Never use a figure from memory. Company numbers come only from the notes.
-4. **First fix by harm.** Put first the problem doing the most harm, or the one other fixes depend on,
-   and say why in one sentence. The wiki page's severity is a good first reading.
-5. **A measure for every item.** Every fix in the plan has a measure (what is counted, against what
-   baseline or target) and a read date. An item without one is left out of the plan, not listed as
-   housekeeping.
+1. **Read fast.** Search the "Failure modes" part of `references/question-bank.md` for the problems
+   the notes suggest. Each entry gives the severity, owner, proof metric and fixes in one place. Open a
+   full wiki page only when the entry is not enough.
+2. **Sort every note first.** Decide for each note whether it shows a problem or describes a practice
+   that works. A note shows a problem only when it shows harm: something missed, wrong, late,
+   unknown or owned by nobody. A manual step that is owned and done on time is a working practice,
+   and so is a rule that is followed. List the working practices in one line each under "What is
+   working", and add nothing about them anywhere else: no doubts, no checks and no fixes.
+3. **One problem for each note that shows one.** Name each problem on its own, in plain words, even
+   when two problems share a fix. Do not fold two problems into one, and do not add a problem that no
+   note shows.
+4. **First fix by severity.** Put first the problem with the highest severity in its question-bank
+   entry. Break a tie by what other fixes depend on. Never rank by cost or speed; a quick win can run
+   alongside the first fix.
+5. **One owner, stated plainly.** Every fix has exactly one named role as its owner, and that role
+   has the authority to make the change. Add no co-owner, "with" clause or sign-off, and write no
+   "to be confirmed", "if the role exists", "I cover until", "leadership", "the team" or two roles
+   joined by "or". When the notes don't name the owner, use the entry's owner.
+6. **A measure and a date for every fix.** Say what is counted, give a numeric target now (not "set
+   after the baseline"), and give the calendar date it is read. A fix without one is left out.
+7. **No outside figures, sources or estimates.** Quote no survey, benchmark, vendor, other company,
+   public example or "the wiki", and make no estimate or prediction ("about 6 days", "I expect").
+   Numbers come only from the notes, and targets are stated as targets. The wiki shapes the plan, but
+   the plan does not cite it.
+8. **Show what each finding rests on.** For each problem, name the note it comes from and what you
+   would check before acting. Mark anything the notes don't show as an assumption.
+9. **Fit the profile.** Advice must fit the company's size, sales motion, pricing model and offering.
+   For example, do not give a self-serve small-business product an enterprise deal process.
 
 ## Use a worked case
 
