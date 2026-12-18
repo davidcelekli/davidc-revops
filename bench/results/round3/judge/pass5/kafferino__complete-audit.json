@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings #1-#5 (scores all 6), answers, owners and proofs match report.json; 257/19/238 and 4 high/6 medium recompute, and the open-question table sums to 238.",
+   "quote": "- 257 questions planned for this profile, 19 answered, 238 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts of money, currency signs or codes appear; the report offers order value or units sold as the unit to settle.",
+   "quote": "the first step has to settle which unit the figures use (for example order value or units sold)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scores follow the stated weights, stage means recompute (marketing 1 and SDR 1 = 1.0; support 0 = 0.0), and the multi-stage count is explained.",
+   "quote": "| 1. Marketing and demand | 2 | 1.0 | 1 | 2 | ICP, segmentation and territories, Lead lifecycle |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders found; 'no source states the two-field rule' is an evidence caveat for the reader.",
+   "quote": "*(unsourced in the wiki: treat as a hypothesis)*"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Two clashes exist (#6 against two mismatches in 140 won deals; Sales level 1 against four or more contacts per deal) and both are declared as unresolved with a count to settle them. No undeclared contradiction found.",
+   "quote": "the answer was \"Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.\""
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (no call between onboarding and renewal notice), #2 (set-up by hand from an email) and #3 (five meetings a week, nothing written down) cite a question and answer. The #6 conflict quotes both sides and names the count of matching deals that resolves it.",
+   "quote": "To settle it, count the share where amount, products and dates match the signed paper, among deals won in the last 30 days."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Three medium fixes start before four high ones, but the report says so, gives the reason, and first sizes value and deadlines, high ones first, with a swap rule. No dated urgent risk is documented among the waiting findings.",
+   "quote": "Why #3, #5, #7 start before #1, #2, #4, #6 (high): #1, #2, #4, #6 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#3 goes to the RevOps leader, #5 to the CRO who can decide sales and CS lanes, #7 to the finance leader; each has a first deliverable due day 30, and sizing and baseline are owned and due day 7.",
+   "quote": "Answers for it: the CRO (the wiki's split: the CRO or CEO decides; RevOps writes the rule into routing and opportunity types). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#3, #5 and #7 each have a population, a day 7 baseline and a day 60 check that tests the mechanism: meetings with closed actions, customers with named owners, overdue invoices with a person and a next step.",
+   "quote": "Proof: the share with a named person and a next step dated this week, measured on invoices more than 30 days overdue, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 257 answered and one answer per finding, surfaces two conflicts with their next check, and says unanswered topics are not healthy.",
+   "quote": "19 of 257 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Uses order value or units, partner versus direct splits and day windows, and rewords fixes for goods (item codes, delivery address, falling order volume). Renewal and retention terms fit, because the buyer's own answers speak of a renewal notice and of who owns renewals; #2's scope mismatch is flagged. The CSM ratio and payment-delay figures state source and date.",
+   "quote": "- Fix: Capture what the warehouse or partner needs on the quote, not after close: item codes, quantities, delivery address and date, and who ships."
+  }
+ ]
+}

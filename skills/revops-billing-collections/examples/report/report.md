@@ -22,7 +22,7 @@ Inputs: contracts (contracts.csv, 30 rows); invoices (invoices.csv, 162 rows); p
 | F12 | Possible double billing | Kestrel (C-3011) | self-serve invoices INV-6125 INV-6126 INV-6127 cover 2026-08 2026-09 2026-10, inside the contract |  |
 | F13 | Won, not invoiced | D-502 (Ivydale) | closed 2026-09-20, billing start 2026-10-01, first invoice none |  |
 | F14 | Late first invoice | D-501 (Harrowgate) | closed 2026-06-10, billing start 2026-06-15, first invoice 2026-07-30 (45 days) |  |
-| F15 | Reconciliation gap | 2026-08 (USD) | billings $109,300.00 vs revenue + change in deferred $124,300.00 | -$15,000 |
+| F15 | Reconciliation gap | 2026-08 (USD) | billings $109,300.00 vs revenue + change in deferred - change in unbilled receivables $124,300.00 | -$15,000 |
 | F16 | Usage terms missing | U-2006 (Gorsedale) | missing: overage_rate, commitment_period (read as the whole term), rollover |  |
 | F17 | Long payment terms | C-3014 (Oakridge) | net 60 on 1 invoice(s) |  |
 | F18 | DSO above median | USD | countback DSO 63.3 days at 2026-11-30 (simple 64.7); AR $126,500.00; average terms 27.5 days | $126,500 |

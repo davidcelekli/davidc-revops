@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 recompute to 9, 9, 6, 6, 6 (#5 is medium/S), and answers, question ids and fixes match report.json. 19 + 261 = 280, and the open-question table sums to 261.",
+   "quote": "280 questions planned for this profile, 19 answered, 261 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount, currency sign or code appears in the data or report; the report asks for the revenue unit to be agreed first.",
+   "quote": "which unit the figures use (for example usage revenue or committed spend)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The sales mean of 0.2 is levels 0, 0, 0 and 1 (0.25) cut to one decimal; finding counts 1, 4, 2, 2, 1, 3 match the JSON. No heading claims a different calculation.",
+   "quote": "| 2. Sales and deal execution | 4 | 0.2 | 0 | 4 | Pipeline: stages, hygiene, coverage and win/loss, Revenue forecasting |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instruction, SKILL.md note or placeholder text. The statement that the wiki names no owner for #9 explains a choice to the reader.",
+   "quote": "Owner: the wiki names none for this fix, so the role that owns the area answers: the enablement manager"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "(1) Finding 2 says Renewal opportunity lead time needs 'a renewal record for every contract (this fix)' and is readable from day 30, but its steps create records only when a new deal or add-on closes, leaving contracts already signed without one. (2) The report counts 8 of 10 findings with more than one role named for the fix or its area; its owner lists do so for all 10 (#3 lists two, #7 lists three).",
+   "quote": "Renewal opportunity lead time (needs a renewal record for every contract, #2, 2026-12-29 (day 30))"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 connect mechanisms to coded answers (CWH-Q10, REN-Q05, ICP-Q01). No clash touches them; the one on the Sales level is named with a 50-deal sample to settle it.",
+   "quote": "We know them when we see them; none of it is a field."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "The first step sizes value, customers and next deadline and moves earlier deadlines up. Placing #7 first is explained, and it has a real dependency: #4 and #5 are judged on a win rate that #7 must define.",
+   "quote": "Why #7 starts before #3, #4, #6, #10 (high): #3, #4, #6, #10 take longer (effort M or L)."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 has the head of customer success, #2 and #7 the RevOps leader, each with a deliverable and day-30 date; a named person for every role is due on day 7, which covers roles a small firm may combine.",
+   "quote": "For every action name one person in that role and the first deliverable; the plan gives the date it is due."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "First-phase proofs have populations, a day-7 baseline and a day-60 check that fit the mechanism: handoff contents, renewal record with owner and end date, and reports using the single win-rate definition.",
+   "quote": "Proof: the share that use the one written definition, measured on reports and dashboards that show a win rate, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 280 answered and that all 10 findings rest on one answer, asks for a second source, flags #4 as scoped to other companies, and says unanswered areas are not healthy by default.",
+   "quote": "19 of 280 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "fail",
+   "reason": "The profile is a product-led, usage-based API company selling to small businesses, but after that line product-led growth, signups and self-serve never appear. The ICP proof covers only accounts with an open deal, so self-serve customers go uncounted, and the first-value example is a share of licences in use, not API usage. The report neither adapts the plan to the motion nor says it has not.",
+   "quote": "Define first value per product as a recorded event, for example a share of licences in use, as one company does at 10%."
+  }
+ ]
+}

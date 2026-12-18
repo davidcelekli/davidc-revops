@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Capacity 595,691/764,000 = 78%, gap 168,309, quota sum 670,800 (-12.2%), accelerator, clawback and renewal figures match the summary JSON.",
+   "quote": "\"capacity_net\": 595691.02,"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts are in £ and the plan is GBP.",
+   "quote": "Currency GBP. Read-only: nothing was changed and no plan was sent."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Labels follow their formulas: 764,000/56,971 = 13.4 deals, /25% = 54 opportunities; 168,309/25,487 rounds up to 7 hires; utilisation 1,170,162/551,839 = 2.12.",
+   "quote": "| Deals needed | 13 | target / average deal size £56,971 (mean of 20 new deals last year) |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Notes on quota types and prior quota are for the plan owner; no agent directions or placeholders.",
+   "quote": "If the plan pays on these, add them to the quota types and use quotas that include them."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Segments sum to the total (0 + 260,195 + 335,496) and the report itself flags the £0 Enterprise capacity as something to check. Capacity below last year's bookings follows from using medians, not from conflicting figures.",
+   "quote": "AE Enterprise shows no capacity although 3 people are in seat: productivity is 0 (median of 3 ramped AEs in Enterprise)."
+  }
+ ]
+}

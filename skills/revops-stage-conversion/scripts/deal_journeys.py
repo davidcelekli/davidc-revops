@@ -1998,11 +1998,11 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
               "repeats counted once. Share = share of moves out of the 'from' stage. Full matrix: `transitions.csv`.", "",
               "| From | To | Kind | Moves | Share |", "|---|---|---|---|---|"]
         for r in [r for r in trans["matrix"] if r["kind"] != "start"][:25]:
-            L.append(f"| {r['from_stage']} | {r['to_stage']} | {r['kind']} | {r['count']} | {pct(r['share'])} |")
+            L.append(f"| {r['from_stage']} | {r['to_stage']} | {r['kind']} | {r['count']} | {pct(r['count'] / r['from_total'])} |")
         L += ["", "**Where deals die** (the last stage before a loss):", "",
               "| Stage | Lost here | Share of losses | Died there, of closed deals that entered it |", "|---|---|---|---|"]
         for r in trans["deaths"]:
-            L.append(f"| {r['stage']} | {r['lost_here']} | {pct(r['share_of_lost'])} | "
+            L.append(f"| {r['stage']} | {r['lost_here']} | {pct(r['lost_here'] / trans['lost_total']) if trans['lost_total'] else '-'} | "
                      f"{rate_txt(r['lost_here'], r['entered'], small)} |")
         L += ["", "**Loops** (dropped back a stage and returned): " +
               ("; ".join(f"{r['pattern']}: {r['deals']} deals ({r['won']} won, {r['lost']} lost, {r['open']} open)"
@@ -2164,7 +2164,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     tls = S.get("timelines")
     if tls:
         lanes = ", ".join(f"{n:,} {k.lower()}" for k, n in tls["by_lane"].items())
-        reach = ", ".join(f"{n} {tl.LABEL[k].lower()}" for k, n in tls["accounts_reaching"].items())
+        reach = ", ".join(f"{n} {tl.REACHED[k]}" for k, n in tls["accounts_reaching"].items())
         L += ["", "## Account timelines", "", "Scope: " + S["scopes"]["timelines"], "",
               f"Every touchpoint, product-usage week and deal update on one time axis per account: {tls['touchpoints']:,} "
               f"touchpoints across {tls['accounts']:,} accounts ({lanes}). Accounts reaching each milestone: {reach}. "

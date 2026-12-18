@@ -3793,8 +3793,7 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
           f"{sc['overall']['records'] - sc['overall']['clean']} |",
           f"| **Pipeline-weighted: open pipeline on clean deals** | "
           f"**{share_pct(sc['pipeline_weighted']['clean_open_pipeline'], sc['pipeline_weighted']['open_pipeline'])}** | "
-          f"{money(sc['pipeline_weighted']['open_pipeline'])} open | "
-          f"{money(sc['pipeline_weighted']['open_pipeline'] - sc['pipeline_weighted']['clean_open_pipeline'])} |"]
+          "see below | see below |"]
     for d in DIMENSIONS:
         x = sc["dimensions"][d]
         sh = share_pct(x["records"] - x["failing"], x["records"]) if x.get("records") else pc(x["score"])
@@ -3806,7 +3805,10 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         L.append(f"| {d.capitalize()} | {share_pct(x['passed'], x['records']) if x else 'not assessed'} | {x['records'] if x else '-'} | "
                  f"{'-' if x else why} |")
     L += ["", "The pipeline-weighted score counts open deals only. Deals with no amount carry no weight, so they "
-          "show up in the overall score and the zero-amount check instead. " + currency_note(CURRENCY)]
+          "show up in the overall score and the zero-amount check instead. "
+          f"Of {money(sc['pipeline_weighted']['open_pipeline'])} open pipeline, "
+          f"{money(sc['pipeline_weighted']['open_pipeline'] - sc['pipeline_weighted']['clean_open_pipeline'])} is on deals with at least one "
+          "issue. " + currency_note(CURRENCY)]
     L += ["", "## Change since last run", ""]
     if not change:
         L.append("First run: no earlier audit was given to compare with, so there is nothing to compare.")

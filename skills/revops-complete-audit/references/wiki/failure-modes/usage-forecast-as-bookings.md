@@ -50,7 +50,7 @@ Ask FCS-Q07. Split last year's revenue into committed, expected consumption from
 - Base the consumption forecast on observed customer behaviour and revise it each quarter, as Snowflake says it does.[^snowcall]
 - State the run-rate window and keep it fixed: MongoDB annualises 90 days of usage for direct customers and 30 days for self-serve; Confluent annualises the last three months.[^mdb10q][^cflt]
 - Use pipeline coverage only for new committed business.[^revengine]
-- Owner: finance with RevOps and customer success. Where revenue isn't locked at signature, RevOps reporting into finance is relatively common.[^iconiqorg]
+- Owner: finance with RevOps and customer success. Where revenue isn't locked at signature, some companies have RevOps report into finance: more often than elsewhere, but not most of them (a 2026 survey of 150+ B2B software leaders, run by an investor in its own network).[^iconiqorg]
 - Common snag: there is no settled method yet; expect to iterate.[^a16zpod]
 
 ## How to verify the fix

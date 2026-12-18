@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The leading figures match the CSVs and summary: AUD 1,999,877 won to date, commit 2,101,327 and 63 wins of 131.",
+   "quote": "FY2027-Q2,closed won to date,1999877.05"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All pipeline and forecast amounts are in AUD.",
+   "quote": "| AUD 3,937,686 | AUD 1,026,470 | AUD 161,014 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The waterfall foots from 3,937,686 to 1,121,105, and slippage is defined as 30+ days, into a later month or out of the quarter.",
+   "quote": "12 open deals pushed 30+ days, into a later month or out of the quarter (10 out of the quarter)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Review questions are addressed to deal owners, not to an agent; no placeholders.",
+   "quote": "Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The 12 pushed and 10 out-of-quarter deals are reconciled in one line, and the simulation is stated to be outside the point estimate.",
+   "quote": "It is not part of the point estimate."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The report flags outright that the AUD 1,518,978 rep call is below the AUD 1,999,877 already won.",
+   "quote": "is below what has already closed won this quarter (AUD 1,999,877)"
+  }
+ ]
+}

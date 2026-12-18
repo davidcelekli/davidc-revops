@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Checked severity, effort, score, answers, fix text, owners and windows of #1-#5 against report.json: all match (#1 high/S/9; #2, #3, #5 high/M/6; #4 medium/S/6). The counts 253 planned, 19 answered and 234 open also tie, and the topic table adds up to 234.",
+   "quote": "253 questions planned for this profile, 19 answered, 234 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No currency sign appears. The only amounts are other companies' contract floors, written with the USD code and marked as not Haulbrix's own; the interview's 'two thousand a year' carries no currency and is left that way.",
+   "quote": "These amounts are those companies' own, not a target: set yours in your own currency."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means recompute (deal desk 0, CPQ 1, procurement 1 = 0.7), the Findings column warns that it double-counts, and each first-proof heading names a share with its population.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read the whole file and searched it for agent instructions, SKILL.md notes and placeholders: none. The wiki page paths are citations, and the 'adapted from the wiki's step' tags are notes to the reader.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary table, findings and plan agree on rank, owner, window and dates for all ten. The one clash (billing level 1 against a named Monday collections review) is flagged with a count to settle it. Metrics that need the missing cutoff or support tiers are kept out of the week-one baseline.",
+   "quote": "No agreed figure yet: CRM update cutoff compliance (needs a weekly cutoff for updates, #1, 2026-12-29 (day 30))"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 no CRM cutoff, #2 support retyping the contract, and #3 nobody comparing deal with paper each rest on a quoted answer with its question number. The billing clash names the count that would settle it.",
+   "quote": "There is no cutoff. Half the pipeline is updated during the call."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Says the order is severity and effort, not cost; explains why #4 (medium) precedes #2, #3 and #5 (high); and starts with a day-7 step that sizes value, customers touched and deadlines, with a rule to move findings up. The waiting answers give no dated deadline.",
+   "quote": "Why #4 starts before #2, #3, #5 (high): #2, #3, #5 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing, baseline and #1 have the RevOps leader, #4 the head of sales, each with a first step and a date. #4 depends on RevOps for the field lock, and that split is stated.",
+   "quote": "Answers for it: the head of sales (the wiki's split: sales leadership with the Deal desk; RevOps sets the field rules). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1 counts recently updated deals without past close dates; #4 counts discounts offered before negotiation. Both have a population, a day-7 baseline and a day-60 check, and both test the stated mechanism. The sizing and baseline steps are collection steps.",
+   "quote": "Proof: the share where a discount was offered before the negotiation stage, measured on open deals at proposal stage or later, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 253 answered and that all ten findings rest on one answer, asks for a second person or records before spending, flags that #2 may not apply, and says open questions are not evidence of health.",
+   "quote": "234 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Counts days because the fiscal year is unknown, offers order value or units sold as the unit, and rewrites #2 for stock, delivery address and shipping. Outside floors in #8 are attributed and marked as no target. Some subscription wording remains (#5 auto-renewal fields, #10 pay-as-you-go tiers) but does not misstate the business.",
+   "quote": "Capture what the warehouse or partner needs on the quote, not after close: item codes, quantities, delivery address and date, and who ships."
+  }
+ ]
+}

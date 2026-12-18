@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "F01 to F05 carry the same open amounts, days past due, owners and chase dates as findings.csv and the ageing file.",
+   "quote": "DKK 258,716.89 open, 60 days past due (due 2026-10-01); owner: Noor Jeigeth; last chase: 2026-10-27"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "DKK and SEK codes come before the figure and the euro sign is used only for EUR contracts, which the data holds.",
+   "quote": "€82,029.09 open, 60 days past due (due 2026-10-01); owner: Noor Jeigeth; last chase: 2026-09-28"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Ageing buckets, unbilled-usage rates and burn ratios recompute under their own headings; 122.9% used over 83.3% elapsed gives the stated 1.48.",
+   "quote": "DKK 330,747.20 of DKK 269,100.00 used (122.9%) with 83.3% of the period 2026-01-01 to 2026-12-31 gone by 2026-10-31; burn ratio 1.48"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read end to end: source tags and file names are for the reader, with no agent instruction or unfilled placeholder.",
+   "quote": "Read-only: nothing was sent, chased or changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The contract flag counts add to the 98 contracts in the input line, and the finding rows agree with the section tables.",
+   "quote": "Inputs: contracts (contracts.csv, 98 rows)"
+  }
+ ]
+}

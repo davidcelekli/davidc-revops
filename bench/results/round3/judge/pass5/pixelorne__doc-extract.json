@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The extracted fields, including the first five, match fields.json and the text in reading_order.md.",
+   "quote": "| net_price | USD 1,291.29 | 1 | Net Price: $1,291.29 | exact-label | `net_price.label_value` |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The document's $ amounts are shown with the USD code; no other currency appears.",
+   "quote": "USD 1,291.29"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Columns give the value, page, source line and match method, and the rows hold exactly those.",
+   "quote": "Net Price: $1,291.29 | exact-label"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Only extraction results and review notes for the reader; no agent instruction or unfilled text.",
+   "quote": "| net_price | USD 1,291.29 | 1 |"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The price, discount and notice values agree with each other: the 10.3% discount fits list and net, and the notice deadline fits the renewal date.",
+   "quote": "USD 1,291.29 | 1 | Net Price: $1,291.29"
+  }
+ ]
+}

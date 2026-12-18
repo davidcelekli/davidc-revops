@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Books, CVs, the 21 moves and before/after positions match balance_scorecard.csv, moves.csv and before_after.csv; capacity 3,336,801 and gap 2,336,199 match the JSON.",
+   "quote": "Bryn Zoufaend,Enterprise,20,15,20,15,11356000,9577000,-1779000,308970,308970,+36%,+15%"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Company money is in £. The one USD figure is an outside benchmark, given by ISO code and marked as not converted.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Max/min, CV and band counts follow the potentials (Enterprise 11.356M/5.084M = 2.23), and capacity is quota x attainment x ramp as stated.",
+   "quote": "| Enterprise (indicative only) | 3 | £8,357,000 | 0.307 | 2.23 | 2 | rebalance | 0.135, 1 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Notes on columns and source tags are for the reader; no agent directions or placeholders.",
+   "quote": "Without activity or call-time data this can't measure workload the way Zoltners and Lorimer do."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Moves 5+4+12 = 21 agree with the groups; hire counts are called \"not a plan\" in both the capacity section and the recommendations.",
+   "quote": "so 1 of 3 reps are still outside the band after these moves"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The capacity section opens by saying quotas cover only 0.67x of target, and says 42 hires for a team of 15 is not a plan.",
+   "quote": "**Quota check: quotas cover only 0.67x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

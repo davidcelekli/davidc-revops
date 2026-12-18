@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Peer means, spread, outside-band counts and moves match balance_scorecard.csv, before_after.csv and moves.csv.",
+   "quote": "| SMB (indicative only) | 6 | DKK 36,391,500 | 0.568 | 7.63 | 5 | rebalance | 0.439, 5 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Company money is DKK with the code first; the one USD quota is marked as a US figure, not converted.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coefficient of variation, max over min and deviation from the peer mean recompute for each group.",
+   "quote": "| Enterprise (indicative only) | 2 | DKK 267,121,000 | 0.322 | 1.95 | 2 | rebalance | 0.209, 2 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Items marked as decisions are addressed to the sales leader; no agent note or placeholder.",
+   "quote": "Items marked **(decision for you)** need your call before anything changes."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The 21 moves split 1, 5 and 15 in text and recommendations, and the 20 off-segment companies split 18 and 2.",
+   "quote": "Balance moves: **21** companies (6.3% of companies, 3.7% of potential)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Capacity opens by saying quotas cover 0.47x of target and must be fixed first; the 58-hire figure is marked as not a plan.",
+   "quote": "**Quota check: quotas cover only 0.47x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

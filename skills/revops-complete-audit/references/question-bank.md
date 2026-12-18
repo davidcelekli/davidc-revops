@@ -88,7 +88,7 @@ Maturity rubric:
 
 | Level | What an auditor can observe |
 |---|---|
-| 0 None | no SDR function; founders or AEs prospect ad hoc, which is the norm for companies under $1M ARR.[gu: survey] |
+| 0 None | no SDR function; founders or AEs prospect ad hoc.[gu: survey] |
 | 1 Activity-driven | SDRs exist and are measured on calls and emails sent; meetings are handed over with no written criteria.[unsourced] |
 | 2 Defined | written qualification criteria, tiered response targets, AE acceptance with a deadline, and territory alignment.[gitsla: company][gitsdr: company][bridge: survey] |
 | 3 Pipeline-based | quota and pay count converted meetings or pipeline; conversion at each step is reported; ramp and attrition are in the capacity plan.[bridge: survey][gitsdr: company][operator: operator] |
@@ -1400,7 +1400,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Forecast three streams: committed minimums; expected consumption from customers with enough history (for example six months); and variable consumption from new customers and overages, as a range.[revengine: practitioner]
 - Fix: Base the consumption forecast on observed customer behaviour and revise it each quarter, as Snowflake says it does.[snowcall: filing]
 - Fix: State the run-rate window and keep it fixed: MongoDB annualises 90 days of usage for direct customers and 30 days for self-serve; Confluent annualises the last three months.[mdb10q: filing][cflt: filing]
-- Owner: finance with RevOps and customer success. Where revenue isn't locked at signature, RevOps reporting into finance is relatively common.[iconiqorg: survey]
+- Owner: finance with RevOps and customer success. Where revenue isn't locked at signature, some companies have RevOps report into finance: more often than elsewhere, but not most of them (a 2026 survey of 150+ B2B software leaders, run by an investor in its own network). (The figure comes from: ICONIQ Venture & Growth survey of 150+ B2B software GTM leaders on org structure and AI.) [iconiqorg: survey]
 - Area owners: Customer success operations, Deal desk, RevOps leader, Sales operations
 - Cases: `cases/operator-usage-credits-and-early-renewal.md`, `cases/public-mongodb-usage-comp.md`, `cases/public-snowflake-consumption-model.md`
 

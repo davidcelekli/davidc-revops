@@ -148,13 +148,15 @@ Not compared: not assessed: conflicting values for uplift cap (1); not found: pl
 
 ARR at stake by bucket (annual value of open contracts and of those past their renewal date with no renewal recorded; each currency on its own):
 
-| Bucket | Currency | Contracts | Annual value | Cap allows | Planned (contracts) |
+| Bucket | Currency | Contracts | Annual value | Cap allows (contracts) | Planned (contracts) |
 |---|---|---|---|---|---|
-| T-30 | EUR | 1 | 41,000 | 1,640 | 42,640 (1) |
-| T-30 | USD | 1 | 36,000 | 1,800 | 37,800 (1) |
-| T-60 | USD | 5 | 229,000 | 900 | 30,900 (1) |
-| T-90 | USD | 8 | 517,000 | 8,680 | 163,000 (2) |
-| Later | USD | 32 | 1,472,000 | 20,415 | 392,160 (7) |
+| T-30 | EUR | 1 | 41,000 | 1,640 (1) | 42,640 (1) |
+| T-30 | USD | 1 | 36,000 | 1,800 (1) | 37,800 (1) |
+| T-60 | USD | 5 | 229,000 | 900 (1) | 30,900 (1) |
+| T-90 | USD | 8 | 517,000 | 8,680 (3) | 163,000 (2) |
+| Later | USD | 32 | 1,472,000 | 20,415 (10) | 392,160 (7) |
+
+Cap allows is the most the price may rise, added up over the contracts with a usable cap (their number is in brackets). The other contracts have no cap on file or one that can't be used: that is not a cap of 0.
 
 1 contract in the renewal calendar is not in this table (no renewal date or no readable annual value).
 

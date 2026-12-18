@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The listed findings match the outputs: Vantleigh is on 6 closed deals with no battlecard, four battlecards need attention, and 48 of 52 losses have a single reason.",
+   "quote": "Vantleigh is on 7 deals since FY2026-Q4 (6 closed, 1 open) and has no battlecard."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Accounts mix AUD and NZD, so the report gives rates by count and prints no amounts; no other currency sign appears.",
+   "quote": "- Several currencies (AUD, NZD): win rates by value and amounts are not assessed (never added across currencies)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Broad and narrow rates follow their definitions: 18 of 70 is 26% and 18 of 64 is 28%.",
+   "quote": "- Broad (counting 6 no-decisions): 26% (n=70)."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Missing inputs are explained to the reader under Not assessed; no agent instructions or unfilled placeholders.",
+   "quote": "needs a content library file (the live pages) and a content opens file"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Won 18, lost 46 and no decision 6 make the 70 used throughout; the 7 no-decision reasons against 6 no-decisions is explained in the data notes.",
+   "quote": "- 1 losses carry a no-decision reason without the words \"no decision\" (e.g. status quo)"
+  }
+ ]
+}

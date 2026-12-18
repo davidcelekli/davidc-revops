@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The leading balance figures match the scorecard: recomputed Enterprise CV 0.346 and max/min 2.95, Mid-market 0.341 and 4.74, with Bram Bendzouss at +68%.",
+   "quote": "Bram Bendzouss,Enterprise,30,17,30,17,31713000,21845000,-9868000,505728,505728,+68%,+16%"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Company amounts are AUD; the single USD 875K is an outside median quota, labelled a US figure and not converted.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Potential vs peer mean, CV after moves (0.089 and 0.184) and quota vs target (6,928,900 of 11,861,000 = 0.58x) all follow their labels.",
+   "quote": "Quota assigned vs target: 0.58x"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The text explains method and decisions to a sales leader; no agent instructions or placeholder text.",
+   "quote": "Items marked **(decision for you)** need your call before anything changes."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Moves of 13 and 24 add to the 37 stated and match moves.csv, and the reps still outside the band (1 and 3) match before_after.csv.",
+   "quote": "Balance moves: **37** companies (8.7% of companies, 6.0% of potential)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The capacity section opens by saying quotas cover only 0.58x of target and to fix them before hiring; 19 hires for a team of 14 is called the size of the gap, not a plan.",
+   "quote": "quotas cover only 0.58x of target: set or raise quotas before hiring."
+  }
+ ]
+}

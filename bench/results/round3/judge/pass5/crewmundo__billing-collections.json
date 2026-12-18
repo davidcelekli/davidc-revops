@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "F01-F05 (Rouskworks £29,670, Handford £22,604, Trifield £37,870, Courntru £72,952, Brelline £7,613) match findings.csv.",
+   "quote": "F01,Not chased,INV0000614 (Rouskworks),GBP,29670.0"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money carries £ and the rows are GBP; no other sign appears.",
+   "quote": "2026-10-31,GBP,490112.09,187287.93,1311602.42,81.1,34.4,52.6,49,34.0,ok"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Commitment, burn ratio and DSO columns follow their stated calculation: 27,166.31/22,100 = 122.9%, over 83.3% elapsed gives 1.48.",
+   "quote": "£27,166.31 of £22,100.00 used (122.9%) with 83.3% of the period 2026-01-01 to 2026-12-31 gone by 2026-10-31; burn ratio 1.48"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Prose addresses a finance reader; no agent directions, SKILL.md notes or placeholders.",
+   "quote": "Read-only: nothing was sent, chased or changed. Not accounting advice"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Finding rows agree with the ageing, usage, schedule and RPO sections; the July gap 467,386.96 - 500,104.05 = -32,717 is right.",
+   "quote": "billings £467,386.96 vs revenue + change in deferred - change in unbilled receivables £500,104.05"
+  }
+ ]
+}

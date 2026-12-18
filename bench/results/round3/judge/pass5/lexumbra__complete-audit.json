@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings 1-5 recompute to 9, 9, 6, 6, 6 from high/S, high/S and three high/M, and answers, question ids and fixes match report.json. 19 + 263 = 282, and the open-question table sums to 263.",
+   "quote": "282 questions planned for this profile, 19 answered, 263 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money amount exists in the data or the report and no currency sign or code appears; quotas and capacity are described in shares and counts.",
+   "quote": "The share no higher than what a fully ramped seller has sold in a past year, among quotas in force"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage rows recompute: one area at level 2 gives 2.0, four at level 1 give 1.0, and finding counts 4, 5, 1, 2, 0, 3 match the JSON. The columns describe those numbers.",
+   "quote": "| 2. Sales and deal execution | 4 | 1.0 | 1 | 5 | Pipeline: stages, hygiene, coverage and win/loss, Revenue forecasting |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read in full: no agent instruction, SKILL.md note or unfilled placeholder. Wiki paths serve as source citations.",
+   "quote": "A code such as SAL-Q01 is the number of an interview question."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The report says that for 8 of 10 findings the wiki names more than one role, for the fix or for its area. Its own owner lists do so for all 10: #3 lists RevOps leader and Sales operations, and #7 lists CRM administrator, RevOps analyst and Sales operations. The count that tells the reader how many owners are unsettled is therefore wrong.",
+   "quote": "for 8 of 10 it names more than one role, for the fix or for its area, so the plan picks one to answer"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "Findings 1-3 each rest on a quoted answer with a visible mechanism; #2 shows hiring at last year's number plus two with leavers left out. The report says its checks found no clash on these and names the one on #6 with a settling count.",
+   "quote": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is unknown, so the first step sizes every finding with its value, customers touched and next deadline, and moves up any with an earlier deadline. The wait for six high findings is explained, and #4 is placed after #2 on a real dependency.",
+   "quote": "Then move up any finding whose deadline comes before its place in this plan."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 goes to the head of customer success, #2 and #7 to the RevOps leader, each with a deliverable and day-30 date. Finance and recruiting are named as contributors to #2, with one accountable role.",
+   "quote": "Answers for it: the RevOps leader (the wiki's split: RevOps with finance and recruiting). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "First-phase proofs match their mechanisms: handoff contents, capacity-plan positions with ramp and leaver rate, and reports using the one definition, each with a population, a day-7 baseline and a day-60 check.",
+   "quote": "Proof: the share entered with a start date, a ramp-up period and an expected leaver rate, measured on positions in the capacity plan, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 282 answered and that all 10 findings rest on one answer, limits spending until checked, and marks figures without an agreed definition as estimates.",
+   "quote": "Ask a second person, or check the records, before spending money on one of those."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Uses day windows because the fiscal year is unknown, asks for fees billed or signed work, and adapts the onboarding and online-enquiry fixes to services. Outside response times are given as published examples with their source type, not as targets.",
+   "quote": "*(adapted from the wiki's step, in words for a firm that sells services)*"
+  }
+ ]
+}

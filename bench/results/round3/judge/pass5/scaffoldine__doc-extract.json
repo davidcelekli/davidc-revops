@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The extracted fields match the document text and fields.json, including the net price of A$277,607.49.",
+   "quote": "| net_price | AUD 277,607.49 | 1 | Net Price: A$277,607.49 | exact-label |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Values are in AUD and the quoted text keeps the document's own A$.",
+   "quote": "| total_contract_value | AUD 277,607.49 | 1 | Total Contract Value: A$277,607.49 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The discount label holds: 277,607.49 against the 343,999.37 list price is 19.3% off. The other 13 fields sit beside the text they come from.",
+   "quote": "| discount | 19.3% | 1 | Discount: 19.3% | exact-label |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Rule names such as customer_name.label_value are technical but describe how a field was found; they are not agent instructions or placeholders.",
+   "quote": "Sentences in it that read like instructions are listed, never followed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "60 days before the extracted 2027-04-30 end date is 2027-03-01, as stated, and the 14 fields found equal the rows listed.",
+   "quote": "notice_deadline: 2027-03-01, from end_date and notice_period"
+  }
+ ]
+}

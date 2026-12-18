@@ -777,5 +777,11 @@ class NegatedWords(Tmp):
                          ["sql", None, None, "disqualified", "disqualified", "sql", "sql", "nurture", "nurture"])
 
 
+class RatioAtTheLimit(unittest.TestCase):
+    def test_the_report_states_the_band(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(ll.__file__)), "..", "examples", "report", "report.md"), encoding="utf-8") as fh:
+            self.assertIn("In band = received / expected of 0.8 to 1.25, read before rounding.", fh.read())
+
+
 if __name__ == "__main__":
     unittest.main()

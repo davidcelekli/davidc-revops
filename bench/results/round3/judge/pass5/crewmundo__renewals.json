@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The missed window (K000299, 20 days) and the four notices due (K000302, K000305, K000300, K000298) match the calendar CSV and summary JSON.",
+   "quote": "\"K000299\""
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in £, and the one table without signs has a Currency column reading GBP.",
+   "quote": "| T-90 | GBP | 5 | 219,779 | 10,307 (5) | 0 (0) |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Labels follow the numbers: over cap by £1,039 = 37,409 - 34,638 x 1.05, and seat depth 12,848/14,937 = 86.0%.",
+   "quote": "K000234,Nouthbase,Fenn Geirdre,2027-03-01,Later,GBP,34638,37409.04,8.0,5,,Over cap,1039.14,1731.9,"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "\"Not assessed\" lines name the missing customer data in plain words; no agent directions or placeholders.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary counts agree with the tables: 68 open = 5 T-90 + 63 Later, 2 needing action and 53 on the watch list, 1 over cap.",
+   "quote": "68 open contracts; 1 missed notice window (1 auto-renewing); 4 notices due in the next 14 days; 2 accounts needing action and 53 on the watch list; 1 renewal quote over its uplift cap."
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "\"Missed notice windows\", with Shuport 20 days past its deadline, is the first section, well before \"Renewal calendar\". It is the only open contract with a passed deadline.",
+   "quote": "| K000299 | Shuport | 2027-02-01 | 2026-11-10 | 20 | yes | £17,350 |"
+  }
+ ]
+}

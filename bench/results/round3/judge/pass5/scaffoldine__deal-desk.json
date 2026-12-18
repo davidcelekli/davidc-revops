@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Leading findings match the CSVs, including Fevgrove's 30,425.31 year-1 underbilling; that plus 4,401 is the 34,826 leakage.",
+   "quote": "O000390,Fevgrove,year 1 underbilled,possible leakage,30425.31"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All 315 won deals are in AUD and amounts are shown in AUD; NZD appears only as the stated conversion rate, and the data has NZD.",
+   "quote": "- Currencies of won deals: AUD 315."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The discount bands sum to the 315 won deals, and the approval tiers and effective-discount lines state the rule each count uses.",
+   "quote": "- By band: 0% 67, 0-10% 53, 10-20% 134, 20-30% 49, 30%+ 12."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The text covers approvals, discounts and billing for a sales leader; no agent instructions or placeholders were found.",
+   "quote": "Every exception below is *possible* and needs finance to confirm."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Net-45 is 75 deals in the rule checks, the repeated exceptions and the recommendation. The 42 without timely approval are 28 payment-terms-only plus 14 discount deals, so they do not contradict the 9 under-approved and 5 late.",
+   "quote": "payment terms: net_45 on 75 of 315 (24%, 95% interval 19-29%) won deals."
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, answers and windows of #1-#5 match report.json (#1, #2 high/S/9; #3, #4 high/M/6; #5 medium/S/6). 293 planned, 19 answered, 274 open and 6 high, 4 medium tie.",
+   "quote": "10 failure modes found: 6 high, 4 medium."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Searched the full report: no money amount, sign or code appears, so no foreign currency is introduced; the unit is left open between order value, units sold and usage revenue.",
+   "quote": "the first step has to settle which unit the figures use (for example order value, units sold or usage revenue)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means recompute (billing 1, handoff 2, finance 1 = 1.3; customer success and onboarding both 1 = 1.0). First-proof and outcome headings match their contents.",
+   "quote": "Connective topics have no maturity rubric in the wiki, so they are judged by their findings only and never scored 0."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read through and searched: no agent instructions, SKILL.md notes or placeholders. The pointer in #8 to the lead lifecycle page is a reference for the reader.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The day-7 baseline lists MQL acceptance rate as readable now, while the same bullet says Lead stage conversion rate has no agreed figure because it needs lead stages everyone counts the same way. #1 records two different answers on what a qualified lead is, so the share of MQLs accepted lacks the same definition; the two lists conflict.",
+   "quote": "these metrics: MQL acceptance rate, Close-date push rate, Quota attainment, Non-standard deal share, Stage field completeness, Loss reason quality, Time to first touch, Deal desk turnaround time."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 no lead definitions, #2 a handoff that is an email with the customer's name, #3 one commission rate on everything: each is a mechanism with a quoted answer. The customer success and finance level clashes each name a deciding count.",
+   "quote": "The same rate on everything, automatic renewals included. The best paid rep opened no new account this year."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Explains that #5 (medium) goes before #3, #4, #7, #8 (high) on effort and says this ignores cost. #4 mentions two sold items still not built, but no due date or value; the day-7 step collects those and lets #4 move up. Dependencies for #7 and #8 are stated.",
+   "quote": "Why #5 starts before #3, #4, #7, #8 (high): #3, #4, #7, #8 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 and #5 have the RevOps leader and #2 the head of customer success, each with a first step due day 30. RevOps builds #2's template, the CRM administrator helps on #5, and the milestone #2's outcome needs is owned under #7.",
+   "quote": "Answers for it: the RevOps leader (the wiki's split: RevOps, with the CRM administrator). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1 a sample of 50 leads, #2 deals won in the last 30 days, #5 open deals with every required field: each has a day-7 baseline and day-60 check and tests its mechanism.",
+   "quote": "Proof: the share whose handoff record holds the customer's goals, what was promised and the risks, measured on deals won in the last 30 days, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 293 answered, one answer per finding, the advice to check a second person or the records, and the statement that 274 open questions are not evidence of health.",
+   "quote": "19 of 293 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Counts days, offers order value, units sold or usage revenue, and rewords #3 and #7 for a goods seller (first orders, reorders, first complete delivery). Response-time examples in #8 name their company or vendor and are offered as examples.",
+   "quote": "Credit repeat orders on the increase only, and pay nothing on automatic reorders and price rises already agreed."
+  }
+ ]
+}

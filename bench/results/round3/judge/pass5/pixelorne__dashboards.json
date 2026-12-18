@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The lead findings (0.3x, 50.9x, $10.8k within $9.6k-$11.7k, +30% bias, 54.7% = 75/137) match the CSVs in data/.",
+   "quote": "50.9x of what is left to close"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is in $, the currency of the pipeline run.",
+   "quote": "best case $11.7k"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Labels fit the numbers: 6 of 14 pushed deals is 5 out of their quarter plus 1 inside it, and the coverage definition holds.",
+   "quote": "pushed to a later period: 42.9%"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The visible text has only reader notes and source tags that the page explains; no agent note or placeholder.",
+   "quote": "[pack default] is a starting value this page uses because you gave none"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Cards, chart titles and tables repeat the same values: the coverage caveat, the missing 2027-Q1 target and the waterfall end of $3.0k all agree.",
+   "quote": "Coverage for 2027-Q1: no target for that period."
+  }
+ ]
+}

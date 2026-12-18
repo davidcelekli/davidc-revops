@@ -2559,7 +2559,8 @@
   }
  ],
  "calendar": [
-  "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR or usage revenue)."
+  "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in, so the windows below count days, not fiscal quarters, and the first step has to settle which unit the figures use (for example ARR or usage revenue).",
+  "Customers can sign up and pay without a seller, so wherever a fix counts deals, count self-serve accounts too, apart from them."
  ],
  "plan_30_60_90": [
   {
@@ -2597,10 +2598,6 @@
        "title": "Stage field completeness"
       },
       {
-       "path": "references/wiki/metrics/forecast-category-conversion.md",
-       "title": "Forecast category conversion"
-      },
-      {
        "path": "references/wiki/metrics/time-to-provision.md",
        "title": "Time to provision"
       },
@@ -2615,6 +2612,10 @@
       {
        "path": "references/wiki/metrics/non-standard-deal-share.md",
        "title": "Non-standard deal share"
+      },
+      {
+       "path": "references/wiki/metrics/booking-accuracy.md",
+       "title": "Booking accuracy"
       },
       {
        "path": "references/wiki/metrics/renewal-opportunity-lead-time.md",
@@ -2657,10 +2658,10 @@
        "due": "2027-02-08 (day 60)"
       },
       {
-       "metric": "Booking accuracy",
-       "needs": "a check of each won deal against the signed paper",
-       "rank": 7,
-       "step": 3,
+       "metric": "Forecast category conversion",
+       "needs": "one written rule for commit",
+       "rank": 4,
+       "step": 1,
        "due": "2027-02-08 (day 60)"
       },
       {
@@ -2693,6 +2694,7 @@
      "rank": 1,
      "action": "Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor]",
      "owner": "RevOps and sales managers.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/stale-pipeline.md",
      "done_when": [
       "Close-date push rate"
@@ -2719,6 +2721,7 @@
      "rank": 8,
      "action": "Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor]",
      "owner": "sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/early-discounting.md",
      "done_when": [
       "Opportunity win rate"
@@ -2764,6 +2767,7 @@
      "rank": 2,
      "action": "Redefine each stage by what the buyer has done or confirmed.[kdemo: practitioner]",
      "owner": "RevOps with sales leadership.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/seller-activity-stages.md",
      "done_when": [
       "Opportunity stage conversion"
@@ -2798,6 +2802,7 @@
      "rank": 3,
      "action": "Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor]",
      "owner": "RevOps, with the CRM administrator.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/unenforced-stage-requirements.md",
      "done_when": [
       "Stage field completeness"
@@ -2832,6 +2837,7 @@
      "rank": 4,
      "action": "Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator]",
      "owner": "RevOps with sales leadership.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/forecast-without-category-rules.md",
      "done_when": [
       "Forecast accuracy"
@@ -2866,6 +2872,7 @@
      "rank": 5,
      "action": "Capture what set-up needs on the quote, not after close: product and plan, quantity or committed amount, start date, administrator contact and any special set-up.",
      "owner": "RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/manual-provisioning-after-close.md",
      "done_when": [
       "Time to provision",
@@ -2896,6 +2903,7 @@
      "rank": 6,
      "action": "Write the matrix. Set discount bands per approver, by segment, using the discount approval matrix (references/wiki/templates/discount-approval-matrix.md). A practitioner's order: bright-line rules first, then enforce them in CPQ, with reps deciding nothing outside a small range.[saastrdisc: practitioner] A published example from 2013: reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive.[larkinwp: research] A vendor training example: above 25% to the sales manager, above 50% to a senior vice president, legal in parallel.[sfappr: vendor] One operator ran rep, then sales manager, then sales VP, with different bands for mid-market and enterprise.[operator: operator] These are examples, not benchmarks.",
      "owner": "the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/unclear-discount-authority.md",
      "done_when": [
       "Average discount by band"
@@ -2921,6 +2929,7 @@
      "rank": 7,
      "action": "One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator]",
      "owner": "RevOps for the sync and rules; finance or order management for the check.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/booked-deal-differs-from-contract.md",
      "done_when": [
       "Booking accuracy"
@@ -2931,7 +2940,7 @@
      "measured_on": [
       {
        "metric": "Booking accuracy",
-       "group": "won deals sent for the booking check in the period"
+       "group": "won deals in the period, each checked against the signed paper"
       }
      ],
      "first_proof": {
@@ -2939,15 +2948,6 @@
       "group": "deals won in the last 30 days",
       "should": "rise"
      },
-     "not_yet_measurable": [
-      {
-       "metric": "Booking accuracy",
-       "needs": "a check of each won deal against the signed paper",
-       "rank": 7,
-       "step": 3,
-       "due": "2027-02-08 (day 60)"
-      }
-     ],
      "other_steps": 2,
      "prerequisites": [
       {
@@ -2962,6 +2962,7 @@
      "rank": 10,
      "action": "Use the Customer health score spec (references/wiki/templates/customer-health-score-spec.md).",
      "owner": "CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/health-score-not-validated.md",
      "done_when": [
       "Health score churn lift"
@@ -2996,6 +2997,7 @@
      "rank": 9,
      "action": "Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner]",
      "owner": "RevOps with customer success.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/renewals-worked-late.md",
      "done_when": [
       "Renewal opportunity lead time"
@@ -3028,6 +3030,7 @@
      "rank": 11,
      "action": "Move marketing's primary target from MQLs to pipeline it sourced, with a quality floor: an acceptance rate that, if missed, triggers a scoring review (one template audits scoring when more than 30% of MQLs are rejected for two months).[rework: vendor]",
      "owner": "the head of marketing and the CRO, with RevOps defining the measures.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/marketing-measured-on-lead-volume.md",
      "done_when": [
       "Sourced pipeline share"
@@ -3053,6 +3056,7 @@
      "rank": 12,
      "action": "Write the mandate first. Define RevOps as a capability before designing structure or roles.[forr23: research] Name what RevOps owns, supports and doesn't touch.",
      "owner": "the RevOps leader (references/wiki/roles/revops-leader.md), with the executive they report to.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/revops-as-ticket-queue.md",
      "done_when": [
       "Forecast accuracy",
@@ -3109,6 +3113,7 @@
      "rank": 13,
      "action": "Join product users to CRM accounts. Anthropic converts personal emails to work emails so signups can be matched to a company (vendor case study).[clay: vendor]",
      "owner": "RevOps, with product and data teams.",
+     "owner_from": "page",
      "page": "references/wiki/failure-modes/self-serve-and-sales-split.md",
      "done_when": [
       "PQA conversion to opportunity"
@@ -3139,7 +3144,7 @@
      "other_steps": 2
     },
     {
-     "action": "Re-score maturity with the same rubric, and read each first proof and these metrics against the baseline from the first week, or against their first value where they could only start later",
+     "action": "Re-score maturity with the same rubric, and read the first proof of each fix from the first 60 days and these metrics against the baseline from the first week, or against their first agreed value where they could only start later",
      "metrics": [
       {
        "path": "references/wiki/metrics/close-date-push-rate.md",
@@ -3192,12 +3197,12 @@
       {
        "path": "references/wiki/metrics/metric-definition-coverage.md",
        "title": "Metric definition coverage"
-      },
-      {
-       "path": "references/wiki/metrics/pqa-to-opportunity-rate.md",
-       "title": "PQA conversion to opportunity"
       }
-     ]
+     ],
+     "read_later": [
+      13
+     ],
+     "read_later_on": "2027-04-09 (day 120)"
     }
    ]
   }
@@ -3374,15 +3379,7 @@
      "group": "deals won in the last 30 days",
      "should": "rise"
     },
-    "not_yet_measurable": [
-     {
-      "metric": "Booking accuracy",
-      "needs": "a check of each won deal against the signed paper",
-      "rank": 7,
-      "step": 3,
-      "due": "2027-02-08 (day 60)"
-     }
-    ],
+    "not_yet_measurable": [],
     "figure_heard": false,
     "other_kind_of_company": false
    },

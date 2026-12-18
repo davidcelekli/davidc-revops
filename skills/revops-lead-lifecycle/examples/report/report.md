@@ -66,7 +66,7 @@ Status: assessed. Lead disposition coverage: 99% (208/210) of accepted leads who
 
 ## Lead distribution across reps
 
-Status: assessed. Expected share = weight x available business days x ramp fraction (linear over 3 months), within the team; leads at owned accounts are left out because they follow the account.
+Status: assessed. Expected share = weight x available business days x ramp fraction (linear over 3 months), within the team; leads at owned accounts are left out because they follow the account. In band = received / expected of 0.8 to 1.25, read before rounding.
 
 | Team | Month | Rep | Received | Expected | Ratio | Ramping | Days available | Verdict |
 |---|---|---|---|---|---|---|---|---|

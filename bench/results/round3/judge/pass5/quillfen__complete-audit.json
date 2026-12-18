@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, answers, owners, windows and first proofs of #1-#10 match report.json; 255/19/236 and the 6 high/4 medium split recompute, and the open-question table sums to 236.",
+   "quote": "- 255 questions planned for this profile, 19 answered, 236 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts of money appear and no currency sign or code is present; the report says the revenue unit is not yet known instead of assuming one.",
+   "quote": "the first step has to settle which unit the figures use (for example fees billed or value of signed work)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Score equals severity weight x effort weight on every finding (9, then 6s, then 4s), stage means equal the mean of the scored areas (three zeros = 0.0), and the Findings column explains why it exceeds 10.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Searched for agent instructions, SKILL.md notes and placeholders: none. Wiki and template paths are citations for the reader; the adaptation notes explain a source, not a task for an agent.",
+   "quote": "*(adapted from the wiki's step, in words for a firm that sells services)*"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The note on owners says 9 of 10 findings name more than one role for the fix or its area. All 10 do: the one left out, #8, has Owner 'RevOps' but lists three area owners (CRM administrator, Marketing operations, Sales operations). The count contradicts the findings it describes. The billing clash, by contrast, is declared properly.",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 (forty old-dated deals return each week), #2 (set-up by hand from an email) and #3 (one contact in all six deals) each cite a question id and the answer; the billing conflict has a named settling count.",
+   "quote": "the answer was: \"Nothing changed. The same forty deals with last quarter's dates are on the list again.\""
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is not known, so step one sizes each finding, high ones first, with its next deadline, and tells the reader to reorder. The report says why medium #7 precedes six high findings and gives the dependencies; no dated urgent risk is documented.",
+   "quote": "Why #7 starts before #2, #3, #1, #4, #5, #6 (high): #2, #3, #4, #5, #6 take longer (effort M); #1 waits for the fix of its own cause or for room in the first 30 days."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Sizing and baseline go to the RevOps leader by day 7; #7 goes to the finance leader, who plausibly owns the revenue forecast, with a three-part forecast due day 30 and RevOps supplying data.",
+   "quote": "Answers for it: the finance leader (the wiki's split: finance, with RevOps supplying delivery and pipeline data). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#7, the only fix in days 1-30, has a share, a population (signed revenue counted in next year's forecast), a day 7 baseline and a day 60 check. It tests whether signed work is still read as undated revenue.",
+   "quote": "Proof: the share with an expected date of delivery or use beside it, measured on the signed revenue counted in next year's forecast, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "States 19 of 255 answered and every finding on a single answer, asks for a second source before spending, and does not read unscored areas as healthy.",
+   "quote": "236 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Counts days because the fiscal year is unknown, names fees billed or signed work as the unit, ties revenue to staffed work, and rewords provisioning and forecast fixes for services. Outside discount figures are dated or sourced and marked as examples.",
+   "quote": "Revenue comes from staffed work, so read signed work next to the people available to deliver it."
+  }
+ ]
+}

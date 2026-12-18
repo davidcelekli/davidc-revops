@@ -2272,8 +2272,8 @@ def report_md(R, F, cfg):
           f"the close date (as-of while open)" + (f", channels {', '.join(cfg['influence_channels'])}" if cfg["influence_channels"]
                                                     else ", any touch in the touches file") +
           ". Influenced overlaps with every sourced-by value: never add it to sourced figures.",
-          "- **Models** (first touch, last touch before creation, linear over touches before creation) are shown side "
-          "by side. Each is a credit rule, not a measurement of cause; none sees influence before the first recorded touch.",
+          "- **Models** (first touch, last touch before creation, linear over touches before creation) are " +
+          ("shown side by side" if R["attr"] else "not shown: they need a campaign touches file") + ". Each is a credit rule, not a measurement of cause; none sees influence before the first recorded touch.",
           "- **Locked at creation** is the wiki's reasoning, not a sourced rule; the sourced practice is a required "
           "lead source on import and change control over the automation that sets it (GitLab Handbook).", ""]
     # sourced share
@@ -2402,7 +2402,8 @@ def report_md(R, F, cfg):
                          money(r["blended_cac"], base), r["payback_months"] if r["payback_months"] is not None else "-"]
                         for r in c["channels"]])
             L += ["", "These leave out people and tools, so they are lower than fully loaded CAC; compare channels with "
-                      "each other, never with a benchmark."]
+                      "each other, never with a benchmark. New customers here are first wins that closed in the trailing four quarters. The "
+                      "win rates under Channels compared follow the deals of another period, so the two counts can differ."]
             if c["unmatched_spend_channels"]:
                 L.append(f"Spend channels with no matching opportunity channel: {', '.join(c['unmatched_spend_channels'])}.")
             L.append("")

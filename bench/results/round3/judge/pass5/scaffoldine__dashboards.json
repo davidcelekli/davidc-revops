@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The five headline tiles match kpis.csv: bookings 1,999,877 vs 1,732,225 (115%), coverage 0.65x, win rate 48.1%, forecast 2,329,418 and 10 slipped deals.",
+   "quote": "FY2027-Q2 has closed AUD 2.0m of its AUD 1.7m target (115%) with 66% of the quarter gone."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is in AUD, in titles and column headings; no other sign appears in the visible text.",
+   "quote": "The FY2027-Q2 point estimate of AUD 2.3m sits above the reps"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "1,121,105 / 1,732,225 is the 0.65x shown, and the 1.9x for FY2027-Q3 sits under 'Needed at week 3', not open coverage. '12 of 24 pushed to a later period' does not say it includes moves to a later month; the slipped tile explains it as 10 out of the quarter plus 2 inside it, so it is unclear rather than wrong.",
+   "quote": "Coverage is open pipeline divided by target; won deals are not counted in it."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Visible text is takeaways, tables and sources for a sales leader; nothing is addressed to an agent and no placeholder is left.",
+   "quote": "These parts of the dashboard had no data in the folder, so nothing is drawn for them:"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The pipeline chart says lost deals took out AUD 1.1m, 'more than the AUD 1.0m added'. That counts only the New step (1,026,470). The chart, subtitled 'what added and took away', also adds Pulled in (161,014), so AUD 1,187,484 was added, more than the 1,126,189 lost. The stated comparison is the wrong way round against its own table.",
+   "quote": "Lost deals took out AUD 1.1m, more than the AUD 1.0m added"
+  }
+ ]
+}

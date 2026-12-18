@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The counts (285 planned, 19 answered, 4 high and 6 medium) and the first five findings match report.json.",
+   "quote": "- 285 questions planned for this profile, 19 answered, 266 planned but unanswered."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The audit states no company money at all, so no wrong currency or sign appears.",
+   "quote": "write what it is worth, how many customers or deals it touches"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Findings per stage are explained as overlapping, and mean level 1.8 recomputes from the scored areas.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Finding 2 prints an instruction meant for whoever runs the audit, inside the question the company was supposedly asked: \"Ask PLN-Q01 instead when auditing planning in full.\"",
+   "quote": "(Ask PLN-Q01 instead when auditing planning in full.)"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The settling note says 9 of 10 findings name more than one role \"for the fix or for its area\", but all 10 do: finding 6, the only candidate for the exception, lists three area owners (CRM administrator, Marketing operations, Sales operations).",
+   "quote": "for 9 of 10 it names more than one role, for the fix or for its area"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "The first three fixes (#3, #6, #1) each describe the mechanism and cite the interview answer behind it; the one clash found, on Closed-won handoff, is named.",
+   "quote": "It goes round robin like any other lead, and the account owner hears about it from t"
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Exposure is admitted as unknown, and the first step sizes every finding, high ones first, and reorders by deadline.",
+   "quote": "If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "Each first-phase line has one role, a deliverable and a date: the CRO settles the lanes by day 30 before the RevOps leader changes routing.",
+   "quote": "Answers for it: the CRO (the wiki's split: the CRO or CEO decides; RevOps writes the rule into routing and opportunity types). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "Both first-phase fixes have a share, a population, a day-7 baseline and a day-60 check.",
+   "quote": "measured on leads from customers and owned accounts in the last 30 days, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "It says 19 of 285 questions were answered, that every finding rests on one answer, and to check with a second source.",
+   "quote": "19 of 285 planned questions were answered, and 10 of 10 findings rest on a single answer"
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Fiscal calendar and revenue unit are declared unknown, so the plan counts days and makes settling the unit part of step one; the Atlassian comparison is dated.",
+   "quote": "The company profile doesn't say when the fiscal year starts or the unit revenue is counted in"
+  }
+ ]
+}

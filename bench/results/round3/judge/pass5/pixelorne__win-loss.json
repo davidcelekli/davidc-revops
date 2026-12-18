@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings recompute: Tamberlyn 8 closed + 1 open; 73/98 = 74% against 12/74 = 16%; 49/104 = 47%; 18/71 = 25%; 8 of 12 reasons do not fit the stage.",
+   "quote": "47% of losses in the window have a blank or catch-all reason (33 blank, 16 catch-all such as \"Other\")."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No amounts are shown; the report names BRL, INR and USD and refuses to add them.",
+   "quote": "Several currencies (BRL, INR, USD): win rates by value and amounts are not assessed (never added across currencies)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Broad and narrow rates follow their definitions (74/178 = 42%; 74/172 = 43%), and the report separates the base of each reason share (71 with a reason, 104 in all).",
+   "quote": "The shares in the table below are of all 104 losses."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Metric, threshold and source notes are citations for the reader; no agent instruction or placeholder.",
+   "quote": "The CRM reason is never overwritten: interviews_compare.csv keeps both"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "98 lost + 6 no-decisions = 104 losses, and the 7 no-decision reasons against 6 counted is explained in the data notes.",
+   "quote": "the win rate counts them as ordinary losses, not no-decisions."
+  }
+ ]
+}

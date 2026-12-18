@@ -316,5 +316,14 @@ class Stalls(unittest.TestCase):
         self.assertEqual(p.lookup("Negotiation", "Expansion"), (None, ""))
 
 
+class SharesRoundOnce(unittest.TestCase):
+    def test_22_of_62_is_35_percent_not_36(self):
+        self.assertEqual(m.pct(22 / 62), "35%")                  # 35.48%: rounding 0.355 again gave 36%
+        with open(m.__file__, encoding="utf-8") as fh:
+            src = fh.read()
+        self.assertNotIn("pct(r['share_of_lost'])", src)
+        self.assertNotIn("pct(r['share'])", src)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The missed notices, health score, notice dates and annual values match renewal_calendar.csv and at_risk.csv.",
+   "quote": "| K000158 | Kiltpoint | 2027-01-01 | 2026-11-02 | 28 | no | DKK 685,920 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Contracts show DKK, SEK or the euro sign as recorded, and the at-stake table keeps each currency on its own row.",
+   "quote": "(annual value of open contracts and of those past their renewal date with no renewal recorded; each currency on its own)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "GRR and NRR follow the printed formulas in every quarter I recomputed, and the 11.2% uplift over a 7% cap gives 3,708.",
+   "quote": "| Over cap | Jovworks | K000093 | €88,289 | €98,177 | 11.2% | 7% | - | €3,708 | - | €6,180 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Default tags and definitions explain method to the reader; no agent instruction or placeholder.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The summary matches the tables: 2 missed windows, 14 and 35 accounts, and 56 open plus 1 past plus 132 closed makes 189.",
+   "quote": "2 missed notice windows (1 auto-renewing); 0 notices due in the next 14 days; 14 accounts needing action and 35 on the watch list"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "Kiltpoint and Laegrove, whose notice deadlines passed before a future renewal, open the report ahead of the calendar.",
+   "quote": "Open contracts (not renewed or cancelled) whose notice deadline has passed while the renewal date has not, soonest renewal first."
+  }
+ ]
+}

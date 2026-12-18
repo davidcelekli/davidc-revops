@@ -45,8 +45,8 @@
    "crashes": 0,
    "jobs": 1099,
    "nonzero_exit": 18,
-   "runtime_max_s": 3.556,
-   "runtime_p50_s": 0.586,
+   "runtime_max_s": 2.0,
+   "runtime_p50_s": 0.34,
    "skipped": 0
   },
   "call-notes": {
@@ -54,8 +54,8 @@
    "crashes": 0,
    "jobs": 378,
    "nonzero_exit": 0,
-   "runtime_max_s": 7.494,
-   "runtime_p50_s": 1.159,
+   "runtime_max_s": 3.789,
+   "runtime_p50_s": 0.69,
    "skipped": 0
   },
   "claim-check": {
@@ -63,8 +63,8 @@
    "crashes": 0,
    "jobs": 554,
    "nonzero_exit": 68,
-   "runtime_max_s": 2.936,
-   "runtime_p50_s": 0.548,
+   "runtime_max_s": 1.808,
+   "runtime_p50_s": 0.578,
    "skipped": 0
   },
   "complete-audit": {
@@ -72,8 +72,8 @@
    "crashes": 0,
    "jobs": 415,
    "nonzero_exit": 24,
-   "runtime_max_s": 7.741,
-   "runtime_p50_s": 0.562,
+   "runtime_max_s": 2.785,
+   "runtime_p50_s": 0.344,
    "skipped": 0
   },
   "cpq": {
@@ -81,8 +81,8 @@
    "crashes": 0,
    "jobs": 2598,
    "nonzero_exit": 24,
-   "runtime_max_s": 76.52,
-   "runtime_p50_s": 5.615,
+   "runtime_max_s": 33.399,
+   "runtime_p50_s": 4.072,
    "skipped": 0
   },
   "dashboards": {
@@ -90,8 +90,8 @@
    "crashes": 0,
    "jobs": 1385,
    "nonzero_exit": 26,
-   "runtime_max_s": 6.06,
-   "runtime_p50_s": 0.502,
+   "runtime_max_s": 2.25,
+   "runtime_p50_s": 0.65,
    "skipped": 0
   },
   "data-audit": {
@@ -99,8 +99,8 @@
    "crashes": 0,
    "jobs": 404,
    "nonzero_exit": 0,
-   "runtime_max_s": 9.039,
-   "runtime_p50_s": 1.147,
+   "runtime_max_s": 6.617,
+   "runtime_p50_s": 0.636,
    "skipped": 0
   },
   "deal-desk": {
@@ -108,8 +108,8 @@
    "crashes": 0,
    "jobs": 631,
    "nonzero_exit": 0,
-   "runtime_max_s": 13.777,
-   "runtime_p50_s": 1.117,
+   "runtime_max_s": 10.589,
+   "runtime_p50_s": 0.495,
    "skipped": 0
   },
   "deal-journeys": {
@@ -117,8 +117,8 @@
    "crashes": 0,
    "jobs": 470,
    "nonzero_exit": 0,
-   "runtime_max_s": 23.689,
-   "runtime_p50_s": 1.165,
+   "runtime_max_s": 18.229,
+   "runtime_p50_s": 0.51,
    "skipped": 0
   },
   "doc-extract": {
@@ -126,8 +126,8 @@
    "crashes": 0,
    "jobs": 2490,
    "nonzero_exit": 144,
-   "runtime_max_s": 32.898,
-   "runtime_p50_s": 5.156,
+   "runtime_max_s": 14.982,
+   "runtime_p50_s": 4.152,
    "skipped": 0
   },
   "icp-scoring": {
@@ -135,8 +135,8 @@
    "crashes": 0,
    "jobs": 308,
    "nonzero_exit": 0,
-   "runtime_max_s": 24.351,
-   "runtime_p50_s": 1.056,
+   "runtime_max_s": 18.321,
+   "runtime_p50_s": 0.507,
    "skipped": 0
   },
   "lead-lifecycle": {
@@ -144,8 +144,8 @@
    "crashes": 0,
    "jobs": 700,
    "nonzero_exit": 50,
-   "runtime_max_s": 12.845,
-   "runtime_p50_s": 0.73,
+   "runtime_max_s": 6.054,
+   "runtime_p50_s": 0.359,
    "skipped": 0
   },
   "marketing-performance": {
@@ -153,8 +153,8 @@
    "crashes": 0,
    "jobs": 600,
    "nonzero_exit": 50,
-   "runtime_max_s": 3.481,
-   "runtime_p50_s": 0.736,
+   "runtime_max_s": 1.994,
+   "runtime_p50_s": 0.457,
    "skipped": 0
   },
   "onboarding-support": {
@@ -162,8 +162,8 @@
    "crashes": 0,
    "jobs": 468,
    "nonzero_exit": 0,
-   "runtime_max_s": 2.042,
-   "runtime_p50_s": 0.532,
+   "runtime_max_s": 1.638,
+   "runtime_p50_s": 0.319,
    "skipped": 0
   },
   "pipeline-forecast": {
@@ -171,8 +171,8 @@
    "crashes": 0,
    "jobs": 880,
    "nonzero_exit": 0,
-   "runtime_max_s": 53.942,
-   "runtime_p50_s": 1.01,
+   "runtime_max_s": 26.927,
+   "runtime_p50_s": 0.483,
    "skipped": 0
   },
   "quota-capacity": {
@@ -180,8 +180,8 @@
    "crashes": 0,
    "jobs": 603,
    "nonzero_exit": 50,
-   "runtime_max_s": 1.514,
-   "runtime_p50_s": 0.438,
+   "runtime_max_s": 0.757,
+   "runtime_p50_s": 0.307,
    "skipped": 0
   },
   "renewals": {
@@ -189,8 +189,8 @@
    "crashes": 0,
    "jobs": 1792,
    "nonzero_exit": 300,
-   "runtime_max_s": 21.937,
-   "runtime_p50_s": 1.086,
+   "runtime_max_s": 14.164,
+   "runtime_p50_s": 0.568,
    "skipped": 0
   },
   "territories": {
@@ -198,8 +198,8 @@
    "crashes": 0,
    "jobs": 658,
    "nonzero_exit": 36,
-   "runtime_max_s": 69.353,
-   "runtime_p50_s": 0.852,
+   "runtime_max_s": 41.585,
+   "runtime_p50_s": 0.386,
    "skipped": 0
   },
   "win-loss": {
@@ -207,8 +207,8 @@
    "crashes": 0,
    "jobs": 871,
    "nonzero_exit": 64,
-   "runtime_max_s": 3.035,
-   "runtime_p50_s": 0.603,
+   "runtime_max_s": 1.65,
+   "runtime_p50_s": 0.372,
    "skipped": 0
   }
  },
@@ -216,8 +216,8 @@
   "crash_rate": 0.0,
   "crashes": 0,
   "jobs": 17304,
-  "runtime_max_s": 76.52,
-  "runtime_p50_s": 1.145
+  "runtime_max_s": 41.585,
+  "runtime_p50_s": 0.639
  },
  "keys_fingerprint": "f416c670ad1e529ab050e6e7a417102c6615b838a53d65dfd99443b1ab40141d",
  "known_gap": {
@@ -256,7 +256,7 @@
    "rate": 1.0
   }
  },
- "pack_sha": "nogit-c8c9f7c86506",
+ "pack_sha": "nogit-130726217306",
  "per_skill": {
   "billing-collections": {
    "cases": 12905,
@@ -867,12 +867,12 @@
    }
   }
  },
- "run_dir": "bench/out/f300",
- "run_id": "f300",
+ "run_dir": "bench/out/f600",
+ "run_id": "f600",
  "runtime": {
-  "report_wall_s": 16185.526,
-  "run_skills_wall_s": 7004.859,
-  "total_s": 23190.385
+  "report_wall_s": 9833.664,
+  "run_skills_wall_s": 4552.035,
+  "total_s": 14385.699
  },
  "schema": "revops-bench.scorecard.v1",
  "slices": {

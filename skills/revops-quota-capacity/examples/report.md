@@ -40,6 +40,8 @@ Lenses: scaling, hybrid (self-serve and sales), seat or subscription pricing.
 
 Utilisation last year: 0.99 (actual credited bookings $13,799,900 / capacity re-run on the actual roster $13,996,673). One practitioner sees mature teams settle around 0.8; well below that points to slow hiring or under-use, not a capacity shortfall.
 
+Credited bookings, attainment, productivity and capacity count new business and expansion only (the quota types in the settings). This is how the report measures output; what the comp plan pays on is listed apart. Left out, all sellers last year: renewals $1,040,000, automatic renewals $440,000, contracted step-ups $28,500, self-serve $77,400. If the plan pays on these, add them to the quota types and use quotas that include them.
+
 ## Capacity by role
 
 | Role | Segment | Heads | Ramping | Planned hires | RREs | Productivity (yearly) | Capacity net | Quota sum |

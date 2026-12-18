@@ -141,6 +141,22 @@ class Pipeline(Base):
         self.assertIn("target is already met", spec["takeaways"][0])
         self.assertTrue(all(r["target_coverage"] == "" for r in self.csv_rows(spec, self.widget(spec, "coverage"))))
 
+    def test_the_coverage_tile_never_says_no_target_beside_a_target(self):
+        import shutil
+        # judge pass 4: "No target set" stood directly above "Target already met"
+        def tile(**kw):
+            def edit(s):
+                for c in (s["coverage"]["current"], s["coverage"]["next"]):
+                    c.update({"late": False, "total": 0.8, "target_met": False, "target_coverage": 3.7, **kw})
+            spec = self.edited(edit)
+            shutil.rmtree(os.path.join(self.dir, "pf"))
+            return next(w for w in spec["widgets"] if w["type"] == "kpi" and w["title"].startswith("Pipeline coverage"))
+        met = tile(target_met=True)
+        self.assertEqual(met["no_target"], "No coverage needed: the quarter's target is already met")
+        self.assertEqual(met["detail"], "This pipeline comes on top")
+        self.assertIn("no week-3 history", tile(target_coverage=None)["no_target"])
+        self.assertNotIn("no_target", tile())
+
     def test_movement_does_not_ask_a_met_quarter_for_cover(self):
         def edit(met):
             def f(s):
@@ -158,6 +174,18 @@ class Pipeline(Base):
             s["coverage"]["next"].update(target_met=True)        # another quarter's target changes nothing
             s["waterfall"].update(lost=900.0, new=100.0)
         self.assertIn("what is left has to cover the quarter", self.widget(self.edited(edit), "pipeline-movement")["so_what"])
+
+    def test_movement_counts_everything_that_added_pipeline(self):
+        def edit(s):
+            s["waterfall"].update(lost=900.0, new=800.0, pulled_in=150.0, increased=50.0)
+        so = self.widget(self.edited(edit), "pipeline-movement")["so_what"]
+        self.assertNotIn("more than", so)                        # 900 lost is more than new deals alone, not than the 1,000 added
+        self.assertIn("lost deals took out $900", so)
+
+    def test_movement_says_so_when_more_was_lost_than_added(self):
+        def edit(s):
+            s["waterfall"].update(lost=1100.0, new=800.0, pulled_in=150.0, increased=50.0)
+        self.assertIn("more than the $1.0k that new, pulled-in and larger deals added", self.widget(self.edited(edit), "pipeline-movement")["so_what"])
 
     def test_a_rep_call_under_what_has_closed_is_flagged(self):
         nm = lambda k, d: d  # noqa: E731

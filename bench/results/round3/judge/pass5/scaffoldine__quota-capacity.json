@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The four findings listed match the outputs: 2 of 11 reps at quota is 18%, 2,350,571 of 3,010,000 is 78.1%, and quotas of 4,388,500 are 45.8% over target and 86.7% over capacity.",
+   "quote": "quotas sum to AUD 4,388,500, +46% against the target"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All plan, quota and pay amounts are AUD, as the header states.",
+   "quote": "| Target (top-down) | AUD 3,010,000 | target in the settings |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Quarter shares follow seasonality.csv, whose years start on 2025-12-01 like the stated plan year; 'fiscal quarter' is loose wording, but nothing in this evidence gives a different fiscal year.",
+   "quote": "weighted,1,,0.2416,"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or placeholders; exclusions are explained by name and reason.",
+   "quote": "Read-only: nothing was changed and no plan was sent."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The AUD 659,429 gap and 7 hires agree with AUD 108,794 per hire, and the ramping reps left out of attainment are named.",
+   "quote": "one AE approved at plan start adds AUD 108,794"
+  }
+ ]
+}

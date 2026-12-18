@@ -255,7 +255,7 @@ class Compatibility(Book):
     FROZEN = {"at_risk.csv": "d1078c16858c25f49948394036e27cd327bded0f",
               "renewal_calendar.csv": "30de6fe74d11271817792a0aba8470b27ea099b1",
               "renewals_summary.json": "5137bf1bc1e962e97d0fdf3b549ae3b2d1ea5f1f",
-              "report.md": "0fece82341cb57f677045ba266de44be27a50621",
+              "report.md": "0de4cb26622e753cc21e596dfd1760e9cc3b5ed3",
               "retention.csv": "9995679c95bfdf2884f1a71cb56d6156ea5a64f2",
               "uplift.csv": "d6c834bc8eb96dc36e654470a185a4d096794145",
               "usage_burn.csv": "9e2f767273b86827ae41026fbd16cdf3a54eb0ec"}
@@ -275,6 +275,8 @@ class Compatibility(Book):
                 s = json.loads(data)
                 for k in ("adoption_depth", "contact_only_at_renewal", "churn_not_classified"):
                     s.pop(k)
+                for x in s["arr_at_stake"]:
+                    x.pop("allowed_contracts")   # so did the number of contracts behind "Cap allows"
                 data = json.dumps(s, indent=1).encode()
             if name == "report.md":
                 head, rest = data.decode().split("## Adoption depth, contact and churn reasons\n")

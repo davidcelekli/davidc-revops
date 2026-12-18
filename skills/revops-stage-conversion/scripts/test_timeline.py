@@ -253,6 +253,10 @@ class Cli(unittest.TestCase):
             rep = fh.read()
         self.assertIn("## Account timelines", rep)
         self.assertIn("timelines/ACME.svg", rep)
+        # an account's renewal is counted as a renewal, so the count says it is about new business
+        self.assertIn("1 new business won", rep)
+        self.assertIn("1 renewal won", rep)
+        self.assertNotIn("1 closed won,", rep)
 
     def test_named_accounts_and_count(self):
         out, s = self.run_cli("--timeline-account", "BETA", "--timeline-account", "NOPE")

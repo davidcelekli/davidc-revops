@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rates 75/116 = 65% and 75/121 = 62%, losses, coverage and forecast amounts match the JSON and CSVs.",
+   "quote": "FY2027-Q3,closed won to date,1093582.86,0,won deals closed in the period so far,,"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in £ with the source currency stated as GBP.",
+   "quote": "- Amounts are in GBP (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Narrow and broad win rates each follow the formula printed beside them.",
+   "quote": "Broad (counting 5 no-decisions): **62%** by count (95% CI 53%-70%, n=121), 75% by value."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Data notes address the sales reader; no agent directions or placeholder text.",
+   "quote": "If any of these is really closed, say whether it means lost or not a real deal."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "18 open + 345 won + 217 lost = 580, and the loss table uses the same 217.",
+   "quote": "580 unique IDs (18 open, 345 won, 217 lost)."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The report flags in bold that the £886,720 call is below £1,093,583 already won.",
+   "quote": "\"call_below_won\": true"
+  }
+ ]
+}

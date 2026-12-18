@@ -28,6 +28,10 @@ LANE_WORDS = {"Event": ["event", "webinar", "conference", "trade show", "tradesh
 KINDS = ("first_touch", "first_reply", "deal_created", "closed_won", "closed_lost", "expansion", "renewal")
 LABEL = {"first_touch": "First touch", "first_reply": "First reply", "deal_created": "Deal opened",
          "closed_won": "Closed won", "closed_lost": "Closed lost", "expansion": "Expansion", "renewal": "Renewal"}
+# The same milestones in the count of accounts, where each needs its scope: an account's later deals are counted apart.
+REACHED = {"first_touch": "first touch", "first_reply": "first reply", "deal_created": "deal opened",
+           "closed_won": "new business won", "closed_lost": "first deal lost and no new business won",
+           "expansion": "expansion won", "renewal": "renewal won"}
 TOUCH_HEAD = ["account", "timestamp", "channel", "direction", "subject", "person", "opportunity_id"]
 MILESTONE_HEAD = ["account", "milestone", "date", "label", "opportunity_id"]
 DEAL_HEAD = ["account", "opportunity_id", "type", "created", "closed", "outcome", "days_created_to_close",

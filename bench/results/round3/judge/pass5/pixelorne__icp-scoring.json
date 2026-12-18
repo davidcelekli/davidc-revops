@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The data counts (98 customers: 56 active and 42 churned; 162 lost), reason groups and leading attribute strengths match icp_model.json.",
+   "quote": "Customers: 56 active, 42 churned. Lost deals: 162."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts are in $ and the report says they are USD.",
+   "quote": "Amounts are in USD (from the currency in the run's settings)."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The label says the win rate leaves out 'situational losses (competitor, timing)', but the calculation leaves out 92 losses (lost:situational 92; 260 backtest records fall to 168). Lost reasons hold only 26 Timing and 18 Competitor deals, 44 in all, so about half of what was removed is for other reasons the label does not name.",
+   "quote": "Win rate, leaving out situational losses (competitor, timing), Tier 1 minus Tier 3: +22 points"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "The 'to fix' notes are data advice for the reader; no agent instruction or placeholder.",
+   "quote": "To fix: give each one a group in your reason map, then score again."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The failed backtest is carried into the advice: 'work Tier 1 first' is labelled a test, beside 'do not route on these tiers yet'.",
+   "quote": "the backtest did not validate the tiers, so treat this as a test"
+  }
+ ]
+}

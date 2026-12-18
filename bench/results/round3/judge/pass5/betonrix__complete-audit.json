@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, answers and windows of #1-#5 match report.json (#1, #2 high/S/9; #3, #5 medium/S/6; #4 high/M/6), as do 254 planned, 19 answered, 235 open and 5 high, 5 medium.",
+   "quote": "10 failure modes found: 5 high, 5 medium."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Searched the full report: it holds no money amount, sign or currency code, so no foreign currency appears. Discount bands are percentages.",
+   "quote": "reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "All scored areas are 0 and the stage means say 0.0; unscored stages say n/a rather than 0. First-proof headings describe shares with a population, and the double count in Findings is explained.",
+   "quote": "Connective topics have no maturity rubric in the wiki, so they are judged by their findings only and never scored 0."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read through and searched: no agent instructions, SKILL.md notes or placeholders. Wiki paths are citations and templates for the reader.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The baseline step tells the RevOps leader to record MQL acceptance rate by day 7 as an ordinary readable metric. The same bullet says Lead stage conversion rate has no agreed figure because lead stages are not counted the same way, and #1 records that marketing and sales give two answers on what a qualified lead is. MQL acceptance depends on that same missing definition, so it belongs in the 'No agreed figure yet' list; the two statements conflict.",
+   "quote": "these metrics: MQL acceptance rate, CRM update cutoff compliance, Average discount by band, Stage field completeness, Loss reason quality, Automation failure rate, Metric definition coverage."
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 no written lead definitions, #2 a handoff of 'a name and a start date', #3 five meetings a week with nothing written: each is a mechanism with a quoted answer. The two clashes on the Sales level each get a deciding count.",
+   "quote": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Explains that #3 (medium) goes before #4, #7, #8 (high) on effort, says this ignores cost, and begins with sizing by value, reach and deadline with a move-up rule. #8's eleven revenue adjustments are last year's count with no deadline given. #7 and #8 state what they follow.",
+   "quote": "The order comes from severity and effort, not from what a finding costs, so #3 (medium severity) starts in the first 30 days while #4, #7, #8 (high) wait."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 and #3 have the RevOps leader, #2 the head of customer success, each due day 30 with a first step. RevOps' template work for #2 and the meeting chairs' part in #3 are stated. The first-value milestone #2's outcome needs sits with #7 and its head of onboarding.",
+   "quote": "Answers for it: the head of customer success (the wiki's split: the head of customer success, with RevOps building the template and the closed-won rule)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "Each of #1-#3 has a first proof with a population, day-7 baseline and day-60 check that tests its mechanism (same stage when asked separately; handoff record complete; meetings ending in owned actions). #3's second outcome, CRM update cutoff compliance, is a weak extra, but the first proof stands alone.",
+   "quote": "Proof: the share that ended in written actions, each with one owner, all closed by their due date, measured on review meetings held in the last four weeks, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 254 answered, one answer behind every finding, the advice to check a second source before spending, and the statement that the 235 open questions are not evidence of health.",
+   "quote": "235 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Uses day windows because the fiscal year is unknown, offers order value, units or fees billed, and ties signed work to staffing for a services-heavy firm. Discount examples carry a source type, a date where known (2013), and a 'not benchmarks' limit.",
+   "quote": "Revenue comes from staffed work, so read signed work next to the people available to deliver it."
+  }
+ ]
+}

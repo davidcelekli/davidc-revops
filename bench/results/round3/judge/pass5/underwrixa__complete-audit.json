@@ -1,0 +1,70 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Severity, effort, score, answers and windows of #1-#5 match report.json (#1 high/S/9; #2, #3 high/M/6; #4, #5 medium/S/6). 293 planned, 19 answered, 274 open and 4 high, 6 medium tie.",
+   "quote": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Searched the full report: no money amount, sign or code appears, so no foreign currency is introduced; the revenue unit is left open between ARR and usage revenue.",
+   "quote": "the first step has to settle which unit the figures use (for example ARR or usage revenue)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Stage means recompute (CPQ 4 and procurement 3 = 3.5; billing, handoff and finance all 3 = 3.0). Headings match what is counted, and first proofs name a share and a population.",
+   "quote": "A finding that touches several stages is counted in each, so the Findings column adds up to more than 10."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Read through and searched: no agent instructions, SKILL.md notes or placeholders. 'Both are the wiki's reasoning' in #10 tells the reader how strong the source is.",
+   "quote": "Every finding cites the wiki page it comes from."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The day-7 baseline lists Forecast category conversion as readable now, while the same bullet says Commit slip rate and Forecast accuracy have no agreed figure until there is one written rule for commit. #3 records that commit means something else on each team, so conversion by forecast category is no more countable than commit slip; the two lists conflict.",
+   "quote": "these metrics: Rep ramp time, Seller attrition rate, Close-date push rate, Forecast category conversion, Lead reassignment rate, Renewal opportunity lead time,"
+  },
+  {
+   "id": "diagnosis",
+   "decision": "pass",
+   "reason": "#1 every seller planned at full quota despite seven-month ramp and five of twenty leaving, #2 no customer-fit fields, #3 commit defined differently by team: each is a mechanism with a quoted answer. The finance level 3 against #10 clash names the count that settles it.",
+   "quote": "There are calls, but commit means something else on each team, so last quarter's can't be added up."
+  },
+  {
+   "id": "priority",
+   "decision": "pass",
+   "reason": "Explains that #4 and #7 (medium) go before #2, #3 and #6 (high) on effort, admits this is not cost, and starts by sizing value and the next deadline, naming a renewal as an example, which is the exposure in #6. Highs can be swapped up after day 7.",
+   "quote": "Why #4, #7 start before #2, #3, #6 (high): #2, #3, #6 take longer (effort M). If the first step shows that a high one can't wait, swap them."
+  },
+  {
+   "id": "ownership",
+   "decision": "pass",
+   "reason": "#1 and #7 have the RevOps leader and #4 the CRO, who has the authority to split expansion between teams; each has a first step due day 30 and named supporting teams. The snag in #7 (nobody updating availability) falls under the RevOps leader, who answers for the pauses.",
+   "quote": "Answers for it: the CRO (the wiki's split: the CRO or CEO decides; RevOps writes the rule into routing and opportunity types). Due 2026-12-29 (day 30)."
+  },
+  {
+   "id": "verification",
+   "decision": "pass",
+   "reason": "#1 positions with start date, ramp and leaver rate; #4 active customers with named owners; #7 leads given to someone away. Each has a population, day-7 baseline and day-60 check that tests its mechanism.",
+   "quote": "Proof: the share given to someone who was away that day, measured on leads shared out by rotation in the last 30 days, against the baseline, on 2027-01-28 (day 60)."
+  },
+  {
+   "id": "uncertainty",
+   "decision": "pass",
+   "reason": "Gives 19 of 293 answered, one answer behind every finding, the advice to check records first, and the statement that 274 open questions are not evidence of health.",
+   "quote": "274 questions were not answered. What they cover is not assessed, which is not the same as healthy."
+  },
+  {
+   "id": "segment_fit",
+   "decision": "pass",
+   "reason": "Day windows because the fiscal year is unknown, ARR or usage revenue as unit, and #6 uses seats, usage and tier for this software seller. The ramp survey states sample, subject and date; compensation examples in #4 are attributed to practitioners and the report says practice disagrees.",
+   "quote": "Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025)."
+  }
+ ]
+}

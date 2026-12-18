@@ -37,8 +37,8 @@ Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of da
 
 | From | To | Kind | Moves | Share |
 |---|---|---|---|---|
-| Discovery | Qualified | forward | 1118 | 82% |
-| Discovery | Lost | end | 254 | 18% |
+| Discovery | Qualified | forward | 1118 | 81% |
+| Discovery | Lost | end | 254 | 19% |
 | Qualified | Solution | forward | 795 | 71% |
 | Qualified | Proposal | skip | 110 | 10% |
 | Qualified | Lost | end | 199 | 18% |
@@ -46,7 +46,7 @@ Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of da
 | Solution | Proposal | forward | 664 | 80% |
 | Solution | Lost | end | 150 | 18% |
 | Solution | Open | end | 16 | 2% |
-| Proposal | Solution | back | 35 | 4% |
+| Proposal | Solution | back | 35 | 5% |
 | Proposal | Negotiation | forward | 432 | 56% |
 | Proposal | Lost | end | 274 | 35% |
 | Proposal | Open | end | 33 | 4% |
@@ -229,7 +229,7 @@ Each deal measured on its own, from its opening to its close, so a lost first de
 
 Scope: every deal up to the as-of date (2026-12-01), whenever it closed, and every touch up to then. The milestone counts here are not limited to the closed window the other sections use.
 
-Every touchpoint, product-usage week and deal update on one time axis per account: 27,007 touchpoints across 968 accounts (8,850 email, 6,774 deal update, 4,345 phone, 4,244 meeting, 1,398 event, 1,396 product usage). Accounts reaching each milestone: 966 first touch, 12 first reply, 967 deal opened, 190 closed won, 707 closed lost, 132 expansion, 61 renewal. Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, with one row per deal in `timeline_deals.csv`. Each drawn account's first line dates its milestones; under it, its deals in order, each with its own days from opening to close. The drawing marks each deal's span on its Deals lane.
+Every touchpoint, product-usage week and deal update on one time axis per account: 27,007 touchpoints across 968 accounts (8,850 email, 6,774 deal update, 4,345 phone, 4,244 meeting, 1,398 event, 1,396 product usage). Accounts reaching each milestone: 966 first touch, 12 first reply, 967 deal opened, 190 new business won, 707 first deal lost and no new business won, 132 expansion won, 61 renewal won. Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, with one row per deal in `timeline_deals.csv`. Each drawn account's first line dates its milestones; under it, its deals in order, each with its own days from opening to close. The drawing marks each deal's span on its Deals lane.
 
 Drawn (the richest journeys, unless accounts were named for this run):
 

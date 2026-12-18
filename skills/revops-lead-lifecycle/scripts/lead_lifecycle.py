@@ -1415,9 +1415,12 @@ def balance(leads, owners, cfg, clock, add, small):
                     verdict = "too few to judge"
                 else:
                     verdict = "in band" if lo <= ratio <= hi else "over" if ratio > hi else "under"
+                shown = None if ratio is None else round(ratio, 2)
+                if shown is not None and (lo <= shown <= hi) != (lo <= ratio <= hi):
+                    shown = round(ratio, 4)   # two decimals would put it on the other side of the limit
                 row = {"team": team, "month": month, "rep": o["owner"], "role": o["role"], "weight": o["weight"],
                        "available_business_days": days_avail, "ramping_in_period": "yes" if ramping else "no",
-                       "received": got, "expected": round(exp, 1), "ratio": "" if ratio is None else round(ratio, 2),
+                       "received": got, "expected": round(exp, 1), "ratio": "" if shown is None else shown,
                        "hand_raiser": tiers.get((o["owner"], "hand_raiser"), 0), "mql": tiers.get((o["owner"], "mql"), 0),
                        "verdict": verdict}
                 rows.append(row)
@@ -1439,7 +1442,7 @@ def balance(leads, owners, cfg, clock, add, small):
         if len(reps) <= 3:
             notes.append(f"{team}: {len(reps)} people on the team; a small team can run a simple rotation with a "
                          "shared holiday calendar, so read the ratios as a check, not a verdict")
-    return {"status": "assessed", "rows": rows, "notes": notes}
+    return {"status": "assessed", "rows": rows, "notes": notes, "band": [lo, hi]}
 
 
 def reassignment(leads, history, owners, add, small):
@@ -2075,7 +2078,8 @@ def report(res, cfg):
     B = s["balance"]
     L += ["", "## Lead distribution across reps", "", f"Status: {B['status']}. Expected share = weight x available "
           f"business days x ramp fraction (linear over {cfg['ramp_months']} months), within the team; leads at owned "
-          "accounts are left out because they follow the account.", ""]
+          "accounts are left out because they follow the account." + (
+              f" In band = received / expected of {B['band'][0]:g} to {B['band'][1]:g}, read before rounding." if B.get("band") else ""), ""]
     if B["rows"]:
         L += table(["Team", "Month", "Rep", "Received", "Expected", "Ratio", "Ramping", "Days available", "Verdict"],
                    [[r["team"], r["month"], r["rep"], r["received"], r["expected"], r["ratio"], r["ramping_in_period"],

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Bookings 7.3m, win rate 46.1%, forecast 10.1m and 3 slipped deals match kpis.csv.",
+   "quote": "bookings,7317252.27,8797250,[your targets] quarterly target"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "DKK is written before the amount in text and in the heading of each money tile; no other sign appears.",
+   "quote": "Bookings (DKK)"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "\"Open deals pushed to a later period: 47.1%\" (8 of 17) does not measure that: every Period on the page is a quarter, and the Slipped tile says only 3 deals left their quarter while 5 moved inside it. The push count means a later month or quarter, which the page never says.",
+   "quote": "Open deals pushed to a later period: 47.1%"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Visible text has sources and explanations only; the absent pacing chart is explained rather than left as a placeholder.",
+   "quote": "No pacing chart: this dashboard was built without"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The forecast, its commit-to-best range and the target gap agree between headline, tile and table; past-week-3 coverage is treated the same way throughout.",
+   "quote": "2026-Q4 is past week 3; 2027-Q1 has not reached it yet"
+  }
+ ]
+}

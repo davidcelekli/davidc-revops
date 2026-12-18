@@ -11,11 +11,11 @@ Fifty more simulated companies joined the benchmark, and every skill is now test
 | Gated checks | 14,228 | 199,758 |
 | Passed | 14,228 | 199,755 |
 | Checks on the original 50 companies | 14,228 / 14,228 | 14,228 / 14,228 |
-| Skill tests | 2,173 | 4,832 |
+| Skill tests | 2,173 | 4,858 |
 | Wiki metric pages tested from data | not counted | 80 of 80 |
 | Wiki failure-mode pages tested from data | not counted | 61 of 66 |
 
-The run covered commit `120e23c2` (17,304 jobs, no crashes). Against the frozen baseline of all 100 companies (`nogit-0fcf36849b05`, from the run before the fixes that followed judge pass 3), Gradia found **0 of 199,758 checks worse** on the same data and keys, and the gate passed. None of the 41,191 look-alikes was wrongly flagged. Scores: [scorecard.json](results/round3/scorecard.json).
+The run covered commit `ab466d93` (17,304 jobs, no crashes). Against the frozen baseline of all 100 companies (`nogit-0fcf36849b05`, from the run before the fixes that followed judge pass 3), Gradia found **0 of 199,758 checks worse** on the same data and keys, and the gate passed. None of the 41,191 look-alikes was wrongly flagged. Scores: [scorecard.json](results/round3/scorecard.json).
 
 ### First look, blind score and final score
 
@@ -57,39 +57,41 @@ Rewriting first did not make wrong answers rarer, so the skill tells the agent t
 
 ### LLM-as-judge review of the reports
 
-| | Pass 1 | Pass 2 | Pass 3 | Pass 4 |
-|---|---|---|---|---|
-| Reports | 72 (18 skills, 4 companies) | 95 (19 skills, 5 companies) | 46 (complete audits of 10 companies, the other 18 skills at 2) | 69 (the same 46, plus 5 more audits and the other 18 skills at a third company) |
-| Criteria passed | 328 of 400 | 405 of 525 | 268 of 298 | 424 of 447 |
-| Main figures match the data | 72 / 72 | 95 / 95 | 46 / 46 | 69 / 69 |
+| | Pass 1 | Pass 2 | Pass 3 | Pass 4 | Pass 5 |
+|---|---|---|---|---|---|
+| Reports | 72 (18 skills, 4 companies) | 95 (19 skills, 5 companies) | 46 (complete audits of 10 companies, the other 18 skills at 2) | 69 (the same 46, plus 5 more audits and the other 18 skills at a third company) | 88 (the same 69, plus all 19 skills at a company no judge had seen) |
+| Criteria passed | 328 of 400 | 405 of 525 | 268 of 298 | 424 of 447 | 524 of 552 |
+| Main figures match the data | 72 / 72 | 95 / 95 | 46 / 46 | 69 / 69 | 88 / 88 |
 
-Each pass ran after the fixes from the one before. Judges from pass 2 on were told to recompute figures and read each report as its reader would, and passes 3 and 4 each used fresh judges. Pass 4 failed 22 criteria and left one undecided.
+Each pass ran after the fixes from the one before. Judges from pass 2 on were told to recompute figures and read each report as its reader would, and passes 3, 4 and 5 each used fresh judges. Pass 5 graded commit `a23cda4e`, which fixed the 22 failures of pass 4. It failed 27 criteria and left one undecided.
 
-The fair comparisons between pass 3 and pass 4:
+The fair comparisons between pass 4 and pass 5:
 
-| | Pass 3 | Pass 4 |
+| | Pass 4 | Pass 5 |
 |---|---|---|
-| The same 46 reports | 268 of 298 | 285 of 298 |
-| Complete audit, the same 10 companies | 88 of 110 | 101 of 110 |
-| The other 18 skills, the same 2 companies | 180 of 188 | 184 of 188 |
-| Complete audit, 5 companies no judge had seen at the time | 45 of 55 | 50 of 55 |
-| Complete audit, the plan says how each fix is proved | 3 of 10 | 15 of 15 |
+| Complete audit, the same 15 companies | 151 of 165 | 150 of 165 |
+| The other 18 skills, the same 3 companies | 273 of 282 | 277 of 282 |
+| All 19 skills at a company no judge had seen (otavelle) | not judged | 97 of 105 |
 
-The other 18 skills at a company no judge had seen passed 89 of 94, with one undecided.
+The complete audit did not improve overall. None of its pass-4 failures came back, but one fix brought a new mistake: a sentence that counts how many findings name more than one owner gave 9 of 10 where its own lists show 10 of 10. That one sentence failed 7 reports.
 
-One judge was not fully independent: by accident it ran another judge's script and saw part of that judge's reasoning, then changed one verdict (the complete audit of shiftaloe) from pass to fail. The stricter verdict is kept.
+In pass 4 one judge by accident ran another judge's script and saw part of its reasoning. In pass 5 one judge cleared its own temporary files with a command that could also have removed other processes' temporary files of the same name; no verdict file was lost, and all 88 are kept.
 
-**The 22 failures of pass 4 are open.** The skills were not changed after this run. They are:
+**Most failures of pass 5 are fixed in commit `ab466d93` but have not been judged again.** The benchmark, the gate and every test suite were rerun on that commit (above). Fixed:
 
-- **Complete audit, a plan that disagrees with itself (6 reports).** Five plans say a metric can't be read until day 60 although the same check is counted by day 7, or a figure is already held. One says each first proof is due by day 90 although two are due on day 120.
-- **Complete audit, a benchmark that doesn't fit (2 reports, 4 criteria).** A survey norm for firms "under $1M ARR", with no period, is quoted to two firms whose data has no dollar amounts; one of them is an enterprise.
-- **Complete audit, other (4).** A high maturity level for handoffs isn't checked against the top finding; one sentence says the wiki names no owner where another names two; a forecast fix ignores subscription revenue; and one fix depends on a later one.
-- **Quota capacity (2, one company).** The team table shows 0.0 fully ramped sellers for a team with three when the median seller booked nothing. Credited bookings leave out renewals without saying so.
-- **Billing (1).** The line "revenue + change in deferred" doesn't say that it leaves out the change in unbilled revenue.
-- **Dashboards (2).** A coverage tile says "No target set" above "Target already met".
-- **Renewals (1).** "Cap allows" shows 0 where no price cap is on file.
-- **Stage conversion (1).** The "closed won" milestone counts new business only, without saying so.
-- **Marketing (1).** The report says three attribution models are shown side by side, but shows none.
+- **Complete audit, the owner count (7 reports).** The sentence now counts what its own lists show.
+- **Complete audit, metrics called readable and not readable in one step (4).** MQL acceptance rate and forecast category conversion now wait for the definition they need, as lead stage conversion and forecast accuracy already did.
+- **Complete audit, renewal records (3).** The fix now says contracts already signed need a one-time load.
+- **Complete audit, other (2).** A note for the auditor no longer appears inside a question put to the company, and a product-led, usage-based firm gets advice on self-serve accounts.
+- **Dashboards (2).** "Pushed to a later period" now says month or quarter, and the pipeline chart compares losses with everything added, not only new deals.
+- **Data audit, lead lifecycle, marketing, onboarding, deal desk, ICP scoring, quota capacity (1 each).** Money no longer sits under count headings; a ratio at the edge of the band shows enough decimals to read the verdict; two tables with different date windows say so; the row count says one row per milestone; open deals' planned close dates are labelled as such; the win-rate label names every kind of loss it leaves out; and the report says the comp plan pays on less than it counts.
+
+Still open:
+
+- **Complete audit, priority (byrovand).** A sensitive-data incident that has already happened waits for days 31-60 behind an easier fix.
+- **Complete audit, maturity (mainfrost).** CPQ level 3 may be too high for what the data shows.
+- **CPQ, currency (otavelle).** Prices put the currency code after the amount ("253,000.00 DKK"). This is the skill's set format, kept on purpose.
+- **Deal journeys (pixelorne).** One judge abstained on currency because the report shows no money.
 
 The judges are AI agents, not practitioners. Verdicts and quotes are in [results/round3/judge](results/round3/judge).
 

@@ -93,6 +93,35 @@ THREE_BOOKED = [bk("A", "2026-03-10", 600000, deal="1"), bk("B", "2026-05-10", 8
                 bk("C", "2026-08-10", 900000, deal="3")]
 
 
+class ZeroProductivity(Base):
+    def rre(self, roster, books, seg):
+        self.go(roster, books)
+        return next(float(r["rre"]) for r in self.rows("capacity.csv") if r["segment"] == seg)
+
+    def test_people_in_seat_are_counted_when_the_median_seller_booked_nothing(self):
+        # judge pass 4: three ramped Enterprise AEs showed 0.0 ramped reps, because capacity was divided by 0
+        ent = [ae(x, seg="Enterprise") for x in "XYZ"]
+        books = THREE_BOOKED + [bk("X", "2026-03-10", 50000, deal="9")]
+        got = self.rre(THREE + ent, books, "Enterprise")
+        self.assertGreater(got, 2)
+        self.assertEqual(got, self.rre(THREE + ent, books, "Mid-market"))   # same seats, same count
+        self.assertIn("AE Enterprise shows no capacity although 3 people are in seat: productivity is 0", self.report)
+
+    def test_the_count_is_still_capacity_over_productivity(self):
+        self.go(THREE, THREE_BOOKED)
+        r = self.rows("capacity.csv")[0]
+        self.assertAlmostEqual(float(r["rre"]), float(r["capacity_net"]) / float(r["productivity"]), places=2)
+        self.assertNotIn("shows no capacity although", self.report)
+
+    def test_the_report_says_which_bookings_count(self):
+        self.go(THREE, THREE_BOOKED + [bk("A", "2026-04-01", 300000, "Renewal", deal="7"),
+                                       bk("A", "2025-04-01", 900000, "Renewal", deal="8")])   # before the window
+        self.assertIn("count new business and expansion only (the quota types in the settings). This is how the report measures output; "
+                      "what the comp plan pays on is listed apart. Left out, all sellers last year: renewals $300,000.", self.report)
+        self.go(THREE, THREE_BOOKED)
+        self.assertNotIn("Left out, all sellers", self.report)
+
+
 class Attainment(Base):
     def test_hand_computed_distribution(self):
         s = self.go(THREE, THREE_BOOKED, {"target": 3000000})

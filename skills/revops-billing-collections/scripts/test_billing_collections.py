@@ -614,6 +614,18 @@ class RPO(Tmp):
 
 class RemainingObligations(Tmp):
     """Two-year and three-year contracts billed yearly in advance; finance gives September to November balances."""
+    def test_the_gap_names_every_part_of_the_sum(self):
+        # judge pass 4: the label left out the change in unbilled receivables, so its own numbers did not add up
+        invs = [inv(invoice_id="I1", invoice_date="2026-04-05", due_date="2026-05-05", amount="1000")]
+        fin = [{"month": m, "revenue": "100", "deferred_revenue": d, "unbilled_receivables": u, "currency": "USD"}
+               for m, d, u in (("2026-03", "500", "50"), ("2026-04", "600", "20"))]
+        for drop, want in ((False, "vs revenue + change in deferred - change in unbilled receivables $230.00"),
+                           (True, "vs revenue + change in deferred $200.00")):
+            rows = [{k: v for k, v in r.items() if not (drop and k == "unbilled_receivables")} for r in fin]
+            _c, _r, _s, out = self.run_skill(invs, finance=rows, as_of="2026-05-01")
+            with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+                self.assertIn(want, fh.read())
+
     FIN = [{"month": m, "revenue": "100", "deferred_revenue": d, "currency": "USD"}
            for m, d in (("2026-09", "9000"), ("2026-10", "8000"), ("2026-11", "7000"))]
 

@@ -258,7 +258,7 @@ class Ctx:
             if k["value"] is None:
                 w["missing"] = "Not assessed: " + (k["missing"] or "the folder has no data for it")
             for opt in ("target_label", "target_range", "target_source", "value_labels", "elapsed", "period",
-                        "period_label", "delta_good", "detail", "neutral", "window"):
+                        "period_label", "delta_good", "detail", "neutral", "window", "no_target"):
                 if k.get(opt) is not None:
                     w[opt] = k[opt]
             if k.get("target_range"):
@@ -450,17 +450,20 @@ def pipeline(c):
         cp = cur if not cur.get("late") else (periods[1] if len(periods) > 1 else None)
         if cp:
             need_cp = None if cp.get("target_met") else cp.get("target_coverage")
+            why_none = ("No coverage needed: the quarter's target is already met" if cp.get("target_met") else
+                        "No sales target for this quarter" if cp.get("target") is None else
+                        "No coverage goal: no week-3 history to set one") if need_cp is None else None
             c.kpi("coverage", f"Pipeline coverage, {cp['period']}", cp.get("total"), need_cp,
                   "[your history] " + (g(cov, "conversion_basis") or "week-3 conversion")
                   if need_cp is not None else None, "0.0x",
                   explains="why" if pace_id else "where",
-                  target_label="Needed at week 3", period=cp["period"], neutral=(cp is not cur) or None,
+                  target_label="Needed at week 3", period=cp["period"], neutral=(cp is not cur) or None, no_target=why_none,
                   missing=f"{cp['period']} has no target" if cp.get("target") is None else None,
                   detail=(f"{cur['period']} is past week 3; {cp['period']} has not reached it yet" if cp is not cur else
-                          "Target already met: this pipeline comes on top" if cp.get("target_met") else None))
+                          "This pipeline comes on top" if cp.get("target_met") else None))
         else:
             c.kpi("coverage", "Pipeline coverage", cur.get("total"), None, None, "0.0x", explains="where",
-                  period=cur["period"], detail="Past week 3: judge the quarter by the forecast")
+                  period=cur["period"], no_target="No coverage goal after week 3", detail="Judge the quarter by the forecast")
         x = lambda v: "no figure" if v is None else fmt.format_value(v, "0.0x")
         # with no multiple from their own history there is nothing to compare with: say why, never "0.0x"
         no_need = (g(cov, "target_coverage_why_not") or "there is no week-3 conversion history").rstrip(".")
@@ -731,17 +734,18 @@ def pipeline(c):
         wq = wf.get("period") or g(s, "current_quarter") or (periods[0]["period"] if periods else "this quarter")
         facts["wq"] = wq
         wq_met = any(p.get("target_met") for p in periods if p.get("period") == wq)
+        added = sum(wf.get(k) or 0 for k in ("new", "pulled_in", "increased"))
         c.add(type="waterfall", id="pipeline-movement",
               title=f"Pipeline closing in {wq} fell from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}"
                     if (wf.get("end") or 0) < wf["start"] else
                     f"Pipeline closing in {wq} grew from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}",
               data=data, x="step", y="amount", totals=["Start", "End"], format=c.mfmt,
               subtitle=f"Open deals due to close in {wq}: what added and took away, {wf.get('from')} to {wf.get('to')} ({c.unit})",
-              so_what=(f"Lost deals took out {c.money(wf.get('lost'))}, more than the {c.money(wf.get('new'))} added: "
+              so_what=((f"Lost deals took out {c.money(wf.get('lost'))}, more than the {c.money(added)} that new, pulled-in and larger deals added: "
+                        if (wf.get("lost") or 0) > added else
+                        f"New, pulled-in and larger deals added {c.money(added)}; lost deals took out {c.money(wf.get('lost'))}: ")
                        + (f"{wq}'s target is already met, so what is left comes on top →" if wq_met else
-                          "what is left has to cover the quarter →")
-                       if (wf.get("lost") or 0) > (wf.get("new") or 0) else
-                       f"New pipeline of {c.money(wf.get('new'))} outran the {c.money(wf.get('lost'))} lost →"),
+                          "what is left has to cover the quarter →")),
               position={"sizeX": 6, "sizeY": 7})
 
     pipeline_losses(c)
@@ -2446,7 +2450,7 @@ def deal_desk_measures(c):
 def pipeline_measures(c):
     pr, rows = g(c.s, "slippage", "push_rate") or {}, []
     if pr.get("push_rate") is not None and pr.get("open_deals"):
-        rows.append(["Open deals pushed to a later period", f"{pr['push_rate'] * 100:.1f}%",
+        rows.append(["Open deals pushed to a later month or quarter", f"{pr['push_rate'] * 100:.1f}%",
                      f"{pr['pushed_later_period']} of {pr['open_deals']}"])
     sc = g(c.s, "sales_cycle") or {}
     if sc.get("won_median") is not None and sc.get("won_n"):

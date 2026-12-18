@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Line amounts and the 346,190.00 total (227,700 + 118,490) match priced_quote.json.",
+   "quote": "346,190.00 DKK"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Every price puts the ISO code after the figure, for example \"253,000.00 DKK\" and a total of \"346,190.00 DKK\"; the criterion asks for the sign or the code before it.",
+   "quote": "253,000.00 DKK"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "The 12-month term, start and end dates agree, and the price columns multiply out to the line totals.",
+   "quote": "| **Start date** | 2026-12-30 | **End date** | 2027-12-29 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Signature and date tokens are fields for signing, and customer details are filled in; no agent note remains.",
+   "quote": "| **Primary contact** | Fia Shaerkcon |"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Currency, term and payment terms agree between the header tables and the terms.",
+   "quote": "| **Subscription term** | 12 months | **Payment terms** | Net 30 |"
+  }
+ ]
+}

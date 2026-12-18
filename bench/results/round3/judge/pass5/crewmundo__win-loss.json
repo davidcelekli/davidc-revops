@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The report has three findings; Vantleigh on 5 deals, 9 of 29 losses = 31%, and card ages 260 and 400 days all match competitors.csv and loss_reasons.csv.",
+   "quote": "Tamberlyn,3,1,2,0,too few (under 10),,,,,,True,False,0.0,1,0.5,2,,not tested: too few,3,2025-10-26,400,"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The only amount is the £25,000 detail line, in the GBP data's sign.",
+   "quote": "Losses above £25,000 without written detail: 0 of 19."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Broad is 28/57 = 49% and narrow 28/53 = 53% as defined; shares of lost use the 25 losses.",
+   "quote": "all,all,28,25,4,broad,0.4912,0.3662,0.6174,57,False,0.5283,53,0.4912,57,0.5774"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "Missing inputs are named in plain words; no agent directions or placeholders.",
+   "quote": "needs a content library file (the live pages) and a content opens file"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Vantleigh's 5 deals vs recent n of 3, and 5 no-decision reasons vs 4 no-decisions, are both explained in the report.",
+   "quote": "The Competitors table's recent n (3) counts only deals closed in the window."
+  }
+ ]
+}

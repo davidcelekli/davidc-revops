@@ -120,7 +120,7 @@ class Currency(unittest.TestCase):
     def test_none_stated(self):
         text = self.said()
         self.assertNotIn("$", text)
-        self.assertIn("5,000 open |", text)
+        self.assertIn("Of 5,000 open pipeline, ", text)
         self.assertEqual(text.count("The export states no currency, so amounts are plain numbers."), 1)
 
     def test_stated(self):
@@ -130,17 +130,17 @@ class Currency(unittest.TestCase):
                                   ({"account": {"currency": "SEK"}}, "SEK 5,000", "currency on the accounts"),
                                   ({"config": '{"currency": "GBP"}'}, "£5,000", "currency you gave")):
             text = self.said(**kw)
-            self.assertIn(f"| {shown} open |", text)
+            self.assertIn(f"Of {shown} open pipeline, ", text)
             self.assertIn(f"(from the {source})", text)
         self.assertIn("| Opportunities | 1 |", self.said(opp=[{"currency": "KRW"}]))
         self.assertNotIn("currency |", self.said(opp=[{"currency": "KRW"}]).split("## Scorecard")[0])
 
     def test_a_bare_dollar_and_two_currencies(self):
         text = self.said(opp=[{"amount": "$5,000"}])
-        self.assertIn("| $5,000 open |", text)
+        self.assertIn("Of $5,000 open pipeline, ", text)
         self.assertIn("it does not say which dollar", text)
         text = self.said(opp=[{"currency": "EUR"}, {"currency": "USD"}])
-        self.assertIn("| 10,000 open |", text)
+        self.assertIn("Of 10,000 open pipeline, ", text)
         self.assertIn("Amounts in 2 currencies (EUR, USD) are added as written", text)
 
 
