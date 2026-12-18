@@ -1,0 +1,54 @@
+{
+ "slug": "stroudline",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 43.3,
+ "cost_usd": 0.2956259,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit/references"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/marketing-demand.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/sdr-bdr.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/idle-owned-account-rate.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/lead-distribution-balance.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/lead-stage-conversion-rate.md"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit/references/wiki"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/idle-owned-accounts.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/ai-sdr-without-baseline.md"
+  }
+ ]
+}

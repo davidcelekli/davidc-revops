@@ -1,0 +1,66 @@
+{
+ "slug": "elmbriar",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 58.4,
+ "cost_usd": 0.37637840000000006,
+ "tool_uses": [
+  {
+   "tool": "Glob",
+   "target": "skills"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/SKILL.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/renewals-expansion.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/renewal-expansion.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/renewal-opportunity-lead-time.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/CONTEXT.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/renewals-worked-late.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/contact-only-at-renewal.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/renewal-not-created-at-close.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/unclear-expansion-ownership.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/connective/operating-cadences.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/templates/renewal-playbook-and-churn-codes.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/idle-owned-account-rate.md"
+  }
+ ]
+}

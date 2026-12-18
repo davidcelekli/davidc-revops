@@ -1,0 +1,35 @@
+{
+ "slug": "corbelite",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Physical product, Complex deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Side terms agreed outside the deal desk",
+   "description": "Reps agree terms by email, in side letters or by hand on the order form, so finance, billing and revenue recognition never see them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk runs the process",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share"
+   ],
+   "leads_to": [],
+   "note": "Eleven. Most were promises in emails that never reached us."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Nobody does. Finance finds one when the customer complains about the invoice."
+  }
+ ],
+ "healthy_notes": [
+  "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded."
+ ]
+}

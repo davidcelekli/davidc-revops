@@ -1,0 +1,32 @@
+{
+ "slug": "kestrelane",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  }
+ ],
+ "healthy_notes": [
+  "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+  "Once, in March. Now each metric has one owner and one formula, on the first page.",
+  "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+  "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point."
+ ]
+}

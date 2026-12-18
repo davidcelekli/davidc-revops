@@ -1,0 +1,41 @@
+{
+ "slug": "fraxolog",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Inside sales, Seat subscription, Vertical SaaS",
+ "problems": [
+  {
+   "title": "SLA breaches not tracked",
+   "description": "Service levels between teams are written down but nobody measures them, so breaches go unseen, managers aren't alerted and the targets stop meaning anything.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the timers",
+   "proof_one_acceptable_answer": [
+    "sla-compliance-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "Nothing happens. The targets are on a slide, and nobody measures them."
+  },
+  {
+   "title": "RevOps run as a ticket queue",
+   "description": "RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the RevOps leader",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy",
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Whatever comes in. The list is the ticket queue, first come, first served."
+  }
+ ],
+ "healthy_notes": [
+  "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late.",
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+  "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap."
+ ]
+}

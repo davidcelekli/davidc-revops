@@ -1,0 +1,38 @@
+{
+ "slug": "mopsworth",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 111.4,
+ "cost_usd": 0.34305430000000003,
+ "tool_uses": [
+  {
+   "tool": "Glob",
+   "target": "skills"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/SKILL.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/contract-to-cash.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/billing-collections.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/closed-won-handoff.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/finance-revenue-recognition.md"
+  }
+ ]
+}

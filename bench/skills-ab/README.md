@@ -1,0 +1,49 @@
+# Do the skills help? A paired test on the 100 demo companies
+
+On 17 December 2026, Claude Sonnet 5.5 (low effort) wrote two 90-day RevOps plans for each of the 100 simulated companies in `bench/`. It wrote one plan with the RevOps skills and wiki installed and one plan without them. A separate run of the same model graded each pair blind. The skills were taken from `main` at `46974329`.
+
+| | With the skills | Without |
+|:--|--:|--:|
+| Rubric checks passed | 493 of 600 | 351 of 600 |
+| Plans passing all six checks | 37 of 100 | 4 of 100 |
+| Judge preferred | 91 of 100 | 9 of 100 |
+| Median time per plan | 79.7 s | 52.0 s |
+| Model cost, all 100 plans | $38.52 | $2.48 |
+
+| Check | With the skills | Without |
+|:--|--:|--:|
+| Diagnosis | 69 | 17 |
+| Priority | 83 | 79 |
+| Ownership | 71 | 38 |
+| Verification | 90 | 24 |
+| Uncertainty | 81 | 93 |
+| Business fit | 99 | 100 |
+
+| Revenue stage | With the skills | Without |
+|:--|--:|--:|
+| Marketing and demand | 88/102 | 54/102 |
+| Sales and deal execution | 82/102 | 51/102 |
+| Contract to cash | 82/102 | 70/102 |
+| Delivery and customer success | 82/102 | 71/102 |
+| Renewal and expansion | 71/90 | 56/90 |
+| RevOps operating system | 88/102 | 49/102 |
+
+The skills mattered most on diagnosis, verification and ownership. Without them, 81 of 83 failed diagnoses called a practice broken although the notes showed it working, or added a problem the notes did not support. Plans without the skills more often gave a group or a shared owner. They also more often gave a check with no measure or no date. Without the skills the model was better at uncertainty (93 against 81). Plans with the skills more often stated outside figures as facts. Both arms almost always fitted the company's profile.
+
+## Method
+
+- **Scenarios.** Each company gets one revenue stage, balanced across the six stages (17 per stage, 15 for renewals). The stage is the one where its interviews hold the most notes. Each scenario gives the company's profile and 3 to 9 lines of interview notes. Each line is labelled by the part of the business it covers, not by a question-bank id. The notes come from the bench's audit plan for each company (`bench/gen/ext/service_catalog.py`). Some notes show a planted problem, and the rest describe a practice that works. That gives 274 planted problems and 282 healthy notes. [`build.py`](build.py) writes them, and [`frozen.json`](frozen.json) holds each scenario's and key's hash, fixed before any plan was written.
+- **The two arms.** Both get the same brief, the same model and effort, and web search. The plan without the skills ran in an empty folder with no settings, memory, skills or MCP servers loaded. The plan with the skills had the 19 skills installed as Claude Code skills. Its brief added one sentence telling it to read the skills and wiki pages that apply before writing. In a pilot without that sentence it read nothing, so that sentence is part of what is tested. All 100 plans with the skills opened them, a median of 9 tool calls each. One also searched the home folder for the skills and found nothing. One plan with the skills searched the web, about non-appropriation clauses in public-sector contracts; no other plan did, and none reached this repo or the wiki online. Run logs: [`runs/`](runs/).
+- **The brief names what is graded.** It asks for what is wrong, what to fix first, who owns each fix, how to tell it worked, and what is uncertain. That helps both arms.
+- **Blind grading.** [`judge.py`](judge.py) gives a separate run of the model the brief, a reviewer-only key and both plans as A and B. Which plan is A is fixed per company by a hash. File paths and skill names are scrubbed from both plans first. The key lists the planted problems and the healthy notes. Its owners and proof metrics come from the wiki and are marked as one acceptable answer, so any role with the authority, and any working measure, passes. There are six yes/no checks: diagnosis, priority, ownership, verification, uncertainty and business fit. The judge also records one preference per pair. The verdict for every check, pair and preference is in [`verdicts.json`](verdicts.json), and [`tally.py`](tally.py) adds them up into [`summary.json`](summary.json).
+- **Time.** Both arms ran at the same time, five plans each in parallel. Time includes waiting on the model service, so read it as relative.
+
+## Limits
+
+- **Not held out.** These are the bench's own companies. The skills were fixed against them through rounds of tests and judging, and the planted problems come from the same wiki the skills read. That favours the skills more than unseen cases would.
+- **One model judging itself.** The judge is the same model as the writers, and no practitioner has rated these plans yet.
+- **Not comparable to the earlier run.** The [earlier evaluation](../HELD-OUT-LIVE-RETRIEVAL.md) used GPT-6.2 Sol on 50 new scenarios, with a different rubric wording and different keys, so its numbers are not directly comparable with these.
+
+Scenarios and keys: [`scenarios/`](scenarios/), [`keys/`](keys/). The 200 plans and the judge's written reasons are held back for practitioner review, as in the earlier run, because they quote outside companies and sources.
+
+To rerun, put the merged `skills/` folder at `with/.claude/skills`, create an empty folder `empty/` next to the scripts, and run `build.py`, then `run.py with`, `run.py without`, `judge.py` and `tally.py`. Each script's first lines give its arguments.

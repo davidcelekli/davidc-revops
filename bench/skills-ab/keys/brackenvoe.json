@@ -1,0 +1,53 @@
+{
+ "slug": "brackenvoe",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Uneven lead distribution",
+   "description": "Round robin ignores capacity, time off and ramping, so some reps are flooded while others wait.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-first-touch"
+   ],
+   "leads_to": [],
+   "note": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share."
+  },
+  {
+   "title": "Self-serve and sales run as separate funnels",
+   "description": "Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "pqa-to-opportunity-rate"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "It doesn't. Signups live in the product database, and sales finds out when the customer mentions it."
+  },
+  {
+   "title": "Stage and status mixed up",
+   "description": "One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-disposition-coverage"
+   ],
+   "leads_to": [
+    "No path back from nurture"
+   ],
+   "note": "There is one field. It says MQL, Called twice, Qualified or On holiday."
+  }
+ ],
+ "healthy_notes": [
+  "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
+  "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument."
+ ]
+}

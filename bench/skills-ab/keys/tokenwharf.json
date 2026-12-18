@@ -1,0 +1,62 @@
+{
+ "slug": "tokenwharf",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Software platform",
+ "problems": [
+  {
+   "title": "Unbalanced territories",
+   "description": "Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "territory-potential-balance"
+   ],
+   "leads_to": [],
+   "note": "On nothing. They follow who joined first, and two reps have most of the good accounts."
+  },
+  {
+   "title": "Stage and status mixed up",
+   "description": "One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-disposition-coverage"
+   ],
+   "leads_to": [
+    "No path back from nurture"
+   ],
+   "note": "There is one field. It says MQL, Called twice, Qualified or On holiday."
+  },
+  {
+   "title": "Segments that don't predict the deal",
+   "description": "Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Unbalanced territories"
+   ],
+   "note": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups."
+  },
+  {
+   "title": "Slow or untiered lead response",
+   "description": "Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "SDR or sales leadership",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It waits in a shared inbox until someone looks, usually two days."
+  }
+ ],
+ "healthy_notes": [
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+  "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week."
+ ]
+}

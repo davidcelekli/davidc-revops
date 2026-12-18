@@ -1,0 +1,90 @@
+{
+ "slug": "ombrefield",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 207.1,
+ "cost_usd": 0.45259249999999995,
+ "tool_uses": [
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/SKILL.md"
+  },
+  {
+   "tool": "Glob",
+   "target": "."
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/CONTEXT.md"
+  },
+  {
+   "tool": "Glob",
+   "target": "."
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/revops-operating-system.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/data-model.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/gtm-planning-quotas.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/operating-cadences.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/revops-team-design.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/systems.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/operating-cadences.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/untested-automation-changes.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/quota-without-capacity.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/account-hierarchy-missing.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/connective/data-model.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/connective/operating-cadences.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/automation-failure-rate.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/revops-as-ticket-queue.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/comp-pays-wrong-behaviour.md"
+  }
+ ]
+}

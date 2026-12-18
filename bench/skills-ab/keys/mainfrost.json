@@ -1,0 +1,63 @@
+{
+ "slug": "mainfrost",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Enterprise, Field sales, Usage-based, Software platform, Complex deals",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters."
+  },
+  {
+   "title": "RevOps run as a ticket queue",
+   "description": "RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the RevOps leader",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy",
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Whatever comes in. The list is the ticket queue, first come, first served."
+  },
+  {
+   "title": "SLA breaches not tracked",
+   "description": "Service levels between teams are written down but nobody measures them, so breaches go unseen, managers aren't alerted and the targets stop meaning anything.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the timers",
+   "proof_one_acceptable_answer": [
+    "sla-compliance-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "Nothing happens. The targets are on a slide, and nobody measures them."
+  },
+  {
+   "title": "AI workflows without an owner",
+   "description": "AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the GTM engineer or systems owner builds",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was."
+  }
+ ],
+ "healthy_notes": [
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late.",
+  "Once, in March. Now each metric has one owner and one formula, on the first page.",
+  "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October."
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "slug": "satellune",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Field sales, Physical product, Complex deals",
+ "problems": [
+  {
+   "title": "Quotes built outside the CRM",
+   "description": "Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quote, order and invoice don't match"
+   ],
+   "note": "Accounts and deals are in the CRM. Quotes are in documents on people's drives."
+  },
+  {
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "stage-field-completeness"
+   ],
+   "leads_to": [
+    "Loss reasons nobody can learn from"
+   ],
+   "note": "None block and none warn. The list is in the onboarding deck."
+  }
+ ],
+ "healthy_notes": [
+  "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+  "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
+  "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause."
+ ]
+}

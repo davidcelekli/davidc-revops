@@ -1,0 +1,76 @@
+{
+ "slug": "korvanta",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Enterprise, Field sales, Transactional, Physical product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Forecast by gut, with no category rules",
+   "description": "Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "Each manager calls a number from experience; commit means whatever they need it to mean."
+  },
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and sales managers",
+   "proof_one_acceptable_answer": [
+    "close-date-push-rate"
+   ],
+   "leads_to": [
+    "Fixed coverage rule"
+   ],
+   "note": "A third of open deals have a close date in the past. We tidy up at quarter end."
+  },
+  {
+   "title": "Product launched before it can be quoted",
+   "description": "A new product or bundle goes on sale before its terms, pricing, CRM and CPQ products, price book entries, calculators, order forms and billing set-up exist.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the product owner runs the launch",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quotes built outside the CRM"
+   ],
+   "note": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand."
+  },
+  {
+   "title": "Quote, order and invoice don't match",
+   "description": "The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": null,
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [],
+   "note": "We don't know. Billing finds them one by one and changes the invoice by hand."
+  }
+ ],
+ "healthy_notes": [
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+  "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+  "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval."
+ ]
+}

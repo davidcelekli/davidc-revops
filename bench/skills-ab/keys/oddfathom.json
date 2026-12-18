@@ -1,0 +1,47 @@
+{
+ "slug": "oddfathom",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Early-stage, Product-led growth (PLG), Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Support reads the contract and types it into the admin screen, in a day or a week."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Nobody does. Finance finds one when the customer complains about the invoice."
+  },
+  {
+   "title": "Overdue invoices not chased",
+   "description": "First invoices go out late and overdue balances sit with no owner, so cash arrives weeks after it should.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "finance for collections",
+   "proof_one_acceptable_answer": [
+    "days-sales-outstanding"
+   ],
+   "leads_to": [],
+   "note": "Nobody owns it. We notice when cash is short."
+  }
+ ],
+ "healthy_notes": []
+}

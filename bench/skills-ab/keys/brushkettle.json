@@ -1,0 +1,41 @@
+{
+ "slug": "brushkettle",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Seat subscription, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and sales managers",
+   "proof_one_acceptable_answer": [
+    "close-date-push-rate"
+   ],
+   "leads_to": [
+    "Fixed coverage rule"
+   ],
+   "note": "A third of open deals have a close date in the past. We tidy up at quarter end."
+  }
+ ],
+ "healthy_notes": [
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+  "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+  "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval.",
+  "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked."
+ ]
+}

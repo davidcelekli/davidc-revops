@@ -1,0 +1,40 @@
+{
+ "slug": "parrowind",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Fixed coverage rule",
+   "description": "Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "pipeline-coverage"
+   ],
+   "leads_to": [],
+   "note": "Three times quota, for every team, because that is the rule everyone uses."
+  },
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  }
+ ],
+ "healthy_notes": [
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval.",
+  "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same."
+ ]
+}

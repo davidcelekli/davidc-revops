@@ -1,0 +1,64 @@
+{
+ "slug": "vexarbor",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Inside sales, Product-led growth (PLG), Hybrid motion, Hybrid pricing, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Context lost at the CS handoff",
+   "description": "The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value"
+   ],
+   "leads_to": [
+    "Onboarding without success criteria"
+   ],
+   "note": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  },
+  {
+   "title": "Redlines on every deal",
+   "description": "Any buyer can redline the contract or send its own paper, whatever the deal size, so legal is a bottleneck and small deals carry enterprise contract cycles.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "legal",
+   "proof_one_acceptable_answer": [
+    "contract-cycle-time"
+   ],
+   "leads_to": [],
+   "note": "Everyone negotiates, even at two thousand a year. Legal sees every contract."
+  },
+  {
+   "title": "Discounting before value is agreed",
+   "description": "Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership with the Deal desk",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "On the first call, usually before anyone asks. It gets the next meeting."
+  }
+ ],
+ "healthy_notes": [
+  "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval."
+ ]
+}

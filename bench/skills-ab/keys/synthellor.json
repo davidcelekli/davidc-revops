@@ -1,0 +1,25 @@
+{
+ "slug": "synthellor",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Early-stage, Small business (SMB), Hybrid motion, Data product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Usage delivered but not billed",
+   "description": "The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "billing operations",
+   "proof_one_acceptable_answer": [
+    "unbilled-usage-rate"
+   ],
+   "leads_to": [],
+   "note": "Someone exports the meter and types the overage. Nobody compares it with the rate in the contract."
+  }
+ ],
+ "healthy_notes": [
+  "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded.",
+  "The desk checks every one. Last quarter it found two differences and fixed both before the invoice."
+ ]
+}

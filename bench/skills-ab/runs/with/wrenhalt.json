@@ -1,0 +1,58 @@
+{
+ "slug": "wrenhalt",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 38.6,
+ "cost_usd": 0.2505047,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": ".claude/skills/revops-complete-audit/references/wiki/**"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/revops-operating-system.md"
+  },
+  {
+   "tool": "Glob",
+   "target": ".claude/skills/revops-complete-audit/references/wiki/{connective,failure-modes}/*{data-model,field,enablement,battlecard,comp,compensation,cadence,cutoff,team,ownership,campaign,renewal}*.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/operating-cadences.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/revops-team-design.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/data-model.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/comp-pays-wrong-behaviour.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/wiki/connective/operating-cadences.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/revops-team-design.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/undocumented-crm-fields.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/stale-playbooks-and-battlecards.md"
+  }
+ ]
+}

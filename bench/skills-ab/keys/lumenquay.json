@@ -1,0 +1,65 @@
+{
+ "slug": "lumenquay",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Support reads the contract and types it into the admin screen, in a day or a week."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Nobody does. Finance finds one when the customer complains about the invoice."
+  },
+  {
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "stage-field-completeness"
+   ],
+   "leads_to": [
+    "Loss reasons nobody can learn from"
+   ],
+   "note": "The guide lists five fields. Nothing stops you, so most deals in proposal have two of them."
+  },
+  {
+   "title": "Side terms agreed outside the deal desk",
+   "description": "Reps agree terms by email, in side letters or by hand on the order form, so finance, billing and revenue recognition never see them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk runs the process",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share"
+   ],
+   "leads_to": [],
+   "note": "Yes, by email. Finance heard of one when the customer stopped paying and quoted it back."
+  }
+ ],
+ "healthy_notes": [
+  "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
+  "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+  "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals."
+ ]
+}

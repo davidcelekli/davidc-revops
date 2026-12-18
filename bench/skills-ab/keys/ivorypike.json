@@ -1,0 +1,27 @@
+{
+ "slug": "ivorypike",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Small business (SMB), Inside sales, Product-led growth (PLG), Hybrid motion, Seat subscription, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Compensation plan that pays for the wrong behaviour",
+   "description": "Commission, credit and quota rules reward deal timing, discounting, or revenue the seller didn't influence, instead of the outcomes the company wants.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales compensation (RevOps",
+   "proof_one_acceptable_answer": [
+    "quota-attainment"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "Finance sees one total a year. It turned out we paid full commission on renewals nobody worked."
+  }
+ ],
+ "healthy_notes": [
+  "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+  "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise."
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "slug": "otavelle",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Mid-market, Hybrid motion, Hybrid pricing, Physical product, Sensitive data",
+ "problems": [
+  {
+   "title": "Pricing or meter change surprises customers",
+   "description": "A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "product and finance decide the change",
+   "proof_one_acceptable_answer": [
+    "gross-revenue-retention"
+   ],
+   "leads_to": [],
+   "note": "They found out from the invoice. We refunded about forty and stopped counting."
+  }
+ ],
+ "healthy_notes": [
+  "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
+  "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute."
+ ]
+}

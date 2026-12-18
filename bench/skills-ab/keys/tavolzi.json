@@ -1,0 +1,63 @@
+{
+ "slug": "tavolzi",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Hybrid motion, Inside sales, Hybrid pricing, Physical product, Simple deals, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Pipeline credit disputed between teams",
+   "description": "Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Sales and marketing each claim the same deals; the last campaign import overwrote the source."
+  },
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  },
+  {
+   "title": "Uneven lead distribution",
+   "description": "Round robin ignores capacity, time off and ramping, so some reps are flooded while others wait.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-first-touch"
+   ],
+   "leads_to": [],
+   "note": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share."
+  },
+  {
+   "title": "SDR handoff without agreed criteria",
+   "description": "SDRs hand meetings to account executives with no written definition of a qualified meeting and no acceptance step, so many are rejected or quietly dropped.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR and sales leaders",
+   "proof_one_acceptable_answer": [
+    "pipeline-per-sdr"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "If they turned up, it counts. AEs say half of them were a waste of time."
+  }
+ ],
+ "healthy_notes": [
+  "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+  "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose.",
+  "Five fields, filled by enrichment. The founders still like to describe it as a feeling."
+ ]
+}

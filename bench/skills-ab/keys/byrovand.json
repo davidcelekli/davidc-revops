@@ -1,0 +1,66 @@
+{
+ "slug": "byrovand",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Services-heavy, Professional services, Complex deals, Sensitive data",
+ "problems": [
+  {
+   "title": "AI workflows without an owner",
+   "description": "AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the GTM engineer or systems owner builds",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was."
+  },
+  {
+   "title": "Routing rules nobody can explain",
+   "description": "Routing logic is spread across tools, written in an order nobody documented, and changed without testing, so nobody can say why a lead went where it did.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted",
+    "Leads stuck unassigned"
+   ],
+   "note": "Maybe forty, in three tools. Two of them assign the owner, and we don't know which runs last."
+  },
+  {
+   "title": "Quotes built outside the CRM",
+   "description": "Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quote, order and invoice don't match"
+   ],
+   "note": "Accounts and deals are in the CRM. Quotes are in documents on people's drives."
+  },
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  }
+ ],
+ "healthy_notes": [
+  "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap.",
+  "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part."
+ ]
+}

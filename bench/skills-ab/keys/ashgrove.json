@@ -1,0 +1,40 @@
+{
+ "slug": "ashgrove",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Inside sales, Hybrid pricing, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Slow or untiered lead response",
+   "description": "Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "SDR or sales leadership",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It waits in a shared inbox until someone looks, usually two days."
+  },
+  {
+   "title": "AI SDR deployed without a baseline",
+   "description": "An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR leader",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "An agent has written to every lead since May. Nobody noted what people converted before that."
+  }
+ ],
+ "healthy_notes": [
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+  "We count leads, but the target and the bonus are on pipeline that sales accepted."
+ ]
+}

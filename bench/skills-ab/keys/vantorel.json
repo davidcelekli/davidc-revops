@@ -1,0 +1,54 @@
+{
+ "slug": "vantorel",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Enterprise, Field sales, Seat subscription, Software platform, Complex deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "Forever. Nothing happens; a third have had no activity this year."
+  },
+  {
+   "title": "Undocumented CRM fields",
+   "description": "CRM fields are added on request with no written meaning, allowed values, owner or user, so people fill them in differently, reports disagree and nobody dares remove anything.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": null,
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [
+    "Conflicting metric definitions"
+   ],
+   "note": "There isn't one. Anyone can add a field, and there are four for industry."
+  },
+  {
+   "title": "Decks built by hand",
+   "description": "All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the dashboard and finance reconciles revenue",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [
+    "Conflicting metric definitions"
+   ],
+   "note": "An analyst, from eight exports, for four days. The two decks had different churn last time."
+  }
+ ],
+ "healthy_notes": [
+  "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception."
+ ]
+}

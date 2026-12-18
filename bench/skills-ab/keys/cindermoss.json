@@ -1,0 +1,55 @@
+{
+ "slug": "cindermoss",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Quotas set top-down without a capacity check",
+   "description": "The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and finance",
+   "proof_one_acceptable_answer": [
+    "quota-attainment"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "From the target. We divided it by the open seats and hired against that."
+  },
+  {
+   "title": "ICP not usable in data",
+   "description": "The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Stale scoring model",
+    "Segments that don't predict the deal"
+   ],
+   "note": "We know them when we see them; none of it is a field."
+  },
+  {
+   "title": "Stale scoring model",
+   "description": "Lead and account scores were set once and never tested against wins, and engagement never decays.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins."
+  }
+ ],
+ "healthy_notes": [
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose.",
+  "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it."
+ ]
+}

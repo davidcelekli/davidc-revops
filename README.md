@@ -10,7 +10,7 @@ interviews to resolve evidence gaps. Call notes can apply explicitly approved ch
 or a CSV import file with `--execute` after writing a rollback file. The other skills are read-only.
 
 [Read the RevOps wiki](https://davidcelekli.com/wiki/) · [Run the complete audit](skills/revops-complete-audit/SKILL.md) ·
-[See the held-out evaluation](bench/HELD-OUT-LIVE-RETRIEVAL.md)
+[Do the skills help?](bench/skills-ab/README.md)
 
 | Skill | Question it answers | Status |
 |---|---|---|
@@ -344,6 +344,8 @@ the others; when there is no majority it refuses and names the copies.
 The [blind paired retrieval evaluation](bench/HELD-OUT-LIVE-RETRIEVAL.md) compared 100 reports on 50 new
 synthetic scenarios. GPT-6.2 Sol with live skill and wiki retrieval passed 291 of 300 rubric checks.
 The baseline passed 229 of 300. A separate blinded model judged the reports, and practitioner ratings are pending.
+A [second paired test](bench/skills-ab/README.md) on the 100 demo companies used Claude Sonnet 5.5: with the skills it passed
+493 of 600 checks and 37 of 100 plans passed all six, against 351 of 600 and 4 of 100 without. These companies are not held out.
 
 `bench/` tests all 19 skills against 100 simulated companies of different sizes, industries, eras and sales
 motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and transactional; AI-native

@@ -1,0 +1,52 @@
+{
+ "slug": "telquora",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Hybrid motion, Partner and channel, Usage-based, Complex deals",
+ "problems": [
+  {
+   "title": "Ramp and attrition left out of the plan",
+   "description": "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with finance and recruiting",
+   "proof_one_acceptable_answer": [
+    "capacity-coverage"
+   ],
+   "leads_to": [
+    "Quotas set top-down without a capacity check"
+   ],
+   "note": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June."
+  },
+  {
+   "title": "Pipeline credit disputed between teams",
+   "description": "Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Sales and marketing each claim the same deals; the last campaign import overwrote the source."
+  },
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  }
+ ],
+ "healthy_notes": [
+  "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should."
+ ]
+}
