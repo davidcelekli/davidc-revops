@@ -1,0 +1,61 @@
+{
+ "slug": "pawmetrik",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Software platform, Simple deals, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters."
+  },
+  {
+   "title": "Decks built by hand",
+   "description": "All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the dashboard and finance reconciles revenue",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [
+    "Conflicting metric definitions"
+   ],
+   "note": "An analyst, from eight exports, for four days. The two decks had different churn last time."
+  },
+  {
+   "title": "Reviews without actions",
+   "description": "Hygiene reviews, lookbacks and QBRs end in discussion, not in CRM changes or owned commitments, so the same problems return.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the meeting's chair for actions",
+   "proof_one_acceptable_answer": [
+    "crm-update-cutoff-compliance"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down."
+  },
+  {
+   "title": "AI SDR deployed without a baseline",
+   "description": "An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR leader",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "One agent that books meetings. Support owns it and fixes it; we have no figure from before it started."
+  }
+ ],
+ "healthy_notes": []
+}

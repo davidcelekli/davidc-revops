@@ -1,0 +1,41 @@
+{
+ "slug": "vantorel",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Seat subscription, Software platform, Complex deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "AI SDR deployed without a baseline",
+   "description": "An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR leader",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "An agent has written to every lead since May. Nobody noted what people converted before that."
+  },
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  }
+ ],
+ "healthy_notes": [
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+  "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week.",
+  "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since."
+ ]
+}

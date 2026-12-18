@@ -1,0 +1,41 @@
+{
+ "slug": "telquora",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Enterprise, Hybrid motion, Partner and channel, Usage-based, Complex deals",
+ "problems": [
+  {
+   "title": "Fixed coverage rule",
+   "description": "Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "pipeline-coverage"
+   ],
+   "leads_to": [],
+   "note": "Three times quota, for every team, because that is the rule everyone uses."
+  },
+  {
+   "title": "Stages describe seller activity, not buyer progress",
+   "description": "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "opportunity-stage-conversion"
+   ],
+   "leads_to": [
+    "Stage requirements that aren't enforced",
+    "Fixed coverage rule"
+   ],
+   "note": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did."
+  }
+ ],
+ "healthy_notes": [
+  "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+  "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+  "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record."
+ ]
+}

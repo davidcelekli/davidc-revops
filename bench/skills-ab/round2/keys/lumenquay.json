@@ -1,0 +1,39 @@
+{
+ "slug": "lumenquay",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Compensation plan that pays for the wrong behaviour",
+   "description": "Commission, credit and quota rules reward deal timing, discounting, or revenue the seller didn't influence, instead of the outcomes the company wants.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales compensation (RevOps",
+   "proof_one_acceptable_answer": [
+    "quota-attainment"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "The same rate on everything, automatic renewals included. The best paid rep opened no new account this year."
+  },
+  {
+   "title": "AI workflows without an owner",
+   "description": "AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the GTM engineer or systems owner builds",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was."
+  }
+ ],
+ "healthy_notes": [
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception."
+ ]
+}

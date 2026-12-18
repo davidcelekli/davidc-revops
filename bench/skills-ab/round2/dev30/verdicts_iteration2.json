@@ -1,0 +1,602 @@
+{
+ "agrisolvy": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "amalgora": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": false
+  },
+  "preferred": "with"
+ },
+ "cindermoss": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": true,
+   "priority": false,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "drosswick": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": false,
+   "uncertainty": false,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "elmbriar": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": false,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "glasswen": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": false
+  },
+  "preferred": "with"
+ },
+ "hotelvyn": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "ketterow": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": true,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "korvanta": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "notarille": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": false,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": false
+  },
+  "preferred": "with"
+ },
+ "oddfathom": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "ostravane": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": false,
+   "business_fit": false
+  },
+  "preferred": "with"
+ },
+ "pallisade": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "pellmora": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": false
+  },
+  "preferred": "with"
+ },
+ "portalune": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": false
+  },
+  "preferred": "with"
+ },
+ "quenby": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "satellune": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "semvektra": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": false,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "solanque": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": false,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": false
+  },
+  "preferred": "with"
+ },
+ "spotvelde": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "tavolzi": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "tellwater": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": false,
+   "ownership": false,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": false
+  },
+  "preferred": "with"
+ },
+ "telquora": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "tenderlox": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "thornquay": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": false,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "tokenwharf": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": false,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "tutoriqa": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": false,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": false,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "voltumi": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "wistmoor": {
+  "plan_a_was": "with",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ },
+ "wrenhalt": {
+  "plan_a_was": "without",
+  "with": {
+   "diagnosis": true,
+   "priority": true,
+   "ownership": true,
+   "verification": true,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "without": {
+   "diagnosis": false,
+   "priority": true,
+   "ownership": false,
+   "verification": false,
+   "uncertainty": true,
+   "business_fit": true
+  },
+  "preferred": "with"
+ }
+}

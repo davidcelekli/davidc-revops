@@ -1,0 +1,41 @@
+{
+ "slug": "wistmoor",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Inside sales, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "Forever. Nothing happens; a third have had no activity this year."
+  },
+  {
+   "title": "Quotas set top-down without a capacity check",
+   "description": "The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and finance",
+   "proof_one_acceptable_answer": [
+    "quota-attainment"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "It started from the board's number, divided by the reps we have. Nobody asked if they could carry it."
+  }
+ ],
+ "healthy_notes": [
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+  "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point."
+ ]
+}

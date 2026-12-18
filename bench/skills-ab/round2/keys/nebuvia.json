@@ -1,0 +1,53 @@
+{
+ "slug": "nebuvia",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Hybrid motion, Hybrid pricing, Data product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Stage and status mixed up",
+   "description": "One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-disposition-coverage"
+   ],
+   "leads_to": [
+    "No path back from nurture"
+   ],
+   "note": "There is one field. It says MQL, Called twice, Qualified or On holiday."
+  },
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  },
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  }
+ ],
+ "healthy_notes": [
+  "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
+  "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week."
+ ]
+}

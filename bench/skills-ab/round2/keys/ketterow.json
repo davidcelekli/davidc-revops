@@ -1,0 +1,61 @@
+{
+ "slug": "ketterow",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Redlines on every deal",
+   "description": "Any buyer can redline the contract or send its own paper, whatever the deal size, so legal is a bottleneck and small deals carry enterprise contract cycles.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "legal",
+   "proof_one_acceptable_answer": [
+    "contract-cycle-time"
+   ],
+   "leads_to": [],
+   "note": "Everyone negotiates, even at two thousand a year. Legal sees every contract."
+  },
+  {
+   "title": "Churn not classified",
+   "description": "Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "customer success leadership",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "We know the total. The reason is blank on most of them."
+  },
+  {
+   "title": "Ramp and attrition left out of the plan",
+   "description": "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with finance and recruiting",
+   "proof_one_acceptable_answer": [
+    "capacity-coverage"
+   ],
+   "leads_to": [
+    "Quotas set top-down without a capacity check"
+   ],
+   "note": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one."
+  },
+  {
+   "title": "Fixed coverage rule",
+   "description": "Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "pipeline-coverage"
+   ],
+   "leads_to": [],
+   "note": "Three times quota, for every team, because that is the rule everyone uses."
+  }
+ ],
+ "healthy_notes": [
+  "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval."
+ ]
+}

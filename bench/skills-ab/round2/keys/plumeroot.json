@@ -1,0 +1,54 @@
+{
+ "slug": "plumeroot",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Sales and deal execution"
+ ],
+ "segments": "Early-stage, Inside sales, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Support reads the contract and types it into the admin screen, in a day or a week."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Nobody does. Finance finds one when the customer complains about the invoice."
+  },
+  {
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "stage-field-completeness"
+   ],
+   "leads_to": [
+    "Loss reasons nobody can learn from"
+   ],
+   "note": "The guide lists five fields. Nothing stops you, so most deals in proposal have two of them."
+  }
+ ],
+ "healthy_notes": [
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+  "Managers do call a number, against written rules for commit, and the two are compared on Monday."
+ ]
+}

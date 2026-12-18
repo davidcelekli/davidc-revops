@@ -1,0 +1,67 @@
+{
+ "slug": "helpdrona",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Usage-based, Software platform, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Context lost at the CS handoff",
+   "description": "The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value"
+   ],
+   "leads_to": [
+    "Onboarding without success criteria"
+   ],
+   "note": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  },
+  {
+   "title": "Product launched before it can be quoted",
+   "description": "A new product or bundle goes on sale before its terms, pricing, CRM and CPQ products, price book entries, calculators, order forms and billing set-up exist.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the product owner runs the launch",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quotes built outside the CRM"
+   ],
+   "note": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand."
+  },
+  {
+   "title": "Single-threaded deals",
+   "description": "Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales managers",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "One contact each, in all six. We met the person who signs on the last call, if at all."
+  }
+ ],
+ "healthy_notes": [
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval."
+ ]
+}

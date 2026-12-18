@@ -1,0 +1,42 @@
+{
+ "slug": "betonrix",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Enterprise, Field sales, Services-heavy, Physical product, Professional services",
+ "problems": [
+  {
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "stage-field-completeness"
+   ],
+   "leads_to": [
+    "Loss reasons nobody can learn from"
+   ],
+   "note": "The guide lists five fields. Nothing stops you, so most deals in proposal have two of them."
+  },
+  {
+   "title": "Unclear discount authority",
+   "description": "Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk or sales operations writes and maintains the matrix",
+   "proof_one_acceptable_answer": [
+    "average-discount-by-band"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "It depends who you ask. Approvals are in chat."
+  }
+ ],
+ "healthy_notes": [
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked."
+ ]
+}

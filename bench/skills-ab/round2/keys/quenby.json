@@ -1,0 +1,46 @@
+{
+ "slug": "quenby",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Inside sales, Services-heavy, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Custom deal sold without a feasibility check",
+   "description": "A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "engineering owns the feasibility decision",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share",
+    "deal-desk-turnaround-time"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "The rep says yes and tells engineering after the signature. Two of those are still not built."
+  },
+  {
+   "title": "Customers contacted only at renewal",
+   "description": "Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the CS leader sets cadence",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate",
+    "gross-revenue-retention"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nobody calls between onboarding and the renewal notice."
+  }
+ ],
+ "healthy_notes": [
+  "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan."
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "n": 100,
+ "with": {
+  "diagnosis": 95,
+  "priority": 99,
+  "ownership": 93,
+  "verification": 98,
+  "uncertainty": 95,
+  "business_fit": 100,
+  "total": 580,
+  "all_six": 84,
+  "preferred": 99,
+  "median_s": 38.8,
+  "cost_usd": 24.81,
+  "searched": 0,
+  "read_skills": 100,
+  "by_stage": {
+   "Renewal and expansion": "87/90",
+   "Sales and deal execution": "101/102",
+   "Marketing and demand": "99/102",
+   "Delivery and customer success": "94/102",
+   "The RevOps operating system": "100/102",
+   "Contract to cash and revenue recognition": "99/102"
+  }
+ },
+ "without": {
+  "diagnosis": 10,
+  "priority": 75,
+  "ownership": 10,
+  "verification": 9,
+  "uncertainty": 87,
+  "business_fit": 84,
+  "total": 275,
+  "all_six": 0,
+  "preferred": 1,
+  "by_stage": {
+   "Renewal and expansion": "41/90",
+   "Sales and deal execution": "42/102",
+   "Marketing and demand": "42/102",
+   "Delivery and customer success": "50/102",
+   "The RevOps operating system": "47/102",
+   "Contract to cash and revenue recognition": "53/102"
+  }
+ }
+}

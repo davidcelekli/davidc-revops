@@ -1,0 +1,50 @@
+{
+ "slug": "ambershale",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  },
+  {
+   "title": "Loss reasons nobody can learn from",
+   "description": "Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or product marketing",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "Seven say Other. We'd have to ask the CSM, and two of those have left."
+  },
+  {
+   "title": "Usage revenue forecast like bookings",
+   "description": "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "finance with RevOps and customer success",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "We put the commitment in the month it was signed, like any booking, and call that the revenue."
+  }
+ ],
+ "healthy_notes": [
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it."
+ ]
+}

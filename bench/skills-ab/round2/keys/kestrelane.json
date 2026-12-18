@@ -1,0 +1,81 @@
+{
+ "slug": "kestrelane",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Context lost at the CS handoff",
+   "description": "The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value"
+   ],
+   "leads_to": [
+    "Onboarding without success criteria"
+   ],
+   "note": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  },
+  {
+   "title": "Routing rules nobody can explain",
+   "description": "Routing logic is spread across tools, written in an order nobody documented, and changed without testing, so nobody can say why a lead went where it did.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted",
+    "Leads stuck unassigned"
+   ],
+   "note": "Somewhere in three tools. The person who built it left, and nobody dares touch it."
+  },
+  {
+   "title": "Undefined lifecycle stages",
+   "description": "MAL, MQL, SAL and SQL have no written, agreed definitions, so each team counts them differently.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Stage and status mixed up",
+    "Stale scoring model"
+   ],
+   "note": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers."
+  },
+  {
+   "title": "ICP not usable in data",
+   "description": "The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Stale scoring model",
+    "Segments that don't predict the deal"
+   ],
+   "note": "We know them when we see them; none of it is a field."
+  }
+ ],
+ "healthy_notes": [
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should."
+ ]
+}

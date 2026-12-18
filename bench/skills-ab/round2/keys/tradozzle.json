@@ -1,0 +1,51 @@
+{
+ "slug": "tradozzle",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Two-sided marketplace, Transactional, Physical product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "No path back from nurture",
+   "description": "Leads that say \"not now\" go into nurture and never come back to sales, or come back without their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "marketing operations",
+   "proof_one_acceptable_answer": [
+    "recycled-lead-reactivation-rate"
+   ],
+   "leads_to": [],
+   "note": "It is closed as lost and nobody looks again."
+  },
+  {
+   "title": "SDR handoff without agreed criteria",
+   "description": "SDRs hand meetings to account executives with no written definition of a qualified meeting and no acceptance step, so many are rejected or quietly dropped.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR and sales leaders",
+   "proof_one_acceptable_answer": [
+    "pipeline-per-sdr"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "If they turned up, it counts. AEs say half of them were a waste of time."
+  },
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  }
+ ],
+ "healthy_notes": [
+  "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should."
+ ]
+}

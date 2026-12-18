@@ -1,0 +1,42 @@
+{
+ "slug": "quillfen",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Marketing and demand"
+ ],
+ "segments": "Early-stage, Small business (SMB), Field sales, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Routing rules nobody can explain",
+   "description": "Routing logic is spread across tools, written in an order nobody documented, and changed without testing, so nobody can say why a lead went where it did.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted",
+    "Leads stuck unassigned"
+   ],
+   "note": "Somewhere in three tools. The person who built it left, and nobody dares touch it."
+  },
+  {
+   "title": "RPO read as a revenue forecast",
+   "description": "Contracted revenue not yet recognised (RPO and cRPO) is used as the revenue forecast, although it leaves out pay-as-you-go and arrears-billed usage and depends on when customers consume.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "finance",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "It is everything signed, so the board uses it as next year's revenue."
+  }
+ ],
+ "healthy_notes": [
+  "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+  "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
+  "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week."
+ ]
+}

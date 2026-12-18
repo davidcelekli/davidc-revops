@@ -1,0 +1,53 @@
+{
+ "slug": "nettlebank",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Quotas set top-down without a capacity check",
+   "description": "The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and finance",
+   "proof_one_acceptable_answer": [
+    "quota-attainment"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "From the target. We divided it by the open seats and hired against that."
+  },
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  },
+  {
+   "title": "SDR handoff without agreed criteria",
+   "description": "SDRs hand meetings to account executives with no written definition of a qualified meeting and no acceptance step, so many are rejected or quietly dropped.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR and sales leaders",
+   "proof_one_acceptable_answer": [
+    "pipeline-per-sdr"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "If they turned up, it counts. AEs say half of them were a waste of time."
+  }
+ ],
+ "healthy_notes": [
+  "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "We count leads, but the target and the bonus are on pipeline that sales accepted."
+ ]
+}

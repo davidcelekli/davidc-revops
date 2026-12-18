@@ -1,0 +1,38 @@
+{
+ "slug": "agrisolvy",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Field sales, Hybrid pricing, Physical product, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Slow or untiered lead response",
+   "description": "Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "SDR or sales leadership",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It waits in a shared inbox until someone looks, usually two days."
+  },
+  {
+   "title": "Usage delivered but not billed",
+   "description": "The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "billing operations",
+   "proof_one_acceptable_answer": [
+    "unbilled-usage-rate"
+   ],
+   "leads_to": [],
+   "note": "Someone exports the meter and types the overage. Nobody compares it with the rate in the contract."
+  }
+ ],
+ "healthy_notes": [
+  "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+  "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave."
+ ]
+}

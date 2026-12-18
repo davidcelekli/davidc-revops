@@ -1,0 +1,41 @@
+{
+ "slug": "ivorypike",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Inside sales, Product-led growth (PLG), Hybrid motion, Seat subscription, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "stage-field-completeness"
+   ],
+   "leads_to": [
+    "Loss reasons nobody can learn from"
+   ],
+   "note": "None block and none warn. The list is in the onboarding deck."
+  },
+  {
+   "title": "SLA breaches not tracked",
+   "description": "Service levels between teams are written down but nobody measures them, so breaches go unseen, managers aren't alerted and the targets stop meaning anything.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the timers",
+   "proof_one_acceptable_answer": [
+    "sla-compliance-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "Nothing happens. The targets are on a slide, and nobody measures them."
+  }
+ ],
+ "healthy_notes": [
+  "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late."
+ ]
+}

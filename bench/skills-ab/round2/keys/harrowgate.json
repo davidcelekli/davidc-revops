@@ -1,0 +1,55 @@
+{
+ "slug": "harrowgate",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Seat subscription, Physical product, Complex deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "ICP not usable in data",
+   "description": "The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Stale scoring model",
+    "Segments that don't predict the deal"
+   ],
+   "note": "We know them when we see them; none of it is a field."
+  },
+  {
+   "title": "Customers contacted only at renewal",
+   "description": "Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the CS leader sets cadence",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate",
+    "gross-revenue-retention"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nobody calls between onboarding and the renewal notice."
+  },
+  {
+   "title": "Stale scoring model",
+   "description": "Lead and account scores were set once and never tested against wins, and engagement never decays.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins."
+  }
+ ],
+ "healthy_notes": [
+  "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose."
+ ]
+}

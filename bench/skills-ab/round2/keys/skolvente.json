@@ -1,0 +1,41 @@
+{
+ "slug": "skolvente",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Seat subscription, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Ramp and attrition left out of the plan",
+   "description": "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with finance and recruiting",
+   "proof_one_acceptable_answer": [
+    "capacity-coverage"
+   ],
+   "leads_to": [
+    "Quotas set top-down without a capacity check"
+   ],
+   "note": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June."
+  },
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  }
+ ],
+ "healthy_notes": [
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+  "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+  "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument."
+ ]
+}

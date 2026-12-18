@@ -1,0 +1,61 @@
+{
+ "slug": "solanque",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Partner and channel, Physical product",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters."
+  },
+  {
+   "title": "Forecast call on stale data",
+   "description": "The weekly forecast call runs before the pipeline is updated and cleaned, so the number rests on old close dates, stages and amounts.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps sets the cutoff and reports",
+   "proof_one_acceptable_answer": [
+    "crm-update-cutoff-compliance",
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "There is no cutoff. Half the pipeline is updated during the call."
+  },
+  {
+   "title": "Automation changes made without testing",
+   "description": "CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or sales systems",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "Straight in production on a Friday. We found out on Monday."
+  },
+  {
+   "title": "Stale playbooks and battlecards",
+   "description": "Rules of engagement, SOPs, playbooks and battlecards were never written, or have no owner, review date or refresh trigger, so they drift from current processes, prices and competitors, and reps stop using them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": null,
+   "proof_one_acceptable_answer": [
+    "enablement-content-usage",
+    "competitive-win-rate"
+   ],
+   "leads_to": [],
+   "note": "In a shared drive, with no owner. The main battlecard is about a product they stopped selling in 2023."
+  }
+ ],
+ "healthy_notes": [
+  "Last month, by the CRM administrator. It lists 40 unused fields due for removal."
+ ]
+}
