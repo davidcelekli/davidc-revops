@@ -1,0 +1,34 @@
+{
+ "slug": "sundrelle",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 34.5,
+ "cost_usd": 0.3252634,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Skill",
+   "target": "revops-onboarding-support"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit/references"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/onboarding-implementation.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/customer-success.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/health-score-churn-lift.md"
+  }
+ ]
+}

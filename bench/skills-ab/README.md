@@ -58,6 +58,22 @@ How to read it:
 - **Uncertainty did not improve.** Most remaining failures there cite a benchmark that the wiki itself sources, such as a named survey. The rule allows that when the source is given, but this judge counts any figure not in the notes as unsupported.
 - **Before the split.** The five gaps were first spotted in a sample of reasons drawn from all 100 companies, before the split, so the kept-aside half is not fully unseen.
 
+The model then wrote plans with the fixed skills for the other 50 companies too, which gives a full 100 after the fix. Half of these companies were used to write the rules, so the kept-aside table above is the fair test; this one shows where all 100 now stand. Each pair was graded blind against the same plan without the skills.
+
+| All 100 companies, after the fix | With the skills | Without |
+|:--|--:|--:|
+| Rubric checks passed | 556 of 600 | 312 of 600 |
+| Plans passing all six checks | 63 of 100 | 0 of 100 |
+| Judge preferred | 98 of 100 | 2 of 100 |
+| Diagnosis | 92 | 12 |
+| Priority | 98 | 76 |
+| Ownership | 88 | 27 |
+| Verification | 98 | 16 |
+| Uncertainty | 81 | 89 |
+| Business fit | 99 | 92 |
+
+The plans without the skills were not rewritten, yet this grading scored them 312 of 600, against 351 in the first run. Judge drift of that size applies to both arms, and it is one reason to rely on the kept-aside comparison. Uncertainty is still the check where the plans without the skills do better.
+
 Verdicts and run logs: [`retest/`](retest/).
 
 ## Method
