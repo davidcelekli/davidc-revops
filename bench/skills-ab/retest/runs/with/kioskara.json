@@ -1,0 +1,50 @@
+{
+ "slug": "kioskara",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 43.5,
+ "cost_usd": 0.47094289999999994,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/cpq-quoting.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/deal-desk.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/renewals-expansion.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/stage-field-completeness.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/loss-reason-quality.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/metrics/forecast-accuracy.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/custom-deal-without-feasibility-check.md"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "slug": "ashgrove",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 56.3,
+ "cost_usd": 0.39795759999999997,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/stages/marketing-demand.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/sdr-bdr.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/areas/marketing.md"
+  },
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/slow-untiered-lead-response.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/ai-sdr-without-baseline.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
+  }
+ ]
+}
