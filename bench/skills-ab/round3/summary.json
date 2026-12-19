@@ -1,0 +1,91 @@
+{
+ "n": 100,
+ "with": {
+  "diagnosis": 91,
+  "priority": 97,
+  "ownership": 93,
+  "verification": 100,
+  "uncertainty": 98,
+  "business_fit": 100,
+  "total": 579,
+  "all_six": 85,
+  "preferred": 100,
+  "median_s": 37.5,
+  "cost_usd": 21.48,
+  "searched": 0,
+  "read_skills": 100,
+  "by_stage": {
+   "Contract to cash and revenue recognition": "94/96",
+   "Renewal and expansion": "91/96",
+   "Delivery and customer success": "96/102",
+   "Sales and deal execution": "101/102",
+   "The RevOps operating system": "97/102",
+   "Marketing and demand": "100/102"
+  }
+ },
+ "without": {
+  "diagnosis": 7,
+  "priority": 73,
+  "ownership": 13,
+  "verification": 8,
+  "uncertainty": 87,
+  "business_fit": 84,
+  "total": 272,
+  "all_six": 0,
+  "preferred": 0,
+  "median_s": 19.1,
+  "cost_usd": 2.5,
+  "searched": 0,
+  "by_stage": {
+   "Contract to cash and revenue recognition": "46/96",
+   "Renewal and expansion": "49/96",
+   "Delivery and customer success": "46/102",
+   "Sales and deal execution": "44/102",
+   "The RevOps operating system": "44/102",
+   "Marketing and demand": "43/102"
+  }
+ },
+ "swapped_grading": {
+  "n": 100,
+  "with": {
+   "diagnosis": 92,
+   "priority": 96,
+   "ownership": 97,
+   "verification": 99,
+   "uncertainty": 98,
+   "business_fit": 99,
+   "total": 581,
+   "all_six": 86,
+   "preferred": 99,
+   "by_stage": {
+    "Contract to cash and revenue recognition": "93/96",
+    "Renewal and expansion": "92/96",
+    "Delivery and customer success": "96/102",
+    "Sales and deal execution": "101/102",
+    "The RevOps operating system": "99/102",
+    "Marketing and demand": "100/102"
+   }
+  },
+  "without": {
+   "diagnosis": 5,
+   "priority": 73,
+   "ownership": 18,
+   "verification": 5,
+   "uncertainty": 93,
+   "business_fit": 90,
+   "total": 284,
+   "all_six": 0,
+   "preferred": 1,
+   "by_stage": {
+    "Contract to cash and revenue recognition": "49/96",
+    "Renewal and expansion": "52/96",
+    "Delivery and customer success": "49/102",
+    "Sales and deal execution": "44/102",
+    "The RevOps operating system": "46/102",
+    "Marketing and demand": "44/102"
+   }
+  }
+ },
+ "skills_commit": "55c0acc1",
+ "without_plans": "the round 2 plans without the skills, unchanged, graded again"
+}
