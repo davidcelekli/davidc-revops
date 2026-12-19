@@ -86,7 +86,11 @@ walk from a symptom to its cause, its fix, the metric that proves the fix and th
 
 The build gathers these into [`metrics.json`](skills/revops-complete-audit/references/wiki/metrics.json), next
 to the skill that computes each metric. The skills' behaviour tests read it, so if a skill's code and the wiki
-stop agreeing on a definition, CI fails. Agents can query the wiki instead of reading whole files with
+stop agreeing on a definition, CI fails. Rule tests in the renewals, deal-desk and stage-conversion skills run
+the metric code on hundreds of random inputs and check rules that must always hold: GRR never above NRR, accounts
+that joined inside the window never move NRR, an open request not yet due never changes the SLA rate, a
+value-weighted discount always sits between the smallest and largest deal discount. Each failure prints a seed
+that reproduces it. Agents can query the wiki instead of reading whole files with
 [`wiki_query.py`](skills/revops-complete-audit/scripts/wiki_query.py), which searches by any name and follows
 typed links. The lint also checks that every file and section the routing page names exists.
 
