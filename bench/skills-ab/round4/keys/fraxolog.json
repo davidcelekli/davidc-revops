@@ -1,0 +1,55 @@
+{
+ "slug": "fraxolog",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Inside sales, Seat subscription, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Context lost at the CS handoff",
+   "description": "The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value"
+   ],
+   "leads_to": [
+    "Onboarding without success criteria"
+   ],
+   "note": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  },
+  {
+   "title": "Custom deal sold without a feasibility check",
+   "description": "A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "engineering owns the feasibility decision",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share",
+    "deal-desk-turnaround-time"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "The rep says yes and tells engineering after the signature. Two of those are still not built."
+  }
+ ],
+ "healthy_notes": [
+  "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+  "The rep sets a revisit date from the reason, the competitor's renewal for most. Ops sends the due list monthly; no-need losses aren't on it.",
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked."
+ ]
+}

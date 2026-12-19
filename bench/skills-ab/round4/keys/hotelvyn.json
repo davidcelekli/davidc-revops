@@ -1,0 +1,29 @@
+{
+ "slug": "hotelvyn",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Hybrid motion, Seat subscription, Software platform, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Segments that don't predict the deal",
+   "description": "Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Unbalanced territories"
+   ],
+   "note": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups."
+  }
+ ],
+ "healthy_notes": [
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+  "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
+  "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
+  "We count leads, but the target and the bonus are on pipeline that sales accepted."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "slug": "sablecourt",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Usage revenue forecast like bookings",
+   "description": "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "finance with RevOps and customer success",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "We put the commitment in the month it was signed, like any booking, and call that the revenue."
+  },
+  {
+   "title": "Renewal not created when the deal closes",
+   "description": "Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps or the CRM administrator builds it",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "New business only. There is no renewal type; we add one by hand if we remember."
+  },
+  {
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with customer success",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [],
+   "note": "About two weeks before, when the invoice is due. The same for every account."
+  }
+ ],
+ "healthy_notes": [
+  "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+  "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+  "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause."
+ ]
+}

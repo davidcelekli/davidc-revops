@@ -1,0 +1,41 @@
+{
+ "slug": "quenby",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Inside sales, Services-heavy, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Forecast by gut, with no category rules",
+   "description": "Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "There are calls, but commit means something else on each team, so last quarter's can't be added up."
+  },
+  {
+   "title": "Decks built by hand",
+   "description": "All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the dashboard and finance reconciles revenue",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [
+    "Conflicting metric definitions"
+   ],
+   "note": "An analyst, from eight exports, for four days. The two decks had different churn last time."
+  }
+ ],
+ "healthy_notes": [
+  "Four, written in the plan: pace, seats, leavers and projected coverage. Two fired in May; we re-forecast as a named version and left quotas alone.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late.",
+  "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October."
+ ]
+}

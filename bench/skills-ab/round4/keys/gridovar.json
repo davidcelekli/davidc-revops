@@ -1,0 +1,50 @@
+{
+ "slug": "gridovar",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Physical product, Complex deals",
+ "problems": [
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  },
+  {
+   "title": "No path back from nurture",
+   "description": "Leads that say \"not now\" go into nurture and never come back to sales, or come back without their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "marketing operations",
+   "proof_one_acceptable_answer": [
+    "recycled-lead-reactivation-rate"
+   ],
+   "leads_to": [],
+   "note": "It is closed as lost and nobody looks again."
+  },
+  {
+   "title": "Stage and status mixed up",
+   "description": "One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-disposition-coverage"
+   ],
+   "leads_to": [
+    "No path back from nurture"
+   ],
+   "note": "There is one field. It says MQL, Called twice, Qualified or On holiday."
+  }
+ ],
+ "healthy_notes": [
+  "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it."
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "rimehollow",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Sales and deal execution"
+ ],
+ "segments": "Enterprise, Field sales, Usage-based, Data product, Complex deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Side terms agreed outside the deal desk",
+   "description": "Reps agree terms by email, in side letters or by hand on the order form, so finance, billing and revenue recognition never see them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk runs the process",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share"
+   ],
+   "leads_to": [],
+   "note": "Yes, by email. Finance heard of one when the customer stopped paying and quoted it back."
+  },
+  {
+   "title": "Quote, order and invoice don't match",
+   "description": "The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": null,
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [],
+   "note": "Typed from the order form. One in ten has a different quantity from the quote."
+  }
+ ],
+ "healthy_notes": [
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
+  "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+  "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+  "The desk checks every one. Last quarter it found two differences and fixed both before the invoice."
+ ]
+}

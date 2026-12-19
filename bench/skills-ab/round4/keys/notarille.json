@@ -1,0 +1,41 @@
+{
+ "slug": "notarille",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Seat subscription, Software platform, Simple deals",
+ "problems": [
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "To the web form, so it lands with a random new-business rep and takes a week to come back."
+  },
+  {
+   "title": "Ramp and attrition left out of the plan",
+   "description": "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with finance and recruiting",
+   "proof_one_acceptable_answer": [
+    "capacity-coverage"
+   ],
+   "leads_to": [
+    "Quotas set top-down without a capacity check",
+    "Plan kept after its assumptions broke"
+   ],
+   "note": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one."
+  }
+ ],
+ "healthy_notes": [
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them."
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "voxumi",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Early-stage, Small business (SMB), Product-led growth (PLG), Usage-based, API product",
+ "problems": [
+  {
+   "title": "Single-threaded deals",
+   "description": "Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales managers",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "One contact each, in all six. We met the person who signs on the last call, if at all."
+  },
+  {
+   "title": "Discounting before value is agreed",
+   "description": "Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership with the Deal desk",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "On the first call, usually before anyone asks. It gets the next meeting."
+  }
+ ],
+ "healthy_notes": [
+  "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+  "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing."
+ ]
+}

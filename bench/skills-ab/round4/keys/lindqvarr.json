@@ -1,0 +1,48 @@
+{
+ "slug": "lindqvarr",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "It goes round robin like any other lead, and the account owner hears about it from the customer."
+  },
+  {
+   "title": "Usage revenue forecast like bookings",
+   "description": "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "finance with RevOps and customer success",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "We put the commitment in the month it was signed, like any booking, and call that the revenue."
+  },
+  {
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with customer success",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [],
+   "note": "About two weeks before, when the invoice is due. The same for every account."
+  }
+ ],
+ "healthy_notes": [
+  "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new."
+ ]
+}

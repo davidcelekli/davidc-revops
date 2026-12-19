@@ -350,7 +350,9 @@ without. After two rounds of fixes to the audit skill's plan-writing rules, a [s
 gave 566 of 600 checks with the skills against 282 without, 79 of 100 plans passing all six checks against none, and the
 judge preferred the plan with the skills in 98 of 100 pairs. A [third round](bench/skills-ab/round3/README.md) on the same
 scenarios, after the December wiki and metric changes, gave 579 of 600 against 272, 85 of 100 passing all six, and the judge
-preferred the plan with the skills in all 100 pairs. A median plan with the skills took 37 seconds, against 19 without.
+preferred the plan with the skills in all 100 pairs. [Round 4](bench/skills-ab/round4/README.md) tested tighter plan-writing
+rules on 98 fresh scenarios: 575 of 588 checks and 86 plans passing all six, against 561.5 and 75 with the earlier rules
+and none without the skills. A median plan with the skills took 33 seconds, against 20 without.
 The scenarios reuse the same library of notes and the judge is the same model as the writer, so practitioner ratings are still pending.
 Dataset checks and judge repeatability use [Gradia](https://www.gradiahq.com)'s evaluation harness.
 

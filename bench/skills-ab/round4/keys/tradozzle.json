@@ -1,0 +1,43 @@
+{
+ "slug": "tradozzle",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Two-sided marketplace, Transactional, Physical product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Stages describe seller activity, not buyer progress",
+   "description": "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "opportunity-stage-conversion"
+   ],
+   "leads_to": [
+    "Stage requirements that aren't enforced",
+    "Fixed coverage rule"
+   ],
+   "note": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did."
+  },
+  {
+   "title": "Quote, order and invoice don't match",
+   "description": "The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": null,
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [],
+   "note": "We don't know. Billing finds them one by one and changes the invoice by hand."
+  }
+ ],
+ "healthy_notes": [
+  "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+  "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+  "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record."
+ ]
+}

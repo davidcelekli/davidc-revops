@@ -1,0 +1,61 @@
+{
+ "slug": "spotvelde",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "The RevOps operating system"
+ ],
+ "segments": "Enterprise, Hybrid motion, Inside sales, Transactional, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters."
+  },
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "To the web form, so it lands with a random new-business rep and takes a week to come back."
+  },
+  {
+   "title": "RevOps run as a ticket queue",
+   "description": "RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the RevOps leader",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy",
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Whatever comes in. The list is the ticket queue, first come, first served."
+  },
+  {
+   "title": "SLA breaches not tracked",
+   "description": "Service levels between teams are written down but nobody measures them, so breaches go unseen, managers aren't alerted and the targets stop meaning anything.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the timers",
+   "proof_one_acceptable_answer": [
+    "sla-compliance-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "Nothing happens. The targets are on a slide, and nobody measures them."
+  }
+ ],
+ "healthy_notes": [
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point."
+ ]
+}

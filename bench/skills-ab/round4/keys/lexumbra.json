@@ -1,0 +1,54 @@
+{
+ "slug": "lexumbra",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Enterprise, Services-heavy, Professional services, Complex deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Self-serve and sales run as separate funnels",
+   "description": "Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "pqa-to-opportunity-rate"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "When a rep notices. One customer had bought online the day before and got a higher quote from us."
+  },
+  {
+   "title": "Win rate without a definition",
+   "description": "Win rate is reported without saying whether it counts deals or value, where counting starts, or how no-decision deals are treated, so it can't be compared or trusted.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "It depends on the report. Some leave out the no-decisions, some divide by everything opened."
+  },
+  {
+   "title": "Quotes built outside the CRM",
+   "description": "Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quote, order and invoice don't match"
+   ],
+   "note": "In a spreadsheet on the rep's laptop; most are never linked to a deal."
+  }
+ ],
+ "healthy_notes": [
+  "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+  "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record."
+ ]
+}

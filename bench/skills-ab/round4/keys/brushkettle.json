@@ -1,0 +1,39 @@
+{
+ "slug": "brushkettle",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Seat subscription, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Account hierarchy missing",
+   "description": "Subsidiaries, teams and buying units of one customer sit as separate, unlinked accounts, so segment, roll-ups, routing, customer counts and expansion are all wrong.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "From whatever was typed at signup. One group is eleven accounts in three segments, with no parent."
+  },
+  {
+   "title": "SLA breaches not tracked",
+   "description": "Service levels between teams are written down but nobody measures them, so breaches go unseen, managers aren't alerted and the targets stop meaning anything.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps builds the timers",
+   "proof_one_acceptable_answer": [
+    "sla-compliance-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "Nothing happens. The targets are on a slide, and nobody measures them."
+  }
+ ],
+ "healthy_notes": [
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
+  "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+  "Four, written in the plan: pace, seats, leavers and projected coverage. Two fired in May; we re-forecast as a named version and left quotas alone."
+ ]
+}

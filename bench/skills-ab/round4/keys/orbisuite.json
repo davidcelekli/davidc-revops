@@ -1,0 +1,60 @@
+{
+ "slug": "orbisuite",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Enterprise, Hybrid motion, Partner and channel, Seat subscription, Complex deals, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "A person ticks a box. The amount on the deal is the rep's last guess, and the contract says something else."
+  },
+  {
+   "title": "Unbalanced territories",
+   "description": "Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "territory-potential-balance"
+   ],
+   "leads_to": [],
+   "note": "Equal heads per region. One region has four times the accounts of another."
+  },
+  {
+   "title": "Slow or untiered lead response",
+   "description": "Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "SDR or sales leadership",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "Same queue as everything else, about a day and a half. We never chose a target."
+  }
+ ],
+ "healthy_notes": [
+  "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour."
+ ]
+}

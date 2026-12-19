@@ -1,0 +1,40 @@
+{
+ "slug": "korvanta",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Transactional, Physical product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Routing rules nobody can explain",
+   "description": "Routing logic is spread across tools, written in an order nobody documented, and changed without testing, so nobody can say why a lead went where it did.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted",
+    "Leads stuck unassigned"
+   ],
+   "note": "Somewhere in three tools. The person who built it left, and nobody dares touch it."
+  },
+  {
+   "title": "Usage revenue forecast like bookings",
+   "description": "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "finance with RevOps and customer success",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "We put the commitment in the month it was signed, like any booking, and call that the revenue."
+  }
+ ],
+ "healthy_notes": [
+  "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+  "120 days, or 180 for anything marked at risk. One started at two weeks last quarter: the customer had signed a 60-day pilot."
+ ]
+}

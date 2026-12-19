@@ -1,0 +1,65 @@
+{
+ "slug": "mainfrost",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "The RevOps operating system"
+ ],
+ "segments": "Enterprise, Field sales, Usage-based, Software platform, Complex deals",
+ "problems": [
+  {
+   "title": "Usage delivered but not billed",
+   "description": "The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "billing operations",
+   "proof_one_acceptable_answer": [
+    "unbilled-usage-rate"
+   ],
+   "leads_to": [],
+   "note": "Someone exports the meter and types the overage. Nobody compares it with the rate in the contract."
+  },
+  {
+   "title": "Forecast call on stale data",
+   "description": "The weekly forecast call runs before the pipeline is updated and cleaned, so the number rests on old close dates, stages and amounts.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps sets the cutoff and reports",
+   "proof_one_acceptable_answer": [
+    "crm-update-cutoff-compliance",
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "There is no cutoff. Half the pipeline is updated during the call."
+  },
+  {
+   "title": "RPO read as a revenue forecast",
+   "description": "Contracted revenue not yet recognised (RPO and cRPO) is used as the revenue forecast, although it leaves out pay-as-you-go and arrears-billed usage and depends on when customers consume.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "finance",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "It is everything signed, so the board uses it as next year's revenue."
+  },
+  {
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and sales managers",
+   "proof_one_acceptable_answer": [
+    "close-date-push-rate"
+   ],
+   "leads_to": [
+    "Fixed coverage rule"
+   ],
+   "note": "Nothing changed. The same forty deals with last quarter's dates are on the list again."
+  }
+ ],
+ "healthy_notes": [
+  "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap."
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "slug": "cindermoss",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "The RevOps operating system"
+ ],
+ "segments": "Enterprise, Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Usage revenue forecast like bookings",
+   "description": "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "finance with RevOps and customer success",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "We put the commitment in the month it was signed, like any booking, and call that the revenue."
+  },
+  {
+   "title": "Forecast call on stale data",
+   "description": "The weekly forecast call runs before the pipeline is updated and cleaned, so the number rests on old close dates, stages and amounts.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps sets the cutoff and reports",
+   "proof_one_acceptable_answer": [
+    "crm-update-cutoff-compliance",
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "There is no cutoff. Half the pipeline is updated during the call."
+  }
+ ],
+ "healthy_notes": [
+  "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+  "A checklist per country. Germany agreed it with the works council in November; every Californian signed before January. Targets went out on day one."
+ ]
+}

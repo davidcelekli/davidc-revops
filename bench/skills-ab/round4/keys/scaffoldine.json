@@ -1,0 +1,63 @@
+{
+ "slug": "scaffoldine",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Partner and channel, Seat subscription, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Redlines on every deal",
+   "description": "Any buyer can redline the contract or send its own paper, whatever the deal size, so legal is a bottleneck and small deals carry enterprise contract cycles.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "legal",
+   "proof_one_acceptable_answer": [
+    "contract-cycle-time"
+   ],
+   "leads_to": [],
+   "note": "Everyone negotiates, even at two thousand a year. Legal sees every contract."
+  },
+  {
+   "title": "Unclear discount authority",
+   "description": "Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the deal desk or sales operations writes and maintains the matrix",
+   "proof_one_acceptable_answer": [
+    "average-discount-by-band"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "It depends who you ask. Approvals are in chat."
+  },
+  {
+   "title": "Stages describe seller activity, not buyer progress",
+   "description": "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "opportunity-stage-conversion"
+   ],
+   "leads_to": [
+    "Stage requirements that aren't enforced",
+    "Fixed coverage rule"
+   ],
+   "note": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did."
+  }
+ ],
+ "healthy_notes": [
+  "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
+  "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes."
+ ]
+}

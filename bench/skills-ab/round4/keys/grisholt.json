@@ -1,0 +1,38 @@
+{
+ "slug": "grisholt",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "AI SDR deployed without a baseline",
+   "description": "An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR leader",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "An agent has written to every lead since May. Nobody noted what people converted before that."
+  },
+  {
+   "title": "Stale scoring model",
+   "description": "Lead and account scores were set once and never tested against wins, and engagement never decays.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins."
+  }
+ ],
+ "healthy_notes": [
+  "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new."
+ ]
+}

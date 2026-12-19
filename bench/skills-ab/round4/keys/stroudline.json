@@ -1,0 +1,52 @@
+{
+ "slug": "stroudline",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Context lost at the CS handoff",
+   "description": "The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value"
+   ],
+   "leads_to": [
+    "Onboarding without success criteria"
+   ],
+   "note": "A name and a start date. The CSM asks the customer why they bought."
+  },
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  },
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters."
+  }
+ ],
+ "healthy_notes": [
+  "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October.",
+  "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late."
+ ]
+}

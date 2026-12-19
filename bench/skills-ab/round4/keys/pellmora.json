@@ -1,0 +1,38 @@
+{
+ "slug": "pellmora",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "To the web form, so it lands with a random new-business rep and takes a week to come back."
+  },
+  {
+   "title": "Unbalanced territories",
+   "description": "Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "territory-potential-balance"
+   ],
+   "leads_to": [],
+   "note": "Equal heads per region. One region has four times the accounts of another."
+  }
+ ],
+ "healthy_notes": [
+  "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October.",
+  "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+  "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them."
+ ]
+}

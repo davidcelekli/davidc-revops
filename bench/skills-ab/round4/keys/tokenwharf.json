@@ -1,0 +1,51 @@
+{
+ "slug": "tokenwharf",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Software platform",
+ "problems": [
+  {
+   "title": "Comp plan changed without the required steps",
+   "description": "A commission plan or its targets are changed, or issued late, without the works-council agreement, employee consent, signed written plan or timing that the law in each seller's country requires.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the compensation analyst or head of sales operations",
+   "proof_one_acceptable_answer": [
+    "signed-plan-acknowledgement-rate"
+   ],
+   "leads_to": [
+    "Compensation plan that pays for the wrong behaviour"
+   ],
+   "note": "One plan for everyone, emailed in March. Nobody asked the German works council, and half the Californians never signed."
+  },
+  {
+   "title": "Automation changes made without testing",
+   "description": "CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or sales systems",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "Straight in production on a Friday. We found out on Monday."
+  },
+  {
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "stage-field-completeness"
+   ],
+   "leads_to": [
+    "Loss reasons nobody can learn from"
+   ],
+   "note": "None block and none warn. The list is in the onboarding deck."
+  }
+ ],
+ "healthy_notes": [
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+  "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap."
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "slug": "ketterow",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  },
+  {
+   "title": "Pricing or meter change surprises customers",
+   "description": "A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "product and finance decide the change",
+   "proof_one_acceptable_answer": [
+    "gross-revenue-retention"
+   ],
+   "leads_to": [],
+   "note": "They found out from the invoice. We refunded about forty and stopped counting."
+  },
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "As many as they like, for as long as they like. One rep holds 900 and has called 40."
+  }
+ ],
+ "healthy_notes": [
+  "Signed and not yet recognised; next year's part is split out. The board sees it beside the forecast, with a note that it is not one.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new."
+ ]
+}

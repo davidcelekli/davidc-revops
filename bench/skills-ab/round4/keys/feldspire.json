@@ -1,0 +1,39 @@
+{
+ "slug": "feldspire",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Field sales, Hybrid pricing, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Automation changes made without testing",
+   "description": "CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or sales systems",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "Straight in production on a Friday. We found out on Monday."
+  },
+  {
+   "title": "RevOps run as a ticket queue",
+   "description": "RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the RevOps leader",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy",
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Whatever comes in. The list is the ticket queue, first come, first served."
+  }
+ ],
+ "healthy_notes": [
+  "Four, written in the plan: pace, seats, leavers and projected coverage. Two fired in May; we re-forecast as a named version and left quotas alone.",
+  "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October.",
+  "Once, in March. Now each metric has one owner and one formula, on the first page.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late."
+ ]
+}

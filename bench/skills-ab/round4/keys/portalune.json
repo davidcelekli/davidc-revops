@@ -1,0 +1,50 @@
+{
+ "slug": "portalune",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Data product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Uneven lead distribution",
+   "description": "Round robin ignores capacity, time off and ramping, so some reps are flooded while others wait.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-first-touch"
+   ],
+   "leads_to": [],
+   "note": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share."
+  },
+  {
+   "title": "RPO read as a revenue forecast",
+   "description": "Contracted revenue not yet recognised (RPO and cRPO) is used as the revenue forecast, although it leaves out pay-as-you-go and arrears-billed usage and depends on when customers consume.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "finance",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "It is everything signed, so the board uses it as next year's revenue."
+  },
+  {
+   "title": "Segments that don't predict the deal",
+   "description": "Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "deal-profile-by-segment"
+   ],
+   "leads_to": [
+    "Unbalanced territories"
+   ],
+   "note": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups."
+  }
+ ],
+ "healthy_notes": [
+  "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
+  "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded."
+ ]
+}

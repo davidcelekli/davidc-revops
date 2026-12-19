@@ -1,0 +1,44 @@
+{
+ "slug": "semvektra",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Software platform",
+ "problems": [
+  {
+   "title": "Custom deal sold without a feasibility check",
+   "description": "A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "engineering owns the feasibility decision",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share",
+    "deal-desk-turnaround-time"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "The rep says yes and tells engineering after the signature. Two of those are still not built."
+  },
+  {
+   "title": "Support load with no tiers",
+   "description": "Every customer shares one support queue with one target, so low-revenue accounts take most support time while high-revenue accounts wait.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of support",
+   "proof_one_acceptable_answer": [
+    "tickets-per-account-by-tier",
+    "first-response-time",
+    "customer-satisfaction-score"
+   ],
+   "leads_to": [],
+   "note": "Everyone waits in one queue; the biggest customers wait as long as the free ones."
+  }
+ ],
+ "healthy_notes": [
+  "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+  "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it."
+ ]
+}

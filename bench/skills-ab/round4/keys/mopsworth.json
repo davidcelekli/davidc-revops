@@ -1,0 +1,54 @@
+{
+ "slug": "mopsworth",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Partner and channel, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with customer success",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [],
+   "note": "About two weeks before, when the invoice is due. The same for every account."
+  },
+  {
+   "title": "Plan kept after its assumptions broke",
+   "description": "The annual plan's assumptions (hires landing on time, attrition, ramp, bookings pace) stop holding during the year, but nobody has written rules for when to reforecast, so the plan of record and the board number drift apart from what the team can deliver.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of RevOps or GTM planning",
+   "proof_one_acceptable_answer": [
+    "bookings-pace-to-plan"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "None written. We're 20% behind with three seats still empty, and the board deck still shows the January plan."
+  },
+  {
+   "title": "Comp plan changed without the required steps",
+   "description": "A commission plan or its targets are changed, or issued late, without the works-council agreement, employee consent, signed written plan or timing that the law in each seller's country requires.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the compensation analyst or head of sales operations",
+   "proof_one_acceptable_answer": [
+    "signed-plan-acknowledgement-rate"
+   ],
+   "leads_to": [
+    "Compensation plan that pays for the wrong behaviour"
+   ],
+   "note": "One plan for everyone, emailed in March. Nobody asked the German works council, and half the Californians never signed."
+  }
+ ],
+ "healthy_notes": [
+  "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late.",
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+  "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October."
+ ]
+}

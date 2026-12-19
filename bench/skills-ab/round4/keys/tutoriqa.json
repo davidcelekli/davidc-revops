@@ -1,0 +1,53 @@
+{
+ "slug": "tutoriqa",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Hybrid pricing, Seat subscription, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  },
+  {
+   "title": "Reviews without actions",
+   "description": "Hygiene reviews, lookbacks and QBRs end in discussion, not in CRM changes or owned commitments, so the same problems return.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the meeting's chair for actions",
+   "proof_one_acceptable_answer": [
+    "crm-update-cutoff-compliance"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down."
+  },
+  {
+   "title": "Renewal not created when the deal closes",
+   "description": "Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps or the CRM administrator builds it",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "New business only. There is no renewal type; we add one by hand if we remember."
+  }
+ ],
+ "healthy_notes": [
+  "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap."
+ ]
+}

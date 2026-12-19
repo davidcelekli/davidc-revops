@@ -1,0 +1,39 @@
+{
+ "slug": "tenderlox",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Early-stage, Small business (SMB), Field sales, Physical product, Complex deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Stages describe seller activity, not buyer progress",
+   "description": "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "opportunity-stage-conversion"
+   ],
+   "leads_to": [
+    "Stage requirements that aren't enforced",
+    "Fixed coverage rule"
+   ],
+   "note": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did."
+  },
+  {
+   "title": "Pricing or meter change surprises customers",
+   "description": "A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "product and finance decide the change",
+   "proof_one_acceptable_answer": [
+    "gross-revenue-retention"
+   ],
+   "leads_to": [],
+   "note": "There is a list for products. Price changes aren't on it, and customers learn of them from the invoice."
+  }
+ ],
+ "healthy_notes": [
+  "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review."
+ ]
+}

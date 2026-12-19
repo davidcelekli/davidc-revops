@@ -1,0 +1,42 @@
+{
+ "slug": "nettlebank",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with customer success",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [],
+   "note": "They use the new-business stages, and the record is opened a couple of weeks before the date."
+  },
+  {
+   "title": "Unclear ownership of expansion",
+   "description": "Nobody has decided whether sales or customer success owns upsell, cross-sell and renewal at existing customers, so expansion is missed, fought over or paid twice.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the CRO or CEO decides",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate",
+    "net-revenue-retention"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "Both the rep and the CSM think they do, and nobody wrote it down."
+  }
+ ],
+ "healthy_notes": [
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+  "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
+  "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
+  "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same."
+ ]
+}

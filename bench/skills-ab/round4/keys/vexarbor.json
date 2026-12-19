@@ -1,0 +1,42 @@
+{
+ "slug": "vexarbor",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "The RevOps operating system"
+ ],
+ "segments": "Small business (SMB), Inside sales, Product-led growth (PLG), Hybrid motion, Hybrid pricing, Software platform, Simple deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Customers contacted only at renewal",
+   "description": "Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the CS leader sets cadence",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate",
+    "gross-revenue-retention"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nobody calls between onboarding and the renewal notice."
+  },
+  {
+   "title": "Plan kept after its assumptions broke",
+   "description": "The annual plan's assumptions (hires landing on time, attrition, ramp, bookings pace) stop holding during the year, but nobody has written rules for when to reforecast, so the plan of record and the board number drift apart from what the team can deliver.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of RevOps or GTM planning",
+   "proof_one_acceptable_answer": [
+    "bookings-pace-to-plan"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "None written. We're 20% behind with three seats still empty, and the board deck still shows the January plan."
+  }
+ ],
+ "healthy_notes": [
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+  "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week."
+ ]
+}
