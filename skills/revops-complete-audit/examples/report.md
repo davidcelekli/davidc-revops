@@ -6,7 +6,7 @@ Every finding cites the wiki page it comes from. Brackets after a statement give
 
 ## Summary
 
-- 282 questions planned for this profile, 15 answered, 267 planned but unanswered.
+- 287 questions planned for this profile, 15 answered, 272 planned but unanswered.
 - 13 failure modes found: 8 high, 5 medium.
 - First 30 days: **#1 Stale pipeline left open**, `references/wiki/failure-modes/stale-pipeline.md`.
 - First 30 days: **#8 Discounting before value is agreed**, `references/wiki/failure-modes/early-discounting.md`.
@@ -19,7 +19,7 @@ This report says what is wrong and in what order to look at it. It can't settle 
 - **Where the evidence disagrees.** This report's checks of answers against each other and against the levels found nothing that speaks against what comes first (#1, #2, #3, #8). They did find a clash on #6, the level of Deal desk against #6 and the level of Marketing: see "Levels and answers to check" below.
 - **What it is worth.** The order comes from severity and effort, not from what a finding costs, so #8 (medium severity) starts in the first 30 days while #2, #4, #5, #6, #7, #9, #13 (high) wait. The answers under #1, #9, #11, #12, #13 already hold a number to start from. Change the order once the plan's first step has put a figure and a deadline beside each.
 - **How you will know it worked.** Each fix has a first proof: a share that can be counted today and should move once the fix is in place. 14 metrics prove the fixes over time. Write down a target for each, and today's value where it can be read, before anything changes. There is no agreed figure yet for Opportunity stage conversion, Forecast accuracy, Health score churn lift and PQA conversion to opportunity, so a number heard today is an estimate: the plan says what each needs first and when it starts.
-- **How much it rests on.** 15 of 282 planned questions were answered, and 11 of 13 findings rest on a single answer (#1, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13). Ask a second person, or check the records, before spending money on one of those.
+- **How much it rests on.** 15 of 287 planned questions were answered, and 11 of 13 findings rest on a single answer (#1, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13). Ask a second person, or check the records, before spending money on one of those.
 - **Whether it applies here.** The wiki describes #5 for another kind of company. Confirm the fix fits this one.
 
 | # | Finding | Starts | Who answers for it | First proof (count it by day 7) | Then the outcome | Rests on |
@@ -353,7 +353,7 @@ Why #3, #10, #11, #12 start before #13 (high): #13 takes longer (effort L). If t
 
 ## Planned but not answered
 
-267 questions were not answered. What they cover is not assessed, which is not the same as healthy.
+272 questions were not answered. What they cover is not assessed, which is not the same as healthy.
 
 | Topic | Questions open |
 |---|---|
@@ -365,7 +365,7 @@ Why #3, #10, #11, #12 start before #13 (high): #13 takes longer (effort L). If t
 | Deal desk | 9 |
 | Procurement, security and compliance review | 11 |
 | Sales | 7 |
-| Pipeline: stages, hygiene, coverage and win/loss | 15 |
+| Pipeline: stages, hygiene, coverage and win/loss | 17 |
 | Revenue forecasting | 11 |
 | Billing and collections | 8 |
 | Closed-won handoff | 6 |
@@ -376,7 +376,7 @@ Why #3, #10, #11, #12 start before #13 (high): #13 takes longer (effort L). If t
 | Renewals and expansion | 11 |
 | Data model | 11 |
 | Enablement: playbooks, SOPs and battlecards | 9 |
-| Go-to-market planning, quotas and compensation | 14 |
+| Go-to-market planning, quotas and compensation | 17 |
 | Handoffs | 12 |
 | Operating cadences | 11 |
 | Reporting and dashboards | 12 |

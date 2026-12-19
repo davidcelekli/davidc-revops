@@ -27,11 +27,11 @@ or a CSV import file with `--execute` after writing a rollback file. The other s
 | [`revops-stage-conversion`](skills/revops-stage-conversion/SKILL.md) | How do deals really move: where they stall or die, conversion by deal type, and how contacts, touchpoints and gaps between them relate to winning? | ready |
 | [`revops-board-deck-check`](skills/revops-board-deck-check/SKILL.md) | Is every number in this QBR or board deck true, and can we build one where every number traces to the data? | ready |
 | [`revops-lead-lifecycle`](skills/revops-lead-lifecycle/SKILL.md) | How fast are leads answered in business hours, which are unassigned or misrouted, and do MQLs get accepted and handed off? | ready |
-| [`revops-quota-capacity`](skills/revops-quota-capacity/SKILL.md) | Can the team we have (and plan to hire) deliver the target, are quotas fair, and does the comp plan pay for the right things? | ready |
+| [`revops-quota-capacity`](skills/revops-quota-capacity/SKILL.md) | Can the team we have (and plan to hire) deliver the target, are quotas fair, and does the comp plan pay for the right things? Mid-year: has an assumption broken enough to re-forecast, and did a plan change follow each country's rules? | ready |
 | [`revops-billing-collections`](skills/revops-billing-collections/SKILL.md) | Is everything we sold invoiced and collected: AR ageing, DSO, unchased overdue invoices, unbilled usage, billed vs scheduled? | ready |
 | [`revops-onboarding-support`](skills/revops-onboarding-support/SKILL.md) | Was every won deal provisioned and onboarded to first value, are handoffs complete, and are support response targets met? | ready |
 | [`revops-marketing-performance`](skills/revops-marketing-performance/SKILL.md) | Which channels bring pipeline that wins, how much is sourced vs influenced, and what is CAC payback by segment? | ready |
-| [`revops-win-loss`](skills/revops-win-loss/SKILL.md) | Why do we win and lose: are loss reasons usable, how do we do against each competitor, where and why do deals die, and are battlecards current? | ready |
+| [`revops-win-loss`](skills/revops-win-loss/SKILL.md) | Why do we win and lose: are loss reasons usable, how do we do against each competitor, where and why do deals die, are battlecards current, and which lost deals are due a second look? | ready |
 | [`revops-complete-audit`](skills/revops-complete-audit/SKILL.md) | How healthy is the whole revenue engine against the wiki, from first touch to renewal, using the skills above as evidence? | ready |
 
 Across the pack:
@@ -74,8 +74,8 @@ agents load.
 | [Renewal and expansion](https://davidcelekli.com/wiki/stages/renewal-expansion) | Renewal ownership and timing, churn classification, usage renewals and retention metrics |
 | [The RevOps operating system](https://davidcelekli.com/wiki/stages/revops-operating-system) | Planning and quotas, data model, systems, handoffs, reporting, cadences, enablement and RevOps team design |
 
-Beneath the stages are 80 metrics, 66 failure modes, 13 areas, 12 connective topics, 14 roles, 18 templates,
-26 segments and 32 cases, with 541 source notes. Pages are linked by typed relations, so an agent can
+Beneath the stages are 83 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
+26 segments and 37 cases, with 588 source notes. Pages are linked by typed relations, so an agent can
 walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
 
 **How the skills use it.** Each SKILL.md here has a "Grounded in" list that links the wiki pages it follows,
@@ -321,12 +321,12 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | revops-marketing-performance | 145 | pass |
 | revops-onboarding-support | 133 | pass |
 | revops-pipeline-health-forecast | 309 | pass |
-| revops-quota-capacity | 124 | pass |
+| revops-quota-capacity | 187 | pass |
 | revops-renewals | 296 | pass |
 | revops-stage-conversion | 202 | pass |
 | revops-territories | 242 | pass |
-| revops-win-loss | 138 | pass |
-| **all skills** | **4,858** | **pass** |
+| revops-win-loss | 165 | pass |
+| **all skills** | **4,948** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |

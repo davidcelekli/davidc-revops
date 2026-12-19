@@ -267,7 +267,7 @@ class ToSettle(Report):
         part = self.part(self.report())
         one = [f["rank"] for f in self.json["findings"] if len(f["heard_in"]) == 1]
         self.assertIn(f"{len(one)} of {len(self.json['findings'])} findings rest on a single answer", part)
-        self.assertIn("15 of 282 planned questions were answered", part)
+        self.assertIn("15 of 287 planned questions were answered", part)
 
     def test_rows_in_the_data_are_counted(self):
         ev = os.path.join(self.d, "ev")

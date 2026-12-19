@@ -375,6 +375,13 @@
     "product_rule_named": "a quoting rule the story tells; graded as arithmetic, not as the story"
    }
   },
+  "cases/public-bag-late-targets.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md"
+   ]
+  },
   "cases/public-cms-technical-eligibility.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
@@ -405,11 +412,26 @@
     "metrics/product-adoption-depth.md"
    ]
   },
+  "cases/public-duolingo-streak-revival.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/pipeline-management.md"
+   ]
+  },
   "cases/public-ebay-paid-search.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
    "lessons": [
     "areas/marketing.md"
+   ]
+  },
+  "cases/public-elastic-segmentation-reforecast.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md",
+    "connective/icp-segmentation-territories.md"
    ]
   },
   "cases/public-fonio-first-revops-hire.md": {
@@ -468,6 +490,14 @@
     "failure-modes/pipeline-credit-disputed.md"
    ]
   },
+  "cases/public-ibm-uncapped-commissions.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md",
+    "failure-modes/comp-pays-wrong-behaviour.md"
+   ]
+  },
   "cases/public-intercom-billing-cutover.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
@@ -523,6 +553,14 @@
     "failure-modes/usage-forecast-as-bookings.md",
     "metrics/net-revenue-retention.md",
     "metrics/quota-attainment.md"
+   ]
+  },
+  "cases/public-okta-capacity-reforecast.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md",
+    "failure-modes/unplanned-ramp-and-attrition.md"
    ]
   },
   "cases/public-output-pause-and-dunning.md": {
@@ -942,6 +980,10 @@
     }
    ]
   },
+  "failure-modes/comp-change-without-required-steps.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity checks it (law_* rows of comp_audit.csv by country), and its own tests grade planted cases and decoys on an in-year sample. The bench will grade it when the companies are next generated."
+  },
   "failure-modes/comp-pays-wrong-behaviour.md": {
    "status": "tested",
    "grades": "flag",
@@ -1252,6 +1294,10 @@
     }
    ]
   },
+  "failure-modes/lost-deals-never-reopened.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-win-loss computes it (WL-REV-1 to WL-REV-3), and its own tests grade planted cases and decoys on sample data. The bench will grade it when the companies are next generated."
+  },
   "failure-modes/manual-provisioning-after-close.md": {
    "status": "tested",
    "grades": "part",
@@ -1443,6 +1489,10 @@
      "cited": true
     }
    ]
+  },
+  "failure-modes/plan-not-reforecast.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity computes it (QC-PLAN-1, four re-forecast triggers), and its own tests grade planted cases and decoys on an in-year sample. The bench will grade it when the companies are next generated."
   },
   "failure-modes/pricing-change-surprises-customers.md": {
    "status": "tested",
@@ -2471,6 +2521,10 @@
     }
    ]
   },
+  "metrics/bookings-pace-to-plan.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity computes it (QC-PLAN-1, four re-forecast triggers), and its own tests grade planted cases and decoys on an in-year sample. The bench will grade it when the companies are next generated."
+  },
   "metrics/burn-multiple.md": {
    "status": "tested",
    "grades": "value",
@@ -2867,6 +2921,10 @@
      ]
     }
    ]
+  },
+  "metrics/lost-deal-return-rate.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-win-loss computes it (WL-REV-1 to WL-REV-3), and its own tests grade planted cases and decoys on sample data. The bench will grade it when the companies are next generated."
   },
   "metrics/ltv-to-cac-ratio.md": {
    "status": "tested",
@@ -3267,6 +3325,10 @@
      "cited": true
     }
    ]
+  },
+  "metrics/signed-plan-acknowledgement-rate.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity checks it (law_* rows of comp_audit.csv by country), and its own tests grade planted cases and decoys on an in-year sample. The bench will grade it when the companies are next generated."
   },
   "metrics/sla-compliance-rate.md": {
    "status": "tested",
@@ -3946,6 +4008,10 @@
     }
    ]
   },
+  "templates/comp-plan-change-checklist.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. The audit hands it over with the finding it fixes. The bench will grade it when the companies are next generated."
+  },
   "templates/customer-health-score-spec.md": {
    "status": "tested",
    "grades": "value",
@@ -4104,6 +4170,10 @@
    ],
    "reason": "A form to fill in; the audit hands it over with the findings it fixes."
   },
+  "templates/lost-deal-revisit-rules.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. The audit hands it over with the finding it fixes. The bench will grade it when the companies are next generated."
+  },
   "templates/month-end-lookback-and-qbr-agenda.md": {
    "status": "audit_interview",
    "grades": "citation",
@@ -4145,6 +4215,10 @@
     }
    ],
    "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/reforecast-trigger-matrix.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. The audit hands it over with the finding it fixes. The bench will grade it when the companies are next generated."
   },
   "templates/renewal-playbook-and-churn-codes.md": {
    "status": "tested",

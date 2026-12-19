@@ -2,7 +2,7 @@
 
 Profile: Horizontal SaaS, Hybrid motion, Hybrid pricing, Inside sales, Mid-market, Product-led growth (PLG), Sensitive data, Simple deals, Software platform.
 
-282 questions to ask, 18 skipped for this profile. Questions come from the wiki; each line names the page that owns it. Mark a failure mode as heard only when the answer or the evidence shows it.
+287 questions to ask, 18 skipped for this profile. Questions come from the wiki; each line names the page that owns it. Mark a failure mode as heard only when the answer or the evidence shows it.
 
 ## 1. Marketing and demand
 
@@ -290,6 +290,10 @@ Page: `references/wiki/connective/pipeline-management.md`
   - Listen for: Win rate without a definition (`undefined-win-rate`)
 - **PIP-Q17** When a buyer interview gives a different loss reason, what happens to the CRM reason?
   - Listen for: Loss reasons nobody can learn from (`unreliable-loss-reasons`)
+- **PIP-Q18** When a deal is lost for timing, budget, no decision or to a competitor, who decides when to come back to it, and where is that date recorded?
+  - Listen for: Lost deals never reopened (`lost-deals-never-reopened`)
+- **PIP-Q19** When a lost buyer, or a former champion at a new company, comes back, how is the new opportunity linked to the old one, and do you know how often lost deals return and win?
+  - Listen for: Lost deals never reopened (`lost-deals-never-reopened`)
 
 ### Revenue forecasting
 
@@ -613,6 +617,12 @@ Page: `references/wiki/connective/gtm-planning-quotas.md`
   - Listen for: Compensation plan that pays for the wrong behaviour (`comp-pays-wrong-behaviour`); Renewals worked late, through new-business stages (`renewals-worked-late`)
 - **PLN-Q15** For usage-priced deals, is quota set on committed or consumed revenue, and why?
   - Listen for: Compensation plan that pays for the wrong behaviour (`comp-pays-wrong-behaviour`)
+- **PLN-Q16** Which assumptions in this year's plan would make you re-forecast it, and at what point? When did you last re-forecast, and what triggered it?
+  - Listen for: Plan kept after its assumptions broke (`plan-not-reforecast`)
+- **PLN-Q17** How many of the hires the plan counted on have started, and how many sellers have left against the plan's allowance? Is the plan of record locked, and how are re-forecasts named?
+  - Listen for: Plan kept after its assumptions broke (`plan-not-reforecast`); Ramp and attrition left out of the plan (`unplanned-ramp-and-attrition`)
+- **PLN-Q18** In which countries and US states do your sellers work? For the last plan change, what agreement, consent or signatures were needed in each, and when were targets issued?
+  - Listen for: Comp plan changed without the required steps (`comp-change-without-required-steps`)
 
 ### Handoffs
 
