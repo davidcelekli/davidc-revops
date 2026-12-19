@@ -5,6 +5,10 @@ description: "Share of worked leads that reach an outcome (qualified, disqualifi
 status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.lead_disposition_coverage
+x-revops-synonyms: []
+x-revops-hint: "Cohort by SAL entry date; count only SALs whose SLA window (N days) has closed, and a lead counts if it reached SQL or an exit status with a reason by day N."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, clock: calendar, window: stated, cohort: entered_in_period, grain: lead, excludes: [items_inside_window], splits: [owner, team], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

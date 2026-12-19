@@ -6,6 +6,10 @@ status: stable
 tags: [finance, board, growth]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.net_new_arr
+x-revops-synonyms: ["net ARR", "NNARR"]
+x-revops-hint: "Ending ARR minus starting ARR for the period, equal to new + expansion - contraction - churn; recurring revenue only, and use the same window as any ratio built on it."
+x-revops-spec: { kind: amount, unit: currency, aggregation: formula, window: period, cohort: none, grain: company, excludes: [one_off_revenue], inputs: [arr-bridge], direction: higher_better }
 sources:
   - { id: kboard, resource: /sources/kellblog-board-deck-2020.md }
   - { id: sacksbm, resource: /sources/sacks-burn-multiple-2020.md }

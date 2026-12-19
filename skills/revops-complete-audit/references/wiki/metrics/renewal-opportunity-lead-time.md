@@ -5,6 +5,10 @@ description: "Days between a renewal opportunity being created (or first worked)
 status: stable
 tags: [pipeline, renewals]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.renewal-expansion.renewal_opportunity_lead_time
+x-revops-synonyms: []
+x-revops-hint: "Days from renewal opportunity creation (and, separately, first renewal activity) to term end date, for renewals due in the next two quarters; measure to the due date, never the close date."
+x-revops-spec: { kind: duration, unit: days, aggregation: percentile, stats: [median, share_under_target], clock: calendar, window: stated, cohort: due_in_period, grain: opportunity, splits: [segment, owner], direction: higher_better }
 sources:
   - { id: gitrenew, resource: /sources/gitlab-commercial-enablement.md }
   - { id: sfben, resource: /sources/salesforceben-renewal-flow.md }

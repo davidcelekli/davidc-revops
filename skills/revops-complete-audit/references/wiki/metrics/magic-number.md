@@ -6,6 +6,10 @@ status: stable
 tags: [sales, efficiency, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.magic_number
+x-revops-synonyms: ["SaaS magic number", "net magic number", "gross magic number"]
+x-revops-hint: "Net new ARR in the quarter / S&M expense of the prior quarter (lagged one quarter, not the same quarter); leave out services and pilots, and state which variant is used."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: ratio_of_sums, window: quarter, cohort: none, grain: company, excludes: [one_off_revenue], inputs: [net-new-arr], direction: higher_better }
 sources:
   - { id: scale, resource: /sources/scale-magic-number-history-2020.md }
   - { id: sacksm, resource: /sources/sacks-saas-metrics-2021.md }

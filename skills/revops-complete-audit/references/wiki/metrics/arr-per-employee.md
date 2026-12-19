@@ -6,6 +6,10 @@ status: stable
 tags: [finance, efficiency, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.arr_per_employee
+x-revops-synonyms: ["ARR per FTE"]
+x-revops-hint: "ARR at the end of the period divided by full-time-equivalent headcount on the same date; recurring revenue only, and state whether contractors are counted."
+x-revops-spec: { kind: amount, unit: currency_per_person, aggregation: ratio_of_sums, window: point_in_time, cohort: active_at_date, grain: company, excludes: [one_off_revenue], direction: higher_better }
 sources:
   - { id: scfte, resource: /sources/saas-capital-arr-per-employee-2026.md }
   - { id: bmk, resource: /sources/benchmarkit-2025-site.md }

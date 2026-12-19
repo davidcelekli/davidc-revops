@@ -6,6 +6,10 @@ status: stable
 tags: [finance, board, early-stage]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.runway
+x-revops-synonyms: ["cash runway"]
+x-revops-hint: "Cash at the as-of date / average monthly net burn (spend minus cash in), not gross spend; state the averaging window and whether undrawn financing is counted."
+x-revops-spec: { kind: duration, unit: months, aggregation: formula, clock: calendar, window: point_in_time, cohort: none, grain: company, inputs: [], direction: higher_better }
 sources:
   - { id: sacksb, resource: /sources/sacks-board-meeting-2021.md }
   - { id: pg, resource: /sources/pg-default-alive-2015.md }

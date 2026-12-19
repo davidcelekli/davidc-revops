@@ -6,6 +6,10 @@ status: stable
 tags: [sales, efficiency, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.cac_payback_period
+x-revops-synonyms: ["CAC payback", "payback period"]
+x-revops-hint: "S&M spend lagged one quarter / (new recurring revenue x gross margin), in months; use subscription gross margin, leave out services, and state whether new MRR, new-customer ARR or net new ARR is the revenue term."
+x-revops-spec: { kind: composite, unit: months, aggregation: formula, window: quarter, cohort: none, grain: company, excludes: [one_off_revenue], splits: [segment], inputs: [customer-acquisition-cost, gross-margin, net-new-arr], direction: lower_better }
 sources:
   - { id: sacksm, resource: /sources/sacks-saas-metrics-2021.md }
   - { id: skok, resource: /sources/skok-saas-metrics-2.md }

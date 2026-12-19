@@ -5,6 +5,10 @@ description: "Share of leads sent to nurture or recycled that reach MQL again wi
 status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.recycled_lead_reactivation_rate
+x-revops-synonyms: []
+x-revops-hint: "Cohort by the date leads were moved to nurture or recycled; count those that reach MQL again within the stated window (e.g. 6 or 12 months)."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: stated, cohort: entered_in_period, grain: lead, splits: [reason], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

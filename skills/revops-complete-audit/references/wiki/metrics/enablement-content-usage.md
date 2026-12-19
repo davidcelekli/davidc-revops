@@ -5,6 +5,10 @@ description: "How much of the enablement library reps actually use, and on which
 status: stable
 tags: [enablement, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.revops-operating-system.enablement_content_usage
+x-revops-synonyms: ["content adoption"]
+x-revops-hint: "Deal-level use: opportunities where a rep opened relevant content tied to the deal / opportunities with such content available; leave out opens by content owners and enablement staff, one open per person per day."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: none, grain: opportunity, excludes: [internal_activity], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

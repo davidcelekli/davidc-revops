@@ -5,6 +5,10 @@ description: "Credited bookings so far in the plan year as a share of what the p
 status: draft
 tags: [planning, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
+x-revops-id: revops.revops-operating-system.bookings_pace_to_plan
+x-revops-synonyms: []
+x-revops-hint: "Window runs from plan start to the last complete month-end: credited bookings / planned bookings to that date using the plan's own phasing, never an even split; count only booking types the target counts."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: stated, cohort: none, grain: company, excludes: [automatic_renewals], direction: higher_better }
 sources:
   - { id: kaemingk, resource: /sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md }
   - { id: gartnerfc, resource: /sources/gartner-ai-forecasting-2026.md }

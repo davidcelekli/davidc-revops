@@ -5,6 +5,10 @@ description: "Share of closed-won deals that needed at least one approval beyond
 status: stable
 tags: [deal-desk, contracts]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.non_standard_deal_share
+x-revops-synonyms: []
+x-revops-hint: "Closed-won deals with at least one non-standard element / all closed-won deals in the quarter, by count and by value; a deal counts once in the share but in every type it has."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: quarter, cohort: closed_in_period, grain: opportunity, excludes: [automatic_renewals], splits: [request_type], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

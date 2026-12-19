@@ -125,89 +125,89 @@ license: MIT
 
 # Metrics
 
-* [ARR bridge](metrics/arr-bridge.md) - How annual recurring revenue moved from the start to the end of a period: new, expansion, contraction and churn.
-* [ARR per employee (ARR per FTE)](metrics/arr-per-employee.md) - Annual recurring revenue divided by full-time-equivalent headcount.
-* [Automation failure rate](metrics/automation-failure-rate.md) - Share of CRM automation runs in a period that end in an error, plus a count of active automations that failed or ran nothing at all.
+* [ARR bridge](metrics/arr-bridge.md) - How annual recurring revenue moved from the start to the end of a period: new, expansion, contraction and churn. Also called: ARR waterfall, leaky bucket, MRR bridge.
+* [ARR per employee (ARR per FTE)](metrics/arr-per-employee.md) - Annual recurring revenue divided by full-time-equivalent headcount. Also called: ARR per FTE.
+* [Automation failure rate](metrics/automation-failure-rate.md) - Share of CRM automation runs in a period that end in an error, plus a count of active automations that failed or ran nothing at all. Also called: workflow error rate.
 * [Average discount by band](metrics/average-discount-by-band.md) - Average discount off list price on closed-won deals, cut by deal-size band, segment, approval level and week of the quarter.
-* [Booking accuracy](metrics/booking-accuracy.md) - Share of closed-won deals whose booking matches the signed paper the first time order management or finance checks it.
+* [Booking accuracy](metrics/booking-accuracy.md) - Share of closed-won deals whose booking matches the signed paper the first time order management or finance checks it. Also called: opportunity approval accuracy.
 * [Bookings, billings and revenue](metrics/bookings-billings-revenue.md) - Three different numbers: contract value signed, amounts invoiced, and revenue recognised as the service is delivered.
 * [Bookings pace to plan](metrics/bookings-pace-to-plan.md) *(draft)* - Credited bookings so far in the plan year as a share of what the plan of record expected by the same date, using the plan's own phasing.
 * [Burn multiple](metrics/burn-multiple.md) - Net cash burned in a period divided by net new ARR added in the same period.
-* [CAC payback period](metrics/cac-payback-period.md) - Months of gross profit from new customers needed to recover the sales and marketing cost of winning them.
+* [CAC payback period](metrics/cac-payback-period.md) - Months of gross profit from new customers needed to recover the sales and marketing cost of winning them. Also called: CAC payback, payback period.
 * [Capacity coverage](metrics/capacity-coverage.md) - Planned productive sales capacity (ramped rep equivalents times steady-state productivity) divided by the bookings target.
 * [Close-date push rate](metrics/close-date-push-rate.md) - Share of open opportunities whose close date has moved out of its original month or quarter, or into the past.
-* [Commit slip rate](metrics/commit-slip-rate.md) - Share of the value or deals in the commit forecast category at a fixed point in the period that didn't close won in that period.
-* [Commitment burn rate](metrics/commitment-burn-rate.md) - How fast a customer is using up a prepaid credit balance or dollar commitment, against how much of the term has passed, with the projected date it runs out.
-* [Competitive win rate](metrics/competitive-win-rate.md) - Win rate on closed opportunities where a named competitor was present, reported by competitor, using the same definition as opportunity win rate.
-* [Contract cycle time](metrics/contract-cycle-time.md) - Days from sending the contract or order form to full signature, split by deal size and by whose paper was used.
+* [Commit slip rate](metrics/commit-slip-rate.md) - Share of the value or deals in the commit forecast category at a fixed point in the period that didn't close won in that period. Also called: slip rate, commit slippage.
+* [Commitment burn rate](metrics/commitment-burn-rate.md) - How fast a customer is using up a prepaid credit balance or dollar commitment, against how much of the term has passed, with the projected date it runs out. Also called: burn ratio.
+* [Competitive win rate](metrics/competitive-win-rate.md) - Win rate on closed opportunities where a named competitor was present, reported by competitor, using the same definition as opportunity win rate. Also called: win rate by competitor.
+* [Contract cycle time](metrics/contract-cycle-time.md) - Days from sending the contract or order form to full signature, split by deal size and by whose paper was used. Also called: time to signature.
 * [CRM update cutoff compliance](metrics/crm-update-cutoff-compliance.md) - Share of in-scope open opportunities that are current and free of hygiene exceptions at the weekly CRM update cutoff.
-* [Customer acquisition cost (CAC)](metrics/customer-acquisition-cost.md) - Sales and marketing cost to win one new customer, or one dollar of new ARR (CAC ratio).
-* [Customer lifetime value (LTV)](metrics/customer-lifetime-value.md) - Gross profit (or contribution) a customer generates over its whole relationship with the company.
-* [Customer satisfaction score (CSAT)](metrics/customer-satisfaction-score.md) - Share of surveyed customers who rate a resolved support ticket as satisfactory, reported by tier and ticket type.
-* [Days sales outstanding (DSO)](metrics/days-sales-outstanding.md) - How many days of sales are sitting unpaid in accounts receivable: the average time invoices take to turn into cash.
+* [Customer acquisition cost (CAC)](metrics/customer-acquisition-cost.md) - Sales and marketing cost to win one new customer, or one dollar of new ARR (CAC ratio). Also called: CAC, blended CAC.
+* [Customer lifetime value (LTV)](metrics/customer-lifetime-value.md) - Gross profit (or contribution) a customer generates over its whole relationship with the company. Also called: LTV, CLV, CLTV.
+* [Customer satisfaction score (CSAT)](metrics/customer-satisfaction-score.md) - Share of surveyed customers who rate a resolved support ticket as satisfactory, reported by tier and ticket type. Also called: CSAT.
+* [Days sales outstanding (DSO)](metrics/days-sales-outstanding.md) - How many days of sales are sitting unpaid in accounts receivable: the average time invoices take to turn into cash. Also called: DSO, debtor days.
 * [Deal desk turnaround time](metrics/deal-desk-turnaround-time.md) - Time from a complete deal desk request to its decision, with first-time approval accuracy tracked alongside.
 * [Deal profile by segment](metrics/deal-profile-by-segment.md) - Average deal size, sales cycle and win rate in each segment: the check that segments really differ.
-* [Duplicate record rate](metrics/duplicate-record-rate.md) - Share of account, contact and lead records that duplicate another record of the same object, by a written matching key.
-* [Enablement content usage](metrics/enablement-content-usage.md) - How much of the enablement library reps actually use, and on which deals: opens of playbooks, SOPs and battlecards by rep, page and open opportunity.
-* [First response time](metrics/first-response-time.md) - Time from a customer raising a support ticket to the first human reply, reported by support tier against that tier's target.
-* [Forecast accuracy](metrics/forecast-accuracy.md) - How far the forecast made at a fixed point in a period was from the actual result, measured the same way every period.
+* [Duplicate record rate](metrics/duplicate-record-rate.md) - Share of account, contact and lead records that duplicate another record of the same object, by a written matching key. Also called: duplicate rate.
+* [Enablement content usage](metrics/enablement-content-usage.md) - How much of the enablement library reps actually use, and on which deals: opens of playbooks, SOPs and battlecards by rep, page and open opportunity. Also called: content adoption.
+* [First response time](metrics/first-response-time.md) - Time from a customer raising a support ticket to the first human reply, reported by support tier against that tier's target. Also called: FRT, first reply time.
+* [Forecast accuracy](metrics/forecast-accuracy.md) - How far the forecast made at a fixed point in a period was from the actual result, measured the same way every period. Also called: forecast error.
 * [Forecast category conversion](metrics/forecast-category-conversion.md) - For each forecast category (commit, best case, pipeline), the share of its value at a fixed point in the period that closed won in the period.
-* [Gross margin](metrics/gross-margin.md) - Revenue minus cost of goods sold, as a share of revenue.
-* [Gross revenue retention (GRR)](metrics/gross-revenue-retention.md) - Share of recurring revenue from existing customers kept over a period, counting churn and downgrades but not expansion, so it can't exceed 100%.
-* [Health score churn lift](metrics/health-score-churn-lift.md) - How much more often accounts the health score marked at risk actually churned, compared with all accounts: the check that the score predicts anything.
-* [Idle owned account rate](metrics/idle-owned-account-rate.md) - Share of accounts with an owner but no open opportunity and no activity for longer than the agreed period.
+* [Gross margin](metrics/gross-margin.md) - Revenue minus cost of goods sold, as a share of revenue. Also called: GM, subscription gross margin.
+* [Gross revenue retention (GRR)](metrics/gross-revenue-retention.md) - Share of recurring revenue from existing customers kept over a period, counting churn and downgrades but not expansion, so it can't exceed 100%. Also called: GRR, gross dollar retention, GDR.
+* [Health score churn lift](metrics/health-score-churn-lift.md) - How much more often accounts the health score marked at risk actually churned, compared with all accounts: the check that the score predicts anything. Also called: churn lift.
+* [Idle owned account rate](metrics/idle-owned-account-rate.md) - Share of accounts with an owner but no open opportunity and no activity for longer than the agreed period. Also called: dormant account rate.
 * [Lead disposition coverage](metrics/lead-disposition-coverage.md) - Share of worked leads that reach an outcome (qualified, disqualified, nurture or recycled) within the SLA window.
 * [Lead distribution balance](metrics/lead-distribution-balance.md) - How evenly routed leads are spread across the reps in a team, adjusted for each rep's capacity.
-* [Lead reassignment rate](metrics/lead-reassignment-rate.md) - Share of routed leads whose owner changes after the first assignment.
+* [Lead reassignment rate](metrics/lead-reassignment-rate.md) - Share of routed leads whose owner changes after the first assignment. Also called: lead re-routing rate.
 * [Lead stage conversion rate](metrics/lead-stage-conversion-rate.md) - Share of leads in one lifecycle stage that reach the next, measured by cohort.
-* [Logo churn rate](metrics/logo-churn-rate.md) - Share of customers at the start of a period who stopped being customers by its end, counted by account rather than by revenue.
+* [Logo churn rate](metrics/logo-churn-rate.md) - Share of customers at the start of a period who stopped being customers by its end, counted by account rather than by revenue. Also called: customer churn rate, logo churn.
 * [Loss reason quality](metrics/loss-reason-quality.md) - Share of lost opportunities with a cause-level loss reason, required detail, and, for a sample, buyer confirmation.
 * [Lost-deal return rate](metrics/lost-deal-return-rate.md) *(draft)* - Share of lost opportunities whose account has a new opportunity within a set window after the loss, reported with the win rate of those returned opportunities.
-* [LTV to CAC ratio](metrics/ltv-to-cac-ratio.md) - Customer lifetime value divided by customer acquisition cost.
-* [Magic number](metrics/magic-number.md) - New or net new ARR (or annualised revenue) generated per dollar of prior-period sales and marketing spend.
+* [LTV to CAC ratio](metrics/ltv-to-cac-ratio.md) - Customer lifetime value divided by customer acquisition cost. Also called: LTV:CAC, LTV/CAC.
+* [Magic number](metrics/magic-number.md) - New or net new ARR (or annualised revenue) generated per dollar of prior-period sales and marketing spend. Also called: SaaS magic number, net magic number, gross magic number.
 * [Marketing spend ratio](metrics/marketing-spend-ratio.md) - Marketing spend, and sales and marketing spend together, as a share of revenue or ARR.
 * [Metric definition coverage](metrics/metric-definition-coverage.md) - Share of the metrics shown on leadership dashboards and decks that have one written definition with a formula, a source and a named owner.
-* [MQL acceptance rate](metrics/mql-acceptance-rate.md) - Share of MQLs that sales accepts (SAL) rather than rejects, in a cohort.
-* [Net new ARR](metrics/net-new-arr.md) - Ending ARR minus starting ARR for a period: new plus expansion, less contraction and churn.
-* [Net revenue retention (NRR)](metrics/net-revenue-retention.md) - Recurring revenue from an existing customer group at the end of a period, including expansion, as a share of what the same group paid at the start.
+* [MQL acceptance rate](metrics/mql-acceptance-rate.md) - Share of MQLs that sales accepts (SAL) rather than rejects, in a cohort. Also called: SAL rate, lead acceptance rate.
+* [Net new ARR](metrics/net-new-arr.md) - Ending ARR minus starting ARR for a period: new plus expansion, less contraction and churn. Also called: net ARR, NNARR.
+* [Net revenue retention (NRR)](metrics/net-revenue-retention.md) - Recurring revenue from an existing customer group at the end of a period, including expansion, as a share of what the same group paid at the start. Also called: NRR, net dollar retention, NDR, dollar-based net expansion rate.
 * [Non-standard deal share](metrics/non-standard-deal-share.md) - Share of closed-won deals that needed at least one approval beyond the rep's authority or carried a term outside the approved standards, with the share fully approved before signature.
-* [Onboarding duration](metrics/onboarding-duration.md) - Days from the start of onboarding (the later of contract start and provisioning complete) to the onboarding exit, reported by product type and tier.
-* [Opportunity stage conversion](metrics/opportunity-stage-conversion.md) - Share of opportunities entering a stage that reach the next stage, and eventually close won, tracked by cohort.
-* [Opportunity win rate](metrics/opportunity-win-rate.md) - Closed-won opportunities as a share of closed opportunities, with the definition stated: count or value, and how no-decision is treated.
-* [Pipeline coverage](metrics/pipeline-coverage.md) - Open pipeline for a period divided by the target still to be closed in it.
+* [Onboarding duration](metrics/onboarding-duration.md) - Days from the start of onboarding (the later of contract start and provisioning complete) to the onboarding exit, reported by product type and tier. Also called: time to onboard.
+* [Opportunity stage conversion](metrics/opportunity-stage-conversion.md) - Share of opportunities entering a stage that reach the next stage, and eventually close won, tracked by cohort. Also called: stage-to-stage conversion.
+* [Opportunity win rate](metrics/opportunity-win-rate.md) - Closed-won opportunities as a share of closed opportunities, with the definition stated: count or value, and how no-decision is treated. Also called: win rate.
+* [Pipeline coverage](metrics/pipeline-coverage.md) - Open pipeline for a period divided by the target still to be closed in it. Also called: coverage ratio, to-go coverage.
 * [Pipeline per SDR](metrics/pipeline-per-sdr.md) - Value of qualified pipeline created per ramped SDR per year: the output measure for a business development team.
-* [PQA conversion to opportunity](metrics/pqa-to-opportunity-rate.md) - Share of product qualified accounts that a rep works and turns into an opportunity within an agreed time.
-* [Product adoption depth](metrics/product-adoption-depth.md) - How much of what a customer bought, or could use, they actually use: share of licences active, products or modules in use, use cases live, or integrations connected.
-* [Quota attainment](metrics/quota-attainment.md) - Each seller's closed, credited result as a share of quota, and the share of sellers at or above quota.
-* [Quota-to-OTE ratio](metrics/quota-to-ote-ratio.md) - A seller's annual quota divided by their on-target earnings: how much they must sell for each unit of target pay.
-* [Quote data integrity](metrics/quote-data-integrity.md) - A set of four exception counts: quotes with no opportunity, advanced or won opportunities with no quote, quotes with blank product or price, and quote–opportunity mismatches.
-* [Quote turnaround time](metrics/quote-turnaround-time.md) - Time from a rep starting a quote to the quote being ready to send, including any approval wait.
+* [PQA conversion to opportunity](metrics/pqa-to-opportunity-rate.md) - Share of product qualified accounts that a rep works and turns into an opportunity within an agreed time. Also called: PQA conversion rate.
+* [Product adoption depth](metrics/product-adoption-depth.md) - How much of what a customer bought, or could use, they actually use: share of licences active, products or modules in use, use cases live, or integrations connected. Also called: licence utilisation, seat utilisation.
+* [Quota attainment](metrics/quota-attainment.md) - Each seller's closed, credited result as a share of quota, and the share of sellers at or above quota. Also called: attainment.
+* [Quota-to-OTE ratio](metrics/quota-to-ote-ratio.md) - A seller's annual quota divided by their on-target earnings: how much they must sell for each unit of target pay. Also called: quota-to-OTE multiple.
+* [Quote data integrity](metrics/quote-data-integrity.md) - A set of four exception counts: quotes with no opportunity, advanced or won opportunities with no quote, quotes with blank product or price, and quote–opportunity mismatches. Also called: quote exception report.
+* [Quote turnaround time](metrics/quote-turnaround-time.md) - Time from a rep starting a quote to the quote being ready to send, including any approval wait. Also called: quote cycle time.
 * [Recycled lead reactivation rate](metrics/recycled-lead-reactivation-rate.md) - Share of leads sent to nurture or recycled that reach MQL again within a set period.
-* [Remaining performance obligations (RPO and cRPO)](metrics/remaining-performance-obligations.md) - Contracted revenue not yet recognised; cRPO is the part expected within 12 months.
+* [Remaining performance obligations (RPO and cRPO)](metrics/remaining-performance-obligations.md) - Contracted revenue not yet recognised; cRPO is the part expected within 12 months. Also called: RPO, cRPO, contracted backlog.
 * [Renewal opportunity lead time](metrics/renewal-opportunity-lead-time.md) - Days between a renewal opportunity being created (or first worked) and the end of the contract term it renews.
-* [Rep ramp time](metrics/rep-ramp-time.md) - How long a new seller takes to reach full, steady-state productivity, and the ramp curve on the way.
+* [Rep ramp time](metrics/rep-ramp-time.md) - How long a new seller takes to reach full, steady-state productivity, and the ramp curve on the way. Also called: ramp time, time to productivity.
 * [Rule of 40](metrics/rule-of-40.md) - Revenue growth rate plus profit margin; 40% or more is the target for scaled software companies.
-* [Runway](metrics/runway.md) - Months until cash runs out at the current net burn.
-* [SaaS quick ratio](metrics/saas-quick-ratio.md) - Recurring revenue gained (new plus expansion) divided by recurring revenue lost (churn plus contraction) in a period.
-* [Sales cycle length](metrics/sales-cycle-length.md) - Days from opportunity acceptance to close, for won deals and separately for lost ones.
-* [Sales velocity](metrics/sales-velocity.md) - Revenue a sales team closes per day, from the number of qualified deals, win rate, average deal size and sales cycle.
-* [SDR meeting conversion rate](metrics/sdr-meeting-conversion-rate.md) - Share of meetings held by SDRs that the account executive accepts as a qualified opportunity.
-* [Security review cycle time](metrics/security-review-cycle-time.md) - Days from the buyer's security or vendor-risk request to the buyer's approval, and how early in the deal the request arrived.
-* [Seller attrition rate](metrics/seller-attrition-rate.md) - The share of sellers in a role who leave in a year, voluntarily or not.
+* [Runway](metrics/runway.md) - Months until cash runs out at the current net burn. Also called: cash runway.
+* [SaaS quick ratio](metrics/saas-quick-ratio.md) - Recurring revenue gained (new plus expansion) divided by recurring revenue lost (churn plus contraction) in a period. Also called: quick ratio.
+* [Sales cycle length](metrics/sales-cycle-length.md) - Days from opportunity acceptance to close, for won deals and separately for lost ones. Also called: deal cycle length, time to close.
+* [Sales velocity](metrics/sales-velocity.md) - Revenue a sales team closes per day, from the number of qualified deals, win rate, average deal size and sales cycle. Also called: pipeline velocity, deal velocity.
+* [SDR meeting conversion rate](metrics/sdr-meeting-conversion-rate.md) - Share of meetings held by SDRs that the account executive accepts as a qualified opportunity. Also called: meeting-to-opportunity conversion.
+* [Security review cycle time](metrics/security-review-cycle-time.md) - Days from the buyer's security or vendor-risk request to the buyer's approval, and how early in the deal the request arrived. Also called: infosec review cycle time.
+* [Seller attrition rate](metrics/seller-attrition-rate.md) - The share of sellers in a role who leave in a year, voluntarily or not. Also called: rep attrition, sales turnover.
 * [Signed plan acknowledgement rate](metrics/signed-plan-acknowledgement-rate.md) *(draft)* - Share of sellers on a commission plan who have signed (and, where required, receipted) the current version before it takes effect.
-* [SLA compliance rate](metrics/sla-compliance-rate.md) - Share of handoffs between teams that the receiving team acted on within its written service level, by handoff, team and period.
-* [Sourced pipeline share](metrics/sourced-pipeline-share.md) - Share of new pipeline created by each source (marketing, business development, account executives, partners, the product, existing customers), with the channel recorded separately.
+* [SLA compliance rate](metrics/sla-compliance-rate.md) - Share of handoffs between teams that the receiving team acted on within its written service level, by handoff, team and period. Also called: service level compliance, SLA attainment.
+* [Sourced pipeline share](metrics/sourced-pipeline-share.md) - Share of new pipeline created by each source (marketing, business development, account executives, partners, the product, existing customers), with the channel recorded separately. Also called: pipeline source mix, sourced pipeline.
 * [Stage field completeness](metrics/stage-field-completeness.md) - Share of opportunities in each stage with that stage's required fields filled in.
-* [Stakeholders per opportunity](metrics/stakeholders-per-opportunity.md) - How many buyer-side contacts are engaged on an open opportunity, and whether a decision-maker is among them by an early stage.
+* [Stakeholders per opportunity](metrics/stakeholders-per-opportunity.md) - How many buyer-side contacts are engaged on an open opportunity, and whether a decision-maker is among them by an early stage. Also called: buying group size.
 * [Territory potential balance](metrics/territory-potential-balance.md) - How far each territory's opportunity and workload differ from the team average.
 * [Tickets per account by tier](metrics/tickets-per-account-by-tier.md) - Support tickets per account in each customer tier, read next to each tier's share of clients and revenue.
-* [Time to assignment](metrics/time-to-assignment.md) - Time from a lead becoming routable to it having a named owner who has been alerted.
-* [Time to first touch](metrics/time-to-first-touch.md) - Time from a lead's hand-raise or MQL to the first real contact attempt by a rep, measured per intent tier.
+* [Time to assignment](metrics/time-to-assignment.md) - Time from a lead becoming routable to it having a named owner who has been alerted. Also called: lead routing time.
+* [Time to first touch](metrics/time-to-first-touch.md) - Time from a lead's hand-raise or MQL to the first real contact attempt by a rep, measured per intent tier. Also called: speed to lead, lead response time.
 * [Time to provision](metrics/time-to-provision.md) - Days from closed won (or the contract start date, if later) to the customer having live access to what they bought.
-* [Time to value](metrics/time-to-value.md) - Days from a new customer's start date to the first-value event defined for their product.
+* [Time to value](metrics/time-to-value.md) - Days from a new customer's start date to the first-value event defined for their product. Also called: TTV, time to first value.
 * [Unassigned lead rate](metrics/unassigned-lead-rate.md) - Share of routable leads sitting with a default owner, a catch-all queue or no owner.
 * [Unbilled usage rate](metrics/unbilled-usage-rate.md) - Share of metered, billable usage in a period that has no matching invoice line at the contract rate.
-* [Won without provisioning](metrics/won-without-provisioning.md) - Share of closed-won deals past their provisioning service level that have no provisioning or delivery record.
+* [Won without provisioning](metrics/won-without-provisioning.md) - Share of closed-won deals past their provisioning service level that have no provisioning or delivery record. Also called: unprovisioned won deals.
 
 # Roles
 

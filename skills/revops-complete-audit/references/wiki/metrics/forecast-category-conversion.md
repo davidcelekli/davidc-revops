@@ -5,6 +5,10 @@ description: "For each forecast category (commit, best case, pipeline), the shar
 status: stable
 tags: [forecasting, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.forecast_category_conversion
+x-revops-synonyms: []
+x-revops-hint: "Freeze category membership and value on a fixed snapshot day; closed-won value by period end from those deals / the category's snapshot value, with count-based conversion beside it."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: period, cohort: active_at_date, grain: opportunity, splits: [forecast_category, owner], direction: context }
 sources:
   - { id: sloftfc, resource: /sources/salesloft-forecast-categories.md }
   - { id: ktri, resource: /sources/kellblog-triangulation-forecasts-2021.md }

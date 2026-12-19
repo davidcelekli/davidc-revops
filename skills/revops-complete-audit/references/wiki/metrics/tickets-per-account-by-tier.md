@@ -5,6 +5,10 @@ description: "Support tickets per account in each customer tier, read next to ea
 status: stable
 tags: [customer-support, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.delivery-customer-success.tickets_per_account_by_tier
+x-revops-synonyms: []
+x-revops-hint: "Tickets raised by accounts in the tier in the period / active accounts in the tier, including accounts with no tickets; leave out tickets with no account but report their share."
+x-revops-spec: { kind: count, unit: count, aggregation: mean, window: period, cohort: active_at_date, grain: account, excludes: [items_without_account, spam_or_no_reply_tickets, duplicates], splits: [tier], direction: context }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

@@ -6,6 +6,10 @@ status: stable
 tags: [sales, marketing, efficiency, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.customer_acquisition_cost
+x-revops-synonyms: ["CAC", "blended CAC"]
+x-revops-hint: "Full sales and marketing cost including people, lagged for the sales cycle, divided by new customers in the period; say whether it is blended (all channels) or paid CAC."
+x-revops-spec: { kind: amount, unit: currency, aggregation: ratio_of_sums, window: period, cohort: closed_in_period, grain: account, splits: [segment, channel], direction: lower_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: a16z16, resource: /sources/a16z-16-metrics-2015.md }

@@ -5,6 +5,10 @@ description: "Share of opportunities entering a stage that reach the next stage,
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.opportunity_stage_conversion
+x-revops-synonyms: ["stage-to-stage conversion"]
+x-revops-hint: "Take opportunities that entered stage N in a period and follow them to close; counting stage moves within the period mixes cohorts. Report by count and by value."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: cohort_life, cohort: entered_in_period, grain: opportunity, splits: [stage, deal_type, segment], direction: higher_better }
 sources:
   - { id: kdemo, resource: /sources/kellblog-demo-not-a-stage.md }
   - { id: kderail, resource: /sources/kellblog-win-rates-derails.md }

@@ -5,6 +5,10 @@ description: "Closed-won opportunities as a share of closed opportunities, with 
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.opportunity_win_rate
+x-revops-synonyms: ["win rate"]
+x-revops-hint: "Won / (won + lost) by count for deals closed in the period; keep pursued no-decision deals as losses (or report broad beside narrow), drop only never-real records, and split new, expansion and renewal."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: closed_in_period, grain: opportunity, excludes: [never_real_deals], splits: [deal_type, segment, source], direction: higher_better }
 sources:
   - { id: cv, resource: /sources/corporate-visions-win-loss-feedback.md }
   - { id: ebsta, resource: /sources/ebsta-pavilion-2025.md }

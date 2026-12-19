@@ -5,6 +5,10 @@ description: "Share of handoffs between teams that the receiving team acted on w
 status: stable
 tags: [handoffs, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.revops-operating-system.sla_compliance_rate
+x-revops-synonyms: ["service level compliance", "SLA attainment"]
+x-revops-hint: "Items acted on within target / items whose target fell due in the period; an unanswered item past its deadline is a miss, one not yet due is pending."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, clock: business_hours, window: period, cohort: due_in_period, grain: handoff, excludes: [items_not_yet_due], splits: [team, tier], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

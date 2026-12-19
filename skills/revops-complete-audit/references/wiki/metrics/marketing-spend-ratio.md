@@ -6,6 +6,10 @@ status: stable
 tags: [marketing, planning, efficiency]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.marketing-demand.marketing_spend_ratio
+x-revops-synonyms: []
+x-revops-hint: "Trailing 12 months of marketing expense / revenue (or ARR) for the same months; report the sales-and-marketing ratio too, and say which, and whether stock-based compensation is included."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: trailing_12m, cohort: none, grain: company, direction: context }
 sources:
   - { id: gartner, resource: /sources/gartner-cmo-spend-2025-martech.md }
   - { id: saascap, resource: /sources/saas-capital-spending-2026.md }

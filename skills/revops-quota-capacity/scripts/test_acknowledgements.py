@@ -16,6 +16,21 @@ sys.path.insert(0, HERE)
 import test_quota_capacity as tq  # noqa: E402
 from test_replan_law import ROSTER_C, seller  # noqa: E402
 
+# The wiki's machine-readable definition of each metric (generated from its Metric page). The
+# behaviour tests below also check the wiki still says what this skill does, so changing either
+# side alone fails a test.
+_WIKI_METRICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                             "revops-complete-audit", "references", "wiki", "metrics.json")
+
+
+def wiki_spec(case, slug):
+    if not os.path.exists(_WIKI_METRICS):
+        case.skipTest("the wiki is not installed next to this skill")
+    with open(_WIKI_METRICS, encoding="utf-8") as fh:
+        import json as _json
+        return next(m["spec"] for m in _json.load(fh)["metrics"] if m["slug"] == slug)
+
+
 PLAN = {"plan_name": "FY2027 plan", "effective_date": "2027-01-01",
         "roles": {"AE": {"credit": {"new": 1, "expansion": 1}, "clawback_days": 90}},
         "change": {"structure_changed": False, "targets_communicated": "2026-12-01",
@@ -66,6 +81,9 @@ class Acknowledgements(tq.Base):
         return self.s
 
     def test_rate_by_country_at_the_effective_date_and_30_days_later(self):
+        spec = wiki_spec(self, "signed-plan-acknowledgement-rate")
+        self.assertEqual((spec["grain"], spec["cohort"]), ("seller", "active_at_date"))
+        self.assertIn("region", spec["splits"])
         a = self.go_ack()["plan_acknowledgement"]
         self.assertEqual((a["plan_version"], a["effective_date"], a["recheck_date"]),
                          ("FY2027 plan", "2027-01-01", "2027-01-31"))

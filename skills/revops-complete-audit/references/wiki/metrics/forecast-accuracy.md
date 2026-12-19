@@ -5,6 +5,10 @@ description: "How far the forecast made at a fixed point in a period was from th
 status: stable
 tags: [forecasting, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.forecast_accuracy
+x-revops-synonyms: ["forecast error"]
+x-revops-hint: "Compare the forecast snapshot taken at a fixed point (e.g. week 3) with the actual, per stream; report signed error for bias beside absolute percentage error, over the last four to eight periods."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: mean, window: stated, cohort: none, grain: forecast, splits: [deal_type, forecast_method, forecast_category, owner], direction: lower_better }
 sources:
   - { id: fpp3, resource: /sources/hyndman-fpp3-forecast-accuracy.md }
   - { id: ktri, resource: /sources/kellblog-triangulation-forecasts-2021.md }

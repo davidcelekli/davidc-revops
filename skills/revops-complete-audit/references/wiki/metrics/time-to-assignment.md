@@ -5,6 +5,10 @@ description: "Time from a lead becoming routable to it having a named owner who 
 status: stable
 tags: [lead-lifecycle, routing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.time_to_assignment
+x-revops-synonyms: ["lead routing time"]
+x-revops-hint: "From the lead becoming routable (hand-raise or MQL) to a named owner assigned and alerted; a catch-all queue or default owner counts as unassigned. Report median and 90th percentile per intent tier."
+x-revops-spec: { kind: duration, unit: minutes, aggregation: percentile, stats: [median, p90], clock: calendar, window: period, cohort: entered_in_period, grain: lead, splits: [lead_tier], direction: lower_better }
 sources:
   - { id: shoutex, resource: /sources/shoutex-marketing-sales-sla.md }
   - { id: hsrotate, resource: /sources/hubspot-rotate-owners.md }

@@ -6,6 +6,10 @@ status: stable
 tags: [growth, retention, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.saas_quick_ratio
+x-revops-synonyms: ["quick ratio"]
+x-revops-hint: "(New MRR + expansion MRR) / (churned MRR + contraction MRR) in the same month, from the MRR walk lines; not the accounting quick ratio."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: ratio_of_sums, window: month, cohort: none, grain: company, excludes: [one_off_revenue], direction: higher_better }
 sources:
   - { id: tunguzqr, resource: /sources/tunguz-quick-ratio-2015.md }
   - { id: chartmogul, resource: /sources/chartmogul-quick-ratio.md }

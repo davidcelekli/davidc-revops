@@ -5,6 +5,10 @@ description: "Share of product qualified accounts that a rep works and turns int
 status: stable
 tags: [lead-lifecycle, plg, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.pqa_to_opportunity_rate
+x-revops-synonyms: ["PQA conversion rate"]
+x-revops-hint: "Accounts that crossed the PQA threshold in the period with an opportunity opened within N days of crossing / all accounts that crossed; report the share contacted at all beside it."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, clock: calendar, window: period, cohort: entered_in_period, grain: account, splits: [segment], direction: higher_better }
 sources:
   - { id: pocus, resource: /sources/pocus-pql-guide-2021.md }
   - { id: poyar, resource: /sources/pocus-poyar-pls-2023.md }
@@ -17,6 +21,7 @@ sources:
 x-revops-relations:
   - { rel: measures, to: /connective/lead-lifecycle.md }
   - { rel: measures, to: /areas/sales.md }
+  - { rel: owned_by, to: /roles/marketing-operations.md, note: "owns the PQA threshold and its routing, as for MQLs" }
 ---
 
 # PQA conversion to opportunity

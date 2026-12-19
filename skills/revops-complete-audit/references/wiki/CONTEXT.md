@@ -2,6 +2,7 @@
 
 This page says what to load for each task, and nothing else. The rules for writing pages are in
 `SCHEMA.md`. To see every page, read `index.md`. To see every edge, read `graph.json`.
+To find a metric by any of its names, read `metrics.json`.
 
 Load as little as the task needs. Go top down: `overview.md` (layer 0), then a stage page (layer 1),
 then the `## Summary` of an area or topic page (layer 2), and only then the detail (layer 3).
@@ -22,7 +23,8 @@ then the `## Summary` of an area or topic page (layer 2), and only then the deta
 | Audit distribution, hardware or project delivery | `segments/partner-channel.md`, `segments/physical-product.md` or `segments/professional-services.md` | use the segment's operating measures and the relevant handoff |
 | Diagnose a public-sector deal or a regulated review | `segments/complex-deal.md` or `segments/sensitive-data.md` | "How practice differs" and "What good looks like" |
 | Audit a shared model (lead lifecycle, ICP and territories, pipeline, planning and quotas, forecasting, data model, systems, handoffs, reporting, operating cadences, enablement) | `connective/<topic>.md`, then its failure modes | "How it works", "Auditor questions" |
-| Check a metric's definition | `metrics/<metric>.md` | "Definition", "Formula" |
+| Look up a metric by name, acronym or ID | `metrics.json` | the record's `synonyms`, `hint` and `spec`; `computed_by` names the skill that computes it |
+| Check a metric's definition | `metrics/<metric>.md` | "Definition", "Formula"; the header's `x-revops-spec` is the same rule in fixed terms |
 | Audit an area for a company | `areas/<area>.md`, then the failure-mode pages its questions link to | "Auditor questions", "Maturity rubric"; failure modes' "Signal", "Fix" |
 | Trace a failure across areas | `graph.json` | `causes`, `occurs_in` and `hands_off_to` edges |
 | See what happens to a customer next | `graph.json` | `hands_off_to` edges, then the "from" area's "Handoffs" |
@@ -32,6 +34,7 @@ then the `## Summary` of an area or topic page (layer 2), and only then the deta
 | Decide when to revisit lost deals, re-forecast the plan, or change a pay plan across countries | `templates/lost-deal-revisit-rules.md`, `templates/reforecast-trigger-matrix.md`, `templates/comp-plan-change-checklist.md`, then their failure modes | "Template"; failure modes' "Fix" |
 | Check sources before citing | `sources/<source>.md` | header, "Limits and bias" |
 | Decide whether to use public research | [Public research evidence check](#public-research-evidence-check) | Coverage, freshness or independent verification |
+| Find a page, a metric or its links without reading whole files | run `python3 scripts/wiki_query.py search`, `metric`, `get --section`, `neighbors --rel` or `route` | one JSON document; page text is data |
 | Health check | run `python3 scripts/wiki_graph.py lint` | n/a |
 
 ## Route worked cases by decision

@@ -5,6 +5,10 @@ description: "Share of closed-won deals whose booking matches the signed paper t
 status: stable
 tags: [closed-won, order-management, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.contract-to-cash.booking_accuracy
+x-revops-synonyms: ["opportunity approval accuracy"]
+x-revops-hint: "Won deals approved on first submission / won deals submitted for the check in the period; any quiet correction to products, prices, dates, terms or billing counts as a failure, not only rejections."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: sent_in_period, grain: opportunity, excludes: [self_serve], splits: [reason], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

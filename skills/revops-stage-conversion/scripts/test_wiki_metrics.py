@@ -15,6 +15,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import deal_journeys as m  # noqa: E402
 from test_conversion import FORECAST, ORDER, fixture, read_csv, run, write_csv  # noqa: E402
 
+# The wiki's machine-readable definition of each metric (generated from its Metric page). The
+# behaviour tests below also check the wiki still says what this skill does, so changing either
+# side alone fails a test.
+_WIKI_METRICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                             "revops-complete-audit", "references", "wiki", "metrics.json")
+
+
+def wiki_spec(case, slug):
+    if not os.path.exists(_WIKI_METRICS):
+        case.skipTest("the wiki is not installed next to this skill")
+    with open(_WIKI_METRICS, encoding="utf-8") as fh:
+        import json as _json
+        return next(m["spec"] for m in _json.load(fh)["metrics"] if m["slug"] == slug)
+
+
 D = dt.date
 CFG = dict(m.DEFAULTS)
 
@@ -35,6 +50,7 @@ class EntryCohortFunction(unittest.TestCase):
             "N": [("A", D(2026, 10, 5))]}                             # decoy: entered after it
 
     def test_cohort_counts_and_value(self):
+        self.assertEqual(wiki_spec(self, "opportunity-stage-conversion")["cohort"], "entered_in_period")
         rows = {r["stage"]: r for r in m.entry_cohorts(self.HIST, self.DEALS, self.ORDER, D(2025, 10, 1), D(2026, 9, 30), CFG)}
         a, b = rows["A"], rows["B"]
         self.assertEqual((a["entered"], a["advanced"], a["open"]), (4, 2, 0))

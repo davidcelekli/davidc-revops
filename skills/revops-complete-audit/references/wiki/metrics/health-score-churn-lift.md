@@ -5,6 +5,10 @@ description: "How much more often accounts the health score marked at risk actua
 status: stable
 tags: [customer-success, health-score, retention]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.delivery-customer-success.health_score_churn_lift
+x-revops-synonyms: ["churn lift"]
+x-revops-hint: "Churn rate of accounts at risk at a snapshot a fixed time (e.g. 120 days) before renewal / churn rate of all accounts with renewals due in the quarter or half; place renewals by due date, not close date."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: formula, window: stated, cohort: due_in_period, grain: account, excludes: [accounts_too_new, unavoidable_churn], inputs: [], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

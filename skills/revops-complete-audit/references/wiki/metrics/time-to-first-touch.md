@@ -5,6 +5,10 @@ description: "Time from a lead's hand-raise or MQL to the first real contact att
 status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.time_to_first_touch
+x-revops-synonyms: ["speed to lead", "lead response time"]
+x-revops-hint: "From the workable timestamp (hand-raise or MQL) to the first rep call, email or message, ignoring automated sends; median and share within SLA per intent tier, business hours only if the SLA says so."
+x-revops-spec: { kind: duration, unit: hours, aggregation: median, stats: [median, share_meeting_target], clock: calendar, window: period, cohort: entered_in_period, grain: lead, excludes: [automated_activities], splits: [tier, owner, source], direction: lower_better }
 sources:
   - { id: hbr, resource: /sources/hbr-2011-short-life-online-leads.md }
   - { id: insidesales, resource: /sources/insidesales-mit-lead-response-2007.md }

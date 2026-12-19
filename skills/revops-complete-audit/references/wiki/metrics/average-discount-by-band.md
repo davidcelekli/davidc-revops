@@ -5,6 +5,10 @@ description: "Average discount off list price on closed-won deals, cut by deal-s
 status: stable
 tags: [deal-desk, pricing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.average_discount_by_band
+x-revops-synonyms: []
+x-revops-hint: "Closed-won deals in the quarter only; discount = 1 - net/list per line, averaged weighted by list value (median alongside), cut by deal-size band and week of quarter; free and 100% promotional items reported separately."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: weighted_mean, stats: [median], window: quarter, cohort: closed_in_period, grain: opportunity, excludes: [free_or_promotional, test_accounts], splits: [deal_size_band, segment, approval_level, week_of_period], direction: lower_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: larkinwp, resource: /sources/larkin-hbs-wp-2013.md }

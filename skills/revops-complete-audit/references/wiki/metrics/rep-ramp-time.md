@@ -5,6 +5,10 @@ description: "How long a new seller takes to reach full, steady-state productivi
 status: stable
 tags: [planning, sales, sdr]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.rep_ramp_time
+x-revops-synonyms: ["ramp time", "time to productivity"]
+x-revops-hint: "First tenure month or quarter at which a hiring cohort's median credited bookings reach about 100% of tenured sellers' steady state in the same role; use the measured curve and report leavers before ramp separately."
+x-revops-spec: { kind: duration, unit: months, aggregation: median, clock: calendar, window: cohort_life, cohort: hired_in_period, grain: seller, excludes: [leavers_before_ramp], splits: [role, segment, cohort_period], direction: lower_better }
 sources:
   - { id: bridgeae, resource: /sources/bridge-group-ae-2026.md }
   - { id: bridgesdr, resource: /sources/bridge-group-sdr-2025.md }

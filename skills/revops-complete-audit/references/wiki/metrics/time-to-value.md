@@ -5,6 +5,10 @@ description: "Days from a new customer's start date to the first-value event def
 status: stable
 tags: [onboarding, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.delivery-customer-success.time_to_value
+x-revops-synonyms: ["TTV", "time to first value"]
+x-revops-hint: "Start at the later of contract start and provisioning complete; stop at a first-value event fixed per product in advance, not go-live. Report the share of the cohort past target without value beside the median."
+x-revops-spec: { kind: duration, unit: days, aggregation: percentile, stats: [median, p90], clock: calendar, window: period, cohort: started_in_period, grain: account, excludes: [renewals, expansions, unconverted_trials], splits: [product, segment], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

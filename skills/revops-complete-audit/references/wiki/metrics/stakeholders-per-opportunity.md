@@ -5,6 +5,10 @@ description: "How many buyer-side contacts are engaged on an open opportunity, a
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.stakeholders_per_opportunity
+x-revops-synonyms: ["buying group size"]
+x-revops-hint: "Count only buyer contacts with a logged meeting or reply, not contacts merely added, per open opportunity by stage; the early decision-maker rate uses opportunities that reached stage 2 as its base."
+x-revops-spec: { kind: count, unit: count, aggregation: mean, window: point_in_time, cohort: active_at_date, grain: opportunity, splits: [stage, deal_type], direction: higher_better }
 sources:
   - { id: ebsta25, resource: /sources/ebsta-pavilion-2025.md }
   - { id: ebstagtm, resource: /sources/ebsta-pavilion-gtm-benchmarks-2025.md }

@@ -5,6 +5,10 @@ description: "Days from the buyer's security or vendor-risk request to the buyer
 status: stable
 tags: [procurement, security]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.security_review_cycle_time
+x-revops-synonyms: ["infosec review cycle time"]
+x-revops-hint: "Calendar days from the buyer's review request to the buyer's written approval, not to the seller's completed answers; report median and 80th percentile and split seller time from buyer time."
+x-revops-spec: { kind: duration, unit: days, aggregation: percentile, stats: [median, p80], clock: calendar, window: period, cohort: completed_in_period, grain: review, excludes: [lost_before_start], splits: [request_type], direction: lower_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }

@@ -5,6 +5,10 @@ description: "Share of metered, billable usage in a period that has no matching 
 status: stable
 tags: [billing, usage-based, revenue-leakage]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.contract-to-cash.unbilled_usage_rate
+x-revops-synonyms: []
+x-revops-hint: "Value at contract rates of billable usage with no invoice line, plus underbilled shortfall / all billable usage value in the month; run after arrears billing closes and leave out prepaid drawdown."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: month, cohort: none, grain: usage_line, excludes: [non_billable_usage], direction: lower_better }
 sources:
   - { id: metering, resource: /sources/stripe-meter-event-recording.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

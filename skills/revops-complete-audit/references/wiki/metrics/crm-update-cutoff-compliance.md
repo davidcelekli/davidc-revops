@@ -5,6 +5,10 @@ description: "Share of in-scope open opportunities that are current and free of 
 status: stable
 tags: [operations, pipeline, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.revops-operating-system.crm_update_cutoff_compliance
+x-revops-synonyms: []
+x-revops-hint: "At the weekly cutoff, an in-scope open deal counts only if a forecast field was changed or confirmed since the last cutoff and it has no open exception; deals created since then are judged on exceptions only."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: point_in_time, cohort: active_at_date, grain: opportunity, excludes: [self_serve], splits: [owner, team], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

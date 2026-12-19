@@ -11,6 +11,21 @@ import unittest
 
 from test_pipeline_forecast import opp, run_case
 
+# The wiki's machine-readable definition of each metric (generated from its Metric page). The
+# behaviour tests below also check the wiki still says what this skill does, so changing either
+# side alone fails a test.
+_WIKI_METRICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                             "revops-complete-audit", "references", "wiki", "metrics.json")
+
+
+def wiki_spec(case, slug):
+    if not os.path.exists(_WIKI_METRICS):
+        case.skipTest("the wiki is not installed next to this skill")
+    with open(_WIKI_METRICS, encoding="utf-8") as fh:
+        import json as _json
+        return next(m["spec"] for m in _json.load(fh)["metrics"] if m["slug"] == slug)
+
+
 
 def closed(i, typ, status, amount=1000, created="2026-03-01", close="2026-04-30", **kw):
     row = opp(i, amount, "Closed Won" if status == "won" else "Closed Lost", created, close, status=status, **kw)
@@ -55,6 +70,7 @@ class VelocityByDealType(unittest.TestCase):
     """Renewals win more often, so one blended win rate overstates new-business velocity."""
 
     def test_each_type_has_its_own_inputs(self):
+        self.assertIn("deal_type", wiki_spec(self, "sales-velocity")["splits"])
         s, report, _ = run(typed_deals())
         self.assertEqual([v["deal_type"] for v in s["velocity"]], ["all"])     # by segment only, as before
         rows = {v["deal_type"]: v for v in s["velocity"] + s["velocity_by_type"]}
@@ -101,6 +117,7 @@ def qualified_case(names=None):
 
 class VelocityCountsQualifiedDeals(unittest.TestCase):
     def test_a_stage_named_qualified_is_the_default_cut(self):
+        self.assertIn("unqualified_opportunities", wiki_spec(self, "sales-velocity")["excludes"])
         deals, hist = qualified_case()
         s, report, _ = run(deals, hist=hist)
         v = s["velocity"][0]

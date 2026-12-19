@@ -5,6 +5,10 @@ description: "Open pipeline for a period divided by the target still to be close
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.pipeline_coverage
+x-revops-synonyms: ["coverage ratio", "to-go coverage"]
+x-revops-hint: "Accepted open pipeline closing in the period / (target - closed won to date), not / full target; remove stale deals, count deal types separately, and judge it against required coverage from past conversion."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: ratio_of_sums, window: period, cohort: active_at_date, grain: opportunity, excludes: [unqualified_opportunities, stale_opportunities], splits: [deal_type], direction: context }
 sources:
   - { id: kcov, resource: /sources/kellblog-coverage-not-inverse-win-rate.md }
   - { id: revengine, resource: /sources/revengine-usage-forecasting.md }

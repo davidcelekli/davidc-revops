@@ -5,6 +5,10 @@ description: "Share of sellers on a commission plan who have signed (and, where 
 status: draft
 tags: [planning, compensation, legal]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
+x-revops-id: revops.revops-operating-system.signed_plan_acknowledgement_rate
+x-revops-synonyms: []
+x-revops-hint: "Count only signatures on the plan version in force, dated on or before its effective date, over sellers on the plan that date; last year's signature does not count, new joiners count from start date."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: point_in_time, cohort: active_at_date, grain: seller, splits: [region], direction: higher_better }
 sources:
   - { id: ca2751, resource: /sources/ca-labor-code-2751.md }
   - { id: ny191, resource: /sources/ny-labor-law-191-commission.md }

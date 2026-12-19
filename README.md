@@ -78,6 +78,22 @@ Beneath the stages are 83 metrics, 69 failure modes, 13 areas, 12 connective top
 26 segments and 37 cases, with 588 source notes. Pages are linked by typed relations, so an agent can
 walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
 
+**Every metric has one machine-readable definition.** Each metric page's header carries:
+- a stable ID
+- its other names (NRR, net dollar retention)
+- a one-line note for agents on the rule most often got wrong
+- a spec in a closed vocabulary: window, cohort, what is counted, exclusions, required splits
+
+The build gathers these into [`metrics.json`](skills/revops-complete-audit/references/wiki/metrics.json), next
+to the skill that computes each metric. The skills' behaviour tests read it, so if a skill's code and the wiki
+stop agreeing on a definition, CI fails. Rule tests in the renewals, deal-desk and stage-conversion skills run
+the metric code on hundreds of random inputs and check rules that must always hold: GRR never above NRR, accounts
+that joined inside the window never move NRR, an open request not yet due never changes the SLA rate, a
+value-weighted discount always sits between the smallest and largest deal discount. Each failure prints a seed
+that reproduces it. Agents can query the wiki instead of reading whole files with
+[`wiki_query.py`](skills/revops-complete-audit/scripts/wiki_query.py), which searches by any name and follows
+typed links. The lint also checks that every file and section the routing page names exists.
+
 **How the skills use it.** Each SKILL.md here has a "Grounded in" list that links the wiki pages it follows,
 and [`revops-complete-audit`](skills/revops-complete-audit/SKILL.md) is the end-to-end audit: it checks a
 whole revenue engine against the wiki, runs the skills in this pack on the exports you have, uses their findings

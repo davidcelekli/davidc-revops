@@ -6,6 +6,10 @@ status: stable
 tags: [sdr, capacity]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.marketing-demand.pipeline_per_sdr
+x-revops-synonyms: []
+x-revops-hint: "SDR-sourced opportunities accepted by an AE, at their value when sales-qualified, over trailing 12 months / average ramped SDRs, counting ramping SDRs at their ramp fraction; leave out AE-rejected and AE-created deals."
+x-revops-spec: { kind: amount, unit: currency_per_person, aggregation: formula, window: trailing_12m, cohort: entered_in_period, grain: seller, excludes: [unqualified_opportunities, duplicates], splits: [owner, team], inputs: [], direction: higher_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: bridge, resource: /sources/bridge-group-sdr-2025.md }

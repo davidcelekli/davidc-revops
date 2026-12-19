@@ -5,6 +5,10 @@ description: "Time from a rep starting a quote to the quote being ready to send,
 status: stable
 tags: [cpq, quoting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.quote_turnaround_time
+x-revops-synonyms: ["quote cycle time"]
+x-revops-hint: "Business hours from quote creation to ready to send, for quotes sent in the period; report median and 90th percentile by request type."
+x-revops-spec: { kind: duration, unit: business_hours, aggregation: percentile, stats: [median, p90], clock: business_hours, window: period, cohort: sent_in_period, grain: quote, excludes: [drafts_never_sent, post_send_revisions], splits: [request_type], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

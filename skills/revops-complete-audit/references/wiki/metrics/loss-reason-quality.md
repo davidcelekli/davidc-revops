@@ -5,6 +5,10 @@ description: "Share of lost opportunities with a cause-level loss reason, requir
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.loss_reason_quality
+x-revops-synonyms: []
+x-revops-hint: "Three ratios with different bases: lost with a reason / lost; reason names a cause, not an outcome like chose a competitor / lost with a reason; buyer-confirmed match / sampled buyer interviews."
+x-revops-spec: { kind: composite, unit: percent, aggregation: formula, window: period, cohort: closed_in_period, grain: opportunity, inputs: [], direction: higher_better }
 sources:
   - { id: clozd, resource: /sources/clozd-crm-loss-reasons.md }
   - { id: cv, resource: /sources/corporate-visions-win-loss-feedback.md }

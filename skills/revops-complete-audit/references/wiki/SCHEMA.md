@@ -27,6 +27,8 @@ references/wiki/              the bundle root
   CONTEXT.md                  routing: which pages to load for which task
   SCHEMA.md                   this file
   graph.json                  generated nodes and edges (do not edit by hand)
+  metrics.json                generated metric catalogue: ID, names, hint, spec, skills (do not edit)
+  metric-vocabulary.json      the closed values a metric spec may use
   glossary.md                 one definition per term, each with an anchor
   overview.md                 layer 0: the whole revenue engine on one page (start here)
   stages/                     layer 1: one hub page per funnel stage, in funnel order
@@ -403,6 +405,31 @@ If either is missing, the page goes on the backlog.
 **Formula** names the numerator, the denominator, the time window and what's excluded. Every
 **Benchmarks** row gives a figure, its segment, its source and the source's date.
 
+Every Metric page also carries four header fields, so agents and skills read one definition
+instead of re-reading the prose:
+
+```yaml
+x-revops-id: revops.renewal-expansion.net_revenue_retention
+x-revops-synonyms: ["NRR", "net dollar retention"]
+x-revops-hint: "Cohort method over the trailing 12 months: only customers paying at the start; ..."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: trailing_12m, cohort: start_of_window, grain: account, excludes: [new_customers_in_period, one_off_revenue], splits: [segment], direction: higher_better }
+```
+
+- **`x-revops-id`** is `revops.<stage>.<slug with _>`, with `<stage>` the slug of a Stage page. It
+  never changes once published; the slug stays the key that skills and the registry use.
+- **`x-revops-synonyms`** lists other names (`[]` for none). A name belongs to one metric only.
+- **`x-revops-hint`** is one sentence of at most 240 characters: the rule agents most often get
+  wrong. It must agree with **Formula**.
+- **`x-revops-spec`** restates **Formula** in closed terms. Required: `kind`, `unit`,
+  `aggregation`, `window`, `cohort`, `grain`, `direction`. Optional lists: `stats` (required for
+  percentiles), `excludes`, `splits` and `inputs` (the metric pages a formula uses; required, maybe
+  `[]`, for formulas). Durations need a `clock`. Every value must be defined in
+  `metric-vocabulary.json`; add a value there, with its meaning, before using it.
+
+The build writes `metrics.json`: one record per metric with its ID, names, hint, spec and the skills
+that compute it (from `../skill-registry.json`). Skills' behaviour tests read it, so a spec that no
+longer matches what a skill computes fails that skill's tests.
+
 ### Connective Topic
 
 ```markdown
@@ -508,12 +535,18 @@ The maintainer's own experience comes in as free writing, then an interview.
   headers, unknown types or relations, edges between the wrong types, broken links, footnotes with no
   matching source, duplicate item IDs, missing area headings, and generated files that are out of
   date, relative links written with a leading `/`, `Ask if` links to pages that aren't segments, and
-  severity or effort values outside their lists. It also prints a **research backlog**, which
+  severity or effort values outside their lists, Metric pages without a complete spec (ID, synonyms,
+  hint, spec values from `metric-vocabulary.json`, unique names), and `CONTEXT.md` routes or links
+  to files, sections or headings that don't exist. It also prints a **research backlog**, which
   doesn't fail: draft pages, `unsourced` claims, pages that rest on operator evidence only, failure
-  modes missing `occurs_in`, `signalled_by`, `fix_verified_by`, severity or effort, questions with no
+  modes missing `occurs_in`, `signalled_by`, `fix_verified_by`, severity or effort, metrics with no
+  `owned_by` or `measures` edge or no skill output linked in the registry, questions with no
   `Listen for` link, and isolated pages.
-- **Build.** `python3 scripts/wiki_graph.py build` rewrites `index.md` (the page catalogue) and
-  `graph.json` (every node and edge, inbound included) from the page headers.
+- **Build.** `python3 scripts/wiki_graph.py build` rewrites `index.md` (the page catalogue),
+  `graph.json` (every node and edge, inbound included) and `metrics.json` (the metric catalogue)
+  from the page headers.
+- **Query.** `python3 scripts/wiki_query.py` answers search, metric, section, neighbour and routing
+  questions as JSON, so an agent reads only what it needs.
 - **Consolidate.** When the maintainer says the funnel is done, the question bank, rubrics and
   recommendation logic are generated from the item IDs, failure-mode pages and edges. They aren't
   written a second time.
@@ -537,3 +570,10 @@ These ideas are adapted with credit; no text or code was copied (see `../sources
   pages per concept and per entity.
 - **llm_wiki** (GPL-3.0, ideas only, nothing copied): treating graph gaps (pages with few links, isolated clusters)
   as research prompts.
+- **Cube** (Apache-2.0, ideas only): declaring each metric once as structured fields (measure type,
+  rolling window, granularity, named filters, a separate note for AI agents) that every consumer
+  reads, which is what `x-revops-spec`, `x-revops-hint` and `metric-vocabulary.json` do.
+- **Unity Catalog** (Apache-2.0, ideas only): one stable namespace for governed assets, which is what
+  `x-revops-id` does; and agents searching a catalogue before reading or running anything.
+- **ICM's validation stage**: checking that every file and section a routing file names exists,
+  which `lint` now does for `CONTEXT.md`.

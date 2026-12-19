@@ -5,6 +5,10 @@ description: "A set of four exception counts: quotes with no opportunity, advanc
 status: stable
 tags: [cpq, quoting, data-quality]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.quote_data_integrity
+x-revops-synonyms: ["quote exception report"]
+x-revops-hint: "Four separate checks, each a count and a share of its own base: orphan quotes, advanced or won deals with no primary quote, incomplete quote lines, and quote-opportunity mismatches; report won deals separately."
+x-revops-spec: { kind: composite, unit: count, aggregation: formula, window: stated, cohort: none, grain: quote, excludes: [test_accounts, self_serve], splits: [owner, team], inputs: [], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
