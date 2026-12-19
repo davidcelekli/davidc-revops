@@ -22,6 +22,7 @@ WIKI = {
     "rejection_trigger": (0.30, "metrics/mql-acceptance-rate.md: 'Rejection above 30%' (Rework, a placeholder)"),
     "rejection_trigger_months": (2, "metrics/mql-acceptance-rate.md: 'for two months running' (Rework)"),
     "sal_to_opp_floor": (0.5, "areas/marketing.md: 'well under half of accepted leads' (operator)"),
+    "accepted_to_opp_window_days": (90, "metrics/lead-stage-conversion-rate.md: 'within a stated window (for example 90 days)'"),
     "cac_lag_months": (3, "metrics/cac-payback-period.md: 'a quarter, with S&M lagged one period'"),
     "payback_targets": ({"smb": 12, "mid-market": 18, "enterprise": 24}, "metrics/cac-payback-period.md: Bessemer targets"),
     "free_to_paid_months": (6, "areas/marketing.md: 'free-to-paid within six months' (Growth Unhinged 2026)"),

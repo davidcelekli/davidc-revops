@@ -107,8 +107,9 @@ numbers stay right (means are re-divided, not averaged twice).
   period whose start plus movements misses its end by more than `tolerance` shows a "doesn't
   reconcile by $X" warning above the chart.
 - **board_metrics.** `data` is the bridge CSV, `finance` an optional CSV (period, sm_expense,
-  net_burn, gross_margin_pct, revenue, free_cash_flow). Drawn as a table: metric, value, formula
-  variant, window, inputs. HTML only in the Redash export.
+  net_burn, gross_margin_pct, revenue, free_cash_flow, and optionally through_date: the last day
+  the row's figures cover). Drawn as a table: metric, value, formula variant, window, inputs. HTML
+  only in the Redash export.
 - **journey.** One account at a time (selector in the card; default: the account with the most
   milestones). Channels are lanes, time runs left to right; dots take the channel colour,
   filled for inbound and hollow for outbound; a touch with no direction (a deal update, a week of

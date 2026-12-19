@@ -43,26 +43,72 @@ class BoardExtras(Base):
             self.assertTrue(r[name]["value"].startswith("not assessed"), (name, r[name]))
         self.assertIn("headcount", r["ARR per employee"]["inputs"])
 
-    def test_runway_in_a_running_quarter_uses_the_months_so_far(self):
+    def test_runway_in_a_running_quarter_uses_the_months_the_data_covers(self):
         w = self.files()
-        self.fin(["cash"], ["8000"])
-        # as of 2026-11-30 Q4 has run 61 of 92 days: 1,200 over 1.99 months = 603 a month -> 13.3 months, not 20
+        # the finance row says it runs to 2026-11-30: Q4 has 61 of 92 days of burn -> 1,200 over 1.99 months
+        # = 603 a month -> 13.3 months, not 20
+        self.fin(["cash", "through_date"], ["8000", "2026-11-30"])
         r = self.by_metric(self.model(w, as_of="2026-11-30"))
         self.assertEqual(r["Runway"]["value"], "13.3 months")
         self.assertIn("61 of 92 days", r["Runway"]["inputs"])
         # five days in, the same burn is five days' worth: never divided by a whole month (which would overstate)
+        self.fin(["cash", "through_date"], ["8000", "2026-10-05"])
         r = self.by_metric(self.model(w, as_of="2026-10-05"))
         self.assertEqual(r["Runway"]["value"], "1.1 months")
 
-    def test_runway_respects_fiscal_year_start_month(self):
+    def test_as_of_inside_the_quarter_alone_does_not_prorate_a_full_row(self):
+        # The sample's case: as_of 2026-11-30 falls inside 2026-Q4, but the finance row holds the whole quarter's
+        # burn (no through_date says otherwise). Scaling it by 61/92 understated runway by a third (77.1 -> 51.1).
         w = self.files()
         self.fin(["cash"], ["8000"])
+        r = self.by_metric(self.model(w, as_of="2026-11-30"))
+        self.assertEqual(r["Runway"]["value"], "20.0 months")
+        self.assertNotIn("of 92 days", r["Runway"]["inputs"])
+        self.assertIn("full quarter", r["Runway"]["window"])
+        self.assertIn("through_date", r["Runway"]["window"])
+        # a through date at or after the quarter's end is a complete quarter, whatever as_of says
+        self.fin(["cash", "through_date"], ["8000", "2026-12-31"])
+        r = self.by_metric(self.model(w, as_of="2026-11-30"))
+        self.assertEqual(r["Runway"]["value"], "20.0 months")
+        self.assertNotIn("through_date", r["Runway"]["window"])
+
+    def test_every_board_row_reads_the_same_coverage_of_the_period(self):
+        w = self.files()
+        self.fin(["cash", "through_date"], ["8000", "2026-11-30"])
+        r = self.by_metric(self.model(w, as_of="2026-11-30"))
+        for name in ("SaaS quick ratio", "Rule of 40", "Runway", "Net new ARR", "Burn multiple"):
+            self.assertIn("2026-Q4 to 2026-11-30 only", r[name]["window"], name)
+        self.fin(["cash"], ["8000"])
+        r = self.by_metric(self.model(w, as_of="2027-01-15"))
+        for name in ("SaaS quick ratio", "Rule of 40", "Runway"):
+            self.assertNotIn("only", r[name]["window"], name)
+            self.assertNotIn("full quarter", r[name]["window"], name)
+
+    def test_a_through_date_that_cannot_be_used_is_said(self):
+        w = self.files()
+        for bad, why in (("soon", "is not a date"), ("2026-09-15", "before the quarter starts")):
+            self.fin(["cash", "through_date"], ["8000", bad])
+            r = self.by_metric(self.model(w, as_of="2026-11-30"))
+            self.assertEqual(r["Runway"]["value"], "20.0 months", bad)
+            self.assertIn(why, r["Runway"]["window"], bad)
+
+    def test_bridge_only_table_does_not_blame_a_missing_finance_file_column(self):
+        w = self.files()
+        del w["finance"]
+        r = self.by_metric(self.model(w, as_of="2026-11-30"))
+        self.assertIn("read as a full quarter", r["Net new ARR"]["window"])
+        self.assertNotIn("finance file", r["Net new ARR"]["window"])
+
+    def test_runway_respects_fiscal_year_start_month(self):
+        w = self.files()
         # With fiscal_year_start_month=2 (Feb-Jan FY), FY2026-Q4 runs 2025-11-01 to 2026-01-31 (92 days).
-        # On 2025-12-31 (day 61 of 92), burn must be prorated to 13.3 months, NOT left unprorated at 20.0 months.
+        # Data through 2025-12-31 (day 61 of 92): burn must be prorated to 13.3 months, NOT left at 20.0 months.
+        self.fin(["cash", "through_date"], ["8000", "2025-12-31"])
         r = self.by_metric(self.model(w, as_of="2025-12-31", fiscal_year_start_month=2))
         self.assertEqual(r["Runway"]["value"], "13.3 months")
         self.assertIn("61 of 92 days", r["Runway"]["inputs"])
-        # After FY2026-Q4 ends (2026-02-15), full quarter burn applies -> 20.0 months.
+        # Data through the quarter's last day (2026-01-31): full quarter burn applies -> 20.0 months.
+        self.fin(["cash", "through_date"], ["8000", "2026-01-31"])
         r_done = self.by_metric(self.model(w, as_of="2026-02-15", fiscal_year_start_month=2))
         self.assertEqual(r_done["Runway"]["value"], "20.0 months")
 

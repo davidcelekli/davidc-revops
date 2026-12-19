@@ -46,6 +46,7 @@ DEFAULTS = {
     "rejection_alarm_months": 2,          # ... for two months running starts a scoring review
     "disposition_days": 10,               # [vendor] ShoutEx: an outcome for every accepted lead by day 10
     "handoff_accept_business_hours": 8,   # [company] GitLab: AEs accept handed-off opportunities in 8 working hours
+    "pipeline_annualise_min_days": 90,    # [wiki] pipeline per SDR: "annualised from a quarter"; 90 days is the pack's reading of a quarter
     "reactivation_window_days": 180,      # [wiki] "for example 6 or 12 months"
     "conversion_window_days": 90,         # [wiki] lead stage conversion "for example 90 days"
     "ramp_months": 3,                     # [survey] Bridge Group 2025: SDR ramp about 3 months; linear ramp [pack default]
@@ -92,20 +93,28 @@ METRICS = {
                             "inactive user / routable leads",
     "mql_acceptance_rate": "MQLs a rep accepted (SAL) / MQLs accepted or rejected; leads still inside the "
                            "acceptance window are left out",
-    "lead_disposition_coverage": "SALs with an SQL or an exit status with a reason by day N / SALs whose day-N "
-                                 "window has closed",
+    "lead_disposition_coverage": "SALs with an SQL or an exit status (nurture, recycled, disqualified) by day N / "
+                                 "SALs whose day-N window has closed",
+    "lead_disposition_coverage_with_reason": "stricter than the wiki's figure, shown beside it: SALs with an SQL, or "
+                                             "an exit status with a reason, by day N / SALs whose day-N window has "
+                                             "closed",
     "owned_account_routing": "leads matched to an owned account (customer, account owner or open opportunity) "
                              "whose owner is not that account's AE, CSM or opportunity owner",
-    "lead_distribution_balance": "per rep: leads received / leads expected from weight x available business "
-                                 "days x ramp fraction, within one team",
+    "lead_distribution_balance": "per rep and lead tier: leads of the tier received / leads of the tier expected "
+                                 "from weight x available business days x ramp fraction, within one team and month; "
+                                 "lowest and highest ratio per team, month and tier (the all-tier ratio is shown "
+                                 "beside it)",
     "lead_reassignment_rate": "routed leads with an owner change that was not a planned SDR-to-AE handoff / "
                               "routed leads",
     "recycled_lead_reactivation_rate": "leads sent to nurture or recycled that reached MQL again within the "
                                        "window / such leads whose window has closed",
     "sdr_meeting_conversion_rate": "SDR-held meetings the AE accepted within the acceptance window / held "
                                    "meetings whose window has closed (no-shows left out)",
-    "pipeline_per_sdr": "AE-accepted SDR pipeline in the period, annualised / ramped SDRs (a ramping SDR counts at "
-                        "the ramp fraction), each currency on its own",
+    "pipeline_per_sdr": "amount on SDR meetings the AE accepted in the period (inside the acceptance window or "
+                        "late; rejected and undecided left out) / ramped SDRs (a ramping SDR counts at the ramp "
+                        "fraction), each currency on its own; annualised only when the meetings span at least "
+                        "pipeline_annualise_min_days, else given for the days covered; the amount is the meeting "
+                        "row's amount, not a separate value-at-SQL field",
     "lead_stage_conversion_rate": "leads that entered the earlier stage in the cohort and reached the later one "
                                   "within the window / leads that entered the earlier stage, window closed",
     "stage_status_mixing": "stage values that describe activity, or status values that are stages",
@@ -169,7 +178,7 @@ def check_config(cfg):
                 return f"sla.{tier}.{k} must be a number of 0 or more, or null"
     for k in ("accept_window_hours", "disposition_days", "handoff_accept_business_hours", "reactivation_window_days",
               "conversion_window_days", "ramp_months", "balance_min_expected", "small_sample",
-              "rejection_alarm_months"):
+              "rejection_alarm_months", "pipeline_annualise_min_days"):
         if isinstance(cfg[k], bool) or not isinstance(cfg[k], (int, float)) or cfg[k] < 0:
             return f"{k} must be a number of 0 or more"
     for k in ("acceptance_target", "rejection_alarm"):
@@ -1229,7 +1238,8 @@ def acceptance(leads, cfg, as_of, add, small, clock, cols=None):
 
 def dispositions(leads, cfg, as_of, add, small, cols=None):
     if cols is not None and ("accepted_at" not in cols or not ({"sql_at", "disposition", "status"} & cols)):
-        return {"coverage": rate(0, 0, small), "day": cfg["disposition_days"], "without_outcome": [],
+        return {"coverage": rate(0, 0, small), "coverage_with_reason": rate(0, 0, small),
+                "day": cfg["disposition_days"], "without_outcome": [],
                 "exit_without_reason": [], "inside_window": [],
                 "status": "not assessed: needs accepted_at and an sql_at, disposition or status column"}
     days = dt.timedelta(days=cfg["disposition_days"])
@@ -1254,8 +1264,8 @@ def dispositions(leads, cfg, as_of, add, small, cols=None):
             covered.append(L["lead_id"])
             continue
         if ex in ("nurture", "recycled", "disqualified") and ex_at and ex_at <= deadline:
+            covered.append(L["lead_id"])   # the wiki's numerator: any exit status counts
             if L["disposition_reason"].strip():
-                covered.append(L["lead_id"])
                 continue
             no_reason_exit.append(L["lead_id"])
             add("exit_without_reason", "medium", L["lead_id"], "lead_disposition_coverage",
@@ -1271,7 +1281,9 @@ def dispositions(leads, cfg, as_of, add, small, cols=None):
             f"status now '{L['status'] or '-'}', owner {L['owner'] or '-'}{late} ({L['_src']})",
             f"SQL, disqualified with a reason, or recycled by day {cfg['disposition_days']} [vendor: ShoutEx]; "
             "close to 100% [operator]")
-    return {"coverage": rate(len(covered), len(closed), small), "day": cfg["disposition_days"],
+    return {"coverage": rate(len(covered), len(closed), small),
+            "coverage_with_reason": rate(len(covered) - len(no_reason_exit), len(closed), small),
+            "day": cfg["disposition_days"],
             "without_outcome": missing, "exit_without_reason": no_reason_exit, "inside_window": open_window,
             "status": "assessed"}
 
@@ -1366,9 +1378,32 @@ def available(o, d):
     return not any(a <= d <= b for a, b in o["away"])
 
 
+def judge_ratio(got, exp, cfg, skip):
+    """(ratio, ratio as shown, verdict) for one rep's received / expected; the shown ratio keeps the side of the band."""
+    lo, hi = cfg["balance_band"]
+    ratio = got / exp if exp else None
+    if skip:
+        verdict = "skipped: named-account team (judge on territory)"
+    elif ratio is None:
+        verdict = "no share expected but leads received"
+    elif exp < cfg["balance_min_expected"] and got < cfg["balance_min_expected"]:
+        verdict = "too few to judge"
+    else:
+        verdict = "in band" if lo <= ratio <= hi else "over" if ratio > hi else "under"
+    shown = None if ratio is None else round(ratio, 2)
+    if shown is not None and (lo <= shown <= hi) != (lo <= ratio <= hi):
+        shown = round(ratio, 4)   # two decimals would put it on the other side of the limit
+    return ratio, shown, verdict
+
+
+BALANCE_TIERS = ("hand_raiser", "mql")
+OUT_OF_BAND = ("over", "under", "no share expected but leads received")
+
+
 def balance(leads, owners, cfg, clock, add, small):
-    """Per team and calendar month: each rep's leads received / expected (weight x available business days x
-    ramp fraction). Leads at owned accounts follow the account and are left out."""
+    """Per team, calendar month and lead tier: each rep's leads received / expected (weight x available business
+    days x ramp fraction), with the all-tier ratio beside it. Leads at owned accounts follow the account and are
+    left out."""
     if not owners:
         return {"status": "not assessed: needs an owners file with teams", "rows": []}
     pool = []
@@ -1384,7 +1419,7 @@ def balance(leads, owners, cfg, clock, add, small):
         pool.append(L)
     if not pool:
         return {"status": "not assessed: no routed leads with a team owner", "rows": []}
-    rows, notes = [], []
+    rows, notes, by_tier = [], [], []
     lo, hi = cfg["balance_band"]
     for team in sorted({L["owner_rec"]["team"] for L in pool}):
         reps = [o for o in owners.values() if o["team"] == team and o["kind"] != "default"]
@@ -1399,32 +1434,42 @@ def balance(leads, owners, cfg, clock, add, small):
             total_w = sum(w.values())
             received = Counter(L["owner_rec"]["owner"] for L in tl)
             tiers = Counter((L["owner_rec"]["owner"], L["tier"]) for L in tl)
+            tier_leads = Counter(L["tier"] for L in tl)
+            spread = defaultdict(list)   # tier -> (ratio, rep) for the lowest and highest
             for o in reps:
                 got = received.get(o["owner"], 0)
                 days_avail = sum(1 for d in bdays if available(o, d))
                 if not got and not w[o["owner"]]:
                     continue   # not on the team this month
-                exp = len(tl) * w[o["owner"]] / total_w if total_w else 0.0
+                share_w = w[o["owner"]] / total_w if total_w else 0.0
+                exp = len(tl) * share_w
                 ramping = any(ramp_fraction(o, d, cfg) < 1 for d in bdays if available(o, d))
-                ratio = got / exp if exp else None
-                if skip:
-                    verdict = "skipped: named-account team (judge on territory)"
-                elif ratio is None:
-                    verdict = "no share expected but leads received"
-                elif exp < cfg["balance_min_expected"] and got < cfg["balance_min_expected"]:
-                    verdict = "too few to judge"
-                else:
-                    verdict = "in band" if lo <= ratio <= hi else "over" if ratio > hi else "under"
-                shown = None if ratio is None else round(ratio, 2)
-                if shown is not None and (lo <= shown <= hi) != (lo <= ratio <= hi):
-                    shown = round(ratio, 4)   # two decimals would put it on the other side of the limit
+                ratio, shown, verdict = judge_ratio(got, exp, cfg, skip)
                 row = {"team": team, "month": month, "rep": o["owner"], "role": o["role"], "weight": o["weight"],
                        "available_business_days": days_avail, "ramping_in_period": "yes" if ramping else "no",
                        "received": got, "expected": round(exp, 1), "ratio": "" if shown is None else shown,
                        "hand_raiser": tiers.get((o["owner"], "hand_raiser"), 0), "mql": tiers.get((o["owner"], "mql"), 0),
                        "verdict": verdict}
+                for tier in BALANCE_TIERS:   # the wiki's ratio: within one lead tier
+                    t_got, t_exp = tiers.get((o["owner"], tier), 0), tier_leads.get(tier, 0) * share_w
+                    if not tier_leads.get(tier):
+                        row.update({f"{tier}_expected": "", f"{tier}_ratio": "", f"{tier}_verdict": "no leads of this tier"})
+                        continue
+                    t_ratio, t_shown, t_verdict = judge_ratio(t_got, t_exp, cfg, skip)
+                    row.update({f"{tier}_expected": round(t_exp, 1), f"{tier}_ratio": "" if t_shown is None else t_shown,
+                                f"{tier}_verdict": t_verdict})
+                    if t_ratio is not None:
+                        spread[tier].append((t_ratio, t_shown, o["owner"], t_verdict))
+                    if (t_verdict in OUT_OF_BAND and len(reps) > 1 and t_verdict != verdict):
+                        add("uneven_distribution_by_tier", "medium", f"{team} / {o['owner']} / {month} / {TIER_NAME[tier]}",
+                            "lead_distribution_balance",
+                            f"{month}: received {t_got} of the team's {tier_leads[tier]} {TIER_NAME[tier]} leads, expected "
+                            f"{t_exp:.1f} (ratio {t_shown if t_shown is not None else 'n/a'}); across all tiers "
+                            f"{got} of {len(tl)}, ratio {row['ratio'] if row['ratio'] != '' else 'n/a'} ({verdict})",
+                            f"ratio {lo}-{hi} within each lead tier [pack default; wiki: lead-distribution-balance, "
+                            "'check balance by tier']")
                 rows.append(row)
-                if verdict in ("over", "under", "no share expected but leads received") and len(reps) > 1:
+                if verdict in OUT_OF_BAND and len(reps) > 1:
                     why = "; the rotation ignores ramp" if ramping and verdict == "over" else ""
                     add("uneven_distribution", "medium", f"{team} / {o['owner']} / {month}", "lead_distribution_balance",
                         f"{month}: received {got} of the team's {len(tl)} leads, expected {exp:.1f} from weight "
@@ -1433,6 +1478,15 @@ def balance(leads, owners, cfg, clock, add, small):
                         f"{row['ratio'] if row['ratio'] != '' else 'n/a'}){why}",
                         f"ratio {lo}-{hi} [pack default]; ramp {cfg['ramp_months']} months, linear [survey: Bridge "
                         "Group 2025; linear shape pack default]")
+            for tier in BALANCE_TIERS:
+                sp = spread.get(tier)
+                if not sp:
+                    continue
+                low, high = min(sp), max(sp)
+                by_tier.append({"team": team, "month": month, "tier": TIER_NAME[tier], "leads": tier_leads[tier],
+                                "reps": len(sp), "lowest_ratio": low[1], "lowest_rep": low[2],
+                                "highest_ratio": high[1], "highest_rep": high[2],
+                                "out_of_band": sum(1 for x in sp if x[3] in OUT_OF_BAND)})
         for L in (x for x in pool if x["owner_rec"]["team"] == team):
             o = L["owner_rec"]
             if any(a <= L["assigned_day"] <= b for a, b in o["away"]):
@@ -1442,7 +1496,7 @@ def balance(leads, owners, cfg, clock, add, small):
         if len(reps) <= 3:
             notes.append(f"{team}: {len(reps)} people on the team; a small team can run a simple rotation with a "
                          "shared holiday calendar, so read the ratios as a check, not a verdict")
-    return {"status": "assessed", "rows": rows, "notes": notes, "band": [lo, hi]}
+    return {"status": "assessed", "rows": rows, "notes": notes, "band": [lo, hi], "by_tier": by_tier}
 
 
 def reassignment(leads, history, owners, add, small):
@@ -1534,7 +1588,7 @@ def handoffs(meetings, owners, cfg, clock, as_of, add, small, cols=None):
         held.append(m)
     agent_words = cfg["agent_words"]
     conv_by = defaultdict(lambda: {"held": 0, "accepted": 0, "late": 0, "rejected": 0, "no_decision": 0,
-                                   "pipeline": defaultdict(float), "agent": False})
+                                   "pipeline": defaultdict(float), "late_pipeline": defaultdict(float), "agent": False})
     no_decision, no_reason, late = [], [], []
     for m in held:
         key = m["sdr"] or "(no SDR)"
@@ -1569,9 +1623,12 @@ def handoffs(meetings, owners, cfg, clock, as_of, add, small, cols=None):
                 f"meeting held {clock.local(m['held_at_t']):%Y-%m-%d %H:%M} by {m['sdr'] or '-'}, no AE accept or "
                 f"reject after {cfg['handoff_accept_business_hours']} working hours (AE {m['ae'] or '-'}) ({m['_src']})",
                 f"AE accepts or rejects within {cfg['handoff_accept_business_hours']} working hours [company: GitLab]")
-        if m.get("converted") and m["amount_n"] is not None:
+        m["ae_accepted"] = bool(acc)   # pipeline: every AE-accepted meeting, late or not [wiki: pipeline-per-sdr]
+        if acc and m["amount_n"] is not None:
             c["pipeline"][m["ccy"] or "(no currency)"] += m["amount_n"]
-    # pipeline per SDR: annualised, ramp-weighted headcount
+            if not m.get("converted"):
+                c["late_pipeline"][m["ccy"] or "(no currency)"] += m["amount_n"]
+    # pipeline per SDR: ramp-weighted headcount; annualised only from a long enough span
     days = sorted(clock.local(m["held_at_t"]).date() for m in held)
     period = (days[0], days[-1]) if days else None
     span_days = ((period[1] - period[0]).days + 1) if period else 0
@@ -1594,16 +1651,29 @@ def handoffs(meetings, owners, cfg, clock, as_of, add, small, cols=None):
                         "accepted_in_window": c["accepted"], "accepted_late": c["late"], "rejected": c["rejected"],
                         "no_decision": c["no_decision"], "conversion": r["text"], "conversion_value": r["value"],
                         "ramped_fte": "" if fte is None else round(fte, 2),
-                        "pipeline": "; ".join(f"{k} {v:,.0f}" for k, v in sorted(c["pipeline"].items()))})
+                        "pipeline": "; ".join(f"{k} {v:,.0f}" for k, v in sorted(c["pipeline"].items())),
+                        "pipeline_accepted_late": "; ".join(f"{k} {v:,.0f}" for k, v in sorted(c["late_pipeline"].items()))})
     human = [m for m in held if not m.get("is_agent")]
     agent = [m for m in held if m.get("is_agent")]
-    pipe, valued = defaultdict(float), Counter()   # converted meetings with an amount, per currency
+    pipe, valued = defaultdict(float), Counter()   # AE-accepted meetings (late included) with an amount, per currency
+    late_pipe, conv_valued = defaultdict(float), Counter()
     for m in human:
-        if m.get("converted") and m["amount_n"] is not None:
-            pipe[m["ccy"] or "(no currency)"] += m["amount_n"]
-            valued[m["ccy"] or "(no currency)"] += 1
-    annual = 365 / span_days if span_days else 0
-    pps = {k: round(v * annual / fte_total) for k, v in pipe.items()} if fte_total else {}
+        if m.get("ae_accepted") and m["amount_n"] is not None:
+            k = m["ccy"] or "(no currency)"
+            pipe[k] += m["amount_n"]
+            valued[k] += 1
+            if m.get("converted"):
+                conv_valued[k] += 1
+            else:
+                late_pipe[k] += m["amount_n"]
+    in_period = {k: round(v / fte_total) for k, v in pipe.items()} if fte_total else {}
+    min_days = cfg["pipeline_annualise_min_days"]
+    annualised = bool(span_days) and span_days >= min_days
+    pps = ({k: round(v * 365 / span_days / fte_total) for k, v in pipe.items()} if fte_total else {}) if annualised else None
+    basis = ("no held meetings" if not span_days else
+             f"annualised from the {span_days} days covered ({period[0]}..{period[1]})" if annualised else
+             f"over the {span_days} days covered ({period[0]}..{period[1]}), not annualised: fewer than "
+             f"{min_days} days [wiki: pipeline-per-sdr, 'annualised from a quarter']")
     ai = {"status": "no agent-booked meetings"}
     if agent:
         first = min(m["held_at_t"] for m in agent)
@@ -1622,15 +1692,24 @@ def handoffs(meetings, owners, cfg, clock, as_of, add, small, cols=None):
         else:
             ai["status"] = "compared on one definition"
     tot_acc = sum(1 for m in human if m.get("converted"))
+    all_acc = sum(1 for m in human if m.get("ae_accepted"))
     date_only = sum(1 for m in held if m.get("date_only"))
     return {"status": "assessed" + (f"; {date_only} meeting(s) have a date but no time, so their acceptance "
                                     "window was not timed and any acceptance counts" if date_only else ""), "conversion": rate(tot_acc, len(human), small), "no_shows_left_out": noshows,
             "inside_window": open_win, "without_decision": no_decision, "rejected_without_reason": no_reason,
             "accepted_late": late, "per_sdr": per_sdr, "pipeline_per_sdr_annualised": pps,
+            "pipeline_per_sdr_in_period": {"value": in_period, "days": span_days, "annualised": annualised,
+                                           "from": str(period[0]) if period else None,
+                                           "to": str(period[1]) if period else None,
+                                           "min_days_to_annualise": min_days, "basis": basis},
+            "pipeline_accepted_late": {k: round(v) for k, v in sorted(late_pipe.items())},
             "ramped_sdr_fte": round(fte_total, 2), "period": [str(period[0]), str(period[1])] if period else None,
             "decomposition": {"meetings_held": len(human), "converted": tot_acc,
-                              "converted_by_currency": dict(sorted(valued.items())),
-                              "converted_without_amount": tot_acc - sum(valued.values()),
+                              "converted_by_currency": dict(sorted(conv_valued.items())),
+                              "converted_without_amount": tot_acc - sum(conv_valued.values()),
+                              "accepted": all_acc, "accepted_late": all_acc - tot_acc,
+                              "accepted_by_currency": dict(sorted(valued.items())),
+                              "accepted_without_amount": all_acc - sum(valued.values()),
                               "avg_value": {k: round(v / valued[k]) for k, v in pipe.items()}},
             "ai_agent": ai}
 
@@ -1989,9 +2068,10 @@ TIMING_COLS = ["lead_id", "tier", "source", "owner", "owner_state", "team", "acc
                "first_touch_at", "touch_type", "business_minutes_to_touch", "touch_sla_business_minutes", "touch_verdict"]
 FINDING_COLS = ["id", "check", "severity", "subject", "metric", "definition", "evidence", "threshold"]
 BALANCE_COLS = ["team", "month", "rep", "role", "weight", "available_business_days", "ramping_in_period", "received", "expected",
-                "ratio", "hand_raiser", "mql", "verdict"]
+                "ratio", "hand_raiser", "mql", "verdict", "hand_raiser_expected", "hand_raiser_ratio", "hand_raiser_verdict",
+                "mql_expected", "mql_ratio", "mql_verdict"]
 SDR_COLS = ["sdr", "agent", "held", "accepted_in_window", "accepted_late", "rejected", "no_decision", "conversion",
-            "ramped_fte", "pipeline"]
+            "ramped_fte", "pipeline", "pipeline_accepted_late"]
 STAGE_COLS = ["step", "source", "converted", "entered", "conversion_rate", "window_days", "small_sample", "status", "dated_before",
               "not_passed_dated_before"]
 STAGE_LIMITS = [
@@ -2071,8 +2151,9 @@ def report(res, cfg):
           ("mql_no_decision", "rejected_without_reason", "low_mql_acceptance", "rejection_alarm")] or ["- None."]
     D = s["dispositions"]
     L += ["", f"## Outcome by day {D['day']}", "",
-          f"Status: {D['status']}. Lead disposition coverage: {D['coverage']['text']} of accepted leads whose day-{D['day']} window has closed. "
-          f"Left out, window still open: {len(D['inside_window'])}.", ""]
+          f"Status: {D['status']}. Lead disposition coverage: {D['coverage']['text']} of accepted leads whose day-{D['day']} window has closed "
+          f"had an SQL or an exit status by day {D['day']} (the wiki's definition). Stricter, with a reason on every exit: "
+          f"{D['coverage_with_reason']['text']}. Left out, window still open: {len(D['inside_window'])}.", ""]
     L += [f"- {f['subject']}: {f['evidence']}" for f in s["findings"] if f["check"] in
           ("no_disposition_by_day_n", "exit_without_reason")] or ["- None."]
     B = s["balance"]
@@ -2084,9 +2165,15 @@ def report(res, cfg):
         L += table(["Team", "Month", "Rep", "Received", "Expected", "Ratio", "Ramping", "Days available", "Verdict"],
                    [[r["team"], r["month"], r["rep"], r["received"], r["expected"], r["ratio"], r["ramping_in_period"],
                      r["available_business_days"], r["verdict"]] for r in B["rows"]]) + [""]
+    if B.get("by_tier"):
+        L += ["By lead tier (the wiki's measure: an even count can still be unfair if one rep gets the other tier's "
+              "leads). Lowest and highest received / expected within the tier:", ""]
+        L += table(["Team", "Month", "Tier", "Leads", "Lowest ratio", "Highest ratio", "Reps out of band"],
+                   [[r["team"], r["month"], r["tier"], r["leads"], f"{r['lowest_ratio']} ({r['lowest_rep']})",
+                     f"{r['highest_ratio']} ({r['highest_rep']})", r["out_of_band"]] for r in B["by_tier"]]) + [""]
     L += [f"- {n}" for n in B.get("notes", [])]
     L += [f"- {f['subject']}: {f['evidence']}" for f in s["findings"] if f["check"] in
-          ("uneven_distribution", "assigned_during_leave")]
+          ("uneven_distribution", "uneven_distribution_by_tier", "assigned_during_leave")]
     R = s["reassignment"]
     L += ["", "## Reassignment", "", f"{R['status']}" + (f": {R['rate']['text']} of routed leads were reassigned "
           f"outside a planned SDR-to-AE handoff ({R['planned_handoffs_left_out']} planned handoffs left out); "
@@ -2110,19 +2197,23 @@ def report(res, cfg):
               f"{H['no_shows_left_out']}; inside the window: {len(H['inside_window'])}. The 2025 survey's quotas imply "
               "about 60% (derived from quotas, not measured) [survey: Bridge Group].", ""]
         L += table(["SDR", "Agent", "Held", "Accepted", "Late", "Rejected", "No decision", "Conversion", "Ramped FTE",
-                    "Accepted pipeline"],
+                    "Accepted pipeline (late included)"],
                    [[r["sdr"], r["agent"], r["held"], r["accepted_in_window"], r["accepted_late"], r["rejected"],
                      r["no_decision"], r["conversion"], r["ramped_fte"], r["pipeline"] or "-"] for r in H["per_sdr"]]) + [""]
-        pps = H["pipeline_per_sdr_annualised"]
-        L += [f"Pipeline per ramped SDR, annualised over {H['period'][0]}..{H['period'][1]}: "
-              f"{'; '.join(f'{k} {v:,}' for k, v in sorted(pps.items())) or 'no accepted amounts'} "
-              f"({H['ramped_sdr_fte']} ramped SDR FTE; meetings held {H['decomposition']['meetings_held']}, converted "
-              f"{H['decomposition']['converted']}; converted x average value: "
-              + ("; ".join(f"{H['decomposition']['converted_by_currency'][k]} x {k} {v:,}"
-                           for k, v in sorted(H['decomposition']['avg_value'].items())) or "-")
-              + (f"; {H['decomposition']['converted_without_amount']} converted with no amount"
-                 if H['decomposition']['converted_without_amount'] else "") + "). "
-              "Each currency on its own. Survey median USD 3.78M a year (a US figure, not converted), driven by deal size [survey: Bridge Group 2025].", ""]
+        P, dc = H["pipeline_per_sdr_in_period"], H["decomposition"]
+        shown = H["pipeline_per_sdr_annualised"] if P["annualised"] else P["value"]
+        L += [f"Pipeline per ramped SDR, {P['basis']}: "
+              f"{'; '.join(f'{k} {v:,}' for k, v in sorted((shown or {}).items())) or 'no accepted amounts'} "
+              f"({H['ramped_sdr_fte']} ramped SDR FTE; meetings held {dc['meetings_held']}, accepted by the AE "
+              f"{dc['accepted']} ({dc['converted']} inside the window, {dc['accepted_late']} late); accepted x average value: "
+              + ("; ".join(f"{dc['accepted_by_currency'][k]} x {k} {v:,}" for k, v in sorted(dc['avg_value'].items())) or "-")
+              + (f"; {dc['accepted_without_amount']} accepted with no amount" if dc['accepted_without_amount'] else "") + "). "
+              + (f"Accepted after the window, counted in pipeline: "
+                 f"{'; '.join(f'{k} {v:,}' for k, v in H['pipeline_accepted_late'].items())}. " if H['pipeline_accepted_late'] else "")
+              + "A late acceptance is pipeline but not a converted meeting. The amount is the meeting row's amount. "
+              "Each currency on its own. Survey median USD 3.78M a year (a US figure, not converted), driven by deal "
+              "size [survey: Bridge Group 2025]" + ("" if P["annualised"] else ": not comparable with a figure for "
+                                                    "fewer days") + ".", ""]
         ai = H["ai_agent"]
         if "agent_meetings" in ai:
             L += [f"AI agent: {ai['agent_meetings']} meetings, conversion {ai['agent_conversion']['text']}; humans in "
@@ -2434,22 +2525,26 @@ def summary(res, cfg):
             "unassigned_lead_rate": res["unassigned"]["rate"],
             "mql_acceptance_rate": res["acceptance"]["rate"],
             "lead_disposition_coverage": res["dispositions"]["coverage"],
+            "lead_disposition_coverage_with_reason": res["dispositions"]["coverage_with_reason"],
             "lead_reassignment_rate": res["reassignment"].get("rate"),
             "recycled_lead_reactivation_rate": res["recycling"]["reactivation"],
             "sdr_meeting_conversion_rate": H.get("conversion"),
             "pipeline_per_sdr": H.get("pipeline_per_sdr_annualised"),
+            "pipeline_per_sdr_in_period": H.get("pipeline_per_sdr_in_period"),
         },
         "definitions": METRICS,
         "checks": {k: v for k, v in sorted(by_check.items())},
         "unassigned": {k: v for k, v in res["unassigned"].items() if k != "rate"},
         "owned_accounts": res["owned"],
         "acceptance": {k: v for k, v in res["acceptance"].items() if k != "rate"},
-        "dispositions": {k: v for k, v in res["dispositions"].items() if k != "coverage"},
+        "dispositions": {k: v for k, v in res["dispositions"].items() if k not in ("coverage", "coverage_with_reason")},
         "stage_status": res["stage_status"],
         "recycling": {k: v for k, v in res["recycling"].items() if k != "reactivation"},
-        "balance": {"status": res["balance"]["status"], "notes": res["balance"].get("notes", [])},
+        "balance": {"status": res["balance"]["status"], "notes": res["balance"].get("notes", []),
+                    "definition": METRICS["lead_distribution_balance"], "by_tier": res["balance"].get("by_tier", [])},
         "reassignment": {k: v for k, v in res["reassignment"].items() if k != "rate"},
-        "handoffs": {k: v for k, v in H.items() if k not in ("conversion", "per_sdr", "pipeline_per_sdr_annualised")},
+        "handoffs": {k: v for k, v in H.items() if k not in ("conversion", "per_sdr", "pipeline_per_sdr_annualised",
+                                                              "pipeline_per_sdr_in_period")},
         "stage_conversion": {"definition": METRICS["lead_stage_conversion_rate"],
                              "window_days": cfg["conversion_window_days"],
                              "status": "assessed" if any(x["status"] == "assessed" for x in res["stage_conversion"]) else

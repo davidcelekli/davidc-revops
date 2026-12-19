@@ -6,7 +6,8 @@ Read-only: reads a roster, dated bookings, an optional comp plan JSON and option
 output folder. Never network. Standard library only (openpyxl only if an .xlsx is given).
 
     python3 quota_capacity.py --roster roster.csv --bookings bookings.csv [--comp-plan comp_plan.json]
-        [--potential potential.csv] [--config config.json] [--as-of YYYY-MM-DD] [--prep] --out quota-report/
+        [--potential potential.csv] [--acknowledgements acknowledgements.csv] [--config config.json]
+        [--as-of YYYY-MM-DD] [--prep] --out quota-report/
 """
 
 import argparse
@@ -215,6 +216,12 @@ ALIASES = {
     "potential": {
         "rep": ["rep", "owner", "rep_name", "seller"],
         "potential": ["potential", "territory_potential", "tam", "addressable"],
+    },
+    "acknowledgements": {
+        "rep": ["rep", "rep_name", "name", "seller", "employee", "employee_name", "rep_id"],
+        "plan_version": ["plan_version", "plan", "plan_name", "version", "comp_plan"],
+        "signed_date": ["signed_date", "signed", "signed_at", "signature_date", "date_signed", "acknowledged_date"],
+        "receipt_date": ["receipt_date", "receipt", "receipt_at", "receipted", "receipt_signed"],
     },
 }
 LABELS = {}
@@ -1315,11 +1322,28 @@ def seasonality(bookings, cfg, plan_start, data_start):
     return {"years": years, "weighted": weighted}
 
 
+DISCOUNT_DEFINITION = ("list-value-weighted mean discount = sum(list value x discount) / sum(list value), where list "
+                       "value = booked amount / (1 - discount_pct / 100), so 1 - sum(booked) / sum(list); median of "
+                       "the per-booking discounts alongside. Bookings of zero or less and 100% credits (discount of "
+                       "99.5% or more) are left out. On the booked amount, not the whole contract")
+DISCOUNT_CREDIT = 99.5   # [wiki average-discount-by-band: 100% promotional credits are excluded; revops-deal-desk's edge]
+
+
+def weighted_discount(rows):
+    """(list-value-weighted mean discount in %, median in %) of (amount, discount_pct) pairs already screened."""
+    if not rows:
+        return None, None
+    net = sum(a for a, _ in rows)
+    lst = sum(a / (1 - d / 100) for a, d in rows)
+    return (1 - net / lst) * 100, median([d for _, d in rows])
+
+
 def bunching(bookings, cfg, plan_start, w0, w1):
     """Share of credited bookings closed in the last bunching_days of each fiscal quarter, against an even
-    spread, and the average discount there against the rest."""
+    spread, and the list-value-weighted average discount there against the rest (DISCOUNT_DEFINITION)."""
     types = set(cfg["quota_types"])
     tail, total, disc_tail, disc_rest, days_tail, days_all = 0.0, 0.0, [], [], 0, 0
+    credits = 0
     for i in range(4):
         qa, qb = add_months(w0, 3 * i), add_months(w0, 3 * (i + 1))
         cut = qb - dt.timedelta(days=cfg["bunching_days"])
@@ -1330,14 +1354,18 @@ def bunching(bookings, cfg, plan_start, w0, w1):
                 total += b["amount"]
                 late = b["date"] >= cut
                 tail += b["amount"] if late else 0.0
-                if b["discount"] is not None:
-                    (disc_tail if late else disc_rest).append(b["discount"])
+                if b["discount"] is not None and b["discount"] >= DISCOUNT_CREDIT:
+                    credits += 1
+                elif b["discount"] is not None and b["amount"] > 0:
+                    (disc_tail if late else disc_rest).append((b["amount"], b["discount"]))
     even = days_tail / days_all if days_all else None
+    wt, mt = weighted_discount(disc_tail)
+    wr, mr = weighted_discount(disc_rest)
     return {"tail_share": (tail / total) if total > 0 else None, "even_share": even,
             "ratio": (tail / total) / even if total > 0 and even else None,
-            "discount_tail": (sum(disc_tail) / len(disc_tail)) if disc_tail else None,
-            "discount_rest": (sum(disc_rest) / len(disc_rest)) if disc_rest else None,
-            "discount_rows": len(disc_tail) + len(disc_rest)}
+            "discount_tail": wt, "discount_rest": wr, "discount_rows": len(disc_tail) + len(disc_rest),
+            "discount_tail_median": mt, "discount_rest_median": mr, "discount_credits_left_out": credits,
+            "discount_definition": DISCOUNT_DEFINITION}
 
 
 # ---------------------------------------------------------------- comp plan audit
@@ -1899,9 +1927,10 @@ def check_change(ch):
     return None
 
 
-def law_audit(plan, reps, plan_start, audit):
+def law_audit(plan, reps, plan_start, audit, ack=None):
     """Rows for comp_audit.csv (review or flag only) and the report's table (every requirement, with what the files
-    show). Only for countries where quota-role sellers in seat at plan start or after work."""
+    show). Only for countries where quota-role sellers in seat at plan start or after work. `ack`, from
+    acknowledgement_rate, replaces the typed signed_share for US-CA and US-NY with the measured rate."""
     info = {"assessed": False, "reason": None, "countries": None, "rows": [], "flags": None, "reviews": None}
     if not COUNTRY_COLUMN["present"]:
         info["reason"] = "not assessed: no country column in the roster"
@@ -2007,9 +2036,13 @@ def law_audit(plan, reps, plan_start, audit):
     for st in ("US-CA", "US-NY"):
         if st in n:
             v = (ch.get("signed_share") or {}).get(st)
+            if ack is not None:
+                status, shows = ack_law_line(ack, st, v)
+                line(st, st, n[st], status, shows)
+                continue
             line(st, st, n[st], "review" if v is None else "flag" if v < 1 - 1e-9 else "recorded",
                  "share of sellers who signed" + (" and receipted" if st == "US-CA" else "") + " this plan: " +
-                 (share(v) if v is not None else "not stated"))
+                 (share(v) + " (as stated in the comp plan, not measured)" if v is not None else "not stated"))
     if eu:
         cp = ch.get("criteria_published")
         line("EU", "EU", sum(n[c] for c in eu), "recorded" if cp is True else "review",
@@ -2024,6 +2057,156 @@ def law_audit(plan, reps, plan_start, audit):
     info["flags"] = sum(1 for r in rows if r["status"] == "flag")
     info["reviews"] = sum(1 for r in rows if r["status"] == "review")
     return rows, table, info
+
+
+# ---------------------------------------------------------------- signed plan acknowledgements
+
+ACK_DEFINITION = ("sellers with a signed acknowledgement of the plan version in force, dated on or before the date "
+                  "(a joiner after the effective date is due by their start date; in California the signed receipt "
+                  "is needed too) / quota-role sellers in seat that day; measured at the plan's effective date and "
+                  "30 days later, by country and US state. A signature on another version, or with no date, doesn't "
+                  "count")
+ACK_RECHECK_DAYS = 30   # [wiki signed-plan-acknowledgement-rate] recheck 30 days after the effective date
+ACK_SIGNED = ("signed on time", "signed late")
+ACK_COLS = ["rep", "country", "start_date", "end_date", "due_date", "on_plan_at_effective", "on_plan_at_30_days",
+            "signed_date", "receipt_date", "status"]
+
+
+def ack_version(v):
+    return re.sub(r"\s+", " ", str(v or "")).strip().casefold()
+
+
+def load_acknowledgements(path, notes):
+    """(rows {rep, version, signed, receipt}, whether the file has a receipt column, raw rows)."""
+    rows, cols, _ = read_table(path, "acknowledgements")
+    need = {"rep", "plan_version", "signed_date"} - cols
+    if need:
+        raise InputError(f"{os.path.basename(path)}: no {', '.join(sorted(need))} column (rep, plan_version, "
+                         "signed_date, optional receipt_date)")
+    df = file_order([r.get(k, "") for r in rows for k in ("signed_date", "receipt_date")], "acknowledgements", notes)
+    out = []
+    for r in rows:
+        rep = r.get("rep", "").strip()
+        if not rep:
+            notes.append(f"acknowledgements row {r['_row']}: no rep name, skipped")
+            continue
+        for k in ("signed_date", "receipt_date"):
+            if r.get(k) and to_date(r.get(k), df) is None:
+                notes.append(f"acknowledgements row {r['_row']} ({rep}): unreadable {k.replace('_', ' ')} "
+                             f"'{r.get(k)}', read as no date")
+        out.append({"rep": rep, "version": r.get("plan_version", ""), "signed": to_date(r.get("signed_date"), df),
+                    "receipt": to_date(r.get("receipt_date"), df), "row": r["_row"]})
+    return out, "receipt_date" in cols, rows
+
+
+def acknowledgement_rate(rows, receipts, plan, reps, as_of, notes):
+    """The signed plan acknowledgement rate by country at the effective date and ACK_RECHECK_DAYS later, and one row
+    per seller on the plan in that time. Sellers: quota-role reps in seat on the day (as the plan change check)."""
+    version = plan.get("plan_version") or plan.get("plan_name")
+    if not isinstance(version, str) or not version.strip():
+        raise InputError("comp plan: give plan_version (or plan_name) so the acknowledgements can be matched to the "
+                         "version in force")
+    eff = to_date(plan.get("effective_date"))
+    if eff is None:
+        raise InputError("comp plan: effective_date is needed to measure signed acknowledgements")
+    recheck = eff + dt.timedelta(days=ACK_RECHECK_DAYS)
+    due = {"at_effective": as_of >= eff, "at_30_days": as_of >= recheck}
+    want = ack_version(version)
+    by_rep = defaultdict(list)
+    for r in rows:
+        by_rep[r["rep"]].append(r)
+    off = sorted(k for k in by_rep if k not in reps)
+    if off:
+        notes.append("acknowledgements for people not on the roster (not counted): " + ", ".join(off))
+    who = [r for r in reps.values() if r["counts"] is not False and r["start"] is not None and not r.get("bad_dates")
+           and r["start"] <= max(as_of, eff) and (r["end"] is None or r["end"] >= eff)]
+    sellers = []
+    for r in sorted(who, key=lambda x: x["rep"]):
+        code = r["country"] or "(blank)"
+        mine = by_rep.get(r["rep"], [])
+        cur = [x for x in mine if ack_version(x["version"]) == want]
+        dated = sorted((x for x in cur if x["signed"] is not None), key=lambda x: x["signed"])
+        need_receipt = code == "US-CA" and receipts
+        deadline = max(eff, r["start"])
+        good, status, signed, receipt = None, None, None, None
+        if dated:
+            signed = dated[0]["signed"]
+            if need_receipt:
+                withr = sorted((x for x in dated if x["receipt"] is not None), key=lambda x: max(x["signed"], x["receipt"]))
+                if withr:
+                    signed, receipt = withr[0]["signed"], withr[0]["receipt"]
+                    good = max(signed, receipt)
+                else:
+                    status = "signed, no receipt"
+            else:
+                good = signed
+            if good is not None:
+                status = "signed on time" if good <= deadline else "signed late"
+        elif cur:
+            status = "signed, no date"
+        elif mine:
+            status = "signed another version only"
+        else:
+            status = "not signed"
+        sellers.append({"rep": r["rep"], "country": code, "start_date": r["start"].isoformat(),
+                        "end_date": r["end"].isoformat() if r["end"] else "", "due_date": deadline.isoformat(),
+                        "on_plan_at_effective": "yes" if in_seat(r, eff) else "no",
+                        "on_plan_at_30_days": "yes" if in_seat(r, recheck) else "no",
+                        "signed_date": signed.isoformat() if signed else "",
+                        "receipt_date": receipt.isoformat() if receipt else "", "status": status, "_good": good,
+                        "_rep": r})
+
+    def counts(group, day, key):
+        if not due[key] and key == "at_30_days":
+            return {"signed": None, "on_plan": None, "rate": None}
+        on = [x for x in group if in_seat(x["_rep"], day)]
+        k = sum(1 for x in on if x["_good"] is not None and x["_good"] <= day)
+        return {"signed": k, "on_plan": len(on), "rate": r2(k / len(on), 4) if on else None}
+    by_country = {}
+    for code in sorted({x["country"] for x in sellers}):
+        g = [x for x in sellers if x["country"] == code]
+        by_country[code] = {"at_effective": counts(g, eff, "at_effective"), "at_30_days": counts(g, recheck, "at_30_days")}
+    return {"definition": ACK_DEFINITION, "source": "measured", "plan_version": version, "effective_date": eff.isoformat(),
+            "recheck_date": recheck.isoformat(), "at_effective_due": due["at_effective"],
+            "at_30_days_due": due["at_30_days"], "receipts_in_file": receipts, "by_country": by_country,
+            "overall": {"at_effective": counts(sellers, eff, "at_effective"),
+                        "at_30_days": counts(sellers, recheck, "at_30_days")},
+            "unsigned": [x["rep"] for x in sellers if x["status"] not in ACK_SIGNED],
+            "late": [x["rep"] for x in sellers if x["status"] == "signed late"],
+            "not_on_roster": off, "rows": [{k: v for k, v in x.items() if not k.startswith("_")} for x in sellers]}
+
+
+def frac(c):
+    return f"{c['signed']} of {c['on_plan']} ({share(c['rate'])})" if c["on_plan"] else "no seller on the plan"
+
+
+def ack_law_line(ack, st, stated):
+    """(status, what the files show) for a US state row, from the measured acknowledgement rate."""
+    c = ack["by_country"].get(st)
+    word = "signed and receipted" if st == "US-CA" and ack["receipts_in_file"] else "signed"
+    eff, rc = ack["effective_date"], ack["recheck_date"]
+    if c is None:
+        return "review", f"measured from the acknowledgements file: no {st} seller on the plan between {eff} and {rc}"
+    a, b = c["at_effective"], c["at_30_days"]
+    shows = (f"measured from the acknowledgements file: {word} this plan version ({ack['plan_version']}) by the "
+             f"effective date {eff}: {frac(a)}" + (f"; by {rc}: {frac(b)}" if ack["at_30_days_due"] else
+                                                    f"; the {rc} recheck is not due yet"))
+    missing = [x for x in ack["rows"] if x["country"] == st and x["status"] not in ACK_SIGNED]
+    if missing:
+        shows += "; not signed: " + ", ".join(f"{x['rep']} ({x['status']})" for x in missing)
+    if st == "US-CA" and not ack["receipts_in_file"]:
+        shows += "; the file has no receipt dates, so the signed receipt can't be shown"
+    if stated is not None and (a["rate"] is None or abs(stated - a["rate"]) > 1e-9):
+        shows += f"; the comp plan's typed share, {share(stated)}, is not used"
+    use = a if a["on_plan"] else (b if b["on_plan"] else None)
+    if use is None:
+        return "review", shows
+    if use["rate"] < 1 - 1e-9:
+        # before the effective date the missing signatures can still come in: a step to take, not one missed
+        return ("flag", shows) if ack["at_effective_due"] else ("review", shows + f"; the plan takes effect {eff}")
+    if st == "US-CA" and not ack["receipts_in_file"]:
+        return "review", shows
+    return "recorded", shows
 
 
 # ---------------------------------------------------------------- lenses
@@ -2162,7 +2345,8 @@ def default_plan_start(as_of):
 def analyse(a, cfg, as_of):
     global CCY
     notes = screen_dates(a, [("roster", "roster", ("start_date", "end_date"), True),
-                             ("bookings", "bookings", ("close_date",), False)])
+                             ("bookings", "bookings", ("close_date",), False),
+                             ("acknowledgements", "acknowledgements", ("signed_date",), False, ("receipt_date",))])
     reps, rinfo, rraw = load_roster(a.roster, notes)
     if not reps:
         raise InputError(f"{rinfo['file']}: no reps")
@@ -2350,8 +2534,9 @@ def analyse(a, cfg, as_of):
         ev = [f"{share(bun['tail_share'])} of credited bookings in the last {cfg['bunching_days']} days of each quarter "
               f"against {share(bun['even_share'])} for an even spread"]
         if bun["discount_tail"] is not None and bun["discount_rest"] is not None:
-            ev.append(f"average discount {bun['discount_tail']:.1f}% there vs {bun['discount_rest']:.1f}% the rest "
-                      "of the quarter")
+            ev.append(f"list-value-weighted average discount {bun['discount_tail']:.1f}% there vs "
+                      f"{bun['discount_rest']:.1f}% the rest of the quarter (median {bun['discount_tail_median']:.1f}% vs "
+                      f"{bun['discount_rest_median']:.1f}%)")
         findings.append(finding(
             "QC-PAY-1", "pay", "medium", "bookings bunch in the last weeks of the quarter" +
             (" with deeper discounts" if bun["discount_tail"] is not None and bun["discount_rest"] is not None and
@@ -2392,6 +2577,9 @@ def analyse(a, cfg, as_of):
                                COUNTRY_COLUMN["present"] else "not assessed: no country column in the roster",
                                "countries": None, "rows": [], "flags": None, "reviews": None}
     dc = double_credit(bk, set(cfg["quota_types"]) | {"renewal"})
+    ack, ack_raw = None, []
+    if getattr(a, "acknowledgements", None) and not a.comp_plan:
+        raise InputError("--acknowledgements needs --comp-plan: the plan version and effective date come from it")
     if a.comp_plan:
         comp = load_json(a.comp_plan, "comp plan")
         msg = check_comp(comp)
@@ -2399,7 +2587,11 @@ def analyse(a, cfg, as_of):
             raise InputError(msg)
         audit = comp_audit(comp, bk, cfg, plan_start, w0, w1, lens, dc)
         spiff_rows, spiff_sum = spiffs(comp, cfg, plan_start)
-        law_rows, law_table, law_info = law_audit(comp, reps, plan_start, audit)
+        if getattr(a, "acknowledgements", None):
+            ack_rows, receipts, ack_raw = load_acknowledgements(a.acknowledgements, notes)
+            ack = acknowledgement_rate(ack_rows, receipts, comp, reps, as_of, notes)
+            ack["file"] = os.path.basename(a.acknowledgements)
+        law_rows, law_table, law_info = law_audit(comp, reps, plan_start, audit, ack)
         audit = audit + law_rows
         for x in audit:
             if x["status"] in ("flag", "review"):
@@ -2452,7 +2644,8 @@ def analyse(a, cfg, as_of):
         lens_notes.append("Seat or subscription pricing: quota on new and expansion ARR; no consumption crediting "
                           "question.")
 
-    flagged = instruction_like([(rinfo["file"], rraw)] + ([(binfo["file"], braw)] if binfo else []))
+    flagged = instruction_like([(rinfo["file"], rraw)] + ([(binfo["file"], braw)] if binfo else []) +
+                               ([(ack["file"], ack_raw)] if ack else []))
     sev = {"high": 0, "medium": 1, "review": 2}
     findings.sort(key=lambda f: (sev[f["severity"]], f["area"], f["id"], f["finding"]))
     return {
@@ -2462,10 +2655,12 @@ def analyse(a, cfg, as_of):
         "coverage": coverage, "gap": gap, "per_hire": per_hire, "hire_role": hire_role, "hires_needed": hires_needed,
         "util": util, "topdown": topdown, "qo": qo, "season": season, "bunching": bun, "pot_rows": pot_rows,
         "comp": comp, "audit": audit, "spiff_rows": spiff_rows, "spiff_sum": spiff_sum, "double_credit": dc,
-        "full_quota_ramping": fq, "replan": rp, "law_table": law_table, "law_info": law_info, "findings": findings, "notes": assumed_first(notes), "instruction_like": flagged,
+        "full_quota_ramping": fq, "replan": rp, "law_table": law_table, "law_info": law_info, "ack": ack,
+        "findings": findings, "notes": assumed_first(notes), "instruction_like": flagged,
         "inputs": {"roster": {k: v for k, v in rinfo.items()}, "bookings": binfo,
                    "comp_plan": os.path.basename(a.comp_plan) if a.comp_plan else None,
-                   "potential": os.path.basename(a.potential) if a.potential else None},
+                   "potential": os.path.basename(a.potential) if a.potential else None,
+                   **({"acknowledgements": ack["file"]} if ack else {})},
     }
 
 
@@ -2593,7 +2788,10 @@ def report(R, cfg):
     if b["tail_share"] is not None:
         L += ["", f"Last {cfg['bunching_days']} days of each quarter: {share(b['tail_share'])} of credited bookings "
               f"(an even spread would be {share(b['even_share'])})" + (
-                  f"; average discount {b['discount_tail']:.1f}% there vs {b['discount_rest']:.1f}% otherwise"
+                  f"; list-value-weighted average discount {b['discount_tail']:.1f}% there vs {b['discount_rest']:.1f}% "
+                  f"otherwise (median {b['discount_tail_median']:.1f}% vs {b['discount_rest_median']:.1f}%; weighted by "
+                  "list value = booked amount / (1 - discount), 100% credits left out; on the booked amount, not the "
+                  "whole contract)"
                   if b["discount_tail"] is not None and b["discount_rest"] is not None else "") + "."]
     L += ["", "## Comp plan audit", ""]
     if R["comp"] is None:
@@ -2619,6 +2817,8 @@ def report(R, cfg):
             L.append("None listed.")
         L += ["", "The draft one-pager is in comp_one_pager.md."]
     L += law_section(R["law_table"], R["law_info"])
+    if R["ack"]:
+        L += ack_section(R["ack"])
     if R["pot_rows"]:
         L += ["", "## Quota vs territory potential", "", "| Rep | Quota share | Potential share | Ratio | Check |",
               "|---|---|---|---|---|"]
@@ -2684,6 +2884,35 @@ def law_section(table, info):
     return L
 
 
+def ack_section(ack):
+    eff, rc = ack["effective_date"], ack["recheck_date"]
+    L = ["", "## Signed plan acknowledgements", "",
+         f"Measured from the acknowledgements file ({ack['file']}) against the plan version in force, "
+         f"{ack['plan_version']}: {ACK_DEFINITION}." + ("" if ack["receipts_in_file"] else
+                                                       " The file has no receipt dates: California counts signatures "
+                                                       "only and its signed receipts can't be shown."), ""]
+    if not ack["at_effective_due"]:
+        L += [f"The plan takes effect {eff}: the counts below are signatures so far.", ""]
+    L += [f"| Country | On the plan {eff} | Signed by then | Rate | On the plan {rc} | Signed by then | Rate |",
+          "|---|---|---|---|---|---|---|"]
+
+    def cells(c):
+        return " | ".join("-" if v is None else (share(v) if k == "rate" else str(v))
+                          for k, v in (("on_plan", c["on_plan"]), ("signed", c["signed"]), ("rate", c["rate"])))
+    for code, c in list(ack["by_country"].items()) + [("All", ack["overall"])]:
+        L.append(f"| {code} | {cells(c['at_effective'])} | {cells(c['at_30_days'])} |")
+    if not ack["at_30_days_due"]:
+        L += ["", f"The {rc} recheck is not due yet."]
+    missing = [x for x in ack["rows"] if x["status"] not in ("signed on time", "signed late")]
+    late = [x for x in ack["rows"] if x["status"] == "signed late"]
+    L += ["", "Not signed: " + (", ".join(f"{x['rep']} ({x['country']}, {x['status']})" for x in missing)
+                                if missing else "none") + "."]
+    if late:
+        L.append("Signed after their due date: " + ", ".join(f"{x['rep']} ({x['country']}, {x['signed_date']}, due "
+                                                            f"{x['due_date']})" for x in late) + ".")
+    return L
+
+
 def replan_summary(rp):
     keep = ("in_plan_year", "reason", "plan_version", "months_elapsed", "bookings_to_date", "planned_to_date",
             "capacity_to_date", "projected_coverage", "triggers", "triggers_fired")
@@ -2727,6 +2956,8 @@ def write_outputs(R, cfg, out):
     write_csv(os.path.join(out, "comp_audit.csv"), R["audit"], ["check", "role", "status", "finding", "evidence", "source"])
     write_csv(os.path.join(out, "replan.csv"), [{**t, "measured": r2(t["measured"]), "plan_assumption":
                                                  r2(t["plan_assumption"])} for t in R["replan"]["triggers"]], REPLAN_COLS)
+    if R["ack"]:
+        write_csv(os.path.join(out, "acknowledgements.csv"), R["ack"]["rows"], ACK_COLS)
     with open(os.path.join(out, "comp_one_pager.md"), "w", encoding="utf-8") as fh:
         fh.write(for_reader(one_pager(R["comp"], R["reps"], R["att"], R["season"], cfg, ccy, R["spiff_rows"], R["plan_start"]),
                             cfg))
@@ -2764,6 +2995,7 @@ def write_outputs(R, cfg, out):
             "spiff_cost_share": r2((R["spiff_sum"] or {}).get("cost_share"), 4)},
         "replan": replan_summary(R["replan"]),
         "plan_change_law": R["law_info"],
+        **({"plan_acknowledgement": {k: v for k, v in R["ack"].items() if k != "rows"}} if R["ack"] else {}),
         "findings": R["findings"], "notes": R["notes"], "instruction_like": R["instruction_like"],
     }
     with open(os.path.join(out, "quota_capacity_summary.json"), "w", encoding="utf-8") as fh:
@@ -2841,6 +3073,7 @@ INPUT_WORDS = {
     "bookings": "bookings file",
     "comp-plan": "comp plan",
     "potential": "territory potential file",
+    "acknowledgements": "acknowledgements file",
 }
 SETTING_WORDS = {
     "single_deal_cap": "single-deal cap",
@@ -2886,6 +3119,8 @@ def main(argv=None):
     ap.add_argument("--bookings", help="dated bookings per rep, with type")
     ap.add_argument("--comp-plan", help="comp plan JSON: credit table, accelerators, clawbacks, SPIFFs")
     ap.add_argument("--potential", help="territory potential per rep")
+    ap.add_argument("--acknowledgements", help="signed plan acknowledgements: rep, plan_version, signed_date "
+                    "[, receipt_date]")
     ap.add_argument("--config")
     ap.add_argument("--as-of")
     ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")

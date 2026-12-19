@@ -52,6 +52,7 @@ DEFAULTS = {
     "ticket_share_min": 0.2,
     "unlinked_ticket_max": 0.05,
     "min_tickets_for_rate": 20,
+    "excluded_ticket_values": ["spam", "duplicate", "merged", "test"],   # [wiki: tickets-per-account-by-tier, "spam and duplicates"]; merged, test [pack default]
     "csm_before_close_tiers": ["Enterprise"],
     "csat_satisfied_min": 4,
     "handoff_required": None,
@@ -144,6 +145,9 @@ def check_config(cfg):
             return f"{k} must be a number of 0 or more"
     if not isinstance(cfg["ai_reply_counts_as_first_response"], bool):
         return "ai_reply_counts_as_first_response must be true or false"
+    ex = cfg["excluded_ticket_values"]
+    if not (isinstance(ex, list) and all(isinstance(x, str) and x.strip() for x in ex)):
+        return "excluded_ticket_values must be a list of ticket status or type values, such as [\"spam\", \"duplicate\"]"
     if not isinstance(cfg["csm_before_close_tiers"], list):
         return "csm_before_close_tiers must be a list of tier names"
     hr = cfg["handoff_required"]
@@ -742,7 +746,6 @@ SELF_SERVE = {"self serve", "selfserve", "self service", "plg", "product led", "
               "credit card", "in app"}
 COMPLETE = {"complete", "completed", "done", "live", "provisioned", "delivered", "success", "succeeded", "active",
             "ok", ""}
-EXCLUDED_TYPES = {"spam", "duplicate", "merged", "test"}
 HUMAN = {"human", "agent", "person", "staff", "support", "engineer", "csm", ""}
 AUTO = {"auto", "automatic", "autoresponder", "auto reply", "auto acknowledgement", "acknowledgement", "system"}
 AI = {"ai", "bot", "ai agent", "chatbot", "virtual agent", "fin", "assistant"}
@@ -1307,15 +1310,20 @@ def load_tickets(path, cfg, clock, notes):
             raise InputError(f"{os.path.basename(path)}: no {need} column")
     df = dates_in(rows, TICKET_TIMES, "tickets", notes)
     out, seen, excluded = [], {}, Counter()
+    left_out = []   # (created, why) of spam and duplicate tickets, counted against the window in support()
+    drop = {norm_key(x) for x in cfg["excluded_ticket_values"]}
     for r in rows:
         tid = (r.get("ticket_id") or "").strip() or f"row{r['_row']}"
         if tid in seen:
             excluded["duplicate row"] += 1
+            left_out.append((to_when(r.get("created_at"), clock.tz, df["created_at"]), "duplicate row"))
             continue
         seen[tid] = r["_row"]
         typ, st = norm_key(r.get("type")), norm_key(r.get("status"))
-        if typ in EXCLUDED_TYPES or st in EXCLUDED_TYPES:
-            excluded[typ if typ in EXCLUDED_TYPES else st] += 1
+        if typ in drop or st in drop:
+            why = typ if typ in drop else st
+            excluded[why] += 1
+            left_out.append((to_when(r.get("created_at"), clock.tz, df["created_at"]), why))
             continue
         if norm_key(r.get("requester_type")) in {"staff", "internal", "employee"}:
             excluded["raised by staff"] += 1
@@ -1350,7 +1358,7 @@ def load_tickets(path, cfg, clock, notes):
                 t[f] = None   # a date without a time: hours can't be counted
         out.append(t)
     return out, {"file": os.path.basename(path), "rows": len(rows), "columns": sorted(have), "not_read": extra,
-                 "excluded": dict(excluded), "raw": rows}
+                 "excluded": dict(excluded), "raw": rows, "left_out": left_out}
 
 
 def tier_order_notes(targets):
@@ -1365,7 +1373,7 @@ def tier_order_notes(targets):
             "faster' checks. List them from the highest tier down if that is wrong"]
 
 
-def support(tickets, accts, acct_src, as_of, cfg, clock, notes):
+def support(tickets, accts, acct_src, as_of, cfg, clock, notes, left_out=()):
     targets = tier_targets(cfg)
     order = [norm_key(t) for t in cfg["support_targets"]]
     notes += tier_order_notes(targets)
@@ -1422,6 +1430,13 @@ def support(tickets, accts, acct_src, as_of, cfg, clock, notes):
     due_win = [t for t in tickets if t.get("due") and start <= t["due"] < end and t["sla"] in ("within", "breach")]
     total = len(inwin)
     unlinked = [t for t in inwin if not t["linked"]]
+    excluded_in_window = Counter()
+    for when, why in left_out:
+        c = when[0] if when else None
+        if c is not None and not isinstance(c, dt.datetime):
+            c = dt.datetime.combine(c, dt.time(0)).replace(tzinfo=clock.tz)
+        if c is not None and start <= c < end:
+            excluded_in_window[why] += 1
     # tiers
     tiers = defaultdict(lambda: {"accounts": 0, "arr": 0.0, "tickets": 0})
     active = {k: a for k, a in accts.items() if a["active"]}
@@ -1540,6 +1555,8 @@ def support(tickets, accts, acct_src, as_of, cfg, clock, notes):
     features = ticket_features(tickets, clock, as_of)
     return {"tiers": tier_rows, "monthly": month_rows, "breaches": breaches, "channels": channels, "ai": ai,
             "csat": csat, "tickets_in_window": total, "unlinked": len(unlinked),
+            "excluded_in_window": dict(sorted(excluded_in_window.items())),
+            "excluded_values": list(cfg["excluded_ticket_values"]),
             "unlinked_share": share(len(unlinked), total), "due_in_window": len(due_win),
             "compliance_all": share(sum(t["sla"] == "within" for t in due_win), len(due_win)),
             "features": features, "window": [start.date().isoformat(), as_of.isoformat()]}, findings
@@ -1762,7 +1779,12 @@ def report(as_of, inputs, prov, pstat, onb, ostat, ho, hstat, sup, findings, not
         L += ["Not assessed: " + absent("--tickets", "no tickets file (--tickets)") + ".", ""]
     else:
         L += [f"Window {sup['window'][0]} to {sup['window'][1]}: {sup['tickets_in_window']} tickets; "
-              f"{sup['unlinked']} without an account ({pct(sup['unlinked_share'])}). First-response compliance over all "
+              f"{sup['unlinked']} without an account ({pct(sup['unlinked_share'])}). Left out as spam or duplicates in the "
+              f"window: {sum(sup['excluded_in_window'].values())}"
+              + (" (" + ", ".join(f"{k} {v}" for k, v in sup["excluded_in_window"].items()) + ")"
+                 if sup["excluded_in_window"] else "")
+              + f", read from a status or type of {', '.join(sup['excluded_values'])} (`excluded_ticket_values`) and "
+              "repeated ticket ids [wiki: tickets-per-account-by-tier]. First-response compliance over all "
               f"tiers {pct(sup['compliance_all'])} of {sup['due_in_window']} due (goal {pct(cfg['sla_goal'])}). "
               "A first response is the first human reply; automatic acknowledgements do not stop the clock.", "",
               "| Tier | Accounts | Client share | Revenue share | Tickets | Ticket share | Per account | Target | "
@@ -2022,11 +2044,12 @@ def run(a):
         if a.accounts:
             inputs["accounts"] = {"file": os.path.basename(a.accounts), "rows": len(accts)}
         tickets, info = load_tickets(a.tickets, cfg, clock, notes)
+        left_out = info.pop("left_out")
         inputs["tickets"] = info
         raw.append((info["file"], info["raw"]))
         if info["excluded"]:
             notes.append("tickets left out: " + ", ".join(f"{k} {v}" for k, v in sorted(info["excluded"].items())))
-        sup, f = support(tickets, accts, src, as_of, cfg, clock, notes)
+        sup, f = support(tickets, accts, src, as_of, cfg, clock, notes, left_out)
         findings += f
     flagged = instruction_like(raw)
 

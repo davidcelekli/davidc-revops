@@ -521,6 +521,37 @@ class Acceptance(Base):
         s = self.go([opp(1)], "--leads", self.leads(edge))
         self.assertEqual(s["mql_acceptance"]["rejection_trigger_runs"], [])
 
+    def test_accepted_to_opp_counts_only_leads_old_enough_to_have_converted(self):
+        # 6 accepted in May, 4 of them with an opportunity within 90 days: 67%, above the 50% floor
+        L = [{"lead_id": f"M{i}", "channel": "Organic", "mql_at": "2026-05-04T10:00:00Z",
+              "accepted_at": "2026-05-04T12:00:00Z", "opportunity_id": f"O{i}" if i < 4 else ""} for i in range(6)]
+        # 10 accepted last week: too recent to have converted, so they must not drag the rate under the floor
+        L += [{"lead_id": f"N{i}", "channel": "Organic", "mql_at": "2026-11-23T10:00:00Z",
+               "accepted_at": "2026-11-23T12:00:00Z"} for i in range(10)]
+        opps = [opp(i, created_date="2026-06-01") for i in range(4)]
+        s = self.go(opps, "--leads", self.leads(L))
+        a = s["mql_acceptance"]
+        self.assertEqual((a["accepted_to_opp"]["x"], a["accepted_to_opp"]["n"]), (4, 6))
+        self.assertEqual((a["accepted_inside_conversion_window"], a["accepted_to_opp_window_days"]), (10, 90))
+        self.assertNotIn("accepted-not-qualified", self.ids(s))
+
+    def test_accepted_to_opp_counts_an_opportunity_created_within_the_window(self):
+        L = [{"lead_id": f"M{i}", "channel": "Organic", "mql_at": "2026-03-02T10:00:00Z",
+              "accepted_at": "2026-03-02T12:00:00Z", "opportunity_id": f"O{i}"} for i in range(4)]
+        opps = [opp(0, created_date="2026-04-01"), opp(1, created_date="2026-05-30"),
+                opp(2, created_date="2026-08-15"), opp(3, created_date="2026-09-30")]   # the last two: after 90 days
+        s = self.go(opps, "--leads", self.leads(L))
+        a = s["mql_acceptance"]
+        self.assertEqual((a["accepted_to_opp"]["x"], a["accepted_to_opp"]["n"]), (2, 4))
+        s = self.go(opps, "--leads", self.leads(L), cfg={"accepted_to_opp_window_days": 220})   # still closed by the as-of date
+        self.assertEqual(s["mql_acceptance"]["accepted_to_opp"]["x"], 4)
+
+    def test_a_low_rate_on_old_leads_is_still_flagged(self):
+        L = [{"lead_id": f"M{i}", "channel": "Organic", "mql_at": "2026-05-04T10:00:00Z",
+              "accepted_at": "2026-05-04T12:00:00Z", "opportunity_id": "O1" if i == 0 else ""} for i in range(6)]
+        s = self.go([opp(1, created_date="2026-05-20")], "--leads", self.leads(L))
+        self.assertIn("accepted-not-qualified", self.ids(s))
+
     def test_score_bands(self):
         rows, L = [], []
         for i in range(30):

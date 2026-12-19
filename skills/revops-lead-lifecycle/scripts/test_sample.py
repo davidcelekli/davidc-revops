@@ -103,6 +103,30 @@ class Sample(unittest.TestCase):
         self.assertEqual(len(casey), 2)
         self.assertTrue(all("the rotation ignores ramp" in x["evidence"] for x in casey))
 
+    def test_even_count_with_one_rep_on_every_hand_raiser(self):
+        # SDR East, September: Avery Lane got all 22 hand-raisers, Blake Moreno all 22 MQLs; even overall
+        b = {r["rep"]: r for r in rows(os.path.join(self.out, "rep_balance.csv"))
+             if r["team"] == "SDR East" and r["month"] == "2026-09"}
+        self.assertEqual({r["verdict"] for r in b.values()}, {"in band"})
+        self.assertEqual((b["Avery Lane"]["hand_raiser_verdict"], b["Avery Lane"]["mql_verdict"]), ("over", "under"))
+        self.assertEqual((b["Blake Moreno"]["hand_raiser_verdict"], b["Blake Moreno"]["mql_verdict"]), ("under", "over"))
+        sep = sorted(x for x in self.checks["uneven_distribution_by_tier"] if x.startswith("SDR East /") and "2026-09" in x)
+        self.assertEqual(sep, ["SDR East / Avery Lane / 2026-09 / Hand-raiser", "SDR East / Avery Lane / 2026-09 / MQL",
+                               "SDR East / Blake Moreno / 2026-09 / Hand-raiser", "SDR East / Blake Moreno / 2026-09 / MQL"])
+
+    def test_late_acceptance_is_pipeline_and_the_short_file_is_not_annualised(self):
+        h = self.s["handoffs"]
+        self.assertEqual(h["accepted_late"], ["M-0905"])
+        self.assertTrue(h["pipeline_accepted_late"])
+        self.assertEqual(h["decomposition"]["accepted"], h["decomposition"]["converted"] + 1)
+        p = self.s["metrics"]["pipeline_per_sdr_in_period"]
+        self.assertEqual((p["days"], p["annualised"]), (82, False))
+        self.assertIsNone(self.s["metrics"]["pipeline_per_sdr"])
+
+    def test_disposition_coverage_counts_an_exit_without_a_reason(self):
+        self.assertEqual(self.s["metrics"]["lead_disposition_coverage"]["numerator"],
+                         self.s["metrics"]["lead_disposition_coverage_with_reason"]["numerator"] + 1)
+
     def test_assigned_during_leave(self):
         self.assertEqual(self.checks["assigned_during_leave"], ["L-0922"])
 
@@ -166,7 +190,7 @@ class Sample(unittest.TestCase):
             self.assertNotIn(x, self.flagged)
 
     def test_ramp_weighted_new_hire_is_not_flagged(self):
-        self.assertFalse([x for x in self.f if "SDR West" in x["subject"]])
+        self.assertFalse([x for x in self.f if "SDR West" in x["subject"]])   # nor by tier
         b = [r for r in rows(os.path.join(self.out, "rep_balance.csv")) if r["rep"] == "Finley Ruiz"]
         self.assertEqual({r["verdict"] for r in b}, {"in band", "too few to judge"})
 
@@ -179,7 +203,7 @@ class Sample(unittest.TestCase):
         self.assertNotIn("ai_sdr_without_baseline", self.checks)
 
     def test_pipeline_never_summed_across_currencies(self):
-        self.assertEqual(set(self.s["metrics"]["pipeline_per_sdr"]), {"EUR", "USD"})
+        self.assertEqual(set(self.s["metrics"]["pipeline_per_sdr_in_period"]["value"]), {"EUR", "USD"})
 
     # ----- current
     def test_examples_match_a_fresh_run(self):

@@ -52,7 +52,8 @@
       "skipped": 0
     },
     "comp_plan": "comp_plan.json",
-    "potential": null
+    "potential": null,
+    "acknowledgements": "acknowledgements.csv"
   },
   "plan": {
     "target": 11500000,
@@ -146,7 +147,11 @@
     "ratio": 1.0614,
     "discount_tail": null,
     "discount_rest": null,
-    "discount_rows": 0
+    "discount_rows": 0,
+    "discount_tail_median": null,
+    "discount_rest_median": null,
+    "discount_credits_left_out": 0,
+    "discount_definition": "list-value-weighted mean discount = sum(list value x discount) / sum(list value), where list value = booked amount / (1 - discount_pct / 100), so 1 - sum(booked) / sum(list); median of the per-booking discounts alongside. Bookings of zero or less and 100% credits (discount of 99.5% or more) are left out. On the booked amount, not the whole contract"
   },
   "double_credit": {
     "share": 0.0,
@@ -268,6 +273,128 @@
     "flags": 3,
     "reviews": 6
   },
+  "plan_acknowledgement": {
+    "definition": "sellers with a signed acknowledgement of the plan version in force, dated on or before the date (a joiner after the effective date is due by their start date; in California the signed receipt is needed too) / quota-role sellers in seat that day; measured at the plan's effective date and 30 days later, by country and US state. A signature on another version, or with no date, doesn't count",
+    "source": "measured",
+    "plan_version": "FY2027 sales plan (invented)",
+    "effective_date": "2027-01-01",
+    "recheck_date": "2027-01-31",
+    "at_effective_due": true,
+    "at_30_days_due": true,
+    "receipts_in_file": true,
+    "by_country": {
+      "DE": {
+        "at_effective": {
+          "signed": 2,
+          "on_plan": 4,
+          "rate": 0.5
+        },
+        "at_30_days": {
+          "signed": 3,
+          "on_plan": 4,
+          "rate": 0.75
+        }
+      },
+      "FR": {
+        "at_effective": {
+          "signed": 2,
+          "on_plan": 2,
+          "rate": 1.0
+        },
+        "at_30_days": {
+          "signed": 2,
+          "on_plan": 2,
+          "rate": 1.0
+        }
+      },
+      "GB": {
+        "at_effective": {
+          "signed": 1,
+          "on_plan": 2,
+          "rate": 0.5
+        },
+        "at_30_days": {
+          "signed": 1,
+          "on_plan": 2,
+          "rate": 0.5
+        }
+      },
+      "JP": {
+        "at_effective": {
+          "signed": 0,
+          "on_plan": 1,
+          "rate": 0.0
+        },
+        "at_30_days": {
+          "signed": 0,
+          "on_plan": 1,
+          "rate": 0.0
+        }
+      },
+      "NL": {
+        "at_effective": {
+          "signed": 3,
+          "on_plan": 3,
+          "rate": 1.0
+        },
+        "at_30_days": {
+          "signed": 3,
+          "on_plan": 3,
+          "rate": 1.0
+        }
+      },
+      "US-CA": {
+        "at_effective": {
+          "signed": 1,
+          "on_plan": 2,
+          "rate": 0.5
+        },
+        "at_30_days": {
+          "signed": 1,
+          "on_plan": 2,
+          "rate": 0.5
+        }
+      },
+      "US-NY": {
+        "at_effective": {
+          "signed": 2,
+          "on_plan": 2,
+          "rate": 1.0
+        },
+        "at_30_days": {
+          "signed": 2,
+          "on_plan": 2,
+          "rate": 1.0
+        }
+      }
+    },
+    "overall": {
+      "at_effective": {
+        "signed": 11,
+        "on_plan": 16,
+        "rate": 0.6875
+      },
+      "at_30_days": {
+        "signed": 12,
+        "on_plan": 16,
+        "rate": 0.75
+      }
+    },
+    "unsigned": [
+      "Ethan Brooks",
+      "Jonas Albrecht",
+      "Kenji Mori"
+    ],
+    "late": [
+      "Anke Vogel",
+      "Harry Clarke",
+      "Lucas Moreau"
+    ],
+    "not_on_roster": [
+      "Dana Contractor"
+    ],
+    "file": "acknowledgements.csv"
+  },
   "findings": [
     {
       "id": "QC-PLAN-1",
@@ -321,11 +448,11 @@
       "finding": "California (2 sellers): commission pay needs a written contract that states how commissions are computed and paid; each seller gets a signed copy and the employer keeps a signed receipt. A plan that lapses while work goes on is presumed to continue until it is superseded",
       "metric": "plan change requirement",
       "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
-      "value": "share of sellers who signed and receipted this plan: 80%",
+      "value": "measured from the acknowledgements file: signed and receipted this plan version (FY2027 sales plan (invented)) by the effective date 2027-01-01: 1 of 2 (50%); by 2027-01-31: 1 of 2 (50%); not signed: Ethan Brooks (signed another version only); the comp plan's typed share, 80%, is not used",
       "threshold": "the required step shown in the files before the change takes effect",
       "source": "Cal. Labor Code \u00a72751 [standard]",
       "evidence": [
-        "share of sellers who signed and receipted this plan: 80%"
+        "measured from the acknowledgements file: signed and receipted this plan version (FY2027 sales plan (invented)) by the effective date 2027-01-01: 1 of 2 (50%); by 2027-01-31: 1 of 2 (50%); not signed: Ethan Brooks (signed another version only); the comp plan's typed share, 80%, is not used"
       ]
     },
     {
@@ -415,7 +542,8 @@
   ],
   "notes": [
     "bookings in another currency, left out (never converted or added): \u20ac52,000 (1 rows)",
-    "inside the plan year (as of 2027-06-30): the plan sections read the roster as it stood at plan start (2 later start(s) and 4 later end date(s) set aside); the year so far is read in the reforecast triggers"
+    "inside the plan year (as of 2027-06-30): the plan sections read the roster as it stood at plan start (2 later start(s) and 4 later end date(s) set aside); the year so far is read in the reforecast triggers",
+    "acknowledgements for people not on the roster (not counted): Dana Contractor"
   ],
   "instruction_like": []
 }

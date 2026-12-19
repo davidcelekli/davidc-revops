@@ -1342,6 +1342,31 @@ def mean1(v):
     return round(statistics.mean(v), 1) if v else None
 
 
+# A deal at 100% off (a trial, a promotional credit) is reported apart, not averaged in (wiki: average discount by band).
+FULL_DISCOUNT = 99.5
+SIMPLE_MEAN_BASIS = ("simple mean of per-deal discounts, each deal counted once whatever its size (avg_discount, "
+                     "by_segment, late_avg, other_avg, vs_team and the rep outlier rule); the wiki's average discount "
+                     "is the value-weighted figure beside it (weighted_discount, by_segment_weighted)")
+WEIGHTED_BASIS = ("sum(list x discount) / sum(list) on each deal's first-year list value, one-time fees included, the "
+                  "same base as the overall weighted discount; the wiki asks for the total contract value, which "
+                  "differs only for ramp deals")
+
+
+def weighted_cut(ds, cur):
+    """The wiki's average discount for a group of won deals: sum(list x discount) / sum(list), i.e. 1 - sum(net) /
+    sum(list), with the median deal discount beside it. 100% discounts are left out; a group in more than one currency
+    gets no weighted figure (amounts in two currencies are never added)."""
+    base = [d for d in ds if d["discount"] < FULL_DISCOUNT and d.get("list_total")]
+    out = {"deals": len(base), "weighted_discount": None, "median_discount": None}
+    if base:
+        out["median_discount"] = round(statistics.median(d["discount"] for d in base), 1)
+        if len({cur(d) for d in base}) == 1:
+            ls = sum(d["list_total"] for d in base)
+            ns = sum(d.get("net_total", d["net_annual"]) for d in base)
+            out["weighted_discount"] = round(100 * (1 - ns / ls), 1)
+    return out
+
+
 def analyse_discounts(won, lost, policy):
     a = {}
     discs = [d["discount"] for d in won]
@@ -1363,18 +1388,28 @@ def analyse_discounts(won, lost, policy):
     a["share_discounted"] = round(sum(1 for x in discs if x > 0.05) / max(1, len(discs)), 3)
     a["bands"] = dict(Counter(band(x) for x in discs))
     team = statistics.mean(discs) if discs else 0
+    a["simple_mean_basis"] = SIMPLE_MEAN_BASIS
+    a["weighted_basis"] = WEIGHTED_BASIS
     by_rep = defaultdict(list)
     for d in won:
-        by_rep[d.get("rep") or "unknown"].append(d["discount"])
-    a["by_rep"] = sorted(({"rep": r, "deals": len(v), "avg_discount": round(statistics.mean(v), 1),
-                           "vs_team": round(statistics.mean(v) / team, 2) if team else None}
-                          for r, v in by_rep.items()), key=lambda x: (-x["avg_discount"], x["rep"]))
-    a["rep_outliers"] = [x for x in a["by_rep"] if x["deals"] >= policy["rep_min_deals"] and x["vs_team"]
+        by_rep[d.get("rep") or "unknown"].append(d)
+
+    def rep_row(r, ds):
+        v = [d["discount"] for d in ds]
+        w = weighted_cut(ds, cur)
+        return {"rep": r, "deals": len(v), "avg_discount": round(statistics.mean(v), 1),
+                "vs_team": round(statistics.mean(v) / team, 2) if team else None,
+                "weighted_discount": w["weighted_discount"], "median_discount": w["median_discount"]}
+    a["by_rep"] = sorted((rep_row(r, ds) for r, ds in by_rep.items()), key=lambda x: (-x["avg_discount"], x["rep"]))
+    # the rows keep their original four keys (consumers read them); the rule is on the simple mean
+    a["rep_outliers"] = [{k: x[k] for k in ("rep", "deals", "avg_discount", "vs_team")} for x in a["by_rep"]
+                         if x["deals"] >= policy["rep_min_deals"] and x["vs_team"]
                          and x["vs_team"] >= policy["rep_outlier_ratio"]]
     by_seg = defaultdict(list)
     for d in won:
-        by_seg[d.get("segment") or "unknown"].append(d["discount"])
-    a["by_segment"] = {s: round(statistics.mean(v), 1) for s, v in by_seg.items()}
+        by_seg[d.get("segment") or "unknown"].append(d)
+    a["by_segment"] = {s: round(statistics.mean(d["discount"] for d in v), 1) for s, v in by_seg.items()}
+    a["by_segment_weighted"] = {s: weighted_cut(v, cur) for s, v in sorted(by_seg.items())}
     prod = defaultdict(lambda: {"list": 0.0, "net": 0.0, "deals": set(), "currencies": set()})
     for d in won:
         for li in d.get("line_info", []):
@@ -1394,10 +1429,16 @@ def analyse_discounts(won, lost, policy):
             undated += 1
             continue
         days = (quarter_end(cd, fy) - cd).days
-        (late if days < policy["late_quarter_days"] else rest).append(d["discount"])
-        weeks[week_of_quarter(cd, fy)].append(d["discount"])
-    a["quarter_end"] = {"late_deals": len(late), "late_avg": mean1(late), "other_avg": mean1(rest), "undated": undated}
-    a["by_week_of_quarter"] = {str(w): {"deals": len(weeks[w]), "avg_discount": mean1(weeks[w])}
+        (late if days < policy["late_quarter_days"] else rest).append(d)
+        weeks[week_of_quarter(cd, fy)].append(d)
+
+    def disc(ds):
+        return [d["discount"] for d in ds]
+    a["quarter_end"] = {"late_deals": len(late), "late_avg": mean1(disc(late)), "other_avg": mean1(disc(rest)),
+                        "undated": undated, "late_weighted": weighted_cut(late, cur)["weighted_discount"],
+                        "other_weighted": weighted_cut(rest, cur)["weighted_discount"]}
+    a["by_week_of_quarter"] = {str(w): {"deals": len(weeks[w]), "avg_discount": mean1(disc(weeks[w])),
+                                        **{k: v for k, v in weighted_cut(weeks[w], cur).items() if k != "deals"}}
                                for w in range(1, 14) if weeks[w]}
     disc_only = [x for x in discs if x > 0.05]
     rounds = sum(1 for x in disc_only if abs(x - round(x / 5) * 5) < 0.05)
@@ -1425,7 +1466,7 @@ def analyse_discounts(won, lost, policy):
             by_appr[(d.get("approver_role") or "none")].append(d["discount"])
     a["practice_by_approver"] = {k: {"deals": len(v), "min": round(min(v), 1), "max": round(max(v), 1),
                                      "median": round(statistics.median(v), 1)} for k, v in by_appr.items()}
-    hours = []
+    hours, bhours, bh = [], [], tuple(dp.setting(policy, "business_hours"))
     for d in won:
         t = []
         for k in ("requested_at", "approved_at"):
@@ -1437,10 +1478,17 @@ def analyse_discounts(won, lost, policy):
             t.append(x.replace(tzinfo=None) if x else None)
         if t[0] and t[1] and t[1] >= t[0]:
             hours.append((t[1] - t[0]).total_seconds() / 3600)
+            bhours.append(dp.business_hours(t[0], t[1], bh))
     if hours:
         hs = sorted(hours)
+        # kept as it was, in calendar hours, and labelled; the business-hours figure beside it is the one to quote
         a["approval_hours"] = {"n": len(hs), "median": round(statistics.median(hs), 1),
-                               "p90": round(hs[min(len(hs) - 1, int(0.9 * len(hs)))], 1)}
+                               "p90": round(hs[min(len(hs) - 1, int(0.9 * len(hs)))], 1),
+                               "clock": "calendar hours from the deals file's requested_at to approved_at"}
+        a["approval_business_hours"] = {**dp.stats(bhours, 0.9), "business_hours": list(bh),
+                                        "clock": "business hours (Monday to Friday, public holidays not known) from "
+                                                 "the deals file's requested_at to approved_at; no stop for time "
+                                                 "waiting on the rep (the deals file can't show it)"}
     return a
 
 
@@ -2439,7 +2487,12 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                                                           analysis["weighted_discount_by_currency"].items()))
            + f"; median {analysis['median_discount']}%; {analysis['share_discounted']:.0%} of deals discounted."),
           "- By band: " + ", ".join(f"{b} {analysis['bands'].get(b, 0)}" for b in ("0%", "0-10%", "10-20%", "20-30%", "30%+")) + ".",
-          "- By segment (each deal counted once, not by value): " + ", ".join(f"{s} {v}%" for s, v in sorted(analysis["by_segment"].items())) + ".",
+          "- By segment (value-weighted): " + ", ".join(
+              (f"{s} {v['weighted_discount']}%" if v["weighted_discount"] is not None
+               else f"{s} not assessed: currency mismatch") + f" (median {v['median_discount']}%, n={v['deals']})"
+              for s, v in analysis["by_segment_weighted"].items())
+          + "; simple mean per deal (each deal counted once, not by value): "
+          + ", ".join(f"{s} {v}%" for s, v in sorted(analysis["by_segment"].items())) + ".",
           "- By product (weighted): " + ", ".join(f"{p} {v['weighted_discount']}% ({v['deals']} deals)"
                                                  if v["weighted_discount"] is not None else
                                                  f"{p} not assessed: currency mismatch ({v['deals']} deals)"
@@ -2448,13 +2501,18 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         L.append(f"- Last {policy['late_quarter_days']} days {LABEL} of the quarter vs the rest: not assessed "
                  f"({qe['late_deals']} late deals, {qe['undated']} without a readable close date).")
     else:
+        wq = ("" if qe.get("late_weighted") is None or qe.get("other_weighted") is None else
+              f" (simple mean per deal; value-weighted {qe['late_weighted']}% vs {qe['other_weighted']}%)")
         L.append(f"- Last {policy['late_quarter_days']} days {LABEL} of the quarter: {qe['late_deals']} deals averaging "
-                 f"{qe['late_avg']}% vs {qe['other_avg']}% for the rest of the quarter. InsideSales Labs found lower win "
+                 f"{qe['late_avg']}% vs {qe['other_avg']}% for the rest of the quarter{wq}. InsideSales Labs found lower win "
                  "rates at quarter end (2017, general B2B [vendor]); it gives no day window.")
     if analysis["by_week_of_quarter"]:
         L.append("- Week of quarter (fiscal year starts in month "
-                 f"{policy['fiscal_year_start_month']}): "
-                 + ", ".join(f"wk {w} {v['avg_discount']}% ({v['deals']})" for w, v in analysis["by_week_of_quarter"].items()) + ".")
+                 f"{policy['fiscal_year_start_month']}; value-weighted discount, deals in brackets; simple means per deal "
+                 "are in the JSON): "
+                 + ", ".join(f"wk {w} " + (f"{v['weighted_discount']}%" if v.get("weighted_discount") is not None
+                                          else "not assessed (currency mismatch)") + f" ({v['deals']})"
+                             for w, v in analysis["by_week_of_quarter"].items()) + ".")
     w = policy["bunching_window_points"]
     bl = []
     for b in analysis.get("bunching", []):
@@ -2486,11 +2544,18 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         L.append("- What explains discount variation: not testable (deal size, term or discount doesn't vary).")
     else:
         L.append("- Too few deals to test what explains discount variation.")
-    L += ["", "| Rep | Deals | Avg discount | vs team |", "|---|---|---|---|"]
+    L += ["", "| Rep | Deals | Weighted discount | Median | Simple mean | vs team (simple mean) |",
+          "|---|---|---|---|---|---|"]
     for r in analysis["by_rep"]:
-        flag = " **outlier**" if r in analysis["rep_outliers"] else ""
-        L.append(f"| {r['rep']} | {r['deals']} | {r['avg_discount']}% | {r['vs_team'] if r['vs_team'] is not None else '-'}x{flag} |")
-    L.append(f"\nOutlier: {policy['rep_outlier_ratio']}x the team average with {policy['rep_min_deals']}+ deals {LABEL}.")
+        flag = " **outlier**" if r["rep"] in {x["rep"] for x in analysis["rep_outliers"]} else ""
+        wd = "-" if r.get("weighted_discount") is None else f"{r['weighted_discount']}%"
+        md = "-" if r.get("median_discount") is None else f"{r['median_discount']}%"
+        L.append(f"| {r['rep']} | {r['deals']} | {wd} | {md} | {r['avg_discount']}% | "
+                 f"{r['vs_team'] if r['vs_team'] is not None else '-'}x{flag} |")
+    L.append(f"\nWeighted discount: {WEIGHTED_BASIS}, over the rep's won deals, 100% discounts left out (the "
+             "wiki's average discount). Simple mean: each deal counted once, whatever its size. "
+             f"Outlier: a simple mean {policy['rep_outlier_ratio']}x the team's simple mean with {policy['rep_min_deals']}+ "
+             f"deals {LABEL}; compare the weighted column before calling it behaviour.")
     if "win_rate_by_band" in analysis:
         L += ["", "| Discount band | Deals | Win rate | 95% interval |", "|---|---|---|---|"]
         for b, v in analysis["win_rate_by_band"].items():
@@ -2508,8 +2573,12 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
     else:
         L += ["", "Win rate by discount band: not assessed: no lost deals in the export."]
     if "approval_hours" in analysis:
-        h = analysis["approval_hours"]
-        L.append(f"\nApproval time: median {h['median']} hours, 90th percentile {h['p90']} hours ({h['n']} deals).")
+        h, b = analysis["approval_hours"], analysis["approval_business_hours"]
+        L.append(f"\nDiscount approval time (the deals file's requested_at to approved_at, {h['n']} deals): median "
+                 f"{b['median']} business hours, 90th percentile {b['p90']} ({b['business_hours'][0]}:00-"
+                 f"{b['business_hours'][1]}:00, Monday to Friday); in calendar hours median {h['median']}, 90th "
+                 f"percentile {h['p90']} ({h['median']} calendar hours includes nights and weekends). The deal desk "
+                 "turnaround metric, with time waiting on the rep taken out, needs `--approval-requests`.")
     if real:
         curs = [r["currency"] for r in real if r["dimension"] == "all"]
         if len(curs) > 1:

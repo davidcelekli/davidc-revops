@@ -1223,14 +1223,18 @@ def deal_desk(c):
               position={"sizeX": 6, "sizeY": 7})
     else:
         c.missing("Discount bands: no won deals with list and net price.")
-    seg = disc.get("by_segment") or {}
+    # value-weighted by segment when the skill gives it (the wiki's average discount); older summaries hold simple means
+    segw = {k: v.get("weighted_discount") for k, v in (disc.get("by_segment_weighted") or {}).items()
+            if isinstance(v, dict) and v.get("weighted_discount") is not None}
+    seg = segw or disc.get("by_segment") or {}
+    basis = "value-weighted" if segw else "simple mean per deal"
     if seg:
         data = c.write("discount_by_segment.csv", ["segment", "avg_discount"], [[k, v] for k, v in seg.items()])
         hi, lo = max(seg, key=seg.get), min(seg, key=seg.get)
         c.add(type="hbar", id="discount-by-segment",
               title=f"{hi} deals average {fmt.format_value(seg[hi], '0.0%')} off, the deepest of {len(seg)} segments",
               data=data, x="segment", y="avg_discount", format="0.0%", highlight=[hi], y_label="Average discount (%)",
-              subtitle="Average discount on won deals, by segment",
+              subtitle=f"Average discount on won deals, by segment ({basis})",
               so_what=f"Check {hi} price points first: {lo} closes at {fmt.format_value(seg[lo], '0.0%')}.",
               position={"sizeX": 6, "sizeY": 7})
         take.append(f"{hi} carries the deepest average discount, {fmt.format_value(seg[hi], '0.0%')} against "
@@ -1249,7 +1253,8 @@ def deal_desk(c):
                      f"{fmt.format_value(o1.get('vs_team') or 0, '0.0')}x the team" if o1
                      else f"No rep of {len(reps)} stands out from the team average"),
               data=data, x="rep", y="avg_discount", format="0.0%", y_label="Average discount (%)",
-              highlight=outl or None, limit=12, subtitle="Average discount on each rep's won deals",
+              highlight=outl or None, limit=12,
+              subtitle="Average discount on each rep's won deals (simple mean per deal, the basis of the outlier rule)",
               so_what=(f"Ask {o1['rep']}'s manager which deals needed it; the discounts add up in the next chart →"
                        if o1 else "Discounting is a team habit, not one rep's."), position={"sizeX": 6, "sizeY": 7})
 
@@ -3080,9 +3085,19 @@ def renewals(c):
           if g(s, "deadlines", "not_found") else None)
     c.kpi("at_risk", "At-risk accounts to act on", len(action) if action is not None else None, delta_good="down",
           explains="risk", missing="no health signals or contacts in the run")
-    for key, name, v in (("nrr", "Net revenue retention", nrr), ("grr", "Gross revenue retention", grr)):
-        c.kpi(key, name, v, fmt_="0.0%", period=per if v is not None else None, window="quarter", explains="retention",
-              missing=no_ret)
+    # NRR and GRR are annual figures by convention (the wiki's retention pages): the trailing 12 months lead when the
+    # run has them, and the one-quarter figures follow under their own names
+    head = ret.get("headline") or {}
+    if head.get("nrr_pct") is not None or head.get("grr_pct") is not None:
+        for key, name, v, q, short in (("nrr", "Net revenue retention", head.get("nrr_pct"), nrr, "NRR"),
+                                       ("grr", "Gross revenue retention", head.get("grr_pct"), grr, "GRR")):
+            c.kpi(key, name, v, fmt_="0.0%", period=head.get("period") if v is not None else None,
+                  window="trailing 12 months", explains="retention", missing=str(head.get("status") or no_ret),
+                  detail=f"Quarterly {short} {q:.1f}% ({per}, one quarter)" if q is not None else None)
+    else:
+        for key, name, v in (("nrr", "Net revenue retention", nrr), ("grr", "Gross revenue retention", grr)):
+            c.kpi(key, name, v, fmt_="0.0%", period=per if v is not None else None, window="quarter",
+                  explains="retention", missing=no_ret)
 
     if stake:
         rows = [[b, round(sum(r["annual_value"] for r in stake if r["bucket"] == b and (r.get("currency") or "") == ccy), 2)]

@@ -650,6 +650,19 @@
     },
     "no_decision": 19,
     "inside_window": 3,
+    "accepted_to_opp": {
+      "x": 194,
+      "n": 383,
+      "pct": 50.7,
+      "low": 45.7,
+      "high": 55.6,
+      "small_sample": false
+    },
+    "accepted_to_opp_window_days": 90,
+    "accepted_inside_conversion_window": 99,
+    "accepted_to_opp_cohort_by_mql_date": 0,
+    "accepted_to_opp_dated_before_acceptance": 117,
+    "accepted_to_opp_definition": "accepted MQLs whose linked opportunity was created by 90 days after acceptance (an opportunity created before the acceptance counts) / accepted MQLs accepted at least 90 days before the as-of date (cohort by acceptance date; the MQL date when there is no acceptance date)",
     "by_channel": {
       "Events": 85.5,
       "Organic": 87.9,

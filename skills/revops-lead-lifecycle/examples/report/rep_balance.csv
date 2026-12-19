@@ -1,19 +1,19 @@
-team,month,rep,role,weight,available_business_days,ramping_in_period,received,expected,ratio,hand_raiser,mql,verdict
-SDR East,2026-09,Avery Lane,SDR,1.0,22,no,22,22.0,1.0,22,0,in band
-SDR East,2026-09,Blake Moreno,SDR,1.0,22,no,22,22.0,1.0,0,22,in band
-SDR East,2026-10,Avery Lane,SDR,1.0,22,no,16,21.2,0.75,7,9,under
-SDR East,2026-10,Blake Moreno,SDR,1.0,22,no,14,21.2,0.66,7,7,under
-SDR East,2026-10,Casey Ortiz,SDR,1.0,22,yes,16,3.5,4.57,8,8,over
-SDR East,2026-11,Avery Lane,SDR,1.0,20,no,19,22.3,0.85,11,8,in band
-SDR East,2026-11,Blake Moreno,SDR,1.0,15,no,13,16.7,0.78,6,7,under
-SDR East,2026-11,Casey Ortiz,SDR,1.0,20,yes,18,10.9,1.65,5,13,over
-SDR West,2026-04,Devon Price,SDR,1.0,22,no,3,3.0,1.0,0,3,too few to judge
-SDR West,2026-04,Emery Shah,SDR,1.0,22,no,3,3.0,1.0,0,3,too few to judge
-SDR West,2026-09,Devon Price,SDR,1.0,22,no,22,22.0,1.0,0,22,in band
-SDR West,2026-09,Emery Shah,SDR,1.0,22,no,22,22.0,1.0,0,22,in band
-SDR West,2026-10,Devon Price,SDR,1.0,22,no,21,20.8,1.01,0,21,in band
-SDR West,2026-10,Emery Shah,SDR,1.0,22,no,21,20.8,1.01,0,21,in band
-SDR West,2026-10,Finley Ruiz,SDR,1.0,22,yes,3,3.4,0.88,0,3,too few to judge
-SDR West,2026-11,Devon Price,SDR,1.0,20,no,17,16.9,1.01,1,16,in band
-SDR West,2026-11,Emery Shah,SDR,1.0,20,no,17,16.9,1.01,1,16,in band
-SDR West,2026-11,Finley Ruiz,SDR,1.0,20,yes,8,8.3,0.97,0,8,in band
+team,month,rep,role,weight,available_business_days,ramping_in_period,received,expected,ratio,hand_raiser,mql,verdict,hand_raiser_expected,hand_raiser_ratio,hand_raiser_verdict,mql_expected,mql_ratio,mql_verdict
+SDR East,2026-09,Avery Lane,SDR,1.0,22,no,22,22.0,1.0,22,0,in band,11.0,2.0,over,11.0,0.0,under
+SDR East,2026-09,Blake Moreno,SDR,1.0,22,no,22,22.0,1.0,0,22,in band,11.0,0.0,under,11.0,2.0,over
+SDR East,2026-10,Avery Lane,SDR,1.0,22,no,16,21.2,0.75,7,9,under,10.2,0.69,under,11.1,0.81,in band
+SDR East,2026-10,Blake Moreno,SDR,1.0,22,no,14,21.2,0.66,7,7,under,10.2,0.69,under,11.1,0.63,under
+SDR East,2026-10,Casey Ortiz,SDR,1.0,22,yes,16,3.5,4.57,8,8,over,1.7,4.78,over,1.8,4.38,over
+SDR East,2026-11,Avery Lane,SDR,1.0,20,no,19,22.3,0.85,11,8,in band,9.8,1.12,in band,12.5,0.64,under
+SDR East,2026-11,Blake Moreno,SDR,1.0,15,no,13,16.7,0.78,6,7,under,7.4,0.81,in band,9.4,0.75,under
+SDR East,2026-11,Casey Ortiz,SDR,1.0,20,yes,18,10.9,1.65,5,13,over,4.8,1.04,in band,6.1,2.12,over
+SDR West,2026-04,Devon Price,SDR,1.0,22,no,3,3.0,1.0,0,3,too few to judge,,,no leads of this tier,3.0,1.0,too few to judge
+SDR West,2026-04,Emery Shah,SDR,1.0,22,no,3,3.0,1.0,0,3,too few to judge,,,no leads of this tier,3.0,1.0,too few to judge
+SDR West,2026-09,Devon Price,SDR,1.0,22,no,22,22.0,1.0,0,22,in band,,,no leads of this tier,22.0,1.0,in band
+SDR West,2026-09,Emery Shah,SDR,1.0,22,no,22,22.0,1.0,0,22,in band,,,no leads of this tier,22.0,1.0,in band
+SDR West,2026-10,Devon Price,SDR,1.0,22,no,21,20.8,1.01,0,21,in band,,,no leads of this tier,20.8,1.01,in band
+SDR West,2026-10,Emery Shah,SDR,1.0,22,no,21,20.8,1.01,0,21,in band,,,no leads of this tier,20.8,1.01,in band
+SDR West,2026-10,Finley Ruiz,SDR,1.0,22,yes,3,3.4,0.88,0,3,too few to judge,,,no leads of this tier,3.4,0.88,too few to judge
+SDR West,2026-11,Devon Price,SDR,1.0,20,no,17,16.9,1.01,1,16,in band,0.8,1.24,too few to judge,16.1,1.0,in band
+SDR West,2026-11,Emery Shah,SDR,1.0,20,no,17,16.9,1.01,1,16,in band,0.8,1.24,too few to judge,16.1,1.0,in band
+SDR West,2026-11,Finley Ruiz,SDR,1.0,20,yes,8,8.3,0.97,0,8,in band,0.4,0.0,too few to judge,7.9,1.02,in band

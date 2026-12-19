@@ -66,7 +66,7 @@ Read-only. Every finding names its metric, the threshold with its source, and th
 
 ## Support by tier
 
-Window 2026-09-03 to 2026-12-01: 436 tickets; 30 without an account (6.9%). First-response compliance over all tiers 97.8% of 362 due (goal 95.0%). A first response is the first human reply; automatic acknowledgements do not stop the clock.
+Window 2026-09-03 to 2026-12-01: 436 tickets; 30 without an account (6.9%). Left out as spam or duplicates in the window: 3 (duplicate row 2, spam 1), read from a status or type of spam, duplicate, merged, test (excluded ticket values) and repeated ticket ids [wiki: tickets-per-account-by-tier]. First-response compliance over all tiers 97.8% of 362 due (goal 95.0%). A first response is the first human reply; automatic acknowledgements do not stop the clock.
 
 | Tier | Accounts | Client share | Revenue share | Tickets | Ticket share | Per account | Target | FRT median h | p90 h | Compliance |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -55,8 +55,20 @@ class Renewals(Base):
         self.assertEqual(float(t["due_90"]), sum(s["buckets"][b] for b in ("T-30", "T-60", "T-90")))
         self.assertEqual(float(t["missed"]), len(s["missed_notice_windows"]))
         self.assertEqual(float(t["at_risk"]), len(s["at_risk_action"]))
+        # NRR and GRR lead with the trailing 12 months, the annual convention; the quarter follows under its own name
+        self.assertEqual(float(t["nrr"]), s["retention"]["headline"]["nrr_pct"])
+        self.assertEqual(float(t["grr"]), s["retention"]["headline"]["grr_pct"])
+        spec, _ = self.build()
+        q = s["retention"]["latest_quarter"]
+        self.assertIn(f"Quarterly NRR {q['nrr_pct']:.1f}% ({q['period']}, one quarter)", json.dumps(spec))
+        self.assertIn(f"Quarterly GRR {q['grr_pct']:.1f}% ({q['period']}, one quarter)", json.dumps(spec))
+        self.assertNotEqual(float(t["nrr"]), q["nrr_pct"])
+
+    def test_a_summary_without_the_annual_figure_keeps_the_quarter(self):
+        spec, _ = self.build(self.copy(lambda s: s["retention"].pop("headline"), ()))
+        s, t = load(os.path.join(SRC, "renewals_summary.json")), self.tiles()
         self.assertEqual(float(t["nrr"]), s["retention"]["latest_quarter"]["nrr_pct"])
-        self.assertEqual(float(t["grr"]), s["retention"]["latest_quarter"]["grr_pct"])
+        self.assertNotIn("Quarterly NRR", json.dumps(spec))
 
     def test_charts_cover_deadlines_risk_uplift_and_retention(self):
         spec, html = self.build()
@@ -84,7 +96,7 @@ class Renewals(Base):
             s["at_risk"], s["at_risk_action"], s["missed_notice_windows"] = [], [], []
             s["health"]["accounts_scored"] = 0
             s["deadlines"]["computed"] = 0
-            s["retention"].update(latest_quarter=None, latest_month=None)
+            s["retention"].update(latest_quarter=None, latest_month=None, headline=None)
         spec, html = self.build(self.copy(edit, ("at_risk.csv", "retention.csv", "uplift.csv")))
         t = self.tiles()
         self.assertEqual([t[k] for k in ("missed", "at_risk", "nrr", "grr")], ["", "", "", ""])

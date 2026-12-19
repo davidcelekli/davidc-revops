@@ -376,7 +376,9 @@ class Metrics(Tmp):
                          disposition_reason="Bad timing", return_date="2026-09-01"),
                  ok_lead(6, sql_at="2026-06-20 10:00", disposition_at="2026-06-20 10:00")]       # too late
         s, f, _ = self.go(leads)
-        self.assertEqual(s["metrics"]["lead_disposition_coverage"]["text"], "40% (2/5, small sample)")
+        # an exit with no reason (L4) is an outcome on the wiki's definition; the stricter share leaves it out
+        self.assertEqual(s["metrics"]["lead_disposition_coverage"]["text"], "60% (3/5, small sample)")
+        self.assertEqual(s["metrics"]["lead_disposition_coverage_with_reason"]["text"], "40% (2/5, small sample)")
         self.assertEqual(s["dispositions"]["without_outcome"], ["L2", "L6"])
         self.assertEqual(s["dispositions"]["exit_without_reason"], ["L4"])
         self.assertEqual(s["dispositions"]["inside_window"], ["L3"])
@@ -595,14 +597,15 @@ class Meetings(Tmp):
         self.assertEqual(s["metrics"]["sdr_meeting_conversion_rate"]["text"], "25% (1/4, small sample)")
         self.assertEqual((h["no_shows_left_out"], h["inside_window"], h["without_decision"], h["accepted_late"]),
                          (1, ["M4"], ["M5"], ["M6"]))
-        # never summed across currencies; a late acceptance is not pipeline
-        self.assertEqual(set(s["metrics"]["pipeline_per_sdr"]), {"USD"})
+        # never summed across currencies; a late acceptance (M6) is pipeline, though not a converted meeting
+        self.assertEqual(set(s["metrics"]["pipeline_per_sdr_in_period"]["value"]), {"USD", "EUR"})
+        self.assertEqual(h["pipeline_accepted_late"], {"EUR": 9000})
 
     def test_currencies_stay_apart(self):
         rows = [["M1", "", "Ann", "Cat", "2026-06-01 10:00", "Held", "2026-06-01 12:00", "", "", "20000", "USD", "SDR"],
                 ["M2", "", "Ann", "Cat", "2026-06-02 10:00", "Held", "2026-06-02 12:00", "", "", "€9,000", "", "SDR"]]
         s, f, out = self.meet(rows)
-        self.assertEqual(set(s["metrics"]["pipeline_per_sdr"]), {"USD", "EUR"})
+        self.assertEqual(set(s["metrics"]["pipeline_per_sdr_in_period"]["value"]), {"USD", "EUR"})
 
     def test_average_value_divides_by_that_currencys_meetings(self):
         ok = lambda i, amt, ccy: [f"M{i}", "", "Ann", "Cat", f"2026-06-0{i} 10:00", "Held", f"2026-06-0{i} 12:00", "",  # noqa: E731
@@ -613,7 +616,7 @@ class Meetings(Tmp):
         self.assertEqual((d["converted"], d["converted_by_currency"], d["converted_without_amount"]),
                          (4, {"USD": 2, "CAD": 1}, 1))
         with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
-            self.assertIn("1 x CAD 8,000; 2 x USD 20,000; 1 converted with no amount", fh.read())
+            self.assertIn("1 x CAD 8,000; 2 x USD 20,000; 1 accepted with no amount", fh.read())
 
     def test_one_currency_with_every_amount_is_the_plain_average(self):
         ok = [[f"M{i}", "", "Ann", "Cat", f"2026-06-0{i} 10:00", "Held", f"2026-06-0{i} 12:00", "", "", str(v), "USD", "SDR"]
@@ -775,6 +778,114 @@ class NegatedWords(Tmp):
         self.assertEqual([ll.exit_of(x, cfg) for x in ("Converted", "Not converted", "No opportunity", "Not qualified", "Never qualified",
                                                        "SQL", "Converted to opportunity", "Not now", "Nurture - no budget")],
                          ["sql", None, None, "disqualified", "disqualified", "sql", "sql", "nurture", "nurture"])
+
+
+class WikiAlignment(Tmp):
+    """Each metric computes what its wiki page defines (metric audit, 2026-12-18)."""
+    MEET = ["meeting_id", "lead_id", "sdr", "ae", "held_at", "outcome", "accepted_at", "rejected_at", "reject_reason",
+            "amount", "currency", "booked_by"]
+
+    def meet(self, rows, as_of="2026-07-01", config=None):
+        path = write(self.d, "m.csv", [self.MEET] + rows)
+        return self.go([ok_lead(1)], ["--meetings", path], as_of=as_of, config=config)
+
+    # pipeline-per-sdr: "value of SDR-sourced opportunities accepted by an AE in the period"
+    def test_a_late_acceptance_is_pipeline_and_is_reported_apart(self):
+        rows = [["M1", "", "Ann", "Cat", "2026-06-01 10:00", "Held", "2026-06-01 12:00", "", "", "20000", "USD", "SDR"],
+                ["M2", "", "Ben", "Cat", "2026-06-05 10:00", "Held", "2026-06-09 10:00", "", "", "9000", "USD", "SDR"],
+                # decoys: a rejection and a meeting with no decision carry amounts and stay out of pipeline
+                ["M3", "", "Ann", "Cat", "2026-06-02 10:00", "Held", "", "2026-06-02 12:00", "Too small", "5000", "USD", "SDR"],
+                ["M4", "", "Ben", "Cat", "2026-06-03 10:00", "Held", "", "", "", "7000", "USD", "SDR"]]
+        s, f, out = self.meet(rows)
+        h = s["handoffs"]
+        self.assertEqual(h["accepted_late"], ["M2"])
+        self.assertEqual(s["metrics"]["sdr_meeting_conversion_rate"]["text"], "25% (1/4, small sample)")   # SLA kept
+        p = s["metrics"]["pipeline_per_sdr_in_period"]
+        self.assertEqual(p["value"], {"USD": 14500})        # (20,000 + 9,000) / 2 SDRs; the late one counts
+        self.assertEqual(h["pipeline_accepted_late"], {"USD": 9000})
+        self.assertEqual(h["decomposition"]["accepted"], 2)
+        self.assertEqual(h["decomposition"]["accepted_late"], 1)
+        with open(os.path.join(out, "sdr_handoffs.csv"), newline="") as fh:
+            per = {r["sdr"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(per["Ben"]["pipeline"], "USD 9,000")
+        self.assertEqual(per["Ben"]["pipeline_accepted_late"], "USD 9,000")
+
+    def test_a_short_file_is_not_annualised(self):
+        rows = [["M1", "", "Ann", "Cat", "2026-06-01 10:00", "Held", "2026-06-01 12:00", "", "", "20000", "USD", "SDR"],
+                ["M2", "", "Ann", "Cat", "2026-06-10 10:00", "Held", "2026-06-10 12:00", "", "", "10000", "USD", "SDR"]]
+        s, f, out = self.meet(rows)
+        self.assertIsNone(s["metrics"]["pipeline_per_sdr"])
+        p = s["metrics"]["pipeline_per_sdr_in_period"]
+        self.assertEqual((p["value"], p["days"], p["annualised"]), ({"USD": 30000}, 10, False))
+        self.assertEqual((p["from"], p["to"], p["min_days_to_annualise"]), ("2026-06-01", "2026-06-10", 90))
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            self.assertIn("over the 10 days covered (2026-06-01..2026-06-10), not annualised", fh.read())
+
+    def test_a_quarter_or_more_is_annualised(self):
+        rows = [["M1", "", "Ann", "Cat", "2026-03-02 10:00", "Held", "2026-03-02 12:00", "", "", "20000", "USD", "SDR"],
+                ["M2", "", "Ann", "Cat", "2026-06-01 10:00", "Held", "2026-06-01 12:00", "", "", "10000", "USD", "SDR"]]
+        s, f, out = self.meet(rows)
+        p = s["metrics"]["pipeline_per_sdr_in_period"]
+        self.assertEqual((p["days"], p["annualised"]), (92, True))
+        self.assertEqual(s["metrics"]["pipeline_per_sdr"], {"USD": round(30000 * 365 / 92)})
+        # the minimum is a setting
+        s, f, out = self.meet(rows, config={"pipeline_annualise_min_days": 120})
+        self.assertIsNone(s["metrics"]["pipeline_per_sdr"])
+
+    # lead-distribution-balance: "for the same team and lead tier"
+    def balance_run(self, split):
+        days = [d for d in (dt.date(2026, 6, 1) + dt.timedelta(days=i) for i in range(30)) if d.weekday() < 5][:10]
+        leads, n = [], 0
+        for d in days:
+            for who, hand in split:
+                n += 1
+                leads.append(ok_lead(n, owner=who, hand_raise=hand, mql_at=f"{d} 10:00", assigned_at=f"{d} 10:01",
+                                     first_touch_at=f"{d} 10:20", accepted_at=f"{d} 12:00", sql_at=f"{d} 15:00",
+                                     disposition_at=f"{d} 15:00"))
+        owners = OWNERS[:3]
+        args = ["--leads", write(self.d, "l.csv", lead_rows(*leads)), "--owners", write(self.d, "o.csv", owners)]
+        out = os.path.join(self.d, "b")
+        code, _ = run(*args, "--as-of", "2026-07-15", "--out", out)
+        self.assertEqual(code, 0)
+        with open(os.path.join(out, "rep_balance.csv"), newline="") as fh:
+            b = {r["rep"]: r for r in csv.DictReader(fh)}
+        with open(os.path.join(out, "findings.csv"), newline="") as fh:
+            f = list(csv.DictReader(fh))
+        with open(os.path.join(out, "lead_lifecycle_summary.json"), encoding="utf-8") as fh:
+            s = json.load(fh)
+        return b, f, s
+
+    def test_an_even_count_with_one_rep_on_every_hand_raiser_is_flagged(self):
+        b, f, s = self.balance_run([("Ann", "yes"), ("Ben", "no")])
+        self.assertEqual((b["Ann"]["verdict"], b["Ben"]["verdict"]), ("in band", "in band"))   # pooled: even
+        self.assertEqual((b["Ann"]["hand_raiser_ratio"], b["Ann"]["hand_raiser_verdict"]), ("2.0", "over"))
+        self.assertEqual((b["Ann"]["mql_ratio"], b["Ann"]["mql_verdict"]), ("0.0", "under"))
+        self.assertEqual((b["Ben"]["hand_raiser_verdict"], b["Ben"]["mql_verdict"]), ("under", "over"))
+        tier = sorted(x["subject"] for x in f if x["check"] == "uneven_distribution_by_tier")
+        self.assertEqual(tier, ["Pod / Ann / 2026-06 / Hand-raiser", "Pod / Ann / 2026-06 / MQL",
+                                "Pod / Ben / 2026-06 / Hand-raiser", "Pod / Ben / 2026-06 / MQL"])
+        self.assertFalse([x for x in f if x["check"] == "uneven_distribution"])
+        rng = {r["tier"]: r for r in s["balance"]["by_tier"]}
+        self.assertEqual((rng["Hand-raiser"]["lowest_ratio"], rng["Hand-raiser"]["highest_ratio"]), (0.0, 2.0))
+        self.assertEqual((rng["Hand-raiser"]["lowest_rep"], rng["Hand-raiser"]["highest_rep"]), ("Ben", "Ann"))
+
+    def test_an_even_split_within_each_tier_is_not_flagged(self):
+        b, f, s = self.balance_run([("Ann", "yes"), ("Ben", "yes"), ("Ann", "no"), ("Ben", "no")])
+        self.assertEqual((b["Ann"]["hand_raiser_verdict"], b["Ann"]["mql_verdict"]), ("in band", "in band"))
+        self.assertFalse([x for x in f if x["check"].startswith("uneven_distribution")])
+
+    # lead-disposition-coverage: "SALs with an exit status or SQL by day N"
+    def test_an_exit_without_a_reason_is_an_outcome_and_the_stricter_share_is_labelled(self):
+        leads = [ok_lead(1),
+                 ok_lead(2, sql_at="", disposition="Disqualified", disposition_at="2026-06-05 10:00"),   # no reason
+                 ok_lead(3, sql_at="", disposition="", disposition_at="")]                             # no outcome
+        s, f, out = self.go(leads)
+        self.assertEqual(s["metrics"]["lead_disposition_coverage"]["text"], "67% (2/3, small sample)")
+        self.assertEqual(s["metrics"]["lead_disposition_coverage_with_reason"]["text"], "33% (1/3, small sample)")
+        self.assertEqual(s["dispositions"]["exit_without_reason"], ["L2"])
+        self.assertEqual(s["dispositions"]["without_outcome"], ["L3"])
+        self.assertIn("with a reason", s["definitions"]["lead_disposition_coverage_with_reason"])
+        self.assertNotIn("with a reason", s["definitions"]["lead_disposition_coverage"])
 
 
 class RatioAtTheLimit(unittest.TestCase):

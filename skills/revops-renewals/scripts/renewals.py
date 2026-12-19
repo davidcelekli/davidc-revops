@@ -69,6 +69,9 @@ DEFAULTS = {
                       "workshop", "training", "zoom", "google meet", "teams", "webex", "event", "video", "1:1",
                       "one on one", "sync", "site visit"],   # [pack default] activity types that are a conversation, not an email
     "segment_rank_min_accounts": 10,    # [pack default] a segment with fewer accounts is ranked against the whole company
+    "renewal_opp_lead_days": 120,       # [operator via the wiki: renewal work starts 120 days out; pack default as the
+                                        # lead-time threshold, no benchmark exists] under this is "Created late"
+    "renewal_opp_horizon_days": 180,    # [wiki: renewals due in the next two quarters] which renewals are checked
     "small_sample": 30,                 # [pack default] rates under this n are marked "small sample"
 }
 STANDARD_NAMES = ("T-30", "T-60", "T-90", "Later", "Past renewal", "Missed window", "Deadline close", "At risk if business days", "Over cap",
@@ -106,7 +109,8 @@ def check_config(cfg):
         return "buckets must be a rising list of whole days, such as [30, 60, 90]"
     for k in ("trap_window_days", "notice_soon_days", "notice_horizon_days", "successor_gap_days",
               "champion_inactive_days", "backtest_lead_days", "backtest_min_churns", "backtest_min_tenure_months",
-              "burn_window_months", "burn_runout_margin_days", "small_sample"):
+              "burn_window_months", "burn_runout_margin_days", "small_sample", "renewal_opp_lead_days",
+              "renewal_opp_horizon_days"):
         if not isinstance(cfg[k], int) or cfg[k] < 0:
             return f"{k} must be a whole number of 0 or more"
     w = cfg["health_weights"]
@@ -175,6 +179,8 @@ ALIASES = {
         "commitment": ["commitment", "committed_amount", "usage_commitment", "commit_amount", "prepaid_credits",
                        "credit_commitment", "minimum_commitment"],
         "pricing_model": ["pricing_model", "pricing", "billing_model", "price_model"],
+        "commitment_period": ["commitment_period", "commit_period", "minimum_reset", "commitment_reset", "reset",
+                              "grant_period", "credit_grant_period"],
         "renewal_price": ["renewal_quote", "renewal_price", "planned_renewal_price", "renewal_plan", "planned_arr",
                           "renewal_amount"],
         "currency": ["currency", "currency_code"],
@@ -235,6 +241,8 @@ ALIASES = {
         "churn_outcome": ["churn_outcome", "renewal_outcome", "outcome"],
         "churn_flag": ["avoidable", "avoidable_or_unavoidable", "churn_flag", "churn_type"],
         "churn_explanation": ["churn_explanation", "explanation", "churn_detail", "loss_detail", "churn_notes"],
+        "first_activity_date": ["first_activity_date", "first_activity", "first_activity_at", "first_touch_date",
+                                "first_worked_date", "first_renewal_activity", "first_renewal_activity_date"],
     },
     "adoption": {
         "account": ["account", "account_name", "customer", "account_id"],
@@ -774,6 +782,7 @@ def load_contracts(path, labels=None):
         c["renews"] = r.get("renews_contract", "")
         c["product"] = r.get("product", "")
         c["pricing_model"] = r.get("pricing_model", "")
+        c["commitment_period"] = r.get("commitment_period", "")
         c["_raw"] = r["_raw"]
         out.append(c)
     return out, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched,
@@ -1492,7 +1501,42 @@ def load_usage(path):
 
 
 USAGE_COLS = ["contract_id", "account", "owner", "renewal_date", "currency", "pricing", "commitment", "consumed",
-              "consumed_pct", "term_elapsed_pct", "burn_ratio", "daily_rate", "projected_run_out", "flag", "what"]
+              "consumed_pct", "term_elapsed_pct", "burn_ratio", "daily_rate", "projected_run_out", "flag", "what",
+              "commitment_period", "period_start", "period_end"]
+NO_PERIOD = "term (whole term: no commitment period given)"
+
+
+def period_kind(text):
+    """term, annual or monthly from a commitment-period cell ("" when blank, None when unreadable); the same words
+    revops-billing-collections reads."""
+    k = norm_key(text)
+    if k in ("term", "contract", "whole term", "full term", "total", ""):
+        return "term" if k else ""
+    if k in ("annual", "annually", "yearly", "year", "per year", "12 months"):
+        return "annual"
+    if k in ("monthly", "month", "per month"):
+        return "monthly"
+    return None
+
+
+def grant_period(c, start, ren, m):
+    """(label, first day, day after the last, problem) of the commitment period holding month m: the contract year
+    when the commitment is granted a year at a time (wiki commitment-burn-rate: measure against the current year's
+    grant), else the whole term from start to renewal date. A monthly minimum or an unreadable period is not
+    assessed, as in revops-billing-collections."""
+    raw = c.get("commitment_period", "") or ""
+    kind = period_kind(raw)
+    if kind is None:
+        return "", None, None, (f"not assessed: commitment period '{raw.strip()}' is not term, annual or monthly")
+    if kind == "monthly":
+        return "monthly", None, None, ("not assessed: a monthly minimum resets each month, so there is no grant to "
+                                       "burn over a year or a term")
+    if kind == "annual":
+        k = 0
+        while add_months(start, 12 * (k + 1)) <= m:
+            k += 1
+        return "annual", add_months(start, 12 * k), min(add_months(start, 12 * (k + 1)), ren), None
+    return ("term" if kind else NO_PERIOD), start, ren, None
 
 
 def usage_burn(rows, usage, as_of, cfg):
@@ -1520,7 +1564,7 @@ def usage_burn(rows, usage, as_of, cfg):
                "renewal_date": r["renewal_date"], "currency": r["currency"] or "", "pricing": "",
                "commitment": show(com) if com is not None else "", "consumed": "", "consumed_pct": "",
                "term_elapsed_pct": "", "burn_ratio": "", "daily_rate": "", "projected_run_out": "", "flag": "",
-               "what": ""}
+               "what": "", "commitment_period": "", "period_start": "", "period_end": ""}
         through = max(months) if months else None
         if through is not None and through >= dt.date(as_of.year, as_of.month, 1):
             through = add_months(dt.date(as_of.year, as_of.month, 1), -1)   # whole months only
@@ -1558,7 +1602,22 @@ def usage_burn(rows, usage, as_of, cfg):
             row["flag"] = "not assessed: no " + ("start date" if not usable(start) else "renewal date") + \
                 " to place the term"
         else:
-            st = start["value"]
+            label, st, ren, problem = grant_period(c, start["value"], ren, through)
+            row["commitment_period"] = label
+            if problem:
+                row["flag"] = problem
+                out.append(row)
+                continue
+            yearly = label == "annual"
+            first = min(m for (_k, m) in usage)
+            lost = [x for x in month_range(dt.date(st.year, st.month, 1), through) if x < first]
+            if yearly and lost:   # as revops-billing-collections: a grant year the file doesn't cover can't be burned
+                row["flag"] = ("not assessed: the usage file does not cover " +
+                               ", ".join(month_label(x) for x in lost[:3]) + (" ..." if len(lost) > 3 else "") +
+                               " of the grant year")
+                out.append(row)
+                continue
+            row.update({"period_start": st.isoformat(), "period_end": (ren - dt.timedelta(days=1)).isoformat()})
             end_through = min(add_months(through, 1) - dt.timedelta(days=1), as_of)
             used = sum(v for m, v in months.items() if dt.date(st.year, st.month, 1) <= m <= through)
             term_days, elapsed = (ren - st).days, (end_through - st).days + 1
@@ -1573,8 +1632,9 @@ def usage_burn(rows, usage, as_of, cfg):
                 run_out = None
                 if used >= com["value"]:
                     row["flag"] = "Commitment used up"
-                    row["what"] = (f"{round(100 * share_used)}% of the commitment used with "
-                                   f"{round(100 * (1 - share_time))}% of the term left: overage now; open the early "
+                    grant = "year's grant" if yearly else "commitment"
+                    row["what"] = (f"{round(100 * share_used)}% of the {grant} used with {round(100 * (1 - share_time))}% of the "
+                                   f"{'grant year' if yearly else 'term'} left: overage now; open the early "
                                    "renewal with a bigger commitment")
                 else:
                     if rate_d:
@@ -1585,7 +1645,7 @@ def usage_burn(rows, usage, as_of, cfg):
                         row["flag"] = "Early renewal"
                         row["what"] = (f"burn ratio {ratio}" + (f"; at the last {win} months' pace the commitment "
                                        f"runs out {run_out.isoformat()}, {(ren - run_out).days} days before the "
-                                       "renewal" if run_out is not None and (ren - run_out).days > margin else "") +
+                                       + ("grant year ends" if yearly else "renewal") if run_out is not None and (ren - run_out).days > margin else "") +
                                        ": open an early renewal with a bigger commitment before it runs out")
                     elif ratio <= cfg["burn_slow"]:
                         row["flag"] = "Slow burn"
@@ -1906,6 +1966,8 @@ def rate_text(r):
 
 # ---------------------------------------------------------------- retention
 
+WIKI_URL = "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/"
+
 def load_movements(path):
     rows, cols, unmatched = read_table(path, "movements")
     name = os.path.basename(path)
@@ -2107,13 +2169,20 @@ def balances(moves):
     return months, table, names, notes
 
 
+# what each retention row's rates cover; "trailing 12 months" is the wiki's window for NRR and GRR (and the one
+# a board-pack claim check accepts), the others are not comparable with annual benchmarks
+WINDOWS = {"month": "month", "quarter": "quarter", "cohort": "since cohort start",
+           "trailing_12m": "trailing 12 months"}
+
+
 def period_row(grain, label, cohort, keys, table, ms, small, since=""):
     st = sum(table[k][ms[0]][0] or 0.0 for k in keys)
     unknown = [k for k in keys if any(table[k][m][0] is None for m in ms)]
     sums = {x: sum(table[k][m][1][x] for k in keys for m in ms) for x in ("new", "expansion", "contraction", "churn")}
     end = sum(table[k][ms[-1]][2] or 0.0 for k in keys)
     row = {"grain": grain, "period": label, "cohort": cohort, "quarters_since": since, "start": round(st, 2),
-           **{x: round(v, 2) for x, v in sums.items()}, "end": round(end, 2)}
+           **{x: round(v, 2) for x, v in sums.items()}, "end": round(end, 2), "window": WINDOWS[grain],
+           "window_start": ms[0].isoformat(), "window_end": (add_months(ms[-1], 1) - dt.timedelta(days=1)).isoformat()}
     logos = [k for k in keys if (table[k][ms[0]][0] or 0) > 0.005]
     lost = [k for k in logos if (table[k][ms[-1]][2] or 0) <= 0.005]
     # GRR and NRR follow only the accounts holding ARR at the start; new ARR from one of them counts as expansion
@@ -2167,6 +2236,12 @@ def retention(moves, cfg):
             rows.append(period_row("quarter", q, "", keys, table, ms, small))
         else:
             notes.append(f"{q} is only partly in the file ({len(ms)} of 3 months), so it has no quarter row, and no cohort row ends in it")
+    # trailing 12 months (the wiki's NRR and GRR window): at each whole quarter's end with 12 months of movements
+    # behind it, the accounts holding ARR 12 months earlier, followed to that quarter's end
+    for q, ms in quarters.items():
+        if len(ms) == 3 and months.index(ms[-1]) >= 11:
+            rows.append(period_row("trailing_12m", q, "", keys, table, months[months.index(ms[-1]) - 11:
+                                                                            months.index(ms[-1]) + 1], small))
     # start cohorts: the quarter of an account's first new ARR; accounts holding ARR in the first month are
     # "before <first month>"; accounts whose opening is unknown are "start not found"
     first = months[0]
@@ -2187,7 +2262,8 @@ def retention(moves, cfg):
     for c in sorted(cohorts, key=lambda c: (c == "start not found", not c.startswith("before"), c)):
         ks = cohorts[c]
         if c == "start not found":
-            rows.append({"grain": "cohort", "period": "", "cohort": c, "quarters_since": "", "start": "", "new": "",
+            rows.append({"grain": "cohort", "period": "", "cohort": c, "quarters_since": "", "window": WINDOWS["cohort"],
+                         "window_start": "", "window_end": "", "start": "", "new": "",
                          "expansion": "", "contraction": "", "churn": "", "end": "", "nrr_pct": "", "grr_pct": "",
                          "logos_start": len(ks), "logos_churned": "", "logo_churn_pct": "", "logo_churn_low": "",
                          "logo_churn_high": "", "revenue_churn_pct": "",
@@ -2211,10 +2287,44 @@ def retention(moves, cfg):
             "accounts": {names[k] for k in keys}}
 
 
+RETENTION_DEF = ("NRR = recurring revenue at the end of the 12 months from the accounts paying at the start (expansion, "
+                 "contraction and churn counted) / their recurring revenue at the start; GRR = the same with expansion "
+                 "left out and each account's losses capped at its starting amount. Accounts that joined inside the "
+                 "window are left out. Cohort method and trailing 12-month window of the RevOps wiki's net and gross "
+                 "revenue retention pages; quarterly figures cover one quarter and are not comparable with annual "
+                 "benchmarks.")
+RETENTION_WIKI = {"nrr": WIKI_URL + "metrics/net-revenue-retention.md",
+                  "grr": WIKI_URL + "metrics/gross-revenue-retention.md"}
+
+
+def retention_headline(ret):
+    """The trailing 12-month NRR and GRR (the wiki's window) as of the latest quarter end that has one. Never the
+    quarterly figure: with no 12-month window the headline is not assessed."""
+    t12 = [r for r in ret["rows"] if r["grain"] == "trailing_12m"]
+    ok = [r for r in t12 if r["status"].startswith("ok")]
+    h = {"metric": "NRR and GRR", "window": WINDOWS["trailing_12m"], "period": None, "window_start": None,
+         "window_end": None, "nrr_pct": None, "grr_pct": None, "start": None, "logos_start": None, "status": "",
+         "definition": RETENTION_DEF, "sources": RETENTION_WIKI}
+    if ok:
+        r = ok[-1]
+        h.update({k: r[k] for k in ("period", "window_start", "window_end", "nrr_pct", "grr_pct", "start",
+                                    "logos_start", "status")})
+    elif t12:
+        h["status"] = t12[-1]["status"] + f" (12 months to the end of {t12[-1]['period']})"
+    elif ret["rows"]:
+        n = len(ret.get("months") or [])
+        h["status"] = (f"not assessed: the movements cover {n} month{'s' if n != 1 else ''}; a 12-month figure needs "
+                       "12 months of movements ending with a whole quarter")
+    else:
+        h["status"] = "not assessed: no retention figures"
+    return h
+
+
 RETENTION_COLS = ["grain", "period", "cohort", "quarters_since", "start", "new", "expansion", "contraction", "churn",
                   "end", "nrr_pct", "grr_pct", "logos_start", "logos_churned", "logo_churn_pct", "logo_churn_low",
                   "logo_churn_high", "revenue_churn_pct", "status", "bridge_nrr_pct", "bridge_grr_pct",
-                  "cohort_expansion", "cohort_contraction", "cohort_churn", "currency"]
+                  "cohort_expansion", "cohort_contraction", "cohort_churn", "currency", "window", "window_start",
+                  "window_end"]
 
 
 # ---------------------------------------------------------------- back-test
@@ -2405,7 +2515,7 @@ def backtest_text(bt):
 # fixed lead. With no profile and only the six built-in signals it scores exactly as the health score above; a stated
 # profile or a long-format signals file makes it a fitted matrix, and the at-risk list then uses it.
 
-WIKI = "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/"
+WIKI = WIKI_URL
 PROFILE_DIMS = {"pricing": ("seat", "usage", "hybrid", "services-heavy", "marketplace"),
                 "motion": ("plg", "sales-led", "hybrid"),
                 "segment": ("smb", "mid-market", "enterprise"),
@@ -2687,7 +2797,8 @@ def is_long_file(path):
 
 def burn_history(rows, usage):
     """{account key: [(month end, burn ratio)]} for every contract with a commitment, a start and a renewal date:
-    (consumed so far / committed) / (days elapsed / days in term), month by month. The current burn and the back-test
+    (consumed so far / committed) / (days elapsed / days in the commitment period), month by month; the period is the
+    contract year for a yearly grant, else the whole term (as usage_burn). The current burn and the back-test
     read the same series."""
     out = defaultdict(list)
     if not usage:
@@ -2705,18 +2816,22 @@ def burn_history(rows, usage):
             if per_acct[norm_key(r["account"])] > 1:
                 continue     # usage by account for two commitments would count twice
             months = {m: v for (k, m), v in usage.items() if k == ("account", norm_key(r["account"]))}
-        term = (ren - st).days
         com = f["commitment"]["value"]
-        if term <= 0 or not com:
+        if (ren - st).days <= 0 or not com or grant_period(r["_c"], st, ren, st)[3]:
             continue
-        used = 0.0
+        used, held = 0.0, None
         for m in sorted(months):
             if m < dt.date(st.year, st.month, 1) or m >= ren:
                 continue
+            _, ps, pe, _ = grant_period(r["_c"], st, ren, m)   # a yearly grant starts again each contract year
+            if ps != held:
+                used, held = 0.0, ps
+            if m < dt.date(ps.year, ps.month, 1):
+                continue
             used += months[m]
             end = add_months(m, 1) - dt.timedelta(days=1)
-            elapsed = (end - st).days + 1
-            if elapsed > 0:
+            elapsed, term = (end - ps).days + 1, (pe - ps).days
+            if elapsed > 0 and term > 0:
                 out[norm_key(r["account"])].append((end, round((used / com) / (elapsed / term), 3)))
     return out
 
@@ -3676,11 +3791,7 @@ def matrix_report(doc):
 
 # ---------------------------------------------------------------- renewal opportunities and expansion ownership
 
-OPP_DEFAULTS = {"renewal_opp_lead_days": 120,    # [operator via the wiki: renewal work starts 120 days out; pack
-                                                 # default as the lead-time threshold, no benchmark exists]
-                "renewal_opp_horizon_days": 180,  # [wiki: every renewal due in the next two quarters has an open
-                                                  # renewal opportunity]
-                "created_at_close_days": 1,       # [operator via the wiki: renewal created within a day of close]
+OPP_DEFAULTS = {"created_at_close_days": 1,       # [operator via the wiki: renewal created within a day of close]
                 "close_lookback_months": 12}      # [wiki how-to-check: deals won in the last four quarters]
 RENEWAL_TYPES = ("renewal",)
 NEW_TYPES = ("new", "new business", "new logo", "net new")
@@ -3723,10 +3834,11 @@ def load_opportunities(path):
     for need in ("account", "type"):
         if rows and need not in cols:
             raise InputError(f"{name}: no {need} column (looked for: {', '.join(ALIASES['opportunities'][need])})")
-    dates = [r.get(f, "") for r in rows for f in ("created_date", "close_date")]
+    dates = [r.get(f, "") for r in rows for f in ("created_date", "close_date", "first_activity_date")]
     df = day_first_for(dates)
     for r in rows:
         r["_created"] = to_date(r.get("created_date", ""), df)
+        r["_first_activity"] = to_date(r.get("first_activity_date", ""), df)
         r["_close"] = to_date(r.get("close_date", ""), df)
         r["_kind"] = opp_kind(r.get("type", ""))
         r["_outcome"] = renewal_outcome(r.get("stage", ""))
@@ -3735,10 +3847,12 @@ def load_opportunities(path):
                   **date_note(dates)}
 
 
-def opportunity_checks(rows, opps, as_of, profile):
+def opportunity_checks(rows, opps, as_of, profile, cfg=None):
     """Renewal opportunity lead time and creation at close (renewal-not-created-at-close, renewals-worked-late), and
     expansion ownership (unclear-expansion-ownership)."""
-    c = OPP_DEFAULTS
+    cfg = cfg or DEFAULTS
+    c = dict(OPP_DEFAULTS, renewal_opp_lead_days=cfg["renewal_opp_lead_days"],
+             renewal_opp_horizon_days=cfg["renewal_opp_horizon_days"])
     ren_opps = [o for o in opps if o["_kind"] == "renewal"]
     starts = {r["contract_id"]: r["_c"]["fields"].get("start_date") for r in rows}
 
@@ -3761,7 +3875,8 @@ def opportunity_checks(rows, opps, as_of, profile):
             [o for o in ren_opps if not o.get("contract_id") and norm_key(o["account"]) == norm_key(r["account"])]
         row = {"contract_id": r["contract_id"], "account": r["account"], "renewal_date": r["renewal_date"],
                "days_to_renewal": r["days_to_renewal"], "opportunity_id": "", "created_date": "", "lead_days": "",
-               "flag": "", "what": ""}
+               "flag": "", "what": "", "first_activity_date": "", "worked_lead_days": "", "owner": r.get("owner", ""),
+               "segment": ""}
         if not match and ren_opps and not joined:
             row["flag"] = "not assessed: no renewal opportunity names a contract or account in the contracts file"
         elif not match:
@@ -3771,7 +3886,11 @@ def opportunity_checks(rows, opps, as_of, profile):
         else:
             o = min(match, key=lambda o: o["_created"] or dt.date.max)
             row.update({"opportunity_id": o.get("opportunity_id", ""),
-                        "created_date": o["_created"].isoformat() if o["_created"] else ""})
+                        "created_date": o["_created"].isoformat() if o["_created"] else "",
+                        "segment": o.get("segment", "")})
+            first_act = o.get("_first_activity")
+            if first_act is not None:
+                row.update({"first_activity_date": first_act.isoformat(), "worked_lead_days": (ren - first_act).days})
             if o["_created"] is None:
                 row["flag"] = "not assessed: no created date"
             else:
@@ -3831,18 +3950,63 @@ def opportunity_checks(rows, opps, as_of, profile):
                     f"{n} {r}" for r, n in cnt.most_common()) + ": decide one lane and write it down")
         if base["flag"]:
             out_exp.append(base)
+    worked_col = any("first_activity_date" in o for o in opps)
     return {"renewals": renew_rows, "at_close": at_close, "expansion": out_exp, "expansion_count": len(exp),
-            "rule": rule, "matched": rate(joined, len(ren_opps), 30)}
+            "rule": rule, "matched": rate(joined, len(ren_opps), 30), "lead_days": c["renewal_opp_lead_days"],
+            "horizon_days": c["renewal_opp_horizon_days"],
+            "lead_time": lead_time_summary(renew_rows, c["renewal_opp_lead_days"], worked_col,
+                                           cfg["small_sample"])}
+
+
+LEAD_DEF = ("lead time = renewal (term end) date - renewal opportunity created date; worked lead time = renewal date "
+            "- first activity on the renewal opportunity, since opportunities created automatically at signing make "
+            "creation lead time look long while nothing happens (wiki renewal-opportunity-lead-time). Median and "
+            "share under the threshold are over renewals due within the horizon that have an opportunity with a "
+            "date; renewals with no opportunity are counted apart.")
+
+
+def _median(xs):
+    if not xs:
+        return None
+    v = statistics.median(xs)
+    return int(v) if float(v).is_integer() else round(v, 1)
+
+
+def _lead_stats(days, threshold, small):
+    return {"n": len(days), "median_days": _median(days), "under_threshold": rate(sum(d < threshold for d in days),
+                                                                                  len(days), small)}
+
+
+def lead_time_summary(renew_rows, threshold, worked_col, small):
+    """Median lead time and the share of renewals under the threshold, overall, by owner and by segment, and the
+    same for the worked lead time where the opportunities carry a first activity date."""
+    have = [r for r in renew_rows if r["lead_days"] != ""]
+    out = {"threshold_days": threshold, **_lead_stats([r["lead_days"] for r in have], threshold, small),
+           "no_opportunity": sum(r["flag"] == "No renewal opportunity" for r in renew_rows), "definition": LEAD_DEF}
+    for key, field in (("by_owner", "owner"), ("by_segment", "segment")):
+        groups = defaultdict(list)
+        for r in have:
+            groups[r[field] or "(none)"].append(r["lead_days"])
+        out[key] = {g: _lead_stats(v, threshold, small) for g, v in sorted(groups.items())}
+    worked = [r["worked_lead_days"] for r in have if r["worked_lead_days"] != ""]
+    if worked:
+        out["worked"] = {"status": "assessed", **_lead_stats(worked, threshold, small)}
+    else:
+        out["worked"] = {"status": "not assessed: " + ("no renewal opportunity has a first activity date" if worked_col
+                                                       else "the opportunities have no first activity date column"),
+                         "n": 0, "median_days": None, "under_threshold": None}
+    return out
 
 
 RENEWAL_OPP_COLS = ["contract_id", "account", "renewal_date", "days_to_renewal", "opportunity_id", "created_date",
-                    "lead_days", "flag", "what"]
+                    "lead_days", "flag", "what", "first_activity_date", "worked_lead_days", "owner", "segment"]
 EXPANSION_COLS = ["opportunity_id", "account", "segment", "owner", "owner_role", "flag", "what"]
 
 
 def opportunity_summary(oc):
-    return {"renewal_lead_days": OPP_DEFAULTS["renewal_opp_lead_days"],
-            "renewal_horizon_days": OPP_DEFAULTS["renewal_opp_horizon_days"],
+    return {"renewal_lead_days": oc["lead_days"],
+            "renewal_horizon_days": oc["horizon_days"],
+            "renewal_lead_time": oc["lead_time"],
             "renewal_opportunities_matched": oc["matched"],
             "renewal_missing": ids([r for r in oc["renewals"] if r["flag"] == "No renewal opportunity"]),
             "renewal_late": ids([r for r in oc["renewals"] if r["flag"] == "Created late"]),
@@ -3862,6 +4026,21 @@ def opportunity_md(oc):
          f"Renewals due in the next {s['renewal_horizon_days']} days need a renewal opportunity created at least "
          f"{s['renewal_lead_days']} days before the renewal date [pack default from the operator's T-120; no "
          "benchmark exists]; self-serve and pay-as-you-go contracts renew in billing and are not checked.", ""]
+    lt = s["renewal_lead_time"]
+    if lt["n"]:
+        w = lt["worked"]
+        L += [f"Median lead time {lt['median_days']} days (renewal date - opportunity created, n={lt['n']}); under "
+              f"{s['renewal_lead_days']} days: " + rate_text(lt["under_threshold"]) +
+              (f"; {plural(lt['no_opportunity'], 'renewal')} with no opportunity counted apart" if lt["no_opportunity"]
+               else "") + ". Worked lead time (renewal date - first activity on the opportunity): " +
+              (f"median {w['median_days']} days, n={w['n']}; under {s['renewal_lead_days']} days: "
+               + rate_text(w["under_threshold"]) if w["n"] else w["status"]) + ".", ""]
+        for key, head in (("by_owner", "Owner"), ("by_segment", "Segment")):
+            if len(lt[key]) > 1:
+                L += table([head, "Renewals", "Median lead days", f"Under {s['renewal_lead_days']} days"],
+                           [[o, str(v["n"]), str(v["median_days"]), rate_text(v["under_threshold"])]
+                            for o, v in lt[key].items()])
+                L.append("")
     if s["renewal_opportunities_matched"]["x"] < s["renewal_opportunities_matched"]["n"]:
         L += ["Renewal opportunities that name a contract or account in the contracts file: "
               + rate_text(s["renewal_opportunities_matched"]) + ".", ""]
@@ -4641,7 +4820,7 @@ def run(a):
         opps, info = load_opportunities(a.opportunities)
         inputs["opportunities"] = {k: v for k, v in info.items() if k != "raw"}
         raw.append((info["file"], info["raw"]))
-        oc, opp_cols = opportunity_checks(rows, opps, as_of, profile), set(info["columns"])
+        oc, opp_cols = opportunity_checks(rows, opps, as_of, profile, cfg), set(info["columns"])
     extra_in = {}
     for kind, path, load in (("adoption", getattr(a, "adoption", None), load_adoption),
                              ("activity", getattr(a, "activity", None), load_activity)):
@@ -4675,6 +4854,14 @@ def run(a):
                         **{k: ids([x for x in ub["rows"] if x["flag"] == f]) for k, f in (
                             ("used_up", "Commitment used up"), ("early_renewal", "Early renewal"),
                             ("slow_burn", "Slow burn"), ("on_pace", "On pace"), ("pay_as_you_go", "Pay as you go"))},
+                        "measured_against": {
+                            "annual_grant": ids([x for x in ub["rows"] if x["commitment_period"] == "annual"]),
+                            "whole_term": ids([x for x in ub["rows"] if x["commitment_period"] == "term"]),
+                            "whole_term_no_period_given": ids([x for x in ub["rows"]
+                                                               if x["commitment_period"] == NO_PERIOD])},
+                        "rule": ("(consumed / committed) / (days elapsed / days in the commitment period): the current "
+                                 "contract year's grant when the commitment period is annual, else the whole term "
+                                 "from start to renewal date; a monthly minimum is not assessed"),
                         "burn_fast": cfg["burn_fast"], "burn_slow": cfg["burn_slow"],
                         "window_months": cfg["burn_window_months"]}
     if matrix is not None:
@@ -4760,6 +4947,7 @@ def build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, f
     buckets = Counter(r["bucket"] for r in rows if r["bucket"])
     q = [r for r in ret["rows"] if r["grain"] == "quarter" and r["status"].startswith("ok")]
     m = [r for r in ret["rows"] if r["grain"] == "month" and r["status"].startswith("ok")]
+    t12 = [r for r in ret["rows"] if r["grain"] == "trailing_12m" and r["status"].startswith("ok")]
     return {
         "skill": "revops-renewals", "as_of": as_of.isoformat(), "inputs": inputs,
         "contracts": len(rows), "open": sum(is_open(r) for r in rows),
@@ -4793,7 +4981,11 @@ def build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, f
                                          for h in hl.values())),
                    "weights": cfg["health_weights"], "weights_sum": weight_sum(cfg), "backtest": bt,
                    **({"not_scored_new": fresh} if fresh else {})},
-        "retention": {"currency": ret.get("currency"), "latest_month": m[-1] if m else None,
+        "retention": {"headline": retention_headline(ret),
+                      "trailing_12m": t12[-1] if t12 else None,
+                      "quarterly": [{k: r[k] for k in ("period", "window", "nrr_pct", "grr_pct", "status")}
+                                    for r in ret["rows"] if r["grain"] == "quarter"],
+                      "currency": ret.get("currency"), "latest_month": m[-1] if m else None,
                       "latest_quarter": q[-1] if q else None, "notes": ret["notes"],
                       **({"quarters": f"fiscal, year starting in month {cfg['fiscal_year_start_month']}, named by the "
                                       "calendar year it ends in"} if cfg["fiscal_year_start_month"] != 1 else {})},
@@ -4823,13 +5015,16 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     auto = sum(r["auto_renew"] == "yes" for r in missed)
     over = sum(u["flag"] == "Over cap" for u in up["rows"])
     unconfirmed = sum(r["status"].startswith("past renewal") for r in rows)
+    hl12 = retention_headline(ret)
     L += [f"Summary: {plural(sum(is_open(r) for r in rows), 'open contract')}" +
           (f", plus {unconfirmed} past {'its' if unconfirmed == 1 else 'their'} renewal date with no renewal recorded "
            "(confirm status)" if unconfirmed else "") + "; "
           f"{plural(len(missed), 'missed notice window')}" + (f" ({auto} auto-renewing)" if missed else "") +
           f"; {plural(len(due), 'notice')} due in the next {soon} days; "
           f"{plural(len(action), 'account')} needing action and {len(watch)} on the watch list; "
-          f"{plural(over, 'renewal quote')} over its uplift cap.", ""]
+          f"{plural(over, 'renewal quote')} over its uplift cap" + (
+              f"; NRR {pct(hl12['nrr_pct'])} and GRR {pct(hl12['grr_pct'])} over the trailing 12 months to the end of "
+              f"{hl12['period']}" if hl12["nrr_pct"] is not None else "") + ".", ""]
     # 1. missed notice windows
     L += ["## Missed notice windows", ""]
     if missed:
@@ -5048,16 +5243,23 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     # 6b. usage commitments
     if ub and (ub["rows"] or ub["status"].startswith("not assessed: contracts")):
         L += ["## Usage commitments", "",
-              "Burn ratio = (consumed / committed) / (days elapsed / days in term); above 1 the commitment runs out "
-              f"before the term ends. Early renewal: ratio {fmt_value(cfg['burn_fast'])} or more, or a run-out date "
-              f"(at the last {cfg['burn_window_months']} months' pace) before the renewal; Slow burn: "
+              "Burn ratio = (consumed / committed) / (days elapsed / days in the commitment period); above 1 the "
+              "commitment runs out before the period ends. Where a contract grants its commitment a year at a time "
+              "(commitment period annual), the period is the current contract year and the commitment is that year's "
+              "grant, as the commitment-burn-rate definition says for multi-year deals; with no commitment period "
+              "given, the period is the whole term from start to renewal date, and the row says so. A monthly "
+              f"minimum is not assessed here. Early renewal: ratio {fmt_value(cfg['burn_fast'])} or more, or a run-out date "
+              f"(at the last {cfg['burn_window_months']} months' pace) before the period ends; Slow burn: "
               f"{fmt_value(cfg['burn_slow'])} or less [pack default thresholds; formula from the commitment-burn-rate "
               "working definition]. Pay-as-you-go accounts have no commitment to burn.", ""]
         if ub["rows"]:
-            L += table(["Flag", "Account", "Contract", "Renewal", "Commitment", "Used", "Term elapsed", "Burn ratio",
-                        "Runs out", "What"],
+            L += table(["Flag", "Account", "Contract", "Renewal", "Commitment", "Measured over", "Used",
+                        "Period elapsed", "Burn ratio", "Runs out", "What"],
                        [[u["flag"], u["account"], u["contract_id"], u["renewal_date"] or "-",
                          money(u["commitment"], u["currency"]) if isinstance(u["commitment"], (int, float)) else "-",
+                         (f"{u['period_start']} to {u['period_end']} (" + ("yearly grant" if u["commitment_period"] ==
+                          "annual" else "whole term" + (", no period given" if u["commitment_period"] == NO_PERIOD
+                                                        else "")) + ")") if u["period_start"] else "-",
                          f"{u['consumed_pct']}%" if u["consumed_pct"] != "" else "-",
                          f"{u['term_elapsed_pct']}%" if u["term_elapsed_pct"] != "" else "-",
                          u["burn_ratio"] if u["burn_ratio"] != "" else "-", u["projected_run_out"] or "-", u["what"]]
@@ -5083,7 +5285,31 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
         L.append("Not assessed: " + absent("--arr-movements", "no arr_movements file") + "." if not ret["notes"] else
                  "Not assessed.")
     else:
-        L.append("GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - "
+        h = retention_headline(ret)
+        if h["nrr_pct"] is not None:
+            L.append(f"**NRR {pct(h['nrr_pct'])} and GRR {pct(h['grr_pct'])}** over the trailing 12 months to the end of "
+                     f"{h['period']} ({h['window_start']} to {h['window_end']}), on the {h['logos_start']} accounts that "
+                     f"held {money(h['start'], ccy)} of ARR on {h['window_start']}" +
+                     ("; small sample" if "small sample" in h["status"] else "") + ".")
+        else:
+            L.append(f"NRR and GRR: {h['status']}. The quarterly figures below cover one quarter each and are not "
+                     "annual NRR or GRR.")
+        L += ["", "NRR = recurring revenue at the end of the 12 months from the accounts paying at the start "
+              "(expansion, contraction and churn counted) / their recurring revenue at the start; GRR = the same with "
+              "expansion left out and each account's losses capped at its starting amount. Accounts that joined inside "
+              "the window are left out. This is the cohort method and 12-month window of the RevOps wiki's "
+              "net revenue retention and gross revenue retention pages, and the figure to compare with annual "
+              "benchmarks.", ""]
+        t12 = [r for r in ret["rows"] if r["grain"] == "trailing_12m"]
+        if t12:
+            L += table(["12 months to the end of", "Window", "ARR at start", "NRR", "GRR", "Logos lost", "Status"],
+                       [[r["period"], f"{r['window_start']} to {r['window_end']}", money(r["start"], ccy),
+                         pct(r["nrr_pct"]), pct(r["grr_pct"]),
+                         f"{r['logos_churned']} of {r['logos_start']}" if r["logos_start"] != "" else "-",
+                         r["status"]] for r in t12])
+            L.append("")
+        L.append("Quarterly NRR and GRR cover one quarter each, so they are not comparable with annual benchmarks. "
+                 "GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - "
                  "churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period "
                  "are outside both). Dividing the period totals by the same start gives a bridge figure, which can "
                  "differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to "
@@ -5093,7 +5319,7 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
             L += ["", f"Amounts in {ccy}."]
         L.append("")
         qs = [r for r in ret["rows"] if r["grain"] == "quarter"]
-        L += table(["Quarter", "Starting", "NRR", "GRR", "Logo churn", "Revenue churn", "Status"],
+        L += table(["Quarter", "Starting", "Quarterly NRR", "Quarterly GRR", "Logo churn", "Revenue churn", "Status"],
                    [[r["period"], money(r["start"], ccy), pct(r["nrr_pct"]), pct(r["grr_pct"]),
                      f"{r['logos_churned']} of {r['logos_start']} ({pct(r['logo_churn_pct'])}, 95% CI "
                      f"{pct(r['logo_churn_low'])}-{pct(r['logo_churn_high'])})" if r["logos_start"] != "" else "-",

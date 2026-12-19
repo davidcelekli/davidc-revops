@@ -29,7 +29,7 @@ cite the primary source when available, and separate public findings from client
 |---|---|
 | "What is our DSO?", "who owns the 60-day overdue invoices?", "which overdue invoices is nobody chasing?" | this skill |
 | "Did we bill all the overage?", "is usage billed at the contract rate?", "what is our unbilled usage rate?" | this skill, with `--contracts` and `--usage` |
-| "Which commitments ran out early?" (for billing and the BIL-H03 hand-off) | this skill; for the renewal calendar around it, `revops-renewals --usage` (same burn rule) |
+| "Which commitments ran out early?" (for billing and the BIL-H03 hand-off) | this skill; for the renewal calendar around it, `revops-renewals --usage` (same period rule and thresholds; renewals ends the term on the renewal date) |
 | "Did every won deal get invoiced, and how fast?" | this skill, with `--deals` |
 | "Do billings tie to revenue and deferred revenue?", "what goes into RPO?" | this skill, with `--finance` from finance |
 | Subscription booked vs billed per deal line: uplift applied, ramps, amendments, discounts | `revops-deal-desk` (it leaves usage invoices to this skill) |
@@ -116,7 +116,7 @@ time zone finance closes the books in. Save the answers as a config and run with
      Months outside the usage file's range are "not assessed": a short export never reads as low usage.
    - **Commitment burn:** (consumed / committed) / (days elapsed / days in the period), run-out at the
      last three months' pace; Commitment used up, Early renewal (1.2+ or run-out over 30 days early),
-     Slow burn (0.8 or less), On pace, Pay as you go. Same rule as `revops-renewals`.
+     Slow burn (0.8 or less), On pace, Pay as you go. `revops-renewals` uses the same period rule and thresholds; it ends a whole term on the renewal date rather than the contract end date.
    - **Contract billing schedule:** recurring and commitment invoices (net of credit notes) against
      annual value (else the commitment) x billing frequency, in advance unless the contract says
      arrears. Usage invoices are never counted here, so arrears overage is not "overbilling".

@@ -29,7 +29,8 @@ EXT_DEFAULTS = {
     # late-find rate: "after the deal entered commit or the contract stage"]. None: the stage words below.
     "late_stages": None,
     # ... or asked for within this many days of close [pack default, from GitLab's own buying process: the supplier
-    # often takes 1-2 weeks to complete the questionnaire, then each review takes 4-14 days, so about 4 weeks].
+    # often takes 1-2 weeks to complete the questionnaire, then each review takes 4-14 days, so about 4 weeks]. This
+    # window is the pack's addition to the wiki's late-find rate (stage only, reported beside it); false switches it off.
     "security_review_late_days": 30,
     # Stages before negotiation, where a discount is an early discount [Ebsta and Pavilion 2024: discount discussed
     # before the negotiation stage]. None: the stage words below; stages matching neither are "not ranked".
@@ -58,6 +59,17 @@ ALIASES = {
         "date": ["date", "event_date", "occurred_at", "occurred_on", "timestamp", "created_at"],
         "stage": ["stage", "deal_stage", "opportunity_stage", "stage_at_event"],
         "segment": ["segment", "market_segment"],
+        "review_type": ["review_type", "security_review_type", "questionnaire_type", "assessment_type"],
+        "deal_type": ["deal_type", "opportunity_type", "opp_type", "sale_type", "business_type"],
+        "paper": ["paper", "contract_paper", "paper_type", "whose_paper"],
+    },
+    # more columns of the deals file for contract cycle time, read apart so deal_check.py sees what it always did
+    "deal_contract": {
+        "deal_id": ["deal_id", "opportunity_id", "quote_id", "id"],
+        "deal_type": ["deal_type", "opportunity_type", "opp_type", "sale_type", "business_type"],
+        "self_serve": ["self_serve", "is_self_serve", "self_service"],
+        "auto_renewed": ["auto_renewed", "renewed_automatically", "is_auto_renewal"],
+        "paper": ["paper", "contract_paper", "paper_type", "whose_paper"],
     },
     "quotes": {
         "quote_id": ["quote_id", "crm_quote_id", "quote_number", "quote"],
@@ -87,6 +99,11 @@ ALIASES = {
         "decided_at": ["decided_at", "approved_at", "completed_at", "resolved_at", "decision_at"],
         "decision": ["decision", "status", "outcome"],
         "request_type": ["request_type", "type", "category"],
+        # time waiting on the rep for missing information: the wiki's deal desk turnaround stops the clock for it
+        "waiting_on_rep_at": ["waiting_on_rep_at", "returned_to_rep_at", "sent_back_at", "info_requested_at",
+                              "on_hold_at", "paused_at"],
+        "rep_replied_at": ["rep_replied_at", "rep_responded_at", "info_received_at", "resubmitted_at", "resumed_at"],
+        "waiting_on_rep_hours": ["waiting_on_rep_hours", "on_hold_hours", "paused_hours", "rep_wait_hours"],
     },
     **dm.ALIASES,
 }
@@ -117,8 +134,11 @@ def check_policy(policy, error):
         raise error('policy: standard_billing_frequencies is a list of billing frequencies, e.g. ["annual"]')
     for k in ("security_review_late_days", "quote_order_tolerance_pct", "redline_floor"):
         v = policy.get(k)
+        if k == "security_review_late_days" and v is False:
+            continue                # the window switched off: only the stage makes a review late
         if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0):
-            raise error(f"policy: {k} is a number, 0 or more")
+            raise error(f"policy: {k} is a number, 0 or more" + (" (or false to switch the window off)"
+                                                                 if k == "security_review_late_days" else ""))
     v = policy.get("business_hours")
     if v is not None and not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v)
                               and 0 <= v[0] < v[1] <= 24):
@@ -162,8 +182,14 @@ def event_kind(name):
     if "security" in n or "questionnaire" in n or "vendor_risk" in n or "infosec" in n or "trust" in n:
         if NOT_DONE.search(n):      # "not approved", "incomplete", "pending approval": it isn't finished
             return None
-        if any(w in n for w in ("complete", "approved", "done", "passed", "closed", "finished", "cleared")):
-            return "sr_completed"
+        # the buyer's approval ends the review; the seller's completed answers end only the seller's part
+        if any(w in n for w in ("approved", "passed", "cleared", "accepted", "signed_off", "sign_off")):
+            return "sr_approved"
+        if any(w in n for w in ("answered", "responded", "response", "answers", "submitted", "returned")) or \
+                ("questionnaire" in n and any(w in n for w in ("complete", "done", "finished"))):
+            return "sr_answered"
+        if any(w in n for w in ("complete", "done", "closed", "finished")):
+            return "sr_completed"   # doesn't say whose step: read per file (procurement)
         if any(w in n for w in ("request", "received", "start", "open", "asked", "sent")):
             return "sr_requested"
         return None
@@ -232,7 +258,56 @@ def deal_segment(d, fallback=""):
 
 # ---------- procurement and security review ----------
 
-def procurement(m, path, policy, deals, forced):
+DEAL_TYPE_LEFT_OUT = (("automatic renewal", re.compile(r"auto\w*_?renew|renew\w*_auto|evergreen")),
+                      ("self-serve", re.compile(r"self_?serv|click_?through|online|web_?(sign|purchase|order)|plg")))
+SR_END = {"sr_approved": "buyer approval",
+          "sr_completed": "a completed event that doesn't say whose step it was, as the file logs no buyer approval",
+          "sr_answered": "not assessed: the file logs only the seller's completed answers, no buyer approval, so "
+                         "request to answers is seller time, not the cycle to approval"}
+
+
+def contract_scope(m, deals_path, ev_info):
+    """Per deal: why its contract is left out of contract cycle time (automatic renewals, self-serve), its paper, and which
+    columns were missing. ev_info: deal_type and paper read from the events file."""
+    info, cols = {}, set()
+    if deals_path:
+        rows, cols = m.read_table(deals_path, "deal_contract")
+        for r in rows:
+            x = info.setdefault(r.get("deal_id") or "", {})
+            for k in ("deal_type", "self_serve", "auto_renewed", "paper"):
+                if r.get(k) and not x.get(k):
+                    x[k] = unguard(r[k])
+    for did, x in ev_info.items():
+        for k, v in x.items():
+            info.setdefault(did, {}).setdefault(k, v)
+    has = {k: k in cols or any(k in x for x in ev_info.values()) for k in ("deal_type", "self_serve", "auto_renewed",
+                                                                          "paper")}
+
+    def why_out(did):
+        x = info.get(did, {})
+        t = norm(x.get("deal_type"))
+        for reason, rx in DEAL_TYPE_LEFT_OUT:
+            if t and rx.search(t):
+                return reason
+        if dm.yes(x.get("self_serve")):
+            return "self-serve"
+        if dm.yes(x.get("auto_renewed")):
+            return "automatic renewal"
+        return None
+    missing = []
+    if not has["deal_type"]:
+        covered = [w for w, k in (("self-serve deals", "self_serve"), ("automatic renewals", "auto_renewed")) if has[k]]
+        missing.append("no deal type column (" + ", ".join(ALIASES["deal_contract"]["deal_type"]) + "), so automatic renewals"
+                       + ("" if "self_serve" in [k for k in has if has[k]] else " and self-serve deals")
+                       + " can't be left out" + (f" ({' and '.join(covered)} are, from their own column)"
+                                                 if covered else ""))
+    if not has["paper"]:
+        missing.append("no paper column (" + ", ".join(ALIASES["deal_contract"]["paper"]) + "), so contract cycle "
+                       "time isn't split by whose paper was used")
+    return why_out, (lambda did: (info.get(did, {}).get("paper") or "").strip() or "unstated"), has["paper"], missing
+
+
+def procurement(m, path, policy, deals, forced, deals_path=None):
     rows, cols, notes = read(m, path, "events", forced, ("date",))
     for need in ("deal_id", "event", "date"):
         if need not in cols:
@@ -240,12 +315,16 @@ def procurement(m, path, policy, deals, forced):
     late_days = setting(policy, "security_review_late_days")
     late_list = setting(policy, "late_stages")
     floor = setting(policy, "redline_floor")
+    edges = setting(policy, "size_bands")
     per = defaultdict(lambda: defaultdict(list))
-    seg_hint, unknown_deals, unrecognised, undated = {}, set(), Counter(), 0
+    seg_hint, rtype, ev_info, unknown_deals, unrecognised, undated = {}, {}, {}, set(), Counter(), 0
     for r in rows:
         did = r.get("deal_id")
         if not did:
             continue
+        for k in ("deal_type", "paper"):
+            if r.get(k):
+                ev_info.setdefault(did, {}).setdefault(k, r[k])
         kind = event_kind(r.get("event"))
         if kind is None:
             unrecognised[r.get("event") or "(blank)"] += 1
@@ -259,12 +338,26 @@ def procurement(m, path, policy, deals, forced):
         per[did][kind].append((r["date"], r.get("stage") or ""))
         if r.get("segment"):
             seg_hint.setdefault(did, r["segment"])
+        if kind.startswith("sr_") and r.get("review_type"):
+            rtype.setdefault(did, r["review_type"].strip())
+    why_out, paper_of, has_paper, missing = contract_scope(m, deals_path, ev_info)
+
+    # Which event ends a review is decided once per file, as redline_source is: a file that logs the buyer's approval
+    # ends every review there (a completed event before it is the seller's answers, and a review with no approval is
+    # open); otherwise the review ends at its completed event, and seller and buyer time can't be told apart.
+    file_kinds = {k for ev in per.values() for k in ev if ev[k]}
+    end_kind = next((k for k in ("sr_approved", "sr_completed", "sr_answered") if k in file_kinds), "sr_approved")
+    seller_kinds = {"sr_approved": ("sr_answered", "sr_completed"), "sr_completed": ("sr_answered",),
+                    "sr_answered": ("sr_answered",)}[end_kind]
 
     # A redline round is a redline event. A returned contract counts as one only when the file logs no redline
     # events at all, so a team that logs both is not counted twice and a clean return is not a redline.
     red_kind = "redline" if any(ev["redline"] for ev in per.values()) else "returned"
     out_rows, sr_cycle, sr_by_seg, ct_cycle, ct_by_seg = [], [], defaultdict(list), [], defaultdict(list)
-    late, assessed, opened, completed, out_of_order, open_contracts = [], 0, 0, 0, 0, 0
+    sr_by_type, seller, buyer = defaultdict(list), [], []
+    ct_by_size, ct_by_paper, left_out = defaultdict(list), defaultdict(list), defaultdict(list)
+    late, late_wiki, assessed, opened, completed, out_of_order, open_contracts = [], [], 0, 0, 0, 0, 0
+    stage_unplaced = 0
     rounds, red_seg = {}, defaultdict(lambda: {"deals": 0, "with_redlines": 0, "rounds": []})
     below_floor = []
     for did in sorted(per):
@@ -279,27 +372,46 @@ def procurement(m, path, policy, deals, forced):
         row = {"deal_id": did, "segment": seg, "outcome": d.get("outcome", ""),
                "close_date": close.isoformat() if close else "", "security_requested": "", "security_stage": "",
                "security_completed": "", "security_cycle_days": "", "security_review_late": "", "late_why": "",
-               "contract_sent": "", "signed": "", "contract_cycle_days": "", "redline_rounds": ""}
+               "contract_sent": "", "signed": "", "contract_cycle_days": "", "redline_rounds": "",
+               "security_review_type": "", "security_answered": "", "security_seller_days": "",
+               "security_buyer_days": "", "late_by_stage": "", "deal_type_left_out": "", "paper": "", "size_band": ""}
         if ev["sr_requested"]:
             req, stage = sorted(ev["sr_requested"])[0]
-            row.update(security_requested=req.isoformat(), security_stage=stage)
-            done = sorted(x[0] for x in ev["sr_completed"] if x[0] >= req)
+            typ = rtype.get(did, "unstated")
+            row.update(security_requested=req.isoformat(), security_stage=stage,
+                       security_review_type=rtype.get(did, ""))
+            done = [] if end_kind == "sr_answered" else sorted(x[0] for x in ev[end_kind] if x[0] >= req)
+            ans = sorted(x[0] for k in seller_kinds for x in ev[k] if x[0] >= req and (not done or x[0] <= done[0]))
+            if ans:
+                sd = (ans[0] - req).days
+                seller.append(sd)
+                row.update(security_answered=ans[0].isoformat(), security_seller_days=sd)
             if done:
                 completed += 1
                 days = (done[0] - req).days
                 sr_cycle.append(days)
                 sr_by_seg[seg].append(days)
+                sr_by_type[typ].append(days)
                 row.update(security_completed=done[0].isoformat(), security_cycle_days=days)
+                if ans:
+                    buyer.append((done[0] - ans[0]).days)
+                    row["security_buyer_days"] = (done[0] - ans[0]).days
             else:
                 opened += 1
             by_stage = stage_is(stage, late_list, LATE_STAGE_WORDS)
+            # the wiki's late-find rate: asked for after the deal entered commit or the contract stage, over all reviews
+            row["late_by_stage"] = "yes" if by_stage else "no" if by_stage is False or stage else "unknown"
+            if by_stage:
+                late_wiki.append(did)
+            elif by_stage is None and not stage:
+                stage_unplaced += 1
             why = []
             if by_stage:
                 why.append(f"asked for at the {stage} stage")
-            if close is not None and (close - req).days <= late_days:
+            if late_days is not False and close is not None and (close - req).days <= late_days:
                 gap = (close - req).days
                 why.append(f"{gap} days before close" if gap >= 0 else f"{-gap} days after close")
-            if by_stage or close is not None:
+            if by_stage or (close is not None and late_days is not False):
                 assessed += 1
                 row["security_review_late"] = "yes" if why else "no"
                 if why:
@@ -307,17 +419,35 @@ def procurement(m, path, policy, deals, forced):
                                  "close_date": close.isoformat() if close else None, "why": "; ".join(why)})
                     row["late_why"] = "; ".join(why)
             else:
-                row["security_review_late"] = "not assessed: no close date and the stage isn't a late one"
+                row["security_review_late"] = ("not assessed: the stage isn't a late one and the window is off"
+                                               if late_days is False and close is not None else
+                                               "not assessed: no close date and the stage isn't a late one")
         sent = sorted(x[0] for x in ev["legal_sent"])
         n_red = len(ev[red_kind])
         if sent:
             row["contract_sent"] = sent[0].isoformat()
             after = [s for s in signed if s >= sent[0]]
+            out = why_out(did)
+            if out:
+                left_out[out].append(did)
+                row["deal_type_left_out"] = out
             if after:
                 days = (after[0] - sent[0]).days
-                ct_cycle.append(days)
-                ct_by_seg[seg].append(days)
-                row.update(signed=after[0].isoformat(), contract_cycle_days=days)
+                row.update(signed=after[0].isoformat())
+                if out:
+                    row["contract_cycle_days"] = f"left out: {out}"
+                else:
+                    ct_cycle.append(days)
+                    ct_by_seg[seg].append(days)
+                    lv = d.get("list_annual", d.get("list_total"))
+                    if lv is not None:
+                        band = size_band(lv, edges)
+                        ct_by_size[band].append(days)
+                        row["size_band"] = band
+                    if has_paper:
+                        ct_by_paper[paper_of(did)].append(days)
+                        row["paper"] = paper_of(did)
+                    row["contract_cycle_days"] = days
             elif signed:
                 out_of_order += 1
                 row["contract_cycle_days"] = "not assessed: signed before the contract was sent"
@@ -338,17 +468,47 @@ def procurement(m, path, policy, deals, forced):
     k_red = sum(1 for v in rounds.values() if v)
     stage_text = (", ".join(late_list) if late_list
                   else "commit, contract, legal, closing, signature, procurement or closed")
+    n_reviews = completed + opened
+    split_why = ("the file logs one completion event per review, so seller time and buyer time can't be told apart "
+                 "(each review ends at " + SR_END[end_kind] + "); log the seller's completed answers and the buyer's "
+                 "approval as two events")
+    split = bool(buyer)
+    review_type_col = "review_type" in cols
     res = {
         "deals_with_events": len(per),
         "security_review": {
-            "reviews": completed + opened, "completed": completed, "open": opened,
-            "cycle_days": {"all": stats(sr_cycle), "by_segment": {s: stats(v) for s, v in sorted(sr_by_seg.items())}},
+            "reviews": n_reviews, "completed": completed, "open": opened,
+            "cycle_days": {"all": stats(sr_cycle), "by_segment": {s: stats(v) for s, v in sorted(sr_by_seg.items())},
+                           "by_review_type": ({t: stats(v) for t, v in sorted(sr_by_type.items())} if review_type_col
+                                              else {"not_assessed": "no review_type column (looked for "
+                                                    + ", ".join(ALIASES["events"]["review_type"]) + ")"})},
+            "clock_end": SR_END[end_kind],
+            "definition": ("calendar days from the first request to " + (SR_END[end_kind] if end_kind != "sr_answered"
+                                                                         else "the buyer's approval") + "; seller time is the "
+                           "request to the seller's completed answers, buyer time the answers to the buyer's approval"),
+            "seller_days": stats(seller) if seller else {"not_assessed": split_why},
+            "buyer_days": stats(buyer) if split else {"not_assessed": split_why},
             "late": late, "late_rate": {"k": len(late), **m.rate_ci(len(late), assessed, policy)},
-            "late_rule": (f"first asked for at a late stage ({stage_text}) or {late_days} days or less before "
-                          "close"),
+            "late_rule": ((f"pack rule: first asked for at a late stage ({stage_text}) or {late_days} days or less "
+                           "before close (`security_review_late_days`), over reviews with a late stage or a close date")
+                          if late_days is not False else
+                          f"pack rule: first asked for at a late stage ({stage_text}); the window before close is off"),
+            "late_wiki": late_wiki,
+            "late_rate_wiki": {"k": len(late_wiki), **m.rate_ci(len(late_wiki), n_reviews, policy)},
+            "late_rule_wiki": (f"the wiki's late-find rate: reviews first asked for at a late stage ({stage_text}) / "
+                               "all reviews"),
+            "late_stage_unknown": stage_unplaced,
         },
         "contract": {
-            "cycle_days": {"all": stats(ct_cycle), "by_segment": {s: stats(v) for s, v in sorted(ct_by_seg.items())}},
+            "cycle_days": {"all": stats(ct_cycle), "by_segment": {s: stats(v) for s, v in sorted(ct_by_seg.items())},
+                           "by_size_band": {b: stats(v) for b, v in sorted(ct_by_size.items())},
+                           "by_paper": ({p_: stats(v) for p_, v in sorted(ct_by_paper.items())} if has_paper else
+                                        {"not_assessed": next(x for x in missing if x.startswith("no paper"))})},
+            "definition": ("calendar days from the first contract or order form sent to the first signature after it; "
+                           "automatic renewals and self-serve or click-through deals left out when the files say which they are"),
+            "left_out": {k: v for k, v in sorted(left_out.items())},
+            "columns_missing": missing,
+            "size_bands": edges,
             "open": open_contracts, "out_of_order": out_of_order, "redline_rounds": rounds,
             "redline_source": "redline events" if red_kind == "redline" else
             "returned contracts (no redline events in the file)",
@@ -370,26 +530,60 @@ def procurement(m, path, policy, deals, forced):
     return res, out_rows
 
 
+def cut_line(title, cut):
+    if "not_assessed" in cut:
+        return f"  - {title}: not assessed: {cut['not_assessed']}."
+    return (f"  - {title}: " + "; ".join(f"{k} median {v['median']} days, 80th percentile {v['p80']} (n={v['n']})"
+                                         for k, v in cut.items()) + ".") if cut else f"  - {title}: none."
+
+
 def procurement_report(p, money):
     sr, c = p["security_review"], p["contract"]
     L = ["", "## Procurement and security review", ""]
     a = sr["cycle_days"]["all"]
-    L.append(f"- Security reviews: {sr['reviews']} ({sr['completed']} completed, {sr['open']} open). Request to "
-             f"completion: median {a['median']} days, 80th percentile {a['p80']} (n={a['n']}).")
+    L.append(f"- Security reviews: {sr['reviews']} ({sr['completed']} completed, {sr['open']} open). Cycle time, "
+             f"request to {sr['clock_end']}: median {a['median']} days, 80th percentile {a['p80']} (n={a['n']}).")
     for s, v in sr["cycle_days"]["by_segment"].items():
         L.append(f"  - {s}: median {v['median']} days, 80th percentile {v['p80']} (n={v['n']})")
+    L.append(cut_line("By review type", sr["cycle_days"]["by_review_type"]))
+    if "not_assessed" in sr["seller_days"]:
+        L.append(f"- Security review seller time and buyer time: not assessed: {sr['seller_days']['not_assessed']}.")
+    elif "not_assessed" in sr["buyer_days"]:
+        se = sr["seller_days"]
+        L.append(f"- Seller time (request to the seller's completed answers): median {se['median']} days, 80th "
+                 f"percentile {se['p80']} (n={se['n']}). Buyer time: not assessed: no buyer approval in the file.")
+    else:
+        se, bu = sr["seller_days"], sr["buyer_days"]
+        L.append(f"- Seller time (request to the seller's completed answers): median {se['median']} days, 80th "
+                 f"percentile {se['p80']} (n={se['n']}). Buyer time (answers to the buyer's approval): median "
+                 f"{bu['median']} days, 80th percentile {bu['p80']} (n={bu['n']}).")
+    lw = sr["late_rate_wiki"]
+    L.append(f"- Found late ({sr['late_rule_wiki']}): {lw['k']} of {lw['n']} reviews"
+             + (f", 95% interval {lw['ci_low'] * 100:.0f}-{lw['ci_high'] * 100:.0f}%" if lw["n"] else "")
+             + (" (small sample)" if lw.get("small_sample") else "")
+             + (f"; {sr['late_stage_unknown']} with no stage recorded" if sr["late_stage_unknown"] else "") + ".")
     lr = sr["late_rate"]
-    L.append(f"- Found late: {lr['k']} of {lr['n']} reviews ({sr['late_rule']})"
+    L.append(f"- Found late ({sr['late_rule']}): {lr['k']} of {lr['n']} reviews"
              + (f", 95% interval {lr['ci_low'] * 100:.0f}-{lr['ci_high'] * 100:.0f}%" if lr["n"] else "")
              + (" (small sample)" if lr.get("small_sample") else "") + ".")
     for x in sr["late"][:10]:
         L.append(f"  - {x['deal_id']} ({x['segment']}): {x['why']}")
     a = c["cycle_days"]["all"]
-    L.append(f"- Contract cycle (first contract sent to signature): median {a['median']} days, 80th percentile "
-             f"{a['p80']} (n={a['n']}); {c['open']} contracts out and unsigned"
+    L.append(f"- Contract cycle (first contract sent to signature, calendar days): median {a['median']} days, 80th "
+             f"percentile {a['p80']} (n={a['n']}); {c['open']} contracts out and unsigned"
              + (f"; {c['out_of_order']} not assessed (signed before sent)" if c["out_of_order"] else "") + ".")
     for s, v in c["cycle_days"]["by_segment"].items():
         L.append(f"  - {s}: median {v['median']} days, 80th percentile {v['p80']} (n={v['n']})")
+    L.append(cut_line("By deal size (annual list value)", c["cycle_days"]["by_size_band"]))
+    L.append(cut_line("By paper", c["cycle_days"]["by_paper"]))
+    if c["left_out"]:
+        L.append("- Left out of contract cycle time: " + "; ".join(
+            f"{len(v)} {k}{'s' if len(v) != 1 and k.endswith('renewal') else ''} ("
+            + ", ".join(v[:10]) + (", ..." if len(v) > 10 else "") + ")" for k, v in c["left_out"].items())
+            + ".")
+    for x in c["columns_missing"]:
+        if not x.startswith("no paper"):
+            L.append(f"- Contract cycle time: {x}.")
     sh = c["share_with_redlines"]
     L.append(f"- Redlines: {sh['k']} of {sh['n']} contracts had at least one round; median rounds per contract "
              f"{c['rounds_per_deal']['median']}.")
@@ -405,7 +599,7 @@ def procurement_report(p, money):
                  + (", ".join(f"{k} ({v})" for k, v in p["events_not_recognised"].items()) or "none") + ".")
     L.append("- Read late reviews as a planning gap: ask about security review at qualification and put it in the "
              "close plan. The 30-day window and the stage list are pack defaults (`security_review_late_days`, "
-             "`late_stages`).")
+             "`late_stages`); the wiki's rule uses the stage alone.")
     return L
 
 
@@ -713,55 +907,158 @@ def sla_for(m, level, policy):
     return table.get(str(rank)) if rank else None
 
 
-def turnaround(m, path, policy, forced="auto"):
+def add_business_hours(a, hours, bh):
+    """The moment `hours` business hours after a (Monday to Friday inside the business day bh)."""
+    start, end = bh
+    left, day = float(hours), a.date()
+    for _ in range(3660):
+        if day.weekday() < 5:
+            lo = max(a, dt.datetime.combine(day, dt.time()) + dt.timedelta(hours=start))
+            hi = dt.datetime.combine(day, dt.time()) + dt.timedelta(hours=end)
+            if hi > lo:
+                span = (hi - lo).total_seconds() / 3600
+                if span >= left - 1e-9:
+                    return lo + dt.timedelta(hours=left)
+                left -= span
+        day += dt.timedelta(days=1)
+    return None
+
+
+# A status that says the request is with the rep for missing information: the clock is stopped.
+WAITING_ON_REP = re.compile(r"(^|_)(waiting|awaiting|pending|returned|sent_back|on_hold|need\w*|info\w*_requested|"
+                            r"more_info\w*)(_(on|for|to))?_(the_)?(rep|sales|seller|ae|account_exec\w*|info\w*)(_|$)|"
+                            r"(^|_)(sent_back|returned_to_rep|on_hold)(_|$)")
+TURNAROUND_DEFINITION = ("business hours from the complete request (requested_at) to the decision (decided_at: approved, "
+                         "rejected or sent back), Monday to Friday inside business_hours, less the business hours "
+                         "waiting on the rep (waiting_on_rep_at to rep_replied_at, or waiting_on_rep_hours); median and "
+                         "90th percentile (nearest rank) of decided requests")
+SLA_DEFINITION = ("requests decided within their level's service level / requests whose service level fell due by the "
+                  "as-of date: decided requests, and open requests past due, which count as misses; an open request "
+                  "not yet due, or waiting on the rep, is pending")
+
+
+def turnaround(m, path, policy, forced="auto", as_of=None, as_of_given=True):
     rows, cols = m.read_table(path, "approvals")
     for r in rows:
         for k in list(r):
             r[k] = unguard(r[k])
-    local_times(m, rows, ("requested_at", "decided_at"), "approvals", forced)
+    local_times(m, rows, ("requested_at", "decided_at", "waiting_on_rep_at", "rep_replied_at"), "approvals", forced)
     for need in ("requested_at", "level"):
         if need not in cols:
             raise m.InputError(f"approval requests: no {need} column (looked for {', '.join(ALIASES['approvals'][need])})")
     hours = tuple(setting(policy, "business_hours"))
     fy, lateq = policy["fiscal_year_start_month"], policy["late_quarter_days"]
-    by_level, sla_of, within = defaultdict(list), {}, Counter()
-    over, na, opened, out, qend = [], {}, 0, [], {"last_two_weeks": [], "rest": []}
+    # the as-of moment is the end of the as-of day; without one, open requests can't be judged
+    cutoff = dt.datetime.combine(as_of + dt.timedelta(days=1), dt.time()) if isinstance(as_of, dt.date) else None
+    pause_cols = bool({"waiting_on_rep_at", "waiting_on_rep_hours"} & cols)
+    by_level, by_type, sla_of, within = defaultdict(list), defaultdict(list), {}, Counter()
+    past_due, pending = Counter(), Counter()
+    over, late_open, na, opened, out, qend = [], [], {}, 0, [], {"last_two_weeks": [], "rest": []}
+    paused_n, paused_h = 0, 0.0
     for i, r in enumerate(rows):
         rid = r.get("request_id") or f"row {i + 2}"
         level = (r.get("level") or "unknown").strip()
+        rtype = (r.get("request_type") or "").strip() or "unstated"
         req, dec = parse_dt(r.get("requested_at")), parse_dt(r.get("decided_at"))
+        ps, pe = parse_dt(r.get("waiting_on_rep_at")), parse_dt(r.get("rep_replied_at"))
+        ph = m.num(r.get("waiting_on_rep_hours"))
         row = {"request_id": rid, "deal_id": r.get("deal_id", ""), "level": level,
                "requested_at": r.get("requested_at", ""), "decided_at": r.get("decided_at", ""),
-               "business_hours": "", "sla_hours": "", "status": ""}
+               "business_hours": "", "sla_hours": "", "status": "", "request_type": r.get("request_type", ""),
+               "waiting_on_rep_hours": "", "due_at": ""}
         sla = sla_for(m, level, policy)
         row["sla_hours"] = "" if sla is None else sla
         why = None
+        stamps = [x for x in (req, dec, ps, pe) if x is not None]
         if req is None:
             why = "no readable requested time"
-        elif not r.get("decided_at"):
-            opened += 1
-            row["status"] = "open"
-        elif dec is None:
+        elif r.get("decided_at") and dec is None:
             why = "no readable decided time"
-        elif (req.tzinfo is None) != (dec.tzinfo is None):
+        elif (r.get("waiting_on_rep_at") and ps is None) or (r.get("rep_replied_at") and pe is None):
+            why = "no readable waiting-on-rep time"
+        elif len({x.tzinfo is None for x in stamps}) > 1:
             why = "mixed time zones"
+        elif ph is not None and ph < 0:
+            why = "negative waiting-on-rep hours"
         if why:
             na[rid] = why
             row["status"] = "not assessed: " + why
-        if why or row["status"] == "open":
             out.append(row)
             continue
         if req.tzinfo is not None:
-            dec = dec.astimezone(req.tzinfo)
-            req, dec = req.replace(tzinfo=None), dec.replace(tzinfo=None)
-        if dec < req:
+            req, dec, ps, pe = [None if x is None else x.astimezone(req.tzinfo).replace(tzinfo=None)
+                                for x in (req, dec, ps, pe)]
+        if dec is not None and dec < req:
             na[rid] = "decided before requested"
             row["status"] = "not assessed: decided before requested"
             out.append(row)
             continue
-        h = business_hours(req, dec, hours)
+        if ps is not None and pe is not None and pe < ps:
+            na[rid] = "rep replied before the request went back to the rep"
+            row["status"] = "not assessed: " + na[rid]
+            out.append(row)
+            continue
+
+        def elapsed(end):
+            """Business hours from the request to `end`, less the business hours waiting on the rep."""
+            raw, wait = business_hours(req, end, hours), 0.0
+            if ps is not None:
+                lo, hi = max(ps, req), min(pe or end, end)
+                wait = business_hours(lo, hi, hours) if hi > lo else 0.0
+            elif ph is not None:
+                wait = ph
+            wait = min(wait, raw)
+            return round(raw - wait, 2), round(wait, 2)
+
+        if sla is not None:
+            if ps is not None and pe is not None and business_hours(req, max(ps, req), hours) < sla:
+                due = add_business_hours(pe, sla - business_hours(req, max(ps, req), hours), hours)
+            elif ps is not None and pe is None:
+                due = None if business_hours(req, max(ps, req), hours) < sla else add_business_hours(req, sla, hours)
+            else:
+                due = add_business_hours(req, sla + (ph or 0), hours)
+            row["due_at"] = due.isoformat(timespec="minutes") if due else ""
+        waiting = bool(WAITING_ON_REP.search(norm(r.get("decision"))))
+        if not r.get("decided_at"):
+            opened += 1
+            if ps is not None and pe is None or waiting:
+                row["status"] = "open, waiting on the rep"
+                pending[level] += 1
+            elif cutoff is None:
+                row["status"] = "open (no as-of date, so not judged)"
+            elif req >= cutoff:
+                row["status"] = "open, asked for after the as-of date"
+            elif sla is None:
+                row["status"] = "open; no service level for this level"
+            else:
+                h, wait = elapsed(max(cutoff, req))
+                row["business_hours"] = h
+                if wait:
+                    row["waiting_on_rep_hours"] = wait
+                if h > sla:
+                    row["status"] = "open past due"
+                    past_due[level] += 1
+                    sla_of[level] = sla
+                    late_open.append({"request_id": rid, "deal_id": r.get("deal_id", ""), "level": level,
+                                      "business_hours_so_far": h, "sla_hours": sla, "due_at": row["due_at"]})
+                else:
+                    row["status"] = "open, not yet due"
+                    pending[level] += 1
+            out.append(row)
+            continue
+        if ps is not None and pe is None:
+            na[rid] = "waiting on the rep with no end time"
+            row["status"] = "not assessed: waiting on the rep with no end time"
+            out.append(row)
+            continue
+        h, wait = elapsed(dec)
         row["business_hours"] = h
+        if wait:
+            row["waiting_on_rep_hours"] = wait
+            paused_n += 1
+            paused_h += wait
         by_level[level].append(h)
+        by_type[rtype].append(h)
         sla_of[level] = sla
         qe = m.quarter_end(req.date(), fy)
         qend["last_two_weeks" if (qe - req.date()).days < lateq else "rest"].append(h)
@@ -776,36 +1073,93 @@ def turnaround(m, path, policy, forced="auto"):
                          "business_hours": h, "sla_hours": sla})
         out.append(row)
     levels = {}
-    for lv, hs in sorted(by_level.items(), key=lambda x: (m.approver_rank(x[0], policy) or 9, x[0])):
+    for lv in sorted(set(by_level) | set(past_due) | set(pending),
+                     key=lambda x: (m.approver_rank(x, policy) or 9, x)):
+        hs = by_level.get(lv, [])
         s = stats(hs, 0.9)
-        sla = sla_of[lv]
+        sla = sla_of.get(lv, sla_for(m, lv, policy))
+        due = len(hs) + past_due[lv]
         levels[lv] = {**s, "sla_hours": sla,
-                      **({"within_sla": within[lv], "within_rate": m.rate_ci(within[lv], len(hs), policy)}
-                         if sla is not None else {"within_sla": None})}
+                      **({"within_sla": within[lv], "within_rate": m.rate_ci(within[lv], due, policy)}
+                         if sla is not None else {"within_sla": None}),
+                      "open_past_due": past_due[lv], "pending": pending[lv]}
     allh = [h for hs in by_level.values() for h in hs]
+    k_all = sum(within.values())
+    n_all = sum(len(by_level[lv]) for lv in by_level if sla_of.get(lv) is not None) + sum(past_due.values())
+    type_why = None if "request_type" in cols else ("no request_type column (looked for "
+                                                    + ", ".join(ALIASES["approvals"]["request_type"]) + ")")
     res = {"requests": len(rows), "decided": len(allh), "open": opened, "all": stats(allh, 0.9), "by_level": levels,
            "quarter_end": {k: stats(v, 0.9) for k, v in qend.items()},
            "over_sla": sorted(over, key=lambda x: -x["business_hours"]), "not_assessed": na,
            "business_hours": list(hours), "clock": "from the requested time (a complete request) to the decision; "
-           "Monday to Friday, public holidays not known"}
+           "Monday to Friday, public holidays not known" + ("; time waiting on the rep taken out" if pause_cols else ""),
+           "definition": "Deal desk turnaround: " + TURNAROUND_DEFINITION,
+           "by_request_type": ({"not_assessed": type_why} if type_why else
+                               {t: stats(v, 0.9) for t, v in sorted(by_type.items())}),
+           "waiting_on_rep": ({"requests_paused": paused_n, "business_hours_taken_out": round(paused_h, 2)}
+                              if pause_cols else
+                              {"not_assessed": "no waiting-on-rep column (waiting_on_rep_at and rep_replied_at, or "
+                                               "waiting_on_rep_hours), so the clock runs while the desk waits on the "
+                                               "rep; only an open request whose status says so is paused"}),
+           "sla_definition": "SLA compliance: " + SLA_DEFINITION,
+           "as_of": as_of.isoformat() if isinstance(as_of, dt.date) else None,
+           "as_of_source": ("--as-of" if as_of_given else
+                            "inferred: the latest close or invoice date in the files (pass --as-of with the export "
+                            "date, or open requests are judged at that date)") if isinstance(as_of, dt.date) else None,
+           "sla_compliance": {"k": k_all, **m.rate_ci(k_all, n_all, policy)},
+           "open_past_due": sorted(late_open, key=lambda x: (x["due_at"], x["request_id"])),
+           "pending": sum(pending.values())}
     return res, out
 
 
 def turnaround_report(t):
     L = ["", "## Deal desk turnaround", ""]
     a = t["all"]
+    L.append(f"- {t['definition']}.")
+    tail = ""
+    if t["open"]:
+        tail = (f" ({len(t['open_past_due'])} past their service level as of {t['as_of']}"
+                + ("" if t["as_of_source"] == "--as-of" else f", {t['as_of_source']}")
+                + f", {t['pending']} pending)" if t.get("as_of") else " (no as-of date, so not judged)")
     L.append(f"- {t['decided']} decided requests: median {a['median']} business hours, 90th percentile {a['p90']} "
-             f"({t['clock']}, {t['business_hours'][0]}:00-{t['business_hours'][1]}:00); {t['open']} still open.")
+             f"({t['clock']}, {t['business_hours'][0]}:00-{t['business_hours'][1]}:00); {t['open']} still open{tail}.")
     for lv, v in t["by_level"].items():
-        sl = (f"; service level {v['sla_hours']} h, {v['within_sla']} of {v['n']} within" if v["sla_hours"] is not None
-              else "; no service level set for this level")
-        L.append(f"  - {lv}: median {v['median']} h, 90th percentile {v['p90']} h (n={v['n']}){sl}")
+        if v["sla_hours"] is None:
+            sl = "; no service level set for this level"
+        else:
+            due = v["within_rate"]["n"]
+            sl = (f"; service level {v['sla_hours']} h, {v['within_sla']} of {due} within"
+                  + (f" ({v['open_past_due']} open past due)" if v["open_past_due"] else ""))
+        sl += f"; {v['pending']} pending" if v["pending"] else ""
+        speed = (f"median {v['median']} h, 90th percentile {v['p90']} h (n={v['n']})" if v["n"]
+                 else "no decided requests")
+        L.append(f"  - {lv}: {speed}{sl}")
+    c = t["sla_compliance"]
+    if c["n"]:
+        L.append(f"- {t['sla_definition']}: {c['k']} of {c['n']} ({c['k'] / c['n']:.0%}), 95% interval "
+                 f"{c['ci_low'] * 100:.0f}-{c['ci_high'] * 100:.0f}%" + (" (small sample)" if c["small_sample"] else "")
+                 + ".")
+    bt = t["by_request_type"]
+    if "not_assessed" in bt:
+        L.append(f"- By request type: not assessed: {bt['not_assessed']}.")
+    else:
+        L.append("- By request type: " + "; ".join(f"{k}: median {v['median']} h, 90th percentile {v['p90']} h (n={v['n']})"
+                                                   for k, v in bt.items()) + ".")
+    w = t["waiting_on_rep"]
+    if "not_assessed" in w:
+        L.append(f"- Waiting on the rep: not assessed: {w['not_assessed']}.")
+    else:
+        L.append(f"- Waiting on the rep: {w['requests_paused']} decided requests paused, {w['business_hours_taken_out']} "
+                 "business hours taken off the clock.")
     q = t["quarter_end"]
     L.append(f"- Last two weeks of the quarter: median {q['last_two_weeks']['median']} h (n={q['last_two_weeks']['n']}); "
              f"rest of the quarter: median {q['rest']['median']} h (n={q['rest']['n']}).")
     if t["over_sla"]:
-        L.append("- Over the service level: " + ", ".join(
+        L.append("- Decided over the service level: " + ", ".join(
             f"{x['request_id']} ({x['level']}, {x['business_hours']} h vs {x['sla_hours']})" for x in t["over_sla"][:10]) + ".")
+    if t["open_past_due"]:
+        L.append("- Open past the service level (misses): " + ", ".join(
+            f"{x['request_id']} ({x['level']}, due {x['due_at'] or 'unknown'})" for x in t["open_past_due"][:10]) + ".")
     if t["not_assessed"]:
         L.append("- Not assessed: " + ", ".join(f"{k} ({v})" for k, v in t["not_assessed"].items()) + ".")
     L.append("- Read speed with accuracy: a fast desk that finance sends back is not fast. Service levels are pack "
@@ -834,10 +1188,10 @@ def discount_by_band(m, won, policy):
     cur = m.currency_of(won)
     multi = len({cur(d) for d in won}) > 1
     fy = policy["fiscal_year_start_month"]
-    full = [d for d in won if d["discount"] >= 99.5]
+    full = [d for d in won if d["discount"] >= m.FULL_DISCOUNT]
     groups = defaultdict(lambda: defaultdict(list))
     for d in won:
-        if d["discount"] >= 99.5 or not d.get("list_total"):
+        if d["discount"] >= m.FULL_DISCOUNT or not d.get("list_total"):
             continue
         tag = f" ({cur(d) or 'unstated'})" if multi else ""
         groups["deal_size"][size_band(d.get("list_annual", d["list_total"]), edges) + tag].append(d)
@@ -855,10 +1209,7 @@ def discount_by_band(m, won, policy):
                                             else 0, k))
         for k in order:
             ds = keys[k]
-            ls = sum(d["list_total"] for d in ds)
-            ns = sum(d.get("net_total", d["net_annual"]) for d in ds)
-            v = {"deals": len(ds), "weighted_discount": round(100 * (1 - ns / ls), 1) if ls else None,
-                 "median_discount": round(statistics.median(d["discount"] for d in ds), 1)}
+            v = m.weighted_cut(ds, cur)     # the same figure as the report's weighted cuts by segment and week
             res[dim][k] = v
             rows.append({"dimension": dim, "band": k, **v, "currency": (cur(ds[0]) or "") if ds else ""})
     res["size_bands"] = edges
@@ -891,7 +1242,7 @@ def run_extras(m, a, policy, deals, won, forced, out_dir, as_of=None, main_cols=
     keys, lines = {}, []
     by_id = {d["deal_id"]: d for d in deals.values()}
     if getattr(a, "deal_events", None):
-        p, rows = procurement(m, a.deal_events, policy, by_id, forced)
+        p, rows = procurement(m, a.deal_events, policy, by_id, forced, getattr(a, "deals", None))
         why = m.withheld("events")
         if why:
             p, rows = {"not_assessed": why}, []
@@ -918,7 +1269,7 @@ def run_extras(m, a, policy, deals, won, forced, out_dir, as_of=None, main_cols=
                                                                       "currency"], checks)
         lines += quote_report(qi, m.money)
     if getattr(a, "approval_requests", None):
-        t, rows = turnaround(m, a.approval_requests, policy, forced)
+        t, rows = turnaround(m, a.approval_requests, policy, forced, as_of, bool(getattr(a, "as_of", None)))
         keys["approval_turnaround"] = t
         m.write_rows(os.path.join(out_dir, "approval_turnaround.csv"), list(rows[0]) if rows else ["request_id"], rows)
         lines += turnaround_report(t)

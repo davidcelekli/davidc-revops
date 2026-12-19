@@ -39,6 +39,12 @@
   "ticket_share_min": 0.2,
   "unlinked_ticket_max": 0.05,
   "min_tickets_for_rate": 20,
+  "excluded_ticket_values": [
+    "spam",
+    "duplicate",
+    "merged",
+    "test"
+  ],
   "csm_before_close_tiers": [
     "Enterprise"
   ],

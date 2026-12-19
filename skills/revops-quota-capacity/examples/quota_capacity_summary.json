@@ -196,9 +196,13 @@
     "tail_share": 0.5512,
     "even_share": 0.1534,
     "ratio": 3.5929,
-    "discount_tail": 18.6106,
-    "discount_rest": 9.8306,
-    "discount_rows": 237
+    "discount_tail": 18.4575,
+    "discount_rest": 9.9556,
+    "discount_rows": 237,
+    "discount_tail_median": 18.0,
+    "discount_rest_median": 10.0,
+    "discount_credits_left_out": 0,
+    "discount_definition": "list-value-weighted mean discount = sum(list value x discount) / sum(list value), where list value = booked amount / (1 - discount_pct / 100), so 1 - sum(booked) / sum(list); median of the per-booking discounts alongside. Bookings of zero or less and 100% credits (discount of 99.5% or more) are left out. On the booked amount, not the whole contract"
   },
   "double_credit": {
     "share": 0.0006,
@@ -380,7 +384,7 @@
       "source": "Larkin (research): deals timed to accelerators, deeper discounts; wiki comp-pays-wrong-behaviour",
       "evidence": [
         "55% of credited bookings in the last 14 days of each quarter against 15% for an even spread",
-        "average discount 18.6% there vs 9.8% the rest of the quarter"
+        "list-value-weighted average discount 18.5% there vs 10.0% the rest of the quarter (median 18.0% vs 10.0%)"
       ]
     },
     {

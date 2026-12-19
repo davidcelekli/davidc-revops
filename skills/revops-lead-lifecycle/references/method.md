@@ -19,6 +19,7 @@ Every threshold can be changed in the config JSON. Sources are in `sources.md`.
   "rejection_alarm": 0.30, "rejection_alarm_months": 2,
   "disposition_days": 10,
   "handoff_accept_business_hours": 8,
+  "pipeline_annualise_min_days": 90,
   "reactivation_window_days": 180,
   "conversion_window_days": 90,
   "ramp_months": 3,
@@ -133,11 +134,13 @@ with a JSON error naming it (exit 1).
 
 ## Lead disposition coverage
 
-- **Formula:** accepted leads (SAL) with an SQL, or an exit status (nurture, recycled, disqualified) with a
-  reason, dated by day N / accepted leads whose day-N window has closed (accepted_at + N days <= as-of) [wiki:
-  lead-disposition-coverage].
+- **Formula:** accepted leads (SAL) with an SQL, or an exit status (nurture, recycled, disqualified), dated by
+  day N / accepted leads whose day-N window has closed (accepted_at + N days <= as-of) [wiki:
+  lead-disposition-coverage]. Shown beside it and labelled stricter than the wiki:
+  `lead_disposition_coverage_with_reason`, where an exit counts only with a `disposition_reason` (the wiki's
+  "what good looks like": every non-SQL outcome has a reason code).
 - **N = 10** calendar days [vendor: ShoutEx; some teams allow 14]. Target close to 100% [operator].
-- An exit with no reason is listed separately; an outcome after day N is "no outcome by day N" with the late date
+- An exit with no reason counts in the wiki figure, not in the stricter one, and is listed (`exit_without_reason`); an outcome after day N is "no outcome by day N" with the late date
   shown. The SQL time comes from `sql_at` or a disposition word in `exit_words` (a
   negated one, such as "Not converted", is not that exit).
 
@@ -160,15 +163,20 @@ with a JSON error naming it (exit 1).
 
 ## Lead distribution balance
 
-- **Per team and calendar month:** expected_i = team leads x w_i / sum(w), w_i = sum over the month's business
-  days of weight x ramp fraction on days the rep is available (employed, active, not away). ratio = received /
-  expected [wiki: lead-distribution-balance].
+- **Per team, calendar month and lead tier:** expected_i,t = the team's leads of tier t x w_i / sum(w), w_i = sum
+  over the month's business days of weight x ramp fraction on days the rep is available (employed, active, not
+  away). ratio = received of tier t / expected_i,t; the lowest and highest ratio per team, month and tier are in
+  the summary (`balance.by_tier`) and the report [wiki: lead-distribution-balance, "for the same team and lead
+  tier"]. The all-tier ratio (all of the team's leads) is kept beside it in `rep_balance.csv`.
 - **Pool:** routable leads owned by an active person on a team, excluding leads at owned accounts (they follow
   the account [operator]).
 - **Ramp fraction:** min(1, days since start / (ramp_months x 30.4375)), linear. Three months is the 2025 SDR
   survey's average ramp [survey: Bridge Group]; the linear shape is a [pack default].
 - **Flag:** ratio outside [0.8, 1.25] [pack default], when expected or received is at least
   `balance_min_expected` (5) [pack default]; an over-share while ramping is worded "the rotation ignores ramp".
+  The all-tier ratio raises `uneven_distribution`; a tier ratio raises `uneven_distribution_by_tier` when its
+  verdict differs from the all-tier one (so an even total that hides one rep getting every hand-raiser is
+  flagged, and a rep already flagged the same way overall is not flagged twice).
   Built-in round robin assigns equally and only to active users, so weighting needs setting up [vendor docs:
   HubSpot]. Teams of three or fewer get a note: a simple rotation with a shared holiday calendar can be enough
   [wiki inference].
@@ -192,11 +200,18 @@ with a JSON error naming it (exit 1).
   decision. Accepted after the window: listed, not counted as converted. No decision after the window and
   rejections without a reason: listed. The 2025 survey's quotas imply about 60% (derived from quotas, not
   measured) [survey: Bridge Group]; shown for context only.
-- **Pipeline per SDR:** the amount on meetings accepted in the window, per currency, x 365 / days in the period,
-  / ramped SDR FTE (each SDR's average ramp fraction over the period, employed days only). Split into meetings
-  held, converted, and converted x average value per currency [wiki: pipeline-per-sdr]: the average divides a
-  currency's pipeline by the converted meetings with an amount in that currency, never by all of them. Converted
-  meetings with no readable amount are counted apart. Agent-booked meetings are left out of the human
+- **Pipeline per SDR:** the amount on every meeting the AE accepted, inside the window or late, per currency,
+  / ramped SDR FTE (each SDR's average ramp fraction over the period, employed days only) [wiki:
+  pipeline-per-sdr, "accepted by an AE in the period"]. The acceptance window belongs to meeting conversion, not
+  to pipeline: late acceptances count and are shown apart (`pipeline_accepted_late`). Rejected and undecided
+  meetings are left out. The period runs from the first to the last held meeting; the figure is x 365 / days
+  only when that span is at least `pipeline_annualise_min_days` (90) [wiki: "annualised from a quarter"; 90 days
+  is the pack's reading of a quarter]. A shorter span is given for the days covered
+  (`pipeline_per_sdr_in_period`, with `annualised: false`) and `metrics.pipeline_per_sdr` is null. Split into
+  meetings held, accepted, and accepted x average value per currency: the average divides a currency's pipeline
+  by the accepted meetings with an amount in that currency, never by all of them. Accepted meetings with no
+  readable amount are counted apart. The value is the meeting row's amount; the wiki asks for the value at
+  sales-qualified, which the file does not hold separately. Agent-booked meetings are left out of the human
   figure. Survey median $3.78M a year, driven by deal size [survey: Bridge Group 2025]: context, not a target.
 - **AI agent:** meetings whose `booked_by` or SDR name holds an agent word. Conversion on the same definition as
   people; human meetings in the same period and before the agent's first meeting are shown. No human meeting

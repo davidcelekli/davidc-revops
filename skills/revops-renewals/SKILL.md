@@ -39,7 +39,7 @@ cite the primary source when available, and separate public findings from client
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Contracts (CSV/XLSX) | Required, or doc-extract output | account, contract_id, start, end_date and/or renewal_date, term_months, auto_renew, notice_days (days, weeks, months, years or business days), notice_basis (calendar or business), annual_value, uplift_cap_pct, currency, owner. Optional: renewal_quote (the planned renewal price), escalator_pct (an increase the contract requires; a cap is only a ceiling), commitment (a usage or credit commitment for the term), pricing_model, status (Renewed, Renewal signed, Cancelled...; "Signed" alone isn't read as renewed), documents (the doc-extract folders for this contract), renews_contract (the contract_id this one renews), product. |
+| Contracts (CSV/XLSX) | Required, or doc-extract output | account, contract_id, start, end_date and/or renewal_date, term_months, auto_renew, notice_days (days, weeks, months, years or business days), notice_basis (calendar or business), annual_value, uplift_cap_pct, currency, owner. Optional: renewal_quote (the planned renewal price), escalator_pct (an increase the contract requires; a cap is only a ceiling), commitment (a usage or credit commitment: the whole term's, or each year's with commitment_period annual), commitment_period (term, annual or monthly; blank reads as the whole term), pricing_model, status (Renewed, Renewal signed, Cancelled...; "Signed" alone isn't read as renewed), documents (the doc-extract folders for this contract), renews_contract (the contract_id this one renews), product. |
 | revops-contract-extract output | Optional | `--doc-extract` a folder holding one `fields.json` per document (or one file). Reads renewal_date, end_date, start_date, term_length, auto_renewal, notice_period (days, business days or months), price_uplift_cap, price_escalator, usage_commitment and arr, with the page, confidence and flags. |
 | ARR movements | Optional | account, month, starting, new, expansion, contraction, churn; optional currency (else the code or sign in the amounts, else the contracts' currency) and churn_reason (U1-U5 codes or words like "acquired" mark unavoidable churn, left out of the back-test). Needed for retention and the back-test. Give a starting value for every account in the first month. |
 | Usage | Optional | `--usage`: account (or contract_id), month, consumed (in the commitment's unit). For commitment burn and the early-renewal list. |
@@ -47,7 +47,7 @@ cite the primary source when available, and separate public findings from client
 | Contacts | Optional | account, contact, role, last_activity, left. For champion and sponsor flags. |
 | Long signals | Optional | `--signals-long` (or a `--signals` file shaped this way): account, date, signal, value. Any signal your business tracks (API keys, integrations, milestones, sentiment, failed jobs...). Catalogue names (below) are scaled the catalogue's way; others by percentile among accounts on the same date, higher is healthier unless the profile says lower. |
 | Business profile (JSON) | Optional | `--profile`: `pricing` (seat, usage, hybrid, services-heavy, marketplace), `motion` (plg, sales-led, hybrid), `segment` (smb, mid-market, enterprise), `product` (application, api, data, infrastructure), `key_integrations` and `success_milestones` (names of long signals, folded into a share), `signals` ({name: {weight, direction, scale, label}}), `weights` ("start" or "recommended"), `contraction_share`, `expansion_owner` (a role, or {segment: role}), `segments` (one matrix per customer segment: {name: {only the keys that differ, plus `labels`, your files' names for it, and `bands` {green, red}}}; the segment is read from a segment column on contracts, signals or contacts). Unknown keys or values stop the run with a JSON error. |
-| Opportunities | Optional | `--opportunities`: opportunity_id, account, type (new business, renewal, expansion, upsell, cross-sell), stage, created_date, close_date, owner, owner_role, segment, contract_id. For the renewal-opportunity and expansion-ownership checks. |
+| Opportunities | Optional | `--opportunities`: opportunity_id, account, type (new business, renewal, expansion, upsell, cross-sell), stage, created_date, close_date, owner, owner_role, segment, contract_id; first_activity_date (first work on the renewal) for the worked lead time. For the renewal-opportunity and expansion-ownership checks. |
 | Adoption | Optional | `--adoption`: account, date, unit (seats, products, use cases, integrations, api keys), item, bought, active or activity, window_days, environment, onboarding. For product adoption depth; without it seats in the signals file are used. |
 | Meetings | Optional | `--activity`: account, date, type, status. For customers with no logged meeting in 60 and 90 days. |
 | Churn reasons | Optional | On `--opportunities`: churn_reason, churn_outcome, avoidable, churn_explanation. For the share of lost renewals with no usable reason. |
@@ -146,8 +146,12 @@ listed in the report and never followed.
      amount short), Uplift not applied (the cap allows an increase, the quote is flat), Within cap. ARR at stake per
      bucket, each currency on its own.
    - **Usage commitments** (`--usage`, contracts with a commitment): burn ratio = (consumed / committed) /
-     (days elapsed / days in term) and the run-out date at the last 3 months' pace. Early renewal (ratio 1.2+ or a
-     run-out more than 30 days before the renewal), Slow burn (0.8 or less: the renewal may shrink), Commitment used up (overage
+     (days elapsed / days in the commitment period) and the run-out date at the last 3 months' pace. With
+     `commitment_period` annual (credit granted a year at a time on a multi-year deal) the period is the current
+     contract year and the commitment that year's grant, as the wiki says and revops-billing-collections does; with
+     no commitment period it is the whole term from start to renewal date, and `usage_burn.csv` says so in
+     `commitment_period`; a monthly minimum or an unreadable period is "not assessed". Early renewal (ratio 1.2+ or a
+     run-out more than 30 days before the period ends), Slow burn (0.8 or less: the renewal may shrink), Commitment used up (overage
      now), On pace, Pay as you go (a blank commitment: nothing to burn, the trend is shown). Usage given by account,
      for an account with two commitment contracts, is "not assessed": add contract_id so it is not counted twice. The thresholds are
      [pack default]; the formula is the wiki's working definition, not a published standard.
@@ -195,15 +199,23 @@ listed in the report and never followed.
      `health_accounts.csv` has one row per account with the segment and the matrix used. Sample:
      `sample-data/renewals/health_segments/` (run with all its files) to `examples/renewals/health_segments/`.
    - **Renewal opportunities** (`--opportunities`): open contracts renewing within 180 days with no renewal
-     opportunity, or one created under 120 days before the renewal date [pack default from the operator's T-120];
+     opportunity, or one created under `renewal_opp_lead_days` (120) days before the renewal date [pack default from
+     the operator's T-120]; the median lead time and the share under the threshold (with n and a 95% interval),
+     overall, by owner and by segment; and the worked lead time (renewal date - `first_activity_date` on the
+     opportunity) the same way when that column is there;
      won new business in the last 12 months with no renewal opportunity created within a day of close. Self-serve,
      pay-as-you-go and undated contracts are skipped.
    - **Expansion ownership** (`--opportunities`): open expansion opportunities with no owner role; with no written
      rule, roles mixed within a segment (the minority named; there is no single right owner); with
      `expansion_owner` in the profile, any owned off the rule.
-   - **Retention:** GRR and NRR by month, quarter and start cohort, counting only accounts that held
-     ARR at the period start. `revops-dashboards`' one-period figure is in the bridge_* columns; quarterly figures are not annual: say
-     which one you quote. Amounts carry their currency ($, €, £, else the ISO code: "CAD 1,234"); a
+   - **Retention:** the headline NRR and GRR are the wiki's: a trailing 12-month cohort of the accounts paying
+     12 months earlier, followed to each whole quarter's end (accounts that joined inside the window are left out;
+     GRR caps each account's losses at its starting amount). They are listed first in the report and as
+     `retention.headline` (with `window` "trailing 12 months") in the JSON, and as `grain` trailing_12m rows in
+     retention.csv. With under 12 months of movements the headline is "not assessed", never the quarter's figure.
+     The quarterly series (labelled quarterly NRR and GRR), months and start cohorts follow, counting only accounts
+     that held ARR at the period start. `revops-dashboards`' one-period figure is in the bridge_* columns; quarterly
+     figures are not annual: say which one you quote. Amounts carry their currency ($, €, £, else the ISO code: "CAD 1,234"); a
      book whose movements (or, with none stated, contracts) mix currencies is "not assessed", never
      added. Partial quarters get no quarter or cohort row. Negative new/expansion rows are left out and named. Logo churn (with its interval) and revenue churn are separate. Notes
      name accounts whose opening ARR is unknown and contracted accounts missing from the movements.
@@ -221,9 +233,11 @@ Use the Brier score only for numeric probabilities on mature outcomes, then comp
 open renewal calendar, traps, uplift, usage commitments, watch list, retention, past renewals, data notes),
 `renewal_calendar.csv`, `at_risk.csv` (a `tier` column: action or watch), `uplift.csv` (with `escalator_pct` and
 `short_of_escalator_amount`), `usage_burn.csv` (when there is usage or a commitment),
-`retention.csv` (a `grain` column: month, quarter or cohort; a `currency` column) and
+`retention.csv` (a `grain` column: month, quarter, cohort or trailing_12m; `window`, `window_start`, `window_end`
+and `currency` columns) and
 `renewals_summary.json` (also `missed_notice_windows`, `notices_due_soon`, `at_risk_action`,
-`watch_list`, `uplift.below_escalator`, `usage` and `health.backtest` with its verdict),
+`watch_list`, `uplift.below_escalator`, `usage` (with `measured_against`), `retention.headline` (the trailing
+12-month NRR and GRR), `retention.quarterly`, `retention.latest_quarter` and `health.backtest` with its verdict),
 `health_matrix.json` and `health_matrix.md` (with signals or contacts; in fitted mode also `health_matrix` in the
 summary and a `## Health matrix` section in the report), and with `--opportunities`
 `renewal_opportunities.csv`, `expansion_ownership.csv`, `opportunities` in the summary and a report section. Where the
@@ -279,6 +293,8 @@ soonest with the back-test verdict, the retention trend, then conflicts the user
 - Customer success (health inputs by business model, calibration): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md
 - Customer health score spec (inputs, bands and actions, lift table, AUC): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/customer-health-score-spec.md
 - Health score churn lift (the back-test method): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/health-score-churn-lift.md
+- Net revenue retention: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md
+- Gross revenue retention: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/gross-revenue-retention.md
 - Commitment burn rate: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md
 - Renewal opportunity lead time: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/renewal-opportunity-lead-time.md
 

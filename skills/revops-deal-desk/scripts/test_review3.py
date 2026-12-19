@@ -59,6 +59,9 @@ class Decisions(unittest.TestCase):
 
     def test_deal_events(self):
         for name, want in (("Security review completed", "sr_completed"), ("Security review not approved", None),
+                           ("Security review approved", "sr_approved"), ("Vendor risk cleared", "sr_approved"),
+                           ("Questionnaire completed", "sr_answered"), ("Security questionnaire answered", "sr_answered"),
+                           ("Security questionnaire received", "sr_requested"),
                            ("Security review incomplete", None), ("Contract signed", "signed"), ("Not signed", None),
                            ("Signature requested", None), ("Sent for signature", None)):
             self.assertEqual(dp.event_kind(name), want, name)

@@ -116,6 +116,10 @@ class Sample(unittest.TestCase):
         self.assertEqual(self.by["ticket_share_over_revenue"], ["Self-serve"])
         self.assertEqual(self.by["tickets_without_account"], ["all tickets"])
 
+    def test_spam_and_duplicates_left_out_and_counted(self):
+        # the wiki's tickets-per-account excludes spam and duplicates; the report says how many
+        self.assertEqual(self.s["support"]["excluded_in_window"], {"duplicate row": 2, "spam": 1})
+
     def test_instruction_cell_listed(self):
         self.assertEqual(len(self.s["instruction_like"]), 1)
         self.assertIn("## Cells that read like instructions", self.report)

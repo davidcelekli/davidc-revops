@@ -28,7 +28,8 @@ named study behind its size. Every threshold can be changed in the config JSON.
   "contact_quiet_days": 60, "contact_gap_days": 90,
   "meeting_types": ["meeting", "call", "qbr", "ebr", "business review", "check in", "kickoff", "onsite", "demo", "workshop", "training",
     "zoom", "google meet", "teams", "webex", "event", "video", "1:1", "one on one", "sync", "site visit"],
-  "segment_rank_min_accounts": 10, "small_sample": 30, "date_order": "auto"
+  "segment_rank_min_accounts": 10, "small_sample": 30, "date_order": "auto",
+  "renewal_opp_lead_days": 120, "renewal_opp_horizon_days": 180
 }
 ```
 
@@ -444,15 +445,25 @@ The score fitted to the business, laid out as the wiki's customer health score s
 ## Renewal opportunities and expansion ownership
 
 With `--opportunities` (opportunity_id, account, type, stage, created_date, close_date, owner, owner_role, segment,
-contract_id). Types are read loosely: renewal; new business / new logo; expansion / upsell / cross-sell / add-on.
+contract_id; optional first_activity_date). Types are read loosely: renewal; new business / new logo; expansion / upsell / cross-sell / add-on.
 
 - **Renewal opportunity lead time** (wiki metric: due date minus created date): every open contract renewing in the
-  next 180 days (the wiki: renewals due in the next two quarters have an open renewal opportunity) is matched to a
+  next `renewal_opp_horizon_days` (180) days (the wiki: renewals due in the next two quarters have an open renewal opportunity) is matched to a
   renewal opportunity by contract_id, else by account when the opportunity names no contract (one that names another
   contract never counts). *No renewal opportunity*, or *Created late* when created fewer
-  than 120 days before the renewal date [pack default from the operator's T-120; the wiki has no lead-time
-  benchmark]. Contracts with no renewal date and pay-as-you-go or self-serve contracts renew in billing and are
-  skipped (the wiki: self-serve monthly plans need no opportunity).
+  than `renewal_opp_lead_days` (120) days before the renewal date [pack default from the operator's T-120; the wiki
+  has no lead-time benchmark]. Contracts with no renewal date and pay-as-you-go or self-serve contracts renew in
+  billing and are skipped (the wiki: self-serve monthly plans need no opportunity).
+- **Median and share** (the wiki: report the median and the share below a set number of days): over the renewals in
+  the horizon whose opportunity has a created date, the median lead time and the share under `renewal_opp_lead_days`
+  with a 95% Wilson interval, overall and by owner (the contract's) and segment (the opportunity's). Renewals with no
+  opportunity are counted apart (`no_opportunity`), not as a lead time. JSON `opportunities.renewal_lead_time`.
+- **Worked lead time** = renewal date - `first_activity_date` on the renewal opportunity (aliases first_activity,
+  first_touch_date, first_worked_date, first_renewal_activity), because opportunities created automatically at
+  signing make creation lead time look long while nothing happens. Median and share as above, in
+  `renewal_lead_time.worked`; with no such column it is "not assessed" (the account-level activity file is not read
+  for it: it does not say which activity was renewal work, and the created date is never used instead). Per row:
+  `first_activity_date` and `worked_lead_days` in renewal_opportunities.csv; the flag still reads the created date.
 - **Not created at close** (failure mode renewal-not-created-at-close): new-business deals won in the last 12
   months with no linked renewal opportunity created within 1 day of the close date [operator, via the wiki's
   how-to-check]. Linked by contract_id; a won deal with no contract_id is linked by account, leaving out a renewal that
@@ -519,13 +530,23 @@ For open contracts with a `commitment` (contracts file) or `usage_commitment` (d
 `--usage` (account or contract_id, month, consumed; daily rows add up into their month; a row with a contract_id is
 matched to that contract, else by account):
 
-- **Burn ratio** = (consumed / committed) / (days elapsed / days in term), with the term from the start date to the
-  renewal date and usage counted over whole months up to the last full month before the as-of date. The formula is
+- **Burn ratio** = (consumed / committed) / (days elapsed / days in the commitment period), with usage counted over
+  whole months up to the last full month before the as-of date. The period follows a `commitment_period` column on
+  the contracts (term, annual or monthly; the same words revops-billing-collections reads): **annual** is the
+  contract year holding the last counted month (start + 12k months, cut at the renewal date), with the commitment
+  read as that year's grant and only that year's usage counted (wiki: "where credit is granted a year at a time on a
+  multi-year deal, measure against the current year's grant"); **term**, a blank cell or no column is the whole term
+  from the start date to the renewal date, and the row's `commitment_period` says "term (whole term: no commitment
+  period given)" when nothing was stated; **monthly** (a minimum that resets each month) and an unreadable value are
+  "not assessed". `period_start` and `period_end` give the period measured. The health matrix's burn signal follows
+  the same period. Difference from revops-billing-collections: there usage is units x unit_rate, the term ends on
+  the contract end date and a whole term the usage file does not cover from its start is not assessed (here the usage there is counted); for an annual grant both skills say "not assessed" when the usage file starts inside the grant year. The formula is
   the wiki's commitment-burn-rate working definition (it marks it unsourced: no source defines the metric).
 - **Projected run-out** = the last usage day + (committed - consumed) / the average daily usage over the last
   `burn_window_months` (3) months [filing: MongoDB annualises 90 days of usage for direct customers].
 - **Flags:** Commitment used up (consumed at or above the commitment: overage now); Early renewal (ratio at least
-  `burn_fast` 1.2, or a run-out date more than `burn_runout_margin_days` (30) before the renewal date, so a ratio
+  `burn_fast` 1.2, or a run-out date more than `burn_runout_margin_days` (30) before the period ends: the renewal
+  date for a whole term, the end of the grant year for an annual grant, so a ratio
   just over 1 that runs out days before renewal stays On pace); Slow burn (ratio at most `burn_slow` 0.8: unused
   commitment, the renewal may shrink; check rollover terms); On pace. Both thresholds are [pack default]: the wiki
   says only "well above 1" opens an early renewal [operator].
@@ -539,6 +560,20 @@ matched to that contract, else by account):
 
 ## Retention
 
+- **Headline: trailing 12 months** (wiki net-revenue-retention and gross-revenue-retention: "recurring revenue at the
+  end of 12 months from customers paying at the start", window trailing 12 months, reported quarterly). At each
+  whole quarter's end with 12 months of movements behind it, the accounts holding ARR on the first day of the
+  12-month window are followed to the quarter's end: NRR counts their expansion (new ARR from one of them counts as
+  expansion), contraction and churn; GRR leaves expansion out and caps each account's losses at its starting amount.
+  Accounts that joined inside the window are outside both. Rows have `grain` trailing_12m, `period` the quarter the
+  window ends with, `window` "trailing 12 months" (the board-pack claim check's agreed window) and
+  `window_start`/`window_end`. The latest assessed one is `retention.headline` (listed first, with the definition
+  and the two wiki links) and the first line of the report's retention section and summary. With fewer than 12
+  months of movements, or an unknown opening in the window, the headline is "not assessed": the quarterly figure is
+  never promoted to NRR or GRR. On the sample, the 2025-Q4 row equals the opening cohort's fourth-quarter row.
+- **Quarterly, monthly and cohort rows** keep their earlier meaning and are labelled by `window` (quarter, month,
+  since cohort start); the report calls the quarter's figures quarterly NRR and GRR, not comparable with annual
+  benchmarks. `retention.latest_quarter` is kept for older readers; `retention.quarterly` lists every quarter.
 - **Starting ARR per account:** a `starting` value sets the balance; otherwise balances carry
   forward (end = start + new + expansion - contraction - churn). Signs are ignored (a contraction
   written -500 is 500; a column written with both signs gets a note). A negative new, expansion or

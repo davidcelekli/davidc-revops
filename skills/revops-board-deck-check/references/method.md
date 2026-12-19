@@ -122,7 +122,23 @@ logo churn and revenue churn differ.
 
 `--definitions definitions.json` adds metrics or overrides these (matched by name or alias). Conflicts
 are grouped by the definition's name, so "NRR 105%" and "net revenue retention 102.5%" for one quarter
-are one metric stated twice. `claim_check.md` lists claimed metrics with no definition.
+are one metric stated twice.
+
+**Definition coverage** (wiki `metrics/metric-definition-coverage.md`): distinct metric names shown in the
+document with a company definition ÷ distinct metric names shown. A definition counts only when the
+company's `--definitions` file gives the metric (by name, alias, or a name the pack knows as an alias of
+it) a `formula`, an `owner` and a `source`, all written by the company: an owner added to a pack formula
+is not a written formula. The pack's built-in definitions are not the company's dictionary; metrics only
+they define are listed under `pack_defined` as a starting point. Not counted as metrics: claims whose
+`role` is `interval_low`, `interval_high` or `sample_size` (build_pack sets these on CI bounds, the n
+behind a rate, simulation runs, and the base of a share: won deals checked, prospects scored, territory
+segments; a count shown for itself, such as logos at the start of the quarter, stays a metric), names ending "interval low/high" or "lower/upper bound"
+(`not_metrics`), and claims whose quote isn't in the document (`not_in_document`). Names are not merged:
+a metric shown under two names counts twice, as the wiki says. Difference from the wiki: inclusions and
+exclusions are not checked as separate fields; the summary's `rule` says so. Summary keys: `metrics`,
+`defined`, `undefined`, `incomplete` (company entries missing a field), `pack_defined`, `not_metrics`,
+`not_in_document`, `rule`. On the pack's sample (no definitions file) this is 0 of 49 for the QBR,
+where it used to say 6 of 59.
 
 ### Matching: rounding and tolerance
 

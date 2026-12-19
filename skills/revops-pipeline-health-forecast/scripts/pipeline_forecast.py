@@ -156,6 +156,11 @@ DEFAULT_CONFIG = {
     # qualified out: excluded before acceptance; with acceptance_stage set, a deal that reached it is a loss
     "unqualified_stage_words": ["unqualified", "disqualified"],
     "acceptance_stage": None,
+    # sales velocity counts open deals at or past this stage (wiki: qualified opportunities); null = acceptance_stage,
+    # else a stage named "Qualified", else every open deal (and the report says so)
+    "qualified_stage": None,
+    # an entry cohort with more than this share still open at the stage hasn't run a full cycle yet
+    "cohort_open_flag": 0.2,
     "decision_maker_words": ["economic buyer", "decision maker", "ceo", "cfo", "coo", "cro", "cto", "cio", "chief",
                              "president", "vp", "vice president", "head", "director", "owner", "founder"],
     "seller_activity_words": ["sent", "scheduled", "demo", "call", "meeting", "email", "presented",
@@ -250,7 +255,8 @@ POSITIVE_INTS = ("scrub_trigger", "history_quarters", "min_stage_n", "segment_mi
                  "source_min_n", "call_swing_min_calls", "small_sample_n", "path_window", "simulation_runs",
                  "simulation_seed", "loss_reason_min_count", "accuracy_snapshot_day")
 FRACTIONS = ("commit_close_goal", "commit_stage_min", "accuracy_goal", "bias_flag", "skip_flag", "swing_share",
-             "alpha", "audit_missing_share", "source_concentration", "push_reason_missing_flag", "call_swing_flag")
+             "alpha", "audit_missing_share", "source_concentration", "push_reason_missing_flag", "call_swing_flag",
+             "cohort_open_flag")
 
 
 def check_config(cfg):
@@ -281,6 +287,8 @@ def check_config(cfg):
             return "pricing_model must be null, 'seat', 'usage' or 'hybrid'"
         if cfg["acceptance_stage"] is not None and not isinstance(cfg["acceptance_stage"], str):
             return "acceptance_stage must be a stage name"
+        if cfg["qualified_stage"] is not None and not isinstance(cfg["qualified_stage"], str):
+            return "qualified_stage must be a stage name"
         if dates_rule.problem(cfg.get("date_order")):
             return dates_rule.problem(cfg.get("date_order"))
         for k in ("excluded_stage_words", "unqualified_stage_words"):
@@ -950,6 +958,62 @@ def stage_table(hist, deals_by_id, order, cfg):
                          "win_probability_low": winp[0], "win_probability_high": winp[1],
                          "small_sample": reached[s] < cfg["small_sample_n"]})
     return rows
+
+
+def entry_cohorts(hist, deals_by_id, order, start, end, cfg):
+    """The wiki's cohort view of stage conversion (metrics/opportunity-stage-conversion.md): per stage, the deals that
+    reached it (entered it or a later stage, so a skipped stage is passed on the day of the later entry) on a day in
+    [start, end), followed to the as-of date whatever their close date. advanced = reached a later stage; open = still
+    open without having advanced; by value uses each deal's current amount."""
+    idx = {s_: i for i, s_ in enumerate(order)}
+    n = len(order)
+    cnt = {k: [0] * n for k in ("entered", "advanced", "open", "won", "lost")}
+    val = {k: [0.0] * n for k in ("entered", "advanced")}
+    for oid, entries in hist.items():
+        d = deals_by_id.get(oid)
+        if not d or d["status"] not in ("won", "lost", "open"):
+            continue
+        got = [(idx[s_], day) for s_, day in entries if s_ in idx]
+        if not got:
+            continue
+        top = max(i for i, _ in got)
+        for i in range(top + 1):
+            day = min(x for j, x in got if j >= i)
+            if not start <= day < end:
+                continue
+            a = amt(d)
+            cnt["entered"][i] += 1
+            val["entered"][i] += a
+            if i < top:
+                cnt["advanced"][i] += 1
+                val["advanced"][i] += a
+            else:
+                cnt[d["status"]][i] += 1
+    rows = []
+    for i, s_ in enumerate(order):
+        e, adv, op = cnt["entered"][i], cnt["advanced"][i], cnt["open"][i]
+        last = i + 1 == n
+        lo, hi = ci(adv, e) if e and not last else (None, None)
+        rows.append({"order": i + 1, "stage": s_, "entered": e, "advanced": None if last else adv, "open": op,
+                     "won_without_advancing": cnt["won"][i], "lost_without_advancing": cnt["lost"][i],
+                     "conversion": round(adv / e, 3) if e and not last else None,
+                     "conversion_low": lo, "conversion_high": hi,
+                     "conversion_value": round(val["advanced"][i] / val["entered"][i], 3)
+                     if val["entered"][i] and not last else None,
+                     "entered_amount": val["entered"][i], "advanced_amount": None if last else val["advanced"][i],
+                     "open_share": round(op / e, 3) if e else None,
+                     "maturing": bool(e) and op / e > cfg["cohort_open_flag"],
+                     "small_sample": e < cfg["small_sample_n"]})
+    return rows
+
+
+def qualified_cut(cfg, order):
+    """The stage from which an open deal counts as qualified for sales velocity, and where that came from."""
+    for key, source in (("qualified_stage", "setting"), ("acceptance_stage", "acceptance stage")):
+        if cfg.get(key) and cfg[key] in order:
+            return cfg[key], source
+    named = [s_ for s_ in order if re.search(r"(?<![a-z])qualif", _text(s_)) and not re.search(r"(un|dis|pre)\s*qualif", _text(s_))]
+    return (named[0], "stage name") if len(named) == 1 else (None, None)
 
 
 def visits(entries, d):
@@ -2726,6 +2790,7 @@ def run():
 
     # ----- stage conversion -----
     stab, medians, stage_prob, prob_conflicts = [], {}, None, []
+    cohorts = None
     pdiff, pmeta = [], None
     crm_by_stage = defaultdict(list)
     for d in live:
@@ -2736,6 +2801,17 @@ def run():
         closed_ids = {d["id"] for d in closed}
         hist_window = {k: v for k, v in hist.items() if k in closed_ids or by_id.get(k, {}).get("status") == "open"}
         stab = stage_table(hist_window, by_id, order, cfg)
+        # the wiki's cohort view: every deal by the day it reached the stage in the history quarters, open ones too
+        crow = entry_cohorts(hist, by_id, order, win_start, cq_start, cfg)
+        cohorts = {"from": win_start.isoformat(), "to": (cq_start - dt.timedelta(days=1)).isoformat(),
+                   "open_flag": cfg["cohort_open_flag"], "rows": crow,
+                   "definition": "deals that entered the stage (or a later one) in the window, followed to the as-of "
+                                 "date: advanced / entered, by count and by current amount"}
+        for r, c in zip(stab, crow):
+            r.update({"cohort_entered": c["entered"], "cohort_advanced": c["advanced"], "cohort_open": c["open"],
+                      "cohort_conversion": c["conversion"], "cohort_conversion_low": c["conversion_low"],
+                      "cohort_conversion_high": c["conversion_high"], "cohort_conversion_value": c["conversion_value"],
+                      "cohort_maturing": c["maturing"]})
         medians = stage_medians(hist_window, by_id, order, cfg)
         skm = stage_time_km(hist_window, by_id, as_of)
         stage_prob = {r["stage"]: r["win_probability"] for r in stab if r["win_probability"] is not None}
@@ -2923,21 +2999,47 @@ def run():
                              nd_known)
 
     # ----- velocity and net new -----
+    # wiki metrics/sales-velocity.md: qualified opportunities only, and each deal type apart
     segs = sorted({d["segment"] for d in deals if d["segment"]}) if "segment" in found else []
-    vel = []
-    for seg in [None] + segs:
-        cl = [d for d in closed if seg is None or d["segment"] == seg]
-        op = [d for d in live if seg is None or d["segment"] == seg]
+    # a cut needs a known stage order: the file order of open stages could put Negotiation before Qualified
+    order_known = order_src in ("config", "inferred from stage history", "numeric prefix")
+    q_stage, q_source = qualified_cut(cfg, order) if order_known else (None, None)
+    q_idx = {s_: i for i, s_ in enumerate(order)}
+
+    def qualified(d):
+        return q_stage is None or (d["stage"] in q_idx and q_idx[d["stage"]] >= q_idx[q_stage])
+    kinds = sorted({type_kind(d["type"]) for d in closed + live}) if "type" in found else []
+    blended = len(kinds) > 1
+    vel, vel_type = [], []
+    for seg, kind in [(None, None)] + [(x, None) for x in segs] + [(None, k) for k in kinds if blended]:
+        cl = [d for d in closed if (seg is None or d["segment"] == seg) and (kind is None or type_kind(d["type"]) == kind)]
+        op = [d for d in live if (seg is None or d["segment"] == seg) and (kind is None or type_kind(d["type"]) == kind)]
+        qop = [d for d in op if qualified(d)]
         w = win_rates(cl, cfg, nd_known)
         wn = [d for d in cl if d["status"] == "won"]
         avg = statistics.mean(map(amt, wn)) if wn else None
         days = [d["cycle"] for d in wn if d["cycle"] is not None]
         cyc = statistics.median(days) if days else None
         enough = len(cl) >= cfg["segment_min_n"]
-        vel.append({"segment": seg or "all", "open_deals": len(op), "avg_won": avg, "win_rate": w["used_count"],
+        (vel if kind is None else vel_type).append({"segment": seg or "all", "deal_type": kind or "all", "blended": blended and kind is None,
+                    "open_deals": len(op), "qualified_open_deals": len(qop),
+                    "avg_won": avg, "win_rate": w["used_count"],
                     "cycle_days": cyc, "closed_n": len(cl), "enough": enough,
-                    "velocity_per_day": velocity(len(op), avg, w["used_count"], cyc) if enough else None,
+                    "velocity_per_day": velocity(len(qop), avg, w["used_count"], cyc) if enough else None,
                     "win_rate_n": w["used_n"], "win_rate_low": w["used_low"], "win_rate_high": w["used_high"]})
+    vel_basis = {"qualified_stage": q_stage, "source": q_source,
+                 "open_counted": "qualified" if q_stage else "all open",
+                 "open_not_qualified": sum(1 for d in live if not qualified(d)),
+                 "open_stage_not_in_order": sum(1 for d in live if q_stage and d["stage"] not in q_idx),
+                 "by_type": blended, "types": kinds,
+                 "definition": "qualified open deals x average won deal x win rate / median won cycle days, "
+                               "per deal type when the data has one"}
+    vel_basis["order_known"] = order_known
+    if not q_stage:
+        not_assessed.append("Velocity from qualified deals: " + (
+            "no stage marks a deal as qualified (none is named Qualified and none was set)" if order_known else
+            "the stage order is unknown (no stage history and none given), so no stage can mark a deal as qualified")
+            + ", so every open deal counts, qualified or not.")
     nn = net_new(deals, hist_labels + [cur_label], fy)
 
     # ----- aging -----
@@ -3292,7 +3394,9 @@ def run():
               ["order", "stage", "reached", "entered", "skipped_share", "conversion_to_next", "win_probability",
                "trusted", "median_days", "open_deals", "open_amount", "below_earlier_stage", "conversion_n",
                "conversion_low", "conversion_high", "win_probability_low", "win_probability_high", "small_sample",
-               "km_median_days", "km_p75_days", "km_n", "km_censored", "won"])
+               "km_median_days", "km_p75_days", "km_n", "km_censored", "won", "cohort_entered", "cohort_advanced",
+               "cohort_open", "cohort_conversion", "cohort_conversion_low", "cohort_conversion_high",
+               "cohort_conversion_value", "cohort_maturing"])
     if slip_basis and prates:
         write_csv(os.path.join(a.out, "close_date_push_rate.csv"), prates, PUSH_RATE_HEAD)
     write_csv(os.path.join(a.out, "losses_by_reason.csv"), loss_rows or [],
@@ -3422,7 +3526,11 @@ def run():
                      # the quarter's whole bookings / week-3 pipeline: deals created after week 3 lift it
                      "bookings_to_pipeline": all_bookings, "all_bookings_coverage": target_coverage(all_bookings),
                      "rule_of_thumb": cfg["rule_of_thumb_coverage"], "week3": conv_rows, **cov},
-        "velocity": vel, "net_new": nn, "aging": aging, "slippage": slippage, "waterfall": wf,
+        "velocity": vel, "velocity_by_type": vel_type, "velocity_basis": vel_basis,
+        "stage_conversion_basis": "stage_conversion.csv reached, conversion_to_next and win_probability: closed deals in "
+                                  "the history quarters with stage history (a close-date cohort; the win probability "
+                                  "weights the stage forecast). The wiki's entry cohort is stage_cohorts and the cohort_* "
+                                  "columns.", "stage_cohorts": cohorts, "net_new": nn, "aging": aging, "slippage": slippage, "waterfall": wf,
         "commit_quality": cq, "category_rates": crates, "category_weight_basis": weight_basis or None, "forecast": fcs, "accuracy": acc,
         "call_trajectory": trajectory, "by_source": by_source, "by_segment": by_segment, "push_reasons": push_reasons,
         "probability_not_rising": {"history": hist_not_rising, "crm": crm_not_rising},
@@ -3622,6 +3730,21 @@ def run():
                      f"{in_cell(r['win_probability'], r['win_probability_low'], r['win_probability_high'], r['reached'], cfg['small_sample_n'])} | "
                      f"{num_txt(r['median_days'])} | {num_txt(r['km_median_days'])} | {num_txt(r['km_p75_days'])} | "
                      f"{'yes' if r['trusted'] else 'no'} |")
+        L += ["", "The table above follows deals by when they closed, which leaves out deals still open and favours fast "
+              "closers; its win probability weights the stage forecast."]
+        if cohorts:
+            L += ["", f"**Conversion by entry cohort** (the preferred view): deals that entered each stage (or a later one) "
+                  f"from {cohorts['from']} to {cohorts['to']}, followed to today whatever their close date. To next = "
+                  "advanced / entered, by count (95% interval) and by value (amount advanced / amount entered, at today's "
+                  f"amounts). A stage where over {cohorts['open_flag']:.0%} of the cohort is still open there hasn't run a "
+                  "full cycle yet: read its rate as a floor.", "",
+                  "| Stage | Entered | Advanced | Still open there | To next (count) | To next (value) | Full cycle run |",
+                  "|---|---|---|---|---|---|---|"]
+            for c in cohorts["rows"]:
+                L.append(f"| {c['stage']} | {c['entered']} | {'-' if c['advanced'] is None else c['advanced']} | {c['open']} | "
+                         f"{in_cell(c['conversion'], c['conversion_low'], c['conversion_high'], c['entered'], cfg['small_sample_n']) if c['advanced'] is not None else '-'} | "
+                         f"{pct(c['conversion_value']) if c['conversion_value'] is not None else '-'} | "
+                         f"{'no, still maturing' if c['maturing'] else 'yes'} |")
     else:
         L.append("Not assessed: no stage history." + (" The stage-weighted forecast uses the CRM's probabilities, which "
                                                      "are often placeholders." if stage_prob else ""))
@@ -3732,12 +3855,23 @@ def run():
               f"above the {bar:.0%} flag: that quarter's coverage depends on one source."
               for q in by_source.get("concentrated_quarters") or []]
 
+    vb = vel_basis
+    qual_txt = (f"qualified open deals (at {vb['qualified_stage']} or later" +
+                (", read from the stage's name" if vb["source"] == "stage name" else "") + f"; {vb['open_not_qualified']} "
+                "open deals at an earlier stage, or a stage outside the order, are left out)" if vb["qualified_stage"] else
+                "open deals (" + ("no stage marks a deal as qualified" if vb["order_known"] else "the stage order is unknown")
+                + ", so every open deal counts, qualified or not)")
     L += ["", "## Velocity and pipeline creation", "",
-          "Velocity = open deals x average won deal x win rate / median cycle days. Segments with under "
-          f"{cfg['segment_min_n']} closed deals are not scored.", "",
-          "| Segment | Open deals | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | Velocity per day |", "|---|---|---|---|---|---|---|"]
-    for v in vel:
-        L.append(f"| {v['segment']} | {v['open_deals']} | {money(v['avg_won']) if v['avg_won'] else '-'} | "
+          f"Velocity = {qual_txt} x average won deal x win rate / median cycle days. Segments and deal types with under "
+          f"{cfg['segment_min_n']} closed deals are not scored."
+          + (" Each deal type has its own row with its own win rate, deal size and cycle: renewals and expansion win more "
+             "often and close faster, so the 'all' rows mix all types together and overstate new business."
+             if vb["by_type"] else ""), "",
+          "| Segment | Deal type | Open deals | Qualified open | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | Velocity per day |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for v in vel + vel_type:
+        L.append(f"| {v['segment']} | {v['deal_type']}{' (blended)' if v['blended'] else ''} | {v['open_deals']} | "
+                 f"{v['qualified_open_deals']} | {money(v['avg_won']) if v['avg_won'] else '-'} | "
                  f"{in_cell(v['win_rate'], v['win_rate_low'], v['win_rate_high'], v['win_rate_n'], cfg['small_sample_n'])} | {num_txt(v['cycle_days'])} | "
                  f"{v['closed_n']} | {money(v['velocity_per_day']) if v['velocity_per_day'] else 'not assessed' if v['enough'] else 'too few'} |")
     L += ["", "Net new pipeline (created minus lost in the quarter; wins are conversion, not removal):", "",

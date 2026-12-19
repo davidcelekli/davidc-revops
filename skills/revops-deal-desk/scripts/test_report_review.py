@@ -57,10 +57,11 @@ class ReaderFigures(unittest.TestCase):
         self.assertRegex(stated, r"Possible leakage: \*\*\$\d")
         self.assertNotIn("states no currency", stated)
 
-    def test_segment_split_says_it_is_not_weighted(self):
+    def test_segment_split_says_how_it_is_weighted(self):
         with tempfile.TemporaryDirectory() as d:
             text, _ = run(d, [line("D1", "Retainer", "recurring")])
-        self.assertIn("- By segment (each deal counted once, not by value): ", text)
+        self.assertIn("- By segment (value-weighted): ", text)
+        self.assertIn("simple mean per deal (each deal counted once, not by value): ", text)
         self.assertNotIn("revops-cpq", text)
         self.assertNotIn("one_time_fees", text)
 

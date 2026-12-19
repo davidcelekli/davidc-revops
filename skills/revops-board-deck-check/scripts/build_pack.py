@@ -90,7 +90,7 @@ class Numbers:
     def rel(self, path):
         return os.path.relpath(path, self.root).replace(os.sep, "/")
 
-    def add(self, key, metric, spec, kind, period=None, segment=""):
+    def add(self, key, metric, spec, kind, period=None, segment="", role=None):
         r = cc.compute(spec, period, self.src, self.ccfg)
         if r.problem or r.value is None:
             self.problems.append({"key": key, "problem": r.problem or "no value"})
@@ -100,6 +100,8 @@ class Numbers:
         shown = fmt(x, kind, self.cfg["currency_symbol"])
         claim = {"metric": metric, "value": shown, "unit": unit, "period": period or r.data_period or "",
                  "segment": segment, "source": spec}
+        if role:   # an interval bound or sample size: shown with its metric, not counted as a metric of its own
+            claim["role"] = role
         self.vals[key] = {"shown": shown, "claim": claim, "raw": x}
         return shown
 
@@ -211,9 +213,11 @@ def collect(inputs, nums):
         if (ps.get("coverage", {}).get("next") or {}).get("gap") is not None:
             nums.add("next_gap", "pipeline gap", J("coverage.next.gap"), "money")
         nums.add("win_rate", "win rate", J("win_rate.used_count", scale=100), "pct")
-        nums.add("win_rate_low", "win rate interval low", J("win_rate.used_low", scale=100), "pct")
-        nums.add("win_rate_high", "win rate interval high", J("win_rate.used_high", scale=100), "pct")
-        nums.add("win_rate_n", "win rate deals", J("win_rate.used_n"), "count")
+        nums.add("win_rate_low", "win rate interval low", J("win_rate.used_low", scale=100), "pct",
+                 role="interval_low")
+        nums.add("win_rate_high", "win rate interval high", J("win_rate.used_high", scale=100), "pct",
+                 role="interval_high")
+        nums.add("win_rate_n", "win rate deals", J("win_rate.used_n"), "count", role="sample_size")
         nums.add("forecast_low", "forecast: commit roll-up", J("forecast.current.low"), "money")
         nums.add("forecast_high", "forecast: best case roll-up", J("forecast.current.high"), "money")
         for key, method, metric in (("forecast_stage_weighted", "stage-weighted", "forecast: stage-weighted"),
@@ -228,11 +232,14 @@ def collect(inputs, nums):
                   "denominator": J("coverage.current.target"), "scale": 100}, "pct", period=ctx["period"])
         nums.add("sim_p10", "simulated P10", J("forecast.current.simulation.p10"), "money")
         nums.add("sim_p90", "simulated P90", J("forecast.current.simulation.p90"), "money")
-        nums.add("sim_runs", "simulation runs", J("forecast.current.simulation.runs"), "count")
+        nums.add("sim_runs", "simulation runs", J("forecast.current.simulation.runs"), "count",
+                 role="sample_size")
         nums.add("commit_close_rate", "commit close rate", J("commit_quality.rate", scale=100), "pct")
-        nums.add("commit_low", "commit close rate interval low", J("commit_quality.low", scale=100), "pct")
-        nums.add("commit_high", "commit close rate interval high", J("commit_quality.high", scale=100), "pct")
-        nums.add("commit_n", "commit deals", J("commit_quality.n"), "count")
+        nums.add("commit_low", "commit close rate interval low", J("commit_quality.low", scale=100), "pct",
+                 role="interval_low")
+        nums.add("commit_high", "commit close rate interval high", J("commit_quality.high", scale=100), "pct",
+                 role="interval_high")
+        nums.add("commit_n", "commit deals", J("commit_quality.n"), "count", role="sample_size")
         nums.add("commit_close_goal", "commit close goal", J("config.commit_close_goal", scale=100), "pct")
         nums.add("aged_flagged", "deals aged past twice the stage median", J("aging.flag"), "count")
         nums.add("slipped_out", "deals pushed out of the quarter", J("slippage.out_of_quarter"), "count")
@@ -260,7 +267,7 @@ def collect(inputs, nums):
         as_of["deal desk"] = ds.get("as_of")
         nums.add("under_approved", "won deals above their approval level",
                  {"json": f, "path": "rule_counts.under_approved"}, "count")
-        nums.add("won_deals", "won deals checked", {"json": f, "path": "won_deals"}, "count")
+        nums.add("won_deals", "won deals checked", {"json": f, "path": "won_deals"}, "count", role="sample_size")
         nums.add("price_errors", "deals with price errors", {"json": f, "path": "rule_counts.price_errors"}, "count")
         nums.add("weighted_discount", "weighted average discount", {"json": f, "path": "discounts.weighted_discount"},
                  "pct1")
@@ -288,7 +295,7 @@ def collect(inputs, nums):
         f = nums.rel(os.path.join(I, "scored_prospects.csv"))
         nums.add("icp_top", "prospects in the top tier", {"file": f, "filter": {"tier": "Tier 1"}, "agg": "count"},
                  "count")
-        nums.add("icp_scored", "prospects scored", {"file": f, "agg": "count"}, "count")
+        nums.add("icp_scored", "prospects scored", {"file": f, "agg": "count"}, "count", role="sample_size")
 
     T = inputs.get("territories")
     if T:
@@ -299,7 +306,7 @@ def collect(inputs, nums):
         nums.add("rebalance_segments", "territory segments to rebalance",
                  {"json": f, "path": "balance.before", "filter": {"verdict": "rebalance"}, "agg": "count"}, "count")
         nums.add("territory_segments", "territory segments", {"json": f, "path": "balance.before", "agg": "count"},
-                 "count")
+                 "count", role="sample_size")
 
     R = inputs.get("revenue")
     if R:

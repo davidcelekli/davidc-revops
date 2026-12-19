@@ -12,7 +12,7 @@ Source labels as in `../../revops-icp-scoring/references/method.md`: [research],
   "closed_window": "quarters", "history_quarters": 4, "fiscal_year_start_month": 1,
   "closed_from": null, "closed_to": null,
   "early_window_days": 30, "path_window": 3, "small_sample_n": 30, "alpha": 0.05,
-  "contact_bands": [0, 1, 2, 4], "skip_flag": 0.5,
+  "contact_bands": [0, 1, 2, 4], "skip_flag": 0.5, "cohort_open_flag": 0.2,
   "comm_types": {"email": ["email", "e-mail", "mail"], "call": ["call", "phone", "dial"],
                  "meeting": ["meeting", "demo", "visit", "onsite", "video", "zoom", "google meet", "webex", "calendar",
                              "video call", "zoom call", "teams call", "=teams", "=microsoft teams",
@@ -190,6 +190,27 @@ By type and segment: each group against all other deals at each stage, two-propo
 
 One group against the rest mirrors: when one type is well above, the others can come out below.
 
+The table above is a close-date cohort: it leaves out deals still open and so favours fast closers. It stays
+because the group tests, the pipeline forecast's agreement test and the pack's cross-skill checks read it.
+
+**Entry cohort** (wiki [opportunity stage conversion](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/opportunity-stage-conversion.md),
+the preferred view; `cohort_*` columns in `conversion_by_type.csv`, `conversion.entry_cohort` in the summary):
+
+```
+entered(s)          = deals that reached s (entered it or a later stage) on a day in the closed window, open, won or
+                      lost, whatever their close date (a skipped stage is passed on the day of the later entry)
+advanced(s)         = of those, deals that reached a later stage by the as-of date
+open(s)             = of those, deals still open at s
+conversion(s)       = advanced(s) / entered(s), with a 95% Wilson interval
+conversion by value = amount of advanced(s) / amount of entered(s), at each deal's current amount
+```
+
+Overall, by type and by segment (a group row appears where the group has closed deals at that stage). With
+`closed_window: all` every entry counts. A cohort with more than 20% of its deals still open at the stage
+(`cohort_open_flag`, column `cohort_maturing`) hasn't run a full sales cycle, as the wiki says a cohort needs;
+its rate is a floor [pack default]. `revops-pipeline-health-forecast` counts the entry cohort the same way, and a
+test checks the two agree on the same fixture. The group tests stay on the close-date table.
+
 ## Engagement vs outcome (`engagement_vs_outcome.csv`)
 
 Exposure bias: a deal that stays open longer collects more of everything, and in B2B the deals that stay
@@ -303,6 +324,24 @@ Ranked by amount. Each row says why. They are questions for the deal review, not
 (no type column, or a blank type), the benchmark basis is the stage alone ("won-deal P75 is 28 (Demo)"), and
 the report's table has no Type column; the CSV keeps its `type` column, blank.
 
+## Stakeholders per open opportunity (`stakeholders_by_stage.csv`, `stakeholders` in the summary)
+
+Wiki [stakeholders per opportunity](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/stakeholders-per-opportunity.md):
+
+```
+stakeholders per opportunity = engaged contacts summed over open opportunities / those opportunities,
+                               by current stage, for all deals and per deal type
+```
+
+- Engaged contacts are `contacts_engaged`: distinct contacts who attended a meeting or replied, under the same
+  rules as above (with no direction in the file, any activity counts and the report says so).
+- A deal whose engagement can't be told (`contacts_engaged` blank) is left out of both sides and counted
+  (`not_assessed`).
+- Without an activities file but with contact roles, contacts linked with a role stand in (`basis` "contact
+  roles"); the report and the not-assessed list say that counts people added, not people engaged, and runs high.
+- The early decision-maker rate is also given per deal type (`single_threading.by_type`), each type under the
+  same 5% not-assessed rule; the wiki reports new business and expansion apart.
+
 ## Scope of each section
 
 The report says under each heading which deals it reads, because they differ:
@@ -310,7 +349,8 @@ The report says under each heading which deals it reads, because they differ:
 | Section | Deals |
 |---|---|
 | How deals move | closed in the closed window, and open at as-of; with stage history |
-| Stage conversion | closed in the closed window, with stage history |
+| Stage conversion | closed in the closed window, with stage history; the entry cohort: every deal that entered a stage in the closed window, open ones too |
+| Stakeholders per open opportunity | open at as-of |
 | Engagement and outcome | closed in the closed window; the early window only those still open on day N |
 | Won vs lost paths | closed in the closed window with `path_window` + 1 stage entries |
 | Stalled open deals | open at as-of; benchmarks from won deals in the closed window |

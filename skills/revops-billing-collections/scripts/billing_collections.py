@@ -1498,8 +1498,13 @@ def usage_billing(contracts, usage, ledger, as_of, cfg):
 
 
 def commitment_burn(contracts, usage, as_of, cfg):
-    """(consumed / committed) / (days elapsed / days in the period), run-out at the recent pace. Same rule and
-    defaults as revops-renewals."""
+    """(consumed / committed) / (days elapsed / days in the period), run-out at the recent pace. The period is the
+    contract year holding the last counted month for an annual commitment (that year's grant), else the whole term;
+    a monthly minimum is not assessed. revops-renewals uses the same period rule and the same burn_fast, burn_slow,
+    burn_window_months and burn_runout_margin_days defaults, but differs in three ways: here usage is units x
+    unit_rate and the term ends on the contract end date, and a period the usage file does not cover from its start
+    is not assessed; renewals reads usage in the commitment's own unit, ends the term on the renewal date and, for a
+    whole term only, counts the usage it has (a grant year the usage does not cover is not assessed there too)."""
     out = []
     if usage is None:
         return out

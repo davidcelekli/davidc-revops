@@ -1016,6 +1016,8 @@ def validate_claims(doc):
             raise InputError(f"claim '{cid}' has no value")
         if c.get("source") is not None and not isinstance(c.get("source"), dict):
             raise InputError(f"claim '{cid}': source must be an object")
+        if c.get("role") is not None and c["role"] not in ROLES:
+            raise InputError(f"claim '{cid}': unknown role '{c['role']}' (use {', '.join(ROLES)})")
         if isinstance(c.get("source"), dict) and c["source"].get("agg") not in (None,) + AGGS:
             raise InputError(f"claim '{cid}': unknown agg '{c['source'].get('agg')}' (use {', '.join(AGGS)})")
     return doc["claims"]
@@ -1164,10 +1166,13 @@ class Definitions:
             known = self.find(d["name"]) or next((self.find(a) for a in d.get("aliases") or [] if self.find(a)), None)
             if known:
                 known.update({k: v for k, v in d.items() if k not in ("name", "aliases")})
+                # what the company itself wrote, kept apart from the pack's text it overrides: definition coverage
+                # counts only the company's own formula, owner and source
+                known.setdefault("company", {}).update(d)
                 for a in [] if known.get("variant_of") else [d["name"]] + list(d.get("aliases") or []):
                     self.by[metric_key(a)] = known
             else:
-                self._add(dict(d))
+                self._add(dict(d, company=dict(d)))
 
     def _add(self, d):
         self.defs.append(d)
@@ -1223,7 +1228,7 @@ def check_definitions(doc):
             raise InputError(f"definition {i + 1} has no name")
         if not isinstance(d.get("aliases", []), list) or not all(isinstance(a, str) for a in d.get("aliases", [])):
             raise InputError(f"definition '{d['name']}': aliases must be a list of names")
-        for k in ("window", "formula", "owner", "basis", "caveat"):
+        for k in ("window", "formula", "owner", "source", "basis", "caveat"):
             if d.get(k) is not None and not isinstance(d[k], str):
                 raise InputError(f"definition '{d['name']}': {k} must be text")
     return doc
@@ -1510,12 +1515,65 @@ def unclaimed(doc, claims, years=None):
     return out
 
 
-def definition_coverage(claims, defs):
-    """Which claimed metrics have a written definition (wiki metric-definition-coverage: one name per metric)."""
-    names = sorted({(c.get("metric") or "").strip() for c in claims if c.get("kind") != "label"} - {""},
-                   key=str.lower)
-    undefined = [m for m in names if not defs.lookup(m)[0]]
-    out = {"metrics": len(names), "defined": len(names) - len(undefined), "undefined": undefined}
+# A claim's optional "role" marks a number that qualifies a metric rather than being one: the bounds of its interval,
+# and its sample size (the n behind a rate or simulation, or the base a share is out of: the 200 in "31 of 200
+# prospects"). Bounds are also recognised by name ("win rate interval low"). A count shown for itself (new logos,
+# logos at the start of the quarter) stays a metric.
+ROLES = ("interval_low", "interval_high", "sample_size")
+BOUND_NAME = re.compile(r"\b(?:interval|ci|confidence interval)\s+(?:low|high|lower|upper)$|\b(?:lower|upper) bound$")
+DEFINITION_NEEDS = ("formula", "owner", "source")   # wiki metric-definition-coverage: formula, source and owner
+
+
+def not_a_metric(c):
+    """Why a claimed number isn't a metric of its own ("" when it is one)."""
+    role = c.get("role")
+    if role == "sample_size":
+        return "sample size or base of a share"
+    if role in ("interval_low", "interval_high") or BOUND_NAME.search(metric_key(c.get("metric"))):
+        return "interval bound"
+    return ""
+
+
+def definition_coverage(claims, defs, results=None):
+    """Wiki metric-definition-coverage: distinct metrics shown in the document that have a company definition with a
+    formula, an owner and a source ÷ distinct metrics shown. A name is one metric (aliases are not merged); a claim
+    whose quote isn't in the document, an interval bound or a sample size is not counted. The pack's built-in
+    definitions are not the company's dictionary: metrics only they define are listed as suggestions."""
+    found = {r["id"]: r.get("quote_found", True) for r in results or []}
+    names, skipped, unshown = set(), {}, set()
+    for c in claims:
+        m = (c.get("metric") or "").strip()
+        if not m or c.get("kind") == "label":
+            continue
+        why = not_a_metric(c)
+        if why:
+            skipped.setdefault(m, why)
+        elif not found.get(c.get("id"), True):
+            unshown.add(m)
+        else:
+            names.add(m)
+    names = sorted(names, key=str.lower)
+    undefined, incomplete, pack = [], [], []
+    for m in names:
+        d = defs.lookup(m)[0]
+        company = (d or {}).get("company")
+        if company is None:
+            undefined.append(m)
+            if d:
+                pack.append(m)
+            continue
+        missing = [k for k in DEFINITION_NEEDS if not str(company.get(k) or "").strip()]
+        if missing:
+            undefined.append(m)
+            incomplete.append({"metric": m, "missing": missing})
+    out = {"metrics": len(names), "defined": len(names) - len(undefined), "undefined": undefined,
+           "rule": "a metric counts as defined when the company's definitions file gives it a formula, an owner and "
+                   "a source; the pack's built-in definitions don't count; inclusions and exclusions are not checked "
+                   "separately; a shown name finds the company's entry through the entry's own names, the pack's "
+                   "aliases of a metric the entry overrides, and 'target' or a window word stripped from the name",
+           "incomplete": incomplete, "pack_defined": pack,
+           "not_metrics": [{"metric": m, "why": skipped[m]} for m in sorted(skipped, key=str.lower)],
+           "not_in_document": sorted(unshown - set(names), key=str.lower)}
     cav = {}
     for m in names:
         d = defs.lookup(m)[0]
@@ -1547,7 +1605,7 @@ def evaluate(doc_text, claims_doc, root, cfg=None, labels=None, years=None, defi
                       "rounding": "half up, at the precision the number is written with"},
             "counts": counts, "all_true": bool(results) and counts["TRUE"] == len(results),
             "claims": results, "footing": foot, "footing_skipped": tskipped, "conflicts": conflicts(claims, defs),
-            "definition_coverage": definition_coverage(claims, defs),
+            "definition_coverage": definition_coverage(claims, defs, results),
             "unclaimed_numbers": unclaimed(doc_text, claims, years), "instruction_lines": instruction_lines(doc_text)}
 
 
@@ -1654,8 +1712,22 @@ def report_md(res, doc_name, names=None):
     dc = res.get("definition_coverage")
     if dc:
         L += ["", "## Metric definitions", "",
-              f"- {dc['defined']} of {dc['metrics']} claimed metrics have a written definition (formula and window)."
-              + (" No definition: " + ", ".join(_md(m) for m in dc["undefined"]) + "." if dc["undefined"] else "")]
+              f"- {dc['defined']} of {dc['metrics']} metrics shown in the document have a company definition with a "
+              "formula, an owner and a source (the pack's built-in definitions don't count; inclusions and "
+              "exclusions are not checked separately)."
+              + (" No company definition: " + ", ".join(_md(m) for m in dc["undefined"]) + "." if dc["undefined"]
+                 else "")]
+        for x in dc.get("incomplete", []):
+            L.append(f"- {_md(x['metric'])}: the company's entry has no {' or '.join(x['missing'])}.")
+        if dc.get("pack_defined"):
+            L.append("- The pack has a definition to start from for: " + ", ".join(_md(m) for m in dc["pack_defined"])
+                     + ". Copy it into the company's definitions with an owner and a source to count it.")
+        if dc.get("not_metrics"):
+            L.append("- Interval bounds and sample sizes are not counted as metrics: "
+                     + ", ".join(_md(x["metric"]) for x in dc["not_metrics"]) + ".")
+        if dc.get("not_in_document"):
+            L.append("- Not counted, because their quote isn't in the document: "
+                     + ", ".join(_md(m) for m in dc["not_in_document"]) + ".")
         for x in dc.get("caveats", []):
             L.append(f"- {x['metric'][:1].upper() + x['metric'][1:]}: {x['formula']}. Caveat: {x['caveat']}."
                      + (f" Not TRUE without a stated basis: {x['basis']}." if x["basis"] else ""))
@@ -1748,8 +1820,9 @@ def run():
     ap.add_argument("--claims", help="claims.json written from the document")
     ap.add_argument("--data", default=".", help="folder the claims' file paths are relative to")
     ap.add_argument("--config")
-    ap.add_argument("--definitions", help="definitions.json: {\"definitions\": [{name, aliases, formula, window, "
-                                          "owner}]}, added to the built-in metric definitions")
+    ap.add_argument("--definitions", help="definitions.json: the company's metric dictionary, {\"definitions\": "
+                                          "[{name, aliases, formula, window, owner, source}]}, added to the built-in "
+                                          "metric definitions; only these count toward definition coverage")
     ap.add_argument("--prep", action="store_true", help="profile the data folder and propose a config, then stop")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

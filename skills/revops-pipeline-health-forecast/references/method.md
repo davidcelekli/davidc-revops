@@ -29,7 +29,8 @@ Keys left out keep their defaults. Other keys: `segment_min_n`, `median_min_n`,
 `decision_maker_words`, `risk_points`, `source_min_n`, `source_concentration`,
 `push_reason_missing_flag`, `call_swing_flag`, `call_swing_min_calls`, `small_sample_n`,
 `path_window`, `simulation_runs`, `simulation_seed`, `tracking_signal_flag`, `loss_reason_min_count`,
-`excluded_stage_words`, `unqualified_stage_words`, `cutoff_days_before_call`, `forecast_discipline`. A value out of
+`excluded_stage_words`, `unqualified_stage_words`, `cutoff_days_before_call`, `forecast_discipline`,
+`qualified_stage` (velocity; see below), `cohort_open_flag` (stage conversion; see below). A value out of
 range (for example `history_quarters` of 0, or a fraction above 1) stops the run with a JSON
 error naming the key.
 
@@ -226,6 +227,25 @@ conversion(s)       = reached(next stage) / reached(s)
 win probability(s)  = won among reached(s) / reached(s)
 ```
 
+This is a close-date cohort: it leaves out deals still open and so favours fast closers. It stays because the
+stage-weighted forecast needs each stage's win probability from finished deals, and `conversion_to_next` keeps
+its meaning for anything that reads it (`stage_conversion_basis` in the summary says so).
+
+**Entry cohort** (wiki [opportunity stage conversion](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/opportunity-stage-conversion.md), the preferred view; JSON `stage_cohorts`, `cohort_*` columns in `stage_conversion.csv`):
+
+```
+entered(s)          = deals that reached s (entered it or a later stage) on a day in the history quarters,
+                      open, won or lost, whatever their close date (a skipped stage is passed on the day of the later entry)
+advanced(s)         = of those, deals that reached a later stage by the as-of date
+open(s)             = of those, deals still open at s
+conversion(s)       = advanced(s) / entered(s), with a 95% Wilson interval
+conversion by value = amount of advanced(s) / amount of entered(s), at each deal's current amount
+```
+
+A cohort with more than 20% of its deals still open at the stage (`cohort_open_flag`, `cohort_maturing`) hasn't
+run a full sales cycle, as the wiki says a cohort needs; its rate is a floor [pack default]. revops-stage-conversion
+counts the entry cohort the same way, per deal type and segment too.
+
 Counting "entered s or later" keeps a skipped stage from breaking the funnel. Probabilities come
 from history, not CRM defaults: Pipedrive defaults stages to 100% [company docs]; Forrester says
 sales ops should calculate probabilities across many deals rather than ask reps [research firm].
@@ -338,9 +358,23 @@ question, not a ranking. No external coverage-by-source or funnel benchmark is u
 ## Velocity and net new pipeline
 
 ```
-velocity ($/day) = open deals x average won deal x win rate / median won cycle days
+velocity ($/day) = qualified open deals x average won deal x win rate / median won cycle days
 net new          = pipeline created in the quarter - pipeline lost in the quarter
 ```
+
+Wiki [sales velocity](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sales-velocity.md):
+- **Qualified open deals**: open deals at or past the qualification stage. That stage is `qualified_stage` when set,
+  else `acceptance_stage`, else the one stage in the order whose name reads "qualified" (not "unqualified",
+  "disqualified" or "prequalified"). The cut needs a known stage order (given, inferred from stage history, or
+  numeric prefixes): the file order of open stages could put Negotiation before Qualified. With none of these,
+  every open deal counts, and the report, `velocity_basis` and the not-assessed list say so [pack default]. `open_deals` keeps the count of every open deal;
+  `qualified_open_deals` is the one the formula uses. Open deals whose stage is not in the order are not counted
+  as qualified (`velocity_basis.open_stage_not_in_order`).
+- **Per deal type**: with a type column holding more than one kind (new business, expansion, renewal, other, read
+  from the type's words as in By deal type), each kind gets its own row (`deal_type`) with its own win rate,
+  average won deal and cycle; renewals win more often and close faster, so one blended win rate overstates new
+  business. These rows are in `velocity_by_type`; `velocity` keeps one row per segment as before, marked `blended`
+  when the data has more than one kind.
 
 **Sales cycle** (wiki [sales cycle length](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sales-cycle-length.md)):
 median days from acceptance to close, for won deals and separately for lost ones. With `acceptance_stage`
@@ -353,7 +387,7 @@ When most won deals reached the acceptance stage on the day they closed, the med
 report says so (`sales_cycle.won_same_day`), and velocity is not assessed rather than infinite.
 
 Velocity formula: Salesforce; split it by segment over at least a quarter: HubSpot [vendor].
-Segments with under 10 closed deals are not scored [pack default]. Net new pipeline as a leading
+Segments and deal types with under 10 closed deals are not scored [pack default]. Net new pipeline as a leading
 indicator: a16z [practitioner]. Wins are conversion, not removal, so they aren't subtracted.
 
 ## Aging and slippage
