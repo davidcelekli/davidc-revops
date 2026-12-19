@@ -1,6 +1,6 @@
 {
  "registry_version": 1,
- "about": "How revops-complete-audit uses the other RevOps skills. For each skill: the questions it answers, the input files it needs (looked up in <data>/<skill>/ first, then <data>/ unless skill_folder_only), the command to run it relative to a skills root ({skill_dir}, {out}, {as_of} and one placeholder per input; [ ] groups are optional), its outputs, and a crosswalk from each finding type it writes to wiki failure modes, metrics and audit question IDs. Locate kinds: csv (rows where columns match; a value ending in * is a prefix), json (dotted path; a finding when the value is a positive number, a non-empty list or object, true, or equals 'equals'), json_list (items of the list at path whose fields match). 'ran' proves a check ran when it found nothing. Wiki failure modes no skill can evidence are listed in interview_only.",
+ "about": "How revops-complete-audit uses the other RevOps skills. For each skill: the questions it answers, the input files it needs (looked up in <data>/<skill>/ first, then <data>/ unless skill_folder_only), the command to run it relative to a skills root ({skill_dir}, {out}, {as_of} and one placeholder per input; [ ] groups are optional), its outputs, and a crosswalk from each finding type it writes to wiki failure modes, metrics and audit question IDs. Locate kinds: csv (rows where columns match; a value ending in * is a prefix), json (dotted path; a finding when the value is a positive number, a non-empty list or object, true, or equals 'equals'), json_list (items of the list at path whose fields match). 'ran' proves a check ran when it found nothing. Wiki failure modes no skill can evidence are listed in interview_only. 'measures' lists metrics a skill computes as values rather than as findings (the file and, for json, the dotted path), so the audit can say which skill measured them.",
  "skills": [
   {
    "name": "revops-icp-scoring",
@@ -979,6 +979,14 @@
       "LLC-Q11"
      ]
     }
+   ],
+   "measures": [
+    {
+     "metric": "pipeline-per-sdr",
+     "file": "lead_lifecycle_summary.json",
+     "kind": "json",
+     "path": "metrics.pipeline_per_sdr_in_period.value"
+    }
    ]
   },
   {
@@ -1420,6 +1428,44 @@
      "questions": [
       "MKT-Q02"
      ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "customer-acquisition-cost",
+     "file": "marketing_summary.json",
+     "kind": "json",
+     "path": "cac_payback.trailing.blended_cac"
+    },
+    {
+     "metric": "marketing-spend-ratio",
+     "file": "marketing_summary.json",
+     "kind": "json",
+     "path": "spend_ratio.marketing_ratio"
+    },
+    {
+     "metric": "gross-margin",
+     "file": "marketing_summary.json",
+     "kind": "json",
+     "path": "unit_economics.gross_margin.rows"
+    },
+    {
+     "metric": "customer-lifetime-value",
+     "file": "marketing_summary.json",
+     "kind": "json",
+     "path": "unit_economics.lifetime_value.rows"
+    },
+    {
+     "metric": "ltv-to-cac-ratio",
+     "file": "marketing_summary.json",
+     "kind": "json",
+     "path": "unit_economics.lifetime_value.rows"
+    },
+    {
+     "metric": "magic-number",
+     "file": "marketing_summary.json",
+     "kind": "json",
+     "path": "unit_economics.magic_number.rows"
     }
    ]
   },
@@ -2264,6 +2310,20 @@
       "PIP-Q05"
      ]
     }
+   ],
+   "measures": [
+    {
+     "metric": "sales-velocity",
+     "file": "pipeline_summary.json",
+     "kind": "json",
+     "path": "velocity"
+    },
+    {
+     "metric": "sales-cycle-length",
+     "file": "pipeline_summary.json",
+     "kind": "json",
+     "path": "sales_cycle.won_median"
+    }
    ]
   },
   {
@@ -2910,6 +2970,14 @@
       "PIP-Q19"
      ]
     }
+   ],
+   "measures": [
+    {
+     "metric": "enablement-content-usage",
+     "file": "win_loss_summary.json",
+     "kind": "json",
+     "path": "content_usage"
+    }
    ]
   },
   {
@@ -3433,6 +3501,14 @@
       "HND-Q10",
       "HND-Q08"
      ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "contract-cycle-time",
+     "file": "deal_desk_summary.json",
+     "kind": "json",
+     "path": "procurement.contract.cycle_days.all"
     }
    ]
   },
@@ -4065,6 +4141,13 @@
       "DDK-Q04"
      ]
     }
+   ],
+   "measures": [
+    {
+     "metric": "remaining-performance-obligations",
+     "file": "rpo.csv",
+     "kind": "csv"
+    }
    ]
   },
   {
@@ -4525,6 +4608,14 @@
       "ONB-Q07"
      ]
     }
+   ],
+   "measures": [
+    {
+     "metric": "customer-satisfaction-score",
+     "file": "onboarding_support_summary.json",
+     "kind": "json",
+     "path": "support.csat.csat"
+    }
    ]
   },
   {
@@ -4931,6 +5022,35 @@
       "CSM-Q01",
       "CSM-Q02"
      ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "net-revenue-retention",
+     "file": "renewals_summary.json",
+     "kind": "json",
+     "path": "retention.headline.nrr_pct"
+    },
+    {
+     "metric": "gross-revenue-retention",
+     "file": "renewals_summary.json",
+     "kind": "json",
+     "path": "retention.headline.grr_pct"
+    },
+    {
+     "metric": "logo-churn-rate",
+     "file": "retention.csv",
+     "kind": "csv"
+    },
+    {
+     "metric": "arr-bridge",
+     "file": "retention.csv",
+     "kind": "csv"
+    },
+    {
+     "metric": "product-adoption-depth",
+     "file": "adoption_depth.csv",
+     "kind": "csv"
     }
    ]
   },

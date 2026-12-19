@@ -2,18 +2,18 @@
  "definitions": [
   {
    "aliases": [],
-   "basis": "CRM export",
    "formula": "count of the period, test records left out",
    "name": "bookings",
    "owner": "RevOps",
+   "source": "CRM export",
    "window": "fiscal quarter"
   },
   {
    "aliases": [],
-   "basis": "CRM export",
    "formula": "count of the period, test records left out",
    "name": "pilot conversion",
    "owner": "RevOps",
+   "source": "CRM export",
    "window": "fiscal quarter"
   }
  ]

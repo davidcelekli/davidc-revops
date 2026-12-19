@@ -72,7 +72,7 @@ Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of da
 
 Scope: deals closed 2025-10-01 to 2026-09-30, with stage history (open deals are left out).
 
-Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the next stage. The pipeline report counts stage conversion the same way. Each group is tested against all other deals at each stage (two-proportion test, Bonferroni over 26 comparisons where both sides have 30+ deals).
+Closed deals with stage history, picked by close date (a close-date cohort: it leaves out deals still open and favours fast closers; the entry cohort below doesn't). Reached = entered the stage or any later one; advanced = reached the next stage. The pipeline report counts stage conversion the same way. Each group is tested against all other deals at each stage (two-proportion test, Bonferroni over 26 comparisons where both sides have 30+ deals).
 
 | Group | Stage | Reached | Advanced | Conversion | Verdict |
 |---|---|---|---|---|---|
@@ -108,6 +108,31 @@ Closed deals with stage history. Reached = entered the stage or any later one; a
 | segment: SMB | Qualified | 428 | 355 | 83% (79%-86%, n=428) | no clear difference |
 | segment: SMB | Solution | 355 | 286 | 81% (76%-84%, n=355) | no clear difference |
 | segment: SMB | Proposal | 286 | 185 | 65% (59%-70%, n=286) | no clear difference |
+
+**Conversion by entry cohort** (the preferred view): deals that entered each stage (or a later one) from 2025-10-01 to 2026-09-30, open deals included, followed to the as-of date whatever their close date. Conversion = advanced / entered, by count and by value (amount advanced / amount entered, at today's amounts). Where over 20% of a cohort is still open at the stage it hasn't run a full cycle yet: read its rate as a floor. Per type and segment: the cohort columns in `conversion_by_type.csv`.
+
+| Group | Stage | Entered | Advanced | Still open there | Conversion (count) | Conversion (value) | Full cycle run |
+|---|---|---|---|---|---|---|---|
+| All | Discovery | 1269 | 1018 | 0 | 80% (78%-82%, n=1269) | 80% | yes |
+| All | Qualified | 1029 | 835 | 0 | 81% (79%-83%, n=1029) | 79% | yes |
+| All | Solution | 846 | 696 | 0 | 82% (80%-85%, n=846) | 83% | yes |
+| All | Proposal | 700 | 418 | 1 | 60% (56%-63%, n=700) | 56% | yes |
+| type: Expansion | Discovery | 331 | 276 | 0 | 83% (79%-87%, n=331) | 84% | yes |
+| type: Expansion | Qualified | 282 | 227 | 0 | 80% (75%-85%, n=282) | 77% | yes |
+| type: Expansion | Solution | 226 | 177 | 0 | 78% (72%-83%, n=226) | 84% | yes |
+| type: Expansion | Proposal | 181 | 148 | 1 | 82% (76%-87%, n=181) | 78% | yes |
+| type: New business | Discovery | 696 | 548 | 0 | 79% (76%-82%, n=696) | 78% | yes |
+| type: New business | Qualified | 552 | 442 | 0 | 80% (77%-83%, n=552) | 78% | yes |
+| type: New business | Solution | 454 | 364 | 0 | 80% (76%-84%, n=454) | 79% | yes |
+| type: New business | Proposal | 363 | 176 | 0 | 48% (43%-54%, n=363) | 44% | yes |
+| type: Partner | Discovery | 40 | 34 | 0 | 85% (71%-93%, n=40) | 78% | yes |
+| type: Partner | Qualified | 34 | 32 | 0 | 94% (81%-98%, n=34) | 94% | yes |
+| type: Partner | Solution | 34 | 26 | 0 | 76% (60%-88%, n=34) | 80% | yes |
+| type: Partner | Proposal | 28 | 28 | 0 | 100% (88%-100%, n=28); small sample | 100% | yes |
+| type: Renewal | Discovery | 202 | 160 | 0 | 79% (73%-84%, n=202) | 77% | yes |
+| type: Renewal | Qualified | 161 | 134 | 0 | 83% (77%-88%, n=161) | 84% | yes |
+| type: Renewal | Solution | 132 | 129 | 0 | 98% (94%-99%, n=132) | 96% | yes |
+| type: Renewal | Proposal | 128 | 66 | 0 | 52% (43%-60%, n=128) | 46% | yes |
 
 ## Engagement and outcome
 
@@ -166,12 +191,36 @@ Won vs lost medians:
 
 Timing, closed deals (medians, won / lost): longest silence 13 / 9 days; days between stage changes 11.5 / 11.5; last communication to stage change 2.5 / 2. Per deal: `deal_engagement.csv`.
 
+## Stakeholders per open opportunity
+
+Scope: deals open on 2026-12-01, by their current stage. Stakeholders = distinct buyer contacts who attended a meeting or replied on the deal, summed over its stage's open deals / those deals. Engaged: attended a meeting or replied (inbound); a contact we only emailed or called is touched, not engaged. Deals where engagement can't be told are left out of both sides and counted. Each deal type has its own rows. Full table: `stakeholders_by_stage.csv`.
+
+| Stage | Deal type | Open deals | Stakeholders per deal | Median | Not assessed |
+|---|---|---|---|---|---|
+| Qualified | all | 14 | 1.9 | 2 | 0 |
+| Qualified | New business | 12 | 1.8 | 2 | 0 |
+| Qualified | Partner | 2 | 2.5 | 2.5 | 0 |
+| Solution | all | 16 | 2.5 | 2 | 0 |
+| Solution | Expansion | 4 | 2.8 | 2 | 0 |
+| Solution | New business | 11 | 2.4 | 2 | 0 |
+| Solution | Partner | 1 | 3 | 3 | 0 |
+| Proposal | all | 33 | 2.3 | 2 | 0 |
+| Proposal | Expansion | 4 | 1.8 | 2 | 0 |
+| Proposal | New business | 22 | 2.2 | 2 | 0 |
+| Proposal | Partner | 1 | 1 | 1 | 0 |
+| Proposal | Renewal | 6 | 3.2 | 3.5 | 0 |
+| Negotiation | all | 10 | 2.2 | 2.5 | 0 |
+| Negotiation | New business | 7 | 2.3 | 3 | 0 |
+| Negotiation | Partner | 1 | 1 | 1 | 0 |
+| Negotiation | Renewal | 2 | 2.5 | 2.5 | 0 |
+
 ## Decision-makers and single-threaded deals
 
 Scope: open deals at a late stage at the as-of date; the decision-maker rate over deals in scope that reached stage 2. Engaged: attended a meeting or replied (inbound); a contact we only emailed or called is touched, not engaged.
 
 - 38 of 59 open late-stage deals are single-threaded (one engaged contact or fewer, or no engaged decision-maker): OPP-0102, OPP-0245, OPP-0254, OPP-0295, OPP-0327, OPP-0359, OPP-0383, OPP-0432, OPP-0503, OPP-0528 and more (see the deal engagement file). Ask who signs and when they last met us or replied.
 - A decision-maker was engaged by the end of stage 2 on 35% of 999 deals that reached it. Closed deals won 41% (36%-46%, n=326) with one and 33% (29%-36%, n=606) without. Association, not cause.
+- By deal type: Expansion 32% (27%-38%, n=257); New business 38% (34%-42%, n=555); Partner 44% (29%-59%, n=39); Renewal 28% (22%-36%, n=148).
 
 ## Won vs lost paths, same early window
 

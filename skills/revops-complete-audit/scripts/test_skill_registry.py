@@ -115,6 +115,20 @@ class Crosswalk(unittest.TestCase):
         for x in REG["interview_only"]:
             self.assertIn(x["failure_mode"], FM)
 
+    def test_measures_name_real_metrics_and_outputs(self):
+        seen = set()
+        for s in REG["skills"]:
+            for m in s.get("measures", []):
+                where = "%s %s" % (s["name"], m["metric"])
+                self.assertIn(m["metric"], METRICS, where)
+                self.assertIn(m["file"], s["outputs"], where)
+                self.assertIn(m["kind"], ("json", "csv"), where)
+                self.assertEqual(m["kind"] == "json", bool(m.get("path")), where)
+                seen.add(m["metric"])
+        for slug in ("net-revenue-retention", "gross-revenue-retention", "sales-velocity", "pipeline-per-sdr",
+                     "contract-cycle-time", "customer-acquisition-cost"):
+            self.assertIn(slug, seen)
+
     def test_every_failure_mode_is_covered_or_interview_only(self):
         covered = {f for s in REG["skills"] for c in s.get("crosswalk", []) for f in c["failure_modes"]}
         interview = {x["failure_mode"] for x in REG["interview_only"]}

@@ -345,6 +345,104 @@
   }
  },
  "retention": {
+  "headline": {
+   "metric": "NRR and GRR",
+   "window": "trailing 12 months",
+   "period": "2026-Q3",
+   "window_start": "2025-10-01",
+   "window_end": "2026-09-30",
+   "nrr_pct": 86.1,
+   "grr_pct": 81.0,
+   "start": 2528000.0,
+   "logos_start": 56,
+   "status": "ok",
+   "definition": "NRR = recurring revenue at the end of the 12 months from the accounts paying at the start (expansion, contraction and churn counted) / their recurring revenue at the start; GRR = the same with expansion left out and each account's losses capped at its starting amount. Accounts that joined inside the window are left out. Cohort method and trailing 12-month window of the RevOps wiki's net and gross revenue retention pages; quarterly figures cover one quarter and are not comparable with annual benchmarks.",
+   "sources": {
+    "nrr": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md",
+    "grr": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/gross-revenue-retention.md"
+   }
+  },
+  "trailing_12m": {
+   "grain": "trailing_12m",
+   "period": "2026-Q3",
+   "cohort": "",
+   "quarters_since": "",
+   "start": 2528000.0,
+   "new": 22000.0,
+   "expansion": 140200.0,
+   "contraction": 71700.0,
+   "churn": 421100.0,
+   "end": 2197400.0,
+   "window": "trailing 12 months",
+   "window_start": "2025-10-01",
+   "window_end": "2026-09-30",
+   "bridge_nrr_pct": 86.1,
+   "bridge_grr_pct": 80.5,
+   "cohort_expansion": 140200.0,
+   "cohort_contraction": 71700.0,
+   "cohort_churn": 421100.0,
+   "nrr_pct": 86.1,
+   "grr_pct": 81.0,
+   "logos_start": 56,
+   "logos_churned": 10,
+   "logo_churn_pct": 17.9,
+   "logo_churn_low": 10.0,
+   "logo_churn_high": 29.8,
+   "revenue_churn_pct": 16.2,
+   "status": "ok",
+   "currency": "USD"
+  },
+  "quarterly": [
+   {
+    "period": "2025-Q1",
+    "window": "quarter",
+    "nrr_pct": 100.2,
+    "grr_pct": 99.6,
+    "status": "ok"
+   },
+   {
+    "period": "2025-Q2",
+    "window": "quarter",
+    "nrr_pct": 100.0,
+    "grr_pct": 98.4,
+    "status": "ok"
+   },
+   {
+    "period": "2025-Q3",
+    "window": "quarter",
+    "nrr_pct": 97.5,
+    "grr_pct": 95.3,
+    "status": "ok"
+   },
+   {
+    "period": "2025-Q4",
+    "window": "quarter",
+    "nrr_pct": 96.5,
+    "grr_pct": 94.9,
+    "status": "ok"
+   },
+   {
+    "period": "2026-Q1",
+    "window": "quarter",
+    "nrr_pct": 97.1,
+    "grr_pct": 95.3,
+    "status": "ok"
+   },
+   {
+    "period": "2026-Q2",
+    "window": "quarter",
+    "nrr_pct": 95.6,
+    "grr_pct": 94.8,
+    "status": "ok"
+   },
+   {
+    "period": "2026-Q3",
+    "window": "quarter",
+    "nrr_pct": 96.2,
+    "grr_pct": 94.5,
+    "status": "ok"
+   }
+  ],
   "currency": "USD",
   "latest_month": {
    "grain": "month",
@@ -357,6 +455,9 @@
    "contraction": 4200.0,
    "churn": 0.0,
    "end": 2202900.0,
+   "window": "month",
+   "window_start": "2026-11-01",
+   "window_end": "2026-11-30",
    "bridge_nrr_pct": 100.1,
    "bridge_grr_pct": 99.8,
    "cohort_expansion": 7400.0,
@@ -384,6 +485,9 @@
    "contraction": 10600.0,
    "churn": 115700.0,
    "end": 2197400.0,
+   "window": "quarter",
+   "window_start": "2026-07-01",
+   "window_end": "2026-09-30",
    "bridge_nrr_pct": 96.2,
    "bridge_grr_pct": 94.5,
    "cohort_expansion": 39300.0,
@@ -433,6 +537,15 @@
   "pay_as_you_go": [
    "R-1027"
   ],
+  "measured_against": {
+   "annual_grant": [],
+   "whole_term": [],
+   "whole_term_no_period_given": [
+    "R-1025",
+    "R-1026"
+   ]
+  },
+  "rule": "(consumed / committed) / (days elapsed / days in the commitment period): the current contract year's grant when the commitment period is annual, else the whole term from start to renewal date; a monthly minimum is not assessed",
   "burn_fast": 1.2,
   "burn_slow": 0.8,
   "window_months": 3

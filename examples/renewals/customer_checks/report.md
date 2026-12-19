@@ -70,6 +70,8 @@ Not assessed: no arr_movements file.
 
 Renewals due in the next 180 days need a renewal opportunity created at least 120 days before the renewal date [pack default from the operator's T-120; no benchmark exists]; self-serve and pay-as-you-go contracts renew in billing and are not checked.
 
+Median lead time 495 days (renewal date - opportunity created, n=1); under 120 days: 0.0% (0 of 1; 95% CI 0.0-79.3%; small sample); 2 renewals with no opportunity counted apart. Worked lead time (renewal date - first activity on the opportunity): not assessed: the opportunities have no first activity date column.
+
 Renewal opportunities that name a contract or account in the contracts file: 25.0% (1 of 4; 95% CI 4.6-69.9%; small sample).
 
 | Contract | Account | Renewal | Days | Opportunity | Lead days | Flag |

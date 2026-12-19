@@ -3328,7 +3328,7 @@
   },
   "metrics/signed-plan-acknowledgement-rate.md": {
    "status": "not_testable",
-   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity checks it (law_* rows of comp_audit.csv by country), and its own tests grade planted cases and decoys on an in-year sample. The bench will grade it when the companies are next generated."
+   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity computes it from a per-seller acknowledgements file at the plan's effective date and 30 days later, and its own tests grade planted unsigned sellers and decoys on an in-year sample. The bench will grade it when the companies are next generated."
   },
   "metrics/sla-compliance-rate.md": {
    "status": "tested",

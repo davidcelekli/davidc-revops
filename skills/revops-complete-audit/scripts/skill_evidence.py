@@ -345,6 +345,33 @@ def check_ran(folder, entry, cache):
     return True
 
 
+def measured(folder, measures, cache):
+    """[{metric, file, path, value, found}] for the metrics a skill computes as values (registry 'measures').
+    A json value is read at its path; a csv counts as found when it has rows. 'not assessed' strings are not found."""
+    out = []
+    for m in measures:
+        path = os.path.join(folder, m["file"])
+        key = (path, m["kind"] == "csv")
+        value, found = None, False
+        if os.path.isfile(path):
+            try:
+                if key not in cache:
+                    cache[key] = _read_csv(path) if m["kind"] == "csv" else _read_json(path)
+                data = cache[key]
+                if m["kind"] == "csv":
+                    value, found = len(data), bool(data)
+                else:
+                    value, ok = _json_get(data, m.get("path", ""))
+                    status = value.get("status") if isinstance(value, dict) else value
+                    found = ok and value is not None and value != [] and value != {} and not (
+                        isinstance(status, str) and status.strip().lower().startswith(("not assessed", "n/a")))
+            except (OSError, ValueError, csv.Error):
+                pass
+        out.append({"metric": m["metric"], "file": m["file"], "path": m.get("path"), "value": value if found else None,
+                    "found": found})
+    return out
+
+
 def collect(registry, evidence_dir, folder_for=None):
     """Read each skill's output folder under evidence_dir (<evidence>/<skill>/ by default).
     Returns {"skills": [...], "entries": [...]} with hits per crosswalk entry."""
@@ -367,7 +394,7 @@ def collect(registry, evidence_dir, folder_for=None):
                             "skip_condition_for": c.get("skip_condition_for", []),
                             "skip_condition_when": c.get("skip_condition_when", "hit")})
         skills.append({"skill": s["name"], "output_dir": rel, "present": present,
-                       "findings": total})
+                       "findings": total, "measures": measured(folder, s.get("measures", []), cache) if present else []})
     return {"skills": skills, "entries": entries}
 
 

@@ -510,7 +510,8 @@
       "source": {
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "forecast.current.simulation.runs"
-      }
+      },
+      "role": "sample_size"
     },
     {
       "id": "bookings_target_4",
@@ -551,7 +552,8 @@
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "commit_quality.low",
         "scale": 100
-      }
+      },
+      "role": "interval_low"
     },
     {
       "id": "commit_high",
@@ -565,7 +567,8 @@
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "commit_quality.high",
         "scale": 100
-      }
+      },
+      "role": "interval_high"
     },
     {
       "id": "commit_n",
@@ -578,7 +581,8 @@
       "source": {
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "commit_quality.n"
-      }
+      },
+      "role": "sample_size"
     },
     {
       "id": "commit_close_goal_2",
@@ -737,7 +741,8 @@
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "win_rate.used_low",
         "scale": 100
-      }
+      },
+      "role": "interval_low"
     },
     {
       "id": "win_rate_high",
@@ -751,7 +756,8 @@
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "win_rate.used_high",
         "scale": 100
-      }
+      },
+      "role": "interval_high"
     },
     {
       "id": "win_rate_n",
@@ -764,7 +770,8 @@
       "source": {
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "win_rate.used_n"
-      }
+      },
+      "role": "sample_size"
     },
     {
       "id": "arr_new",
@@ -1076,7 +1083,8 @@
       "source": {
         "json": "examples/deal-desk/deal_desk_summary.json",
         "path": "won_deals"
-      }
+      },
+      "role": "sample_size"
     },
     {
       "id": "price_errors",
@@ -1161,7 +1169,8 @@
         "json": "examples/territories/territories_summary.json",
         "path": "balance.before",
         "agg": "count"
-      }
+      },
+      "role": "sample_size"
     }
   ],
   "deck_claims": [
@@ -1675,7 +1684,8 @@
       "source": {
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "forecast.current.simulation.runs"
-      }
+      },
+      "role": "sample_size"
     },
     {
       "id": "deck_bookings_target_4",
@@ -1716,7 +1726,8 @@
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "commit_quality.low",
         "scale": 100
-      }
+      },
+      "role": "interval_low"
     },
     {
       "id": "deck_commit_high",
@@ -1730,7 +1741,8 @@
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "commit_quality.high",
         "scale": 100
-      }
+      },
+      "role": "interval_high"
     },
     {
       "id": "deck_commit_n",
@@ -1743,7 +1755,8 @@
       "source": {
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "commit_quality.n"
-      }
+      },
+      "role": "sample_size"
     },
     {
       "id": "deck_commit_close_goal_2",
@@ -1902,7 +1915,8 @@
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "win_rate.used_low",
         "scale": 100
-      }
+      },
+      "role": "interval_low"
     },
     {
       "id": "deck_win_rate_high",
@@ -1916,7 +1930,8 @@
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "win_rate.used_high",
         "scale": 100
-      }
+      },
+      "role": "interval_high"
     },
     {
       "id": "deck_win_rate_n",
@@ -1929,7 +1944,8 @@
       "source": {
         "json": "examples/pipeline-forecast/pipeline_summary.json",
         "path": "win_rate.used_n"
-      }
+      },
+      "role": "sample_size"
     },
     {
       "id": "deck_arr_new",
@@ -2241,7 +2257,8 @@
       "source": {
         "json": "examples/deal-desk/deal_desk_summary.json",
         "path": "won_deals"
-      }
+      },
+      "role": "sample_size"
     },
     {
       "id": "deck_price_errors",
@@ -2326,7 +2343,8 @@
         "json": "examples/territories/territories_summary.json",
         "path": "balance.before",
         "agg": "count"
-      }
+      },
+      "role": "sample_size"
     }
   ]
 }

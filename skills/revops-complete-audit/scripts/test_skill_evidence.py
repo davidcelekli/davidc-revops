@@ -98,6 +98,29 @@ class Locate(unittest.TestCase):
             self.assertNotIn("ONB-Q01", ans)
         self.assertIn("ONB-Q01", cov)
 
+    def test_measures_read_values_and_skip_not_assessed(self):
+        folder = os.path.join(self.tmp, "revops-renewals")
+        os.makedirs(folder)
+        write(os.path.join(folder, "renewals_summary.json"), json.dumps(
+            {"retention": {"headline": {"nrr_pct": 104.2, "grr_pct": "not assessed: under 12 months"}},
+             "usage": {"status": "not assessed: no usage file", "rows": []}}))
+        write(os.path.join(folder, "retention.csv"), "period,nrr_pct\n2026-Q3,104.2\n")
+        reg = {"skills": [{"name": "revops-renewals", "outputs": ["renewals_summary.json", "retention.csv"], "crosswalk": [],
+                           "measures": [{"metric": "net-revenue-retention", "file": "renewals_summary.json", "kind": "json",
+                                         "path": "retention.headline.nrr_pct"},
+                                        {"metric": "gross-revenue-retention", "file": "renewals_summary.json", "kind": "json",
+                                         "path": "retention.headline.grr_pct"},
+                                        {"metric": "commitment-burn-rate", "file": "renewals_summary.json", "kind": "json",
+                                         "path": "usage"},
+                                        {"metric": "logo-churn-rate", "file": "retention.csv", "kind": "csv"},
+                                        {"metric": "product-adoption-depth", "file": "adoption_depth.csv", "kind": "csv"}]}]}
+        got = {m["metric"]: m for m in se.collect(reg, self.tmp)["skills"][0]["measures"]}
+        self.assertEqual((got["net-revenue-retention"]["value"], got["net-revenue-retention"]["found"]), (104.2, True))
+        self.assertEqual((got["gross-revenue-retention"]["value"], got["gross-revenue-retention"]["found"]), (None, False))
+        self.assertEqual((got["logo-churn-rate"]["value"], got["logo-churn-rate"]["found"]), (1, True))
+        self.assertFalse(got["product-adoption-depth"]["found"])
+        self.assertFalse(got["commitment-burn-rate"]["found"])        # a block whose status says not assessed
+
     def test_no_ran_signal_means_not_settled(self):
         os.remove(os.path.join(self.tmp, "revops-onboarding-support", "summary.json"))
         c = se.collect(TINY_REGISTRY, self.tmp)

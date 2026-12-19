@@ -12,6 +12,7 @@ One finding type per wiki page (WIKI): the type counts for that page and no othe
 import csv
 import datetime as dt
 import json
+import re
 import statistics
 from collections import defaultdict
 from pathlib import Path
@@ -490,15 +491,19 @@ def forecast(o):
 
     window = [d for d in deals if d["closed"] and past[0][1] <= d["closed"] <= past[-1][2]]
     wins = [d for d in window if d["outcome"] == "won"]
+    # the wiki counts qualified open deals only: the one stage named "qualified" and every stage after it in the stage order
+    named = [s for s in stages if re.search(r"(?<![a-z])qualif", s.lower()) and not re.search(r"(un|dis|pre)\s*qualif", s.lower())]
+    cut = stages.index(named[0]) if len(named) == 1 else 0
+    qualified = [d for d in opened if d["path"][-1][0] not in stages or stages.index(d["path"][-1][0]) >= cut]
     for tag, seg in [("all", None)] + [(f"seg{i}", x) for i, x in enumerate(segs)]:
-        mine, live_now = ([d for d in xs if seg in (None, d["segment"])] for xs in (window, opened))
+        mine, live_now = ([d for d in xs if seg in (None, d["segment"])] for xs in (window, qualified))
         w = [d for d in mine if d["outcome"] == "won"]
         if len(mine) < 10 or not w:
             continue
         cycle, avg = median([d["closed"] - d["created"] for d in w]), statistics.mean(d["amount"] for d in w)
         at = {"segment": seg or "all"}
         n("wm_sales_velocity", tag, find("/velocity", at, "/velocity_per_day"), len(live_now) * len(w) / len(mine) * avg / cycle,
-          f"{len(live_now)} open x {len(w)}/{len(mine)} won x {avg:.2f} / {cycle} days; deals closed in the last four full quarters")
+          f"{len(live_now)} qualified open x {len(w)}/{len(mine)} won x {avg:.2f} / {cycle} days; deals closed in the last four full quarters")
         n("wm_sales_cycle", tag, find("/velocity", at, "/cycle_days"), cycle, "median days for won deals; no acceptance stage is named, so the created date starts the clock")
     n("wm_sales_cycle_from_acceptance", "accepted", ptr("/median_won_cycle_days"), median([d["closed"] - d["path"][1][1] for d in wins]),
       f"won deals, from entering {stages[1]}, the acceptance stage named in the config, to close", run="acceptance")
@@ -1220,7 +1225,7 @@ def definitions(o):
         text.append(line)
         claims.append({"id": f"c{i}", "text": line, "metric": x["metric"], "period": q[0], "segment": "", "value": str(x["value"]), "unit": "count",
                        "source": {"agg": "value", "file": "figures.csv", "measure": "value", "period_column": "period", "filter": {"metric": x["metric"]}}})
-    written = [{"name": m, "aliases": [], "formula": "count of the period, test records left out", "window": "fiscal quarter", "owner": "RevOps", "basis": "CRM export"} for m, d in named if d]
+    written = [{"name": m, "aliases": [], "formula": "count of the period, test records left out", "window": "fiscal quarter", "owner": "RevOps", "source": "CRM export"} for m, d in named if d]
     W = lambda n, x: o.write(sk, "definitions", n, x)  # noqa: E731
     W("data/figures.csv", rows)
     path = o.dir / sk / SUB / "definitions" / "deck.md"

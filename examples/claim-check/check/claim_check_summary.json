@@ -842,10 +842,9 @@
     }
   ],
   "definition_coverage": {
-    "metrics": 18,
-    "defined": 6,
+    "metrics": 17,
+    "defined": 0,
     "undefined": [
-      "average won deal",
       "best case forecast",
       "bookings",
       "bookings growth",
@@ -853,10 +852,30 @@
       "bookings vs target",
       "cash",
       "commit forecast",
+      "grr",
+      "LTV",
+      "LTV:CAC",
+      "net retention",
       "new logos",
       "nps",
+      "nrr",
       "open pipeline",
+      "runway",
       "win rate"
+    ],
+    "rule": "a metric counts as defined when the company's definitions file gives it a formula, an owner and a source; the pack's built-in definitions don't count; inclusions and exclusions are not checked separately; a shown name finds the company's entry through the entry's own names, the pack's aliases of a metric the entry overrides, and 'target' or a window word stripped from the name",
+    "incomplete": [],
+    "pack_defined": [
+      "grr",
+      "LTV",
+      "LTV:CAC",
+      "net retention",
+      "nrr",
+      "runway"
+    ],
+    "not_metrics": [],
+    "not_in_document": [
+      "average won deal"
     ],
     "caveats": [
       {

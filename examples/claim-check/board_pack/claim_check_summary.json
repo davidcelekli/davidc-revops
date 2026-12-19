@@ -2023,8 +2023,8 @@
   "footing_skipped": [],
   "conflicts": [],
   "definition_coverage": {
-    "metrics": 59,
-    "defined": 6,
+    "metrics": 49,
+    "defined": 0,
     "undefined": [
       "accounts losing or contracting ARR",
       "ARR",
@@ -2038,9 +2038,6 @@
       "churned ARR",
       "commit close goal",
       "commit close rate",
-      "commit close rate interval high",
-      "commit close rate interval low",
-      "commit deals",
       "contraction ARR",
       "coverage",
       "coverage needed at own conversion",
@@ -2057,29 +2054,81 @@
       "forecast: historical conversion",
       "forecast: rep call",
       "forecast: stage-weighted",
+      "gross revenue retention",
+      "gross revenue retention target",
       "logos at quarter start",
       "logos churned",
+      "net new ARR",
+      "net new ARR target",
       "net new ARR vs target",
+      "net revenue retention",
+      "net revenue retention target",
       "new ARR",
       "open pipeline",
       "open pipeline from one source",
       "pipeline gap",
       "prospects in the top tier",
-      "prospects scored",
       "simulated P10",
       "simulated P90",
-      "simulation runs",
       "stage-weighted forecast vs target",
-      "territory segments",
       "territory segments to rebalance",
       "weighted average discount",
       "win rate",
-      "win rate deals",
-      "win rate interval high",
-      "win rate interval low",
-      "won deals above their approval level",
-      "won deals checked"
-    ]
+      "won deals above their approval level"
+    ],
+    "rule": "a metric counts as defined when the company's definitions file gives it a formula, an owner and a source; the pack's built-in definitions don't count; inclusions and exclusions are not checked separately; a shown name finds the company's entry through the entry's own names, the pack's aliases of a metric the entry overrides, and 'target' or a window word stripped from the name",
+    "incomplete": [],
+    "pack_defined": [
+      "gross revenue retention",
+      "gross revenue retention target",
+      "net new ARR",
+      "net new ARR target",
+      "net revenue retention",
+      "net revenue retention target"
+    ],
+    "not_metrics": [
+      {
+        "metric": "commit close rate interval high",
+        "why": "interval bound"
+      },
+      {
+        "metric": "commit close rate interval low",
+        "why": "interval bound"
+      },
+      {
+        "metric": "commit deals",
+        "why": "sample size or base of a share"
+      },
+      {
+        "metric": "prospects scored",
+        "why": "sample size or base of a share"
+      },
+      {
+        "metric": "simulation runs",
+        "why": "sample size or base of a share"
+      },
+      {
+        "metric": "territory segments",
+        "why": "sample size or base of a share"
+      },
+      {
+        "metric": "win rate deals",
+        "why": "sample size or base of a share"
+      },
+      {
+        "metric": "win rate interval high",
+        "why": "interval bound"
+      },
+      {
+        "metric": "win rate interval low",
+        "why": "interval bound"
+      },
+      {
+        "metric": "won deals checked",
+        "why": "sample size or base of a share"
+      }
+    ],
+    "not_in_document": []
   },
   "unclaimed_numbers": [],
   "instruction_lines": []

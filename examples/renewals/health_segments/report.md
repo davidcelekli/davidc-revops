@@ -4,7 +4,7 @@ As of 2026-12-01. Read-only: nothing was changed in any system and no one was co
 
 Inputs: contracts (contracts.csv, 94 rows), contacts (contacts.csv, 1 rows), signals (health_signals.csv, 1524 rows), signals_long (signals_long.csv, 1524 rows), arr_movements (arr_movements.csv, 123 rows).
 
-Summary: 65 open contracts; 0 missed notice windows; 0 notices due in the next 14 days; 18 accounts needing action and 0 on the watch list; 0 renewal quotes over its uplift cap.
+Summary: 65 open contracts; 0 missed notice windows; 0 notices due in the next 14 days; 18 accounts needing action and 0 on the watch list; 0 renewal quotes over its uplift cap; NRR 68.5% and GRR 68.5% over the trailing 12 months to the end of 2026-Q3.
 
 ## Missed notice windows
 
@@ -153,11 +153,20 @@ Cap allows is the most the price may rise, added up over the contracts with a us
 
 ## Retention
 
-GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period are outside both). Dividing the period totals by the same start gives a bridge figure, which can differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to zero; revenue churn is churned ARR / starting ARR. The 95% interval is for logo churn, a share of accounts; GRR and NRR are ratios of money and have none.
+**NRR 68.5% and GRR 68.5%** over the trailing 12 months to the end of 2026-Q3 (2025-10-01 to 2026-09-30), on the 94 accounts that held $3,125,200 of ARR on 2025-10-01.
+
+NRR = recurring revenue at the end of the 12 months from the accounts paying at the start (expansion, contraction and churn counted) / their recurring revenue at the start; GRR = the same with expansion left out and each account's losses capped at its starting amount. Accounts that joined inside the window are left out. This is the cohort method and 12-month window of the RevOps wiki's net revenue retention and gross revenue retention pages, and the figure to compare with annual benchmarks.
+
+| 12 months to the end of | Window | ARR at start | NRR | GRR | Logos lost | Status |
+|---|---|---|---|---|---|---|
+| 2026-Q2 | 2025-07-01 to 2026-06-30 | $3,125,200 | 83.2% | 83.2% | 17 of 94 | ok |
+| 2026-Q3 | 2025-10-01 to 2026-09-30 | $3,125,200 | 68.5% | 68.5% | 29 of 94 | ok |
+
+Quarterly NRR and GRR cover one quarter each, so they are not comparable with annual benchmarks. GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period are outside both). Dividing the period totals by the same start gives a bridge figure, which can differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to zero; revenue churn is churned ARR / starting ARR. The 95% interval is for logo churn, a share of accounts; GRR and NRR are ratios of money and have none.
 
 Amounts in USD.
 
-| Quarter | Starting | NRR | GRR | Logo churn | Revenue churn | Status |
+| Quarter | Starting | Quarterly NRR | Quarterly GRR | Logo churn | Revenue churn | Status |
 |---|---|---|---|---|---|---|
 | 2025-Q3 | $3,125,200 | 100.0% | 100.0% | 0 of 94 (0.0%, 95% CI 0.0%-3.9%) | 0.0% | ok |
 | 2025-Q4 | $3,125,200 | 100.0% | 100.0% | 0 of 94 (0.0%, 95% CI 0.0%-3.9%) | 0.0% | ok |
