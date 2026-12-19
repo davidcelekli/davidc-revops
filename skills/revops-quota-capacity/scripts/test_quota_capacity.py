@@ -55,7 +55,7 @@ class Base(unittest.TestCase):
             json.dump(obj, fh)
         return path
 
-    def go(self, roster, bookings=None, cfg=None, comp=None, potential=None, expect=0):
+    def go(self, roster, bookings=None, cfg=None, comp=None, potential=None, expect=0, as_of="2026-12-31"):
         args = ["--roster", self.csv("roster.csv", ROSTER, roster)]
         if bookings is not None:
             args += ["--bookings", self.csv("bookings.csv", BOOK, bookings)]
@@ -64,7 +64,7 @@ class Base(unittest.TestCase):
             args += ["--comp-plan", self.js("comp.json", comp)]
         if potential is not None:
             args += ["--potential", self.csv("potential.csv", ["rep", "potential"], potential)]
-        code, res = run(*args, "--out", self.out)
+        code, res = run(*args, "--as-of", as_of, "--out", self.out)   # pinned: a run inside the plan year reads more
         self.assertEqual(code, expect, res)
         if expect:
             return res

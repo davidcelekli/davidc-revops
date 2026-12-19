@@ -2,9 +2,9 @@
 type: Connective Topic
 title: "Pipeline: stages, hygiene, coverage and win/loss"
 description: "How opportunities move from creation to won or lost: stage definitions with entry and exit criteria, required fields, hygiene rules, coverage, conversion, and win/loss analysis."
-status: stable
+status: draft
 tags: [connective, sales, forecasting, pipeline]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -76,6 +76,13 @@ sources:
   - { id: rippling, resource: /sources/saastr-rippling-matt-plank.md }
   - { id: atlassian, resource: /sources/atlassian-10k-fy2026.md }
   - { id: snowflake, resource: /sources/snowflake-10k-fy2026.md }
+  - { id: phsales, resource: /sources/posthog-handbook-new-sales.md }
+  - { id: phcrm, resource: /sources/posthog-handbook-crm.md }
+  - { id: duoblog, resource: /sources/duolingo-resurrected-users-2017.md }
+  - { id: ugout, resource: /sources/usergems-outreach-case.md }
+  - { id: uggh, resource: /sources/usergems-greenhouse-case.md }
+  - { id: fleet, resource: /sources/fleet-handbook-closed-lost.md }
+  - { id: glchamp, resource: /sources/gitlab-handbook-usergems-champions.md }
 x-revops-relations:
   - { rel: part_of, to: /stages/sales-deal-execution.md }
   - { rel: owned_by, to: /roles/sales-operations.md, note: "stage definitions, hygiene rules and the weekly exception reports" }
@@ -224,6 +231,34 @@ A qualification method lists what the seller must learn; stages say when each pa
 
 **Goes wrong:** [Loss reasons nobody can learn from](../failure-modes/unreliable-loss-reasons.md); reasons from the rep alone instead of notes, transcripts and buyer feedback.[^clozdg]
 
+### Lost deals: when to come back
+
+Closing a deal honestly and coming back to it later are two separate rules. PostHog closes any deal with no specific next step; waiting for the customer to return is not a next step.[^phsales] GitLab, at closed lost, asks the seller to find a time to follow up, using the expiry date of the buyer's current contract, and opens a new opportunity if the buyer re-engages.[^gitlab] Many lost reasons expire: 40–60% of deals end with buyers who never decided,[^jolt] budgets reset, and a competitor's contract comes up for renewal.
+
+- **Record when to come back, not only why.** A revisit date set from the reason (the competitor's contract end, the buyer's next budget cycle, the release that closes a product gap), an owner, and an explicit "do not revisit" for reasons that don't expire. GitLab records the product area on product-maturity losses;[^gitlab] PostHog has lost renewals set a reminder tied to a roadmap change.[^phcrm]
+- **Reopen or start again.** Fleet reopens the original opportunity if the buyer re-engages within 90 days, and reviews every deal lost the previous week in a weekly "Closed (for now)" meeting.[^fleet]
+- **A returning buyer is a new opportunity, linked to the old loss,** so the [Lost-deal return rate](../metrics/lost-deal-return-rate.md) and the win rate of returned deals can be measured.[^gitlab]
+- **Former champions who change jobs** are a second list. GitLab creates a lead at the new company and puts recent moves to strong-fit accounts first.[^glchamp] Vendors report pipeline from tracking job moves, with no control group: about $1.2 million of pipeline from 5,000+ tracked moves at one customer, $1.6 million won across 27 opportunities at another.[^ugout][^uggh]
+- **Measure returns, not only re-contacts.** Duolingo defines a return by a fixed absence window and found returning users less likely than new ones to stay; the same discipline applies to reopened deals.[^duoblog] No published study compares the win rate of reopened B2B deals with new business.
+
+**What good looks like:**
+- Every closed-lost record has a cause-level reason, a revisit date or "do not revisit", and an owner.[^gitlab]
+- Deals with no next step are closed, not parked open until the revisit date.[^phsales]
+- One person works a short, ranked list of losses whose date has passed, late-stage losses first, each with the dated reason for returning.[^unsourced]
+- Returned opportunities are linked to the loss and their win rate is reported beside the overall win rate.[^gitlab]
+- **By company type:** enterprise deals revisit around the competitor's contract term; high-volume and product-led teams automate the revisit and keep sellers for late-stage losses.[^unsourced]
+
+**Common issues, root causes and fixes:**
+- **Issue:** lost deals whose reason has expired are never revisited. Root cause: closed lost records a reason but no date or owner. Fix: a revisit date set from the reason, and a ranked list on a fixed rhythm. See [Lost deals never reopened](../failure-modes/lost-deals-never-reopened.md).[^gitlab]
+- **Issue:** the payoff of revisiting can't be shown. Root cause: returning buyers' deals aren't linked to the old loss, or are counted as new logos. Fix: link them and report the return rate by reason.[^gitlab]
+- **Issue:** lost accounts sit with sellers who have left. Root cause: no reassignment on departure. Fix: reassign before the list goes out.[^unsourced]
+- **Issue:** sellers re-contact deals lost for no need or poor fit. Root cause: no "do not revisit" rule. Fix: mark reasons that don't expire.[^unsourced]
+
+**Metrics teams usually watch:**
+- [Lost-deal return rate](../metrics/lost-deal-return-rate.md), by loss reason and stage lost at.
+- Win rate of returned opportunities, beside the overall [Opportunity win rate](../metrics/opportunity-win-rate.md).
+- [Loss reason quality](../metrics/loss-reason-quality.md): a revisit can't be planned on a blank reason.
+
 ### Opportunity types: new, expansion and renewal
 
 - **Types and amounts must separate new, expansion and renewal revenue,** because commission, coverage and win rates differ.[^operator] GitLab's types: new account, new subscription at an existing account, add-on, and renewal, where only the change counts as new value.[^gitlab]
@@ -257,6 +292,7 @@ Only segments where practice really differs are listed.
 - [Stage field completeness](../metrics/stage-field-completeness.md): whether stage evidence is recorded.
 - [Loss reason quality](../metrics/loss-reason-quality.md): whether losses can be learned from.
 - [Renewal opportunity lead time](../metrics/renewal-opportunity-lead-time.md): whether renewals start early enough.
+- [Lost-deal return rate](../metrics/lost-deal-return-rate.md): whether lost deals whose reason expired come back.
 
 ## Failure modes
 
@@ -267,6 +303,7 @@ Only segments where practice really differs are listed.
 - [Win rate without a definition](../failure-modes/undefined-win-rate.md)
 - [Loss reasons nobody can learn from](../failure-modes/unreliable-loss-reasons.md)
 - [Renewals worked late, through new-business stages](../failure-modes/renewals-worked-late.md)
+- [Lost deals never reopened](../failure-modes/lost-deals-never-reopened.md)
 
 ## Auditor questions
 
@@ -315,8 +352,16 @@ Only segments where practice really differs are listed.
   reason?
   - Listen for: [Loss reasons nobody can learn from](../failure-modes/unreliable-loss-reasons.md)
 
+- **PIP-Q18** When a deal is lost for timing, budget, no decision or to a competitor, who decides when
+  to come back to it, and where is that date recorded?
+  - Listen for: [Lost deals never reopened](../failure-modes/lost-deals-never-reopened.md)
+- **PIP-Q19** When a lost buyer, or a former champion at a new company, comes back, how is the new
+  opportunity linked to the old one, and do you know how often lost deals return and win?
+  - Listen for: [Lost deals never reopened](../failure-modes/lost-deals-never-reopened.md)
+
 ## Evidence gaps
 
+- **Reopened deals:** no research, filing or dated survey compares the win rate of reopened lost deals with new business; job-change figures come from vendor case studies without control groups.
 - **Coverage multiples:** no independent benchmark by segment. 3 times is folklore, 4–7 times for enterprise is vendor arithmetic, and buffers rest on the operator and vendor arithmetic.
 - **Stage design:** the buyer-verified principle rests on practitioners and one company's handbook; Forrester and SiriusDecisions primary work wasn't found. No standard renewal stage list or creation point exists.
 - **Qualification methods:** SPIN and Challenger research was read through summaries; MEDDPICC, SPICED and BANT have only vendor or correlational evidence.
@@ -395,3 +440,10 @@ Only segments where practice really differs are listed.
 [^rippling]: SaaStr, "The revenue playbook: Rippling's top 3 growth tactics at scale", undated (practitioner talk).
 [^atlassian]: Atlassian, 10-K for fiscal 2026.
 [^snowflake]: Snowflake, 10-K for fiscal 2026, filed 2026-03-20.
+[^phsales]: PostHog Handbook, "New business sales", read 2026-12-18.
+[^phcrm]: PostHog Handbook, "Managing our CRM", read 2026-12-18.
+[^duoblog]: Walsh, "Back from the brink: what Duolingo learned about its resurrected users", Duolingo, 2017-08-30.
+[^ugout]: UserGems, customer story: Outreach, 2024-12-23 (vendor).
+[^uggh]: UserGems, customer story: Greenhouse, 2024-11-12 (vendor).
+[^fleet]: Fleet Device Management handbook, go-to-market operations and sales pages, read 2026-12-18.
+[^glchamp]: GitLab Handbook, "UserGems" (past champions), updated 2026-09-21.

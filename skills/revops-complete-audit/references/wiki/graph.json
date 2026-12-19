@@ -262,6 +262,19 @@
       ]
     },
     {
+      "path": "/cases/public-bag-late-targets.md",
+      "type": "Case Study",
+      "title": "Public case: German Federal Labour Court awards damages for targets set too late (2025)",
+      "description": "An employer told a manager his company targets for 2019 only in October and set no individual targets; Germany's Federal Labour Court upheld damages of about EUR 16,000 for the variable pay he lost.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "compensation",
+        "legal"
+      ]
+    },
+    {
       "path": "/cases/public-cms-technical-eligibility.md",
       "type": "Case Study",
       "title": "CMS task order: Technical eligibility before price tradeoff",
@@ -298,6 +311,18 @@
       ]
     },
     {
+      "path": "/cases/public-duolingo-streak-revival.md",
+      "type": "Case Study",
+      "title": "Public case: Duolingo measures a one-time campaign to bring lapsed learners back (2026)",
+      "description": "Duolingo defined returning users by a fixed absence window, then ran a dated revival event and reported how many lapsed users came back in a filed shareholder letter.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "win-back"
+      ]
+    },
+    {
       "path": "/cases/public-ebay-paid-search.md",
       "type": "Case Study",
       "title": "eBay: Paid-search incrementality",
@@ -306,6 +331,20 @@
       "tags": [
         "case",
         "public"
+      ]
+    },
+    {
+      "path": "/cases/public-elastic-segmentation-reforecast.md",
+      "type": "Case Study",
+      "title": "Public case: Elastic re-forecasts after a sales territory redesign stalls deals (2024)",
+      "description": "Elastic redrew its sales segments at the start of fiscal 2025, saw deals slow as accounts changed hands, cut its revenue outlook in August 2024, then raised it twice and finished above the original plan.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "planning",
+        "forecasting",
+        "territories"
       ]
     },
     {
@@ -376,6 +415,19 @@
       ]
     },
     {
+      "path": "/cases/public-ibm-uncapped-commissions.md",
+      "type": "Case Study",
+      "title": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)",
+      "description": "Three US appeals decisions on IBM's sales incentive plans: discretion clauses defeated contract and wage claims, but plan presentations promising uncapped earnings let fraud claims go ahead.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "compensation",
+        "legal"
+      ]
+    },
+    {
       "path": "/cases/public-intercom-billing-cutover.md",
       "type": "Case Study",
       "title": "Intercom: Staged subscription billing cutover",
@@ -441,6 +493,19 @@
         "public",
         "usage-based",
         "compensation"
+      ]
+    },
+    {
+      "path": "/cases/public-okta-capacity-reforecast.md",
+      "type": "Case Study",
+      "title": "Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)",
+      "description": "Okta lowered its full-year billings outlook by about $140 million in August 2022, citing the integration of two sales teams and attrition that left capacity lower than planned.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "planning",
+        "forecasting"
       ]
     },
     {
@@ -584,7 +649,7 @@
       "type": "Connective Topic",
       "title": "Go-to-market planning, quotas and compensation",
       "description": "The yearly plan that turns a revenue target into headcount, quotas and pay: capacity planning from both ends, ratios by role, quota setting and seasonality, and how compensation plans pay and credit sellers.",
-      "status": "stable",
+      "status": "draft",
       "tags": [
         "connective",
         "planning",
@@ -648,7 +713,7 @@
       "type": "Connective Topic",
       "title": "Pipeline: stages, hygiene, coverage and win/loss",
       "description": "How opportunities move from creation to won or lost: stage definitions with entry and exit criteria, required fields, hygiene rules, coverage, conversion, and win/loss analysis.",
-      "status": "stable",
+      "status": "draft",
       "tags": [
         "connective",
         "sales",
@@ -757,6 +822,18 @@
         "renewals",
         "retention",
         "customer-success"
+      ]
+    },
+    {
+      "path": "/failure-modes/comp-change-without-required-steps.md",
+      "type": "Failure Mode",
+      "title": "Comp plan changed without the required steps",
+      "description": "A commission plan or its targets are changed, or issued late, without the works-council agreement, employee consent, signed written plan or timing that the law in each seller's country requires.",
+      "status": "draft",
+      "tags": [
+        "planning",
+        "compensation",
+        "legal"
       ]
     },
     {
@@ -920,6 +997,18 @@
       ]
     },
     {
+      "path": "/failure-modes/lost-deals-never-reopened.md",
+      "type": "Failure Mode",
+      "title": "Lost deals never reopened",
+      "description": "Deals lost for reasons that expire (timing, budget, no decision, a competitor's contract) are closed with no revisit date or owner, so nobody returns when the reason no longer holds.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "sales",
+        "win-loss"
+      ]
+    },
+    {
       "path": "/failure-modes/manual-provisioning-after-close.md",
       "type": "Failure Mode",
       "title": "Manual provisioning after close",
@@ -1005,6 +1094,17 @@
         "marketing",
         "sdr",
         "reporting"
+      ]
+    },
+    {
+      "path": "/failure-modes/plan-not-reforecast.md",
+      "type": "Failure Mode",
+      "title": "Plan kept after its assumptions broke",
+      "description": "The annual plan's assumptions (hires landing on time, attrition, ramp, bookings pace) stop holding during the year, but nobody has written rules for when to reforecast, so the plan of record and the board number drift apart from what the team can deliver.",
+      "status": "draft",
+      "tags": [
+        "planning",
+        "forecasting"
       ]
     },
     {
@@ -1538,6 +1638,17 @@
       ]
     },
     {
+      "path": "/metrics/bookings-pace-to-plan.md",
+      "type": "Metric",
+      "title": "Bookings pace to plan",
+      "description": "Credited bookings so far in the plan year as a share of what the plan of record expected by the same date, using the plan's own phasing.",
+      "status": "draft",
+      "tags": [
+        "planning",
+        "forecasting"
+      ]
+    },
+    {
       "path": "/metrics/burn-multiple.md",
       "type": "Metric",
       "title": "Burn multiple",
@@ -1875,6 +1986,18 @@
       "tags": [
         "pipeline",
         "sales"
+      ]
+    },
+    {
+      "path": "/metrics/lost-deal-return-rate.md",
+      "type": "Metric",
+      "title": "Lost-deal return rate",
+      "description": "Share of lost opportunities whose account has a new opportunity within a set window after the loss, reported with the win rate of those returned opportunities.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "sales",
+        "win-loss"
       ]
     },
     {
@@ -2229,6 +2352,18 @@
         "planning",
         "sales",
         "sdr"
+      ]
+    },
+    {
+      "path": "/metrics/signed-plan-acknowledgement-rate.md",
+      "type": "Metric",
+      "title": "Signed plan acknowledgement rate",
+      "description": "Share of sellers on a commission plan who have signed (and, where required, receipted) the current version before it takes effect.",
+      "status": "draft",
+      "tags": [
+        "planning",
+        "compensation",
+        "legal"
       ]
     },
     {
@@ -3174,6 +3309,17 @@
       ]
     },
     {
+      "path": "/sources/asc-340-40-contract-costs.md",
+      "type": "Source",
+      "title": "FASB: ASC 340-40, costs of obtaining a contract",
+      "description": "US GAAP subtopic 340-40 (from ASU 2014-09): incremental costs of obtaining a contract, such as commissions, are capitalised if recoverable and amortised.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/ascarza-retention-futility-2018.md",
       "type": "Source",
       "title": "Retention Futility: Targeting High-Risk Customers Might Be Ineffective",
@@ -3237,6 +3383,39 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/bag-1-abr-57-82-commission.md",
+      "type": "Source",
+      "title": "Germany: Federal Labour Court, 13 March 1984, 1 ABR 57/82 (commission scheme)",
+      "description": "A 1984 Federal Labour Court decision on how far a works council co-determines a sales commission scheme.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/bag-10-azr-57-24-late-targets.md",
+      "type": "Source",
+      "title": "Germany: Federal Labour Court, 19 February 2025, 10 AZR 57/24 (targets set late)",
+      "description": "A Federal Labour Court decision that targets set too late to motivate give rise to damages for the lost variable pay.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/bag-8-azr-149-20-target-agreement.md",
+      "type": "Source",
+      "title": "Germany: Federal Labour Court, 17 December 2020, 8 AZR 149/20 (no target agreed)",
+      "description": "A Federal Labour Court decision that an employer who fails to agree bonus targets owes damages.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -3383,6 +3562,17 @@
       ]
     },
     {
+      "path": "/sources/betrvg-87-codetermination.md",
+      "type": "Source",
+      "title": "Germany: Works Constitution Act section 87 (co-determination)",
+      "description": "Section 87 of the German Works Constitution Act (BetrVG): the matters on which a works council co-determines, including pay structure and monitoring tools.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/bi-openai-fde-team-2025.md",
       "type": "Source",
       "title": "An OpenAI exec explains how his growing team helps companies move from AI hype to adoption",
@@ -3493,6 +3683,39 @@
       ]
     },
     {
+      "path": "/sources/bw-7-613-unilateral-change.md",
+      "type": "Source",
+      "title": "Netherlands: Civil Code article 7:613 (unilateral change clause)",
+      "description": "Article 7:613 of the Dutch Civil Code: when an employer may rely on a written clause to change terms of employment.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/c3ai-fy2026-guidance-withdrawn.md",
+      "type": "Source",
+      "title": "C3.ai: fiscal 2026 guidance withdrawn after a sales reorganisation",
+      "description": "C3.ai's results release of 3 September 2025, withdrawing full-year guidance after restructuring its sales and services organisations.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/ca-labor-code-2751.md",
+      "type": "Source",
+      "title": "California: Labor Code section 2751 (commission contracts)",
+      "description": "California Labor Code section 2751: commission arrangements for work in California must be in a signed written contract stating how commissions are computed and paid.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/captivateiq-clawbacks-2025.md",
       "type": "Source",
       "title": "CaptivateIQ: sales commission clawbacks",
@@ -3512,6 +3735,50 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/captivateiq-incentive-comp-2026.md",
+      "type": "Source",
+      "title": "CaptivateIQ: state of incentive compensation (2026)",
+      "description": "A vendor survey of 200 incentive-compensation professionals on plan changes and how fast companies can make them.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/cass-soc-1998-95-40275-commission.md",
+      "type": "Source",
+      "title": "France: Court of Cassation, social chamber, 28 January 1998, no. 95-40.275",
+      "description": "A Court of Cassation ruling that an employee's contractual mode of pay, including a commission scale, can't be changed without the employee's agreement.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/cass-soc-2011-08-44977-objectives.md",
+      "type": "Source",
+      "title": "France: Court of Cassation, social chamber, 2 March 2011, no. 08-44.977",
+      "description": "A Court of Cassation ruling that objectives the employer sets under its management power may be changed if achievable and communicated at the start of the period.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/cass-soc-2024-22-22709-objectives.md",
+      "type": "Source",
+      "title": "French Court of Cassation, social chamber, 31 January 2024, no. 22-22.709",
+      "description": "A French ruling that objectives set by the employer alone must be achievable and communicated at the start of the period, or the maximum variable pay is owed.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -3570,6 +3837,17 @@
       ]
     },
     {
+      "path": "/sources/chartmogul-saas-winbacks-2026.md",
+      "type": "Source",
+      "title": "ChartMogul: SaaS winbacks report (2026)",
+      "description": "A subscription-analytics vendor's study of when and how often churned subscribers come back, across nearly 4,000 companies.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/chung-steenburgh-sudhir-bonuses-2014.md",
       "type": "Source",
       "title": "Chung, Steenburgh and Sudhir: do bonuses enhance sales productivity?",
@@ -3612,6 +3890,17 @@
       "tags": [
         "source",
         "customer-success"
+      ]
+    },
+    {
+      "path": "/sources/cichelli-worldatwork-midyear-change-2022.md",
+      "type": "Source",
+      "title": "Cichelli: correcting a sales compensation plan in the new fiscal year (WorldatWork, 2022)",
+      "description": "A practitioner column from the Alexander Group on how to change a sales compensation plan in the middle of the year.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -3777,6 +4066,17 @@
       "tags": [
         "source",
         "public-case"
+      ]
+    },
+    {
+      "path": "/sources/code-travail-l2312-8-cse.md",
+      "type": "Source",
+      "title": "France: Labour Code article L2312-8 (works council consultation)",
+      "description": "Article L2312-8 of the French Labour Code: the social and economic committee's general right to be informed and consulted.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -4134,6 +4434,28 @@
       ]
     },
     {
+      "path": "/sources/duolingo-q2-2026-shareholder-letter.md",
+      "type": "Source",
+      "title": "Duolingo: Q2 2026 shareholder letter",
+      "description": "Duolingo's shareholder letter for the second quarter of 2026, filed with the SEC, reporting a one-time campaign that brought back lapsed learners.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/duolingo-resurrected-users-2017.md",
+      "type": "Source",
+      "title": "Duolingo: what we learned about resurrected users",
+      "description": "A Duolingo data-science blog post (2017) defining a returning (resurrected) user and comparing their retention with new users.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/ebay-paid-search.md",
       "type": "Source",
       "title": "eBay: Paid-search incrementality source",
@@ -4223,6 +4545,17 @@
       ]
     },
     {
+      "path": "/sources/elastic-fy2025-guidance.md",
+      "type": "Source",
+      "title": "Elastic: fiscal 2025 guidance cut after sales segmentation changes",
+      "description": "Elastic's SEC-filed results releases for fiscal 2025 (May 2024 to April 2025), in which it cut its revenue outlook after a sales segmentation change, then raised it twice.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/etsy-10k-fy25.md",
       "type": "Source",
       "title": "Etsy Form 10-K for FY2025",
@@ -4231,6 +4564,17 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/eu-pay-transparency-directive-2023-970.md",
+      "type": "Source",
+      "title": "EU: Pay Transparency Directive (EU) 2023/970",
+      "description": "The EU directive on pay transparency: variable pay counts as pay, pay-setting criteria must be accessible and gender-neutral, with reporting duties by size; transposition was due 7 June 2026.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -4276,6 +4620,17 @@
       "tags": [
         "source",
         "reporting"
+      ]
+    },
+    {
+      "path": "/sources/fessler-v-ibm-2020.md",
+      "type": "Source",
+      "title": "Fessler v. IBM (US Court of Appeals, Fourth Circuit, 2020)",
+      "description": "A published appeals decision letting a seller's fraud and unjust-enrichment claims go ahead over commissions IBM's plan slides had called uncapped.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -4419,6 +4774,17 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/fleet-handbook-closed-lost.md",
+      "type": "Source",
+      "title": "Fleet handbook: reopening closed-lost deals and the weekly lost-deal review",
+      "description": "Fleet Device Management's public go-to-market and sales handbook pages on reopening lost opportunities, keeping late-stage losses and reviewing last week's losses.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -4587,6 +4953,28 @@
       ]
     },
     {
+      "path": "/sources/fpa-trends-bogsnes-rolling-forecast-2019.md",
+      "type": "Source",
+      "title": "Bogsnes: the rolling forecasting trap",
+      "description": "An FP&A Trends article (2019) by the Beyond Budgeting author on rolling forecasts and separating targets, forecasts and resource allocation.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md",
+      "type": "Source",
+      "title": "Kaemingk: forecasting vs planning, why mixing them fails FP&A",
+      "description": "An FP&A Trends article (June 2025) on keeping the target, the plan and the forecast apart, and naming a revised plan distinctly.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/freshworks-cx-benchmark-2026.md",
       "type": "Source",
       "title": "Freshworks: customer service benchmark report 2026",
@@ -4683,6 +5071,17 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/gartner-ai-forecasting-2026.md",
+      "type": "Source",
+      "title": "Gartner: AI can generate forecasts faster than CFOs can act on them",
+      "description": "A Gartner article (August 2026) arguing that forecast changes need decision triggers and materiality thresholds, not a reaction to every refresh.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -4917,6 +5316,17 @@
       ]
     },
     {
+      "path": "/sources/gitlab-handbook-fpa.md",
+      "type": "Source",
+      "title": "GitLab handbook: financial planning and analysis",
+      "description": "GitLab's public FP&A handbook page: a board-approved annual plan, monthly forecasts and formal quarterly re-forecasts.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/gitlab-handbook-gtm-stages.md",
       "type": "Source",
       "title": "GitLab Handbook: go-to-market resources (opportunity types and stages)",
@@ -4925,6 +5335,17 @@
       "tags": [
         "source",
         "pipeline"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-handbook-usergems-champions.md",
+      "type": "Source",
+      "title": "GitLab handbook: tracking past champions who change jobs",
+      "description": "GitLab's public marketing-operations page on detecting former champions' job moves, creating leads at their new company and prioritising them.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -4980,6 +5401,17 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-sales-comp-plan-fy21.md",
+      "type": "Source",
+      "title": "GitLab: fiscal 2021 sales compensation plan (archived handbook)",
+      "description": "GitLab's archived public sales compensation plan terms: signed participant schedules, amendment rights, notice by email and an appeal process.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -5283,6 +5715,17 @@
       ]
     },
     {
+      "path": "/sources/hbs-breisig-2009-performance-pay-agreements.md",
+      "type": "Source",
+      "title": "Breisig: performance and results as the basis of pay — an analysis of works agreements (Hans-Böckler-Stiftung, 2009)",
+      "description": "An analysis of 156 German works and service agreements on performance- and results-based pay, including 23 commission and bonus schemes for sales, field and service staff.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/high-alpha-2025.md",
       "type": "Source",
       "title": "2025 SaaS Benchmarks Report",
@@ -5305,6 +5748,17 @@
       ]
     },
     {
+      "path": "/sources/hills-v-niksun-2016.md",
+      "type": "Source",
+      "title": "Hills v Niksun Inc (Court of Appeal of England and Wales, 2016)",
+      "description": "An appeal in which a court substituted its own commission split because the employer couldn't show how it used its \"absolute discretion\".",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/honeycomb-partner-registration.md",
       "type": "Source",
       "title": "Honeycomb: Co-sell registration and partner credit source",
@@ -5313,6 +5767,17 @@
       "tags": [
         "source",
         "public-case"
+      ]
+    },
+    {
+      "path": "/sources/hr-2008-stoof-mammoet.md",
+      "type": "Source",
+      "title": "Netherlands: Supreme Court, 11 July 2008 (Stoof/Mammoet)",
+      "description": "The Dutch Supreme Court's test for when an employee must accept a change proposed by the employer without a change clause.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -5671,6 +6136,17 @@
       ]
     },
     {
+      "path": "/sources/jensen-v-ibm-2006.md",
+      "type": "Source",
+      "title": "Jensen v. IBM (US Court of Appeals, Fourth Circuit, 2006)",
+      "description": "An appeals decision holding that IBM's right to modify or cancel its incentive plan meant the plan was not a contract.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/joint-commission-sea58-handoffs-2017.md",
       "type": "Source",
       "title": "Sentinel Event Alert 58: Inadequate hand-off communication",
@@ -5968,6 +6444,17 @@
       ]
     },
     {
+      "path": "/sources/kpn-works-council-2009-target-threshold.md",
+      "type": "Source",
+      "title": "KPN Telecom Retail works council v. KPN (The Hague Court of Appeal, 2009)",
+      "description": "A Dutch appeal ruling that raising a sales-target threshold from 75% to 85% did not need the works council's consent.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/larkin-gaming-enterprise-software-2014.md",
       "type": "Source",
       "title": "Larkin: the cost of high-powered incentives, employee gaming in enterprise software sales",
@@ -6144,6 +6631,17 @@
       ]
     },
     {
+      "path": "/sources/libby-lindsay-2010-budgeting-survey.md",
+      "type": "Source",
+      "title": "Libby and Lindsay: a survey of North American budgeting practice (2010)",
+      "description": "A peer-reviewed survey of 558 management accountants on how firms use, revise and roll budgets.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/linkedin-b2b-institute-95-5.md",
       "type": "Source",
       "title": "The 95-5 Rule",
@@ -6207,6 +6705,17 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/martignetti-v-ibm-2021.md",
+      "type": "Source",
+      "title": "Martignetti v. IBM (US Court of Appeals, Fourth Circuit, 2021)",
+      "description": "An unpublished appeals decision on a seller whose commissions IBM capped at 300% of quota after he sold almost seven times quota.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -6399,6 +6908,17 @@
       ]
     },
     {
+      "path": "/sources/ny-labor-law-191-commission.md",
+      "type": "Source",
+      "title": "New York: Labor Law section 191(1)(c) (commission salespersons)",
+      "description": "New York Labor Law section 191(1)(c): a commission salesperson's terms must be written, signed by both sides and kept for three years.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/okta-10k-fy2022.md",
       "type": "Source",
       "title": "Okta: 10-K for fiscal 2022",
@@ -6418,6 +6938,17 @@
       "tags": [
         "source",
         "deal-desk"
+      ]
+    },
+    {
+      "path": "/sources/okta-q2-fy2023-call.md",
+      "type": "Source",
+      "title": "Okta: Q2 fiscal 2023 earnings call",
+      "description": "Okta's earnings call of 31 August 2022, at which it cut its full-year billings outlook and blamed sales integration and attrition.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -6575,6 +7106,17 @@
       ]
     },
     {
+      "path": "/sources/planet-labs-10q-q3-fy2027.md",
+      "type": "Source",
+      "title": "Planet Labs: 10-Q for the quarter ended 31 October 2026",
+      "description": "Planet Labs' quarterly SEC filing, which reports net dollar retention with and without winbacks and defines a winback by a 24-month window.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/pocus-poyar-pls-2023.md",
       "type": "Source",
       "title": "Product-led sales AMA with Kyle Poyar",
@@ -6671,6 +7213,28 @@
       "tags": [
         "source",
         "customer-success"
+      ]
+    },
+    {
+      "path": "/sources/posthog-handbook-crm.md",
+      "type": "Source",
+      "title": "PostHog handbook: managing our CRM",
+      "description": "PostHog's public handbook page on CRM rules, including loss reasons, duplicates and following up lost renewals.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/posthog-handbook-new-sales.md",
+      "type": "Source",
+      "title": "PostHog handbook: new business sales",
+      "description": "PostHog's public sales handbook page on running new-business deals, including when an opportunity is closed lost.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -8451,6 +9015,39 @@
       ]
     },
     {
+      "path": "/sources/uk-era-1996-written-particulars.md",
+      "type": "Source",
+      "title": "UK: Employment Rights Act 1996 sections 1 and 4 (written particulars)",
+      "description": "Sections 1 and 4 of the UK Employment Rights Act 1996: the written statement must give the method of calculating pay, and changes must be notified within one month.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/uk-era-2025-s28-restricted-variations.md",
+      "type": "Source",
+      "title": "UK: Employment Rights Act 2025 section 28 (restricted variations)",
+      "description": "Section 28 of the UK Employment Rights Act 2025, inserting a new section 104I: dismissal for refusing certain contract changes, including to a pay measure, is automatically unfair.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/uk-ice-regulations-2004.md",
+      "type": "Source",
+      "title": "UK: Information and Consultation of Employees Regulations 2004",
+      "description": "UK regulations under which employees can trigger an information-and-consultation arrangement in larger undertakings.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/upflow-b2b-payments-2024.md",
       "type": "Source",
       "title": "State of B2B Payments 2024",
@@ -8470,6 +9067,28 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/usergems-greenhouse-case.md",
+      "type": "Source",
+      "title": "UserGems customer story: Greenhouse",
+      "description": "A vendor case study on tracking former users' and decision-makers' job changes at Greenhouse (November 2024).",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/usergems-outreach-case.md",
+      "type": "Source",
+      "title": "UserGems customer story: Outreach",
+      "description": "A vendor case study on tracking former users' and buyers' job changes at Outreach (December 2024).",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -8572,6 +9191,17 @@
       ]
     },
     {
+      "path": "/sources/vomberg-homburg-gwinner-2020-reacquisition.md",
+      "type": "Source",
+      "title": "Vomberg, Homburg and Gwinner: customer reacquisition management (Journal of Marketing, 2020)",
+      "description": "A peer-reviewed study of how firms' tolerance of failure and formal win-back policies relate to winning lost customers back and to financial performance.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/wbd-sales-team-pods.md",
       "type": "Source",
       "title": "Winning by Design: how to build a powerful sales team",
@@ -8617,6 +9247,17 @@
       ]
     },
     {
+      "path": "/sources/wor-27-consent-right.md",
+      "type": "Source",
+      "title": "Netherlands: Works Councils Act article 27 (consent right)",
+      "description": "Article 27 of the Dutch Works Councils Act (WOR): decisions that need the works council's consent, including remuneration systems.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
+      ]
+    },
+    {
       "path": "/sources/workato-lead-response.md",
       "type": "Source",
       "title": "Workato: B2B lead response times across 114 companies",
@@ -8625,6 +9266,17 @@
       "tags": [
         "source",
         "operations"
+      ]
+    },
+    {
+      "path": "/sources/workday-adaptive-plan-versions.md",
+      "type": "Source",
+      "title": "Workday Adaptive Planning: settings for plan versions",
+      "description": "Workday product documentation on plan versions, including locking a version as the budget of record for a year.",
+      "status": "draft",
+      "tags": [
+        "source",
+        "revival-replan-comp-law"
       ]
     },
     {
@@ -8934,6 +9586,19 @@
       ]
     },
     {
+      "path": "/templates/comp-plan-change-checklist.md",
+      "type": "Template",
+      "title": "Comp plan change checklist by country",
+      "description": "A country-by-country checklist of the agreement, consent, paperwork and timing a commission plan change needs before it takes effect, with the source for each line.",
+      "status": "draft",
+      "tags": [
+        "template",
+        "planning",
+        "compensation",
+        "legal"
+      ]
+    },
+    {
       "path": "/templates/customer-health-score-spec.md",
       "type": "Template",
       "title": "Customer health score spec",
@@ -9019,6 +9684,18 @@
       ]
     },
     {
+      "path": "/templates/lost-deal-revisit-rules.md",
+      "type": "Template",
+      "title": "Lost-deal revisit rules",
+      "description": "A fill-in table that turns each loss reason into a revisit date, an owner and a do-not-revisit rule, plus the closed-lost fields that make returns measurable.",
+      "status": "draft",
+      "tags": [
+        "template",
+        "pipeline",
+        "win-loss"
+      ]
+    },
+    {
       "path": "/templates/month-end-lookback-and-qbr-agenda.md",
       "type": "Template",
       "title": "Month-end lookback and QBR agenda",
@@ -9053,6 +9730,18 @@
         "pipeline",
         "hygiene",
         "cadence"
+      ]
+    },
+    {
+      "path": "/templates/reforecast-trigger-matrix.md",
+      "type": "Template",
+      "title": "Reforecast trigger matrix",
+      "description": "A fill-in table of the plan's assumptions, the trigger that watches each one, its band, owner and response, with plan version naming.",
+      "status": "draft",
+      "tags": [
+        "template",
+        "planning",
+        "forecasting"
       ]
     },
     {
@@ -16584,6 +17273,36 @@
       "note": ""
     },
     {
+      "from": "/cases/public-bag-late-targets.md",
+      "to": "/sources/bag-10-azr-57-24-late-targets.md",
+      "rel": "cites",
+      "note": "bag25"
+    },
+    {
+      "from": "/cases/public-bag-late-targets.md",
+      "to": "/sources/bag-8-azr-149-20-target-agreement.md",
+      "rel": "cites",
+      "note": "bag20"
+    },
+    {
+      "from": "/cases/public-bag-late-targets.md",
+      "to": "/sources/betrvg-87-codetermination.md",
+      "rel": "cites",
+      "note": "betrvg"
+    },
+    {
+      "from": "/cases/public-bag-late-targets.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-bag-late-targets.md",
+      "to": "/failure-modes/comp-change-without-required-steps.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-cms-technical-eligibility.md",
       "to": "/sources/cms-technical-eligibility.md",
       "rel": "cites",
@@ -16722,6 +17441,30 @@
       "note": ""
     },
     {
+      "from": "/cases/public-duolingo-streak-revival.md",
+      "to": "/sources/duolingo-q2-2026-shareholder-letter.md",
+      "rel": "cites",
+      "note": "duoletter"
+    },
+    {
+      "from": "/cases/public-duolingo-streak-revival.md",
+      "to": "/sources/duolingo-resurrected-users-2017.md",
+      "rel": "cites",
+      "note": "duoblog"
+    },
+    {
+      "from": "/cases/public-duolingo-streak-revival.md",
+      "to": "/failure-modes/lost-deals-never-reopened.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-duolingo-streak-revival.md",
+      "to": "/metrics/lost-deal-return-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-ebay-paid-search.md",
       "to": "/sources/ebay-paid-search.md",
       "rel": "cites",
@@ -16737,6 +17480,36 @@
       "from": "/cases/public-ebay-paid-search.md",
       "to": "/sources/ebay-paid-search.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-elastic-segmentation-reforecast.md",
+      "to": "/sources/elastic-fy2025-guidance.md",
+      "rel": "cites",
+      "note": "elastic"
+    },
+    {
+      "from": "/cases/public-elastic-segmentation-reforecast.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-elastic-segmentation-reforecast.md",
+      "to": "/connective/icp-segmentation-territories.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-elastic-segmentation-reforecast.md",
+      "to": "/failure-modes/plan-not-reforecast.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-elastic-segmentation-reforecast.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -16962,6 +17735,42 @@
       "note": ""
     },
     {
+      "from": "/cases/public-ibm-uncapped-commissions.md",
+      "to": "/sources/fessler-v-ibm-2020.md",
+      "rel": "cites",
+      "note": "fessler"
+    },
+    {
+      "from": "/cases/public-ibm-uncapped-commissions.md",
+      "to": "/sources/jensen-v-ibm-2006.md",
+      "rel": "cites",
+      "note": "jensen"
+    },
+    {
+      "from": "/cases/public-ibm-uncapped-commissions.md",
+      "to": "/sources/martignetti-v-ibm-2021.md",
+      "rel": "cites",
+      "note": "martignetti"
+    },
+    {
+      "from": "/cases/public-ibm-uncapped-commissions.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-ibm-uncapped-commissions.md",
+      "to": "/failure-modes/comp-change-without-required-steps.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-ibm-uncapped-commissions.md",
+      "to": "/failure-modes/comp-pays-wrong-behaviour.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-intercom-billing-cutover.md",
       "to": "/sources/intercom-billing-cutover.md",
       "rel": "cites",
@@ -17175,6 +17984,42 @@
       "from": "/cases/public-mongodb-usage-comp.md",
       "to": "/templates/sales-comp-plan-one-pager.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-okta-capacity-reforecast.md",
+      "to": "/sources/okta-10k-fy2022.md",
+      "rel": "cites",
+      "note": "okta10k"
+    },
+    {
+      "from": "/cases/public-okta-capacity-reforecast.md",
+      "to": "/sources/okta-q2-fy2023-call.md",
+      "rel": "cites",
+      "note": "okta22"
+    },
+    {
+      "from": "/cases/public-okta-capacity-reforecast.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-okta-capacity-reforecast.md",
+      "to": "/failure-modes/plan-not-reforecast.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-okta-capacity-reforecast.md",
+      "to": "/failure-modes/unplanned-ramp-and-attrition.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-okta-capacity-reforecast.md",
+      "to": "/metrics/capacity-coverage.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -18523,9 +19368,39 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/asc-340-40-contract-costs.md",
+      "rel": "cites",
+      "note": "asc340"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/bag-1-abr-57-82-commission.md",
+      "rel": "cites",
+      "note": "bag84"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/bag-10-azr-57-24-late-targets.md",
+      "rel": "cites",
+      "note": "bag25"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/bag-8-azr-149-20-target-agreement.md",
+      "rel": "cites",
+      "note": "bag20"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/sources/battery-first-comp-plan-2025.md",
       "rel": "cites",
       "note": "battery"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/betrvg-87-codetermination.md",
+      "rel": "cites",
+      "note": "betrvg"
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
@@ -18547,9 +19422,33 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/bw-7-613-unilateral-change.md",
+      "rel": "cites",
+      "note": "bw613"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/ca-labor-code-2751.md",
+      "rel": "cites",
+      "note": "ca2751"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/sources/captivateiq-degnan-snowflake-comp-2026.md",
       "rel": "cites",
       "note": "degnan"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/cass-soc-1998-95-40275-commission.md",
+      "rel": "cites",
+      "note": "cass98"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/cass-soc-2011-08-44977-objectives.md",
+      "rel": "cites",
+      "note": "cass11"
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
@@ -18571,6 +19470,12 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/code-travail-l2312-8-cse.md",
+      "rel": "cites",
+      "note": "l2312"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/sources/consensus-se-report-2026.md",
       "rel": "cites",
       "note": "consensus"
@@ -18589,9 +19494,27 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/elastic-fy2025-guidance.md",
+      "rel": "cites",
+      "note": "elastic"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/eu-pay-transparency-directive-2023-970.md",
+      "rel": "cites",
+      "note": "eupt"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/sources/fasb-trg-57-commissions-2016.md",
       "rel": "cites",
       "note": "trg57"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/fessler-v-ibm-2020.md",
+      "rel": "cites",
+      "note": "fessler"
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
@@ -18625,6 +19548,18 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/fpa-trends-bogsnes-rolling-forecast-2019.md",
+      "rel": "cites",
+      "note": "bogsnes"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md",
+      "rel": "cites",
+      "note": "kaemingk"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/sources/gainsight-cs-cost-2016.md",
       "rel": "cites",
       "note": "gscost"
@@ -18637,15 +19572,45 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/gartner-ai-forecasting-2026.md",
+      "rel": "cites",
+      "note": "gartnerfc"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/sources/gill-mongodb-usage-comp-2026.md",
       "rel": "cites",
       "note": "gill"
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/gitlab-handbook-fpa.md",
+      "rel": "cites",
+      "note": "glfpa"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/sources/guidewire-10k-fy2023.md",
       "rel": "cites",
       "note": "guidewire"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/hbs-breisig-2009-performance-pay-agreements.md",
+      "rel": "cites",
+      "note": "hbs09"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/hills-v-niksun-2016.md",
+      "rel": "cites",
+      "note": "niksun"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/hr-2008-stoof-mammoet.md",
+      "rel": "cites",
+      "note": "stoof"
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
@@ -18712,6 +19677,18 @@
       "to": "/sources/naase-se-signals-2025.md",
       "rel": "cites",
       "note": "naase"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/ny-labor-law-191-commission.md",
+      "rel": "cites",
+      "note": "ny191"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/okta-q2-fy2023-call.md",
+      "rel": "cites",
+      "note": "okta22"
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
@@ -18823,6 +19800,18 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/uk-era-1996-written-particulars.md",
+      "rel": "cites",
+      "note": "era96"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/uk-era-2025-s28-restricted-variations.md",
+      "rel": "cites",
+      "note": "era25"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/sources/verna-pls-guide-2023.md",
       "rel": "cites",
       "note": "verna"
@@ -18832,6 +19821,18 @@
       "to": "/sources/wbd-sales-team-pods.md",
       "rel": "cites",
       "note": "wbd"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/wor-27-consent-right.md",
+      "rel": "cites",
+      "note": "wor27"
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/sources/workday-adaptive-plan-versions.md",
+      "rel": "cites",
+      "note": "wdversion"
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
@@ -18889,6 +19890,24 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/cases/public-bag-late-targets.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/cases/public-elastic-segmentation-reforecast.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/cases/public-ibm-uncapped-commissions.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/connective/icp-segmentation-territories.md",
       "rel": "link",
       "note": ""
@@ -18901,6 +19920,12 @@
     },
     {
       "from": "/connective/gtm-planning-quotas.md",
+      "to": "/failure-modes/comp-change-without-required-steps.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
       "to": "/failure-modes/comp-pays-wrong-behaviour.md",
       "rel": "link",
       "note": ""
@@ -18908,6 +19933,12 @@
     {
       "from": "/connective/gtm-planning-quotas.md",
       "to": "/failure-modes/fixed-coverage-rule.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/failure-modes/plan-not-reforecast.md",
       "rel": "link",
       "note": ""
     },
@@ -18938,6 +19969,12 @@
     {
       "from": "/connective/gtm-planning-quotas.md",
       "to": "/metrics/arr-per-employee.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
       "rel": "link",
       "note": ""
     },
@@ -18974,6 +20011,12 @@
     {
       "from": "/connective/gtm-planning-quotas.md",
       "to": "/metrics/seller-attrition-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/metrics/signed-plan-acknowledgement-rate.md",
       "rel": "link",
       "note": ""
     },
@@ -19052,6 +20095,12 @@
     {
       "from": "/connective/gtm-planning-quotas.md",
       "to": "/stages/revops-operating-system.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/gtm-planning-quotas.md",
+      "to": "/templates/comp-plan-change-checklist.md",
       "rel": "link",
       "note": ""
     },
@@ -21277,6 +22326,12 @@
     },
     {
       "from": "/connective/pipeline-management.md",
+      "to": "/sources/duolingo-resurrected-users-2017.md",
+      "rel": "cites",
+      "note": "duoblog"
+    },
+    {
+      "from": "/connective/pipeline-management.md",
       "to": "/sources/ebsta-benchmarks-2024.md",
       "rel": "cites",
       "note": "ebsta24"
@@ -21307,6 +22362,12 @@
     },
     {
       "from": "/connective/pipeline-management.md",
+      "to": "/sources/fleet-handbook-closed-lost.md",
+      "rel": "cites",
+      "note": "fleet"
+    },
+    {
+      "from": "/connective/pipeline-management.md",
       "to": "/sources/forrester-win-loss-buyer-feedback-2025.md",
       "rel": "cites",
       "note": "fwl"
@@ -21334,6 +22395,12 @@
       "to": "/sources/gitlab-handbook-gtm-stages.md",
       "rel": "cites",
       "note": "gitlab"
+    },
+    {
+      "from": "/connective/pipeline-management.md",
+      "to": "/sources/gitlab-handbook-usergems-champions.md",
+      "rel": "cites",
+      "note": "glchamp"
     },
     {
       "from": "/connective/pipeline-management.md",
@@ -21505,6 +22572,18 @@
     },
     {
       "from": "/connective/pipeline-management.md",
+      "to": "/sources/posthog-handbook-crm.md",
+      "rel": "cites",
+      "note": "phcrm"
+    },
+    {
+      "from": "/connective/pipeline-management.md",
+      "to": "/sources/posthog-handbook-new-sales.md",
+      "rel": "cites",
+      "note": "phsales"
+    },
+    {
+      "from": "/connective/pipeline-management.md",
       "to": "/sources/posthog-sales-handbook.md",
       "rel": "cites",
       "note": "posthog"
@@ -21613,6 +22692,18 @@
     },
     {
       "from": "/connective/pipeline-management.md",
+      "to": "/sources/usergems-greenhouse-case.md",
+      "rel": "cites",
+      "note": "uggh"
+    },
+    {
+      "from": "/connective/pipeline-management.md",
+      "to": "/sources/usergems-outreach-case.md",
+      "rel": "cites",
+      "note": "ugout"
+    },
+    {
+      "from": "/connective/pipeline-management.md",
       "to": "/sources/wbd-spiced-and-bowtie.md",
       "rel": "cites",
       "note": "wbd"
@@ -21668,6 +22759,12 @@
     {
       "from": "/connective/pipeline-management.md",
       "to": "/failure-modes/fixed-coverage-rule.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/pipeline-management.md",
+      "to": "/failure-modes/lost-deals-never-reopened.md",
       "rel": "link",
       "note": ""
     },
@@ -21734,6 +22831,12 @@
     {
       "from": "/connective/pipeline-management.md",
       "to": "/metrics/loss-reason-quality.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/pipeline-management.md",
+      "to": "/metrics/lost-deal-return-rate.md",
       "rel": "link",
       "note": ""
     },
@@ -24966,6 +26069,198 @@
       "note": ""
     },
     {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/failure-modes/comp-pays-wrong-behaviour.md",
+      "rel": "causes",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/a16z-sales-comp-2015.md",
+      "rel": "cites",
+      "note": "a16zcomp"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/asc-340-40-contract-costs.md",
+      "rel": "cites",
+      "note": "asc340"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/bag-1-abr-57-82-commission.md",
+      "rel": "cites",
+      "note": "bag84"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/bag-10-azr-57-24-late-targets.md",
+      "rel": "cites",
+      "note": "bag25"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/bag-8-azr-149-20-target-agreement.md",
+      "rel": "cites",
+      "note": "bag20"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/betrvg-87-codetermination.md",
+      "rel": "cites",
+      "note": "betrvg"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/bw-7-613-unilateral-change.md",
+      "rel": "cites",
+      "note": "bw613"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/ca-labor-code-2751.md",
+      "rel": "cites",
+      "note": "ca2751"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/captivateiq-incentive-comp-2026.md",
+      "rel": "cites",
+      "note": "civ"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/cass-soc-1998-95-40275-commission.md",
+      "rel": "cites",
+      "note": "cass98"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/cass-soc-2011-08-44977-objectives.md",
+      "rel": "cites",
+      "note": "cass11"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/cass-soc-2024-22-22709-objectives.md",
+      "rel": "cites",
+      "note": "cass24"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/cichelli-worldatwork-midyear-change-2022.md",
+      "rel": "cites",
+      "note": "cichelli"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/code-travail-l2312-8-cse.md",
+      "rel": "cites",
+      "note": "l2312"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/eu-pay-transparency-directive-2023-970.md",
+      "rel": "cites",
+      "note": "eupt"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/fessler-v-ibm-2020.md",
+      "rel": "cites",
+      "note": "fessler"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/gitlab-sales-comp-plan-fy21.md",
+      "rel": "cites",
+      "note": "glcomp"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/hbs-breisig-2009-performance-pay-agreements.md",
+      "rel": "cites",
+      "note": "hbs09"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/hills-v-niksun-2016.md",
+      "rel": "cites",
+      "note": "niksun"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/hr-2008-stoof-mammoet.md",
+      "rel": "cites",
+      "note": "stoof"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/jensen-v-ibm-2006.md",
+      "rel": "cites",
+      "note": "jensen"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/kpn-works-council-2009-target-threshold.md",
+      "rel": "cites",
+      "note": "kpn"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/ny-labor-law-191-commission.md",
+      "rel": "cites",
+      "note": "ny191"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/uk-era-1996-written-particulars.md",
+      "rel": "cites",
+      "note": "era96"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/uk-era-2025-s28-restricted-variations.md",
+      "rel": "cites",
+      "note": "era25"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/sources/wor-27-consent-right.md",
+      "rel": "cites",
+      "note": "wor27"
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/metrics/signed-plan-acknowledgement-rate.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/cases/public-ibm-uncapped-commissions.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/metrics/signed-plan-acknowledgement-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/comp-change-without-required-steps.md",
+      "to": "/metrics/signed-plan-acknowledgement-rate.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
       "from": "/failure-modes/comp-pays-wrong-behaviour.md",
       "to": "/failure-modes/forecast-bias.md",
       "rel": "causes",
@@ -26394,6 +27689,102 @@
       "note": ""
     },
     {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/duolingo-q2-2026-shareholder-letter.md",
+      "rel": "cites",
+      "note": "duoletter"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/duolingo-resurrected-users-2017.md",
+      "rel": "cites",
+      "note": "duoblog"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/fleet-handbook-closed-lost.md",
+      "rel": "cites",
+      "note": "fleet"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/gitlab-handbook-gtm-stages.md",
+      "rel": "cites",
+      "note": "gitstages"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/gitlab-handbook-usergems-champions.md",
+      "rel": "cites",
+      "note": "glchamp"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/hbr-dixon-mckenna-indecision-2022.md",
+      "rel": "cites",
+      "note": "jolt"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/posthog-handbook-crm.md",
+      "rel": "cites",
+      "note": "phcrm"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/posthog-handbook-new-sales.md",
+      "rel": "cites",
+      "note": "phsales"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/usergems-greenhouse-case.md",
+      "rel": "cites",
+      "note": "uggh"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/usergems-outreach-case.md",
+      "rel": "cites",
+      "note": "ugout"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/sources/vomberg-homburg-gwinner-2020-reacquisition.md",
+      "rel": "cites",
+      "note": "vomberg"
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/metrics/lost-deal-return-rate.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/metrics/lost-deal-return-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/areas/sales.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/connective/pipeline-management.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/lost-deals-never-reopened.md",
+      "to": "/metrics/lost-deal-return-rate.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
       "from": "/failure-modes/manual-provisioning-after-close.md",
       "to": "/segments/api-product.md",
       "rel": "applies_to",
@@ -26990,6 +28381,126 @@
     {
       "from": "/failure-modes/pipeline-credit-disputed.md",
       "to": "/metrics/sourced-pipeline-share.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/failure-modes/forecast-bias.md",
+      "rel": "causes",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/a16z-sales-comp-2015.md",
+      "rel": "cites",
+      "note": "a16zcomp"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/c3ai-fy2026-guidance-withdrawn.md",
+      "rel": "cites",
+      "note": "c3ai"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/elastic-fy2025-guidance.md",
+      "rel": "cites",
+      "note": "elastic"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/fpa-trends-bogsnes-rolling-forecast-2019.md",
+      "rel": "cites",
+      "note": "bogsnes"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md",
+      "rel": "cites",
+      "note": "kaemingk"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/gartner-ai-forecasting-2026.md",
+      "rel": "cites",
+      "note": "gartnerfc"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/gitlab-handbook-fpa.md",
+      "rel": "cites",
+      "note": "glfpa"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/libby-lindsay-2010-budgeting-survey.md",
+      "rel": "cites",
+      "note": "libby"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/okta-q2-fy2023-call.md",
+      "rel": "cites",
+      "note": "okta22"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/sources/workday-adaptive-plan-versions.md",
+      "rel": "cites",
+      "note": "wdversion"
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/failure-modes/comp-change-without-required-steps.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/metrics/capacity-coverage.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/connective/revenue-forecasting.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/metrics/capacity-coverage.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/plan-not-reforecast.md",
+      "to": "/metrics/seller-attrition-rate.md",
       "rel": "signalled_by",
       "note": ""
     },
@@ -30097,6 +31608,12 @@
     },
     {
       "from": "/failure-modes/unplanned-ramp-and-attrition.md",
+      "to": "/failure-modes/plan-not-reforecast.md",
+      "rel": "causes",
+      "note": "in-year: hires or attrition off plan with no re-forecast trigger"
+    },
+    {
+      "from": "/failure-modes/unplanned-ramp-and-attrition.md",
       "to": "/failure-modes/quota-without-capacity.md",
       "rel": "causes",
       "note": ""
@@ -31291,6 +32808,24 @@
     },
     {
       "from": "/glossary.md",
+      "to": "/failure-modes/comp-change-without-required-steps.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/glossary.md",
+      "to": "/failure-modes/lost-deals-never-reopened.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/glossary.md",
+      "to": "/failure-modes/plan-not-reforecast.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/glossary.md",
       "to": "/metrics/arr-bridge.md",
       "rel": "link",
       "note": ""
@@ -31846,6 +33381,54 @@
       "to": "/connective/reporting-dashboards.md",
       "rel": "reviewed_in",
       "note": "board deck"
+    },
+    {
+      "from": "/metrics/bookings-pace-to-plan.md",
+      "to": "/sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md",
+      "rel": "cites",
+      "note": "kaemingk"
+    },
+    {
+      "from": "/metrics/bookings-pace-to-plan.md",
+      "to": "/sources/gartner-ai-forecasting-2026.md",
+      "rel": "cites",
+      "note": "gartnerfc"
+    },
+    {
+      "from": "/metrics/bookings-pace-to-plan.md",
+      "to": "/sources/okta-q2-fy2023-call.md",
+      "rel": "cites",
+      "note": "okta22"
+    },
+    {
+      "from": "/metrics/bookings-pace-to-plan.md",
+      "to": "/metrics/quota-attainment.md",
+      "rel": "leading_indicator_of",
+      "note": ""
+    },
+    {
+      "from": "/metrics/bookings-pace-to-plan.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/bookings-pace-to-plan.md",
+      "to": "/connective/revenue-forecasting.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/bookings-pace-to-plan.md",
+      "to": "/roles/gtm-strategy-planning.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
+      "from": "/metrics/bookings-pace-to-plan.md",
+      "to": "/connective/operating-cadences.md",
+      "rel": "reviewed_in",
+      "note": "monthly plan-versus-actual review"
     },
     {
       "from": "/metrics/burn-multiple.md",
@@ -34138,6 +35721,78 @@
       "to": "/roles/revops-analyst.md",
       "rel": "owned_by",
       "note": ""
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/sources/chartmogul-saas-winbacks-2026.md",
+      "rel": "cites",
+      "note": "chartmogul"
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/sources/duolingo-q2-2026-shareholder-letter.md",
+      "rel": "cites",
+      "note": "duoletter"
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/sources/duolingo-resurrected-users-2017.md",
+      "rel": "cites",
+      "note": "duoblog"
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/sources/gitlab-handbook-gtm-stages.md",
+      "rel": "cites",
+      "note": "gitstages"
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/sources/planet-labs-10q-q3-fy2027.md",
+      "rel": "cites",
+      "note": "planet"
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/sources/usergems-greenhouse-case.md",
+      "rel": "cites",
+      "note": "uggh"
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/sources/usergems-outreach-case.md",
+      "rel": "cites",
+      "note": "ugout"
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/metrics/opportunity-win-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/areas/sales.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/connective/pipeline-management.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/roles/revops-analyst.md",
+      "rel": "owned_by",
+      "note": "links returned opportunities to the earlier loss and reports the rate by loss reason"
+    },
+    {
+      "from": "/metrics/lost-deal-return-rate.md",
+      "to": "/connective/operating-cadences.md",
+      "rel": "reviewed_in",
+      "note": "quarterly pipeline or win/loss review"
     },
     {
       "from": "/metrics/ltv-to-cac-ratio.md",
@@ -36514,6 +38169,42 @@
       "to": "/roles/revops-analyst.md",
       "rel": "owned_by",
       "note": "with HR, which owns the leaver records"
+    },
+    {
+      "from": "/metrics/signed-plan-acknowledgement-rate.md",
+      "to": "/sources/ca-labor-code-2751.md",
+      "rel": "cites",
+      "note": "ca2751"
+    },
+    {
+      "from": "/metrics/signed-plan-acknowledgement-rate.md",
+      "to": "/sources/cass-soc-1998-95-40275-commission.md",
+      "rel": "cites",
+      "note": "cass98"
+    },
+    {
+      "from": "/metrics/signed-plan-acknowledgement-rate.md",
+      "to": "/sources/ny-labor-law-191-commission.md",
+      "rel": "cites",
+      "note": "ny191"
+    },
+    {
+      "from": "/metrics/signed-plan-acknowledgement-rate.md",
+      "to": "/sources/uk-era-1996-written-particulars.md",
+      "rel": "cites",
+      "note": "era96"
+    },
+    {
+      "from": "/metrics/signed-plan-acknowledgement-rate.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/signed-plan-acknowledgement-rate.md",
+      "to": "/roles/compensation-analyst.md",
+      "rel": "owned_by",
+      "note": ""
     },
     {
       "from": "/metrics/sla-compliance-rate.md",
@@ -45444,6 +47135,162 @@
       "note": "RevOps or sales operations owns the package; deal desk or finance checks the commercial half"
     },
     {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/asc-340-40-contract-costs.md",
+      "rel": "cites",
+      "note": "asc340"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/bag-10-azr-57-24-late-targets.md",
+      "rel": "cites",
+      "note": "bag25"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/bag-8-azr-149-20-target-agreement.md",
+      "rel": "cites",
+      "note": "bag20"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/betrvg-87-codetermination.md",
+      "rel": "cites",
+      "note": "betrvg"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/bw-7-613-unilateral-change.md",
+      "rel": "cites",
+      "note": "bw613"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/ca-labor-code-2751.md",
+      "rel": "cites",
+      "note": "ca2751"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/cass-soc-1998-95-40275-commission.md",
+      "rel": "cites",
+      "note": "cass98"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/cass-soc-2011-08-44977-objectives.md",
+      "rel": "cites",
+      "note": "cass11"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/cass-soc-2024-22-22709-objectives.md",
+      "rel": "cites",
+      "note": "cass24"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/cichelli-worldatwork-midyear-change-2022.md",
+      "rel": "cites",
+      "note": "cichelli"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/code-travail-l2312-8-cse.md",
+      "rel": "cites",
+      "note": "l2312"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/eu-pay-transparency-directive-2023-970.md",
+      "rel": "cites",
+      "note": "eupt"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/fessler-v-ibm-2020.md",
+      "rel": "cites",
+      "note": "fessler"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/hbs-breisig-2009-performance-pay-agreements.md",
+      "rel": "cites",
+      "note": "hbs09"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/hills-v-niksun-2016.md",
+      "rel": "cites",
+      "note": "niksun"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/hr-2008-stoof-mammoet.md",
+      "rel": "cites",
+      "note": "stoof"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/kpn-works-council-2009-target-threshold.md",
+      "rel": "cites",
+      "note": "kpn"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/ny-labor-law-191-commission.md",
+      "rel": "cites",
+      "note": "ny191"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/uk-era-1996-written-particulars.md",
+      "rel": "cites",
+      "note": "era96"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/uk-era-2025-s28-restricted-variations.md",
+      "rel": "cites",
+      "note": "era25"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/uk-ice-regulations-2004.md",
+      "rel": "cites",
+      "note": "ice"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/sources/wor-27-consent-right.md",
+      "rel": "cites",
+      "note": "wor27"
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/failure-modes/comp-change-without-required-steps.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/metrics/signed-plan-acknowledgement-rate.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/comp-plan-change-checklist.md",
+      "to": "/roles/compensation-analyst.md",
+      "rel": "owned_by",
+      "note": "with HR and employment counsel in each country"
+    },
+    {
       "from": "/templates/customer-health-score-spec.md",
       "to": "/sources/gainsight-renewal-center.md",
       "rel": "cites",
@@ -46314,6 +48161,60 @@
       "note": "marketing operations or RevOps writes the rules; sales leadership approves territory and ownership rules"
     },
     {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/sources/fleet-handbook-closed-lost.md",
+      "rel": "cites",
+      "note": "fleet"
+    },
+    {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/sources/gitlab-handbook-gtm-stages.md",
+      "rel": "cites",
+      "note": "gitstages"
+    },
+    {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/sources/posthog-handbook-crm.md",
+      "rel": "cites",
+      "note": "phcrm"
+    },
+    {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/sources/posthog-handbook-new-sales.md",
+      "rel": "cites",
+      "note": "phsales"
+    },
+    {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/connective/pipeline-management.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/failure-modes/lost-deals-never-reopened.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/metrics/lost-deal-return-rate.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/metrics/lost-deal-return-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/templates/lost-deal-revisit-rules.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
+      "note": "sales operations writes the rules; sales managers work the list"
+    },
+    {
       "from": "/templates/month-end-lookback-and-qbr-agenda.md",
       "to": "/sources/balderton-founders-guide-2023.md",
       "rel": "cites",
@@ -46666,6 +48567,90 @@
       "to": "/roles/sales-operations.md",
       "rel": "owned_by",
       "note": ""
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/sources/a16z-sales-comp-2015.md",
+      "rel": "cites",
+      "note": "a16zcomp"
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/sources/elastic-fy2025-guidance.md",
+      "rel": "cites",
+      "note": "elastic"
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md",
+      "rel": "cites",
+      "note": "kaemingk"
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/sources/gartner-ai-forecasting-2026.md",
+      "rel": "cites",
+      "note": "gartnerfc"
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/sources/gitlab-handbook-fpa.md",
+      "rel": "cites",
+      "note": "glfpa"
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/sources/okta-q2-fy2023-call.md",
+      "rel": "cites",
+      "note": "okta22"
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/sources/workday-adaptive-plan-versions.md",
+      "rel": "cites",
+      "note": "wdversion"
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/failure-modes/plan-not-reforecast.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/metrics/capacity-coverage.md",
+      "rel": "implements",
+      "note": ""
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/metrics/capacity-coverage.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/templates/reforecast-trigger-matrix.md",
+      "to": "/roles/gtm-strategy-planning.md",
+      "rel": "owned_by",
+      "note": "GTM planning or the head of RevOps, with finance"
     },
     {
       "from": "/templates/renewal-playbook-and-churn-codes.md",

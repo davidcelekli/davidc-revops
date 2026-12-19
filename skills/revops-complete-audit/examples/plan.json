@@ -1511,6 +1511,30 @@
    ]
   },
   {
+   "id": "PIP-Q18",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/connective/pipeline-management.md",
+   "stage": "references/wiki/stages/sales-deal-execution.md",
+   "text": "When a deal is lost for timing, budget, no decision or to a competitor, who decides when to come back to it, and where is that date recorded?",
+   "listen_for": [
+    "lost-deals-never-reopened"
+   ]
+  },
+  {
+   "id": "PIP-Q19",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/connective/pipeline-management.md",
+   "stage": "references/wiki/stages/sales-deal-execution.md",
+   "text": "When a lost buyer, or a former champion at a new company, comes back, how is the new opportunity linked to the old one, and do you know how often lost deals return and win?",
+   "listen_for": [
+    "lost-deals-never-reopened"
+   ]
+  },
+  {
    "id": "FCS-Q01",
    "status": "ask",
    "reasons": [],
@@ -3054,6 +3078,43 @@
    "text": "For usage-priced deals, is quota set on committed or consumed revenue, and why?",
    "listen_for": [
     "comp-pays-wrong-behaviour"
+   ]
+  },
+  {
+   "id": "PLN-Q16",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/connective/gtm-planning-quotas.md",
+   "stage": "references/wiki/stages/revops-operating-system.md",
+   "text": "Which assumptions in this year's plan would make you re-forecast it, and at what point? When did you last re-forecast, and what triggered it?",
+   "listen_for": [
+    "plan-not-reforecast"
+   ]
+  },
+  {
+   "id": "PLN-Q17",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/connective/gtm-planning-quotas.md",
+   "stage": "references/wiki/stages/revops-operating-system.md",
+   "text": "How many of the hires the plan counted on have started, and how many sellers have left against the plan's allowance? Is the plan of record locked, and how are re-forecasts named?",
+   "listen_for": [
+    "plan-not-reforecast",
+    "unplanned-ramp-and-attrition"
+   ]
+  },
+  {
+   "id": "PLN-Q18",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/connective/gtm-planning-quotas.md",
+   "stage": "references/wiki/stages/revops-operating-system.md",
+   "text": "In which countries and US states do your sellers work? For the last plan change, what agreement, consent or signatures were needed in each, and when were targets issued?",
+   "listen_for": [
+    "comp-change-without-required-steps"
    ]
   },
   {

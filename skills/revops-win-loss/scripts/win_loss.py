@@ -6,15 +6,18 @@ amount, close date, owner), optional stage history, optional buyer interviews or
 battlecard list, and writes one output folder. Never network. Standard library only (openpyxl only for .xlsx).
 
     python3 win_loss.py --opportunities opportunities.csv [--stage-history stage_history.csv]
-        [--interviews interviews.csv] [--battlecards battlecards.csv] [--config config.json]
-        [--as-of YYYY-MM-DD] [--currency USD] [--prep] --out win-loss-report/
+        [--interviews interviews.csv] [--battlecards battlecards.csv] [--reps reps.csv]
+        [--job-changes job_changes.csv] [--config config.json] [--as-of YYYY-MM-DD] [--currency USD] [--prep]
+        --out win-loss-report/
 
 The win rate is revops-pipeline-health-forecast's, rule for rule: the same status words, exclusions, no-decision test,
 history window (the last 4 full fiscal quarters before the as-of quarter), narrow and broad rates, the broad rate
 used by default, and Wilson intervals. On the same export and as-of date both skills report the same number.
 
 Outputs: report.md, win_rates.csv, loss_reasons.csv, lost_deals.csv, losses_by_stage.csv, reason_trend.csv,
-competitors.csv, win_reasons.csv, interviews_compare.csv (with --interviews), win_loss_summary.json.
+competitors.csv, win_reasons.csv, interviews_compare.csv (with --interviews), revival.csv (lost deals to revisit: a
+ranked candidate list, never outreach), job_changes.csv (with --job-changes), content_usage.csv (with --content and
+--content-opens), win_loss_summary.json.
 Exit codes: 0 ok, 1 bad input (a JSON error, never a traceback).
 """
 
@@ -87,6 +90,24 @@ DEFAULTS = {
     "interview_min": 25,              # [vendor: Clozd, 25-30 interviews per segment show the pattern]
     "truth_rate_flag": 0.50,          # [pack default] buyer-confirmed share under this is a finding
     "truth_min_n": 10,                # [pack default] compared interviews before the truth rate is a finding
+    # --- lost deals to revisit: a candidate list for a person to work, never outreach
+    "revival_after_months": {         # months after the loss before a deal is due, by primary reason category
+        "Timing": 3,                  # [pack default] "not now" is the shortest wait
+        "Champion or buyer access": 3,   # [pack default] a new buyer may be in place within a quarter
+        "Budget": 6,                  # [pack default] about half a budget year
+        "No decision": 6,             # [pack default]
+        "Went dark": 6,               # [pack default]
+        "Price": 6,                   # [pack default]
+        "Terms and procurement": 6,   # [pack default]
+        "Competitor": 11,             # [pack default] ahead of a typical 12-month first term of the competitor's contract
+        "Trust": 12,                  # [pack default]
+    },
+    "revival_on_change": ["Product fit"],   # [pack default] due only once someone confirms the missing capability shipped
+    "revival_exclude": ["No need"],   # [pack default] never revisited: there was nothing to sell into
+    "revival_max_months": 24,         # [pack default] older losses are out of scope: contacts and context are gone
+    "revival_min_deals": 5,           # [pack default] due lost deals with no new opportunity before WL-REV-1 fires
+    "job_change_min_days": 30,        # [pack default] give a person who moved time to settle in first
+    "job_change_max_days": 120,       # [pack default] a move older than this is no longer a fresh start
 }
 
 CATEGORIES = ("Price", "Budget", "Terms and procurement", "Product fit", "Timing", "No decision",
@@ -109,7 +130,8 @@ FRACTIONS = ("catch_all_flag", "outcome_flag", "concentration_flag", "detail_mis
              "shift_min_points", "win_reason_missing_flag", "battlecard_drop_points", "truth_rate_flag", "alpha")
 POSITIVE_INTS = ("history_quarters", "small_sample_n", "competitor_min_n", "report_min_closed", "fill_min_n",
                  "trend_min_losses", "battlecard_max_age_days", "battlecard_recent_quarters", "battlecard_min_deals",
-                 "interview_min", "truth_min_n", "min_quality_losses")
+                 "interview_min", "truth_min_n", "min_quality_losses", "revival_max_months", "revival_min_deals",
+                 "job_change_min_days", "job_change_max_days")
 
 
 def check_config(cfg):
@@ -138,9 +160,16 @@ def check_config(cfg):
         if not isinstance(cfg[k], (int, float)) or isinstance(cfg[k], bool) or cfg[k] <= 0:
             return f"{k} must be a positive number"
     for k in ("lost_stage_words", "excluded_stage_words", "unqualified_stage_words", "stage_order",
-              "outcome_categories", "catch_all_categories", "no_competitor_words", "unnamed_competitor_words"):
+              "outcome_categories", "catch_all_categories", "no_competitor_words", "unnamed_competitor_words",
+              "revival_on_change", "revival_exclude"):
         if not isinstance(cfg[k], list) or not all(isinstance(x, str) for x in cfg[k]):
             return f"{k} must be a list of text"
+    after = cfg["revival_after_months"]
+    if not isinstance(after, dict) or not all(isinstance(c, str) and isinstance(n, int) and not isinstance(n, bool)
+                                              and n >= 1 for c, n in after.items()):
+        return "revival_after_months must be an object of reason category to a whole number of months (1 or more)"
+    if cfg["job_change_min_days"] >= cfg["job_change_max_days"]:
+        return "job_change_min_days must be smaller than job_change_max_days"
     if not isinstance(cfg["enablement_people"], list) or not all(isinstance(x, str) for x in cfg["enablement_people"]):
         return "enablement_people must be a list of text"
     b = cfg["tenure_bands_months"]
@@ -189,6 +218,8 @@ ALIASES = {
         "stage_at_loss": ["stage_at_loss", "stage_lost", "lost_at_stage", "stage_before_loss", "last_open_stage",
                           "stage_before_close", "prior_stage"],
         "win_reason": ["win_reason", "won_reason", "closed_won_reason", "win_reasons"],
+        "revisit_date": ["revisit_date", "revisit_on", "follow_up_date", "recontact_date"],
+        "do_not_contact": ["do_not_contact", "dnc", "do_not_call", "opt_out"],
     },
     "stage_history": {
         "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id"],
@@ -231,12 +262,23 @@ ALIASES = {
         "start": ["start_date", "start", "hire_date", "hired"],
         "end": ["end_date", "end", "left", "leave_date", "termination_date"],
     },
+    "job_changes": {
+        "person": ["person", "name", "contact", "contact_name", "full_name"],
+        "from_account": ["from_account", "old_account", "previous_account", "from_company", "previous_company",
+                         "former_company"],
+        "to_account": ["to_account", "new_account", "to_company", "new_company", "current_company"],
+        "moved": ["moved_date", "move_date", "job_change_date", "changed_date", "date"],
+        "role": ["role", "buying_role", "contact_role", "persona"],
+        "verified": ["verified", "confirmed", "is_verified"],
+        "deal": ["opportunity_id", "opp_id", "deal_id", "opportunity"],
+    },
 }
 LABELS = {}
 NAMES = rl.Names({})
 REQUIRED = {"opportunities": ("id", "close_date"), "stage_history": ("id", "stage", "entered"),
             "interviews": ("id",), "battlecards": ("competitor",), "content": ("content",),
-            "content_opens": ("content", "person", "date"), "reps": ("person",)}
+            "content_opens": ("content", "person", "date"), "reps": ("person",),
+            "job_changes": ("person", "from_account", "to_account")}
 
 
 ROW_KEYS = ('id', 'competitor', 'account')   # the field that orders a file's rows: the first one filled in
@@ -246,11 +288,13 @@ def in_id_order(rows):
     """Rows by record ID (by name where a file has none), so the order of an export never changes a list or breaks
     a tie. The sort is stable: rows that share an ID keep their file order, which decides duplicates and same-day
     changes. Digits compare as numbers (O-9 comes before O-10)."""
-    def key(r):
-        text = next((r[f] for f in ROW_KEYS if r.get(f)), "")
-        return [(0, int(p), "") if p[0] in "0123456789" else (1, 0, p)
-                for p in re.findall(r"[0-9]+|[^0-9]+", text.lower())]
-    return sorted(rows, key=key)
+    return sorted(rows, key=lambda r: natural_key(next((r[f] for f in ROW_KEYS if r.get(f)), "")))
+
+
+def natural_key(text):
+    """Text that sorts with its digits as numbers: O-9 before O-10."""
+    return [(0, int(p), "") if p[0] in "0123456789" else (1, 0, p)
+            for p in re.findall(r"[0-9]+|[^0-9]+", (text or "").lower())]
 
 
 def read_table(path, kind):
@@ -941,6 +985,8 @@ def load_deals(rows, cols, cfg, notes):
              "loss_reason": r.get("loss_reason", ""), "secondary_reason": r.get("secondary_reason", ""),
              "loss_detail": r.get("loss_detail", ""), "stage_at_loss": r.get("stage_at_loss", ""),
              "win_reason": r.get("win_reason", ""), "competitor": r.get("competitor", ""),
+             "revisit_text": r.get("revisit_date", ""), "revisit_on": to_date(r.get("revisit_date"), day_first),
+             "do_not_contact": r.get("do_not_contact", ""),
              "exclusion": deal_exclusion(r.get("status"), r.get("stage"), r.get("loss_reason"), cfg)
              if status == "excluded" else None}
         if _text(r.get("status")) in ("", "closed") and status == "lost" and not is_lost_text(r.get("stage"), cfg) \
@@ -1020,7 +1066,7 @@ def analyse(a, cfg, as_of_arg):
         ("opportunities", "opportunities", ("created", "close_date"), True, OPP_DATES),
         ("stage_history", "stage_history", ("entered",), False), ("battlecards", "battlecards", ("updated",), False, ("next_review",)),
         ("content", "content", ("published",), False), ("content_opens", "content_opens", ("date",), False),
-        ("reps", "reps", ("start", "end"), False)])
+        ("reps", "reps", ("start", "end"), False), ("job_changes", "job_changes", ("moved",), False)])
     orows, ocols, ounmatched, oenc = read_table(a.opportunities, "opportunities")
     if not orows:
         raise InputError(f"{os.path.basename(a.opportunities)} has no rows")
@@ -1242,6 +1288,13 @@ def analyse(a, cfg, as_of_arg):
                            notes)
     else:
         not_assessed.append("Interview vs CRM agreement (truth rate): no --interviews file.")
+    jrows = None
+    if a.job_changes:
+        jrows, _, jun, _ = read_table(a.job_changes, "job_changes")
+        jrows = sorted(jrows, key=lambda r: tuple(natural_key(r.get(f, "")) for f in JOB_FIELDS))   # no ID: the whole row orders it
+        inputs["job_changes"] = {"file": os.path.basename(a.job_changes), "rows": len(jrows), "not_matched": jun}
+    rev = revival(deals, lost_rows, closed_all, cfg, as_of, order, idx, ocols, tables["reps"], jrows, (w0, w1), wr,
+                  findings, notes, not_assessed)
 
     if wr["used_n"] is not None and wr["used_n"] < cfg["report_min_closed"]:
         notes.append(f"{wr['used_n']} closed deals in the window: under the {cfg['report_min_closed']} one vendor's "
@@ -1258,14 +1311,15 @@ def analyse(a, cfg, as_of_arg):
                                                                                 key=lambda x: (-x[1], x[0]))[:12]))
     flagged = instruction_like([(inputs["opportunities"]["file"], orows)] +
                                ([(inputs["interviews"]["file"], irows)] if a.interviews else []) +
-                               [(inputs[k]["file"], v) for k, v in tables.items() if v])
+                               [(inputs[k]["file"], v) for k, v in tables.items() if v] +
+                               ([(inputs["job_changes"]["file"], jrows)] if jrows else []))
     sev = {"high": 0, "medium": 1, "review": 2}
     findings.sort(key=lambda f: (sev[f["severity"]], f["id"], f["finding"]))
     return {"as_of": as_of, "window": (w0, w1), "quarters": quarters, "cur_label": cur_label, "ccy": ccy,
             "mixed": mixed, "value_ok": value_ok, "nd_known": nd_known, "wr": wr, "groups": groups,
             "rate_rows": rate_rows, "quality": quality, "reason_rows": reason_rows, "lost_rows": lost_rows,
             "stage_rows": stage_rows, "order": order, "order_src": order_src, "comp": comp, "trend": trend,
-            "wins": wins, "cards": cards, "usage": usage, "inter": inter, "findings": findings, "notes": assumed_first(notes),
+            "wins": wins, "cards": cards, "usage": usage, "inter": inter, "revival": rev, "findings": findings, "notes": assumed_first(notes),
             "not_assessed": not_assessed, "inputs": inputs, "instruction_like": flagged,
             "exclusions": dict(sorted(excl.items())), "duplicates": len(dupes), "no_id": no_id,
             "lenses": lenses(closed, deals, wr, cfg), "closed_n": len(closed)}
@@ -2061,6 +2115,309 @@ def interviews(rows, cols, closed_by_id, all_ids, cfg, findings, notes):
     return res
 
 
+# ---------------------------------------------------------------- lost deals to revisit (read-only)
+
+TRUTHY = {"yes", "true", "1", "y", "x"}
+MONTH_DAYS = 365.25 / 12
+REVIVAL_SRC = ("wiki metrics/lost-deal-return-rate.md and wiki templates/lost-deal-revisit-rules.md (GitLab: a follow-up time "
+               "set at closed lost, and a new opportunity when a lost buyer returns, company); wiki "
+               "failure-modes/lost-deals-never-reopened.md; waits and thresholds [pack default]")
+REVIVAL_COLS = ["opportunity_id", "account", "owner", "segment", "amount", "currency", "close_date", "stage_lost_at",
+                "loss_category", "loss_reason", "loss_detail", "competitor", "months_since_loss", "revisit_from",
+                "revisit_rule", "status", "rank", "next_opportunity_id", "next_status", "next_created", "note"]
+STATUS_ORDER = ("due", "not yet", "confirm the gap is closed", "needs a cause", "excluded: do not contact", "excluded",
+                "back")
+JOB_FIELDS = ("to_account", "person", "from_account", "moved", "role", "verified", "deal")
+JOB_COLS = ["person", "role", "verified", "from_account", "to_account", "moved_date", "days_since_move",
+            "buying_history", "opportunity_id", "status"]
+JOB_ORDER = ("due", "not yet", "too old", "existing customer: tell the account owner", "already open",
+             "excluded: competitor", "no buying history", "verify the move first", "not a buyer contact")
+BUYER_ROLE = re.compile(r"champion|economic buyer|\beb\b")
+
+
+def months_on(d, n):
+    """The date n calendar months after d (before it when n < 0), the day kept and cut to the month's last day."""
+    y, m0 = divmod(d.month - 1 + n, 12)
+    first = dt.date(d.year + y, m0 + 1, 1)
+    last = (add_months(first, 1) - dt.timedelta(days=1)).day
+    return first.replace(day=min(d.day, last))
+
+
+def months_between(a, b):
+    """Months from a to b, to one decimal: days / (365.25 / 12)."""
+    return round((b - a).days / MONTH_DAYS, 1)
+
+
+def account_key(s):
+    """An account name matched ignoring case and spacing; blank never matches blank."""
+    return re.sub(r"\s+", " ", (s or "").strip().lower())
+
+
+def median(xs):
+    xs = sorted(xs)
+    if not xs:
+        return None
+    mid = len(xs) // 2
+    return xs[mid] if len(xs) % 2 else round((xs[mid - 1] + xs[mid]) / 2, 2)
+
+
+def rule_label(cfg, key, cat=None):
+    """[pack default] when the value is the pack's own, else [company setting]."""
+    mine, pack = cfg[key], DEFAULTS[key]
+    if cat is not None:
+        same = cat in pack if isinstance(pack, list) else pack.get(cat) == mine.get(cat)
+    else:
+        same = mine == pack
+    return "[pack default]" if same else "[company setting]"
+
+
+def status_rank(status):
+    head = status if status in STATUS_ORDER else status.split(":")[0]
+    return STATUS_ORDER.index(head) if head in STATUS_ORDER else len(STATUS_ORDER)
+
+
+def amounts_by_currency(rows):
+    """{currency: total} over rows with an amount, one total per currency, never added across them."""
+    out = defaultdict(float)
+    for r in rows:
+        if r["amount"] is not None:
+            out[r["currency"] or "(no currency)"] += r["amount"]
+    return {k: round(v, 2) for k, v in sorted(out.items())}
+
+
+def money_text(by_ccy):
+    return ", ".join(amount_text(v, None if k == "(no currency)" else k) + (" (no currency)" if k == "(no currency)"
+                                                                           else "") for k, v in by_ccy.items()) or "no amounts"
+
+
+def revival(deals, lost_rows, closed_all, cfg, as_of, order, idx, cols, reps, jobs, window, wr, findings, notes,
+            not_assessed):
+    """Lost deals to revisit: each lost deal of the last revival_max_months gets one status, the due ones a rank. A
+    candidate list for a person to work: nothing is drafted, sent or changed."""
+    has_account = "account" in cols
+    can_return = has_account and "created" in cols      # "back" needs both: the account, and when the new deal began
+    by_account = defaultdict(list)
+    if can_return:
+        for d in deals:
+            if account_key(d["account"]) and d["created"]:
+                by_account[account_key(d["account"])].append(d)
+        for v in by_account.values():
+            v.sort(key=lambda x: (x["created"], natural_key(x["id"])))
+
+    def back(d):
+        """The first opportunity on the same account created after this loss closed, or None."""
+        return next((x for x in by_account.get(account_key(d["account"]), []) if x["id"] != d["id"]
+                     and x["created"] > d["close"]), None) if can_return else None
+
+    left = {}
+    if reps:
+        texts = day_texts(reps, "start"), day_texts(reps, "end")
+        first = file_order(texts[0] + texts[1], "reps", notes)
+        for x, e in zip(reps, texts[1]):
+            k, end = account_key(x.get("person")), to_date(e, first)
+            if k and k not in left:
+                left[k] = end
+    after, on_change, exclude = cfg["revival_after_months"], cfg["revival_on_change"], cfg["revival_exclude"]
+    proposal = cfg["stage_fit"].get("Price")
+    proposal_ok = proposal in idx
+    cutoff = months_on(as_of, -cfg["revival_max_months"])
+    scope = [d for d in lost_rows if d["close"] >= cutoff]
+    rows, unread_revisit, no_account = [], 0, 0
+    for d in scope:
+        cat, nxt = d["primary"], back(d)
+        no_account += can_return and not account_key(d["account"])
+        unread_revisit += bool(d["revisit_text"].strip() and not d["revisit_on"])
+        revisit, rule = None, ""
+        if d["revisit_on"]:
+            revisit, rule = d["revisit_on"], "revisit_date column"
+        elif cat in after:
+            revisit = months_on(d["close"], after[cat])
+            rule = f"{cat}: {after[cat]} months after loss {rule_label(cfg, 'revival_after_months', cat)}"
+        blank = cat == "(blank)" or cat in cfg["catch_all_categories"]
+        if nxt:
+            status = "back"
+        elif _text(d["do_not_contact"]) in TRUTHY:
+            status = "excluded: do not contact"
+        elif cat in exclude:
+            status, rule = f"excluded: {cat.lower()}", rule or f"{cat}: never revisited {rule_label(cfg, 'revival_exclude', cat)}"
+        elif blank or (cat not in after and cat not in on_change):
+            status = "needs a cause"
+            rule = rule or ("blank or catch-all reason: no cause to plan a revisit on" if blank else
+                            f"{cat}: no rule for this reason (map it to a category, or give it a revisit rule)")
+        elif cat in on_change:
+            status = "confirm the gap is closed"
+            rule = rule or f"{cat}: once someone confirms the missing capability shipped {rule_label(cfg, 'revival_on_change', cat)}"
+        else:
+            status = "due" if revisit <= as_of else "not yet"
+        owner_end = left.get(account_key(d["owner"]))
+        rows.append({
+            "opportunity_id": d["id"], "account": d["account"], "owner": d["owner"], "segment": d["segment"],
+            "amount": d["amount"], "currency": d["currency"], "close": d["close"], "close_date": d["close"].isoformat(),
+            "stage_lost_at": d["stage_lost"] or "", "loss_category": cat, "loss_reason": d["loss_reason"],
+            "loss_detail": d["loss_detail"], "competitor": d["competitor"],
+            "months_since_loss": months_between(d["close"], as_of), "revisit": revisit,
+            "revisit_from": revisit.isoformat() if revisit else "", "revisit_rule": rule, "status": status, "rank": None,
+            "next_opportunity_id": nxt["id"] if nxt else "",
+            "next_status": ("no decision" if nxt["no_decision"] else nxt["status"]) if nxt else "",
+            "next_created": nxt["created"].isoformat() if nxt else "",
+            "note": "owner left: reassign first" if owner_end and owner_end <= as_of else "",
+            "late": proposal_ok and d["stage_lost"] in idx and idx[d["stage_lost"]] >= idx[proposal]})
+
+    def rank_key(r):
+        st = r["stage_lost_at"]
+        return (0 if st in idx else 1, -idx.get(st, 0), r["currency"] or "", r["amount"] is None, -(r["amount"] or 0),
+                -r["close"].toordinal(), natural_key(r["opportunity_id"]))
+    due = sorted([r for r in rows if r["status"] == "due"], key=rank_key)
+    for i, r in enumerate(due, 1):
+        r["rank"] = i
+    rest = sorted([r for r in rows if r["status"] != "due"],
+                  key=lambda r: (status_rank(r["status"]), r["status"], r["revisit"] or r["close"],
+                                 natural_key(r["opportunity_id"])))
+    rows = due + rest
+    if unread_revisit:
+        notes.append(f"{unread_revisit} revisit dates could not be read; those deals use their loss reason's rule.")
+    if no_account:
+        notes.append(f"{no_account} lost deals have no account name, so a return can't be seen for them.")
+    counts = Counter(r["status"] for r in rows)
+    by_status = {k: counts[k] for k in sorted(counts, key=lambda s: (status_rank(s), s))}
+    value = amounts_by_currency(due)
+    late = sum(1 for r in due if r["late"]) if proposal_ok else None
+    left_due = [r for r in due if r["note"]]
+    out = {"assessed": True, "account_column": has_account, "return_check": can_return, "lost_in_scope": len(rows),
+           "due": len(due), "back": counts.get("back", 0) if can_return else None, "by_status": by_status,
+           "scope_from": cutoff.isoformat(), "due_value_by_currency": value, "due_lost_at_proposal_or_later": late,
+           "proposal_stage": proposal if proposal_ok else None,
+           "owner_left_due": len(left_due) if reps else None,
+           "rules": {"after_months": dict(after), "on_change": list(on_change), "exclude": list(exclude),
+                     "max_months": cfg["revival_max_months"], "min_deals": cfg["revival_min_deals"],
+                     "revisit_date_column": "revisit_date" in cols, "do_not_contact_column": "do_not_contact" in cols},
+           "rows": rows}
+    out["payoff"] = payoff(lost_rows, scope, back, window, wr, cfg) if can_return else None
+    missing = [c for c, ok in (("account", has_account), ("created date", "created" in cols)) if not ok]
+    out["return_check_note"] = "" if can_return else f"no {' or '.join(missing)} column"
+    if not can_return:
+        not_assessed.append(f"Lost deals to revisit: {out['return_check_note']}, so a lost deal whose account already has "
+                            "a new opportunity can't be seen. Statuses are listed without that check, and the return rate "
+                            "and the due-deal finding are not assessed.")
+    elif len(due) >= cfg["revival_min_deals"]:
+        pay = out["payoff"]
+        findings.append(finding(
+            "WL-REV-1", "lost deals to revisit", "medium",
+            f"{len(due)} lost deals are due a revisit and their account has no newer opportunity ({money_text(value)}); "
+            + (f"{late} were lost at {proposal} or later. " if late is not None else "the stage they were lost at "
+               "can't be compared with the proposal stage. ")
+            + "revival.csv ranks them. It is a candidate list for a person to work, never sent automatically.",
+            "Lost-deal return rate",
+            f"due: lost deals closed in the last {cfg['revival_max_months']} months whose revisit date (the loss "
+            "reason's wait, or the revisit_date column) has passed, with no newer opportunity on the same account, "
+            "not excluded and with a known cause; the return rate beside it: lost deals with a newer opportunity "
+            "on the account / lost deals", len(due),
+            f"{cfg['revival_min_deals']}+ due lost deals with no new opportunity [pack default]", REVIVAL_SRC,
+            {"deals": [r["opportunity_id"] for r in due][:20], "value_by_currency": value,
+             "lost_at_proposal_or_later": late, "return_rate": pay["return_rate"] if pay else None}))
+    if left_due:
+        findings.append(finding(
+            "WL-REV-2", "lost deals to revisit", "review",
+            f"{len(left_due)} lost deals due a revisit belong to an owner who has left: reassign them before anyone "
+            "works the list.", "due lost deals with a departed owner",
+            "due lost deals whose owner has an end date on or before the as-of date in the reps file", len(left_due),
+            "any [pack default]", REVIVAL_SRC, {"deals": [r["opportunity_id"] for r in left_due][:20]}))
+    if not reps:
+        out["owner_left_note"] = absent("--reps", "no --reps file (person, end_date)")
+    out["job_changes"] = None
+    if jobs is not None:
+        out["job_changes"] = job_changes(jobs, deals, lost_rows, closed_all, cfg, as_of, idx, has_account, findings,
+                                         notes)
+    return out
+
+
+def payoff(lost_rows, scope, back, window, wr, cfg):
+    """What happened to past lost deals: the share that came back as a new opportunity, how long it took, and how
+    the return opportunities did. Descriptive: never proof that revisiting causes a return."""
+    w0, w1 = window
+    pop, basis = [d for d in lost_rows if w0 <= d["close"] <= w1], "window"
+    if len(pop) < cfg["small_sample_n"]:
+        pop, basis = scope, "max_months"
+    pairs = [(d, back(d)) for d in pop]
+    came = [(d, n) for d, n in pairs if n]
+    w = wilson(len(came), len(pop))
+    returns = {n["id"]: n for _, n in came}
+    closed = [n for n in returns.values() if n["status"] in ("won", "lost")]
+    won = sum(1 for n in closed if n["status"] == "won")
+    enough = len(closed) >= cfg["competitor_min_n"]
+    wr_ret = wilson(won, len(closed)) if enough else None
+    overall = wr["broad"] if wr["broad"] is not None else wr["used_count"]
+    return {"basis": basis, "from": (w0 if basis == "window" else min((d["close"] for d in pop), default=w0)).isoformat(),
+            "to": (w1 if basis == "window" else max((d["close"] for d in pop), default=w1)).isoformat(),
+            "lost": len(pop), "back": len(came), "return_rate": r4(len(came) / len(pop)) if pop else None,
+            "low": r4(w[0]) if w else None, "high": r4(w[1]) if w else None,
+            "median_months_to_return": median([months_between(d["close"], n["created"]) for d, n in came]),
+            "return_opportunities": len(returns), "return_closed": len(closed), "return_won": won,
+            "return_win_rate": r4(won / len(closed)) if enough else None,
+            "return_low": r4(wr_ret[0]) if wr_ret else None, "return_high": r4(wr_ret[1]) if wr_ret else None,
+            "return_win_rate_note": "" if enough else f"too few to compare (under {cfg['competitor_min_n']} closed)",
+            "overall_win_rate": overall, "overall_basis": "broad" if wr["broad"] is not None else wr["used"]}
+
+
+def job_changes(rows, deals, lost_rows, closed_all, cfg, as_of, idx, has_account, findings, notes):
+    """Former champions and economic buyers who moved: each move gets one status. Read-only: nobody is contacted."""
+    if not has_account:
+        return {"status": "not assessed: no account column in the opportunities, so moves can't be matched to "
+                          "accounts", "rows": [], "by_status": {}, "due": 0}
+    first = file_order(day_texts(rows, "moved"), "job changes", notes)
+    proposal = cfg["stage_fit"].get("Price")
+    won_at = {account_key(d["account"]) for d in closed_all if d["status"] == "won"}
+    late_lost = {account_key(d["account"]) for d in lost_rows
+                 if proposal in idx and d["stage_lost"] in idx and idx[d["stage_lost"]] >= idx[proposal]}
+    open_at = {account_key(d["account"]) for d in deals if d["status"] == "open"}
+    rivals = {comp_key(c) for d in deals for c in competitor_names(d["competitor"], cfg)[0]} - {""}
+    out = []
+    for r, text in zip(rows, day_texts(rows, "moved")):
+        frm, to = account_key(r.get("from_account")), account_key(r.get("to_account"))
+        moved = to_date(text, first)
+        days = (as_of - moved).days if moved else None
+        history = ("won deal" if frm in won_at else f"lost at {proposal} or later" if frm in late_lost else "none")
+        if not BUYER_ROLE.search(_text(r.get("role"))):
+            status = "not a buyer contact"
+        elif _text(r.get("verified")) not in TRUTHY or moved is None:
+            status = "verify the move first"
+        elif not frm or history == "none":
+            status = "no buying history"
+        elif comp_key(r.get("to_account")) in rivals:
+            status = "excluded: competitor"
+        elif to in open_at:
+            status = "already open"
+        elif to in won_at:
+            status = "existing customer: tell the account owner"
+        elif days > cfg["job_change_max_days"]:
+            status = "too old"
+        elif days < cfg["job_change_min_days"]:
+            status = "not yet"
+        else:
+            status = "due"
+        out.append({"person": r.get("person", ""), "role": r.get("role", ""), "verified": r.get("verified", ""),
+                    "from_account": r.get("from_account", ""), "to_account": r.get("to_account", ""),
+                    "moved_date": moved.isoformat() if moved else r.get("moved", ""), "days_since_move": days,
+                    "buying_history": history, "opportunity_id": r.get("deal", ""), "status": status})
+    out.sort(key=lambda x: (JOB_ORDER.index(x["status"]), natural_key(x["to_account"]), natural_key(x["person"])))
+    counts = Counter(x["status"] for x in out)
+    due = [x for x in out if x["status"] == "due"]
+    if due:
+        findings.append(finding(
+            "WL-REV-3", "lost deals to revisit", "review",
+            f"{len(due)} verified champion or economic-buyer moves are due: each went from an account that bought or "
+            "got to a proposal to one with no open deal and no contract. job_changes.csv lists them for a person to "
+            "check and work; nobody is contacted automatically.", "former champions who moved",
+            f"verified moves of a champion or economic buyer, {cfg['job_change_min_days']} to "
+            f"{cfg['job_change_max_days']} days ago, from an account with a won deal or a loss at {proposal} or later, "
+            "to an account that is not a competitor, has no open opportunity and no won deal", len(due),
+            f"1+ [pack default]; {cfg['job_change_min_days']} to {cfg['job_change_max_days']} days since the move "
+            "[pack default]", REVIVAL_SRC,
+            {"moves": [f"{x['person']}: {x['from_account']} to {x['to_account']}" for x in due][:20]}))
+    return {"status": "assessed", "rows": out, "by_status": {k: counts[k] for k in JOB_ORDER if counts.get(k)},
+            "due": len(due)}
+
+
 def lenses(closed, deals, wr, cfg):
     out = []
     n = wr["used_n"] or 0
@@ -2086,6 +2443,81 @@ def lenses(closed, deals, wr, cfg):
 
 
 # ---------------------------------------------------------------- report
+
+def revival_md(rv, cfg):
+    """The report section: lost deals to revisit, what happened to past losses, the rules, and champion moves."""
+    L = ["", "## Lost deals to revisit", ""]
+    by = rv["by_status"]
+    back_txt = (f"; {by.get('back', 0)} already have a newer opportunity on the account" if rv["return_check"] else
+                f"; whether any already came back is not assessed ({rv['return_check_note']})")
+    L.append(f"{rv['due']} of {rv['lost_in_scope']} lost deals closed since {rv['scope_from']} are due a revisit"
+             + (" and have no newer opportunity on the account" if rv["return_check"] else "") + back_txt + "."
+             + (f" Their value: {money_text(rv['due_value_by_currency'])}." if rv["due_value_by_currency"] else "")
+             + (f" {rv['due_lost_at_proposal_or_later']} were lost at {rv['proposal_stage']} or later."
+                if rv["due"] and rv["due_lost_at_proposal_or_later"] is not None else ""))
+    pay = rv.get("payoff")
+    if pay:
+        span = ("the window" if pay["basis"] == "window" else
+                f"the last {cfg['revival_max_months']} months (the window had under {cfg['small_sample_n']} losses)")
+        L += ["", f"- Return rate: {nofm(pay['back'], pay['lost'])} lost deals closed in {span} ({pay['from']} to "
+                  f"{pay['to']}) came back as a new opportunity on the same account ({pct(pay['return_rate'])}"
+                  + (f", 95% interval {ci_txt(pay['low'], pay['high'])}" if pay["low"] is not None else "") + ")"
+                  + (f", a median {pay['median_months_to_return']} months after the loss" if pay["back"] else "")
+                  + ". Recent losses have had less time to come back."]
+        L.append(f"- Return opportunities that closed: {pay['return_closed']} of {pay['return_opportunities']}. "
+                 + (f"Won {nofm(pay['return_won'], pay['return_closed'])} ({pct(pay['return_win_rate'])}, 95% interval "
+                    f"{ci_txt(pay['return_low'], pay['return_high'])}) against the overall {pay['overall_basis']} win "
+                    f"rate of {pct(pay['overall_win_rate'])}." if pay["return_win_rate"] is not None else
+                    f"Win rate: {pay['return_win_rate_note']}.")
+                 + " What happened, not proof that a revisit causes a return.")
+    else:
+        L += ["", f"- Return rate: not assessed ({rv['return_check_note']})."]
+    due = [r for r in rv["rows"] if r["status"] == "due"]
+    if due:
+        L += ["", "Top due deals (latest stage first, then amount within one currency, then the most recent loss):", "",
+              "| Rank | Deal | Account | Stage lost at | Amount | Reason | Lost on | Revisit from | Note |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for r in due[:10]:
+            amount = "" if r["amount"] is None else amount_text(r["amount"], r["currency"])
+            L.append(f"| {r['rank']} | {r['opportunity_id']} | {r['account']} | {r['stage_lost_at'] or 'not assessed'} | "
+                     f"{amount} | {r['loss_category']} | {r['close_date']} | {r['revisit_from']} | {r['note']} |")
+        if len(due) > 10:
+            L += ["", f"{len(due) - 10} more in revival.csv."]
+    L += ["", "By status: " + (", ".join(f"{k} {v}" for k, v in by.items()) or "no lost deals in scope") + "."]
+    if rv.get("owner_left_note"):
+        L.append(f"Owners who have left: not assessed, {rv['owner_left_note']}.")
+    rules = rv["rules"]
+    L += ["", "| Loss reason | Revisit | Source |", "|---|---|---|"]
+    for cat, n in rules["after_months"].items():
+        L.append(f"| {cat} | {n} months after the loss | {rule_label(cfg, 'revival_after_months', cat)} |")
+    for cat in rules["on_change"]:
+        L.append(f"| {cat} | once someone confirms the missing capability shipped | "
+                 f"{rule_label(cfg, 'revival_on_change', cat)} |")
+    for cat in rules["exclude"]:
+        L.append(f"| {cat} | never | {rule_label(cfg, 'revival_exclude', cat)} |")
+    L.append("| blank, catch-all or not recognised | needs a cause first | [pack default] |")
+    L += ["", f"A revisit date in the export overrides the wait; a do-not-contact flag excludes the deal. Losses older than "
+              f"{rules['max_months']} months are out of scope. A deal is back when its account has an opportunity created "
+              "after the loss closed.",
+          "", "This is a candidate list for a person to work, never sent automatically: nothing is drafted, nobody is "
+              "contacted and no record is changed."]
+    jc = rv["job_changes"]
+    L += ["", "### Champion moves", ""]
+    if jc is None:
+        L.append("Not provided: " + absent("--job-changes", "no job changes file (person, from and to account, move "
+                                           "date, role, verified)") + ".")
+    elif jc["status"] != "assessed":
+        L.append(jc["status"][0].upper() + jc["status"][1:] + ".")
+    else:
+        L.append(f"{len(jc['rows'])} moves read: " + (", ".join(f"{k} {v}" for k, v in jc["by_status"].items()) or "none")
+                 + ". Due: a verified champion or economic buyer who moved "
+                 f"{cfg['job_change_min_days']} to {cfg['job_change_max_days']} days ago from an account that bought or "
+                 "lost at a proposal or later, to one that is not a competitor, has no open deal and is not a customer. "
+                 "A name match alone is not proof of a move: unverified moves wait.")
+        for r in [x for x in jc["rows"] if x["status"] == "due"][:10]:
+            L.append(f"- {r['person']} ({r['role']}): {r['from_account']} to {r['to_account']}, moved {r['moved_date']}.")
+    return L
+
 
 def report(R, cfg):
     wr, q, comp = R["wr"], R["quality"], R["comp"]
@@ -2222,6 +2654,7 @@ def report(R, cfg):
                  f"agree: {it['competitor_match']}. Interviews on losses with a blank CRM reason: {it['crm_blank']}.")
         L.append("- The CRM reason is never overwritten: interviews_compare.csv keeps both, so the truth rate can be "
                  "tracked.")
+    L += revival_md(R["revival"], cfg)
     L += ["", "## Lenses", ""]
     L += [f"- **{k}:** {v}" for k, v in R["lenses"]] or ["- Sales-led, seat or subscription: no lens changes."]
     L += ["", "## Data notes", ""]
@@ -2251,6 +2684,10 @@ def report(R, cfg):
         keep.add(r["win_reason"])
     for g in R["groups"].values():
         keep |= set(g)
+    for r in R["revival"]["rows"]:
+        keep |= {r["account"], r["owner"], r["segment"], r["loss_reason"], r["competitor"], r["stage_lost_at"]}
+    for r in (R["revival"]["job_changes"] or {}).get("rows", []):
+        keep |= {r["person"], r["from_account"], r["to_account"], r["role"]}
     keep |= {x["text"] for x in R["instruction_like"]}
     keep = {k.strip() for k in keep if k and k.strip() and k not in STANDARD_NAMES}
     return NAMES.text(text, keep=NAMES.protected(keep))
@@ -2288,6 +2725,10 @@ def write_outputs(R, cfg, out):
                   ["opportunity_id", "outcome", "source", "source_value", "buyer_reason", "buyer_category", "how_read",
                    "crm_reason", "crm_categories", "agreement", "competitor_said_no_decision", "buyer_competitor",
                    "crm_competitor", "competitor_agreement"])
+    rev = R["revival"]
+    write_csv(os.path.join(out, "revival.csv"), rev["rows"], REVIVAL_COLS)
+    if rev["job_changes"] is not None:
+        write_csv(os.path.join(out, "job_changes.csv"), rev["job_changes"]["rows"], JOB_COLS)
     wr = R["wr"]
     comp = R["comp"]
     summary = {
@@ -2312,6 +2753,9 @@ def write_outputs(R, cfg, out):
         "battlecards": None if R["cards"] is None else {k: v for k, v in R["cards"].items() if k != "cards"},
         "content_usage": R["usage"],
         "interviews": None if R["inter"] is None else {k: v for k, v in R["inter"].items() if k != "rows"},
+        "revival": {**{k: v for k, v in rev.items() if k not in ("rows", "job_changes")},
+                    "job_changes": None if rev["job_changes"] is None else
+                    {k: v for k, v in rev["job_changes"].items() if k != "rows"}},
         "exclusions": R["exclusions"], "duplicates": R["duplicates"], "missing_id": R["no_id"],
         "lenses": [k for k, _ in R["lenses"]],
         "findings": R["findings"], "notes": R["notes"], "not_assessed": R["not_assessed"],
@@ -2414,6 +2858,7 @@ INPUT_WORDS = {
     "content": "content library file",
     "content-opens": "content opens file",
     "reps": "reps file",
+    "job-changes": "job changes file",
 }
 SETTING_WORDS = {"reason_map": "a reason map", "stage_order": "the stage order",
                  "detail_required_above": "the amount above which written detail is required"}
@@ -2460,6 +2905,7 @@ def main(argv=None):
     ap.add_argument("--content", help="enablement pages: content_id, title, type, competitor, owner, status, published")
     ap.add_argument("--content-opens", help="opens: content_id, person, date, opportunity_id")
     ap.add_argument("--reps", help="reps: person, role, start_date, end_date (for reach by tenure)")
+    ap.add_argument("--job-changes", help="contacts who moved: person, from_account, to_account, moved_date, role, verified")
     ap.add_argument("--config")
     ap.add_argument("--as-of")
     ap.add_argument("--fiscal-year-start", type=int)

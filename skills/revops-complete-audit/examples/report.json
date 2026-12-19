@@ -16,14 +16,14 @@
  "kit_counts": {
   "areas": 13,
   "connective_topics": 12,
-  "failure_modes": 66,
-  "questions": 300,
+  "failure_modes": 69,
+  "questions": 305,
   "rubrics": 13,
   "segments": 26,
   "stages": 6
  },
  "coverage": {
-  "planned": 282,
+  "planned": 287,
   "skipped": 18,
   "answered": 15,
   "planned_unanswered": [
@@ -129,6 +129,8 @@
    "PIP-Q14",
    "PIP-Q15",
    "PIP-Q17",
+   "PIP-Q18",
+   "PIP-Q19",
    "FCS-Q02",
    "FCS-Q03",
    "FCS-Q04",
@@ -239,6 +241,9 @@
    "PLN-Q13",
    "PLN-Q14",
    "PLN-Q15",
+   "PLN-Q16",
+   "PLN-Q17",
+   "PLN-Q18",
    "HND-Q01",
    "HND-Q02",
    "HND-Q04",
@@ -330,7 +335,7 @@
    },
    {
     "topic": "Pipeline: stages, hygiene, coverage and win/loss",
-    "questions": 15
+    "questions": 17
    },
    {
     "topic": "Revenue forecasting",
@@ -374,7 +379,7 @@
    },
    {
     "topic": "Go-to-market planning, quotas and compensation",
-    "questions": 14
+    "questions": 17
    },
    {
     "topic": "Handoffs",

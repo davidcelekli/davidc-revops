@@ -73,6 +73,15 @@ DEFAULTS = {
     "potential_band": 0.15,             # [practitioner: +-15%, as revops-territories] quota share vs potential share
     "early_stage_reps": 5,              # [pack default] fewer quota-carrying reps reads as early stage
     "small_sample": 10,                 # [pack default] fewer reps marks a distribution "small sample"
+    # in-year reforecast triggers: they compare the year so far with the plan's own assumptions, never a fixed
+    # coverage multiple. All [pack default] sizes, as in the wiki's reforecast trigger matrix
+    "plan_version": None,               # the plan of record's name, e.g. "FY2027 plan of record v1, approved 2026-12-01"
+    "replan_pace_band": 0.10,           # [pack default] bookings below (1 - band) x planned-to-date; also the T4 band
+    "replan_months": 2,                 # [pack default] ... at this many complete month-ends running, not one bad month
+    "replan_seat_grace_months": 1,      # [pack default] a planned seat still empty this long after its expected start
+    "replan_attrition_ratio": 1.5,      # [pack default] leavers at this multiple of the plan's attrition allowance...
+    "replan_attrition_min_extra": 2,    # [pack default] ...and at least this many more than it expected
+    "replan_high_coverage": 0.85,       # [pack default] projected year-end coverage under this makes the finding high
 }
 STANDARD_NAMES = ("AE", "AM", "SDR", "BDR", "SE", "CSM", "SMB", "Mid-market", "Enterprise")
 BOOKING_TYPES = ("new", "expansion", "renewal", "auto_renewal", "step_up", "self_serve", "consumption", "commit")
@@ -155,6 +164,19 @@ def check_config(cfg):
             return "each planned hire needs role (text) and approved (a date); count and segment are optional"
         if "count" in h and (not isinstance(h["count"], int) or isinstance(h["count"], bool) or h["count"] < 0):
             return "planned_hires count must be a whole number"
+    if cfg["plan_version"] is not None and not isinstance(cfg["plan_version"], str):
+        return "plan_version must be text (the plan of record's name), or null"
+    for k in ("replan_months", "replan_seat_grace_months"):
+        if not isinstance(cfg[k], int) or isinstance(cfg[k], bool) or cfg[k] < 0:
+            return f"{k} must be a whole number of 0 or more"
+    if cfg["replan_months"] < 1:
+        return "replan_months must be 1 or more"
+    for k in ("replan_pace_band", "replan_high_coverage"):
+        if not _num(cfg[k]) or not 0 <= cfg[k] < 1:
+            return f"{k} is a share from 0 to under 1 (0.10 = 10%)"
+    for k in ("replan_attrition_ratio", "replan_attrition_min_extra"):
+        if not _num(cfg[k]) or cfg[k] < 0:
+            return f"{k} must be a number of 0 or more"
     if cfg["currency"] is not None and not (isinstance(cfg["currency"], str) and re.fullmatch(r"[A-Za-z]{3}",
                                                                                              cfg["currency"])):
         return "currency must be a three-letter code such as USD"
@@ -175,6 +197,8 @@ ALIASES = {
         "prior_quota": ["prior_quota", "quota_last_period", "last_year_quota", "previous_quota"],
         "ote": ["ote", "on_target_earnings", "annual_ote"],
         "currency": ["currency", "ccy"],
+        "country": ["country", "country_code", "work_country", "location_country"],
+        "state": ["state", "us_state", "work_state", "state_code"],
     },
     "bookings": {
         "deal_id": ["deal_id", "opportunity_id", "opp_id", "id", "booking_id"],
@@ -636,6 +660,7 @@ def load_roster(path, notes):
                            or money_currency(r.get("ote")) or "")
         oc = money_currency(r.get("ote"))
         rep["ote_currency"] = oc or rep["currency"]
+        rep["country"] = country_code(r.get("country"), r.get("state"))
         if r.get("start_date") and start is None:
             rep["problems"].append(f"unreadable start date '{r.get('start_date')}'")
         if r.get("end_date") and end is None:
@@ -658,7 +683,23 @@ def load_roster(path, notes):
             notes.append(f"roster row {r['_row']} ({rid}): {p}")
     info = {"file": os.path.basename(path), "rows": len(rows), "columns": sorted(cols), "not_read": unmatched,
             "duplicates": sorted(set(dupes))}
+    COUNTRY_COLUMN["present"] = "country" in cols   # a state is read only beside country US
     return reps, info, rows
+
+
+COUNTRY_COLUMN = {"present": False}   # whether this run's roster says where each seller works
+COUNTRY_WORDS = {"UK": "GB", "EL": "GR", "USA": "US"}   # common non-ISO spellings of an ISO-3166 alpha-2 code
+
+
+def country_code(country, state=""):
+    """ISO-3166 alpha-2 ('DE'), with a US state as 'US-CA', from a country cell and an optional state cell. Anything
+    else is kept as written, so the plan-change check can name it rather than guess."""
+    c = re.sub(r"\s+", "", str(country or "")).upper().replace("_", "-")
+    st = re.sub(r"\s+", "", str(state or "")).upper()
+    c = COUNTRY_WORDS.get(c, c)
+    if c == "US" and re.fullmatch(r"[A-Z]{2}", st):
+        return f"US-{st}"
+    return c if re.fullmatch(r"[A-Z]{2}(-[A-Z]{2})?", c) else str(country or "").strip()
 
 
 def load_bookings(path, reps, notes):
@@ -1057,10 +1098,11 @@ def seat_capacity(start, end, role, prod_month, curve, default_months, points, r
     return total
 
 
-def capacity(reps, prod, curve, attr, cfg, plan_start):
+def capacity(reps, prod, curve, attr, cfg, plan_start, points=None):
     """Bottom-up capacity for the plan year by role and segment, gross (heads as they are, known departures
-    kept) and net (yearly attrition as a rate, with backfill after backfill_lead_months)."""
-    points = month_points(plan_start)
+    kept) and net (yearly attrition as a rate, with backfill after backfill_lead_months). `points`: the month
+    mid-points to sum over, default all 12; a slice gives capacity to date or for the months left."""
+    points = month_points(plan_start) if points is None else points
     plan_end = add_months(plan_start, 12)
     groups = defaultdict(lambda: {"heads": 0, "ramping": 0, "gross": 0.0, "net": 0.0, "rre": 0.0, "quota": 0.0,
                                   "prod": None, "prod_source": "", "reps": [], "planned_hires": 0})
@@ -1101,7 +1143,8 @@ def capacity(reps, prod, curve, attr, cfg, plan_start):
     hires = []
     for h in cfg["planned_hires"]:
         role, seg, n = role_key(h["role"]), h.get("segment", ""), h.get("count", 1)
-        start = add_months(to_date(h["approved"]), cfg["hire_lead_months"])
+        start = h["_start"] if isinstance(h.get("_start"), dt.date) else \
+            add_months(to_date(h["approved"]), cfg["hire_lead_months"])   # _start: a seat the reforecast pushed out
         p, src = prod_for(prod, reps, role, seg, cfg)
         g = groups[(role, seg)]
         g["planned_hires"] += n
@@ -1331,6 +1374,8 @@ def check_comp(plan):
             return f"comp plan: {k} must be a number of 0 or more"
     if plan.get("effective_date") and to_date(plan["effective_date"]) is None:
         return "comp plan: effective_date is not a date"
+    if plan.get("change") is not None:
+        return check_change(plan["change"])
     return None
 
 
@@ -1491,6 +1536,494 @@ def spiffs(plan, cfg, plan_start):
     budget = plan.get("commission_budget")
     share_ = (cost / budget) if budget else None
     return rows, {"count": len(rows), "cost": cost, "budget": budget, "cost_share": share_}
+
+
+# ---------------------------------------------------------------- in-year reforecast triggers
+
+REPLAN_COLS = ["trigger", "measured", "plan_assumption", "threshold", "fired", "detail"]
+
+
+def months_complete(plan_start, as_of):
+    """Whole plan months finished by as_of: month k is complete when as_of is on or after its last day."""
+    k = 0
+    while k < 12 and add_months(plan_start, k + 1) - dt.timedelta(days=1) <= as_of:
+        k += 1
+    return k
+
+
+def in_plan_year(plan_start, as_of):
+    """(True, "") inside the plan year, else (False, why the reforecast is not assessed)."""
+    if as_of <= plan_start:
+        return False, "the plan year has not started"
+    if as_of >= add_months(plan_start, 12):
+        return False, "the plan year has ended: run the next plan year from its own plan start"
+    return True, ""
+
+
+def split_to_date(split, k):
+    """Share of the year's target the plan expects in its first k months: the quarterly split, each quarter spread
+    evenly over its three months (an even split when the plan gives none)."""
+    s = split or [1, 1, 1, 1]
+    return sum(s[m // 3] / sum(s) / 3 for m in range(k))
+
+
+def plan_snapshot(reps, plan_start):
+    """The roster as the plan saw it at plan start: later starts set aside, later end dates not yet known."""
+    out = {}
+    for rid, r in reps.items():
+        if r["start"] is not None and not r.get("bad_dates") and r["start"] >= plan_start:
+            continue
+        x = dict(r)
+        if x["end"] is not None and x["end"] > plan_start:
+            x["end"], x["leave_type"] = None, ""
+        out[rid] = x
+    return out
+
+
+def asof_snapshot(reps, as_of):
+    """The roster as it stands at as_of: leavers gone (a seat counts again only when a replacement is on the roster
+    or still planned), actual starts in."""
+    return {rid: r for rid, r in reps.items() if r["end"] is None or r["end"] > as_of}
+
+
+def planned_seats(cfg):
+    """One seat per planned hire: expected in seat hire_lead_months after approval."""
+    seats = []
+    for i, h in enumerate(cfg["planned_hires"]):
+        appr = to_date(h["approved"])
+        for _ in range(h.get("count", 1)):
+            seats.append({"line": i, "role": role_key(h["role"]), "segment": str(h.get("segment") or "").strip(),
+                          "approved": appr, "expected": add_months(appr, cfg["hire_lead_months"]), "rep": None,
+                          "start": None})
+    return sorted(seats, key=lambda s: (s["expected"], s["line"]))
+
+
+def match_seats(seats, reps):
+    """Fills each planned seat, earliest expected first, with the earliest roster start of the same role (and
+    segment, when the plan names one) on or after its approval. Each start fills one seat. Returns the reps used."""
+    cands = sorted((r for r in reps.values() if r["start"] is not None and not r.get("bad_dates")
+                    and r["counts"] is not False), key=lambda r: (r["start"], r["rep"]))
+    used = set()
+    for s in seats:
+        for r in cands:
+            if r["rep"] in used or r["role_key"] != s["role"] or r["start"] < s["approved"]:
+                continue
+            if s["segment"] and r["segment"].strip().lower() != s["segment"].lower():
+                continue
+            used.add(r["rep"])
+            s["rep"], s["start"] = r["rep"], r["start"]
+            break
+    return used
+
+
+def booked(bookings, who, a, b, types):
+    """Credited bookings of the given types by the given reps with a <= date < b."""
+    return sum((x["amount"] for x in bookings if x["rep"] in who and a <= x["date"] < b and x["type"] in types), 0.0)
+
+
+def net_total(rows):
+    """Net capacity summed over the groups that could be measured; None when none could."""
+    got = [r["capacity_net"] for r in rows if r["capacity_net"] is not None]
+    return sum(got) if got else None
+
+
+def replan(reps, plan_reps, bk, other, prod, curve, attr, cfg, plan_start, as_of, cap_info):
+    """Does the plan of record need a reforecast? Four triggers compare the year so far with the plan's own
+    assumptions (its phasing, hires, attrition rate and capacity model), never a fixed coverage multiple."""
+    ok, why = in_plan_year(plan_start, as_of)
+    out = {"in_plan_year": ok, "reason": why or None, "plan_version": cfg["plan_version"], "months_elapsed": None,
+           "bookings_to_date": None, "planned_to_date": None, "capacity_to_date": None, "projected_coverage": None,
+           "triggers": [], "triggers_fired": None}
+    if not ok:
+        return out
+    ccy, types, target = CCY, set(cfg["quota_types"]), cfg["target"]
+    band, n_need = cfg["replan_pace_band"], cfg["replan_months"]
+    k = months_complete(plan_start, as_of)
+    through = add_months(plan_start, k)          # bookings to date run to the end of the last complete month
+    points = month_points(plan_start)
+    quota = {rid for rid, r in reps.items() if r["counts"] is not False}
+    btd = booked(bk, quota, plan_start, through, types)
+    ptd = target * split_to_date(cfg["quota_quarter_split"], k) if target else None
+    ctd = net_total(capacity(plan_reps, prod, curve, attr, cfg, plan_start, points[:k])[0]) if k else 0.0
+    out.update({"months_elapsed": k, "bookings_to_date": btd, "planned_to_date": ptd, "capacity_to_date": ctd,
+                "through": (through - dt.timedelta(days=1)).isoformat()})
+    elsewhere = [b for b in other if plan_start <= b["date"] <= as_of]
+    if elsewhere:
+        per = Counter()
+        for b in elsewhere:
+            per[b["currency"]] += b["amount"]
+        out["other_currency"] = ", ".join(f"{money(v, c)} ({sum(1 for b in elsewhere if b['currency'] == c)} rows)"
+                                          for c, v in sorted(per.items()))
+    trig = []
+
+    def add(name, measured, assumption, threshold, fired, detail, summary=""):
+        trig.append({"trigger": name, "measured": measured, "plan_assumption": assumption, "threshold": threshold,
+                     "fired": fired, "detail": detail, "summary": summary})
+
+    # T1: bookings pace against the plan's own phasing, at consecutive complete month-ends
+    t1 = f"below {(1 - band) * 100:g}% of planned-to-date at each of the last {n_need} month-ends [pack default]"
+    if not target:
+        add("T1_pace", btd, None, t1, "not assessed", "no target in the settings: nothing to pace against")
+    elif k < n_need:
+        add("T1_pace", btd, ptd, t1, "not assessed", f"{k} complete month(s) so far; the trigger needs {n_need}")
+    else:
+        ends = []
+        for m in range(k - n_need + 1, k + 1):
+            got, plan = booked(bk, quota, plan_start, add_months(plan_start, m), types), target * \
+                split_to_date(cfg["quota_quarter_split"], m)
+            ends.append((add_months(plan_start, m) - dt.timedelta(days=1), got, plan,
+                         got < (1 - band) * plan - 1e-9))
+        fired = all(e[3] for e in ends)
+        pace = btd / ptd if ptd else None
+        add("T1_pace", btd, ptd, t1, "yes" if fired else "no", "; ".join(
+            f"{d.isoformat()}: {money(g, ccy)} of {money(p, ccy)} ({share(g / p if p else None)})" for d, g, p, _ in ends)
+            + ("" if cfg["quota_quarter_split"] else "; no quarterly split given, so an even split"),
+            f"bookings to date are {share(pace)} of the plan's own phasing at {n_need} month-ends running "
+            f"(the plan expects 100%)")
+
+    # T2: planned seats still empty past their expected start
+    seats = planned_seats(cfg)
+    used = match_seats(seats, reps)
+    grace = cfg["replan_seat_grace_months"]
+    t2 = f"a planned seat still empty {grace} month(s) after its expected start [pack default]"
+    each = {i: h["capacity_each"] for i, h in enumerate(cap_info["planned_hires"])}
+    if not seats:
+        add("T2_seats", 0, 0, t2, "no", "the plan has no planned hires")
+    else:
+        due = [s for s in seats if s["expected"] <= as_of]
+        late = [s for s in seats if s["rep"] is None and add_months(s["expected"], grace) <= as_of]
+        lost = sum(each.get(s["line"], 0.0) for s in late)
+        bits = [f"{s['role']} {s['segment'] or '(any segment)'} approved {s['approved'].isoformat()}: expected "
+                f"{s['expected'].isoformat()}, " + (f"filled by {s['rep']} from {s['start'].isoformat()}" if s["rep"] else
+                                                     "still empty") for s in seats]
+        add("T2_seats", len(late), len(due), t2, "yes" if late else "no", "; ".join(bits) + (
+            f". The empty seats were meant to deliver {money(lost, ccy)} this year" if late else ""),
+            f"{len(late)} planned seat(s) still empty at least {grace} month(s) after the expected start (the plan "
+            f"expected {len(due)} in seat by now), worth {money(lost, ccy)} of this year's capacity")
+
+    # T3: quota-role leavers since plan start against the plan's own attrition rate
+    rs = [r for r in reps.values() if r["counts"] is not False and r["start"] is not None and not r.get("bad_dates")]
+    leavers = sorted((r for r in rs if r["end"] is not None and plan_start < r["end"] <= as_of),
+                     key=lambda r: (r["end"], r["rep"]))
+    month_start = add_months(plan_start, k)
+    frac = k + ((as_of - month_start).days + 1) / cal_mod.monthrange(month_start.year, month_start.month)[1] \
+        if month_start <= as_of else k
+    starts = [add_months(plan_start, i) for i in range(12) if add_months(plan_start, i) <= as_of]
+    expected = 0.0
+    for role in sorted({r["role_key"] for r in rs}):
+        heads = sum(sum(1 for r in rs if r["role_key"] == role and in_seat(r, d)) for d in starts) / len(starts)
+        expected += attr.get(role, {}).get("rate_used", 0.0) * heads * frac / 12
+    ratio, extra = cfg["replan_attrition_ratio"], cfg["replan_attrition_min_extra"]
+    fired = len(leavers) >= ratio * expected - 1e-9 and len(leavers) - expected >= extra - 1e-9
+    unplanned = sorted((r for r in rs if plan_start <= r["start"] <= as_of and r["rep"] not in used),
+                       key=lambda r: (r["start"], r["rep"]))
+    add("T3_attrition", len(leavers), round(expected, 2),
+        f"{ratio:g}x the plan's allowance and at least {extra:g} more [pack default]", "yes" if fired else "no",
+        ("leavers: " + ", ".join(f"{named(r['rep'], r['role_key'])} {r['end'].isoformat()}" for r in leavers)
+         if leavers else "no leavers") + f"; expected {expected:.1f} from the plan's yearly rate over {frac:.1f} "
+        "months" + ("; unplanned starts (backfills): " + ", ".join(f"{named(r['rep'], r['role_key'])} "
+                                                                  f"{r['start'].isoformat()}" for r in unplanned)
+                    if unplanned else ""),
+        f"{len(leavers)} quota-role leaver(s) since plan start against {expected:.1f} expected from the plan's "
+        "attrition rate")
+
+    # T4: year-end projection from the roster as it stands
+    lead = cfg["hire_lead_months"]
+    # an overdue empty seat starts no earlier than a full hiring lead from today; one not yet due keeps its date
+    pushed = [{"role": s["role"], "segment": s["segment"], "approved": s["approved"].isoformat(), "count": 1,
+               "_start": s["expected"] if s["expected"] > as_of else add_months(as_of, lead)}
+              for s in seats if s["rep"] is None]
+    rem = net_total(capacity(asof_snapshot(reps, as_of), prod, curve, attr, {**cfg, "planned_hires": pushed},
+                             plan_start, points[k:])[0])
+    t4 = f"projected coverage below {(1 - band) * 100:g}% of target [pack default]"
+    if not target or rem is None:
+        add("T4_projection", None, target, t4, "not assessed",
+            "no target in the settings" if not target else "no capacity could be measured")
+    else:
+        proj = btd + rem
+        out["projected_coverage"] = proj / target
+        fired = proj / target < 1 - band - 1e-9
+        add("T4_projection", proj, target, t4, "yes" if fired else "no",
+            f"bookings to date {money(btd, ccy)} + {money(rem, ccy)} the model expects in the {12 - k} month(s) left, "
+            f"from the roster as of {as_of.isoformat()} (leavers gone, actual starts in, "
+            f"{sum(1 for s in seats if s['rep'] is None and s['expected'] <= as_of)} overdue empty planned seat(s) "
+            f"starting {lead} months from now) = {share(proj / target)} of the target",
+            f"projected year-end coverage {share(proj / target)} (the plan is built to reach 100% of the target)")
+    out["triggers"] = trig
+    out["triggers_fired"] = sum(1 for t in trig if t["fired"] == "yes")
+    return out
+
+
+def replan_finding(rp, cfg):
+    fired = [t for t in rp["triggers"] if t["fired"] == "yes"]
+    if not fired:
+        return None
+    t4 = any(t["trigger"] == "T4_projection" for t in fired)
+    high = t4 and rp["projected_coverage"] is not None and rp["projected_coverage"] < cfg["replan_high_coverage"] - 1e-9
+    pv = rp["plan_version"]
+    band = cfg["replan_pace_band"]
+    return finding(
+        "QC-PLAN-1", "plan", "high" if high else "medium",
+        f"the plan of record{f' ({pv})' if pv else ''} needs a reforecast: " + "; ".join(t["summary"] for t in fired) +
+        ". Issue it as a new named version beside the plan of record, never by overwriting it, and change quotas only "
+        "through the plan's written relief rule", "reforecast triggers fired",
+        "the year so far against the plan's own assumptions: bookings against its phasing, planned seats against "
+        "their expected start, leavers against its attrition rate, and capacity rebuilt from today's roster",
+        len(fired), f"any trigger: pace under {(1 - band) * 100:g}% of planned-to-date at {cfg['replan_months']} "
+        f"month-ends running; a planned seat empty {cfg['replan_seat_grace_months']} month(s) past its expected start; "
+        f"leavers at {cfg['replan_attrition_ratio']:g}x the allowance and {cfg['replan_attrition_min_extra']:g}+ more; "
+        f"projected coverage under {(1 - band) * 100:g}%. High under {cfg['replan_high_coverage'] * 100:g}% projected "
+        "coverage [pack default]",
+        "pack defaults (the wiki's reforecast trigger matrix); Kaemingk, FP&A Trends 2025 (practitioner): give a revised "
+        "plan a distinct name; Workday Adaptive Planning docs (vendor): lock a version as the budget of record",
+        [f"{t['trigger']}: {t['detail']}" for t in fired])
+
+
+# ---------------------------------------------------------------- plan change rules by country
+# Not legal advice: the skill lists what the law in each seller's country requires before a comp-plan change takes
+# effect, and whether the files show it was done. It never rules on legality. Every item below was checked at its
+# official source on 2026-12-18 (references/sources.md, "Rules for changing a plan"); an inference in the fact base is
+# worded as a question for counsel here, never as law.
+
+EU_MEMBERS = ("AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU",
+              "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK")
+LAW_COVERED = ("DE", "NL", "FR", "GB", "US-CA", "US-NY")
+LAW = {
+    "DE_structure": (
+        "where a works council exists it co-determines pay structure: introducing or changing a remuneration method, "
+        "including its components and weighting, needs its agreement unless a statute or collective agreement already "
+        "governs the matter; if they can't agree, the conciliation board decides and its ruling replaces the agreement. "
+        "New tracking or dashboards that feed the plan may need agreement separately",
+        "BetrVG §87(1) Nr. 10 and §87(2); §87(1) Nr. 6 for monitoring tools [standard]"),
+    "DE_targets": (
+        "where the contract ties variable pay to targets, set or agree them at the start of the period: targets the "
+        "employer culpably never agreed, or set too late to steer the year, can in principle turn into damages claims "
+        "for the lost variable pay",
+        "BAG 17.12.2020, 8 AZR 149/20; BAG 19.02.2025, 10 AZR 57/24 [standard]"),
+    "NL_structure": (
+        "adopting or changing a remuneration system for a group of workers needs the works council's (ondernemingsraad) "
+        "consent, asked in writing with reasons, unless a collective agreement already regulates it; without consent or "
+        "the cantonal court's permission the decision is void if the council invokes that in writing within a month. "
+        "A group commission plan is likely such a system (an application of the text: counsel to confirm). A works "
+        "council is mandatory from 50 workers",
+        "WOR art. 27(1)(c), (2)-(5) and art. 2(1) [standard]"),
+    "NL_clause": (
+        "without a written change clause an employee is in principle not bound to accept a change to employment terms: "
+        "it takes agreement, or a reasonable proposal the employee can reasonably be expected to accept (the leading "
+        "ruling concerned a change of role, so applying it to pay is an extension); with a written clause the employer "
+        "still needs an interest weighty enough that the employee's must yield",
+        "BW 7:613; HR 11.07.2008, ECLI:NL:HR:2008:BD1847 [standard]"),
+    "FR_structure": (
+        "a commission formula that is part of the employment contract can't be changed without each employee's "
+        "agreement, even if the new one is said to be more favourable; get it in writing for proof. Ask counsel "
+        "whether the works council (CSE, 50+ employees) must be consulted first: the code names working conditions, "
+        "not pay, so that is a question, not a rule",
+        "Cass. soc. 28.01.1998, n° 95-40.275; Code du travail L2312-8 as a question for counsel [standard]"),
+    "FR_targets": (
+        "objectives the employer sets under its management power can be changed only if they are achievable and "
+        "communicated to the employee at the start of the period",
+        "Cass. soc. 02.03.2011, n° 08-44.977 [standard]"),
+    "GB": (
+        "the written statement must give the method of calculating pay, and a change must be notified in writing no "
+        "later than one month after it; once in force, dismissing someone for refusing a change to a pay measure, or to "
+        "re-engage them on it, is automatically unfair, with a narrow financial-difficulty exception. Commencement of "
+        "that section is not confirmed: re-check it",
+        "ERA 1996 ss.1(4)(a) and 4; Employment Rights Act 2025 s.28, new ERA 1996 s.104I (commencement not "
+        "confirmed) [standard]"),
+    "US-CA": (
+        "commission pay needs a written contract that states how commissions are computed and paid; each seller gets a "
+        "signed copy and the employer keeps a signed receipt. A plan that lapses while work goes on is presumed to "
+        "continue until it is superseded",
+        "Cal. Labor Code §2751 [standard]"),
+    "US-NY": (
+        "a commission salesperson's terms must be in writing, signed by both the employer and the seller, and kept for "
+        "at least 3 years, covering how commissions are calculated, any recoverable draw and payment on termination",
+        "NY Labor Law §191(1)(c) [standard]"),
+    "EU": (
+        "commissions and bonuses are pay; the criteria used to set pay and pay progression must be easily accessible "
+        "to workers and objective and gender-neutral, workers may ask for pay levels by sex, and variable pay feeds gap "
+        "reporting (first reports from 150+ workers due 7 June 2027). The directive binds through national law, due by "
+        "7 June 2026: check the national law in force",
+        "Directive (EU) 2023/970 arts. 3(1)(a), 6, 7, 9 and 34 [standard]"),
+    "accounting": (
+        "a commission that is an incremental cost of obtaining a contract is capitalised when expected to be recovered "
+        "and amortised as the goods or services transfer (or expensed when that period is a year or less); changing "
+        "what triggers a payment changes what is capitalised and over what period: involve accounting before launch",
+        "IFRS 15 paras 91-94 and 99; ASC 340-40-25-1 to 25-4 [standard]"),
+    "scope": (
+        "the skill's table covers Germany, the Netherlands, France, Great Britain, California, New York and the EU pay "
+        "transparency directive only: check local law for these sellers",
+        "not covered by the skill"),
+    "details": (
+        "the files don't show what the change is, so the steps the law in these countries requires can't be listed "
+        "against it. Not provided is not a pass",
+        "the comp plan's change block (templates); a16z: never change a plan mid-year [practitioner]"),
+}
+LAW_DEFINITION = ("what the law in the seller's country requires before a comp-plan change takes effect, against what "
+                  "the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality")
+YES_NO = {True: "yes", False: "no", None: "not stated"}
+COUNTRY_NAMES = {"DE": "Germany", "NL": "Netherlands", "FR": "France", "GB": "Great Britain", "US-CA": "California",
+                 "US-NY": "New York", "EU": "EU member states"}
+
+
+def check_change(ch):
+    """None if the comp plan's change block is usable, else a message naming the problem."""
+    if not isinstance(ch, dict):
+        return "comp plan: change must be an object (see the template)"
+    for k in ("announced", "targets_communicated"):
+        if ch.get(k) and to_date(ch[k]) is None:
+            return f"comp plan: change.{k} is not a date"
+    for k in ("structure_changed", "criteria_published"):
+        if ch.get(k) not in (None, True, False):
+            return f"comp plan: change.{k} is true, false or null"
+    ents = ch.get("entities", [])
+    if not isinstance(ents, list):
+        return "comp plan: change.entities is a list of {country, ...}"
+    for e in ents:
+        if not isinstance(e, dict) or not isinstance(e.get("country"), str) or not e["country"].strip():
+            return "comp plan: each change.entities item needs a country code"
+        if e.get("works_council") not in (None, "yes", "no", "unknown"):
+            return "comp plan: change.entities works_council is yes, no or unknown"
+        for k in ("agreed", "consent"):
+            if e.get(k) and to_date(e[k]) is None:
+                return f"comp plan: change.entities {k} is a date or null"
+        for k in ("change_clause", "contractual_formula"):
+            if e.get(k) not in (None, True, False):
+                return f"comp plan: change.entities {k} is true, false or null"
+        a = e.get("agreement_share")
+        if a is not None and (not _num(a) or not 0 <= a <= 1):
+            return "comp plan: change.entities agreement_share is a share from 0 to 1, or null"
+    ss = ch.get("signed_share", {})
+    if not isinstance(ss, dict) or not all(v is None or (_num(v) and 0 <= v <= 1) for v in ss.values()):
+        return "comp plan: change.signed_share maps a state (US-CA) to a share from 0 to 1, or null"
+    return None
+
+
+def law_audit(plan, reps, plan_start, audit):
+    """Rows for comp_audit.csv (review or flag only) and the report's table (every requirement, with what the files
+    show). Only for countries where quota-role sellers in seat at plan start or after work."""
+    info = {"assessed": False, "reason": None, "countries": None, "rows": [], "flags": None, "reviews": None}
+    if not COUNTRY_COLUMN["present"]:
+        info["reason"] = "not assessed: no country column in the roster"
+        return [], [], info
+    who = [r for r in reps.values() if r["counts"] is not False and r["start"] is not None and not r.get("bad_dates")
+           and (r["end"] is None or r["end"] >= plan_start)]
+    n = Counter(r["country"] or "(blank)" for r in who)
+    info["countries"] = dict(sorted(n.items()))
+    eu = sorted(c for c in n if c in EU_MEMBERS)
+    covered = [c for c in LAW_COVERED if c in n]
+    scope = sorted(c for c in n if c not in LAW_COVERED)   # an EU state outside the table gets the EU row and this one
+    rows, table = [], []
+    ch = plan.get("change")
+    eff = to_date(plan.get("effective_date")) or plan_start
+
+    def line(key, code, sellers, status, shows):
+        req, src = LAW[key]
+        table.append({"country": code, "sellers": sellers, "required": req, "shows": shows, "status": status,
+                      "source": src})
+        if status in ("flag", "review"):
+            check = "law_" + ("change_details" if key == "details" else key if key in ("scope", "accounting")
+                              else code)
+            name = {"details": "Plan change details", "scope": "Countries not covered",
+                    "accounting": "Accounting"}.get(key) or COUNTRY_NAMES.get(code, code)
+            rows.append({"check": check, "role": "all", "status": status, "finding": f"{name} ({sellers} "
+                         f"seller{'s' if sellers != 1 else ''}): {req}", "evidence": shows, "source": src,
+                         "country": code, "sellers": sellers})
+    mid_year = any(x["check"] == "mid_year_change" and x["status"] == "flag" for x in audit)
+    if ch is None:
+        if (covered or eu) and mid_year:
+            line("details", ", ".join(covered + [c for c in eu if c not in covered]), sum(n[c] for c in set(covered + eu)),
+                 "review", f"the plan takes effect {eff.isoformat()}, not at the plan start, and the comp plan has no "
+                 "change block")
+            info["assessed"] = True
+        else:
+            info["reason"] = "not assessed: the comp plan has no change block"
+        info["rows"] = [{"check": r["check"], "country": r["country"], "status": r["status"]} for r in rows]
+        info["flags"] = sum(1 for r in rows if r["status"] == "flag")
+        info["reviews"] = sum(1 for r in rows if r["status"] == "review")
+        return rows, table, info
+    info["assessed"] = True
+    sc = ch.get("structure_changed")
+    ents = {str(e["country"]).strip().upper(): e for e in ch.get("entities", [])}
+    tdate = to_date(ch.get("targets_communicated")) or to_date(ch.get("announced"))
+    tword = "targets communicated" if ch.get("targets_communicated") else "announced"
+    struct = f"structure changed: {YES_NO[sc]}"
+    if sc is None and (covered or eu):
+        line("details", "all", len(who), "review", "the change block doesn't say whether the formula, weighting, rates "
+             "or credit rules changed (structure changed), which decides the works-council, consent and accounting "
+             "steps")
+
+    def targets(key, code):
+        if tdate is None:
+            line(key, code, n[code], "review", "no date targets were communicated or the change announced")
+        elif tdate > eff:
+            line(key, code, n[code], "review", f"{tword} {tdate.isoformat()}, after the plan took effect "
+                 f"{eff.isoformat()}")
+        else:
+            line(key, code, n[code], "recorded", f"{tword} {tdate.isoformat()}, on or before {eff.isoformat()}")
+
+    def council(key, code, date_key):
+        e = ents.get(code, {})
+        wc, when = e.get("works_council") or "not stated", to_date(e.get(date_key))
+        word = "agreement" if date_key == "agreed" else "consent"
+        if sc is not True:
+            line(key, code, n[code], "not triggered" if sc is False else "not assessed", struct)
+        elif wc == "no":
+            line(key, code, n[code], "not triggered", f"{struct}; works council: no (as the files state)")
+        elif when and when <= eff:
+            line(key, code, n[code], "recorded", f"{struct}; works council {wc}; {word} {when.isoformat()}")
+        else:
+            line(key, code, n[code], "flag" if wc == "yes" else "review",
+                 f"{struct}; works council {wc}; " + (f"{word} {when.isoformat()}, after the plan took effect "
+                                                      f"{eff.isoformat()}" if when else f"no {word} date"))
+    if "DE" in n:
+        council("DE_structure", "DE", "agreed")
+        targets("DE_targets", "DE")
+    if "NL" in n:
+        council("NL_structure", "NL", "consent")
+        if sc is True:
+            cc = ents.get("NL", {}).get("change_clause")
+            line("NL_clause", "NL", n["NL"], "recorded" if cc is True else "review",
+                 f"written change clause: {YES_NO[cc]}" + ("; a weighty interest is still needed" if cc else ""))
+        else:
+            line("NL_clause", "NL", n["NL"], "not triggered" if sc is False else "not assessed", struct)
+    if "FR" in n:
+        e = ents.get("FR", {})
+        cf, a = e.get("contractual_formula"), e.get("agreement_share")
+        shows = f"{struct}; formula in the contract: {YES_NO[cf]}; share who agreed: " + (share(a) if a is not None
+                                                                                          else "not stated")
+        if sc is not True:
+            line("FR_structure", "FR", n["FR"], "not triggered" if sc is False else "not assessed", struct)
+        elif cf is False:
+            line("FR_structure", "FR", n["FR"], "not triggered", shows)
+        elif a is not None and a >= 1:
+            line("FR_structure", "FR", n["FR"], "recorded", shows)
+        else:
+            line("FR_structure", "FR", n["FR"], "flag" if cf is True else "review", shows)
+        targets("FR_targets", "FR")
+    if "GB" in n:
+        line("GB", "GB", n["GB"], "review" if sc is True else ("not triggered" if sc is False else "not assessed"),
+             struct + ("; the files can't show the written notice" if sc else ""))
+    for st in ("US-CA", "US-NY"):
+        if st in n:
+            v = (ch.get("signed_share") or {}).get(st)
+            line(st, st, n[st], "review" if v is None else "flag" if v < 1 - 1e-9 else "recorded",
+                 "share of sellers who signed" + (" and receipted" if st == "US-CA" else "") + " this plan: " +
+                 (share(v) if v is not None else "not stated"))
+    if eu:
+        cp = ch.get("criteria_published")
+        line("EU", "EU", sum(n[c] for c in eu), "recorded" if cp is True else "review",
+             f"countries: {', '.join(eu)}; pay-setting criteria published to workers: {YES_NO[cp]}")
+    if scope:
+        line("scope", ", ".join(scope), sum(n[c] for c in scope), "review",
+             "countries the table doesn't cover: " + ", ".join(f"{c} ({n[c]})" for c in scope)
+             + ("; a US seller needs a state (US-CA) to be placed" if any(c.startswith("US") for c in scope) else ""))
+    if sc is True:
+        line("accounting", "all", len(who), "review", f"{struct}: payment triggers may have changed")
+    info["rows"] = [{"check": r["check"], "country": r["country"], "status": r["status"]} for r in rows]
+    info["flags"] = sum(1 for r in rows if r["status"] == "flag")
+    info["reviews"] = sum(1 for r in rows if r["status"] == "review")
+    return rows, table, info
 
 
 # ---------------------------------------------------------------- lenses
@@ -1656,6 +2189,14 @@ def analyse(a, cfg, as_of):
     other_reps = [r["rep"] for r in reps.values() if r["currency"] and ccy and r["currency"] != ccy]
     if other_reps:
         notes.append("reps whose quota is in another currency: " + ", ".join(sorted(other_reps)))
+    inyear = in_plan_year(plan_start, as_of)[0]
+    plan_reps = plan_snapshot(reps, plan_start) if inyear else reps   # the plan sections read the plan as built
+    if inyear:
+        later = sorted(r for r in reps if r not in plan_reps)
+        ended = sorted(r for r in plan_reps if plan_reps[r]["end"] != reps[r]["end"])
+        notes.append(f"inside the plan year (as of {as_of.isoformat()}): the plan sections read the roster as it stood "
+                     f"at plan start ({len(later)} later start(s) and {len(ended)} later end date(s) set aside); the "
+                     "year so far is read in the reforecast triggers")
     first = min((b["date"] for b in bk), default=w0)
     data_start = dt.date(first.year, first.month, 1)   # the export is read as covering the first booking's month
     n_quarters = max(0, ((plan_start.year - data_start.year) * 12 + plan_start.month - data_start.month) // 3)
@@ -1667,7 +2208,7 @@ def analyse(a, cfg, as_of):
     prod = productivity(att_rows, reps, cfg, have_bookings=bool(bk))
     curve = ramp_curve(reps, bk, prod, cfg, data_start, plan_start)
     attr = attrition(reps, cfg, w0, w1)
-    cap_rows, cap_info = capacity(reps, prod, curve, attr, cfg, plan_start)
+    cap_rows, cap_info = capacity(plan_reps, prod, curve, attr, cfg, plan_start)
     measured = [r for r in cap_rows if r["capacity_net"] is not None]
     cap_net = sum(r["capacity_net"] for r in measured) if measured or not cap_rows else None
     cap_gross = sum(r["capacity_gross"] for r in measured) if measured or not cap_rows else None
@@ -1679,6 +2220,10 @@ def analyse(a, cfg, as_of):
     hires_needed = math.ceil(gap / per_hire - 1e-9) if (gap and gap > 0 and per_hire) else (0 if gap is not None
                                                                                            and gap <= 0 else None)
     util = utilisation(reps, bk, prod, curve, cfg, w0, w1)
+    rp = replan(reps, plan_reps, bk, other, prod, curve, attr, cfg, plan_start, as_of, cap_info)
+    f = replan_finding(rp, cfg)
+    if f:
+        findings.append(f)
 
     # top-down
     new_deals = [b["amount"] for b in bk if b["type"] == "new" and w0 <= b["date"] < w1 and b["amount"] > 0]
@@ -1725,7 +2270,7 @@ def analyse(a, cfg, as_of):
                 "yet, so their capacity is left out)", r2(quota_sum / cap_seated - 1, 3),
                 f"above {hi * 100:g}% [pack default edge]", "Kellogg: quota = productivity capacity + an explicit "
                 "over-assignment", [f"quota sum {money(quota_sum, ccy)}; their capacity {money(cap_seated, ccy)}"]))
-    fq = full_quota_ramping(reps, cfg, plan_start)
+    fq = full_quota_ramping(plan_reps, cfg, plan_start)
     for x in fq:
         findings.append(finding(
             "QC-QUO-3", "quotas", "medium", f"{x['rep']} ({x['role']}, {x['segment']}) carries a full quota while "
@@ -1766,7 +2311,7 @@ def analyse(a, cfg, as_of):
                 [f"{att['at_or_above_quota']} of {att['reps']} reps"]))
 
     # quota-to-OTE
-    qo = quota_ote(reps, cfg, ccy, plan_start)
+    qo = quota_ote(plan_reps, cfg, ccy, plan_start)
     for x in qo:
         if x["flag"] in ("below band", "above band"):
             findings.append(finding(
@@ -1843,6 +2388,9 @@ def analyse(a, cfg, as_of):
 
     # comp plan
     comp, audit, spiff_rows, spiff_sum = None, [], [], None
+    law_table, law_info = [], {"assessed": False, "reason": "not assessed: no comp plan given (--comp-plan)" if
+                               COUNTRY_COLUMN["present"] else "not assessed: no country column in the roster",
+                               "countries": None, "rows": [], "flags": None, "reviews": None}
     dc = double_credit(bk, set(cfg["quota_types"]) | {"renewal"})
     if a.comp_plan:
         comp = load_json(a.comp_plan, "comp plan")
@@ -1851,13 +2399,18 @@ def analyse(a, cfg, as_of):
             raise InputError(msg)
         audit = comp_audit(comp, bk, cfg, plan_start, w0, w1, lens, dc)
         spiff_rows, spiff_sum = spiffs(comp, cfg, plan_start)
+        law_rows, law_table, law_info = law_audit(comp, reps, plan_start, audit)
+        audit = audit + law_rows
         for x in audit:
             if x["status"] in ("flag", "review"):
-                metric, rule = COMP_RULES.get(x["check"], (x["check"], "see source"))
+                law = x["check"].startswith("law_")
+                metric, rule = COMP_RULES.get(x["check"], (x["check"], "see source")) if not law else (
+                    "plan change requirement", "the required step shown in the files before the change takes effect")
                 findings.append(finding(
                     "QC-COMP-" + x["check"], "pay", "medium" if x["status"] == "flag" else "review", x["finding"],
-                    metric, "the comp plan's rate per booking type and its rules, against the wiki's credit table "
-                    "and comp one-pager", x["evidence"], rule.format(**cfg_fmt(cfg)), x["source"], [x["evidence"]]))
+                    metric, LAW_DEFINITION if law else "the comp plan's rate per booking type and its rules, against "
+                    "the wiki's credit table and comp one-pager", x["evidence"], rule.format(**cfg_fmt(cfg)),
+                    x["source"], [x["evidence"]]))
         for s in spiff_rows:
             if s["flag"] != "ok":
                 findings.append(finding(
@@ -1909,7 +2462,7 @@ def analyse(a, cfg, as_of):
         "coverage": coverage, "gap": gap, "per_hire": per_hire, "hire_role": hire_role, "hires_needed": hires_needed,
         "util": util, "topdown": topdown, "qo": qo, "season": season, "bunching": bun, "pot_rows": pot_rows,
         "comp": comp, "audit": audit, "spiff_rows": spiff_rows, "spiff_sum": spiff_sum, "double_credit": dc,
-        "full_quota_ramping": fq, "findings": findings, "notes": assumed_first(notes), "instruction_like": flagged,
+        "full_quota_ramping": fq, "replan": rp, "law_table": law_table, "law_info": law_info, "findings": findings, "notes": assumed_first(notes), "instruction_like": flagged,
         "inputs": {"roster": {k: v for k, v in rinfo.items()}, "bookings": binfo,
                    "comp_plan": os.path.basename(a.comp_plan) if a.comp_plan else None,
                    "potential": os.path.basename(a.potential) if a.potential else None},
@@ -1957,6 +2510,7 @@ def report(R, cfg):
           "measured for last year. ") + "One practitioner sees mature teams settle around 0.8; well below that points to slow hiring or "
           "under-use, not a capacity shortfall.", ""]
     L += [counted_types(R["bookings"], cfg, *R["window"], ccy), ""]
+    L += replan_section(R["replan"], cfg, m)
     L += ["## Capacity by role", "", "| Role | Segment | Heads | Ramping | Planned hires | RREs | Productivity "
           "(yearly) | Capacity net | Quota sum |", "|---|---|---|---|---|---|---|---|---|"]
     for r in R["cap_rows"]:
@@ -2048,7 +2602,8 @@ def report(R, cfg):
     else:
         L += ["| Check | Role | Status | Finding | Evidence |", "|---|---|---|---|---|"]
         for x in R["audit"]:
-            L.append(f"| {x['check']} | {x['role']} | {x['status']} | {x['finding']} | {x['evidence']} |")
+            if not x["check"].startswith("law_"):   # the plan change rules have their own section
+                L.append(f"| {x['check']} | {x['role']} | {x['status']} | {x['finding']} | {x['evidence']} |")
         L += ["", "SPIFFs:", ""]
         if R["spiff_rows"]:
             L += ["| SPIFF | Start | End | Weeks | Cost | Check |", "|---|---|---|---|---|---|"]
@@ -2063,6 +2618,7 @@ def report(R, cfg):
         else:
             L.append("None listed.")
         L += ["", "The draft one-pager is in comp_one_pager.md."]
+    L += law_section(R["law_table"], R["law_info"])
     if R["pot_rows"]:
         L += ["", "## Quota vs territory potential", "", "| Rep | Quota share | Potential share | Ratio | Check |",
               "|---|---|---|---|---|"]
@@ -2080,6 +2636,64 @@ def report(R, cfg):
           "choices with no study behind their size.", ""]
     keep = {r["rep"] for r in R["reps"].values()} | {r["segment"] for r in R["reps"].values()}
     return NAMES.text("\n".join(L), keep=NAMES.protected(keep))
+
+
+def replan_section(rp, cfg, m):
+    L = ["## Reforecast triggers", "", "Does the plan of record need a reforecast?", ""]
+    if not rp["in_plan_year"]:
+        return L + [f"Not assessed: {rp['reason']}.", ""]
+    pv = rp["plan_version"]
+    L.append(f"Plan of record: {pv if pv else 'not named (give plan_version so a reforecast can be named beside it)'}. "
+             f"Year so far: {rp['months_elapsed']} complete month(s), to {rp['through']}.")
+    btd, ptd, ctd = rp["bookings_to_date"], rp["planned_to_date"], rp["capacity_to_date"]
+    L.append(f"Credited bookings to date {m(btd)}: {share(btd / ptd) if ptd else 'not assessed'} of planned-to-date "
+             f"{m(ptd) if ptd is not None else '(no target)'} (the target spread by the plan's quarterly split, "
+             f"{'as given' if cfg['quota_quarter_split'] else 'even, since none is given'}), and "
+             f"{share(btd / ctd) if ctd else 'not assessed'} of the model's own net capacity to date "
+             f"{m(ctd) if ctd is not None else '(not measured)'}. The pace trigger uses planned-to-date.")
+    if rp.get("other_currency"):
+        L.append(f"Bookings in another currency this year are left out, never converted or added: "
+                 f"{rp['other_currency']}.")
+    L += ["", "| Trigger | Measured | Plan assumption | Threshold | Fired | Detail |", "|---|---|---|---|---|---|"]
+    for t in rp["triggers"]:
+        money_row = t["trigger"] in ("T1_pace", "T4_projection")
+        fmt = (lambda v: m(v) if v is not None else "-") if money_row else (lambda v: "-" if v is None else f"{v:g}")
+        L.append(f"| {t['trigger'].replace('_', ' ')} | {fmt(t['measured'])} | {fmt(t['plan_assumption'])} | "
+                 f"{t['threshold']} | {t['fired']} | {t['detail'].replace('|', '/')} |")
+    L += ["", "When a trigger fires, reforecast the number as a new named version beside the plan of record, never by "
+          "editing the plan of record. Change quotas only through the plan's written relief rule: mid-year plan changes "
+          "carry legal and trust costs (see Plan change rules by country).", ""]
+    return L
+
+
+def law_section(table, info):
+    L = ["", "## Plan change rules by country", "",
+         "Not legal advice: this lists what the law in each seller's country requires before a plan change takes "
+         "effect and what the files show, never whether the change is lawful. Confirm with employment counsel in each "
+         "country.", ""]
+    if info["countries"]:
+        L.append("Quota-role sellers in seat at plan start or after, by country: " +
+                 ", ".join(f"{k} {v}" for k, v in info["countries"].items()) + ".")
+        L.append("")
+    if not table:
+        why = info["reason"] or "nothing to list"
+        return L + [why[0].upper() + why[1:] + "."]
+    L += ["| Country | Sellers | What is required | What the files show | Status | Source |", "|---|---|---|---|---|---|"]
+    for x in table:
+        L.append(f"| {x['country']} | {x['sellers']} | {x['required']} | {x['shows']} | {x['status']} | {x['source']} |")
+    return L
+
+
+def replan_summary(rp):
+    keep = ("in_plan_year", "reason", "plan_version", "months_elapsed", "bookings_to_date", "planned_to_date",
+            "capacity_to_date", "projected_coverage", "triggers", "triggers_fired")
+    out = {k: rp.get(k) for k in keep}
+    for k in ("bookings_to_date", "planned_to_date", "capacity_to_date"):
+        out[k] = r2(out[k])
+    out["projected_coverage"] = r2(out["projected_coverage"], 4)
+    out["triggers"] = [{k: (r2(v) if isinstance(v, float) else v) for k, v in t.items() if k != "summary"}
+                       for t in rp["triggers"]]
+    return out
 
 
 def write_outputs(R, cfg, out):
@@ -2111,6 +2725,8 @@ def write_outputs(R, cfg, out):
                                 "share": R["season"]["weighted"][i], "weight": ""})
     write_csv(os.path.join(out, "seasonality.csv"), season_rows, ["year_start", "quarter", "bookings", "share", "weight"])
     write_csv(os.path.join(out, "comp_audit.csv"), R["audit"], ["check", "role", "status", "finding", "evidence", "source"])
+    write_csv(os.path.join(out, "replan.csv"), [{**t, "measured": r2(t["measured"]), "plan_assumption":
+                                                 r2(t["plan_assumption"])} for t in R["replan"]["triggers"]], REPLAN_COLS)
     with open(os.path.join(out, "comp_one_pager.md"), "w", encoding="utf-8") as fh:
         fh.write(for_reader(one_pager(R["comp"], R["reps"], R["att"], R["season"], cfg, ccy, R["spiff_rows"], R["plan_start"]),
                             cfg))
@@ -2146,6 +2762,8 @@ def write_outputs(R, cfg, out):
             "flags": sorted({f"{x['check']}:{x['role']}" for x in R["audit"] if x["status"] == "flag"}),
             "spiffs": {x["name"]: x["flag"] for x in R["spiff_rows"]},
             "spiff_cost_share": r2((R["spiff_sum"] or {}).get("cost_share"), 4)},
+        "replan": replan_summary(R["replan"]),
+        "plan_change_law": R["law_info"],
         "findings": R["findings"], "notes": R["notes"], "instruction_like": R["instruction_like"],
     }
     with open(os.path.join(out, "quota_capacity_summary.json"), "w", encoding="utf-8") as fh:

@@ -2,8 +2,8 @@
  "counts": {
   "areas": 13,
   "connective_topics": 12,
-  "failure_modes": 66,
-  "questions": 300,
+  "failure_modes": 69,
+  "questions": 305,
   "rubrics": 13,
   "segments": 26,
   "stages": 6
@@ -595,6 +595,139 @@
    "applies_to": [],
    "cases": [
     {
+     "path": "/cases/public-bag-late-targets.md",
+     "title": "Public case: German Federal Labour Court awards damages for targets set too late (2025)"
+    },
+    {
+     "path": "/cases/public-ibm-uncapped-commissions.md",
+     "title": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)"
+    }
+   ],
+   "caused_by": [],
+   "causes": [
+    "/failure-modes/comp-pays-wrong-behaviour.md"
+   ],
+   "description": "A commission plan or its targets are changed, or issued late, without the works-council agreement, employee consent, signed written plan or timing that the law in each seller's country requires.",
+   "effort": "M",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "betrvg",
+       "label": "standard",
+       "source": "/sources/betrvg-87-codetermination.md"
+      },
+      {
+       "id": "wor27",
+       "label": "standard",
+       "source": "/sources/wor-27-consent-right.md"
+      }
+     ],
+     "text": "Start the change calendar from the country with the longest process, not from the plan year: works-council negotiation in Germany or consent in the Netherlands has a timeline the employer doesn't control.[betrvg: standard][wor27: standard]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "cass98",
+       "label": "standard",
+       "source": "/sources/cass-soc-1998-95-40275-commission.md"
+      },
+      {
+       "id": "cass11",
+       "label": "standard",
+       "source": "/sources/cass-soc-2011-08-44977-objectives.md"
+      }
+     ],
+     "text": "Separate what changes: a change to the formula, weighting or rates is a structure change; resetting targets the contract leaves to the employer is not, if they are achievable and issued at the period start.[cass98: standard][cass11: standard]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "bag25",
+       "label": "standard",
+       "source": "/sources/bag-10-azr-57-24-late-targets.md"
+      },
+      {
+       "id": "cass11",
+       "label": "standard",
+       "source": "/sources/cass-soc-2011-08-44977-objectives.md"
+      },
+      {
+       "id": "cass24",
+       "label": "standard",
+       "source": "/sources/cass-soc-2024-22-22709-objectives.md"
+      }
+     ],
+     "text": "Issue targets at the start of the period, every period.[bag25: standard][cass11: standard] In France, objectives the employer sets alone and doesn't communicate at the start of the period cost the maximum variable pay.[cass24: standard]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/signed-plan-acknowledgement-rate.md",
+     "title": "Signed plan acknowledgement rate"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/connective/gtm-planning-quotas.md",
+     "title": "Go-to-market planning, quotas and compensation"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: the compensation analyst or head of sales operations, with HR and employment counsel in each country."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/compensation-analyst.md",
+     "title": "Compensation analyst"
+    },
+    {
+     "path": "/roles/revops-leader.md",
+     "title": "RevOps leader"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/comp-change-without-required-steps.md",
+   "questions": [
+    "PLN-Q18"
+   ],
+   "severity": "high",
+   "signalled_by": [
+    {
+     "path": "/metrics/signed-plan-acknowledgement-rate.md",
+     "title": "Signed plan acknowledgement rate"
+    }
+   ],
+   "slug": "comp-change-without-required-steps",
+   "snag": null,
+   "stages": [
+    "/stages/revops-operating-system.md"
+   ],
+   "templates": [
+    {
+     "path": "/templates/comp-plan-change-checklist.md",
+     "title": "Comp plan change checklist by country"
+    }
+   ],
+   "title": "Comp plan changed without the required steps"
+  },
+  {
+   "applies_to": [],
+   "cases": [
+    {
+     "path": "/cases/public-ibm-uncapped-commissions.md",
+     "title": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)"
+    },
+    {
      "path": "/cases/public-mongodb-usage-comp.md",
      "title": "Public case: MongoDB's three attempts at paying sellers on a usage product"
     },
@@ -603,7 +736,9 @@
      "title": "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay"
     }
    ],
-   "caused_by": [],
+   "caused_by": [
+    "/failure-modes/comp-change-without-required-steps.md"
+   ],
    "causes": [
     "/failure-modes/forecast-bias.md"
    ],
@@ -1602,6 +1737,7 @@
     "/failure-modes/comp-pays-wrong-behaviour.md",
     "/failure-modes/forecast-call-on-stale-data.md",
     "/failure-modes/forecast-without-category-rules.md",
+    "/failure-modes/plan-not-reforecast.md",
     "/failure-modes/quota-without-capacity.md"
    ],
    "causes": [],
@@ -2302,6 +2438,123 @@
     }
    ],
    "title": "Accounts held but not worked"
+  },
+  {
+   "applies_to": [],
+   "cases": [
+    {
+     "path": "/cases/public-duolingo-streak-revival.md",
+     "title": "Public case: Duolingo measures a one-time campaign to bring lapsed learners back (2026)"
+    }
+   ],
+   "caused_by": [],
+   "causes": [],
+   "description": "Deals lost for reasons that expire (timing, budget, no decision, a competitor's contract) are closed with no revisit date or owner, so nobody returns when the reason no longer holds.",
+   "effort": "S",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "gitstages",
+       "label": "company",
+       "source": "/sources/gitlab-handbook-gtm-stages.md"
+      },
+      {
+       "id": "phcrm",
+       "label": "company",
+       "source": "/sources/posthog-handbook-crm.md"
+      }
+     ],
+     "text": "Record when to come back, not only why it was lost. GitLab asks sellers at closed lost to find a time to follow up, using the expiry date of the buyer's current contract.[gitstages: company] PostHog has lost renewals set a reminder when a roadmap change could win the customer back.[phcrm: company] Make the revisit date a field, set from the reason: a competitor's renewal date, the buyer's next budget cycle, or the release that closes a product gap.",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "gitstages",
+       "label": "company",
+       "source": "/sources/gitlab-handbook-gtm-stages.md"
+      }
+     ],
+     "text": "Write the rules down by loss reason. Reasons that expire get a revisit date; reasons that don't (no need, poor fit) close the account to sellers; a blank or catch-all reason gets fixed first, because a revisit can't be planned without a cause. Product-gap losses wait until someone confirms the gap is closed; GitLab already records the product area of each product-maturity loss.[gitstages: company]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "fleet",
+       "label": "company",
+       "source": "/sources/fleet-handbook-closed-lost.md"
+      }
+     ],
+     "text": "Decide when a returning buyer reopens the old opportunity and when it starts a new one. Fleet reopens the original if the buyer re-engages within 90 days and credits whatever brought them back; a longer gap gets a new opportunity, linked to the loss.[fleet: company]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/lost-deal-return-rate.md",
+     "title": "Lost-deal return rate"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/areas/sales.md",
+     "title": "Sales"
+    },
+    {
+     "path": "/connective/pipeline-management.md",
+     "title": "Pipeline: stages, hygiene, coverage and win/loss"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: sales operations or RevOps, with the sales manager owning the list each cycle."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/crm-administrator.md",
+     "title": "CRM administrator"
+    },
+    {
+     "path": "/roles/enablement-manager.md",
+     "title": "Enablement manager"
+    },
+    {
+     "path": "/roles/revops-analyst.md",
+     "title": "RevOps analyst"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/lost-deals-never-reopened.md",
+   "questions": [
+    "PIP-Q18",
+    "PIP-Q19"
+   ],
+   "severity": "medium",
+   "signalled_by": [
+    {
+     "path": "/metrics/lost-deal-return-rate.md",
+     "title": "Lost-deal return rate"
+    }
+   ],
+   "slug": "lost-deals-never-reopened",
+   "snag": null,
+   "stages": [
+    "/stages/sales-deal-execution.md"
+   ],
+   "templates": [
+    {
+     "path": "/templates/lost-deal-revisit-rules.md",
+     "title": "Lost-deal revisit rules"
+    }
+   ],
+   "title": "Lost deals never reopened"
   },
   {
    "applies_to": [
@@ -3170,6 +3423,150 @@
    ],
    "templates": [],
    "title": "Pipeline credit disputed between teams"
+  },
+  {
+   "applies_to": [],
+   "cases": [
+    {
+     "path": "/cases/public-elastic-segmentation-reforecast.md",
+     "title": "Public case: Elastic re-forecasts after a sales territory redesign stalls deals (2024)"
+    },
+    {
+     "path": "/cases/public-okta-capacity-reforecast.md",
+     "title": "Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)"
+    }
+   ],
+   "caused_by": [
+    "/failure-modes/unplanned-ramp-and-attrition.md"
+   ],
+   "causes": [
+    "/failure-modes/forecast-bias.md"
+   ],
+   "description": "The annual plan's assumptions (hires landing on time, attrition, ramp, bookings pace) stop holding during the year, but nobody has written rules for when to reforecast, so the plan of record and the board number drift apart from what the team can deliver.",
+   "effort": "M",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "gartnerfc",
+       "label": "practitioner",
+       "source": "/sources/gartner-ai-forecasting-2026.md"
+      }
+     ],
+     "text": "Write the triggers before the year starts, each tied to an assumption in the plan: bookings behind the plan's phasing by more than a set band at consecutive month-ends, planned hires not started by their date, attrition above the allowance, capacity coverage on today's roster below a set level. An analyst firm recommends decision triggers and materiality thresholds over reacting to every forecast refresh.[gartnerfc: practitioner] Bands are the company's choice; no source publishes one.",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "kaemingk",
+       "label": "practitioner",
+       "source": "/sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md"
+      },
+      {
+       "id": "bogsnes",
+       "label": "practitioner",
+       "source": "/sources/fpa-trends-bogsnes-rolling-forecast-2019.md"
+      }
+     ],
+     "text": "Keep the target, the plan and the forecast apart. Forecast monthly; when a trigger fires, decide whether the plan needs revising.[kaemingk: practitioner] Beyond Budgeting's author keeps targets, forecasts and resource allocation as separate processes.[bogsnes: practitioner]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "kaemingk",
+       "label": "practitioner",
+       "source": "/sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md"
+      },
+      {
+       "id": "wdversion",
+       "label": "vendor",
+       "source": "/sources/workday-adaptive-plan-versions.md"
+      },
+      {
+       "id": "glfpa",
+       "label": "company",
+       "source": "/sources/gitlab-handbook-fpa.md"
+      }
+     ],
+     "text": "Version the plan. Lock the approved plan as the plan of record and give a re-forecast its own name, so the original stays readable.[kaemingk: practitioner][wdversion: vendor] GitLab's board approves the annual plan; it forecasts monthly (\"1 + 11\") and re-forecasts formally each quarter (3+9, 6+6, 9+3), with the plan and forecast versions named apart.[glfpa: company]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/bookings-pace-to-plan.md",
+     "title": "Bookings pace to plan"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/connective/gtm-planning-quotas.md",
+     "title": "Go-to-market planning, quotas and compensation"
+    },
+    {
+     "path": "/connective/revenue-forecasting.md",
+     "title": "Revenue forecasting"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: the head of RevOps or GTM planning, with finance."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/compensation-analyst.md",
+     "title": "Compensation analyst"
+    },
+    {
+     "path": "/roles/customer-success-operations.md",
+     "title": "Customer success operations"
+    },
+    {
+     "path": "/roles/revops-leader.md",
+     "title": "RevOps leader"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/plan-not-reforecast.md",
+   "questions": [
+    "PLN-Q16",
+    "PLN-Q17"
+   ],
+   "severity": "high",
+   "signalled_by": [
+    {
+     "path": "/metrics/bookings-pace-to-plan.md",
+     "title": "Bookings pace to plan"
+    },
+    {
+     "path": "/metrics/capacity-coverage.md",
+     "title": "Capacity coverage"
+    },
+    {
+     "path": "/metrics/seller-attrition-rate.md",
+     "title": "Seller attrition rate"
+    }
+   ],
+   "slug": "plan-not-reforecast",
+   "snag": null,
+   "stages": [
+    "/stages/revops-operating-system.md",
+    "/stages/sales-deal-execution.md"
+   ],
+   "templates": [
+    {
+     "path": "/templates/reforecast-trigger-matrix.md",
+     "title": "Reforecast trigger matrix"
+    }
+   ],
+   "title": "Plan kept after its assumptions broke"
   },
   {
    "applies_to": [
@@ -7176,9 +7573,15 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-okta-capacity-reforecast.md",
+     "title": "Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)"
+    }
+   ],
    "caused_by": [],
    "causes": [
+    "/failure-modes/plan-not-reforecast.md",
     "/failure-modes/quota-without-capacity.md"
    ],
    "description": "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.",
@@ -7279,6 +7682,7 @@
     "PLN-Q02",
     "PLN-Q04",
     "PLN-Q05",
+    "PLN-Q17",
     "SAL-Q13",
     "SDR-Q07"
    ],
@@ -11816,6 +12220,67 @@
    "ask_if_invalid": [],
    "follow_up": "",
    "follow_up_questions": [],
+   "id": "PLN-Q16",
+   "listen_for": [
+    "/failure-modes/plan-not-reforecast.md"
+   ],
+   "page": "/connective/gtm-planning-quotas.md",
+   "page_title": "Go-to-market planning, quotas and compensation",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/revops-operating-system.md",
+   "text": "Which assumptions in this year's plan would make you re-forecast it, and at what point? When did you last re-forecast, and what triggered it?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "PLN-Q17",
+   "listen_for": [
+    "/failure-modes/plan-not-reforecast.md",
+    "/failure-modes/unplanned-ramp-and-attrition.md"
+   ],
+   "page": "/connective/gtm-planning-quotas.md",
+   "page_title": "Go-to-market planning, quotas and compensation",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/revops-operating-system.md",
+   "text": "How many of the hires the plan counted on have started, and how many sellers have left against the plan's allowance? Is the plan of record locked, and how are re-forecasts named?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "PLN-Q18",
+   "listen_for": [
+    "/failure-modes/comp-change-without-required-steps.md"
+   ],
+   "page": "/connective/gtm-planning-quotas.md",
+   "page_title": "Go-to-market planning, quotas and compensation",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/revops-operating-system.md",
+   "text": "In which countries and US states do your sellers work? For the last plan change, what agreement, consent or signatures were needed in each, and when were targets issued?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
    "id": "HND-Q01",
    "listen_for": [
     "/failure-modes/sla-breaches-not-tracked.md",
@@ -13364,6 +13829,46 @@
    "ask_if_invalid": [],
    "follow_up": "",
    "follow_up_questions": [],
+   "id": "PIP-Q18",
+   "listen_for": [
+    "/failure-modes/lost-deals-never-reopened.md"
+   ],
+   "page": "/connective/pipeline-management.md",
+   "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/sales-deal-execution.md",
+   "text": "When a deal is lost for timing, budget, no decision or to a competitor, who decides when to come back to it, and where is that date recorded?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "PIP-Q19",
+   "listen_for": [
+    "/failure-modes/lost-deals-never-reopened.md"
+   ],
+   "page": "/connective/pipeline-management.md",
+   "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/sales-deal-execution.md",
+   "text": "When a lost buyer, or a former champion at a new company, comes back, how is the new opportunity linked to the old one, and do you know how often lost deals return and win?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
    "id": "RPT-Q01",
    "listen_for": [
     "/failure-modes/reviews-without-actions.md"
@@ -14490,22 +14995,26 @@
   "/cases/operator-support-tiering-and-health-score.md": "Operator case: tiering support by customer value, with a health score checked against churn",
   "/cases/operator-usage-credits-and-early-renewal.md": "Operator case: prepaid credits, burn-down and early renewal",
   "/cases/public-allot-configurable-quotes.md": "Allot: Product compatibility and margin at quote approval",
+  "/cases/public-bag-late-targets.md": "Public case: German Federal Labour Court awards damages for targets set too late (2025)",
   "/cases/public-cms-technical-eligibility.md": "CMS task order: Technical eligibility before price tradeoff",
   "/cases/public-daikin-quota-compensation.md": "Daikin: Integrated quota and compensation planning",
   "/cases/public-datadog-land-and-expand.md": "Public case: Datadog's land-and-expand model",
   "/cases/public-ebay-paid-search.md": "eBay: Paid-search incrementality",
+  "/cases/public-elastic-segmentation-reforecast.md": "Public case: Elastic re-forecasts after a sales territory redesign stalls deals (2024)",
   "/cases/public-fonio-first-revops-hire.md": "fonio.ai: Building RevOps before the first sales hire",
   "/cases/public-gainsight-renewal-signals.md": "Gainsight: Retrospective renewal signal analysis",
   "/cases/public-gina-tricot-reporting.md": "Gina Tricot: Sales and inventory reporting definitions",
   "/cases/public-github-sponsors-disputes.md": "GitHub Sponsors: Dispute response and case expiry",
   "/cases/public-gitlab-deal-desk.md": "Public case: GitLab's published deal desk process and its service levels",
   "/cases/public-honeycomb-partner-registration.md": "Honeycomb: Co-sell registration and partner credit",
+  "/cases/public-ibm-uncapped-commissions.md": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)",
   "/cases/public-intercom-billing-cutover.md": "Intercom: Staged subscription billing cutover",
   "/cases/public-intercom-support-pilot.md": "Intercom: Narrow AI support pilot and escalation",
   "/cases/public-lowes-incident-learning.md": "Lowe’s: Incident reviews with accountable follow-through",
   "/cases/public-m4-forecast-benchmarks.md": "M4 competition: Benchmarking time-series forecasts",
   "/cases/public-meritage-field-coverage.md": "Meritage Homes: Field coverage and seller incentives",
   "/cases/public-mongodb-usage-comp.md": "Public case: MongoDB's three attempts at paying sellers on a usage product",
+  "/cases/public-okta-capacity-reforecast.md": "Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)",
   "/cases/public-output-pause-and-dunning.md": "Output: Subscription pause and failed-payment dunning",
   "/cases/public-precision-lead-scoring.md": "PRECISION: Lead scoring and nurture at an industrial supplier",
   "/cases/public-retool-payment-recovery.md": "Retool: Failed payment recovery",
@@ -14521,6 +15030,7 @@
   "/failure-modes/ai-sdr-without-baseline.md": "AI SDR deployed without a baseline",
   "/failure-modes/booked-deal-differs-from-contract.md": "Booked deal differs from the contract",
   "/failure-modes/churn-not-classified.md": "Churn not classified",
+  "/failure-modes/comp-change-without-required-steps.md": "Comp plan changed without the required steps",
   "/failure-modes/comp-pays-wrong-behaviour.md": "Compensation plan that pays for the wrong behaviour",
   "/failure-modes/conflicting-metric-definitions.md": "Conflicting metric definitions",
   "/failure-modes/contact-only-at-renewal.md": "Customers contacted only at renewal",
@@ -14535,6 +15045,7 @@
   "/failure-modes/health-score-not-validated.md": "Health score never tested against churn",
   "/failure-modes/icp-not-in-data.md": "ICP not usable in data",
   "/failure-modes/idle-owned-accounts.md": "Accounts held but not worked",
+  "/failure-modes/lost-deals-never-reopened.md": "Lost deals never reopened",
   "/failure-modes/manual-provisioning-after-close.md": "Manual provisioning after close",
   "/failure-modes/marketing-measured-on-lead-volume.md": "Marketing measured on lead volume",
   "/failure-modes/no-recycle-path.md": "No path back from nurture",
@@ -14543,6 +15054,7 @@
   "/failure-modes/overdue-invoices-not-chased.md": "Overdue invoices not chased",
   "/failure-modes/owned-account-leads-misrouted.md": "Leads at owned accounts misrouted",
   "/failure-modes/pipeline-credit-disputed.md": "Pipeline credit disputed between teams",
+  "/failure-modes/plan-not-reforecast.md": "Plan kept after its assumptions broke",
   "/failure-modes/pricing-change-surprises-customers.md": "Pricing or meter change surprises customers",
   "/failure-modes/product-launched-before-quoting-ready.md": "Product launched before it can be quoted",
   "/failure-modes/quota-without-capacity.md": "Quotas set top-down without a capacity check",
@@ -14596,6 +15108,7 @@
   "/templates/automation-change-control-checklist.md": "Automation change-control checklist",
   "/templates/board-and-all-hands-deck-outline.md": "Board deck outline and all-hands revenue slide set",
   "/templates/closed-won-handoff-package.md": "Closed-won handoff package",
+  "/templates/comp-plan-change-checklist.md": "Comp plan change checklist by country",
   "/templates/customer-health-score-spec.md": "Customer health score spec",
   "/templates/dashboard-spec.md": "Dashboard spec",
   "/templates/deal-desk-intake-form.md": "Deal desk intake form and SLA",
@@ -14603,9 +15116,11 @@
   "/templates/forecast-call-agenda.md": "Forecast call agenda and forecast category definitions",
   "/templates/gtm-data-dictionary.md": "GTM data dictionary",
   "/templates/lead-account-routing-spec.md": "Lead and account routing rules spec",
+  "/templates/lost-deal-revisit-rules.md": "Lost-deal revisit rules",
   "/templates/month-end-lookback-and-qbr-agenda.md": "Month-end lookback and QBR agenda",
   "/templates/opportunity-stage-definitions.md": "Opportunity stage definitions",
   "/templates/pipeline-hygiene-checklist.md": "Weekly pipeline hygiene checklist and report spec",
+  "/templates/reforecast-trigger-matrix.md": "Reforecast trigger matrix",
   "/templates/renewal-playbook-and-churn-codes.md": "Renewal playbook and churn reason codes",
   "/templates/revenue-metrics-sql.md": "Revenue metrics in SQL",
   "/templates/revops-intake-and-prioritisation.md": "RevOps intake and prioritisation",
@@ -16081,6 +16596,7 @@
     "/failure-modes/early-discounting.md",
     "/failure-modes/forecast-bias.md",
     "/failure-modes/forecast-without-category-rules.md",
+    "/failure-modes/lost-deals-never-reopened.md",
     "/failure-modes/quota-without-capacity.md",
     "/failure-modes/single-threaded-deals.md",
     "/failure-modes/unplanned-ramp-and-attrition.md"
@@ -16446,15 +16962,21 @@
   {
    "cases": [
     "/cases/operator-usage-credits-and-early-renewal.md",
+    "/cases/public-bag-late-targets.md",
     "/cases/public-daikin-quota-compensation.md",
+    "/cases/public-elastic-segmentation-reforecast.md",
+    "/cases/public-ibm-uncapped-commissions.md",
     "/cases/public-m4-forecast-benchmarks.md",
     "/cases/public-mongodb-usage-comp.md",
+    "/cases/public-okta-capacity-reforecast.md",
     "/cases/public-snowflake-consumption-model.md",
     "/cases/public-street-onboarding-capacity.md"
    ],
    "code": "PLN",
    "failure_modes": [
+    "/failure-modes/comp-change-without-required-steps.md",
     "/failure-modes/comp-pays-wrong-behaviour.md",
+    "/failure-modes/plan-not-reforecast.md",
     "/failure-modes/quota-without-capacity.md",
     "/failure-modes/unplanned-ramp-and-attrition.md"
    ],
@@ -16489,11 +17011,16 @@
     "PLN-Q12",
     "PLN-Q13",
     "PLN-Q14",
-    "PLN-Q15"
+    "PLN-Q15",
+    "PLN-Q16",
+    "PLN-Q17",
+    "PLN-Q18"
    ],
    "rubric": [],
    "stage": "/stages/revops-operating-system.md",
    "templates": [
+    "/templates/comp-plan-change-checklist.md",
+    "/templates/reforecast-trigger-matrix.md",
     "/templates/sales-comp-plan-one-pager.md"
    ],
    "title": "Go-to-market planning, quotas and compensation"
@@ -16553,6 +17080,7 @@
    "cases": [
     "/cases/public-daikin-quota-compensation.md",
     "/cases/public-datadog-land-and-expand.md",
+    "/cases/public-elastic-segmentation-reforecast.md",
     "/cases/public-meritage-field-coverage.md"
    ],
    "code": "ICP",
@@ -16712,6 +17240,7 @@
    "code": "PIP",
    "failure_modes": [
     "/failure-modes/fixed-coverage-rule.md",
+    "/failure-modes/lost-deals-never-reopened.md",
     "/failure-modes/renewals-worked-late.md",
     "/failure-modes/security-review-found-late.md",
     "/failure-modes/seller-activity-stages.md",
@@ -16753,11 +17282,14 @@
     "PIP-Q14",
     "PIP-Q15",
     "PIP-Q16",
-    "PIP-Q17"
+    "PIP-Q17",
+    "PIP-Q18",
+    "PIP-Q19"
    ],
    "rubric": [],
    "stage": "/stages/sales-deal-execution.md",
    "templates": [
+    "/templates/lost-deal-revisit-rules.md",
     "/templates/opportunity-stage-definitions.md",
     "/templates/pipeline-hygiene-checklist.md",
     "/templates/validation-rule-catalogue.md"
@@ -16825,6 +17357,7 @@
     "/failure-modes/forecast-bias.md",
     "/failure-modes/forecast-call-on-stale-data.md",
     "/failure-modes/forecast-without-category-rules.md",
+    "/failure-modes/plan-not-reforecast.md",
     "/failure-modes/usage-forecast-as-bookings.md"
    ],
    "kind": "connective",

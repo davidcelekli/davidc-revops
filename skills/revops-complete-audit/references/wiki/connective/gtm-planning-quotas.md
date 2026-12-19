@@ -2,9 +2,9 @@
 type: Connective Topic
 title: "Go-to-market planning, quotas and compensation"
 description: "The yearly plan that turns a revenue target into headcount, quotas and pay: capacity planning from both ends, ratios by role, quota setting and seasonality, and how compensation plans pay and credit sellers."
-status: stable
+status: draft
 tags: [connective, planning, quotas, compensation, sales]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -71,6 +71,32 @@ sources:
   - { id: tnwfde, resource: /sources/tnw-openai-jarvis-fde-2026.md }
   - { id: a16zfde, resource: /sources/a16z-services-led-growth.md }
   - { id: latent, resource: /sources/latent-space-fde-best-practices.md }
+  - { id: okta22, resource: /sources/okta-q2-fy2023-call.md }
+  - { id: gartnerfc, resource: /sources/gartner-ai-forecasting-2026.md }
+  - { id: kaemingk, resource: /sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md }
+  - { id: bogsnes, resource: /sources/fpa-trends-bogsnes-rolling-forecast-2019.md }
+  - { id: wdversion, resource: /sources/workday-adaptive-plan-versions.md }
+  - { id: betrvg, resource: /sources/betrvg-87-codetermination.md }
+  - { id: bag84, resource: /sources/bag-1-abr-57-82-commission.md }
+  - { id: bag20, resource: /sources/bag-8-azr-149-20-target-agreement.md }
+  - { id: bag25, resource: /sources/bag-10-azr-57-24-late-targets.md }
+  - { id: bw613, resource: /sources/bw-7-613-unilateral-change.md }
+  - { id: wor27, resource: /sources/wor-27-consent-right.md }
+  - { id: stoof, resource: /sources/hr-2008-stoof-mammoet.md }
+  - { id: cass98, resource: /sources/cass-soc-1998-95-40275-commission.md }
+  - { id: cass11, resource: /sources/cass-soc-2011-08-44977-objectives.md }
+  - { id: l2312, resource: /sources/code-travail-l2312-8-cse.md }
+  - { id: era96, resource: /sources/uk-era-1996-written-particulars.md }
+  - { id: era25, resource: /sources/uk-era-2025-s28-restricted-variations.md }
+  - { id: ca2751, resource: /sources/ca-labor-code-2751.md }
+  - { id: ny191, resource: /sources/ny-labor-law-191-commission.md }
+  - { id: eupt, resource: /sources/eu-pay-transparency-directive-2023-970.md }
+  - { id: asc340, resource: /sources/asc-340-40-contract-costs.md }
+  - { id: glfpa, resource: /sources/gitlab-handbook-fpa.md }
+  - { id: elastic, resource: /sources/elastic-fy2025-guidance.md }
+  - { id: fessler, resource: /sources/fessler-v-ibm-2020.md }
+  - { id: niksun, resource: /sources/hills-v-niksun-2016.md }
+  - { id: hbs09, resource: /sources/hbs-breisig-2009-performance-pay-agreements.md }
 x-revops-relations:
   - { rel: part_of, to: /stages/revops-operating-system.md }
   - { rel: owned_by, to: /roles/revops-leader.md, note: "owns the capacity model and the planning calendar, with finance" }
@@ -373,6 +399,62 @@ Splitting acquisition and retention pay completely hurt one firm.[^ksu]
 
 **Metrics teams usually watch:** SPIFF product sales before, during and after; SPIFF pay as a share of variable pay; gross retention by plan year.[^forum][^forma][^leak]
 
+### Re-forecasting the plan during the year
+
+The plan is a set of assumptions: hires landing by a date, attrition within an allowance, a ramp, bookings arriving in a seasonal pattern. When one breaks, the plan has to be re-forecast, and the rules for when belong in the plan itself. Okta's mid-year 2022 outlook cut of about $140 million came, by its CFO's account, mostly from combining two sales teams and from attrition that left capacity lower than planned as the year went on.[^okta22]
+
+- **Triggers, written before the year starts,** each watching one assumption: bookings behind the plan's own phasing by more than a band at consecutive month-ends, planned hires not started by their date, leavers above the attrition allowance, capacity rebuilt on today's roster below the target. An analyst firm recommends decision triggers and materiality thresholds rather than reacting to every refresh;[^gartnerfc] no source publishes the bands, so they are the company's choice.
+- **Target, plan and forecast are separate.** Forecast monthly and decide each month whether the plan needs revising;[^kaemingk] Beyond Budgeting keeps targets, forecasts and resource allocation as separate processes.[^bogsnes]
+- **Versions.** Lock the approved plan as the plan of record and give each re-forecast its own name.[^kaemingk][^wdversion] GitLab re-forecasts formally each quarter against a board-approved annual plan.[^glfpa]
+- **A sales redesign is an assumption too.** Elastic's new segments slowed deals as accounts changed hands; it cut its outlook two months in, then raised it twice; see [the Elastic case](../cases/public-elastic-segmentation-reforecast.md).[^elastic]
+- **Re-forecast the number, not the quotas.** Quotas change only through the plan's written relief rule; changing sellers' plans mid-year costs trust and can carry legal duties (next subsection).[^a16zcomp]
+
+**What good looks like:**
+- The plan lists its assumptions and the trigger and band that watch each one.[^gartnerfc]
+- A trigger needs consecutive month-ends or a minimum size before it fires.[^gartnerfc]
+- The plan of record is locked and named; each re-forecast is a new named version.[^kaemingk][^wdversion]
+- Quotas are not changed to make a re-forecast fit.[^a16zcomp]
+- **By company type:** seasonal businesses phase by their own history; usage-priced companies track committed and consumed revenue apart; early-stage teams watch hires and ramp rather than a monthly pace.[^unsourced]
+
+**Common issues, root causes and fixes:**
+- **Issue:** the plan is kept after its assumptions break. Root cause: no written triggers. Fix: a trigger per assumption, checked monthly. See [Plan kept after its assumptions broke](../failure-modes/plan-not-reforecast.md).[^okta22]
+- **Issue:** nobody can say what the original plan said. Root cause: the plan is edited in place. Fix: lock and name versions.[^wdversion]
+- **Issue:** one bad month forces a re-plan. Root cause: no materiality rule. Fix: consecutive month-ends or a minimum size.[^gartnerfc]
+- **Issue:** quotas are cut or raised mid-year to match the forecast. Root cause: forecast and plan mixed. Fix: re-forecast the number; relieve quotas only by the written rule.[^kaemingk][^a16zcomp]
+
+**Metrics teams usually watch:**
+- [Bookings pace to plan](../metrics/bookings-pace-to-plan.md), against the plan's phasing at each month-end.
+- [Capacity coverage](../metrics/capacity-coverage.md), rebuilt on today's roster.
+- [Seller attrition rate](../metrics/seller-attrition-rate.md), against the plan's allowance.
+
+### Changing a pay plan: what the law asks, by country
+
+A commission plan change is an announcement in some places and a negotiation in others. The rules depend on where each seller works; this is what to check, not legal advice.
+
+- **Germany:** where a works council exists, it co-determines pay structure, including introducing and changing remuneration methods, and a conciliation board decides on deadlock.[^betrvg] For commission paid in points per deal, setting the points per deal is co-determined.[^bag84] In practice, works agreements on sales commission commonly let targets change mid-year by mutual agreement and send disputes to a joint committee.[^hbs09] Failing to agree required targets, or setting them too late to motivate, gives a damages claim.[^bag20][^bag25] See [the 2025 late-targets case](../cases/public-bag-late-targets.md).
+- **Netherlands:** changing a remuneration system needs the works council's consent (mandatory from 50 workers); without it or court permission the decision can be void.[^wor27] Without a written change clause a seller need not accept unless the proposal is reasonable and acceptance can reasonably be required; with one, the employer needs a weighty interest.[^stoof][^bw613]
+- **France:** a contractual commission scale can't be changed without the seller's agreement;[^cass98] objectives left to the employer can be reset if achievable and communicated at the start of the period.[^cass11] Whether the works council must be consulted first is for counsel.[^l2312]
+- **What the plan says, and how decisions are made:** in the US, discretion clauses defeated IBM sellers' contract claims, but slides promising uncapped earnings let fraud claims proceed ([the IBM case](../cases/public-ibm-uncapped-commissions.md));[^fessler] an English court replaced a commission split the employer couldn't explain.[^niksun]
+- **United Kingdom:** the pay calculation method is a written particular, and changes are notified in writing within a month;[^era96] a 2025 act makes dismissal for refusing a change to a pay measure automatically unfair once in force.[^era25]
+- **United States:** California requires a written plan stating how commissions are computed and paid, a signed copy and a signed receipt;[^ca2751] New York requires the terms signed by both sides and kept three years.[^ny191]
+- **European Union:** variable pay is pay under the pay transparency directive; pay-setting criteria must be accessible, objective and gender-neutral, with national laws due by 7 June 2026.[^eupt]
+- **Accounting:** changing when commission is earned changes which payouts are capitalised and over what period.[^asc340]
+
+**What good looks like:**
+- A country-by-country checklist runs with the plan calendar, starting from the country with the longest process.[^betrvg][^wor27]
+- Structure changes are agreed before the effective date; targets are issued at the period start.[^cass98][^cass11][^bag25]
+- Every seller who must sign has signed the current version.[^ca2751][^ny191]
+- **By company type:** a single-country US company mainly needs signed plans in states that require them; companies with sellers in Germany, the Netherlands or France plan months ahead.[^betrvg][^wor27][^cass98]
+
+**Common issues, root causes and fixes:**
+- **Issue:** a new plan or quota arrives after the year starts. Root cause: plan design runs late. Fix: issue targets at the period start and write the date into the plan. See [Comp plan changed without the required steps](../failure-modes/comp-change-without-required-steps.md).[^bag25]
+- **Issue:** one global plan with no record of each country's steps. Root cause: the plan is treated as one decision. Fix: the [country checklist](../templates/comp-plan-change-checklist.md).[^unsourced]
+- **Issue:** sellers in California or New York have no signed current plan. Root cause: plans sent by e-mail without signature. Fix: signature and receipt before the effective date.[^ca2751][^ny191]
+
+**Metrics teams usually watch:**
+- [Signed plan acknowledgement rate](../metrics/signed-plan-acknowledgement-rate.md), by country and state.
+- Days between the period start and the date targets were issued.[^bag25]
+
 ## What good looks like by segment
 
 Only rows where practice differs and evidence exists; services, partner, marketplace and
@@ -395,6 +477,8 @@ physical-product companies have none.
 - [Quota-to-OTE ratio](../metrics/quota-to-ote-ratio.md): whether pay is in line with what a role must sell.
 - [Pipeline coverage](../metrics/pipeline-coverage.md): the top-down pipeline needed per period.
 - [ARR per employee](../metrics/arr-per-employee.md): a company-wide productivity cross-check.
+- [Bookings pace to plan](../metrics/bookings-pace-to-plan.md): whether the year is running to the plan's own phasing.
+- [Signed plan acknowledgement rate](../metrics/signed-plan-acknowledgement-rate.md): whether sellers signed the plan in force.
 
 ## Failure modes
 
@@ -403,6 +487,8 @@ physical-product companies have none.
 - [Compensation plan that pays for the wrong behaviour](../failure-modes/comp-pays-wrong-behaviour.md)
 - [Fixed coverage rule](../failure-modes/fixed-coverage-rule.md), when it sets the top-down pipeline need.
 - [Unbalanced territories](../failure-modes/unbalanced-territories.md), when quotas are allocated to them.
+- [Plan kept after its assumptions broke](../failure-modes/plan-not-reforecast.md)
+- [Comp plan changed without the required steps](../failure-modes/comp-change-without-required-steps.md)
 
 ## Auditor questions
 
@@ -451,8 +537,20 @@ physical-product companies have none.
   - Ask if: [Usage-based](../segments/usage-based.md), [Hybrid pricing](../segments/hybrid-pricing.md)
   - Listen for: [Compensation plan that pays for the wrong behaviour](../failure-modes/comp-pays-wrong-behaviour.md)
 
+- **PLN-Q16** Which assumptions in this year's plan would make you re-forecast it, and at what
+  point? When did you last re-forecast, and what triggered it?
+  - Listen for: [Plan kept after its assumptions broke](../failure-modes/plan-not-reforecast.md)
+- **PLN-Q17** How many of the hires the plan counted on have started, and how many sellers have left
+  against the plan's allowance? Is the plan of record locked, and how are re-forecasts named?
+  - Listen for: [Plan kept after its assumptions broke](../failure-modes/plan-not-reforecast.md), [Ramp and attrition left out of the plan](../failure-modes/unplanned-ramp-and-attrition.md)
+- **PLN-Q18** In which countries and US states do your sellers work? For the last plan change, what
+  agreement, consent or signatures were needed in each, and when were targets issued?
+  - Listen for: [Comp plan changed without the required steps](../failure-modes/comp-change-without-required-steps.md)
+
 ## Evidence gaps
 
+- **Re-forecast triggers:** no survey or study publishes the bands at which companies re-forecast; the triggers rest on practitioner and analyst guidance.
+- **Pay-plan law:** checked against official texts in December 2026 for Germany, the Netherlands, France, the UK, California, New York and the EU; other countries and states aren't covered, and national transposition of the EU pay transparency directive was incomplete or unverified. Works-council practice rests on one 2009 analysis of anonymised agreements; no named company's negotiation of a sales plan was found.
 - **Surveys:** Alexander Group, KeyBanc/Sapphire and WorldatWork comp surveys weren't read; ICONIQ
   only via landing pages and write-ups. Accelerator rates and pay mix come from practitioners, not
   surveys.
@@ -533,3 +631,29 @@ physical-product companies have none.
 [^tnwfde]: The Next Web, OpenAI's Colin Jarvis interview, 2026-09-23.
 [^a16zfde]: a16z, "Trading margin for moat", 2025-06-04.
 [^latent]: Latent Space, forward deployed engineer best practices, undated.
+[^okta22]: Okta, Q2 fiscal 2023 earnings call, 2022-08-31 (transcript via The Motley Fool).
+[^gartnerfc]: Gartner, "AI can generate forecasts faster than CFOs can act on them", 2026-08-21.
+[^kaemingk]: Kaemingk, "Forecasting vs planning: why mixing them fails FP&A", FP&A Trends, 2025-06-24.
+[^bogsnes]: Bogsnes, "The rolling forecasting trap", FP&A Trends, 2019-04-04.
+[^wdversion]: Workday Adaptive Planning, "Reference: settings for plan versions", updated 2023-06-23 (vendor documentation).
+[^betrvg]: German Works Constitution Act, section 87, gesetze-im-internet.de, read 2026-12-18.
+[^bag84]: Federal Labour Court, 13 March 1984, 1 ABR 57/82, as quoted in later decisions.
+[^bag20]: Federal Labour Court, 17 December 2020, 8 AZR 149/20.
+[^bag25]: Federal Labour Court, 19 February 2025, 10 AZR 57/24.
+[^bw613]: Dutch Civil Code, article 7:613, wetten.overheid.nl, version of 2026-12-09.
+[^wor27]: Dutch Works Councils Act, article 27, wetten.overheid.nl, version of 2023-02-18.
+[^stoof]: Dutch Supreme Court, 11 July 2008, ECLI:NL:HR:2008:BD1847.
+[^cass98]: French Court of Cassation, social chamber, 28 January 1998, no. 95-40.275.
+[^cass11]: French Court of Cassation, social chamber, 2 March 2011, no. 08-44.977.
+[^l2312]: French Labour Code, article L2312-8, Legifrance.
+[^era96]: UK Employment Rights Act 1996, sections 1 and 4.
+[^era25]: UK Employment Rights Act 2025, section 28.
+[^ca2751]: California Labor Code, section 2751.
+[^ny191]: New York Labor Law, section 191(1)(c).
+[^eupt]: Directive (EU) 2023/970 on pay transparency, 2023-05-17.
+[^asc340]: FASB, ASU 2014-09, ASC 340-40.
+[^glfpa]: GitLab Handbook, "Financial planning and analysis", read 2026-12-18.
+[^elastic]: Elastic, 8-K results releases 2024-05-30 to 2025-05-29, with the 2024-08-29 call (third-party transcript).
+[^fessler]: Fessler v. IBM, 959 F.3d 146 (4th Cir. 2020).
+[^niksun]: Hills v Niksun Inc [2016] EWCA Civ 115.
+[^hbs09]: Breisig, "Leistung und Erfolg als Basis für Entgelte", Hans-Böckler-Stiftung, 2009.

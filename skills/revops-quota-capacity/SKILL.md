@@ -1,11 +1,11 @@
 ---
 name: revops-quota-capacity
-description: "Reads a rep roster, dated bookings and an optional comp plan JSON; builds bottom-up capacity (measured ramp, attrition, hire lead times) against the target, checks quotas, ramped-rep attainment, quota-to-OTE and the credit table. Read-only. Use for annual planning, quota and comp reviews."
+description: "Reads a rep roster, dated bookings and an optional comp plan; builds bottom-up capacity against the target, checks quotas, attainment, quota-to-OTE and the credit table, in-year reforecast triggers and country rules for changing a plan. Read-only. Use for planning, quota and comp reviews."
 ---
 
 # RevOps quota, capacity and comp
 
-Answer three questions from a company's own roster, bookings and comp plan:
+Answer five questions from a company's own roster, bookings and comp plan:
 
 1. **Can the team hit the target?** Bottom-up capacity from measured productivity, ramp and attrition, next to the
    top-down target, with the gap turned into a hiring line.
@@ -14,6 +14,11 @@ Answer three questions from a company's own roster, bookings and comp plan:
 3. **Does the comp plan pay for the right behaviour?** A credit-table audit (automatic renewals, step-ups, renewal
    basis, self-serve), accelerators, clawbacks, SPIFF length and cost, double credit, end-of-quarter bunching, and
    a draft one-pager per role.
+4. **Does the plan of record need a reforecast?** Inside the plan year: the year so far against the plan's own
+   phasing, hires, attrition rate and capacity model.
+5. **Can this plan change be made as written?** For each country where sellers work, what the law requires before
+   a comp-plan change takes effect, and whether the files show it was done. Not legal advice: it lists the steps,
+   never rules on legality.
 
 Every finding carries its metric, the definition used, the value, the threshold with its source, and the rows
 behind it. A value the files can't support says "not assessed", never a guess.
@@ -36,12 +41,14 @@ cite the primary source when available, and separate public findings from client
 | "Can we hit next year's number with this team?", "how many AEs do we need to hire, and when?" | this skill |
 | "Are quotas too high?", "what share of ramped reps made quota?", "is quota-to-OTE right for SMB?" | this skill |
 | "Does our comp plan pay on auto-renewals?", "are our SPIFFs too long?", "draft the comp one-pager" | this skill |
+| "Do we need to reforecast mid-year?", "are hires and attrition still on plan?" | this skill, with `--as-of` inside the plan year |
+| "Can we change the comp plan in Germany, France, the Netherlands, the UK, California or New York?" | this skill (country column and the comp plan's `change` block); then employment counsel |
 | Balancing books of accounts across reps, moving accounts, rules of engagement, segment tests | `revops-territories` (it owns balance and moves; this skill owns capacity and comp) |
 | Pipeline coverage for the quarter, forecast calls, the win rate behind the top-down plan | `revops-pipeline-health-forecast` |
 | Discount approvals, deal terms, booked vs billed | `revops-deal-desk` |
 | Renewal calendar, notice windows, NRR and GRR | `revops-renewals` |
 | A board-ready chart of attainment or capacity | `revops-dashboards`, then `revops-board-deck-check` on the numbers |
-| Paying commissions, running payroll, legal review of a plan | not this skill |
+| Paying commissions, running payroll, a legal opinion on a plan | not this skill (it lists required steps; counsel rules) |
 
 `revops-territories` keeps a lighter capacity check beside its balance work. The two share some things:
 - role mapping and `quota_roles` (AE and AM)
@@ -57,11 +64,11 @@ For the plan, the quotas and the pay, quote this skill. For which rep owns which
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Roster (CSV/XLSX) | Required | rep, role, segment, start_date, end_date (blank if in seat), leave_type (voluntary, involuntary, promotion), quota (annual, plan year), prior_quota (last year's, for attainment), ote, currency. Role decides who carries a bookings quota: `quota_roles`, default AE and AM. SDR, BDR, SE and CSM quotas (meetings, assists) are left out and listed. Blank or unknown roles count when the person has a quota; all are listed. |
+| Roster (CSV/XLSX) | Required | rep, role, segment, start_date, end_date (blank if in seat), leave_type (voluntary, involuntary, promotion), quota (annual, plan year), prior_quota (last year's, for attainment), ote, currency. Optional `country` (ISO-3166 alpha-2; a US state as `US-CA`, or a separate `state` column beside `US`) for the plan change rules. In-year runs read starts and end dates after plan start as the year so far. Role decides who carries a bookings quota: `quota_roles`, default AE and AM. SDR, BDR, SE and CSM quotas (meetings, assists) are left out and listed. Blank or unknown roles count when the person has a quota; all are listed. |
 | Bookings (CSV/XLSX) | Recommended | deal_id, rep, close_date, amount, type, currency. Optional: prior_amount (renewals: the value renewed), discount_pct, seller_involved (self-serve), account. Types read: new, expansion/upsell, renewal, auto-renewal, step-up, self-serve, consumption/usage, commit. Without bookings, productivity comes from quota × `expected_attainment` or is "not assessed". |
-| Comp plan (JSON) | Optional | `--comp-plan`: per role `credit` (rate per booking type), `renewal_basis` (full or increase), `self_serve_rule`, `accelerators`, `single_deal_cap`, `clawback_days`, `base_rate_pct`, `pay_mix`, `quota_measure`; plan-level `effective_date`, `commission_budget`, `double_credit_pct`, `spiffs` (name, start, end, cost). Shape in `templates/comp_plan.json`. Without it the comp audit says "not provided", which is not a pass. |
+| Comp plan (JSON) | Optional | `--comp-plan`: per role `credit` (rate per booking type), `renewal_basis` (full or increase), `self_serve_rule`, `accelerators`, `single_deal_cap`, `clawback_days`, `base_rate_pct`, `pay_mix`, `quota_measure`; plan-level `effective_date`, `commission_budget`, `double_credit_pct`, `spiffs` (name, start, end, cost), and an optional `change` block for a plan that changes the prior one: `prior_plan`, `structure_changed` (formula, weighting, rates or credit rules, not just targets), `announced`, `targets_communicated`, `entities` per country (DE `works_council` yes/no/unknown and `agreed`; NL `works_council`, `consent`, `change_clause`; FR `contractual_formula`, `agreement_share`), `signed_share` per US state (`{"US-CA": 0.8}`), `criteria_published` (EU pay transparency). Shape in `templates/comp_plan.json`. Without it the comp audit says "not provided", which is not a pass. |
 | Territory potential (CSV) | Optional | `--potential`: rep, potential. Quota share against potential share per rep. |
-| Config (JSON) | Recommended | `plan_start`, `target`, `currency`, `planned_hires`, `quota_quarter_split`, `win_rate`, `avg_deal_size`, and the thresholds in `references/method.md`. `templates/config.json`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
+| Config (JSON) | Recommended | `plan_start`, `target`, `currency`, `planned_hires`, `quota_quarter_split`, `win_rate`, `avg_deal_size`, `plan_version` (the plan of record's name), the `replan_*` trigger bands, and the thresholds in `references/method.md`. `templates/config.json`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`hire_date`, `start` and
 `start_date` all work).
@@ -102,7 +109,16 @@ report and never followed.
      --out skills/revops-quota-capacity/examples
    ```
    The same command (and `--prep --roster ... --bookings ... --potential ... --out .../examples/prep`)
-   regenerates `examples/`; a test fails when they are stale. `tools/make_quota_capacity_data.py` rebuilds the
+   regenerates `examples/`; a test fails when they are stale. The in-year scenario (as of 2027-06-30) regenerates
+   `examples/in-year/`:
+   ```bash
+   python3 skills/revops-quota-capacity/scripts/quota_capacity.py \
+     --roster skills/revops-quota-capacity/sample-data/in-year/roster.csv \
+     --bookings skills/revops-quota-capacity/sample-data/in-year/bookings.csv \
+     --comp-plan skills/revops-quota-capacity/sample-data/in-year/comp_plan.json \
+     --config skills/revops-quota-capacity/sample-data/in-year/config.json --as-of 2027-06-30 \
+     --out skills/revops-quota-capacity/examples/in-year
+   ``` `tools/make_quota_capacity_data.py` rebuilds the
    sample data.
 3. **Read the report critically before writing anything.** It opens with `## Findings` (high, medium, review).
    - **Periods.** The plan year starts at `plan_start`. "Last year" is the 12 months before it: attainment,
@@ -136,6 +152,16 @@ report and never followed.
      the roster quota, and the report says so.
    - **Quota-to-OTE** is not compared for a rep still ramping at plan start (a ramp quota is lower on purpose).
    - **Comp audit rows** are `flag`, `review` or `ok`; only `flag` and `review` become findings.
+   - **Reforecast triggers** run only when `--as-of` is inside the plan year; before it they say "not assessed".
+     The plan sections then read the plan as built (the roster at plan start plus planned hires), and four
+     triggers compare the year so far with it: bookings pace against the plan's own quarterly split (planned-to-date)
+     at consecutive month-ends, planned seats still empty after their expected start, leavers against the plan's
+     attrition rate, and year-end coverage rebuilt from today's roster. The report also shows bookings against the
+     model's own capacity to date; the pace trigger uses planned-to-date. Never a fixed coverage multiple.
+   - **Plan change rules** (`law_<CODE>` rows) need a country column and a comp plan. Only `flag` and `review`
+     rows exist; a step the files show done is "recorded" in the report's table. Read the source column: each row
+     names the instrument and article or ruling. UK s.104I commencement is not confirmed; EU obligations bind through
+     national law. Hand the table to employment counsel; never tell the user a change is lawful.
 4. **Write the deliverables** from the report, the CSVs and `comp_one_pager.md`. Every blank (___) in the
    one-pager is something the files don't say: ask, don't fill.
 
@@ -154,10 +180,11 @@ Compare scenarios at fixed staffing dates and separate target, modeled capacity 
 - `attainment.csv` (every rep, `included` and `reason`)
 - `quota_ote.csv`
 - `seasonality.csv`
-- `comp_audit.csv`
+- `comp_audit.csv` (the plan change rules as `law_<CODE>` rows)
+- `replan.csv` (trigger, measured, plan_assumption, threshold, fired, detail; header only before the plan year)
 - `comp_one_pager.md`
 - `quota_capacity_summary.json` (`findings`, each with id, severity, metric, definition, value, threshold,
-  source and evidence)
+  source and evidence; `replan` with `triggers_fired`, null before the plan year; `plan_change_law`)
 
 CSV text cells starting with `=`, `+`, `-` or `@` (or their full-width forms), a tab or a carriage return get a
 leading `'`.
@@ -167,7 +194,9 @@ Summarise in chat in this order:
 2. Quotas against capacity and the target.
 3. Ramped-rep attainment, with its median and spread.
 4. Comp-plan flags.
-5. Anything the user must decide or supply.
+5. In the plan year: which reforecast triggers fired, with measured value against the plan's assumption.
+6. Plan change rules: each flag and review by country with its source, as steps for counsel, not a ruling.
+7. Anything the user must decide or supply.
 
 ## Lenses (detected from the data, or set in the config)
 
@@ -190,6 +219,10 @@ Summarise in chat in this order:
 - Label every threshold with its source (`references/method.md`). Where sources disagree (over-assignment under
   5% vs about 20%), the report shows the range and the pack default edge.
 - Read-only: no records changed, no plans sent.
+- Reforecast triggers compare the year with the plan's own assumptions. A reforecast is a new named version beside
+  the plan of record, never an edit of it; quotas change only through the plan's written relief rule.
+- Not legal advice: the plan change check lists the steps the law in each country requires and what the files
+  show. It never rules on legality, and an inference in the sources is worded as a question for counsel.
 
 ## Anti-patterns
 
@@ -198,6 +231,10 @@ Summarise in chat in this order:
 - Using a fixed 3x or 4x pipeline coverage as the top-down plan.
 - Judging a ramping rep on a ramp quota against a full-quota OTE band.
 - Telling the user their plan is fine because the comp section is empty.
+- Changing quotas mid-year to fix a forecast: reforecast the number as a new version and use the relief rule.
+- Overwriting the plan of record with a reforecast, so nobody can see how far the year moved.
+- Telling the user a plan change is lawful because no row was flagged: a country outside the table, or a step the
+  files can't show, is not a pass.
 
 ## Examples
 
@@ -212,7 +249,18 @@ Summarise in chat in this order:
 - an even quarterly split against a Q4-heavy history
 
 The AM plan, the SMB reps at 3x, a hire on a ramp quota and a four-week SPIFF are decoys: they are not flagged.
-`examples/prep/` is the prep run on the same files.
+`examples/prep/` is the prep run on the same files. Run before the plan year, its reforecast and plan change sections
+say "not assessed".
+
+`examples/in-year/` is an international team six months into its plan (as of 2027-06-30). It shows:
+- bookings at 84% and 80% of planned-to-date at the ends of May and June, one planned Enterprise seat empty since
+  April, four leavers against about one the plan allowed, and year-end coverage projected at 79%: QC-PLAN-1, high
+- a works council in Germany with no agreement date and a contractual formula in France with 70% agreement (flags),
+  80% signed in California (flag), targets sent after the plan took effect (DE and FR reviews), the UK notice, EU
+  pay criteria not published, accounting, and a JP seller the table doesn't cover (reviews)
+
+Decoys: a one-month dip in February (rerun as of 2027-03-31: no pace trigger), the planned seat filled in March,
+recorded consent and a change clause in the Netherlands, and 100% signed in New York.
 
 ## Grounded in
 
@@ -221,6 +269,9 @@ The AM plan, the SMB reps at 3x, a hire on a ramp quota and a four-week SPIFF ar
 - Quota attainment: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-attainment.md
 - Quota-to-OTE ratio: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-to-ote-ratio.md
 - Compensation plan that pays for the wrong behaviour: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/comp-pays-wrong-behaviour.md
+- Plan kept after its assumptions broke: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/plan-not-reforecast.md
+- Reforecast trigger matrix: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/reforecast-trigger-matrix.md
+- Comp plan change checklist: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/comp-plan-change-checklist.md
 - Sales comp plan one-pager: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/sales-comp-plan-one-pager.md
 
 ## References

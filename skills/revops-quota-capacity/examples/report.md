@@ -42,6 +42,12 @@ Utilisation last year: 0.99 (actual credited bookings $13,799,900 / capacity re-
 
 Credited bookings, attainment, productivity and capacity count new business and expansion only (the quota types in the settings). This is how the report measures output; what the comp plan pays on is listed apart. Left out, all sellers last year: renewals $1,040,000, automatic renewals $440,000, contracted step-ups $28,500, self-serve $77,400. If the plan pays on these, add them to the quota types and use quotas that include them.
 
+## Reforecast triggers
+
+Does the plan of record need a reforecast?
+
+Not assessed: the plan year has not started.
+
 ## Capacity by role
 
 | Role | Segment | Heads | Ramping | Planned hires | RREs | Productivity (yearly) | Capacity net | Quota sum |
@@ -116,6 +122,12 @@ SPIFFs:
 SPIFF cost $250,000 = 12.5% of the commission budget $2,000,000.
 
 The draft one-pager is in comp_one_pager.md.
+
+## Plan change rules by country
+
+Not legal advice: this lists what the law in each seller's country requires before a plan change takes effect and what the files show, never whether the change is lawful. Confirm with employment counsel in each country.
+
+Not assessed: no country column in the roster.
 
 ## Quota vs territory potential
 

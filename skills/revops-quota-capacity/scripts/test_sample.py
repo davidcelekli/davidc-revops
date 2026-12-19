@@ -28,7 +28,11 @@ ARGS = ["--roster", os.path.join(SAMPLE, "roster.csv"), "--bookings", os.path.jo
         "--comp-plan", os.path.join(SAMPLE, "comp_plan.json"), "--potential", os.path.join(SAMPLE, "potential.csv"),
         "--config", os.path.join(SAMPLE, "config.json"), "--as-of", "2026-12-31"]
 OUTPUTS = ("report.md", "capacity.csv", "ramp_curve.csv", "attrition.csv", "attainment.csv", "quota_ote.csv",
-           "seasonality.csv", "comp_audit.csv", "comp_one_pager.md", "quota_capacity_summary.json")
+           "seasonality.csv", "comp_audit.csv", "replan.csv", "comp_one_pager.md", "quota_capacity_summary.json")
+IN_YEAR = os.path.join(SAMPLE, "in-year")
+IY_ARGS = ["--roster", os.path.join(IN_YEAR, "roster.csv"), "--bookings", os.path.join(IN_YEAR, "bookings.csv"),
+           "--comp-plan", os.path.join(IN_YEAR, "comp_plan.json"), "--config", os.path.join(IN_YEAR, "config.json"),
+           "--as-of", "2027-06-30"]
 
 
 def run(*argv):
@@ -188,6 +192,119 @@ class Sample(unittest.TestCase):
         subprocess.run([sys.executable, "-B", GENERATOR, "--out", out], check=True, capture_output=True)
         cmp = filecmp.dircmp(SAMPLE, out)
         self.assertEqual((cmp.left_only, cmp.right_only, cmp.diff_files), ([], [], []))
+        sub = filecmp.dircmp(IN_YEAR, os.path.join(out, "in-year"))   # dircmp's diff_files is the top level only
+        self.assertEqual((sub.left_only, sub.right_only, sub.diff_files), ([], [], []))
+
+    # ----- the new sections stay quiet on a run before the plan year
+    def test_before_the_plan_year_the_reforecast_is_not_assessed(self):
+        r = self.s["replan"]
+        self.assertEqual((r["in_plan_year"], r["triggers"], r["triggers_fired"]), (False, [], None))
+        self.assertIn("Not assessed: the plan year has not started.", self.report)
+        self.assertEqual(rows(os.path.join(self.out, "replan.csv")), [])
+        self.assertNotIn("QC-PLAN-1", self.ids)
+
+    def test_no_country_column_no_law_rows(self):
+        self.assertFalse([x for x in rows(os.path.join(self.out, "comp_audit.csv")) if x["check"].startswith("law_")])
+        self.assertEqual(self.s["plan_change_law"]["reason"], "not assessed: no country column in the roster")
+        self.assertIn("Not assessed: no country column in the roster.", self.report)
+
+    def test_still_seventeen_findings(self):
+        self.assertEqual(len(self.ids), 17)
+
+
+@unittest.skipUnless(os.path.isdir(IN_YEAR), "in-year sample data not alongside")
+class InYear(unittest.TestCase):
+    """The in-year scenario, as of 2027-06-30: every trigger and law row planted, with its decoy."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.out = os.path.join(cls.tmp, "out")
+        code, cls.res = run(*IY_ARGS, "--out", cls.out)
+        assert code == 0, cls.res
+        with open(os.path.join(cls.out, "quota_capacity_summary.json"), encoding="utf-8") as fh:
+            cls.s = json.load(fh)
+        with open(os.path.join(cls.out, "report.md"), encoding="utf-8") as fh:
+            cls.report = fh.read()
+        cls.t = {t["trigger"]: t for t in cls.s["replan"]["triggers"]}
+        cls.law = [(x["check"], x["status"]) for x in rows(os.path.join(cls.out, "comp_audit.csv"))
+                   if x["check"].startswith("law_")]
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_every_trigger_fires(self):
+        r = self.s["replan"]
+        self.assertEqual((r["in_plan_year"], r["months_elapsed"], r["triggers_fired"]), (True, 6, 4))
+        self.assertEqual({k: t["fired"] for k, t in self.t.items()},
+                         {"T1_pace": "yes", "T2_seats": "yes", "T3_attrition": "yes", "T4_projection": "yes"})
+        self.assertEqual(r["plan_version"], "FY2027 plan of record v1, approved 2026-12-01")
+
+    def test_pace_reads_the_plans_own_split(self):
+        # planned-to-date = 11.5M x (22 + 24) / 100; the generator sets cumulative bookings at 80% of it
+        self.assertEqual(self.s["replan"]["planned_to_date"], 5290000.0)
+        self.assertEqual(self.s["replan"]["bookings_to_date"], 4232000.0)
+        self.assertIn("2027-05-31", self.t["T1_pace"]["detail"])
+
+    def test_one_seat_empty_one_filled(self):
+        self.assertEqual((self.t["T2_seats"]["measured"], self.t["T2_seats"]["plan_assumption"]), (1, 2))
+        self.assertIn("filled by Marta Weber", self.t["T2_seats"]["detail"])
+
+    def test_attrition_and_the_unplanned_backfill(self):
+        self.assertEqual(self.t["T3_attrition"]["measured"], 4)
+        self.assertLess(self.t["T3_attrition"]["plan_assumption"], 4 / 1.5)
+        self.assertIn("unplanned starts (backfills): Lucas Moreau", self.t["T3_attrition"]["detail"])
+
+    def test_projection_under_the_band_is_high(self):
+        self.assertLess(self.s["replan"]["projected_coverage"], 0.85)
+        f = [f for f in self.s["findings"] if f["id"] == "QC-PLAN-1"]
+        self.assertEqual([x["severity"] for x in f], ["high"])
+        self.assertIn("new named version", f[0]["finding"])
+
+    def test_the_plan_as_built_looked_fine(self):
+        self.assertGreaterEqual(self.s["plan"]["capacity_coverage"], 1)
+        self.assertNotIn("QC-CAP-1", [f["id"] for f in self.s["findings"]])
+
+    def test_eur_booking_left_out_and_named(self):
+        self.assertIn("Bookings in another currency this year are left out", self.report)
+        self.assertIn("52,000", self.report)
+
+    def test_law_rows(self):
+        self.assertEqual(sorted(self.law), sorted([
+            ("law_DE", "flag"), ("law_DE", "review"), ("law_FR", "flag"), ("law_FR", "review"), ("law_GB", "review"),
+            ("law_US-CA", "flag"), ("law_EU", "review"), ("law_scope", "review"), ("law_accounting", "review")]))
+
+    def test_law_decoys_are_recorded_not_flagged(self):
+        checks = {c for c, _ in self.law}
+        self.assertNotIn("law_NL", checks)        # consent recorded, change clause recorded
+        self.assertNotIn("law_US-NY", checks)     # all signed
+        self.assertIn("| NL | 3 |", self.report)
+        self.assertIn("| US-NY | 2 |", self.report)
+        self.assertEqual(self.s["plan_change_law"]["countries"],
+                         {"DE": 5, "FR": 3, "GB": 2, "JP": 1, "NL": 3, "US-CA": 2, "US-NY": 2})
+        self.assertIn("Not legal advice", self.report)
+
+    def test_a_dip_of_one_month_is_not_a_trigger(self):
+        out = os.path.join(self.tmp, "march")
+        code, _ = run(*IY_ARGS[:-1], "2027-03-31", "--out", out)
+        self.assertEqual(code, 0)
+        with open(os.path.join(out, "quota_capacity_summary.json"), encoding="utf-8") as fh:
+            t = {x["trigger"]: x for x in json.load(fh)["replan"]["triggers"]}
+        self.assertIn("2027-02-28: $1,433,700 of $1,686,667 (85%)", t["T1_pace"]["detail"])   # below the band once
+        self.assertEqual(t["T1_pace"]["fired"], "no")
+        self.assertEqual(t["T3_attrition"]["fired"], "no")    # 2 leavers: over 1.5x but not 2 more than expected
+
+    def test_examples_match_a_fresh_run(self):
+        for name in OUTPUTS:
+            with self.subTest(name=name):
+                self.assertTrue(filecmp.cmp(os.path.join(EXAMPLES, "in-year", name), os.path.join(self.out, name),
+                                            shallow=False), f"examples/in-year/{name} is stale: regenerate it")
+
+    def test_outputs_carry_no_absolute_paths(self):
+        for name in OUTPUTS:
+            with open(os.path.join(self.out, name), encoding="utf-8") as fh:
+                self.assertNotIn(ROOT, fh.read(), name)
 
 
 if __name__ == "__main__":

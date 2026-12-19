@@ -1,8 +1,8 @@
 # Method: formulas, defaults and sources
 
 Source labels as in the wiki: [research], [survey], [practitioner], [vendor], [filing], [operator] (the
-maintainer's anonymised interviews, via the wiki) and [pack default] (this pack's own choice, with no study behind
-its size). Where the wiki marks a claim `unsourced`, it is used here only as reasoning and is labelled so.
+maintainer's anonymised interviews, via the wiki), [standard] (a statute, court ruling, directive or accounting
+standard, read at its official source) and [pack default] (this pack's own choice, with no study behind its size). Where the wiki marks a claim `unsourced`, it is used here only as reasoning and is labelled so.
 Publisher, title, date and URL for each source are in `sources.md`. Every threshold can be changed in the config.
 
 ## Config keys
@@ -47,6 +47,13 @@ Publisher, title, date and URL for each source are in `sources.md`. Every thresh
 | `early_stage_reps` | 5 | fewer quota reps in seat reads as early stage | [pack default] |
 | `date_order` | `"auto"` | `dmy`, `mdy` or `auto`: how `03/04/2026` reads (see Day/month order) | input |
 | `small_sample` | 10 | fewer reps marks a distribution or an attrition rate as a small sample | [pack default] |
+| `plan_version` | null | the plan of record's name ("FY2027 plan of record v1, approved 2026-12-01"); a reforecast is named beside it | input; Kaemingk [practitioner]: give a revised plan a distinct name; Workday Adaptive Planning [vendor]: lock a version as the budget of record |
+| `replan_pace_band` | 0.10 | T1 fires when bookings to date are below (1 - band) x planned-to-date; T4 fires when projected coverage is below 1 - band | [pack default], as in the wiki's reforecast trigger matrix |
+| `replan_months` | 2 | T1 needs the pace below the band at this many complete month-ends running | [pack default]; the wiki's reforecast trigger matrix: consecutive month-ends, so one bad month doesn't trigger a re-plan |
+| `replan_seat_grace_months` | 1 | T2 fires when a planned seat is still empty this long after its expected start | [pack default] |
+| `replan_attrition_ratio` | 1.5 | T3: leavers since plan start at this multiple of the plan's allowance... | [pack default] |
+| `replan_attrition_min_extra` | 2 | ...and at least this many more than it expected, so one leaver in a small team doesn't fire | [pack default] |
+| `replan_high_coverage` | 0.85 | QC-PLAN-1 is high when T4 fires and projected coverage is under this, else medium | [pack default] |
 
 Keys left out keep their defaults. `ramp_months_by_role`, `quota_ote_bands` and `attrition_by_role` merge with
 the defaults. An unknown key or a value of the wrong kind stops the run with a JSON error naming it (exit 1).
@@ -75,6 +82,9 @@ the defaults. An unknown key or a value of the wrong kind stops the run with a J
 - **Not measured is not 0:** with no bookings that measure productivity, capacity, coverage and the gap are "not assessed".
 - **Currency:** one plan currency. Bookings in another are left out and named with their total; reps whose quota
   is in another currency are named. A quota and OTE in different currencies give no ratio.
+- **Country:** an optional roster column (`country`, `country_code`, `work_country`, `location_country`), ISO-3166
+  alpha-2 (`UK` reads as GB). A US state is written `US-CA`, or as a separate `state` column beside country `US`.
+  Anything else is kept as written and named in the plan-change check; it is never guessed.
 - **Segments:** SMB/small, mid/MM, enterprise/ent/strategic/major map to a quota-to-OTE band. Ambiguous words
   ("Commercial", "Velocity", "Large") are not guessed: prep asks, and `quota_ote_bands` can name them.
 - **Roles:** role words map to AE, AM, SDR, BDR, SE or CSM, as in `revops-territories`. A blank or unknown role
@@ -191,6 +201,56 @@ quarter's days. Average `discount_pct` in those days against the rest.
 | quota_measure | usage lens and the role's `quota_measure` doesn't say committed or consumed |
 | double_credit / double_credit_measured | `double_credit_pct` or the measured share above `double_credit_max` |
 | mid_year_change | `effective_date` is not the plan start (a16z: never change a plan mid-year [practitioner]) |
+
+**Plan change rules by country** (rows `law_<CODE>` in `comp_audit.csv`). Not legal advice: the check lists what the
+law in each seller's country requires before a plan change takes effect and whether the comp plan's `change` block
+shows it was done. It never rules on legality. It runs only with a country column and a comp plan, for quota-role
+sellers in seat at plan start or after. Each row is `flag` (the files show a required step was not done) or
+`review` (the files can't show it, or counsel must look); a step the files show done is listed as "recorded" in the
+report's table and makes no row. The effective date is the plan's `effective_date`, else the plan start.
+
+| Check | Row when | Source [standard] |
+|---|---|---|
+| law_DE | structure changed, works council yes (flag) or unknown/not stated (review), and no agreement on or before the effective date | BetrVG §87(1) Nr. 10, §87(2); §87(1) Nr. 6 for monitoring tools |
+| law_DE | targets communicated (else announced) after the effective date, or no date (review) | BAG 17.12.2020, 8 AZR 149/20; BAG 19.02.2025, 10 AZR 57/24 |
+| law_NL | structure changed, works council yes (flag) or unknown (review), no consent on or before the effective date | WOR art. 27(1)(c), (2)-(5); art. 2(1) |
+| law_NL | structure changed and no written change clause, or not stated (review) | BW 7:613; HR 11.07.2008, ECLI:NL:HR:2008:BD1847 (the facts were a change of role: applying it to pay is an extension) |
+| law_FR | structure changed, formula contractual (flag) or not stated (review), agreement share under 1 or not stated | Cass. soc. 28.01.1998, n° 95-40.275; Code du travail L2312-8 only as a question for counsel |
+| law_FR | targets after the effective date, or no date (review) | Cass. soc. 02.03.2011, n° 08-44.977 |
+| law_GB | structure changed (review) | ERA 1996 ss.1(4)(a), 4; Employment Rights Act 2025 s.28 (new s.104I; commencement not confirmed) |
+| law_US-CA | signed (and receipted) share under 1 (flag) or not stated (review) | Cal. Labor Code §2751 |
+| law_US-NY | signed share under 1 (flag) or not stated (review) | NY Labor Law §191(1)(c) |
+| law_EU | any EU member state present and pay criteria not published (review) | Directive (EU) 2023/970 arts. 3(1)(a), 6, 7, 9, 34 |
+| law_scope | countries the table doesn't cover (EU states other than DE, NL and FR included: the EU row covers only the directive), a US seller with no state, a blank country (review) | none: check local law |
+| law_accounting | structure changed (review) | IFRS 15 paras 91-94, 99; ASC 340-40-25-1 to 25-4 |
+| law_change_details | no change block while the plan changes mid-year, or the block doesn't say whether the structure changed (review) | not provided is not a pass |
+
+Left out on purpose, as the fact base marks them unconfirmed or open: whether BetrVG §87(1) Nr. 11 reaches the money
+value of a quota-attainment plan (a question for counsel), the inference that the money value per commission point
+is not co-determined, the UK common-law rule that a variation needs consent (no primary source opened), and other US
+states. A row is `flag` or `review` (finding medium or review), never `ok`, so no row reads as a ruling that a change
+is lawful.
+
+**In-year reforecast triggers** (`replan.csv`, summary `replan`, finding QC-PLAN-1). Only when `--as-of` falls inside
+the plan year (after `plan_start`, before its end); otherwise "not assessed" and a null `replan` block. A month is
+complete when the as-of date is on or after its last day; bookings to date run to the end of the last complete month.
+The plan sections of the report then read **the plan as built**: the roster as it stood at plan start (later starts set
+aside, later end dates not yet known) plus the planned hires, so a filled planned seat is never counted twice.
+
+| Trigger | Measured | Plan assumption | Fires when |
+|---|---|---|---|
+| T1_pace | credited quota-type bookings to date by quota-role reps | planned-to-date = target x the share of `quota_quarter_split` in the months elapsed, each quarter spread evenly over its months (an even split when none is given) | bookings are below (1 - `replan_pace_band`) x planned-to-date at each of the last `replan_months` complete month-ends. "Not assessed" with fewer months or no target |
+| T2_seats | planned seats still empty `replan_seat_grace_months` after their expected start (approved + `hire_lead_months`) | seats expected in seat by the as-of date | any. Seats are filled earliest expected first by the earliest roster start of the same role (and segment, when given) on or after approval; each start fills one seat. The capacity the empty seats were meant to deliver this year is the plan's own per-hire capacity |
+| T3_attrition | quota-role leavers with an end date after plan start, up to the as-of date | the plan's yearly attrition rate per role x average heads at the month starts so far x months elapsed / 12 | measured >= `replan_attrition_ratio` x expected and measured - expected >= `replan_attrition_min_extra`. Roster starts since plan start that fill no planned seat are listed as unplanned backfills |
+| T4_projection | bookings to date + the capacity model over the months left, rebuilt from the roster as it stands (leavers gone, actual starts in, each overdue empty planned seat starting at as-of + `hire_lead_months`; a seat not yet due keeps its expected start) | the target | projected / target < 1 - `replan_pace_band` |
+
+The report also shows bookings to date against the model's own net capacity to date (the plan as built, summed
+through the last complete month); the pace trigger uses planned-to-date. A leaver's seat counts again only when a
+replacement is on the roster or still planned; the model's attrition and backfill still apply to the seats left.
+QC-PLAN-1 is high when T4 fires and projected coverage is under `replan_high_coverage`, else medium when any trigger
+fires. `triggers_fired` is 0 when the triggers ran and none fired, null when they did not run. The response is a
+reforecast issued as a new named version beside the plan of record, never an edit of it; quotas change only through
+the plan's written relief rule (a16z [practitioner]: never change a plan mid-year).
 
 **SPIFFs** [Forma.ai, vendor]. Weeks = (end - start + 1 day) / 7. Flag: no end date, ending before it starts, a
 run of 52+ weeks, or more than `spiff_max_weeks`. Cost share = cost of SPIFFs running in the plan year /

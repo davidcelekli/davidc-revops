@@ -32,7 +32,9 @@ PACK = {"catch_all_flag", "outcome_flag", "concentration_flag", "detail_missing_
         "stage_mismatch_flag", "catch_all_categories", "min_quality_losses", "competitor_min_n",
         "competitor_fill_ratio", "fill_min_n", "no_competitor_words", "unnamed_competitor_words", "trend_min_losses",
         "shift_min_points", "win_reason_missing_flag", "battlecard_max_age_days", "battlecard_drop_points",
-        "battlecard_min_deals", "tenure_bands_months", "truth_rate_flag", "truth_min_n"}
+        "battlecard_min_deals", "tenure_bands_months", "truth_rate_flag", "truth_min_n", "revival_after_months",
+        "revival_on_change", "revival_exclude", "revival_max_months", "revival_min_deals", "job_change_min_days",
+        "job_change_max_days"}
 SETTINGS = {"detail_required_above", "date_order", "reason_map", "enablement_people"}
 
 

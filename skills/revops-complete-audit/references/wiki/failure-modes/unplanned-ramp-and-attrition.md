@@ -24,6 +24,7 @@ x-revops-relations:
   - { rel: signalled_by, to: /metrics/seller-attrition-rate.md }
   - { rel: fix_verified_by, to: /metrics/capacity-coverage.md }
   - { rel: causes, to: /failure-modes/quota-without-capacity.md }
+  - { rel: causes, to: /failure-modes/plan-not-reforecast.md, note: "in-year: hires or attrition off plan with no re-forecast trigger" }
 ---
 
 # Ramp and attrition left out of the plan

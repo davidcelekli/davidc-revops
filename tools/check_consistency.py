@@ -768,7 +768,8 @@ def sample_plan(work):
     wl = "skills/revops-win-loss/sample-data"
     p.append(("win-loss", [PY, S.format("win-loss", "win_loss.py"), "--opportunities", f"{wl}/opportunities.csv",
                            "--stage-history", f"{wl}/stage_history.csv", "--interviews", f"{wl}/interviews.csv",
-                           "--battlecards", f"{wl}/battlecards.csv", "--config", f"{wl}/config.json", "--as-of",
+                           "--battlecards", f"{wl}/battlecards.csv", "--job-changes", f"{wl}/job_changes.csv",
+                           "--config", f"{wl}/config.json", "--as-of",
                            "2026-12-15", "--out", f"{w}/win-loss"], f"{w}/win-loss", "win-loss"))
     q = "skills/revops-quota-capacity/sample-data"
     p.append(("quota-capacity", [PY, S.format("quota-capacity", "quota_capacity.py"), "--roster", f"{q}/roster.csv",

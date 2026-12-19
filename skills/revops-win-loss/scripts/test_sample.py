@@ -29,9 +29,11 @@ FORECAST = os.path.join(ROOT, "skills", "revops-pipeline-health-forecast", "scri
 OPPS = os.path.join(SAMPLE, "opportunities.csv")
 ARGS = ["--opportunities", OPPS, "--stage-history", os.path.join(SAMPLE, "stage_history.csv"),
         "--interviews", os.path.join(SAMPLE, "interviews.csv"), "--battlecards", os.path.join(SAMPLE, "battlecards.csv"),
-        "--config", os.path.join(SAMPLE, "config.json"), "--as-of", "2026-12-15"]
+        "--config", os.path.join(SAMPLE, "config.json"), "--as-of", "2026-12-15",
+        "--job-changes", os.path.join(SAMPLE, "job_changes.csv")]
 OUTPUTS = ("report.md", "win_rates.csv", "loss_reasons.csv", "lost_deals.csv", "losses_by_stage.csv",
-           "reason_trend.csv", "competitors.csv", "win_reasons.csv", "interviews_compare.csv", "win_loss_summary.json")
+           "reason_trend.csv", "competitors.csv", "win_reasons.csv", "interviews_compare.csv", "revival.csv",
+           "job_changes.csv", "win_loss_summary.json")
 RATE_KEYS = ("won", "lost", "no_decision", "narrow", "broad", "used", "used_count", "used_n", "used_low", "used_high",
              "narrow_value", "broad_value")
 
@@ -133,6 +135,36 @@ class Sample(unittest.TestCase):
         deals = wl.load_deals(wl.read_table(OPPS, "opportunities")[0], set(), wl.config(), [])
         d = next(x for x in deals if x["id"] == oid)
         self.assertEqual(wl.fiscal_quarter(d["close"], 1)[0], "2026-Q1")
+
+    def test_lost_deals_to_revisit(self):
+        rv = self.s["revival"]
+        self.assertEqual((rv["lost_in_scope"], rv["due"], rv["back"], rv["due_lost_at_proposal_or_later"]),
+                         (318, 41, 170, 32))
+        self.assertEqual(rv["by_status"], {"due": 41, "not yet": 62, "confirm the gap is closed": 12, "needs a cause": 33,
+                                           "back": 170})
+        self.assertEqual(rv["due_value_by_currency"], {"USD": 2041000.0})
+        f = self.finding("WL-REV-1")[0]
+        self.assertEqual((f["value"], len(f["evidence"]["deals"]), f["evidence"]["deals"][0]), (41, 20, "OPP-0007"))
+        p = rv["payoff"]
+        self.assertEqual((p["basis"], p["lost"], p["back"], p["median_months_to_return"]), ("window", 238, 115, 2.0))
+        self.assertEqual((p["return_closed"], p["return_won"], p["return_win_rate"]), (88, 23, 0.2614))
+        with open(os.path.join(self.out, "revival.csv"), newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertEqual([r["rank"] for r in rows[:3]], ["1", "2", "3"])
+        self.assertTrue(all(r["status"] == "needs a cause" for r in rows if r["status"] != "back"
+                            and r["loss_category"] in ("(blank)", "Catch-all", "Acquired")))
+        self.assertNotIn("WL-REV-2", self.ids)           # no reps file in this run: owners who left are not assessed
+
+    def test_champion_moves(self):
+        with open(os.path.join(self.out, "job_changes.csv"), newline="", encoding="utf-8") as fh:
+            got = {r["person"]: r["status"] for r in csv.DictReader(fh)}
+        self.assertEqual(sorted(p for p, s in got.items() if s == "due"), ["Dana Whitcombe", "Mirela Kos", "Rafael Ostend"])
+        decoys = {"Jonah Pell": "verify the move first", "Ayla Marchetti": "verify the move first",
+                  "Tobias Lunde": "excluded: competitor", "Greta Holm": "too old", "Kofi Mensah": "not yet",
+                  "Elin Sandvik": "not a buyer contact", "Paolo Ricci": "existing customer: tell the account owner",
+                  "Hanna Berg": "already open", "Leo Varga": "no buying history"}
+        self.assertEqual({p: got[p] for p in decoys}, decoys)
+        self.assertEqual(self.finding("WL-REV-3")[0]["value"], 3)
 
     def test_every_finding_carries_its_definition_and_evidence(self):
         for f in self.s["findings"]:

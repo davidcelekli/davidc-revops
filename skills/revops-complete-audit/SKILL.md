@@ -237,7 +237,7 @@ segment on the wrong axis, a typo'd key) prints every error as JSON and exits 2 
    `audit/plan.md` lists the questions for this profile by stage and page, each with its Listen for
    failure modes and Follow-up, plus the skipped questions and why. Notes mark conditional skips
    ("skip if SDR-Q07 found no SDR team") and questions kept because an axis is unknown. A full plan
-   is long (about 280 of the 300 questions on a typical profile); agree the stages in scope with the user and
+   is long (about 285 of the 305 questions on a typical profile); agree the stages in scope with the user and
    batch the interview by stage.
 4. **Interview or read evidence.** Prefer evidence to opinion: a CRM export answers "how many open
    deals have a past close date" better than a recollection. Use the sibling skills for the data
@@ -347,7 +347,7 @@ Read the report critically before sending it:
 
 ## Anti-patterns
 
-- Asking all 280 questions in one sitting. Agree the scope and batch by stage.
+- Asking all 285 questions in one sitting. Agree the scope and batch by stage.
 - Marking failure modes as heard because the question was asked, not because the answer showed it.
 - Averaging maturity into one company score. Report it per area and stage.
 - Quoting an `[unsourced]` or vendor-only claim as an industry fact.

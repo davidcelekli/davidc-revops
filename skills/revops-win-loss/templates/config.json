@@ -83,5 +83,26 @@
   ],
   "interview_min": 25,
   "truth_rate_flag": 0.5,
-  "truth_min_n": 10
+  "truth_min_n": 10,
+  "revival_after_months": {
+    "Timing": 3,
+    "Champion or buyer access": 3,
+    "Budget": 6,
+    "No decision": 6,
+    "Went dark": 6,
+    "Price": 6,
+    "Terms and procurement": 6,
+    "Competitor": 11,
+    "Trust": 12
+  },
+  "revival_on_change": [
+    "Product fit"
+  ],
+  "revival_exclude": [
+    "No need"
+  ],
+  "revival_max_months": 24,
+  "revival_min_deals": 5,
+  "job_change_min_days": 30,
+  "job_change_max_days": 120
 }

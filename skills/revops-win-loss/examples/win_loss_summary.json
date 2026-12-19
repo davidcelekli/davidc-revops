@@ -51,6 +51,11 @@
       "file": "interviews.csv",
       "rows": 43,
       "not_matched": []
+    },
+    "job_changes": {
+      "file": "job_changes.csv",
+      "rows": 12,
+      "not_matched": []
     }
   },
   "win_rate": {
@@ -437,6 +442,88 @@
     "competitor_match": "3 of 7",
     "indicative": false
   },
+  "revival": {
+    "assessed": true,
+    "account_column": true,
+    "return_check": true,
+    "lost_in_scope": 318,
+    "due": 41,
+    "back": 170,
+    "by_status": {
+      "due": 41,
+      "not yet": 62,
+      "confirm the gap is closed": 12,
+      "needs a cause": 33,
+      "back": 170
+    },
+    "scope_from": "2024-12-15",
+    "due_value_by_currency": {
+      "USD": 2041000.0
+    },
+    "due_lost_at_proposal_or_later": 32,
+    "proposal_stage": "Proposal",
+    "owner_left_due": null,
+    "rules": {
+      "after_months": {
+        "Timing": 3,
+        "Champion or buyer access": 3,
+        "Budget": 6,
+        "No decision": 6,
+        "Went dark": 6,
+        "Price": 6,
+        "Terms and procurement": 6,
+        "Competitor": 11,
+        "Trust": 12
+      },
+      "on_change": [
+        "Product fit"
+      ],
+      "exclude": [
+        "No need"
+      ],
+      "max_months": 24,
+      "min_deals": 5,
+      "revisit_date_column": false,
+      "do_not_contact_column": false
+    },
+    "payoff": {
+      "basis": "window",
+      "from": "2025-10-01",
+      "to": "2026-09-30",
+      "lost": 238,
+      "back": 115,
+      "return_rate": 0.4832,
+      "low": 0.4205,
+      "high": 0.5464,
+      "median_months_to_return": 2.0,
+      "return_opportunities": 99,
+      "return_closed": 88,
+      "return_won": 23,
+      "return_win_rate": 0.2614,
+      "return_low": 0.1809,
+      "return_high": 0.3618,
+      "return_win_rate_note": "",
+      "overall_win_rate": 0.3315,
+      "overall_basis": "broad"
+    },
+    "return_check_note": "",
+    "owner_left_note": "no --reps file (person, end_date)",
+    "job_changes": {
+      "status": "assessed",
+      "by_status": {
+        "due": 3,
+        "not yet": 1,
+        "too old": 1,
+        "existing customer: tell the account owner": 1,
+        "already open": 1,
+        "excluded: competitor": 1,
+        "no buying history": 1,
+        "verify the move first": 2,
+        "not a buyer contact": 1
+      },
+      "due": 3
+    }
+  },
   "exclusions": {
     "not a deal": 2,
     "unqualified": 3
@@ -671,6 +758,46 @@
       }
     },
     {
+      "id": "WL-REV-1",
+      "area": "lost deals to revisit",
+      "severity": "medium",
+      "finding": "41 lost deals are due a revisit and their account has no newer opportunity ($2,041,000); 32 were lost at Proposal or later. revival.csv ranks them. It is a candidate list for a person to work, never sent automatically.",
+      "metric": "Lost-deal return rate",
+      "definition": "due: lost deals closed in the last 24 months whose revisit date (the loss reason's wait, or the revisit_date column) has passed, with no newer opportunity on the same account, not excluded and with a known cause; the return rate beside it: lost deals with a newer opportunity on the account / lost deals",
+      "value": 41,
+      "threshold": "5+ due lost deals with no new opportunity [pack default]",
+      "source": "wiki metrics/lost-deal-return-rate.md and wiki templates/lost-deal-revisit-rules.md (GitLab: a follow-up time set at closed lost, and a new opportunity when a lost buyer returns, company); wiki failure-modes/lost-deals-never-reopened.md; waits and thresholds [pack default]",
+      "evidence": {
+        "deals": [
+          "OPP-0007",
+          "OPP-0131",
+          "OPP-0313",
+          "OPP-0126",
+          "OPP-0206",
+          "OPP-0371",
+          "OPP-0189",
+          "OPP-0079",
+          "OPP-0282",
+          "OPP-0245",
+          "OPP-0424",
+          "OPP-0323",
+          "OPP-0304",
+          "OPP-0209",
+          "OPP-0327",
+          "OPP-0303",
+          "OPP-0092",
+          "OPP-0095",
+          "OPP-0156",
+          "OPP-0281"
+        ],
+        "value_by_currency": {
+          "USD": 2041000.0
+        },
+        "lost_at_proposal_or_later": 32,
+        "return_rate": 0.4832
+      }
+    },
+    {
       "id": "WL-TRD-1",
       "area": "reasons over time",
       "severity": "medium",
@@ -721,6 +848,24 @@
           "OPP-0254",
           "OPP-0367",
           "OPP-0363"
+        ]
+      }
+    },
+    {
+      "id": "WL-REV-3",
+      "area": "lost deals to revisit",
+      "severity": "review",
+      "finding": "3 verified champion or economic-buyer moves are due: each went from an account that bought or got to a proposal to one with no open deal and no contract. job_changes.csv lists them for a person to check and work; nobody is contacted automatically.",
+      "metric": "former champions who moved",
+      "definition": "verified moves of a champion or economic buyer, 30 to 120 days ago, from an account with a won deal or a loss at Proposal or later, to an account that is not a competitor, has no open opportunity and no won deal",
+      "value": 3,
+      "threshold": "1+ [pack default]; 30 to 120 days since the move [pack default]",
+      "source": "wiki metrics/lost-deal-return-rate.md and wiki templates/lost-deal-revisit-rules.md (GitLab: a follow-up time set at closed lost, and a new opportunity when a lost buyer returns, company); wiki failure-modes/lost-deals-never-reopened.md; waits and thresholds [pack default]",
+      "evidence": {
+        "moves": [
+          "Mirela Kos: Rowan Logistics to Corrib Textiles",
+          "Rafael Ostend: Sable Systems to Tavira Clinics",
+          "Dana Whitcombe: Onyx Freight to Westmere Analytics"
         ]
       }
     },

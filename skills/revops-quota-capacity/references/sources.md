@@ -42,3 +42,40 @@ https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-a
 | Atlas ARR over 90 days direct, 30 days self-serve | usage lens [filing] | MongoDB, 10-K, fiscal 2026, 2026-03-11 | https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm |
 | Credit table: renewals on the increase only, nothing on automatic renewals or step-ups; plan from both ends; 15-20% buffer; weighted seasonality | credit audit, `quota_types`, `seasonality_weights` [operator] | Operator interviews (anonymised), via the wiki's GTM planning page, 2026-12-10 and 2026-12-11 | https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/gtm-planning-quotas.md |
 | Role words, ramp maths (start + months × 30.44 days), ±15% potential band | consistency with the sibling skill | `skills/revops-territories` (this pack) | |
+
+## Reforecast triggers (added 2026-12-18)
+
+Read on 2026-12-18 through the wiki's source pages (`sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md`,
+`sources/workday-adaptive-plan-versions.md`) and its `templates/reforecast-trigger-matrix.md`,
+`failure-modes/plan-not-reforecast.md` and `metrics/bookings-pace-to-plan.md`. The trigger sizes are pack defaults.
+
+| Topic | What it supports | Publisher, title, date | URL |
+|---|---|---|---|
+| Keep target, plan and forecast apart; name a revised plan distinctly | `plan_version`, "a new named version beside the plan of record" [practitioner] | FP&A Trends (Nate Kaemingk), "Forecasting vs planning: why mixing them fails FP&A", 2025-06-24 | https://fpa-trends.com/article/forecasting-vs-planning-why-mixing-them-fails-fpa |
+| Lock a version as the budget of record for a year | the plan of record is never edited in place [vendor] | Workday Adaptive Planning, "Reference: settings for plan versions", updated 2023-06-23 | https://doc.workday.com/adaptive-planning/en-us/workday-adaptive-planning-documentation/modeling/managing-the-model/versions/plan-versions/yaa1658781166174.html |
+
+## Rules for changing a plan (added 2026-12-18)
+
+Each instrument was opened at its official source on 2026-12-18 and the cited wording checked (the maintainer's
+verified fact base for this skill). Label [standard]. Not legal advice: national law, transposition and case law
+change; the skill lists the steps and the source, and counsel decides. Items the fact base marks as inference, open
+question or not confirmed are worded that way in the script, or left out (see `method.md`).
+
+| Instrument | What it supports | Where it was read | URL |
+|---|---|---|---|
+| BetrVG §87(1) Nr. 10, Nr. 6 and §87(2) | `law_DE`: the works council co-determines pay structure (unless a statute or collective agreement governs it); conciliation board on deadlock; monitoring tools apart | gesetze-im-internet.de (no version date shown) | https://www.gesetze-im-internet.de/betrvg/__87.html |
+| BAG 17.12.2020, 8 AZR 149/20 | `law_DE` targets: no target agreement leads to damages | Bundesarbeitsgericht | https://www.bundesarbeitsgericht.de/entscheidung/8-azr-149-20/ |
+| BAG 19.02.2025, 10 AZR 57/24 | `law_DE` targets: targets set too late lead to damages | Bundesarbeitsgericht | https://www.bundesarbeitsgericht.de/entscheidung/10-azr-57-24/ |
+| WOR art. 27(1)(c), (2)-(5); art. 2(1) | `law_NL`: works council consent for a remuneration system; void without it; 50+ workers | wetten.overheid.nl (version from 2023-02-18) | https://wetten.overheid.nl/jci1.3:c:BWBR0002747&hoofdstuk=IVA&artikel=27 |
+| BW 7:613 | `law_NL`: a written change clause still needs a weighty interest | wetten.overheid.nl (version shown 2026-12-09) | https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=10&afdeling=1&artikel=613 |
+| HR 11.07.2008, ECLI:NL:HR:2008:BD1847 | `law_NL`: without a clause, agreement or a reasonable proposal (facts: a change of role, so pay is an extension) | rechtspraak.nl | https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:2008:BD1847 |
+| Cass. soc. 28.01.1998, n° 95-40.275 | `law_FR`: a contractual mode of pay changes only with the employee's agreement | Légifrance | https://www.legifrance.gouv.fr/juri/id/JURITEXT000007038632 |
+| Cass. soc. 02.03.2011, n° 08-44.977 | `law_FR` targets: objectives achievable and communicated at the start of the period | Légifrance | https://www.legifrance.gouv.fr/juri/id/JURITEXT000023665888/ |
+| Code du travail L2312-8 | `law_FR`: only as a question for counsel (it names working conditions, not pay) | Légifrance | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043975196 |
+| ERA 1996 ss.1, 4 | `law_GB`: pay calculation method in the written statement; change notified within one month | legislation.gov.uk | https://www.legislation.gov.uk/ukpga/1996/18/section/4 |
+| Employment Rights Act 2025 s.28 (new ERA 1996 s.104I) | `law_GB`: dismissal over a pay-measure variation automatically unfair once in force; substantive commencement not confirmed on 2026-12-18 | legislation.gov.uk | https://www.legislation.gov.uk/ukpga/2025/36/section/28 |
+| Cal. Labor Code §2751 | `law_US-CA`: written commission contract, signed copy, signed receipt | California Legislative Information | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=2751. |
+| NY Labor Law §191(1)(c) | `law_US-NY`: written, signed by both, kept 3 years | New York State Senate | https://www.nysenate.gov/legislation/laws/LAB/191 |
+| Directive (EU) 2023/970 arts. 3(1)(a), 6, 7, 9, 34 | `law_EU`: variable pay is pay; accessible, objective, gender-neutral criteria; transposition due 7 June 2026 (binds through national law; the national-measures list showed none notified for NL on 2026-12-18) | EUR-Lex | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023L0970 |
+| IFRS 15 paras 91-94, 99 (EU-endorsed text) | `law_accounting`: incremental costs of obtaining a contract capitalised; one-year expedient | EUR-Lex, Commission Regulation (EU) 2016/1905 | https://eur-lex.europa.eu/eli/reg/2016/1905/oj/eng |
+| ASC 340-40-25-1 to 25-4 | `law_accounting`: the US GAAP equivalent (ASU 2014-09 as issued) | FASB | https://storage.fasb.org/ASU%202014-09_Section%20A.pdf |
