@@ -36,6 +36,7 @@ cite the primary source when available, and separate public findings from client
 | "How fast does the deal desk decide?" | this skill, with `--approval-requests` |
 | Pricing or approving one quote before it is sent | `revops-cpq` (same approval rules, see Shared definitions) |
 | Checking metered usage against overage invoices | not this skill: it lists usage invoices as "not assessed"; that needs the usage export |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

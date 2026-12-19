@@ -49,6 +49,7 @@ cite the primary source when available, and separate public findings from client
 | Renewal calendar, notice windows, NRR and GRR | `revops-renewals` |
 | A board-ready chart of attainment or capacity | `revops-dashboards`, then `revops-board-deck-check` on the numbers |
 | Paying commissions, running payroll, a legal opinion on a plan | not this skill (it lists required steps; counsel rules) |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 `revops-territories` keeps a lighter capacity check beside its balance work. The two share some things:
 - role mapping and `quota_roles` (AE and AM)

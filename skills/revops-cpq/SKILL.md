@@ -50,6 +50,7 @@ cite the primary source when available, and separate public findings from client
 | Legally binding signatures with identity checks, delivery and a trusted timestamp | a signing service; this skill only drafts the document |
 | Auditing discounts on deals already closed, booked vs billed | `revops-deal-desk` |
 | Reading a contract or order form someone sent you | `revops-contract-extract` |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## What to ask for
 

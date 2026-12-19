@@ -35,6 +35,7 @@ cite the primary source when available, and separate public findings from client
 | Reading the order form or contract for terms | `revops-contract-extract` |
 | CRM field completeness at the won stage across all objects | `revops-crm-data-audit` |
 | Writing the kickoff email, running the onboarding, answering tickets | not this skill (see `customer-success`) |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

@@ -44,6 +44,7 @@ cite the primary source when available, and separate public findings from client
 | Scanned paper with no text layer | this skill reports "not assessed: needs OCR". With the user's consent, OCR it (see "Scanned PDFs" below) and parse the result. |
 | Pricing a new quote or writing an order form | the CPQ skill in this pack |
 | Is the clause fair, or enforceable? | a lawyer |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## What to ask for
 

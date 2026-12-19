@@ -36,6 +36,7 @@ cite the primary source when available, and separate public findings from client
 | Working out the forecast, coverage or win rate in the first place | `revops-pipeline-health-forecast` |
 | Charts and dashboards | `revops-dashboards` |
 | Whether the strategy in the deck is right | not this skill: it checks numbers, not judgement |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

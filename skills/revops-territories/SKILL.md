@@ -30,6 +30,7 @@ cite the primary source when available, and separate public findings from client
 | Five or fewer quota-carrying reps | this skill still runs, but expect "stay on round robin": fixed territories usually wait until ownership matters |
 | CRM data too messy to trust (duplicates, missing owners everywhere) | a CRM data audit first |
 | Comp plan design or quota-setting per rep | out of scope: this skill checks capacity, not pay |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

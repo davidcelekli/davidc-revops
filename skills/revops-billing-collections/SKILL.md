@@ -36,6 +36,7 @@ cite the primary source when available, and separate public findings from client
 | Renewal notices, uplift caps, retention | `revops-renewals` |
 | A board chart of the ARR bridge | `revops-dashboards` |
 | Revenue recognition itself, write-offs, tax or dunning copy | not this skill: finance, the auditor, or `customer-success` for the customer conversation |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

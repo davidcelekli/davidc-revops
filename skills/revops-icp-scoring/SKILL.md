@@ -30,6 +30,7 @@ cite the primary source when available, and separate public findings from client
 | CRM data is too messy to trust (duplicates, blanks) | `revops-crm-data-audit` first |
 | Writing outreach to the ranked accounts | a prospecting or copywriting skill |
 | Live lead routing in the CRM, SLAs, round robin | write the rules down from this skill's `routing_rule` order; this skill routes a file, it does not assign records |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

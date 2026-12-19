@@ -52,6 +52,7 @@ cite the primary source when available, and separate public findings from client
 | Coverage, slippage, the quarter's forecast, forecast accuracy | `revops-pipeline-health-forecast` (same win rate) |
 | Turning call recordings or notes into objections and CRM updates | `revops-call-notes-to-crm` first; its `objections.csv` is a valid `--interviews` file here |
 | Running the buyer interviews, writing the battlecard | not this skill (see `sales-deals`, `customer-research`) |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

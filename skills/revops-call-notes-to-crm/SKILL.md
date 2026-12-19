@@ -37,6 +37,7 @@ cite the primary source when available, and separate public findings from client
 | What does the signed contract say? | `revops-contract-extract` |
 | Writing the call summary or follow-up email itself | not this skill |
 | Bulk stage clean-up across the pipeline, or moving deals the calls don't mention | not this skill: use the CRM's own tools with its pipeline rules on |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 
