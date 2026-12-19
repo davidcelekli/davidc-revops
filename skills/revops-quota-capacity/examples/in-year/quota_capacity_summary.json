@@ -1,0 +1,421 @@
+{
+  "plan_start": "2027-01-01",
+  "window": [
+    "2026-01-01",
+    "2027-01-01"
+  ],
+  "currency": "USD",
+  "lens": {
+    "stage": "scaling",
+    "motion": "sales-led",
+    "pricing": "seat or subscription",
+    "quota_reps": 14,
+    "quarters_of_history": 8
+  },
+  "inputs": {
+    "roster": {
+      "file": "roster.csv",
+      "rows": 20,
+      "columns": [
+        "country",
+        "currency",
+        "end_date",
+        "leave_type",
+        "ote",
+        "prior_quota",
+        "quota",
+        "rep",
+        "role",
+        "segment",
+        "start_date",
+        "state"
+      ],
+      "not_read": [],
+      "duplicates": []
+    },
+    "bookings": {
+      "file": "bookings.csv",
+      "rows": 620,
+      "columns": [
+        "account",
+        "amount",
+        "close_date",
+        "currency",
+        "deal_id",
+        "rep",
+        "type"
+      ],
+      "not_read": [],
+      "duplicates_dropped": 0,
+      "unknown_reps": [],
+      "unknown_types": {},
+      "skipped": 0
+    },
+    "comp_plan": "comp_plan.json",
+    "potential": null
+  },
+  "plan": {
+    "target": 11500000,
+    "capacity_gross": 12261236.35,
+    "capacity_net": 11757701.1,
+    "capacity_coverage": 1.0224,
+    "gap": -257701.1,
+    "hire_role": "AE",
+    "capacity_per_hire": 338178.5,
+    "hires_needed": 0,
+    "quota_sum": 11700000.0,
+    "over_assignment": 0.0174,
+    "topdown": {
+      "target": 11500000,
+      "avg_deal_size": 62020.43,
+      "avg_deal_size_source": "mean of 186 new deals last year",
+      "deals_needed": 185.42,
+      "win_rate": 0.25,
+      "opportunities_needed": 741.69
+    },
+    "utilisation": {
+      "actual": 13055200.0,
+      "capacity": 12448633.3333,
+      "utilisation": 1.0487
+    },
+    "excluded_roles": [],
+    "unknown_roles_counted": [],
+    "unknown_roles_left_out": [],
+    "planned_hires": [
+      {
+        "role": "AE",
+        "segment": "Enterprise",
+        "count": 1,
+        "approved": "2026-12-01",
+        "starts": "2027-03-01",
+        "capacity_each": 395601.95
+      },
+      {
+        "role": "AE",
+        "segment": "Enterprise",
+        "count": 1,
+        "approved": "2027-01-01",
+        "starts": "2027-04-01",
+        "capacity_each": 338178.5
+      }
+    ]
+  },
+  "ramp": {
+    "AE": {
+      "measured": false,
+      "ramp_months": null,
+      "default_months": 6.2
+    }
+  },
+  "attrition": {
+    "AE": {
+      "measured_rate": 0.1154,
+      "rate_used": 0.1154,
+      "leavers": 2
+    }
+  },
+  "attainment": {
+    "reps": 16,
+    "share_at_quota": 0.75,
+    "median": 1.0341,
+    "p25": 1.0098,
+    "p75": 1.056,
+    "mean": 1.0371,
+    "top_20pct_share": 0.2934,
+    "small_sample": false,
+    "excluded": {
+      "Lucas Moreau": "not in seat during the window",
+      "Marta Weber": "not in seat during the window",
+      "Ruth Evans": "left during the window",
+      "Tom Fischer": "left during the window"
+    }
+  },
+  "full_quota_ramping": [],
+  "quota_ote_flags": {},
+  "seasonality": {
+    "weighted": [
+      0.2173,
+      0.2546,
+      0.2394,
+      0.2886
+    ]
+  },
+  "bunching": {
+    "tail_share": 0.1628,
+    "even_share": 0.1534,
+    "ratio": 1.0614,
+    "discount_tail": null,
+    "discount_rest": null,
+    "discount_rows": 0
+  },
+  "double_credit": {
+    "share": 0.0,
+    "deals": []
+  },
+  "comp": {
+    "flags": [
+      "law_DE:all",
+      "law_FR:all",
+      "law_US-CA:all"
+    ],
+    "spiffs": {},
+    "spiff_cost_share": 0.0
+  },
+  "replan": {
+    "in_plan_year": true,
+    "reason": null,
+    "plan_version": "FY2027 plan of record v1, approved 2026-12-01",
+    "months_elapsed": 6,
+    "bookings_to_date": 4232000.0,
+    "planned_to_date": 5290000.0,
+    "capacity_to_date": 5722753.27,
+    "projected_coverage": 0.7881,
+    "triggers": [
+      {
+        "trigger": "T1_pace",
+        "measured": 4232000.0,
+        "plan_assumption": 5290000.0,
+        "threshold": "below 90% of planned-to-date at each of the last 2 month-ends [pack default]",
+        "fired": "yes",
+        "detail": "2027-05-31: $3,670,800 of $4,370,000 (84%); 2027-06-30: $4,232,000 of $5,290,000 (80%)"
+      },
+      {
+        "trigger": "T2_seats",
+        "measured": 1,
+        "plan_assumption": 2,
+        "threshold": "a planned seat still empty 1 month(s) after its expected start [pack default]",
+        "fired": "yes",
+        "detail": "AE Enterprise approved 2026-12-01: expected 2027-03-01, filled by Marta Weber from 2027-03-15; AE Enterprise approved 2027-01-01: expected 2027-04-01, still empty. The empty seats were meant to deliver $338,178 this year"
+      },
+      {
+        "trigger": "T3_attrition",
+        "measured": 4,
+        "plan_assumption": 0.88,
+        "threshold": "1.5x the plan's allowance and at least 2 more [pack default]",
+        "fired": "yes",
+        "detail": "leavers: Lena Hartmann (AE) 2027-02-26, Camille Laurent (AE) 2027-03-31, Harry Clarke (AE) 2027-05-14, Owen Walsh (AE) 2027-06-11; expected 0.9 from the plan's yearly rate over 6.0 months; unplanned starts (backfills): Lucas Moreau (AE) 2027-05-03"
+      },
+      {
+        "trigger": "T4_projection",
+        "measured": 9063015.59,
+        "plan_assumption": 11500000,
+        "threshold": "projected coverage below 90% of target [pack default]",
+        "fired": "yes",
+        "detail": "bookings to date $4,232,000 + $4,831,016 the model expects in the 6 month(s) left, from the roster as of 2027-06-30 (leavers gone, actual starts in, 1 overdue empty planned seat(s) starting 3 months from now) = 79% of the target"
+      }
+    ],
+    "triggers_fired": 4
+  },
+  "plan_change_law": {
+    "assessed": true,
+    "reason": null,
+    "countries": {
+      "DE": 5,
+      "FR": 3,
+      "GB": 2,
+      "JP": 1,
+      "NL": 3,
+      "US-CA": 2,
+      "US-NY": 2
+    },
+    "rows": [
+      {
+        "check": "law_DE",
+        "country": "DE",
+        "status": "flag"
+      },
+      {
+        "check": "law_DE",
+        "country": "DE",
+        "status": "review"
+      },
+      {
+        "check": "law_FR",
+        "country": "FR",
+        "status": "flag"
+      },
+      {
+        "check": "law_FR",
+        "country": "FR",
+        "status": "review"
+      },
+      {
+        "check": "law_GB",
+        "country": "GB",
+        "status": "review"
+      },
+      {
+        "check": "law_US-CA",
+        "country": "US-CA",
+        "status": "flag"
+      },
+      {
+        "check": "law_EU",
+        "country": "EU",
+        "status": "review"
+      },
+      {
+        "check": "law_scope",
+        "country": "JP",
+        "status": "review"
+      },
+      {
+        "check": "law_accounting",
+        "country": "all",
+        "status": "review"
+      }
+    ],
+    "flags": 3,
+    "reviews": 6
+  },
+  "findings": [
+    {
+      "id": "QC-PLAN-1",
+      "area": "plan",
+      "severity": "high",
+      "finding": "the plan of record (FY2027 plan of record v1, approved 2026-12-01) needs a reforecast: bookings to date are 80% of the plan's own phasing at 2 month-ends running (the plan expects 100%); 1 planned seat(s) still empty at least 1 month(s) after the expected start (the plan expected 2 in seat by now), worth $338,178 of this year's capacity; 4 quota-role leaver(s) since plan start against 0.9 expected from the plan's attrition rate; projected year-end coverage 79% (the plan is built to reach 100% of the target). Issue it as a new named version beside the plan of record, never by overwriting it, and change quotas only through the plan's written relief rule",
+      "metric": "reforecast triggers fired",
+      "definition": "the year so far against the plan's own assumptions: bookings against its phasing, planned seats against their expected start, leavers against its attrition rate, and capacity rebuilt from today's roster",
+      "value": 4,
+      "threshold": "any trigger: pace under 90% of planned-to-date at 2 month-ends running; a planned seat empty 1 month(s) past its expected start; leavers at 1.5x the allowance and 2+ more; projected coverage under 90%. High under 85% projected coverage [pack default]",
+      "source": "pack defaults (the wiki's reforecast trigger matrix); Kaemingk, FP&A Trends 2025 (practitioner): give a revised plan a distinct name; Workday Adaptive Planning docs (vendor): lock a version as the budget of record",
+      "evidence": [
+        "T1_pace: 2027-05-31: $3,670,800 of $4,370,000 (84%); 2027-06-30: $4,232,000 of $5,290,000 (80%)",
+        "T2_seats: AE Enterprise approved 2026-12-01: expected 2027-03-01, filled by Marta Weber from 2027-03-15; AE Enterprise approved 2027-01-01: expected 2027-04-01, still empty. The empty seats were meant to deliver $338,178 this year",
+        "T3_attrition: leavers: Lena Hartmann (AE) 2027-02-26, Camille Laurent (AE) 2027-03-31, Harry Clarke (AE) 2027-05-14, Owen Walsh (AE) 2027-06-11; expected 0.9 from the plan's yearly rate over 6.0 months; unplanned starts (backfills): Lucas Moreau (AE) 2027-05-03",
+        "T4_projection: bookings to date $4,232,000 + $4,831,016 the model expects in the 6 month(s) left, from the roster as of 2027-06-30 (leavers gone, actual starts in, 1 overdue empty planned seat(s) starting 3 months from now) = 79% of the target"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_DE",
+      "area": "pay",
+      "severity": "medium",
+      "finding": "Germany (5 sellers): where a works council exists it co-determines pay structure: introducing or changing a remuneration method, including its components and weighting, needs its agreement unless a statute or collective agreement already governs the matter; if they can't agree, the conciliation board decides and its ruling replaces the agreement. New tracking or dashboards that feed the plan may need agreement separately",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "structure changed: yes; works council yes; no agreement date",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "BetrVG \u00a787(1) Nr. 10 and \u00a787(2); \u00a787(1) Nr. 6 for monitoring tools [standard]",
+      "evidence": [
+        "structure changed: yes; works council yes; no agreement date"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_FR",
+      "area": "pay",
+      "severity": "medium",
+      "finding": "France (3 sellers): a commission formula that is part of the employment contract can't be changed without each employee's agreement, even if the new one is said to be more favourable; get it in writing for proof. Ask counsel whether the works council (CSE, 50+ employees) must be consulted first: the code names working conditions, not pay, so that is a question, not a rule",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "structure changed: yes; formula in the contract: yes; share who agreed: 70%",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "Cass. soc. 28.01.1998, n\u00b0 95-40.275; Code du travail L2312-8 as a question for counsel [standard]",
+      "evidence": [
+        "structure changed: yes; formula in the contract: yes; share who agreed: 70%"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_US-CA",
+      "area": "pay",
+      "severity": "medium",
+      "finding": "California (2 sellers): commission pay needs a written contract that states how commissions are computed and paid; each seller gets a signed copy and the employer keeps a signed receipt. A plan that lapses while work goes on is presumed to continue until it is superseded",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "share of sellers who signed and receipted this plan: 80%",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "Cal. Labor Code \u00a72751 [standard]",
+      "evidence": [
+        "share of sellers who signed and receipted this plan: 80%"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_DE",
+      "area": "pay",
+      "severity": "review",
+      "finding": "Germany (5 sellers): where the contract ties variable pay to targets, set or agree them at the start of the period: targets the employer culpably never agreed, or set too late to steer the year, can in principle turn into damages claims for the lost variable pay",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "targets communicated 2027-02-15, after the plan took effect 2027-01-01",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "BAG 17.12.2020, 8 AZR 149/20; BAG 19.02.2025, 10 AZR 57/24 [standard]",
+      "evidence": [
+        "targets communicated 2027-02-15, after the plan took effect 2027-01-01"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_EU",
+      "area": "pay",
+      "severity": "review",
+      "finding": "EU member states (11 sellers): commissions and bonuses are pay; the criteria used to set pay and pay progression must be easily accessible to workers and objective and gender-neutral, workers may ask for pay levels by sex, and variable pay feeds gap reporting (first reports from 150+ workers due 7 June 2027). The directive binds through national law, due by 7 June 2026: check the national law in force",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "countries: DE, FR, NL; pay-setting criteria published to workers: no",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "Directive (EU) 2023/970 arts. 3(1)(a), 6, 7, 9 and 34 [standard]",
+      "evidence": [
+        "countries: DE, FR, NL; pay-setting criteria published to workers: no"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_FR",
+      "area": "pay",
+      "severity": "review",
+      "finding": "France (3 sellers): objectives the employer sets under its management power can be changed only if they are achievable and communicated to the employee at the start of the period",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "targets communicated 2027-02-15, after the plan took effect 2027-01-01",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "Cass. soc. 02.03.2011, n\u00b0 08-44.977 [standard]",
+      "evidence": [
+        "targets communicated 2027-02-15, after the plan took effect 2027-01-01"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_GB",
+      "area": "pay",
+      "severity": "review",
+      "finding": "Great Britain (2 sellers): the written statement must give the method of calculating pay, and a change must be notified in writing no later than one month after it; once in force, dismissing someone for refusing a change to a pay measure, or to re-engage them on it, is automatically unfair, with a narrow financial-difficulty exception. Commencement of that section is not confirmed: re-check it",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "structure changed: yes; the files can't show the written notice",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "ERA 1996 ss.1(4)(a) and 4; Employment Rights Act 2025 s.28, new ERA 1996 s.104I (commencement not confirmed) [standard]",
+      "evidence": [
+        "structure changed: yes; the files can't show the written notice"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_accounting",
+      "area": "pay",
+      "severity": "review",
+      "finding": "Accounting (18 sellers): a commission that is an incremental cost of obtaining a contract is capitalised when expected to be recovered and amortised as the goods or services transfer (or expensed when that period is a year or less); changing what triggers a payment changes what is capitalised and over what period: involve accounting before launch",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "structure changed: yes: payment triggers may have changed",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "IFRS 15 paras 91-94 and 99; ASC 340-40-25-1 to 25-4 [standard]",
+      "evidence": [
+        "structure changed: yes: payment triggers may have changed"
+      ]
+    },
+    {
+      "id": "QC-COMP-law_scope",
+      "area": "pay",
+      "severity": "review",
+      "finding": "Countries not covered (1 seller): the skill's table covers Germany, the Netherlands, France, Great Britain, California, New York and the EU pay transparency directive only: check local law for these sellers",
+      "metric": "plan change requirement",
+      "definition": "what the law in the seller's country requires before a comp-plan change takes effect, against what the comp plan's change block shows. Not legal advice: it lists steps, never rules on legality",
+      "value": "countries the table doesn't cover: JP (1)",
+      "threshold": "the required step shown in the files before the change takes effect",
+      "source": "not covered by the skill",
+      "evidence": [
+        "countries the table doesn't cover: JP (1)"
+      ]
+    }
+  ],
+  "notes": [
+    "bookings in another currency, left out (never converted or added): \u20ac52,000 (1 rows)",
+    "inside the plan year (as of 2027-06-30): the plan sections read the roster as it stood at plan start (2 later start(s) and 4 later end date(s) set aside); the year so far is read in the reforecast triggers"
+  ],
+  "instruction_like": []
+}

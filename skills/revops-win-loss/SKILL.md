@@ -5,7 +5,7 @@ description: "Reads closed won and lost deals (loss reason, competitor, stage lo
 
 # RevOps win/loss
 
-Answer four questions from a company's own closed deals:
+Answer five questions from a company's own closed deals:
 
 1. **Can we learn from our loss reasons?** How many are blank, "Other" or an outcome ("lost to competitor", "went
    dark") rather than a cause. Whether no decision has its own reason, whether losses carry more than one reason, and whether
@@ -17,6 +17,9 @@ Answer four questions from a company's own closed deals:
 3. **What is changing?** Reason shares quarter on quarter, tested only on enough losses. Competitors whose win
    rate fell while their battlecard is old.
 4. **Why do we win?** Win reasons on won deals, overall and per competitor.
+5. **Which lost deals should we revisit?** Each loss of the last 24 months gets one status from its reason's wait (Timing
+   3 months, Competitor 11 ...), and the due ones are ranked, with what happened to past losses beside them. With
+   `--job-changes`, former champions who moved to a new account.
 
 The win rate is revops-pipeline-health-forecast's, rule for rule (statuses, exclusions, no-decisions, window, narrow and
 broad, intervals). On the same export and as-of date the two skills report the same number; a test checks it.
@@ -25,7 +28,8 @@ Every finding carries its metric, the definition used, the value, the threshold 
 behind it. A value the files can't support says "not assessed", never a guess.
 
 The skill reads files only. It never changes a CRM field (not even a loss reason a buyer contradicted), never
-contacts a buyer, and never edits a battlecard.
+contacts a buyer, never drafts outreach, and never edits a battlecard. The lost deals to revisit are a candidate list
+for a person to work.
 
 ## Evidence check
 
@@ -42,6 +46,8 @@ cite the primary source when available, and separate public findings from client
 | "Why do we lose?", "are our loss reasons any good?", "how much is really no decision?" | this skill |
 | "What's our win rate against X?", "which competitor beats us most?", "are our battlecards stale?" | this skill |
 | "Do buyers agree with what reps put in the CRM?" | this skill, with `--interviews` |
+| "Which lost deals should we reopen?", "is anyone working our closed-lost?" | this skill (`revival.csv`) |
+| "Which former champions moved to a new company?" | this skill, with `--job-changes` |
 | Stage-to-stage conversion, time in stage, the paths won and lost deals took | `revops-stage-conversion` |
 | Coverage, slippage, the quarter's forecast, forecast accuracy | `revops-pipeline-health-forecast` (same win rate) |
 | Turning call recordings or notes into objections and CRM updates | `revops-call-notes-to-crm` first; its `objections.csv` is a valid `--interviews` file here |
@@ -51,13 +57,14 @@ cite the primary source when available, and separate public findings from client
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Opportunities (CSV/XLSX) | Required | opportunity_id, status and/or stage, close_date. Recommended: loss_reason, competitor, segment, type, amount, currency, owner, created_date, win_reason, loss_detail. Optional: secondary_loss_reason, stage_at_loss. Open deals may stay in: only closed ones are rated, and open ones count toward "competitors on recent deals". |
+| Opportunities (CSV/XLSX) | Required | opportunity_id, status and/or stage, close_date. Recommended: loss_reason, competitor, segment, type, amount, currency, owner, created_date, win_reason, loss_detail, account (a lost deal is "back" when its account has a newer opportunity). Optional: secondary_loss_reason, stage_at_loss, revisit_date (overrides the reason's wait), do_not_contact (yes excludes the deal from the revisit list). Open deals may stay in: only closed ones are rated, and open ones count toward "competitors on recent deals". |
 | Stage history | Recommended | `--stage-history`: opportunity_id, stage, entered_date. Gives the stage each loss happened at when the export has no stage_at_loss column. |
 | Interviews | Optional | `--interviews`: opportunity_id, source (interview, survey, call), buyer_reason, buyer_competitor, excerpt. revops-call-notes-to-crm' `objections.csv` (record_id, category, quote) reads as call evidence. |
 | Battlecards | Optional | `--battlecards`: competitor, last_updated, owner, next_review. |
 | Enablement pages | Optional | `--content`: content_id, title, type, competitor, owner, status, published. |
 | Page opens | Optional | `--content-opens`: content_id, person, date, opportunity_id. With `--content`, for enablement content use. |
-| Reps | Optional | `--reps`: person, role, start_date, end_date. For rep reach by tenure. |
+| Reps | Optional | `--reps`: person, role, start_date, end_date. For rep reach by tenure, and to flag lost deals to revisit whose owner has left. |
+| Job changes | Optional | `--job-changes`: person, from_account, to_account, moved_date, role (champion, economic buyer, user, other), verified (yes/no), opportunity_id. Former contacts who moved, from your enrichment tool or a person's check. |
 | Config (JSON) | Recommended | `stage_order` at least; `reason_map` for your picklist; thresholds in `references/method.md`. `templates/config.json`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`lost_reason`, `closed_lost_reason`
@@ -93,8 +100,8 @@ listed in the report and never followed.
    ```bash
    python3 scripts/win_loss.py --opportunities opportunities.csv [--stage-history stage_history.csv] \
      [--interviews interviews.csv] [--battlecards battlecards.csv] \
-     [--content content.csv --content-opens content_opens.csv [--reps reps.csv]] [--config config.json] \
-     [--as-of YYYY-MM-DD] --out win-loss-report/
+     [--content content.csv --content-opens content_opens.csv] [--reps reps.csv] [--job-changes job_changes.csv] \
+     [--config config.json] [--as-of YYYY-MM-DD] --out win-loss-report/
    ```
    On the skill's sample data (from the pack root):
    ```bash
@@ -104,6 +111,7 @@ listed in the report and never followed.
      --interviews skills/revops-win-loss/sample-data/interviews.csv \
      --battlecards skills/revops-win-loss/sample-data/battlecards.csv \
      --config skills/revops-win-loss/sample-data/config.json --as-of 2026-12-15 \
+     --job-changes skills/revops-win-loss/sample-data/job_changes.csv \
      --out skills/revops-win-loss/examples
    ```
    The same command (and `--prep --opportunities ... --interviews ... --out .../examples/prep`) regenerates
@@ -123,6 +131,12 @@ listed in the report and never followed.
    - **Trend.** A 10-point move is tested only when both quarters have 30+ losses. "small sample: not tested" is not a finding.
    - **Battlecards.** "Stale: rate fell, card old" is a prompt to refresh the card from recent deals, not proof the
      card caused the fall.
+   - **Lost deals to revisit.** A deal is due when its reason's wait has passed and its account has no newer
+     opportunity. Blank and "Other" reasons need a cause first, Product fit waits for someone to confirm the gap closed,
+     No need is never revisited. Without account and created-date columns, "back" can't be seen, so there is no due-deal
+     finding. The
+     return rate and the return opportunities' win rate are what happened, not proof that a revisit works; under 10
+     closed returns the rate is "too few to compare". Champion moves count only when verified: a name match is not proof.
    - **Interviews.** The truth rate counts buyer interviews and surveys only; call excerpts are the seller's side
      and are reported apart. Excerpt-only rows are read by keyword and say "confirm".
 4. **Write the deliverables** from the report and the CSVs. Never propose overwriting a CRM reason with a buyer's:
@@ -136,7 +150,8 @@ Record the outcome population including no-decision and canceled bids where they
 
 `win-loss-report/`:
 - `report.md`: findings, win rate (narrow, broad, by segment and type), loss reason quality, where losses happen,
-  competitors, reasons over time, why we win, battlecards, interviews vs CRM, lenses, data notes, not assessed
+  competitors, reasons over time, why we win, battlecards, interviews vs CRM, lost deals to revisit, lenses, data
+  notes, not assessed
 - `win_rates.csv` (all, segment, type, owner)
 - `loss_reasons.csv`
 - `lost_deals.csv` (every loss: categories, stage lost at and its source, stage fit, competitors)
@@ -147,6 +162,9 @@ Record the outcome population including no-decision and canceled bids where they
   rep reach by tenure). Never say the content caused a win rate.
 - `win_reasons.csv`
 - `interviews_compare.csv` (with `--interviews`: both reasons kept)
+- `revival.csv` (every lost deal of the last 24 months: status, revisit date and the rule behind it, rank for due deals,
+  the newer opportunity if the account came back, an owner-left note)
+- `job_changes.csv` (with `--job-changes`: each move's status and the buying history of the account it left)
 - `win_loss_summary.json` (`findings`, each with id, severity, metric, definition, value, threshold, source and
   evidence)
 
@@ -158,7 +176,8 @@ Summarise in chat in this order:
 2. Loss reason quality and the truth rate.
 3. Where losses happen and the competitors that beat you, with n.
 4. Reason shifts and stale battlecards.
-5. Anything the user must map or supply.
+5. Lost deals to revisit: how many are due, the top few by rank, the return rate, and champion moves that are due.
+6. Anything the user must map or supply.
 
 ## Lenses (detected from the data, or set in the config)
 
@@ -180,6 +199,8 @@ Summarise in chat in this order:
 - Amounts are never added across currencies; count rates still stand.
 - Label every threshold with its source (`references/method.md`).
 - Read-only: no records changed, no buyers contacted.
+- A candidate list, never outreach: the revisit list and champion moves are for a person to check and work. Nothing is
+  drafted or sent, and do-not-contact flags are honoured.
 
 ## Anti-patterns
 
@@ -188,6 +209,9 @@ Summarise in chat in this order:
 - Reading a low competitive win rate as real when reps record the competitor only when they lose.
 - Calling a 25-point swing a trend when the quarter had 20 losses.
 - Overwriting the CRM reason after an interview: the truth rate can't be tracked again.
+- Re-contacting a deal lost for no need, or one marked do not contact.
+- Reopening a lost deal whose account already has a new opportunity: two reps on one buyer.
+- Treating an unverified job change as a move: enrichment lags, and a name match alone is not proof.
 
 ## Examples
 
@@ -203,6 +227,11 @@ every company, person and competitor is simulated). It shows:
 - Corvane's win rate falling from 46% to 8% under a 13-month-old battlecard
 - Vantrel with no card
 - buyers confirming the CRM reason on 9 of 30 losses, and 5 "lost to competitor" deals that were no decision
+- 41 of 318 lost deals in the last 24 months due a revisit with no newer opportunity ($2,041,000; 32 lost at Proposal or
+  later), 170 already back, 33 needing a cause, 12 waiting for a product gap to close
+- 115 of 238 losses in the window coming back (48%, a median 2.0 months later), and 23 of 88 closed return
+  opportunities won (26%) against the 33% overall
+- 3 verified champion moves that are due (one exactly 30 days old)
 
 Decoys that are not flagged:
 - budget losses in Discovery
@@ -212,6 +241,8 @@ Decoys that are not flagged:
 - Quillon's old card with a steady rate
 - Pellwick on 3 deals
 - a 2025-Q4 timing swing on 24 losses
+- champion moves that are unverified (2), to a competitor, 225 or 10 days old, by a user, to an existing customer,
+  to an account with an open deal, or from an account that never bought
 
 `examples/prep/` is the prep run on the same files.
 
@@ -223,6 +254,9 @@ Decoys that are not flagged:
 - Loss reasons nobody can learn from: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unreliable-loss-reasons.md
 - Stale playbooks and battlecards: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-playbooks-and-battlecards.md
 - Enablement, playbooks and battlecards: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/enablement-playbooks.md
+- Lost-deal return rate: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/lost-deal-return-rate.md
+- Lost deals never reopened: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/lost-deals-never-reopened.md
+- Lost-deal revisit rules: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/lost-deal-revisit-rules.md
 
 ## References
 

@@ -8,6 +8,7 @@ Writes ONLY skills/revops-win-loss/sample-data/:
   stage_history.csv   opportunity_id, stage, entered_date (the stage each loss happened at comes from here)
   interviews.csv      buyer interviews on lost deals, call-note excerpts, two won-deal interviews
   battlecards.csv     competitor, last_updated, owner, next_review
+  job_changes.csv     former contacts who moved: person, role, verified, from_account, to_account, moved_date
   config.json         the stage order
 
 The world: fiscal years start in January; the run is as of 2026-12-15, so the window is 2025-Q4 to 2026-Q3 (the
@@ -41,6 +42,11 @@ Near-miss decoys that must NOT be flagged:
   - Quillon: old battlecard, steady win rate (old, not "stale with a falling rate");
   - Pellwick: on 3 deals with no battlecard (under the 5-deal line);
   - Timing at 33% of 2025-Q4's 24 losses against 6% in 2026-Q1: a big swing on a small quarter, not tested.
+Lost deals to revisit come from the deals above (accounts repeat, so many lost deals already have a newer opportunity).
+Champion moves (job_changes.csv, built after everything else with its own random generator, so the files above are
+unchanged): three verified moves that are due (one exactly 30 days old), and decoys that are not: an unverified move,
+one with no verified value, a move to a competitor, one 225 days old, one 10 days old, a user (not a buyer contact), a
+move to an existing customer, a move to an account with an open deal, and a move from an account with no buying history.
 
 Standard library only. Deterministic: same seed, same files.
 
@@ -358,6 +364,33 @@ def build(seed):
     return opps, hist, rows, cards
 
 
+def build_job_changes(opps, seed):
+    """Former champions and buyers who moved. Its own random generator, run after build(), so the other files are
+    byte-for-byte what they were before this file existed."""
+    rng = random.Random(seed + 101)
+    as_of = "2026-12-15"
+    won = sorted({o["account"] for o in opps if o["status"] == "Won" and o["close_date"][:10] <= as_of})
+    open_ = sorted({o["account"] for o in opps if o["status"] == "Open" or o["close_date"][:10] > as_of})
+    customers = [a for a in won if a not in open_]
+    frm = rng.sample(customers, 11)
+    plan = [  # person, role, verified, from, to, moved
+        ("Dana Whitcombe", "Champion", "yes", frm[0], "Westmere Analytics", "2026-10-01"),
+        ("Rafael Ostend", "Economic buyer", "yes", frm[1], "Tavira Clinics", "2026-09-10"),
+        ("Mirela Kos", "Champion", "yes", frm[2], "Corrib Textiles", "2026-11-15"),       # exactly 30 days: due
+        ("Jonah Pell", "Champion", "no", frm[3], "Brisa Dental", "2026-10-20"),            # not verified
+        ("Ayla Marchetti", "Economic buyer", "", frm[4], "Fenwick Robotics", "2026-10-02"),  # verified left blank
+        ("Tobias Lunde", "Champion", "yes", frm[5], "Mornix", "2026-10-05"),               # a competitor
+        ("Greta Holm", "Champion", "yes", frm[6], "Ostrava Metals", "2026-05-04"),         # 225 days: too old
+        ("Kofi Mensah", "Champion", "yes", frm[7], "Lisle Ceramics", "2026-12-05"),        # 10 days: not yet
+        ("Elin Sandvik", "User", "yes", frm[8], "Kerry Fabrics", "2026-10-01"),            # not a buyer contact
+        ("Paolo Ricci", "Champion", "yes", frm[9], rng.choice([a for a in customers if a not in frm]), "2026-10-12"),
+        ("Hanna Berg", "Economic buyer", "yes", frm[10], rng.choice(open_), "2026-10-15"),  # an open deal there
+        ("Leo Varga", "Champion", "yes", "Vellum Optics", "Halsey Print", "2026-10-01"),   # no buying history
+    ]
+    return [{"person": p, "role": r, "verified": v, "from_account": f, "to_account": t, "moved_date": d,
+             "opportunity_id": ""} for p, r, v, f, t, d in plan]
+
+
 def write(path, rows, cols):
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
@@ -379,6 +412,8 @@ def main(argv=None):
     write(os.path.join(a.out, "interviews.csv"), rows,
           ["opportunity_id", "source", "interview_date", "buyer_reason", "buyer_competitor", "excerpt"])
     write(os.path.join(a.out, "battlecards.csv"), cards, ["competitor", "last_updated", "owner", "next_review"])
+    write(os.path.join(a.out, "job_changes.csv"), build_job_changes(opps, a.seed),
+          ["person", "role", "verified", "from_account", "to_account", "moved_date", "opportunity_id"])
     with open(os.path.join(a.out, "config.json"), "w", encoding="utf-8") as fh:
         json.dump({"stage_order": STAGES}, fh, indent=2)
         fh.write("\n")

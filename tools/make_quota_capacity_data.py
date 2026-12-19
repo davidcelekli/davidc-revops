@@ -38,6 +38,21 @@ Near-miss decoys that must NOT be flagged:
   - one deal split between two AEs: 8% double credit allowed, the measured share stays under 10%;
   - a second rep whose quota share is within 15% of their potential share.
 
+A second, in-year scenario goes to sample-data/in-year/ (its own random stream, written after the files above, so they
+don't change). An international team of AEs (DE, NL, FR, GB, US-CA, US-NY and one JP seller the plan-change table
+doesn't cover) is six months into a FY2027 plan of record, run as of 2027-06-30:
+  - bookings run at 85% of the plan's phasing at the end of February, recover to 93% in March (a one-month dip: a
+    decoy), then sit at 84% and 80% at the ends of May and June (two month-ends running: the pace trigger fires);
+  - two planned Enterprise seats: the one approved 2026-12-01 is filled by a 2027-03-15 start (decoy), the one approved
+    2027-01-01 is still empty three months after its expected start;
+  - four quota-role sellers leave in the first half against about one the plan's attrition rate allows; one
+    Mid-market backfill starts unplanned;
+  - capacity rebuilt from the roster as it stands projects well under 90% of the target;
+  - the comp plan's change block: the structure changed; Germany has a works council and no agreement date (flag);
+    the Netherlands recorded consent and a change clause (decoy); France's formula is contractual and 70% agreed (flag);
+    targets went out on 2027-02-15, after the plan took effect; 80% signed in California (flag), 100% in New York
+    (decoy); pay criteria not published (EU review); one EUR booking in 2027 is left out and named.
+
 Standard library only. Deterministic: same seed, same files.
 
     python3 tools/make_quota_capacity_data.py [--out skills/revops-quota-capacity/sample-data] [--seed 7]
@@ -285,7 +300,156 @@ def main(argv=None):
     with open(os.path.join(a.out, "comp_plan.json"), "w", encoding="utf-8") as fh:
         json.dump(comp, fh, indent=2)
         fh.write("\n")
-    print(json.dumps({"ok": True, "out": os.path.relpath(a.out, ROOT), "reps": len(roster), "bookings": len(bookings)}))
+    iy = in_year(os.path.join(a.out, "in-year"), a.seed + 2020)
+    print(json.dumps({"ok": True, "out": os.path.relpath(a.out, ROOT), "reps": len(roster), "bookings": len(bookings),
+                      "in_year": iy}))
+
+
+# ---------------------------------------------------------------- the in-year scenario
+
+IY_DATA_START = dt.date(2025, 1, 1)
+IY_SEASON = [0.88, 0.96, 0.96, 1.20]       # Q1..Q4: the same shape as the plan's 22/24/24/30 split
+IY_SPLIT = [22, 24, 24, 30]
+IY_PROD = {"Mid-market": 720000, "Enterprise": 1000000}
+IY_DEAL = {"Mid-market": 60000, "Enterprise": 150000}
+IY_QUOTA = {"Mid-market": (700000, 160000), "Enterprise": (950000, 210000)}
+IY_TARGET = 11500000
+IY_PACE = [0.95, 0.85, 0.93, 0.88, 0.84, 0.80]   # cumulative bookings / planned-to-date at each 2027 month-end
+# rep, segment, country, state, start, end, leave type
+IY_REPS = [
+    ("Anke Vogel", "Mid-market", "DE", "", "2022-02-01", "", ""),
+    ("Jonas Albrecht", "Mid-market", "DE", "", "2022-09-05", "", ""),
+    ("Lena Hartmann", "Mid-market", "DE", "", "2023-03-06", "2027-02-26", "Resigned"),
+    ("Sanne de Vries", "Mid-market", "NL", "", "2022-05-02", "", ""),
+    ("Pieter Bakker", "Mid-market", "NL", "", "2023-01-09", "", ""),
+    ("Camille Laurent", "Mid-market", "FR", "", "2022-04-04", "2027-03-31", "Resigned"),
+    ("Hugo Mercier", "Mid-market", "FR", "", "2023-06-05", "", ""),
+    ("Olivia Bennett", "Mid-market", "GB", "", "2022-07-04", "", ""),
+    ("Harry Clarke", "Mid-market", "GB", "", "2023-10-02", "2027-05-14", "Involuntary"),
+    ("Maya Torres", "Mid-market", "US", "CA", "2022-03-07", "", ""),
+    ("Ethan Brooks", "Mid-market", "US", "CA", "2023-02-06", "", ""),
+    ("Grace Kim", "Mid-market", "US", "NY", "2022-08-01", "", ""),
+    ("Owen Walsh", "Mid-market", "US", "NY", "2023-05-01", "2027-06-11", "Resigned"),
+    ("Kenji Mori", "Mid-market", "JP", "", "2023-09-04", "", ""),
+    ("Felix Brandt", "Enterprise", "DE", "", "2022-11-07", "", ""),
+    ("Noor Jansen", "Enterprise", "NL", "", "2023-04-03", "", ""),
+    ("Tom Fischer", "Mid-market", "DE", "", "2023-01-09", "2026-06-30", "Resigned"),
+    ("Ruth Evans", "Mid-market", "GB", "", "2023-07-03", "2026-10-15", "Involuntary"),
+    ("Marta Weber", "Enterprise", "DE", "", "2027-03-15", "", ""),     # fills the seat approved 2026-12-01
+    ("Lucas Moreau", "Mid-market", "FR", "", "2027-05-03", "", ""),    # unplanned backfill for Camille Laurent
+]
+
+
+def iy_ramp(start, when):
+    """Linear ramp over six months, as the skill's default reads it."""
+    return max(0.0, min(1.0, (when - start).days / 30.44 / 6.2))
+
+
+def in_year(out, seed):
+    rng = random.Random(seed)
+    os.makedirs(out, exist_ok=True)
+    roster, bookings = [], []
+    for name, seg, country, state, start, end, leave in IY_REPS:
+        quota, ote = IY_QUOTA[seg]
+        roster.append({"rep": name, "role": "AE", "segment": seg, "country": country, "state": state,
+                       "start_date": start, "end_date": end, "leave_type": leave, "quota": quota,
+                       "prior_quota": quota if d(start) < PLAN_START else "", "ote": ote, "currency": "USD"})
+    # history: 2025 and 2026, steady state with a mild Q4 and a six-month ramp
+    for name, seg, _, _, start, end, _ in IY_REPS:
+        s0, e0 = d(start), d(end)
+        month, carry = dt.date(max(s0, IY_DATA_START).year, max(s0, IY_DATA_START).month, 1), 0.0
+        while month < PLAN_START:
+            last = dt.date(month.year, month.month, calendar.monthrange(month.year, month.month)[1])
+            lo, hi = max(month, s0), min(last, e0) if e0 else last
+            if lo <= hi:
+                carry += IY_PROD[seg] / 12 * iy_ramp(s0, lo + dt.timedelta(days=14)) * \
+                    IY_SEASON[(month.month - 1) // 3] * ((hi - lo).days + 1) / last.day * rng.uniform(0.85, 1.15)
+                while carry >= IY_DEAL[seg] * 0.6:
+                    amt = round(min(carry, IY_DEAL[seg] * rng.uniform(0.7, 1.3)) / 100) * 100
+                    carry -= amt
+                    bookings.append({"rep": name, "close_date": dt.date(month.year, month.month,
+                                                                        rng.randint(lo.day, hi.day)).isoformat(),
+                                     "amount": amt, "type": "New Business" if rng.random() < 0.85 else "Expansion"})
+            month = add_months(month, 1)
+    # 2027: each month's total is set so cumulative bookings sit at IY_PACE of the plan's own phasing
+    done = 0
+    for m, pace in enumerate(IY_PACE):
+        planned = IY_TARGET * sum(IY_SPLIT[i // 3] / 100 / 3 for i in range(m + 1))
+        total = round(pace * planned / 100) * 100 - done
+        month = add_months(PLAN_START, m)
+        last = dt.date(month.year, month.month, calendar.monthrange(month.year, month.month)[1])
+        mid = month + dt.timedelta(days=14)
+        seats = []
+        for name, seg, _, _, start, end, _ in IY_REPS:
+            s0, e0 = d(start), d(end)
+            lo, hi = max(month, s0), min(last, e0) if e0 else last
+            w = IY_PROD[seg] * iy_ramp(s0, mid) * ((hi - lo).days + 1) / last.day if lo <= hi else 0
+            if w > 0:
+                seats.append((name, lo, hi, w))
+        wsum = sum(x[3] for x in seats)
+        left = total
+        for i, (name, lo, hi, w) in enumerate(seats):
+            amt = left if i == len(seats) - 1 else round(total * w / wsum / 100) * 100
+            left -= amt
+            first = round(amt * rng.uniform(0.4, 0.6) / 100) * 100
+            for part, typ in ((first, "New Business"), (amt - first, "Expansion" if rng.random() < 0.3 else "New Business")):
+                if part:
+                    bookings.append({"rep": name, "close_date": dt.date(month.year, month.month,
+                                                                        rng.randint(lo.day, hi.day)).isoformat(),
+                                     "amount": part, "type": typ})
+        done += total
+    bookings.sort(key=lambda b: (b["close_date"], b["rep"], b["amount"]))
+    for i, b in enumerate(bookings):
+        b.update({"deal_id": f"Y-{20000 + i}", "currency": "USD", "account": ACCOUNTS[i % len(ACCOUNTS)]})
+    bookings.append({"deal_id": "Y-90001", "rep": "Anke Vogel", "close_date": "2027-04-20", "amount": "EUR 52000",
+                     "currency": "EUR", "type": "New Business", "account": "Vandermolen Logistics"})
+    bookings.sort(key=lambda b: (b["close_date"], b["deal_id"]))
+    cols = ["rep", "role", "segment", "country", "state", "start_date", "end_date", "leave_type", "quota", "prior_quota",
+            "ote", "currency"]
+    with open(os.path.join(out, "roster.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        w.writerows(roster)
+    with open(os.path.join(out, "bookings.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["deal_id", "rep", "account", "close_date", "amount", "currency", "type"])
+        w.writeheader()
+        w.writerows(bookings)
+    config = {
+        "plan_start": PLAN_START.isoformat(), "target": IY_TARGET, "currency": "USD",
+        "plan_version": "FY2027 plan of record v1, approved 2026-12-01",
+        "planned_hires": [{"role": "AE", "segment": "Enterprise", "approved": "2026-12-01", "count": 1},
+                          {"role": "AE", "segment": "Enterprise", "approved": "2027-01-01", "count": 1}],
+        "quota_quarter_split": IY_SPLIT, "win_rate": 0.25,
+    }
+    with open(os.path.join(out, "config.json"), "w", encoding="utf-8") as fh:
+        json.dump(config, fh, indent=2)
+        fh.write("\n")
+    comp = {
+        "plan_name": "FY2027 sales plan (invented)", "effective_date": "2027-01-01", "currency": "USD",
+        "commission_budget": 1200000, "double_credit_pct": 0,
+        "roles": {
+            "AE": {"quota_measure": "new ARR", "base_rate_pct": 10, "pay_mix": [55, 45],
+                   "credit": {"new": 1, "expansion": 1, "renewal": 0, "auto_renewal": 0, "step_up": 0},
+                   "renewal_basis": "increase",
+                   "accelerators": [{"above_pct": 100, "multiplier": 1.25}, {"above_pct": 125, "multiplier": 1.5}],
+                   "single_deal_cap": 400000, "clawback_days": 90, "when_earned": "at signature",
+                   "ramp_relief": "50% quota for 6 months"},
+        },
+        "spiffs": [],
+        "change": {
+            "prior_plan": "FY2026 sales plan (invented)", "structure_changed": True,
+            "announced": "2026-11-16", "targets_communicated": "2027-02-15",
+            "entities": [{"country": "DE", "works_council": "yes", "agreed": None},
+                         {"country": "NL", "works_council": "yes", "consent": "2026-12-10", "change_clause": True},
+                         {"country": "FR", "contractual_formula": True, "agreement_share": 0.7}],
+            "signed_share": {"US-CA": 0.8, "US-NY": 1.0},
+            "criteria_published": False,
+        },
+    }
+    with open(os.path.join(out, "comp_plan.json"), "w", encoding="utf-8") as fh:
+        json.dump(comp, fh, indent=2)
+        fh.write("\n")
+    return {"reps": len(roster), "bookings": len(bookings)}
 
 
 if __name__ == "__main__":

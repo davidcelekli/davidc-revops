@@ -15,9 +15,11 @@ Win rate definition (the same as the pipeline health forecast review): won / (wo
 - **medium** `WL-LRQ-1` 23% of losses in the window have a blank or catch-all reason (19 blank, 35 catch-all such as "Other"). *Metric:* loss reason quality: reason recorded. *Threshold:* 20% [pack default]. *Source:* RevOps wiki: unreliable loss reasons (signal: most losses coded to a few broad reasons or "other"; Clozd, vendor).
 - **medium** `WL-LRQ-5` 43 of 143 losses above $25,000 have no written detail. *Metric:* loss reason quality: required detail. *Threshold:* 20% [pack default]; the line $25,000 [company: GitLab, USD 25,000]. *Source:* RevOps wiki: gitlab handbook GTM stages.
 - **medium** `WL-LRQ-6` 12 of 47 losses give a reason that can't apply at the stage they were lost at (e.g. price lost in Discovery, before any proposal). *Metric:* reason fits the stage lost at. *Threshold:* 10% [pack default]; earliest stage for each reason: Price from Proposal, Terms and procurement from Negotiation [pack default]. *Source:* pack default reasoning on RevOps wiki: unreliable loss reasons (reps pick "price" to close the record).
+- **medium** `WL-REV-1` 41 lost deals are due a revisit and their account has no newer opportunity ($2,041,000); 32 were lost at Proposal or later. revival.csv ranks them. It is a candidate list for a person to work, never sent automatically. *Metric:* Lost-deal return rate. *Threshold:* 5+ due lost deals with no new opportunity [pack default]. *Source:* RevOps wiki: lost deal return rate and RevOps wiki: lost deal revisit rules (GitLab: a follow-up time set at closed lost, and a new opportunity when a lost buyer returns, company); RevOps wiki: lost deals never reopened; waits and thresholds [pack default].
 - **medium** `WL-TRD-1` Price moved from 11% of losses in 2026-Q2 to 32% in 2026-Q3 (8 of 70 to 24 of 74, p=0.002). Check what changed before acting on it: a new picklist, a price change, a competitor, or reps' habits. *Metric:* loss reason share by quarter. *Threshold:* 10% change and p < 0.05, each quarter with 30+ losses [pack default]. *Source:* RevOps wiki: pipeline management (review results each quarter); two-proportion z-test [research].
 - **review** `WL-BC-3` 3 battlecard(s) need an update, an owner or a review: Brightlark (no owner), Corvane (updated 407 days ago, over the 180-day limit; review was due 2026-05-01), Quillon (updated 562 days ago, over the 180-day limit). *Metric:* battlecard owner and review date. *Threshold:* 180 days [pack default]. *Source:* RevOps wiki: stale playbooks and battlecards (fix: an owner and a review date for every page).
 - **review** `WL-CMP-2` 6 losses give a competitor as the reason but name no competitor. *Metric:* competitor named on competitive losses. *Threshold:* none [company: GitLab requires the competitor when lost to one]. *Source:* RevOps wiki: gitlab handbook GTM stages; RevOps wiki: unreliable loss reasons.
+- **review** `WL-REV-3` 3 verified champion or economic-buyer moves are due: each went from an account that bought or got to a proposal to one with no open deal and no contract. job_changes.csv lists them for a person to check and work; nobody is contacted automatically. *Metric:* former champions who moved. *Threshold:* 1+ [pack default]; 30 to 120 days since the move [pack default]. *Source:* RevOps wiki: lost deal return rate and RevOps wiki: lost deal revisit rules (GitLab: a follow-up time set at closed lost, and a new opportunity when a lost buyer returns, company); RevOps wiki: lost deals never reopened; waits and thresholds [pack default].
 - **review** `WL-WIN-1` 29 of 118 won deals in the window have no win reason, so battlecards and messaging can't be built from what actually wins. *Metric:* win reason recorded. *Threshold:* 20% [pack default]. *Source:* RevOps wiki: pipeline management (closed won needs a win reason; GitLab, company); RevOps wiki: enablement playbooks (battlecards from won-deal evidence, operator).
 
 ## Win rate
@@ -120,6 +122,59 @@ Win reason blank on 29 of 118 won deals.
 - Call excerpts (the seller's side, not buyer confirmation): 5 of 7 agree with the CRM reason.
 - Competitive losses that were no decision to the buyer: OPP-0092, OPP-0095, OPP-0157, OPP-0168, OPP-0187. Competitor named by buyer and CRM agree: 3 of 7. Interviews on losses with a blank CRM reason: 2.
 - The CRM reason is never overwritten: interviews_compare.csv keeps both, so the truth rate can be tracked.
+
+## Lost deals to revisit
+
+41 of 318 lost deals closed since 2024-12-15 are due a revisit and have no newer opportunity on the account; 170 already have a newer opportunity on the account. Their value: $2,041,000. 32 were lost at Proposal or later.
+
+- Return rate: 115 of 238 lost deals closed in the window (2025-10-01 to 2026-09-30) came back as a new opportunity on the same account (48%, 95% interval 42%-55%), a median 2.0 months after the loss. Recent losses have had less time to come back.
+- Return opportunities that closed: 88 of 99. Won 23 of 88 (26%, 95% interval 18%-36%) against the overall broad win rate of 33%. What happened, not proof that a revisit causes a return.
+
+Top due deals (latest stage first, then amount within one currency, then the most recent loss):
+
+| Rank | Deal | Account | Stage lost at | Amount | Reason | Lost on | Revisit from | Note |
+|---|---|---|---|---|---|---|---|---|
+| 1 | OPP-0007 | Maple Labs | Negotiation | $60,000 | No decision | 2025-02-08 | 2025-08-08 |  |
+| 2 | OPP-0131 | Ember Foods | Negotiation | $57,000 | No decision | 2026-02-12 | 2026-08-12 |  |
+| 3 | OPP-0313 | Cobalt Supply | Negotiation | $52,000 | Terms and procurement | 2026-04-19 | 2026-10-19 |  |
+| 4 | OPP-0126 | Lumen Freight | Negotiation | $50,000 | No decision | 2025-12-05 | 2026-06-05 |  |
+| 5 | OPP-0206 | Onyx Studio | Negotiation | $37,000 | Timing | 2026-01-09 | 2026-04-09 |  |
+| 6 | OPP-0371 | Alder Health | Negotiation | $35,000 | Timing | 2026-08-31 | 2026-11-30 |  |
+| 7 | OPP-0189 | Maple Health | Negotiation | $20,000 | No decision | 2026-01-07 | 2026-07-07 |  |
+| 8 | OPP-0079 | Nimbus Health | Negotiation | $20,000 | Price | 2025-09-07 | 2026-03-07 |  |
+| 9 | OPP-0282 | Ember Partners | Negotiation | $18,000 | Terms and procurement | 2026-04-09 | 2026-10-09 |  |
+| 10 | OPP-0245 | Rowan Health | Negotiation | $13,000 | No decision | 2026-05-23 | 2026-11-23 |  |
+
+31 more in revival.csv.
+
+By status: due 41, not yet 62, confirm the gap is closed 12, needs a cause 33, back 170.
+Owners who have left: not assessed, no reps file (person, end_date).
+
+| Loss reason | Revisit | Source |
+|---|---|---|
+| Timing | 3 months after the loss | [pack default] |
+| Champion or buyer access | 3 months after the loss | [pack default] |
+| Budget | 6 months after the loss | [pack default] |
+| No decision | 6 months after the loss | [pack default] |
+| Went dark | 6 months after the loss | [pack default] |
+| Price | 6 months after the loss | [pack default] |
+| Terms and procurement | 6 months after the loss | [pack default] |
+| Competitor | 11 months after the loss | [pack default] |
+| Trust | 12 months after the loss | [pack default] |
+| Product fit | once someone confirms the missing capability shipped | [pack default] |
+| No need | never | [pack default] |
+| blank, catch-all or not recognised | needs a cause first | [pack default] |
+
+A revisit date in the export overrides the wait; a do-not-contact flag excludes the deal. Losses older than 24 months are out of scope. A deal is back when its account has an opportunity created after the loss closed.
+
+This is a candidate list for a person to work, never sent automatically: nothing is drafted, nobody is contacted and no record is changed.
+
+### Champion moves
+
+12 moves read: due 3, not yet 1, too old 1, existing customer: tell the account owner 1, already open 1, excluded: competitor 1, no buying history 1, verify the move first 2, not a buyer contact 1. Due: a verified champion or economic buyer who moved 30 to 120 days ago from an account that bought or lost at a proposal or later, to one that is not a competitor, has no open deal and is not a customer. A name match alone is not proof of a move: unverified moves wait.
+- Mirela Kos (Champion): Rowan Logistics to Corrib Textiles, moved 2026-11-15.
+- Rafael Ostend (Economic buyer): Sable Systems to Tavira Clinics, moved 2026-09-10.
+- Dana Whitcombe (Champion): Onyx Freight to Westmere Analytics, moved 2026-10-01.
 
 ## Lenses
 

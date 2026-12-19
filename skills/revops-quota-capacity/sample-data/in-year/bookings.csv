@@ -1,0 +1,621 @@
+deal_id,rep,account,close_date,amount,currency,type
+Y-20000,Anke Vogel,Northwind Tools,2025-01-01,46600,USD,New Business
+Y-20001,Ethan Brooks,Bluefin Labs,2025-01-04,60200,USD,New Business
+Y-20002,Sanne de Vries,Harbor & Pine,2025-01-04,45500,USD,New Business
+Y-20003,Kenji Mori,Quarry Lane,2025-01-06,53000,USD,New Business
+Y-20004,Pieter Bakker,Saltmarsh Analytics,2025-01-11,50800,USD,Expansion
+Y-20005,Olivia Bennett,Orchard Row,2025-01-12,47000,USD,New Business
+Y-20006,Camille Laurent,Kiteline,2025-01-14,52000,USD,New Business
+Y-20007,Owen Walsh,Brightwater Co,2025-01-20,42100,USD,New Business
+Y-20008,Ruth Evans,Fernhill Systems,2025-01-20,45400,USD,New Business
+Y-20009,Lena Hartmann,Larchmont Data,2025-01-21,55900,USD,New Business
+Y-20010,Hugo Mercier,Copperleaf,2025-01-24,52000,USD,New Business
+Y-20011,Jonas Albrecht,Tidewell,2025-01-27,59600,USD,New Business
+Y-20012,Maya Torres,Ashgrove,2025-01-27,51100,USD,New Business
+Y-20013,Grace Kim,Mistral Works,2025-01-30,51000,USD,New Business
+Y-20014,Harry Clarke,Redfern Group,2025-01-30,47900,USD,New Business
+Y-20015,Tom Fischer,Stonebridge,2025-01-31,46300,USD,New Business
+Y-20016,Grace Kim,Juniper Vale,2025-02-01,58700,USD,New Business
+Y-20017,Camille Laurent,Wrenfield,2025-02-02,47900,USD,New Business
+Y-20018,Owen Walsh,Oakhurst,2025-02-06,64600,USD,New Business
+Y-20019,Ruth Evans,Bellcourt,2025-02-06,42500,USD,Expansion
+Y-20020,Lena Hartmann,Northwind Tools,2025-02-09,51500,USD,New Business
+Y-20021,Ethan Brooks,Bluefin Labs,2025-02-13,52900,USD,Expansion
+Y-20022,Jonas Albrecht,Harbor & Pine,2025-02-15,58700,USD,New Business
+Y-20023,Tom Fischer,Quarry Lane,2025-02-15,53700,USD,New Business
+Y-20024,Noor Jansen,Saltmarsh Analytics,2025-02-16,138800,USD,Expansion
+Y-20025,Sanne de Vries,Orchard Row,2025-02-16,59200,USD,New Business
+Y-20026,Hugo Mercier,Kiteline,2025-02-17,47400,USD,New Business
+Y-20027,Maya Torres,Brightwater Co,2025-02-17,55000,USD,Expansion
+Y-20028,Olivia Bennett,Fernhill Systems,2025-02-20,49000,USD,Expansion
+Y-20029,Harry Clarke,Larchmont Data,2025-02-21,48000,USD,Expansion
+Y-20030,Kenji Mori,Copperleaf,2025-02-23,52300,USD,New Business
+Y-20031,Felix Brandt,Tidewell,2025-02-24,149800,USD,New Business
+Y-20032,Pieter Bakker,Ashgrove,2025-02-24,47700,USD,New Business
+Y-20033,Anke Vogel,Mistral Works,2025-02-26,57400,USD,New Business
+Y-20034,Hugo Mercier,Redfern Group,2025-03-03,59500,USD,New Business
+Y-20035,Sanne de Vries,Stonebridge,2025-03-04,46800,USD,New Business
+Y-20036,Jonas Albrecht,Juniper Vale,2025-03-06,52500,USD,New Business
+Y-20037,Grace Kim,Wrenfield,2025-03-08,52400,USD,New Business
+Y-20038,Anke Vogel,Oakhurst,2025-03-09,47800,USD,New Business
+Y-20039,Lena Hartmann,Bellcourt,2025-03-09,49800,USD,New Business
+Y-20040,Owen Walsh,Northwind Tools,2025-03-09,57300,USD,New Business
+Y-20041,Ruth Evans,Bluefin Labs,2025-03-11,42400,USD,New Business
+Y-20042,Kenji Mori,Harbor & Pine,2025-03-17,44900,USD,New Business
+Y-20043,Pieter Bakker,Quarry Lane,2025-03-17,64100,USD,New Business
+Y-20044,Maya Torres,Saltmarsh Analytics,2025-03-18,46700,USD,New Business
+Y-20045,Olivia Bennett,Orchard Row,2025-03-21,51400,USD,New Business
+Y-20046,Tom Fischer,Kiteline,2025-03-22,42900,USD,New Business
+Y-20047,Ethan Brooks,Brightwater Co,2025-03-25,55800,USD,New Business
+Y-20048,Camille Laurent,Fernhill Systems,2025-03-29,48400,USD,New Business
+Y-20049,Harry Clarke,Larchmont Data,2025-03-29,50800,USD,New Business
+Y-20050,Ethan Brooks,Copperleaf,2025-04-01,45300,USD,New Business
+Y-20051,Ruth Evans,Tidewell,2025-04-02,43000,USD,New Business
+Y-20052,Owen Walsh,Ashgrove,2025-04-04,53200,USD,New Business
+Y-20053,Lena Hartmann,Mistral Works,2025-04-06,52600,USD,New Business
+Y-20054,Olivia Bennett,Redfern Group,2025-04-06,58100,USD,New Business
+Y-20055,Grace Kim,Stonebridge,2025-04-07,59100,USD,Expansion
+Y-20056,Anke Vogel,Juniper Vale,2025-04-11,59500,USD,New Business
+Y-20057,Jonas Albrecht,Wrenfield,2025-04-12,49400,USD,Expansion
+Y-20058,Hugo Mercier,Oakhurst,2025-04-13,46200,USD,New Business
+Y-20059,Noor Jansen,Bellcourt,2025-04-14,139800,USD,New Business
+Y-20060,Kenji Mori,Northwind Tools,2025-04-16,57300,USD,New Business
+Y-20061,Camille Laurent,Bluefin Labs,2025-04-17,61800,USD,New Business
+Y-20062,Felix Brandt,Harbor & Pine,2025-04-17,158100,USD,New Business
+Y-20063,Harry Clarke,Quarry Lane,2025-04-17,57100,USD,New Business
+Y-20064,Pieter Bakker,Saltmarsh Analytics,2025-04-21,54200,USD,Expansion
+Y-20065,Sanne de Vries,Orchard Row,2025-04-23,49400,USD,New Business
+Y-20066,Maya Torres,Kiteline,2025-04-25,53000,USD,New Business
+Y-20067,Tom Fischer,Brightwater Co,2025-04-30,67000,USD,New Business
+Y-20068,Lena Hartmann,Fernhill Systems,2025-05-01,66400,USD,New Business
+Y-20069,Pieter Bakker,Larchmont Data,2025-05-06,56200,USD,New Business
+Y-20070,Kenji Mori,Copperleaf,2025-05-09,46000,USD,New Business
+Y-20071,Camille Laurent,Tidewell,2025-05-10,46500,USD,New Business
+Y-20072,Harry Clarke,Ashgrove,2025-05-11,56900,USD,New Business
+Y-20073,Olivia Bennett,Mistral Works,2025-05-11,61700,USD,Expansion
+Y-20074,Tom Fischer,Redfern Group,2025-05-15,62200,USD,New Business
+Y-20075,Ethan Brooks,Stonebridge,2025-05-18,54800,USD,Expansion
+Y-20076,Ruth Evans,Juniper Vale,2025-05-19,53900,USD,Expansion
+Y-20077,Owen Walsh,Wrenfield,2025-05-20,65400,USD,New Business
+Y-20078,Jonas Albrecht,Oakhurst,2025-05-22,56000,USD,New Business
+Y-20079,Sanne de Vries,Bellcourt,2025-05-23,57300,USD,New Business
+Y-20080,Grace Kim,Northwind Tools,2025-05-24,73900,USD,New Business
+Y-20081,Hugo Mercier,Bluefin Labs,2025-05-28,61800,USD,New Business
+Y-20082,Anke Vogel,Harbor & Pine,2025-05-30,53300,USD,New Business
+Y-20083,Maya Torres,Quarry Lane,2025-05-30,59500,USD,New Business
+Y-20084,Jonas Albrecht,Saltmarsh Analytics,2025-06-04,65000,USD,New Business
+Y-20085,Kenji Mori,Orchard Row,2025-06-04,74500,USD,New Business
+Y-20086,Anke Vogel,Kiteline,2025-06-06,53400,USD,New Business
+Y-20087,Owen Walsh,Brightwater Co,2025-06-07,57500,USD,New Business
+Y-20088,Pieter Bakker,Fernhill Systems,2025-06-12,46900,USD,New Business
+Y-20089,Sanne de Vries,Larchmont Data,2025-06-12,63100,USD,Expansion
+Y-20090,Grace Kim,Copperleaf,2025-06-15,53400,USD,New Business
+Y-20091,Hugo Mercier,Tidewell,2025-06-19,44200,USD,New Business
+Y-20092,Felix Brandt,Ashgrove,2025-06-20,156800,USD,New Business
+Y-20093,Lena Hartmann,Mistral Works,2025-06-21,48200,USD,New Business
+Y-20094,Tom Fischer,Redfern Group,2025-06-21,59600,USD,New Business
+Y-20095,Noor Jansen,Stonebridge,2025-06-23,116600,USD,Expansion
+Y-20096,Olivia Bennett,Juniper Vale,2025-06-23,52500,USD,New Business
+Y-20097,Ruth Evans,Wrenfield,2025-06-23,57300,USD,New Business
+Y-20098,Camille Laurent,Oakhurst,2025-06-24,44000,USD,New Business
+Y-20099,Maya Torres,Bellcourt,2025-06-24,50000,USD,Expansion
+Y-20100,Harry Clarke,Northwind Tools,2025-06-25,57800,USD,New Business
+Y-20101,Ethan Brooks,Bluefin Labs,2025-06-30,52600,USD,New Business
+Y-20102,Jonas Albrecht,Harbor & Pine,2025-07-02,42500,USD,New Business
+Y-20103,Maya Torres,Quarry Lane,2025-07-02,57200,USD,New Business
+Y-20104,Noor Jansen,Saltmarsh Analytics,2025-07-02,121400,USD,New Business
+Y-20105,Owen Walsh,Orchard Row,2025-07-02,59800,USD,Expansion
+Y-20106,Hugo Mercier,Kiteline,2025-07-04,48300,USD,New Business
+Y-20107,Lena Hartmann,Brightwater Co,2025-07-04,72000,USD,New Business
+Y-20108,Pieter Bakker,Fernhill Systems,2025-07-04,56500,USD,New Business
+Y-20109,Tom Fischer,Larchmont Data,2025-07-05,58000,USD,New Business
+Y-20110,Anke Vogel,Copperleaf,2025-07-08,54500,USD,New Business
+Y-20111,Ruth Evans,Tidewell,2025-07-09,36300,USD,New Business
+Y-20112,Ethan Brooks,Ashgrove,2025-07-11,60300,USD,New Business
+Y-20113,Hugo Mercier,Mistral Works,2025-07-11,43000,USD,New Business
+Y-20114,Olivia Bennett,Redfern Group,2025-07-12,49600,USD,New Business
+Y-20115,Grace Kim,Stonebridge,2025-07-15,49800,USD,Expansion
+Y-20116,Camille Laurent,Juniper Vale,2025-07-17,59000,USD,New Business
+Y-20117,Sanne de Vries,Wrenfield,2025-07-17,64300,USD,New Business
+Y-20118,Ruth Evans,Oakhurst,2025-07-19,50500,USD,New Business
+Y-20119,Harry Clarke,Bellcourt,2025-07-26,55400,USD,New Business
+Y-20120,Kenji Mori,Northwind Tools,2025-07-29,73600,USD,New Business
+Y-20121,Grace Kim,Bluefin Labs,2025-08-05,58200,USD,New Business
+Y-20122,Lena Hartmann,Harbor & Pine,2025-08-06,51100,USD,New Business
+Y-20123,Maya Torres,Quarry Lane,2025-08-07,66500,USD,New Business
+Y-20124,Olivia Bennett,Saltmarsh Analytics,2025-08-08,53400,USD,New Business
+Y-20125,Pieter Bakker,Orchard Row,2025-08-08,61200,USD,New Business
+Y-20126,Owen Walsh,Kiteline,2025-08-14,58200,USD,New Business
+Y-20127,Anke Vogel,Brightwater Co,2025-08-15,55800,USD,New Business
+Y-20128,Ethan Brooks,Fernhill Systems,2025-08-16,61300,USD,New Business
+Y-20129,Tom Fischer,Larchmont Data,2025-08-17,57100,USD,New Business
+Y-20130,Jonas Albrecht,Copperleaf,2025-08-19,56500,USD,New Business
+Y-20131,Camille Laurent,Tidewell,2025-08-21,60800,USD,New Business
+Y-20132,Felix Brandt,Ashgrove,2025-08-22,142100,USD,New Business
+Y-20133,Kenji Mori,Mistral Works,2025-08-23,57300,USD,New Business
+Y-20134,Hugo Mercier,Redfern Group,2025-08-25,57600,USD,New Business
+Y-20135,Harry Clarke,Stonebridge,2025-08-29,48300,USD,New Business
+Y-20136,Sanne de Vries,Juniper Vale,2025-08-29,52000,USD,New Business
+Y-20137,Ruth Evans,Wrenfield,2025-08-31,48800,USD,New Business
+Y-20138,Harry Clarke,Oakhurst,2025-09-01,55500,USD,New Business
+Y-20139,Maya Torres,Bellcourt,2025-09-01,60100,USD,New Business
+Y-20140,Pieter Bakker,Northwind Tools,2025-09-02,51000,USD,Expansion
+Y-20141,Ethan Brooks,Bluefin Labs,2025-09-04,55600,USD,Expansion
+Y-20142,Tom Fischer,Harbor & Pine,2025-09-08,50800,USD,New Business
+Y-20143,Olivia Bennett,Quarry Lane,2025-09-09,47700,USD,New Business
+Y-20144,Lena Hartmann,Saltmarsh Analytics,2025-09-11,63500,USD,New Business
+Y-20145,Hugo Mercier,Orchard Row,2025-09-12,58600,USD,New Business
+Y-20146,Jonas Albrecht,Kiteline,2025-09-13,51800,USD,New Business
+Y-20147,Sanne de Vries,Brightwater Co,2025-09-15,65200,USD,New Business
+Y-20148,Grace Kim,Fernhill Systems,2025-09-20,55400,USD,New Business
+Y-20149,Camille Laurent,Larchmont Data,2025-09-26,59400,USD,New Business
+Y-20150,Anke Vogel,Copperleaf,2025-09-27,53300,USD,New Business
+Y-20151,Kenji Mori,Tidewell,2025-09-27,61900,USD,New Business
+Y-20152,Noor Jansen,Ashgrove,2025-09-28,138600,USD,New Business
+Y-20153,Ruth Evans,Mistral Works,2025-09-28,44900,USD,Expansion
+Y-20154,Owen Walsh,Redfern Group,2025-09-29,50000,USD,New Business
+Y-20155,Grace Kim,Stonebridge,2025-10-02,72100,USD,New Business
+Y-20156,Tom Fischer,Juniper Vale,2025-10-03,73300,USD,New Business
+Y-20157,Maya Torres,Wrenfield,2025-10-08,48900,USD,New Business
+Y-20158,Jonas Albrecht,Oakhurst,2025-10-09,76600,USD,Expansion
+Y-20159,Owen Walsh,Bellcourt,2025-10-10,46200,USD,Expansion
+Y-20160,Felix Brandt,Northwind Tools,2025-10-12,175800,USD,New Business
+Y-20161,Pieter Bakker,Bluefin Labs,2025-10-14,47000,USD,New Business
+Y-20162,Olivia Bennett,Harbor & Pine,2025-10-15,47200,USD,New Business
+Y-20163,Anke Vogel,Quarry Lane,2025-10-17,39200,USD,New Business
+Y-20164,Harry Clarke,Saltmarsh Analytics,2025-10-20,40000,USD,New Business
+Y-20165,Noor Jansen,Orchard Row,2025-10-21,112400,USD,New Business
+Y-20166,Sanne de Vries,Kiteline,2025-10-22,67800,USD,Expansion
+Y-20167,Camille Laurent,Brightwater Co,2025-10-23,64200,USD,New Business
+Y-20168,Harry Clarke,Fernhill Systems,2025-10-24,51400,USD,New Business
+Y-20169,Anke Vogel,Larchmont Data,2025-10-25,48900,USD,New Business
+Y-20170,Lena Hartmann,Copperleaf,2025-10-25,72400,USD,New Business
+Y-20171,Ruth Evans,Tidewell,2025-10-27,59800,USD,New Business
+Y-20172,Ethan Brooks,Ashgrove,2025-10-30,59000,USD,New Business
+Y-20173,Kenji Mori,Mistral Works,2025-10-30,69700,USD,New Business
+Y-20174,Olivia Bennett,Redfern Group,2025-10-30,40900,USD,New Business
+Y-20175,Hugo Mercier,Stonebridge,2025-10-31,68600,USD,New Business
+Y-20176,Harry Clarke,Juniper Vale,2025-11-05,45200,USD,New Business
+Y-20177,Camille Laurent,Wrenfield,2025-11-09,61500,USD,New Business
+Y-20178,Owen Walsh,Oakhurst,2025-11-10,47400,USD,New Business
+Y-20179,Kenji Mori,Bellcourt,2025-11-11,62100,USD,New Business
+Y-20180,Lena Hartmann,Northwind Tools,2025-11-12,44000,USD,New Business
+Y-20181,Anke Vogel,Bluefin Labs,2025-11-13,69400,USD,New Business
+Y-20182,Olivia Bennett,Harbor & Pine,2025-11-13,49500,USD,New Business
+Y-20183,Grace Kim,Quarry Lane,2025-11-14,63400,USD,New Business
+Y-20184,Lena Hartmann,Saltmarsh Analytics,2025-11-15,43100,USD,New Business
+Y-20185,Camille Laurent,Orchard Row,2025-11-17,42500,USD,New Business
+Y-20186,Jonas Albrecht,Kiteline,2025-11-17,75000,USD,New Business
+Y-20187,Pieter Bakker,Brightwater Co,2025-11-18,76400,USD,New Business
+Y-20188,Owen Walsh,Fernhill Systems,2025-11-20,46000,USD,New Business
+Y-20189,Ruth Evans,Larchmont Data,2025-11-21,46100,USD,New Business
+Y-20190,Maya Torres,Copperleaf,2025-11-24,74500,USD,New Business
+Y-20191,Sanne de Vries,Tidewell,2025-11-26,75100,USD,Expansion
+Y-20192,Noor Jansen,Ashgrove,2025-11-27,103500,USD,New Business
+Y-20193,Ruth Evans,Mistral Works,2025-11-27,43000,USD,Expansion
+Y-20194,Felix Brandt,Redfern Group,2025-11-28,122800,USD,New Business
+Y-20195,Hugo Mercier,Stonebridge,2025-11-28,48300,USD,New Business
+Y-20196,Tom Fischer,Juniper Vale,2025-11-28,76500,USD,New Business
+Y-20197,Ethan Brooks,Wrenfield,2025-11-29,75600,USD,New Business
+Y-20198,Maya Torres,Oakhurst,2025-12-01,69200,USD,New Business
+Y-20199,Tom Fischer,Bellcourt,2025-12-01,69000,USD,New Business
+Y-20200,Grace Kim,Northwind Tools,2025-12-02,63300,USD,New Business
+Y-20201,Noor Jansen,Bluefin Labs,2025-12-02,95000,USD,New Business
+Y-20202,Anke Vogel,Harbor & Pine,2025-12-03,51800,USD,New Business
+Y-20203,Hugo Mercier,Quarry Lane,2025-12-03,75700,USD,New Business
+Y-20204,Ethan Brooks,Saltmarsh Analytics,2025-12-04,46900,USD,New Business
+Y-20205,Ruth Evans,Orchard Row,2025-12-06,76500,USD,New Business
+Y-20206,Maya Torres,Kiteline,2025-12-11,36400,USD,New Business
+Y-20207,Harry Clarke,Brightwater Co,2025-12-13,49000,USD,New Business
+Y-20208,Harry Clarke,Fernhill Systems,2025-12-15,38500,USD,New Business
+Y-20209,Pieter Bakker,Larchmont Data,2025-12-16,44700,USD,New Business
+Y-20210,Anke Vogel,Copperleaf,2025-12-18,38800,USD,New Business
+Y-20211,Camille Laurent,Tidewell,2025-12-18,59200,USD,New Business
+Y-20212,Owen Walsh,Ashgrove,2025-12-18,71500,USD,New Business
+Y-20213,Kenji Mori,Mistral Works,2025-12-19,59800,USD,Expansion
+Y-20214,Jonas Albrecht,Redfern Group,2025-12-20,47300,USD,New Business
+Y-20215,Olivia Bennett,Stonebridge,2025-12-22,63600,USD,New Business
+Y-20216,Lena Hartmann,Juniper Vale,2025-12-25,48000,USD,New Business
+Y-20217,Sanne de Vries,Wrenfield,2025-12-27,77300,USD,New Business
+Y-20218,Ethan Brooks,Oakhurst,2025-12-29,49100,USD,New Business
+Y-20219,Pieter Bakker,Bellcourt,2025-12-29,56100,USD,New Business
+Y-20220,Felix Brandt,Northwind Tools,2025-12-31,105100,USD,New Business
+Y-20221,Hugo Mercier,Bluefin Labs,2026-01-02,60900,USD,New Business
+Y-20222,Ruth Evans,Harbor & Pine,2026-01-02,61000,USD,New Business
+Y-20223,Owen Walsh,Quarry Lane,2026-01-05,45700,USD,New Business
+Y-20224,Anke Vogel,Saltmarsh Analytics,2026-01-08,44500,USD,New Business
+Y-20225,Ethan Brooks,Orchard Row,2026-01-10,60000,USD,New Business
+Y-20226,Maya Torres,Kiteline,2026-01-10,45900,USD,New Business
+Y-20227,Pieter Bakker,Brightwater Co,2026-01-10,58900,USD,New Business
+Y-20228,Jonas Albrecht,Fernhill Systems,2026-01-14,54000,USD,New Business
+Y-20229,Lena Hartmann,Larchmont Data,2026-01-14,58400,USD,New Business
+Y-20230,Harry Clarke,Copperleaf,2026-01-16,43400,USD,New Business
+Y-20231,Camille Laurent,Tidewell,2026-01-17,45600,USD,New Business
+Y-20232,Kenji Mori,Ashgrove,2026-01-19,53500,USD,New Business
+Y-20233,Tom Fischer,Mistral Works,2026-01-21,64900,USD,Expansion
+Y-20234,Jonas Albrecht,Redfern Group,2026-01-23,40400,USD,New Business
+Y-20235,Olivia Bennett,Stonebridge,2026-01-23,58000,USD,Expansion
+Y-20236,Grace Kim,Juniper Vale,2026-01-25,69100,USD,New Business
+Y-20237,Sanne de Vries,Wrenfield,2026-01-27,56500,USD,New Business
+Y-20238,Grace Kim,Oakhurst,2026-02-02,45200,USD,New Business
+Y-20239,Sanne de Vries,Bellcourt,2026-02-02,42600,USD,New Business
+Y-20240,Camille Laurent,Northwind Tools,2026-02-03,68400,USD,New Business
+Y-20241,Hugo Mercier,Bluefin Labs,2026-02-09,56500,USD,New Business
+Y-20242,Lena Hartmann,Harbor & Pine,2026-02-11,66000,USD,New Business
+Y-20243,Pieter Bakker,Quarry Lane,2026-02-13,57800,USD,New Business
+Y-20244,Maya Torres,Saltmarsh Analytics,2026-02-14,58000,USD,New Business
+Y-20245,Ethan Brooks,Orchard Row,2026-02-16,45300,USD,New Business
+Y-20246,Harry Clarke,Kiteline,2026-02-18,58600,USD,New Business
+Y-20247,Noor Jansen,Brightwater Co,2026-02-18,144900,USD,New Business
+Y-20248,Ruth Evans,Fernhill Systems,2026-02-20,48200,USD,New Business
+Y-20249,Felix Brandt,Larchmont Data,2026-02-22,131000,USD,New Business
+Y-20250,Olivia Bennett,Copperleaf,2026-02-22,75000,USD,New Business
+Y-20251,Tom Fischer,Tidewell,2026-02-22,59600,USD,Expansion
+Y-20252,Jonas Albrecht,Ashgrove,2026-02-23,45100,USD,New Business
+Y-20253,Kenji Mori,Mistral Works,2026-02-23,53900,USD,New Business
+Y-20254,Anke Vogel,Redfern Group,2026-02-25,55100,USD,New Business
+Y-20255,Owen Walsh,Stonebridge,2026-02-28,51000,USD,Expansion
+Y-20256,Jonas Albrecht,Juniper Vale,2026-03-04,48000,USD,New Business
+Y-20257,Tom Fischer,Wrenfield,2026-03-07,46900,USD,New Business
+Y-20258,Ruth Evans,Oakhurst,2026-03-08,54800,USD,New Business
+Y-20259,Olivia Bennett,Bellcourt,2026-03-12,53200,USD,New Business
+Y-20260,Hugo Mercier,Northwind Tools,2026-03-13,51700,USD,New Business
+Y-20261,Pieter Bakker,Bluefin Labs,2026-03-13,47800,USD,New Business
+Y-20262,Grace Kim,Harbor & Pine,2026-03-14,51700,USD,New Business
+Y-20263,Owen Walsh,Quarry Lane,2026-03-18,53700,USD,Expansion
+Y-20264,Maya Torres,Saltmarsh Analytics,2026-03-20,60300,USD,New Business
+Y-20265,Anke Vogel,Orchard Row,2026-03-21,43000,USD,New Business
+Y-20266,Camille Laurent,Kiteline,2026-03-21,51800,USD,New Business
+Y-20267,Ethan Brooks,Brightwater Co,2026-03-23,56200,USD,New Business
+Y-20268,Harry Clarke,Fernhill Systems,2026-03-26,45100,USD,New Business
+Y-20269,Sanne de Vries,Larchmont Data,2026-03-27,60900,USD,Expansion
+Y-20270,Lena Hartmann,Copperleaf,2026-03-30,43400,USD,New Business
+Y-20271,Kenji Mori,Tidewell,2026-03-31,71500,USD,New Business
+Y-20272,Olivia Bennett,Ashgrove,2026-04-02,49700,USD,New Business
+Y-20273,Ruth Evans,Mistral Works,2026-04-03,58500,USD,New Business
+Y-20274,Tom Fischer,Redfern Group,2026-04-03,67700,USD,New Business
+Y-20275,Ethan Brooks,Stonebridge,2026-04-04,44100,USD,New Business
+Y-20276,Anke Vogel,Juniper Vale,2026-04-05,54500,USD,New Business
+Y-20277,Owen Walsh,Wrenfield,2026-04-06,53500,USD,New Business
+Y-20278,Felix Brandt,Oakhurst,2026-04-07,113700,USD,New Business
+Y-20279,Noor Jansen,Bellcourt,2026-04-08,159600,USD,New Business
+Y-20280,Kenji Mori,Northwind Tools,2026-04-09,47500,USD,Expansion
+Y-20281,Harry Clarke,Bluefin Labs,2026-04-10,70300,USD,New Business
+Y-20282,Jonas Albrecht,Harbor & Pine,2026-04-11,50600,USD,New Business
+Y-20283,Sanne de Vries,Quarry Lane,2026-04-13,54200,USD,Expansion
+Y-20284,Camille Laurent,Saltmarsh Analytics,2026-04-14,53700,USD,New Business
+Y-20285,Pieter Bakker,Orchard Row,2026-04-14,56100,USD,New Business
+Y-20286,Lena Hartmann,Kiteline,2026-04-17,45000,USD,New Business
+Y-20287,Lena Hartmann,Brightwater Co,2026-04-22,50400,USD,New Business
+Y-20288,Grace Kim,Fernhill Systems,2026-04-25,46100,USD,New Business
+Y-20289,Maya Torres,Larchmont Data,2026-04-25,62700,USD,New Business
+Y-20290,Hugo Mercier,Copperleaf,2026-04-26,61200,USD,Expansion
+Y-20291,Owen Walsh,Tidewell,2026-05-02,53500,USD,Expansion
+Y-20292,Ethan Brooks,Ashgrove,2026-05-04,54800,USD,Expansion
+Y-20293,Maya Torres,Mistral Works,2026-05-04,49600,USD,New Business
+Y-20294,Grace Kim,Redfern Group,2026-05-06,70100,USD,New Business
+Y-20295,Ruth Evans,Stonebridge,2026-05-06,44100,USD,New Business
+Y-20296,Tom Fischer,Juniper Vale,2026-05-09,58200,USD,New Business
+Y-20297,Felix Brandt,Wrenfield,2026-05-10,109500,USD,New Business
+Y-20298,Lena Hartmann,Oakhurst,2026-05-10,50300,USD,New Business
+Y-20299,Harry Clarke,Bellcourt,2026-05-12,51100,USD,New Business
+Y-20300,Anke Vogel,Northwind Tools,2026-05-17,59800,USD,New Business
+Y-20301,Camille Laurent,Bluefin Labs,2026-05-21,72000,USD,New Business
+Y-20302,Kenji Mori,Harbor & Pine,2026-05-22,62800,USD,New Business
+Y-20303,Olivia Bennett,Quarry Lane,2026-05-22,63300,USD,New Business
+Y-20304,Sanne de Vries,Saltmarsh Analytics,2026-05-24,59100,USD,New Business
+Y-20305,Hugo Mercier,Orchard Row,2026-05-26,50500,USD,Expansion
+Y-20306,Jonas Albrecht,Kiteline,2026-05-26,53800,USD,New Business
+Y-20307,Pieter Bakker,Brightwater Co,2026-05-30,64500,USD,New Business
+Y-20308,Owen Walsh,Fernhill Systems,2026-06-01,67000,USD,New Business
+Y-20309,Pieter Bakker,Larchmont Data,2026-06-01,43100,USD,New Business
+Y-20310,Noor Jansen,Copperleaf,2026-06-02,150400,USD,New Business
+Y-20311,Olivia Bennett,Tidewell,2026-06-04,56200,USD,New Business
+Y-20312,Ethan Brooks,Ashgrove,2026-06-05,62000,USD,New Business
+Y-20313,Tom Fischer,Mistral Works,2026-06-05,62300,USD,New Business
+Y-20314,Anke Vogel,Redfern Group,2026-06-07,55600,USD,New Business
+Y-20315,Jonas Albrecht,Stonebridge,2026-06-08,44800,USD,Expansion
+Y-20316,Hugo Mercier,Juniper Vale,2026-06-10,54900,USD,New Business
+Y-20317,Maya Torres,Wrenfield,2026-06-11,53900,USD,New Business
+Y-20318,Ruth Evans,Oakhurst,2026-06-11,73400,USD,New Business
+Y-20319,Harry Clarke,Bellcourt,2026-06-12,59800,USD,New Business
+Y-20320,Camille Laurent,Northwind Tools,2026-06-13,71200,USD,New Business
+Y-20321,Kenji Mori,Bluefin Labs,2026-06-17,43000,USD,New Business
+Y-20322,Sanne de Vries,Harbor & Pine,2026-06-19,56900,USD,New Business
+Y-20323,Kenji Mori,Quarry Lane,2026-06-23,38100,USD,New Business
+Y-20324,Grace Kim,Saltmarsh Analytics,2026-06-25,51200,USD,New Business
+Y-20325,Felix Brandt,Orchard Row,2026-06-30,90400,USD,New Business
+Y-20326,Lena Hartmann,Kiteline,2026-06-30,51800,USD,New Business
+Y-20327,Kenji Mori,Brightwater Co,2026-07-01,59800,USD,New Business
+Y-20328,Jonas Albrecht,Fernhill Systems,2026-07-02,61200,USD,Expansion
+Y-20329,Camille Laurent,Larchmont Data,2026-07-03,59800,USD,New Business
+Y-20330,Pieter Bakker,Copperleaf,2026-07-06,49100,USD,Expansion
+Y-20331,Sanne de Vries,Tidewell,2026-07-07,57500,USD,New Business
+Y-20332,Grace Kim,Ashgrove,2026-07-08,43100,USD,New Business
+Y-20333,Owen Walsh,Mistral Works,2026-07-09,45200,USD,New Business
+Y-20334,Ruth Evans,Redfern Group,2026-07-12,59600,USD,New Business
+Y-20335,Lena Hartmann,Stonebridge,2026-07-13,53200,USD,New Business
+Y-20336,Anke Vogel,Juniper Vale,2026-07-16,48700,USD,New Business
+Y-20337,Maya Torres,Wrenfield,2026-07-22,65000,USD,New Business
+Y-20338,Hugo Mercier,Oakhurst,2026-07-23,65900,USD,New Business
+Y-20339,Ethan Brooks,Bellcourt,2026-07-25,55200,USD,New Business
+Y-20340,Olivia Bennett,Northwind Tools,2026-07-25,49700,USD,New Business
+Y-20341,Harry Clarke,Bluefin Labs,2026-07-27,56800,USD,New Business
+Y-20342,Ruth Evans,Harbor & Pine,2026-08-03,57900,USD,New Business
+Y-20343,Owen Walsh,Quarry Lane,2026-08-04,67400,USD,New Business
+Y-20344,Grace Kim,Saltmarsh Analytics,2026-08-07,43000,USD,New Business
+Y-20345,Maya Torres,Orchard Row,2026-08-10,68500,USD,New Business
+Y-20346,Lena Hartmann,Kiteline,2026-08-12,71800,USD,New Business
+Y-20347,Felix Brandt,Brightwater Co,2026-08-14,153400,USD,New Business
+Y-20348,Jonas Albrecht,Fernhill Systems,2026-08-15,47100,USD,New Business
+Y-20349,Pieter Bakker,Larchmont Data,2026-08-17,48700,USD,New Business
+Y-20350,Kenji Mori,Copperleaf,2026-08-18,54500,USD,New Business
+Y-20351,Hugo Mercier,Tidewell,2026-08-20,56500,USD,New Business
+Y-20352,Harry Clarke,Ashgrove,2026-08-24,67200,USD,New Business
+Y-20353,Camille Laurent,Mistral Works,2026-08-25,62100,USD,Expansion
+Y-20354,Olivia Bennett,Redfern Group,2026-08-25,54800,USD,New Business
+Y-20355,Anke Vogel,Stonebridge,2026-08-26,59300,USD,New Business
+Y-20356,Ethan Brooks,Juniper Vale,2026-08-28,77900,USD,New Business
+Y-20357,Sanne de Vries,Wrenfield,2026-08-28,57900,USD,New Business
+Y-20358,Noor Jansen,Oakhurst,2026-08-31,119300,USD,Expansion
+Y-20359,Anke Vogel,Bellcourt,2026-09-05,63200,USD,New Business
+Y-20360,Olivia Bennett,Northwind Tools,2026-09-05,56600,USD,New Business
+Y-20361,Harry Clarke,Bluefin Labs,2026-09-06,58000,USD,New Business
+Y-20362,Ethan Brooks,Harbor & Pine,2026-09-08,55800,USD,Expansion
+Y-20363,Grace Kim,Quarry Lane,2026-09-09,74000,USD,Expansion
+Y-20364,Sanne de Vries,Saltmarsh Analytics,2026-09-10,58500,USD,New Business
+Y-20365,Ruth Evans,Orchard Row,2026-09-14,52100,USD,New Business
+Y-20366,Owen Walsh,Kiteline,2026-09-18,48400,USD,New Business
+Y-20367,Camille Laurent,Brightwater Co,2026-09-19,61000,USD,New Business
+Y-20368,Maya Torres,Fernhill Systems,2026-09-19,61900,USD,Expansion
+Y-20369,Noor Jansen,Larchmont Data,2026-09-19,120200,USD,New Business
+Y-20370,Jonas Albrecht,Copperleaf,2026-09-23,45400,USD,Expansion
+Y-20371,Lena Hartmann,Tidewell,2026-09-23,72400,USD,New Business
+Y-20372,Pieter Bakker,Ashgrove,2026-09-27,77200,USD,New Business
+Y-20373,Hugo Mercier,Mistral Works,2026-09-29,48800,USD,New Business
+Y-20374,Kenji Mori,Redfern Group,2026-09-29,67700,USD,New Business
+Y-20375,Felix Brandt,Stonebridge,2026-09-30,116200,USD,New Business
+Y-20376,Ethan Brooks,Juniper Vale,2026-10-03,57400,USD,New Business
+Y-20377,Anke Vogel,Wrenfield,2026-10-04,65800,USD,New Business
+Y-20378,Camille Laurent,Oakhurst,2026-10-09,74000,USD,New Business
+Y-20379,Harry Clarke,Bellcourt,2026-10-12,64600,USD,Expansion
+Y-20380,Lena Hartmann,Northwind Tools,2026-10-12,75200,USD,New Business
+Y-20381,Ruth Evans,Bluefin Labs,2026-10-14,38200,USD,New Business
+Y-20382,Felix Brandt,Harbor & Pine,2026-10-16,114300,USD,New Business
+Y-20383,Grace Kim,Quarry Lane,2026-10-18,45700,USD,New Business
+Y-20384,Maya Torres,Saltmarsh Analytics,2026-10-20,63000,USD,Expansion
+Y-20385,Owen Walsh,Orchard Row,2026-10-20,74900,USD,New Business
+Y-20386,Grace Kim,Kiteline,2026-10-22,45700,USD,Expansion
+Y-20387,Olivia Bennett,Brightwater Co,2026-10-22,75400,USD,New Business
+Y-20388,Pieter Bakker,Fernhill Systems,2026-10-25,53800,USD,New Business
+Y-20389,Sanne de Vries,Larchmont Data,2026-10-26,47400,USD,Expansion
+Y-20390,Kenji Mori,Copperleaf,2026-10-30,67900,USD,New Business
+Y-20391,Hugo Mercier,Tidewell,2026-10-31,60200,USD,New Business
+Y-20392,Jonas Albrecht,Ashgrove,2026-10-31,74600,USD,New Business
+Y-20393,Noor Jansen,Mistral Works,2026-10-31,91200,USD,New Business
+Y-20394,Noor Jansen,Redfern Group,2026-11-03,102800,USD,New Business
+Y-20395,Kenji Mori,Stonebridge,2026-11-05,50500,USD,New Business
+Y-20396,Sanne de Vries,Juniper Vale,2026-11-07,40600,USD,New Business
+Y-20397,Jonas Albrecht,Wrenfield,2026-11-13,47700,USD,New Business
+Y-20398,Harry Clarke,Oakhurst,2026-11-14,56400,USD,New Business
+Y-20399,Ethan Brooks,Bellcourt,2026-11-15,70200,USD,New Business
+Y-20400,Jonas Albrecht,Northwind Tools,2026-11-15,62400,USD,New Business
+Y-20401,Felix Brandt,Bluefin Labs,2026-11-17,103000,USD,New Business
+Y-20402,Maya Torres,Harbor & Pine,2026-11-17,54600,USD,New Business
+Y-20403,Sanne de Vries,Quarry Lane,2026-11-18,58200,USD,New Business
+Y-20404,Lena Hartmann,Saltmarsh Analytics,2026-11-20,55300,USD,Expansion
+Y-20405,Anke Vogel,Orchard Row,2026-11-22,57400,USD,New Business
+Y-20406,Grace Kim,Kiteline,2026-11-22,61800,USD,New Business
+Y-20407,Kenji Mori,Brightwater Co,2026-11-22,39700,USD,New Business
+Y-20408,Olivia Bennett,Fernhill Systems,2026-11-22,65700,USD,New Business
+Y-20409,Owen Walsh,Larchmont Data,2026-11-24,66300,USD,New Business
+Y-20410,Hugo Mercier,Copperleaf,2026-11-27,70400,USD,New Business
+Y-20411,Camille Laurent,Tidewell,2026-11-29,65100,USD,New Business
+Y-20412,Pieter Bakker,Ashgrove,2026-11-29,59400,USD,New Business
+Y-20413,Harry Clarke,Mistral Works,2026-12-02,66200,USD,New Business
+Y-20414,Noor Jansen,Redfern Group,2026-12-02,98500,USD,New Business
+Y-20415,Felix Brandt,Stonebridge,2026-12-04,105900,USD,New Business
+Y-20416,Anke Vogel,Juniper Vale,2026-12-09,46900,USD,New Business
+Y-20417,Owen Walsh,Wrenfield,2026-12-09,67200,USD,New Business
+Y-20418,Maya Torres,Oakhurst,2026-12-12,36200,USD,New Business
+Y-20419,Pieter Bakker,Bellcourt,2026-12-12,50900,USD,New Business
+Y-20420,Camille Laurent,Northwind Tools,2026-12-14,50100,USD,New Business
+Y-20421,Ethan Brooks,Bluefin Labs,2026-12-14,55000,USD,New Business
+Y-20422,Sanne de Vries,Harbor & Pine,2026-12-14,42600,USD,New Business
+Y-20423,Grace Kim,Quarry Lane,2026-12-19,39000,USD,New Business
+Y-20424,Kenji Mori,Saltmarsh Analytics,2026-12-19,65900,USD,New Business
+Y-20425,Lena Hartmann,Orchard Row,2026-12-22,70900,USD,New Business
+Y-20426,Maya Torres,Kiteline,2026-12-22,72800,USD,New Business
+Y-20427,Olivia Bennett,Brightwater Co,2026-12-24,63000,USD,New Business
+Y-20428,Grace Kim,Fernhill Systems,2026-12-26,42200,USD,New Business
+Y-20429,Hugo Mercier,Larchmont Data,2026-12-27,76700,USD,New Business
+Y-20430,Jonas Albrecht,Copperleaf,2026-12-29,58100,USD,New Business
+Y-20431,Pieter Bakker,Tidewell,2026-12-30,44600,USD,New Business
+Y-20432,Anke Vogel,Ashgrove,2026-12-31,56200,USD,New Business
+Y-20433,Lena Hartmann,Mistral Works,2027-01-03,26900,USD,New Business
+Y-20434,Pieter Bakker,Redfern Group,2027-01-03,26900,USD,New Business
+Y-20435,Kenji Mori,Stonebridge,2027-01-04,23400,USD,New Business
+Y-20436,Hugo Mercier,Juniper Vale,2027-01-05,26600,USD,New Business
+Y-20437,Maya Torres,Wrenfield,2027-01-06,22600,USD,New Business
+Y-20438,Anke Vogel,Oakhurst,2027-01-07,20200,USD,New Business
+Y-20439,Lena Hartmann,Bellcourt,2027-01-07,20900,USD,New Business
+Y-20440,Camille Laurent,Northwind Tools,2027-01-08,20700,USD,New Business
+Y-20441,Harry Clarke,Bluefin Labs,2027-01-08,26100,USD,New Business
+Y-20442,Owen Walsh,Harbor & Pine,2027-01-09,28400,USD,Expansion
+Y-20443,Jonas Albrecht,Quarry Lane,2027-01-10,28400,USD,New Business
+Y-20444,Felix Brandt,Saltmarsh Analytics,2027-01-11,26600,USD,New Business
+Y-20445,Sanne de Vries,Orchard Row,2027-01-11,27000,USD,New Business
+Y-20446,Hugo Mercier,Kiteline,2027-01-12,21200,USD,New Business
+Y-20447,Felix Brandt,Brightwater Co,2027-01-13,39700,USD,Expansion
+Y-20448,Camille Laurent,Fernhill Systems,2027-01-14,27100,USD,New Business
+Y-20449,Olivia Bennett,Larchmont Data,2027-01-14,26400,USD,Expansion
+Y-20450,Noor Jansen,Copperleaf,2027-01-18,29600,USD,Expansion
+Y-20451,Olivia Bennett,Tidewell,2027-01-18,21400,USD,New Business
+Y-20452,Grace Kim,Ashgrove,2027-01-19,21900,USD,New Business
+Y-20453,Harry Clarke,Mistral Works,2027-01-19,21700,USD,Expansion
+Y-20454,Grace Kim,Redfern Group,2027-01-22,25900,USD,New Business
+Y-20455,Noor Jansen,Stonebridge,2027-01-23,36100,USD,New Business
+Y-20456,Kenji Mori,Juniper Vale,2027-01-24,24400,USD,New Business
+Y-20457,Pieter Bakker,Wrenfield,2027-01-24,20900,USD,New Business
+Y-20458,Sanne de Vries,Oakhurst,2027-01-24,20800,USD,Expansion
+Y-20459,Anke Vogel,Bellcourt,2027-01-26,27600,USD,New Business
+Y-20460,Ethan Brooks,Northwind Tools,2027-01-27,19800,USD,New Business
+Y-20461,Ethan Brooks,Bluefin Labs,2027-01-27,28000,USD,New Business
+Y-20462,Jonas Albrecht,Harbor & Pine,2027-01-28,19400,USD,Expansion
+Y-20463,Owen Walsh,Quarry Lane,2027-01-29,19400,USD,New Business
+Y-20464,Maya Torres,Saltmarsh Analytics,2027-01-30,25200,USD,New Business
+Y-20465,Felix Brandt,Orchard Row,2027-02-02,29500,USD,Expansion
+Y-20466,Jonas Albrecht,Kiteline,2027-02-02,20600,USD,New Business
+Y-20467,Olivia Bennett,Brightwater Co,2027-02-02,18300,USD,New Business
+Y-20468,Hugo Mercier,Fernhill Systems,2027-02-04,16700,USD,New Business
+Y-20469,Olivia Bennett,Larchmont Data,2027-02-04,19600,USD,New Business
+Y-20470,Owen Walsh,Copperleaf,2027-02-04,16000,USD,New Business
+Y-20471,Sanne de Vries,Tidewell,2027-02-04,18900,USD,New Business
+Y-20472,Kenji Mori,Ashgrove,2027-02-07,15300,USD,New Business
+Y-20473,Sanne de Vries,Mistral Works,2027-02-08,19000,USD,New Business
+Y-20474,Kenji Mori,Redfern Group,2027-02-09,22600,USD,New Business
+Y-20475,Pieter Bakker,Stonebridge,2027-02-10,19200,USD,New Business
+Y-20476,Owen Walsh,Juniper Vale,2027-02-11,21900,USD,New Business
+Y-20477,Camille Laurent,Wrenfield,2027-02-12,20800,USD,New Business
+Y-20478,Felix Brandt,Oakhurst,2027-02-13,23100,USD,New Business
+Y-20479,Grace Kim,Bellcourt,2027-02-13,15200,USD,Expansion
+Y-20480,Noor Jansen,Northwind Tools,2027-02-14,29100,USD,Expansion
+Y-20481,Anke Vogel,Bluefin Labs,2027-02-15,16200,USD,New Business
+Y-20482,Grace Kim,Harbor & Pine,2027-02-15,22700,USD,New Business
+Y-20483,Harry Clarke,Quarry Lane,2027-02-17,16800,USD,Expansion
+Y-20484,Lena Hartmann,Saltmarsh Analytics,2027-02-17,20200,USD,New Business
+Y-20485,Maya Torres,Orchard Row,2027-02-17,16300,USD,New Business
+Y-20486,Lena Hartmann,Kiteline,2027-02-19,15000,USD,New Business
+Y-20487,Maya Torres,Brightwater Co,2027-02-20,21600,USD,Expansion
+Y-20488,Pieter Bakker,Fernhill Systems,2027-02-21,18700,USD,New Business
+Y-20489,Noor Jansen,Larchmont Data,2027-02-22,22900,USD,New Business
+Y-20490,Camille Laurent,Copperleaf,2027-02-23,17100,USD,New Business
+Y-20491,Harry Clarke,Tidewell,2027-02-24,21100,USD,New Business
+Y-20492,Jonas Albrecht,Ashgrove,2027-02-26,17300,USD,New Business
+Y-20493,Ethan Brooks,Mistral Works,2027-02-27,16700,USD,New Business
+Y-20494,Anke Vogel,Redfern Group,2027-02-28,21700,USD,New Business
+Y-20495,Ethan Brooks,Stonebridge,2027-02-28,21200,USD,New Business
+Y-20496,Hugo Mercier,Juniper Vale,2027-02-28,21200,USD,New Business
+Y-20497,Kenji Mori,Wrenfield,2027-03-01,28400,USD,New Business
+Y-20498,Ethan Brooks,Oakhurst,2027-03-03,27100,USD,New Business
+Y-20499,Anke Vogel,Bellcourt,2027-03-04,24100,USD,New Business
+Y-20500,Jonas Albrecht,Northwind Tools,2027-03-04,27300,USD,Expansion
+Y-20501,Grace Kim,Bluefin Labs,2027-03-05,28900,USD,New Business
+Y-20502,Sanne de Vries,Harbor & Pine,2027-03-05,31600,USD,New Business
+Y-20503,Camille Laurent,Quarry Lane,2027-03-06,30400,USD,Expansion
+Y-20504,Ethan Brooks,Saltmarsh Analytics,2027-03-07,31200,USD,New Business
+Y-20505,Kenji Mori,Orchard Row,2027-03-11,29900,USD,New Business
+Y-20506,Felix Brandt,Kiteline,2027-03-12,35100,USD,New Business
+Y-20507,Sanne de Vries,Brightwater Co,2027-03-13,26700,USD,New Business
+Y-20508,Harry Clarke,Fernhill Systems,2027-03-15,33200,USD,New Business
+Y-20509,Maya Torres,Larchmont Data,2027-03-15,34100,USD,New Business
+Y-20510,Jonas Albrecht,Copperleaf,2027-03-16,31000,USD,New Business
+Y-20511,Pieter Bakker,Tidewell,2027-03-16,30200,USD,New Business
+Y-20512,Owen Walsh,Ashgrove,2027-03-18,25800,USD,New Business
+Y-20513,Noor Jansen,Mistral Works,2027-03-19,35800,USD,New Business
+Y-20514,Anke Vogel,Redfern Group,2027-03-20,34200,USD,New Business
+Y-20515,Camille Laurent,Stonebridge,2027-03-21,27900,USD,New Business
+Y-20516,Hugo Mercier,Juniper Vale,2027-03-21,31700,USD,Expansion
+Y-20517,Pieter Bakker,Wrenfield,2027-03-22,28100,USD,New Business
+Y-20518,Hugo Mercier,Oakhurst,2027-03-23,26600,USD,New Business
+Y-20519,Felix Brandt,Bellcourt,2027-03-26,45800,USD,New Business
+Y-20520,Maya Torres,Northwind Tools,2027-03-27,24200,USD,New Business
+Y-20521,Owen Walsh,Bluefin Labs,2027-03-27,32500,USD,Expansion
+Y-20522,Harry Clarke,Harbor & Pine,2027-03-28,25100,USD,New Business
+Y-20523,Grace Kim,Quarry Lane,2027-03-30,29400,USD,New Business
+Y-20524,Noor Jansen,Saltmarsh Analytics,2027-03-31,44600,USD,New Business
+Y-20525,Olivia Bennett,Orchard Row,2027-03-31,28900,USD,Expansion
+Y-20526,Olivia Bennett,Kiteline,2027-03-31,29400,USD,New Business
+Y-20527,Maya Torres,Brightwater Co,2027-04-02,20800,USD,New Business
+Y-20528,Marta Weber,Fernhill Systems,2027-04-04,4800,USD,New Business
+Y-20529,Grace Kim,Larchmont Data,2027-04-06,25800,USD,New Business
+Y-20530,Kenji Mori,Copperleaf,2027-04-06,18400,USD,New Business
+Y-20531,Marta Weber,Tidewell,2027-04-06,5900,USD,New Business
+Y-20532,Sanne de Vries,Ashgrove,2027-04-07,27000,USD,New Business
+Y-20533,Maya Torres,Mistral Works,2027-04-08,24700,USD,New Business
+Y-20534,Harry Clarke,Redfern Group,2027-04-09,27300,USD,New Business
+Y-20535,Felix Brandt,Stonebridge,2027-04-12,37600,USD,New Business
+Y-20536,Ethan Brooks,Juniper Vale,2027-04-13,19800,USD,New Business
+Y-20537,Olivia Bennett,Wrenfield,2027-04-13,23600,USD,New Business
+Y-20538,Grace Kim,Oakhurst,2027-04-14,19700,USD,New Business
+Y-20539,Noor Jansen,Bellcourt,2027-04-15,28600,USD,New Business
+Y-20540,Owen Walsh,Northwind Tools,2027-04-15,23800,USD,New Business
+Y-20541,Jonas Albrecht,Bluefin Labs,2027-04-16,23000,USD,New Business
+Y-20542,Olivia Bennett,Harbor & Pine,2027-04-16,21900,USD,New Business
+Y-20543,Owen Walsh,Quarry Lane,2027-04-16,21700,USD,New Business
+Y-20544,Anke Vogel,Saltmarsh Analytics,2027-04-19,23700,USD,Expansion
+Y-20545,Kenji Mori,Orchard Row,2027-04-20,27100,USD,Expansion
+Y-90001,Anke Vogel,Vandermolen Logistics,2027-04-20,EUR 52000,EUR,New Business
+Y-20546,Anke Vogel,Kiteline,2027-04-21,21800,USD,New Business
+Y-20547,Felix Brandt,Brightwater Co,2027-04-22,25600,USD,New Business
+Y-20548,Hugo Mercier,Fernhill Systems,2027-04-23,21600,USD,New Business
+Y-20549,Hugo Mercier,Larchmont Data,2027-04-23,23900,USD,New Business
+Y-20550,Pieter Bakker,Copperleaf,2027-04-23,20400,USD,Expansion
+Y-20551,Pieter Bakker,Tidewell,2027-04-23,25100,USD,New Business
+Y-20552,Ethan Brooks,Ashgrove,2027-04-25,25700,USD,New Business
+Y-20553,Harry Clarke,Mistral Works,2027-04-25,18200,USD,New Business
+Y-20554,Jonas Albrecht,Redfern Group,2027-04-27,22500,USD,New Business
+Y-20555,Sanne de Vries,Stonebridge,2027-04-28,18500,USD,New Business
+Y-20556,Noor Jansen,Juniper Vale,2027-04-30,34600,USD,Expansion
+Y-20557,Owen Walsh,Wrenfield,2027-05-02,23000,USD,New Business
+Y-20558,Pieter Bakker,Oakhurst,2027-05-02,20100,USD,New Business
+Y-20559,Jonas Albrecht,Bellcourt,2027-05-03,23400,USD,New Business
+Y-20560,Sanne de Vries,Northwind Tools,2027-05-03,22000,USD,New Business
+Y-20561,Harry Clarke,Bluefin Labs,2027-05-04,9200,USD,New Business
+Y-20562,Harry Clarke,Harbor & Pine,2027-05-04,10300,USD,New Business
+Y-20563,Noor Jansen,Quarry Lane,2027-05-04,30300,USD,New Business
+Y-20564,Sanne de Vries,Saltmarsh Analytics,2027-05-04,21100,USD,Expansion
+Y-20565,Anke Vogel,Orchard Row,2027-05-05,19100,USD,New Business
+Y-20566,Marta Weber,Kiteline,2027-05-07,10500,USD,New Business
+Y-20567,Anke Vogel,Brightwater Co,2027-05-08,24000,USD,New Business
+Y-20568,Maya Torres,Fernhill Systems,2027-05-09,25300,USD,Expansion
+Y-20569,Grace Kim,Larchmont Data,2027-05-11,22300,USD,New Business
+Y-20570,Jonas Albrecht,Copperleaf,2027-05-12,19700,USD,New Business
+Y-20571,Owen Walsh,Tidewell,2027-05-14,20100,USD,New Business
+Y-20572,Kenji Mori,Ashgrove,2027-05-15,22000,USD,New Business
+Y-20573,Olivia Bennett,Mistral Works,2027-05-15,18200,USD,New Business
+Y-20574,Felix Brandt,Redfern Group,2027-05-16,33000,USD,New Business
+Y-20575,Lucas Moreau,Stonebridge,2027-05-16,1400,USD,Expansion
+Y-20576,Ethan Brooks,Juniper Vale,2027-05-17,18300,USD,New Business
+Y-20577,Felix Brandt,Wrenfield,2027-05-17,26800,USD,New Business
+Y-20578,Noor Jansen,Oakhurst,2027-05-17,29500,USD,New Business
+Y-20579,Pieter Bakker,Bellcourt,2027-05-17,23000,USD,Expansion
+Y-20580,Grace Kim,Northwind Tools,2027-05-20,20800,USD,Expansion
+Y-20581,Kenji Mori,Bluefin Labs,2027-05-20,21100,USD,Expansion
+Y-20582,Marta Weber,Harbor & Pine,2027-05-20,8800,USD,Expansion
+Y-20583,Maya Torres,Quarry Lane,2027-05-22,17800,USD,New Business
+Y-20584,Olivia Bennett,Saltmarsh Analytics,2027-05-26,24900,USD,Expansion
+Y-20585,Ethan Brooks,Orchard Row,2027-05-27,24800,USD,New Business
+Y-20586,Lucas Moreau,Kiteline,2027-05-29,900,USD,New Business
+Y-20587,Hugo Mercier,Brightwater Co,2027-05-31,17600,USD,New Business
+Y-20588,Hugo Mercier,Fernhill Systems,2027-05-31,25500,USD,New Business
+Y-20589,Ethan Brooks,Larchmont Data,2027-06-02,21800,USD,New Business
+Y-20590,Felix Brandt,Copperleaf,2027-06-03,26200,USD,New Business
+Y-20591,Ethan Brooks,Tidewell,2027-06-07,18100,USD,New Business
+Y-20592,Lucas Moreau,Ashgrove,2027-06-07,5700,USD,Expansion
+Y-20593,Marta Weber,Mistral Works,2027-06-07,12000,USD,New Business
+Y-20594,Maya Torres,Redfern Group,2027-06-07,19400,USD,New Business
+Y-20595,Owen Walsh,Stonebridge,2027-06-07,8700,USD,New Business
+Y-20596,Lucas Moreau,Juniper Vale,2027-06-08,3900,USD,New Business
+Y-20597,Marta Weber,Wrenfield,2027-06-08,15000,USD,New Business
+Y-20598,Anke Vogel,Oakhurst,2027-06-09,18200,USD,New Business
+Y-20599,Kenji Mori,Bellcourt,2027-06-10,17800,USD,Expansion
+Y-20600,Owen Walsh,Northwind Tools,2027-06-10,5900,USD,New Business
+Y-20601,Noor Jansen,Bluefin Labs,2027-06-12,24800,USD,New Business
+Y-20602,Sanne de Vries,Harbor & Pine,2027-06-13,17600,USD,New Business
+Y-20603,Jonas Albrecht,Quarry Lane,2027-06-14,23000,USD,New Business
+Y-20604,Hugo Mercier,Saltmarsh Analytics,2027-06-15,17900,USD,New Business
+Y-20605,Jonas Albrecht,Orchard Row,2027-06-17,16900,USD,New Business
+Y-20606,Grace Kim,Kiteline,2027-06-18,17300,USD,New Business
+Y-20607,Maya Torres,Brightwater Co,2027-06-19,20500,USD,New Business
+Y-20608,Grace Kim,Fernhill Systems,2027-06-20,22600,USD,New Business
+Y-20609,Pieter Bakker,Larchmont Data,2027-06-20,22600,USD,New Business
+Y-20610,Hugo Mercier,Copperleaf,2027-06-21,22000,USD,Expansion
+Y-20611,Kenji Mori,Tidewell,2027-06-22,22100,USD,New Business
+Y-20612,Sanne de Vries,Ashgrove,2027-06-24,22300,USD,New Business
+Y-20613,Felix Brandt,Mistral Works,2027-06-25,29300,USD,New Business
+Y-20614,Noor Jansen,Redfern Group,2027-06-27,30700,USD,New Business
+Y-20615,Olivia Bennett,Stonebridge,2027-06-27,16200,USD,New Business
+Y-20616,Anke Vogel,Juniper Vale,2027-06-29,21700,USD,New Business
+Y-20617,Olivia Bennett,Wrenfield,2027-06-30,23700,USD,New Business
+Y-20618,Pieter Bakker,Oakhurst,2027-06-30,17300,USD,New Business

@@ -220,6 +220,26 @@
     },
     "spiff_cost_share": 0.125
   },
+  "replan": {
+    "in_plan_year": false,
+    "reason": "the plan year has not started",
+    "plan_version": null,
+    "months_elapsed": null,
+    "bookings_to_date": null,
+    "planned_to_date": null,
+    "capacity_to_date": null,
+    "projected_coverage": null,
+    "triggers": [],
+    "triggers_fired": null
+  },
+  "plan_change_law": {
+    "assessed": false,
+    "reason": "not assessed: no country column in the roster",
+    "countries": null,
+    "rows": [],
+    "flags": null,
+    "reviews": null
+  },
   "findings": [
     {
       "id": "QC-ATT-1",
