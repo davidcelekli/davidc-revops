@@ -1,0 +1,53 @@
+{
+ "slug": "underwrixa",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Hybrid pricing, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Uneven lead distribution",
+   "description": "Round robin ignores capacity, time off and ramping, so some reps are flooded while others wait.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-first-touch"
+   ],
+   "leads_to": [],
+   "note": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share."
+  },
+  {
+   "title": "Ramp and attrition left out of the plan",
+   "description": "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with finance and recruiting",
+   "proof_one_acceptable_answer": [
+    "capacity-coverage"
+   ],
+   "leads_to": [
+    "Quotas set top-down without a capacity check",
+    "Plan kept after its assumptions broke"
+   ],
+   "note": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June."
+  },
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  }
+ ],
+ "healthy_notes": [
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time."
+ ]
+}

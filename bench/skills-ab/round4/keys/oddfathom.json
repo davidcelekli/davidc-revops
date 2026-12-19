@@ -1,0 +1,41 @@
+{
+ "slug": "oddfathom",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Early-stage, Product-led growth (PLG), Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Comp plan changed without the required steps",
+   "description": "A commission plan or its targets are changed, or issued late, without the works-council agreement, employee consent, signed written plan or timing that the law in each seller's country requires.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the compensation analyst or head of sales operations",
+   "proof_one_acceptable_answer": [
+    "signed-plan-acknowledgement-rate"
+   ],
+   "leads_to": [
+    "Compensation plan that pays for the wrong behaviour"
+   ],
+   "note": "One plan for everyone, emailed in March. Nobody asked the German works council, and half the Californians never signed."
+  },
+  {
+   "title": "Plan kept after its assumptions broke",
+   "description": "The annual plan's assumptions (hires landing on time, attrition, ramp, bookings pace) stop holding during the year, but nobody has written rules for when to reforecast, so the plan of record and the board number drift apart from what the team can deliver.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of RevOps or GTM planning",
+   "proof_one_acceptable_answer": [
+    "bookings-pace-to-plan"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "None written. We're 20% behind with three seats still empty, and the board deck still shows the January plan."
+  }
+ ],
+ "healthy_notes": [
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+  "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+  "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap."
+ ]
+}

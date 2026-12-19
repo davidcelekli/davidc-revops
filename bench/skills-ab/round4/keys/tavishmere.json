@@ -1,0 +1,49 @@
+{
+ "slug": "tavishmere",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "AI workflows without an owner",
+   "description": "AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the GTM engineer or systems owner builds",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was."
+  },
+  {
+   "title": "Plan kept after its assumptions broke",
+   "description": "The annual plan's assumptions (hires landing on time, attrition, ramp, bookings pace) stop holding during the year, but nobody has written rules for when to reforecast, so the plan of record and the board number drift apart from what the team can deliver.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of RevOps or GTM planning",
+   "proof_one_acceptable_answer": [
+    "bookings-pace-to-plan"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "None written. We're 20% behind with three seats still empty, and the board deck still shows the January plan."
+  },
+  {
+   "title": "RevOps run as a ticket queue",
+   "description": "RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the RevOps leader",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy",
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Whatever comes in. The list is the ticket queue, first come, first served."
+  }
+ ],
+ "healthy_notes": [
+  "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause."
+ ]
+}

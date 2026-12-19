@@ -1,0 +1,41 @@
+{
+ "slug": "wistmoor",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Inside sales, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  },
+  {
+   "title": "Leads stuck unassigned",
+   "description": "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "time-to-assignment"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "It sits with no owner. We found ninety of them last month."
+  }
+ ],
+ "healthy_notes": [
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+  "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new."
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "slug": "halverine",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Inside sales, Services-heavy, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Loss reasons nobody can learn from",
+   "description": "Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or product marketing",
+   "proof_one_acceptable_answer": [
+    "loss-reason-quality"
+   ],
+   "leads_to": [],
+   "note": "A free text box. Most say Price or Other, and nobody reads them."
+  },
+  {
+   "title": "Custom deal sold without a feasibility check",
+   "description": "A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "engineering owns the feasibility decision",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share",
+    "deal-desk-turnaround-time"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "The rep says yes and tells engineering after the signature. Two of those are still not built."
+  },
+  {
+   "title": "Fixed coverage rule",
+   "description": "Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps with finance",
+   "proof_one_acceptable_answer": [
+    "pipeline-coverage"
+   ],
+   "leads_to": [],
+   "note": "Three times quota, for every team, because that is the rule everyone uses."
+  }
+ ],
+ "healthy_notes": [
+  "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review."
+ ]
+}

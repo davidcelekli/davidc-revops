@@ -1,0 +1,38 @@
+{
+ "slug": "lumenquay",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Small business (SMB), Product-led growth (PLG), Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "AI SDR deployed without a baseline",
+   "description": "An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the SDR leader",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [
+    "Slow or untiered lead response"
+   ],
+   "note": "An agent has written to every lead since May. Nobody noted what people converted before that."
+  },
+  {
+   "title": "No path back from nurture",
+   "description": "Leads that say \"not now\" go into nurture and never come back to sales, or come back without their history.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "marketing operations",
+   "proof_one_acceptable_answer": [
+    "recycled-lead-reactivation-rate"
+   ],
+   "leads_to": [],
+   "note": "It is closed as lost and nobody looks again."
+  }
+ ],
+ "healthy_notes": [
+  "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+  "In September, against a year of wins. The threshold stayed where it was, because the test said it should."
+ ]
+}

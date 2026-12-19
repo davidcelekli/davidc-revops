@@ -1,0 +1,65 @@
+{
+ "slug": "pawmetrik",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Software platform, Simple deals, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Forecast by gut, with no category rules",
+   "description": "Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "Each manager calls a number from experience; commit means whatever they need it to mean."
+  },
+  {
+   "title": "Lost deals never reopened",
+   "description": "Deals lost for reasons that expire (timing, budget, no decision, a competitor's contract) are closed with no revisit date or owner, so nobody returns when the reason no longer holds.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales operations or RevOps",
+   "proof_one_acceptable_answer": [
+    "lost-deal-return-rate"
+   ],
+   "leads_to": [],
+   "note": "Nobody. Closed lost is the end of it; we've found old losses come back to a competitor's renewal without us."
+  },
+  {
+   "title": "Stages describe seller activity, not buyer progress",
+   "description": "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "opportunity-stage-conversion"
+   ],
+   "leads_to": [
+    "Stage requirements that aren't enforced",
+    "Fixed coverage rule"
+   ],
+   "note": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did."
+  },
+  {
+   "title": "Win rate without a definition",
+   "description": "Win rate is reported without saying whether it counts deals or value, where counting starts, or how no-decision deals are treated, so it can't be compared or trusted.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "It depends on the report. Some leave out the no-decisions, some divide by everything opened."
+  }
+ ],
+ "healthy_notes": [
+  "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+  "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+  "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+  "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year."
+ ]
+}

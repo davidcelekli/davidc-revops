@@ -1,0 +1,50 @@
+{
+ "slug": "parrowind",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 39.5,
+ "cost_usd": 0.218458,
+ "tool_uses": [
+  {
+   "tool": "Glob",
+   "target": "skills/revops-complete-audit"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/SKILL.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Glob",
+   "target": "<outside the skills folder>"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/stage-and-status-mixed.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/slow-untiered-lead-response.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/wiki/failure-modes/unbalanced-territories.md"
+  },
+  {
+   "tool": "Read",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  }
+ ]
+}

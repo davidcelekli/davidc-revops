@@ -1,0 +1,38 @@
+{
+ "slug": "quessling",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Software platform, Complex deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Win rate without a definition",
+   "description": "Win rate is reported without saying whether it counts deals or value, where counting starts, or how no-decision deals are treated, so it can't be compared or trusted.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "Everyone knows what ARR and retention are, and those are written. Win rate isn't; each dashboard has its own."
+  },
+  {
+   "title": "RevOps run as a ticket queue",
+   "description": "RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the RevOps leader",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy",
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Whatever comes in. The list is the ticket queue, first come, first served."
+  }
+ ],
+ "healthy_notes": [
+  "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+  "A checklist per country. Germany agreed it with the works council in November; every Californian signed before January. Targets went out on day one.",
+  "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October."
+ ]
+}

@@ -1,6 +1,6 @@
 ---
 name: revops-complete-audit
-description: "Audit a revenue engine from demand through renewal using company evidence, specialist skills and the sourced RevOps wiki. Use for full RevOps audits or cross-stage health checks that need ranked fixes, accountable owners and verification metrics."
+description: "Audit a revenue engine from demand through renewal using company evidence, specialist skills and the sourced RevOps wiki. Use for full RevOps audits, cross-stage health checks, or turning interview notes into a 90-day plan for leadership, with ranked fixes, accountable owners and verification metrics."
 ---
 
 # RevOps complete audit
@@ -115,28 +115,39 @@ commitments visible in the same action.
 When the evidence is interview notes rather than data, follow these rules. Each one closes a gap that
 blind grading of 200 plans found.
 
-1. **Read fast.** Search the "Failure modes" part of `references/question-bank.md` for the problems
-   the notes suggest. Each entry gives the severity, owner, proof metric and fixes in one place. Open a
-   full wiki page only when the entry is not enough.
-2. **Sort every note first.** Decide for each note whether it shows a problem or describes a practice
-   that works. A note shows a problem only when it shows harm: something missed, wrong, late,
-   unknown or owned by nobody. A manual step that is owned and done on time is a working practice,
-   and so is a rule that is followed. List the working practices in one line each under "What is
-   working", and add nothing about them anywhere else: no doubts, no checks and no fixes.
+1. **Sort every note first, before reading anything.** Decide for each note whether it shows a
+   problem or describes a practice that works. A note shows a problem only when it shows harm:
+   something missed, wrong, late, unknown or owned by nobody. A manual step that is owned and done on
+   time is a working practice, and so is a rule that is followed, a choice made "by design" or on
+   purpose (a contact rhythm set by tier, for example), and a written exception. Judge each note on
+   what it says, never against common practice or a wiki entry: a working practice stays working even
+   when other companies do it differently. List the working practices in one line each under "What
+   is working", and add nothing about them anywhere else: no doubts, no checks and no fixes.
+2. **Then read fast, for problem notes only.** Search the "Failure modes" part of
+   `references/question-bank.md` for the notes you sorted as problems. Each entry gives the severity,
+   owner, proof metric and fixes in one place. Open a full wiki page only when the entry is not
+   enough. Do not search for the topics of working notes: an entry that matches a working note's topic
+   is not a problem here.
 3. **One problem for each note that shows one.** Name each problem on its own, in plain words, even
    when two problems share a fix. Do not fold two problems into one, and do not add a problem that no
-   note shows.
+   note shows. Before you finish, check that every problem names a note that is not under "What is
+   working"; drop any problem that fails this.
 4. **First fix by severity.** Put first the problem with the highest severity in its question-bank
    entry. Break a tie by what other fixes depend on. Never rank by cost or speed; a quick win can run
    alongside the first fix.
 5. **One owner, stated plainly.** Every fix has exactly one named role as its owner, and that role
    has the authority to make the change. Add no co-owner, "with" clause or sign-off, and write no
-   "to be confirmed", "if the role exists", "I cover until", "leadership", "the team" or two roles
-   joined by "or". When the notes don't name the owner, use the entry's owner.
+   "to be confirmed", "if the role exists", "I cover until", "leadership", "the team", a group of
+   people ("CSMs", "the data team") or two roles joined by "or". When the notes don't name the owner,
+   use the entry's owner. A fix that changes another team's process (support, finance, customer
+   success) is owned by that team's head, not by you. Every decision or approval the plan asks for (a
+   policy, a definition, a pay change) names the one role that makes it, such as the CEO, CFO or CRO.
 6. **A measure and a date for every fix.** Say what is counted, give a numeric target now (not "set
    after the baseline"), and give the calendar date it is read. A fix without one is left out.
 7. **No outside figures, sources or estimates.** Quote no survey, benchmark, vendor, other company,
-   public example or "the wiki", and make no estimate or prediction ("about 6 days", "I expect").
+   public example, simulation or "the wiki", and make no estimate, prediction or generalisation
+   ("about 6 days", "I expect", "practitioners typically", "published evidence suggests", "usually").
+   Wiki pages carry such figures as background; leave them out of the plan.
    Numbers come only from the notes, and targets are stated as targets. The wiki shapes the plan, but
    the plan does not cite it.
 8. **Show what each finding rests on.** For each problem, name the note it comes from and what you

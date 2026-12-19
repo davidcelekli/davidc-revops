@@ -1,0 +1,50 @@
+{
+ "slug": "civarno",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Renewal not created when the deal closes",
+   "description": "Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps or the CRM administrator builds it",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nothing. The renewal is created by hand when someone remembers."
+  },
+  {
+   "title": "Unbalanced territories",
+   "description": "Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps with sales leadership",
+   "proof_one_acceptable_answer": [
+    "territory-potential-balance"
+   ],
+   "leads_to": [],
+   "note": "Equal heads per region. One region has four times the accounts of another."
+  },
+  {
+   "title": "Slow or untiered lead response",
+   "description": "Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "SDR or sales leadership",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "Same queue as everything else, about a day and a half. We never chose a target."
+  }
+ ],
+ "healthy_notes": [
+  "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point."
+ ]
+}

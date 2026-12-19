@@ -1,0 +1,43 @@
+{
+ "slug": "brackenvoe",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Enterprise, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Support reads the contract and types it into the admin screen, in a day or a week."
+  },
+  {
+   "title": "Unclear ownership of expansion",
+   "description": "Nobody has decided whether sales or customer success owns upsell, cross-sell and renewal at existing customers, so expansion is missed, fought over or paid twice.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the CRO or CEO decides",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate",
+    "net-revenue-retention"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "Both the rep and the CSM think they do, and nobody wrote it down."
+  }
+ ],
+ "healthy_notes": [
+  "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+  "Signed and not yet recognised; next year's part is split out. The board sees it beside the forecast, with a note that it is not one."
+ ]
+}

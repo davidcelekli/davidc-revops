@@ -35,6 +35,7 @@ cite the primary source when available, and separate public findings from client
 | Territory design and AE capacity | `revops-territories` |
 | A dashboard of these metrics | `revops-dashboards` |
 | Duplicate or broken CRM records in general | `revops-crm-data-audit` |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

@@ -1,0 +1,27 @@
+{
+ "slug": "quillfen",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success"
+ ],
+ "segments": "Early-stage, Small business (SMB), Field sales, Professional services, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Health score never tested against churn",
+   "description": "The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "CS operations or RevOps",
+   "proof_one_acceptable_answer": [
+    "health-score-churn-lift"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Logins and a gut feel. We never checked it against who left."
+  }
+ ],
+ "healthy_notes": [
+  "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
+  "Each has a plan with a baseline and a date. One customer refused to share a baseline, and we wrote that down."
+ ]
+}

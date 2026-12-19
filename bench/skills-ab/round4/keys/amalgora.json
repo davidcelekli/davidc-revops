@@ -1,0 +1,49 @@
+{
+ "slug": "amalgora",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Enterprise, Hybrid motion, Inside sales, Seat subscription, Software platform, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Account hierarchy missing",
+   "description": "Subsidiaries, teams and buying units of one customer sit as separate, unlinked accounts, so segment, roll-ups, routing, customer counts and expansion are all wrong.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "From whatever was typed at signup. One group is eleven accounts in three segments, with no parent."
+  },
+  {
+   "title": "Automation changes made without testing",
+   "description": "CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or sales systems",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "Straight in production on a Friday. We found out on Monday."
+  },
+  {
+   "title": "Accounts held but not worked",
+   "description": "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "idle-owned-account-rate"
+   ],
+   "leads_to": [
+    "Leads stuck unassigned"
+   ],
+   "note": "Forever. Nothing happens; a third have had no activity this year."
+  }
+ ],
+ "healthy_notes": [
+  "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+  "A checklist per country. Germany agreed it with the works council in November; every Californian signed before January. Targets went out on day one."
+ ]
+}

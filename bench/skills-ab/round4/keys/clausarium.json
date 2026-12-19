@@ -1,0 +1,25 @@
+{
+ "slug": "clausarium",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Hybrid pricing, Seat subscription, Software platform, Sensitive data",
+ "problems": [
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "To the web form, so it lands with a random new-business rep and takes a week to come back."
+  }
+ ],
+ "healthy_notes": [
+  "Each has a plan with a baseline and a date. One customer refused to share a baseline, and we wrote that down.",
+  "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing."
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "slug": "voltumi",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Usage-based, API product, Software platform, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Discounting before value is agreed",
+   "description": "Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership with the Deal desk",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "On the first call, usually before anyone asks. It gets the next meeting."
+  }
+ ],
+ "healthy_notes": [
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates."
+ ]
+}

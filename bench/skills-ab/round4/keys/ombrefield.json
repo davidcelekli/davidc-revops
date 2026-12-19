@@ -1,0 +1,41 @@
+{
+ "slug": "ombrefield",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "stage-field-completeness"
+   ],
+   "leads_to": [
+    "Loss reasons nobody can learn from"
+   ],
+   "note": "The guide lists five fields. Nothing stops you, so most deals in proposal have two of them."
+  },
+  {
+   "title": "Conflicting metric definitions",
+   "description": "The same metric name means different things in different teams, reports or decks, so the numbers disagree and meetings argue about whose number is right.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps usually keeps the dictionary and finance signs off revenue and",
+   "proof_one_acceptable_answer": [
+    "metric-definition-coverage"
+   ],
+   "leads_to": [],
+   "note": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match."
+  }
+ ],
+ "healthy_notes": [
+  "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded.",
+  "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
+  "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan."
+ ]
+}

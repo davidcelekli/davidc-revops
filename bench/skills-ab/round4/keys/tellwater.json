@@ -1,0 +1,51 @@
+{
+ "slug": "tellwater",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Inside sales, Product-led growth (PLG), Hybrid motion, Hybrid pricing, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and sales managers",
+   "proof_one_acceptable_answer": [
+    "close-date-push-rate"
+   ],
+   "leads_to": [
+    "Fixed coverage rule"
+   ],
+   "note": "A third of open deals have a close date in the past. We tidy up at quarter end."
+  },
+  {
+   "title": "Discounting before value is agreed",
+   "description": "Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership with the Deal desk",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [],
+   "note": "On the first call, usually before anyone asks. It gets the next meeting."
+  },
+  {
+   "title": "Custom deal sold without a feasibility check",
+   "description": "A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "engineering owns the feasibility decision",
+   "proof_one_acceptable_answer": [
+    "non-standard-deal-share",
+    "deal-desk-turnaround-time"
+   ],
+   "leads_to": [
+    "Side terms agreed outside the deal desk"
+   ],
+   "note": "The rep says yes and tells engineering after the signature. Two of those are still not built."
+  }
+ ],
+ "healthy_notes": [
+  "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes."
+ ]
+}

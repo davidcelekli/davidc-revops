@@ -34,6 +34,7 @@ cite the primary source when available, and separate public findings from client
 | CRM data too messy to trust (duplicates, blanks, missing dates) | `revops-crm-data-audit` first |
 | Turning call notes into CRM updates | `revops-call-notes-to-crm` |
 | Free-to-paid or product-qualified account conversion | not this skill: it reads sales opportunities only. Usage shows on the timelines as context |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

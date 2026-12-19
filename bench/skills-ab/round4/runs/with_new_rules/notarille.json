@@ -1,0 +1,18 @@
+{
+ "slug": "notarille",
+ "arm": "with",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "wall_s": 23.4,
+ "cost_usd": 0.13552599999999998,
+ "tool_uses": [
+  {
+   "tool": "Skill",
+   "target": "revops-complete-audit"
+  },
+  {
+   "tool": "Grep",
+   "target": "skills/revops-complete-audit/references/question-bank.md"
+  }
+ ]
+}

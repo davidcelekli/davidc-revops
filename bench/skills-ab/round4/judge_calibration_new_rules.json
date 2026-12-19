@@ -1,0 +1,73 @@
+{
+ "pairs_regraded": 98,
+ "criteria": {
+  "diagnosis": {
+   "n": 196,
+   "agreement": 0.9081632653061225,
+   "kappa": 0.8164221042772402,
+   "wilson_lb_agreement": 0.8595157329455223,
+   "meets_gradia_targets": true,
+   "blockers": []
+  },
+  "priority": {
+   "n": 196,
+   "agreement": 0.8979591836734694,
+   "kappa": 0.6076861489191353,
+   "wilson_lb_agreement": 0.8476496921806026,
+   "meets_gradia_targets": true,
+   "blockers": []
+  },
+  "ownership": {
+   "n": 196,
+   "agreement": 0.9030612244897959,
+   "kappa": 0.8060012502604709,
+   "wilson_lb_agreement": 0.8535664938205492,
+   "meets_gradia_targets": true,
+   "blockers": []
+  },
+  "verification": {
+   "n": 196,
+   "agreement": 0.9336734693877551,
+   "kappa": 0.8665689149560117,
+   "wilson_lb_agreement": 0.8898421837535514,
+   "meets_gradia_targets": true,
+   "blockers": []
+  },
+  "uncertainty": {
+   "n": 196,
+   "agreement": 0.8979591836734694,
+   "kappa": 0.17750734368443116,
+   "wilson_lb_agreement": 0.8476496921806026,
+   "meets_gradia_targets": false,
+   "blockers": [
+    "kappa_below_target"
+   ]
+  },
+  "business_fit": {
+   "n": 196,
+   "agreement": 0.9132653061224489,
+   "kappa": 0.40457469621157954,
+   "wilson_lb_agreement": 0.8654997194616706,
+   "meets_gradia_targets": false,
+   "blockers": [
+    "kappa_below_target"
+   ]
+  }
+ },
+ "all_checks": {
+  "n": 1176,
+  "agreement": 0.9090136054421769,
+  "kappa": 0.7788603483909065,
+  "wilson_lb_agreement": 0.8912179048074411,
+  "meets_gradia_targets": true,
+  "blockers": []
+ },
+ "preference_agreement": {
+  "same": 98,
+  "of": 98,
+  "wilson_95": [
+   0.9622800098783192,
+   0.9999999999999998
+  ]
+ }
+}

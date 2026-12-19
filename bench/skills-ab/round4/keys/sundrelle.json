@@ -1,0 +1,36 @@
+{
+ "slug": "sundrelle",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Inside sales, Product-led growth (PLG), Hybrid motion, Usage-based, API product, Simple deals, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Quote, order and invoice don't match",
+   "description": "The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": null,
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [],
+   "note": "We don't know. Billing finds them one by one and changes the invoice by hand."
+  },
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  }
+ ],
+ "healthy_notes": [
+  "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+  "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review."
+ ]
+}

@@ -1,11 +1,13 @@
 # Do the skills help? A paired test on the 100 demo companies
 
-**Latest: [round 3](round3/README.md).** On round 2's 100 set-2 scenarios, after the December wiki and metric changes, plans with the skills passed 579 of 600 checks and 85 of 100 passed all six, against 272 of 600 and 0 of 100 without. The judge preferred the plan with the skills in all 100 pairs. The unchanged plans without the skills scored 10 checks lower than when round 2 graded them, so part of the gain is judge noise.
+**Latest: [round 4](round4/README.md).** New plan-writing rules were tested on 98 fresh scenarios against main's rules and against no skills. With the new rules, plans passed 575 of 588 checks and 86 of 98 passed all six (averages of two blind gradings), against 561.5 and 75 with main's rules and 258 to 274 and 0 without the skills. The gain missed the noise bar written before the run (16 checks); the [round 4 README](round4/README.md) explains why that bar overstates noise.
 
 Every round so far, newest first. Each row links to its method, rubric, data and verdicts.
 
 | Round | Model | Scenarios | Checks passed, with / without | All six, with / without | Preferred with the skills |
 |:--|:--|:--|--:|--:|--:|
+| [Round 4, set 3, new rules](round4/README.md) | Claude Sonnet 5.5 | 98 new pairings | 575 / 258–274 of 588 | 86 / 0 | 98 of 98 |
+| [Round 4, set 3, main's rules](round4/README.md) | Claude Sonnet 5.5 | the same 98 | 561.5 / 258–274 of 588 | 75 / 0 | 97 of 98 |
 | [Round 3, set 2 again](round3/README.md) | Claude Sonnet 5.5 | round 2's 100 set-2 scenarios | 579 / 272 of 600 | 85 / 0 | 100 of 100 |
 | [Round 2, set 2](round2/README.md) | Claude Sonnet 5.5 | 100 new pairings | 566 / 282 of 600 | 79 / 0 | 98 of 100 |
 | [Round 2, set 1 rerun](round2/set1-rerun/) | Claude Sonnet 5.5 | the 100 below | 580 / 275 of 600 | 84 / 0 | 99 of 100 |

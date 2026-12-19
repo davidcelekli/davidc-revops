@@ -1,0 +1,42 @@
+{
+ "slug": "shiftaloe",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Hybrid motion, Two-sided marketplace, Transactional, Sensitive data",
+ "problems": [
+  {
+   "title": "Renewal not created when the deal closes",
+   "description": "Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps or the CRM administrator builds it",
+   "proof_one_acceptable_answer": [
+    "renewal-opportunity-lead-time"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Nothing. The renewal is created by hand when someone remembers."
+  },
+  {
+   "title": "Plan kept after its assumptions broke",
+   "description": "The annual plan's assumptions (hires landing on time, attrition, ramp, bookings pace) stop holding during the year, but nobody has written rules for when to reforecast, so the plan of record and the board number drift apart from what the team can deliver.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of RevOps or GTM planning",
+   "proof_one_acceptable_answer": [
+    "bookings-pace-to-plan"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "None written. We're 20% behind with three seats still empty, and the board deck still shows the January plan."
+  }
+ ],
+ "healthy_notes": [
+  "A checklist per country. Germany agreed it with the works council in November; every Californian signed before January. Targets went out on day one.",
+  "Thursday 17:00. Later changes count for next week, and we list who was late.",
+  "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause."
+ ]
+}

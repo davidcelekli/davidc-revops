@@ -1,0 +1,41 @@
+{
+ "slug": "betonrix",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Services-heavy, Physical product, Professional services",
+ "problems": [
+  {
+   "title": "Quotas set top-down without a capacity check",
+   "description": "The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and finance",
+   "proof_one_acceptable_answer": [
+    "quota-attainment"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "From the target. We divided it by the open seats and hired against that."
+  },
+  {
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the head of marketing and the CRO",
+   "proof_one_acceptable_answer": [
+    "sourced-pipeline-share"
+   ],
+   "leads_to": [
+    "Stale scoring model"
+   ],
+   "note": "Marketing is paid on lead count. Sales says most of them never had a budget."
+  }
+ ],
+ "healthy_notes": [
+  "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only."
+ ]
+}

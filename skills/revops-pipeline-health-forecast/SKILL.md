@@ -34,6 +34,7 @@ cite the primary source when available, and separate public findings from client
 | Rep capacity and territory balance | `revops-territories` |
 | Forecasting consumption revenue (usage-based) | not this skill: it forecasts committed bookings only and says how much consumption it left out |
 | Free-to-paid or self-serve conversion | not this skill: keep self-serve sign-ups out of the opportunity export, or give them their own type |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

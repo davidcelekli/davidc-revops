@@ -1,0 +1,52 @@
+{
+ "slug": "satellune",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Field sales, Physical product, Complex deals",
+ "problems": [
+  {
+   "title": "Quotes built outside the CRM",
+   "description": "Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quote, order and invoice don't match"
+   ],
+   "note": "In a spreadsheet on the rep's laptop; most are never linked to a deal."
+  },
+  {
+   "title": "Single-threaded deals",
+   "description": "Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales managers",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "One contact each, in all six. We met the person who signs on the last call, if at all."
+  },
+  {
+   "title": "Product launched before it can be quoted",
+   "description": "A new product or bundle goes on sale before its terms, pricing, CRM and CPQ products, price book entries, calculators, order forms and billing set-up exist.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the product owner runs the launch",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quotes built outside the CRM"
+   ],
+   "note": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand."
+  }
+ ],
+ "healthy_notes": [
+  "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record."
+ ]
+}

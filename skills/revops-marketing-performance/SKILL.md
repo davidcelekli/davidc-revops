@@ -40,6 +40,7 @@ cite the primary source when available, and separate public findings from client
 | Forecast, coverage, pipeline hygiene | `revops-pipeline-health-forecast` |
 | A board or QBR page of these numbers | `revops-dashboards`; checking a claim on a slide: `revops-board-deck-check` |
 | Ad account tuning, bids, creative | not this skill (see `paid-ads`) |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

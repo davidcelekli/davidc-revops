@@ -1,0 +1,25 @@
+{
+ "slug": "tavolzi",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Enterprise, Hybrid motion, Inside sales, Hybrid pricing, Physical product, Simple deals, Vertical SaaS",
+ "problems": [
+  {
+   "title": "RPO read as a revenue forecast",
+   "description": "Contracted revenue not yet recognised (RPO and cRPO) is used as the revenue forecast, although it leaves out pay-as-you-go and arrears-billed usage and depends on when customers consume.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "finance",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "It is everything signed, so the board uses it as next year's revenue."
+  }
+ ],
+ "healthy_notes": [
+  "The meter writes the line at the contract rate, and finance samples ten a month.",
+  "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded."
+ ]
+}

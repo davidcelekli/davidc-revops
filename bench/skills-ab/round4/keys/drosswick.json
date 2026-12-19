@@ -1,0 +1,51 @@
+{
+ "slug": "drosswick",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition",
+  "The RevOps operating system"
+ ],
+ "segments": "Early-stage, Inside sales, Product-led growth (PLG), Hybrid motion, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Nobody does. Finance finds one when the customer complains about the invoice."
+  },
+  {
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and sales managers",
+   "proof_one_acceptable_answer": [
+    "close-date-push-rate"
+   ],
+   "leads_to": [
+    "Fixed coverage rule"
+   ],
+   "note": "Nothing changed. The same forty deals with last quarter's dates are on the list again."
+  },
+  {
+   "title": "Overdue invoices not chased",
+   "description": "First invoices go out late and overdue balances sit with no owner, so cash arrives weeks after it should.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "finance for collections",
+   "proof_one_acceptable_answer": [
+    "days-sales-outstanding"
+   ],
+   "leads_to": [],
+   "note": "Nobody owns it. We notice when cash is short."
+  }
+ ],
+ "healthy_notes": [
+  "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+  "Four, written in the plan: pace, seats, leavers and projected coverage. Two fired in May; we re-forecast as a named version and left quotas alone.",
+  "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part."
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "kestrelane",
+ "stage": "Renewal and expansion",
+ "scope": [
+  "Renewal and expansion",
+  "Sales and deal execution"
+ ],
+ "segments": "Mid-market, Field sales, Seat subscription, Software platform, Complex deals, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Single-threaded deals",
+   "description": "Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "sales managers",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "One contact each, in all six. We met the person who signs on the last call, if at all."
+  },
+  {
+   "title": "Usage revenue forecast like bookings",
+   "description": "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "finance with RevOps and customer success",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "We put the commitment in the month it was signed, like any booking, and call that the revenue."
+  },
+  {
+   "title": "Product launched before it can be quoted",
+   "description": "A new product or bundle goes on sale before its terms, pricing, CRM and CPQ products, price book entries, calculators, order forms and billing set-up exist.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the product owner runs the launch",
+   "proof_one_acceptable_answer": [
+    "quote-data-integrity"
+   ],
+   "leads_to": [
+    "Quotes built outside the CRM"
+   ],
+   "note": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand."
+  }
+ ],
+ "healthy_notes": [
+  "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+  "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+  "The rep sets a revisit date from the reason, the competitor's renewal for most. Ops sends the due list monthly; no-need losses aren't on it."
+ ]
+}

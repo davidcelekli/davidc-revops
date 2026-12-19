@@ -1,0 +1,39 @@
+{
+ "slug": "skolvente",
+ "stage": "Sales and deal execution",
+ "scope": [
+  "Sales and deal execution"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Seat subscription, Sensitive data, Vertical SaaS",
+ "problems": [
+  {
+   "title": "Forecast bias: sandbagging and happy ears",
+   "description": "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "sales leadership",
+   "proof_one_acceptable_answer": [
+    "forecast-accuracy"
+   ],
+   "leads_to": [],
+   "note": "Two managers are always 30% high. We take it off in our heads."
+  },
+  {
+   "title": "Self-serve and sales run as separate funnels",
+   "description": "Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "pqa-to-opportunity-rate"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "When a rep notices. One customer had bought online the day before and got a higher quote from us."
+  }
+ ],
+ "healthy_notes": [
+  "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+  "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
+  "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader."
+ ]
+}

@@ -33,6 +33,7 @@ cite the primary source when available, and separate public findings from client
 | Before letting AI agents read the CRM | this skill first: duplicates and conflicting records mislead agents |
 | "Are our fields documented?", "which automations are failing or were changed untested?", "do our stages have exit criteria?" | this skill, with the governance exports below |
 | Lead routing, lead status or queue checks | not covered yet (needs a lead export with status and queues) |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

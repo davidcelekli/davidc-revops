@@ -1,0 +1,51 @@
+{
+ "slug": "plumeroot",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "The RevOps operating system"
+ ],
+ "segments": "Early-stage, Inside sales, Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Onboarding without success criteria",
+   "description": "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "the head of onboarding or customer success",
+   "proof_one_acceptable_answer": [
+    "time-to-value",
+    "onboarding-duration"
+   ],
+   "leads_to": [],
+   "note": "We show the product and ask for questions. There is no written plan."
+  },
+  {
+   "title": "AI workflows without an owner",
+   "description": "AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the GTM engineer or systems owner builds",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was."
+  },
+  {
+   "title": "Reviews without actions",
+   "description": "Hygiene reviews, lookbacks and QBRs end in discussion, not in CRM changes or owned commitments, so the same problems return.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the meeting's chair for actions",
+   "proof_one_acceptable_answer": [
+    "crm-update-cutoff-compliance"
+   ],
+   "leads_to": [
+    "Stale pipeline left open"
+   ],
+   "note": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down."
+  }
+ ],
+ "healthy_notes": [
+  "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
+  "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap."
+ ]
+}

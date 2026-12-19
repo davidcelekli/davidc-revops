@@ -1,0 +1,53 @@
+{
+ "slug": "sallowmere",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "Marketing and demand"
+ ],
+ "segments": "Mid-market, Product-led growth (PLG), Seat subscription, Software platform, Simple deals, Low data sensitivity, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Quotas set top-down without a capacity check",
+   "description": "The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps and finance",
+   "proof_one_acceptable_answer": [
+    "quota-attainment"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "From the target. We divided it by the open seats and hired against that."
+  },
+  {
+   "title": "Unclear ownership of expansion",
+   "description": "Nobody has decided whether sales or customer success owns upsell, cross-sell and renewal at existing customers, so expansion is missed, fought over or paid twice.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the CRO or CEO decides",
+   "proof_one_acceptable_answer": [
+    "opportunity-win-rate",
+    "net-revenue-retention"
+   ],
+   "leads_to": [
+    "Leads at owned accounts misrouted"
+   ],
+   "note": "It isn't written. Whoever hears about it first works it, and twice both did."
+  },
+  {
+   "title": "Leads at owned accounts misrouted",
+   "description": "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-reassignment-rate"
+   ],
+   "leads_to": [],
+   "note": "It goes round robin like any other lead, and the account owner hears about it from the customer."
+  }
+ ],
+ "healthy_notes": [
+  "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise."
+ ]
+}

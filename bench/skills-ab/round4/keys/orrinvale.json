@@ -1,0 +1,41 @@
+{
+ "slug": "orrinvale",
+ "stage": "Delivery and customer success",
+ "scope": [
+  "Delivery and customer success",
+  "The RevOps operating system"
+ ],
+ "segments": "Early-stage, Product-led growth (PLG), Usage-based, Data product, Simple deals, Sensitive data",
+ "problems": [
+  {
+   "title": "Health score never tested against churn",
+   "description": "The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "CS operations or RevOps",
+   "proof_one_acceptable_answer": [
+    "health-score-churn-lift"
+   ],
+   "leads_to": [
+    "Renewals worked late, through new-business stages"
+   ],
+   "note": "Logins and a gut feel. We never checked it against who left."
+  },
+  {
+   "title": "AI workflows without an owner",
+   "description": "AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "the GTM engineer or systems owner builds",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was."
+  }
+ ],
+ "healthy_notes": [
+  "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+  "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
+  "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
+  "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point."
+ ]
+}

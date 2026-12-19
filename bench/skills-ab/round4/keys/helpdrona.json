@@ -1,0 +1,25 @@
+{
+ "slug": "helpdrona",
+ "stage": "Contract to cash and revenue recognition",
+ "scope": [
+  "Contract to cash and revenue recognition"
+ ],
+ "segments": "Small business (SMB), Hybrid motion, Usage-based, Software platform, Horizontal SaaS",
+ "problems": [
+  {
+   "title": "Overdue invoices not chased",
+   "description": "First invoices go out late and overdue balances sit with no owner, so cash arrives weeks after it should.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "finance for collections",
+   "proof_one_acceptable_answer": [
+    "days-sales-outstanding"
+   ],
+   "leads_to": [],
+   "note": "Nobody owns it. We notice when cash is short."
+  }
+ ],
+ "healthy_notes": [
+  "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
+  "The meter writes the line at the contract rate, and finance samples ten a month."
+ ]
+}

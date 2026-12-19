@@ -1,0 +1,64 @@
+{
+ "slug": "vialtrop",
+ "stage": "The RevOps operating system",
+ "scope": [
+  "The RevOps operating system"
+ ],
+ "segments": "Mid-market, Field sales, Physical product, Complex deals",
+ "problems": [
+  {
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the data and integration",
+   "proof_one_acceptable_answer": [
+    "time-to-provision",
+    "won-without-provisioning"
+   ],
+   "leads_to": [
+    "Booked deal differs from the contract"
+   ],
+   "note": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in."
+  },
+  {
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps for the sync and rules",
+   "proof_one_acceptable_answer": [
+    "booking-accuracy"
+   ],
+   "leads_to": [],
+   "note": "A person ticks a box. The amount on the deal is the rep's last guess, and the contract says something else."
+  },
+  {
+   "title": "Forecast call on stale data",
+   "description": "The weekly forecast call runs before the pipeline is updated and cleaned, so the number rests on old close dates, stages and amounts.",
+   "severity_one_reading": "high",
+   "owner_one_acceptable_answer": "RevOps sets the cutoff and reports",
+   "proof_one_acceptable_answer": [
+    "crm-update-cutoff-compliance",
+    "forecast-accuracy"
+   ],
+   "leads_to": [
+    "Forecast bias: sandbagging and happy ears"
+   ],
+   "note": "There is no cutoff. Half the pipeline is updated during the call."
+  },
+  {
+   "title": "Automation changes made without testing",
+   "description": "CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps or sales systems",
+   "proof_one_acceptable_answer": [
+    "automation-failure-rate"
+   ],
+   "leads_to": [],
+   "note": "Straight in production on a Friday. We found out on Monday."
+  }
+ ],
+ "healthy_notes": [
+  "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+  "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour."
+ ]
+}

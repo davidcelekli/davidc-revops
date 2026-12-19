@@ -34,6 +34,7 @@ cite the primary source when available, and separate public findings from client
 | Reading the contract itself (term, notice, cap with page citations) | `revops-contract-extract` first, then this skill on its output |
 | A dashboard of the ARR bridge or retention | `revops-dashboards` (its one-period window, `"window": "period"`, matches retention.csv's bridge_* columns; its default is trailing 12 months) |
 | Writing the renewal email or running the save play | not this skill (see `customer-success`) |
+| Interview notes rather than data, or a 90-day plan for leadership | `revops-complete-audit` (follow its rules for writing a plan from interview notes) |
 
 ## Inputs
 

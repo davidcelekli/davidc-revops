@@ -1,0 +1,27 @@
+{
+ "slug": "haulbrix",
+ "stage": "Marketing and demand",
+ "scope": [
+  "Marketing and demand"
+ ],
+ "segments": "Enterprise, Field sales, Transactional, Physical product, Low data sensitivity",
+ "problems": [
+  {
+   "title": "Stale scoring model",
+   "description": "Lead and account scores were set once and never tested against wins, and engagement never decays.",
+   "severity_one_reading": "medium",
+   "owner_one_acceptable_answer": "RevOps",
+   "proof_one_acceptable_answer": [
+    "lead-stage-conversion-rate"
+   ],
+   "leads_to": [],
+   "note": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins."
+  }
+ ],
+ "healthy_notes": [
+  "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
+  "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+  "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
+  "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose."
+ ]
+}
