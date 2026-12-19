@@ -6,7 +6,7 @@ Not legal, tax or accounting advice. Every exception below is *possible* and nee
 
 ## Data check
 
-- Deals file: 244 rows, 160 deals, closed 2025-01-07 to 2026-10-03.
+- Deals file: 244 rows, 160 deals, close dates 2025-01-07 to 2026-10-03.
 - Expected columns missing: none.
 - Duplicate deal and product lines: 0.
 - Date order, decided once per file from all its date columns: deals no day/month dates (ISO or month names), nothing to decide; invoices no day/month dates (ISO or month names), nothing to decide.
@@ -34,27 +34,27 @@ Full list: `deal_checks.csv` (worst first).
 
 - Weighted average discount: **14.4%**; median 17.4%; 81% of deals discounted.
 - By band: 0% 21, 0-10% 10, 10-20% 38, 20-30% 36, 30%+ 5.
-- By segment (each deal counted once, not by value): Enterprise 14.4%, Mid-market 13.7%, Startups 20.7%.
+- By segment (value-weighted): Enterprise 14.1% (median 16.6%, n=44), Mid-market 13.7% (median 15.0%, n=46), Startups 21.3% (median 20.1%, n=20); simple mean per deal (each deal counted once, not by value): Enterprise 14.4%, Mid-market 13.7%, Startups 20.7%.
 - By product (weighted): Platform seat 14.5% (110 deals), Premium support 12.3% (23 deals), Reconciliation add-on 13.5% (38 deals).
-- Last 14 days [pack default] of the quarter: 18 deals averaging 22.4% vs 13.9% for the rest of the quarter. InsideSales Labs found lower win rates at quarter end (2017, general B2B [vendor]); it gives no day window.
-- Week of quarter (fiscal year starts in month 1): wk 1 23.1% (6), wk 2 12.8% (8), wk 3 9.5% (9), wk 4 9.3% (6), wk 5 14.5% (10), wk 6 9.5% (8), wk 7 16.4% (11), wk 8 17.2% (6), wk 9 7.6% (3), wk 10 16.1% (13), wk 11 13.6% (11), wk 12 19.7% (8), wk 13 22.9% (11).
+- Last 14 days [pack default] of the quarter: 18 deals averaging 22.4% vs 13.9% for the rest of the quarter (simple mean per deal; value-weighted 19.8% vs 13.5%). InsideSales Labs found lower win rates at quarter end (2017, general B2B [vendor]); it gives no day window.
+- Week of quarter (fiscal year starts in month 1; value-weighted discount, deals in brackets; simple means per deal are in the JSON): wk 1 23.0% (6), wk 2 13.1% (8), wk 3 9.3% (9), wk 4 7.6% (6), wk 5 14.4% (10), wk 6 8.8% (8), wk 7 17.2% (11), wk 8 16.1% (6), wk 9 8.6% (3), wk 10 13.4% (13), wk 11 13.4% (11), wk 12 16.1% (8), wk 13 20.9% (11).
 - Discounts near an approval line (within 2 points [pack default]; flagged at 5+ deals under and 3x as many under as over [pack default]): 10% line: 10 just under, 5 just over; 20% line: 19 just under, 6 just over (**discounts cluster just under the 20% approval line**); 30% line: 6 just under, 1 just over (**discounts cluster just under the 30% approval line**).
 - Exceptions granted again and again (on 20% [pack default] or more of won deals, overall or in a segment with 10+ won deals [pack default]): price_lock on 14 of 44 (32%, 95% interval 20-47%) Enterprise deals; payment terms: monthly on 10 of 44 (23%, 95% interval 13-37%) Enterprise deals; payment terms: net_60 on 10 of 46 (22%, 95% interval 12-36%) Mid-market deals.
 - Round-number discounts (multiples of 5%): 33% of discounted deals (flag above 40% [pack default]; Winning by Design [practitioner]).
 - Deal size and term explain **5%** of the variation in discount (flag under 30% [pack default]; Ibbaka's dispersion test [practitioner]).
 
-| Rep | Deals | Avg discount | vs team |
-|---|---|---|---|
-| R07 | 17 | 25.5% | 1.67x **outlier** |
-| R01 | 10 | 17.5% | 1.15x |
-| R02 | 16 | 14.3% | 0.93x |
-| R06 | 13 | 14.2% | 0.93x |
-| R08 | 16 | 13.5% | 0.88x |
-| R05 | 17 | 13.3% | 0.87x |
-| R04 | 11 | 10.6% | 0.7x |
-| R03 | 10 | 9.8% | 0.64x |
+| Rep | Deals | Weighted discount | Median | Simple mean | vs team (simple mean) |
+|---|---|---|---|---|---|
+| R07 | 17 | 23.9% | 25.0% | 25.5% | 1.67x **outlier** |
+| R01 | 10 | 17.5% | 16.9% | 17.5% | 1.15x |
+| R02 | 16 | 13.0% | 18.4% | 14.3% | 0.93x |
+| R06 | 13 | 16.6% | 15.0% | 14.2% | 0.93x |
+| R08 | 16 | 14.0% | 15.0% | 13.5% | 0.88x |
+| R05 | 17 | 12.6% | 15.0% | 13.3% | 0.87x |
+| R04 | 11 | 12.5% | 9.1% | 10.6% | 0.7x |
+| R03 | 10 | 8.6% | 8.5% | 9.8% | 0.64x |
 
-Outlier: 1.5x the team average with 5+ deals [pack default].
+Weighted discount: sum(list x discount) / sum(list) on each deal's first-year list value, one-time fees included, the same base as the overall weighted discount; the wiki asks for the total contract value, which differs only for ramp deals, over the rep's won deals, 100% discounts left out (the wiki's average discount). Simple mean: each deal counted once, whatever its size. Outlier: a simple mean 1.5x the team's simple mean with 5+ deals [pack default]; compare the weighted column before calling it behaviour.
 
 | Discount band | Deals | Win rate | 95% interval |
 |---|---|---|---|

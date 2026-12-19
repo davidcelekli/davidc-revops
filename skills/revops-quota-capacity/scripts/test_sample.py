@@ -30,9 +30,10 @@ ARGS = ["--roster", os.path.join(SAMPLE, "roster.csv"), "--bookings", os.path.jo
 OUTPUTS = ("report.md", "capacity.csv", "ramp_curve.csv", "attrition.csv", "attainment.csv", "quota_ote.csv",
            "seasonality.csv", "comp_audit.csv", "replan.csv", "comp_one_pager.md", "quota_capacity_summary.json")
 IN_YEAR = os.path.join(SAMPLE, "in-year")
-IY_ARGS = ["--roster", os.path.join(IN_YEAR, "roster.csv"), "--bookings", os.path.join(IN_YEAR, "bookings.csv"),
-           "--comp-plan", os.path.join(IN_YEAR, "comp_plan.json"), "--config", os.path.join(IN_YEAR, "config.json"),
-           "--as-of", "2027-06-30"]
+IY_PLAIN = ["--roster", os.path.join(IN_YEAR, "roster.csv"), "--bookings", os.path.join(IN_YEAR, "bookings.csv"),
+            "--comp-plan", os.path.join(IN_YEAR, "comp_plan.json"), "--config", os.path.join(IN_YEAR, "config.json")]
+IY_ARGS = IY_PLAIN + ["--acknowledgements", os.path.join(IN_YEAR, "acknowledgements.csv"), "--as-of", "2027-06-30"]
+IY_OUTPUTS = OUTPUTS + ("acknowledgements.csv",)
 
 
 def run(*argv):
@@ -102,6 +103,16 @@ class Sample(unittest.TestCase):
         self.assertTrue(sp["Multi-year bonus"].startswith("flag: no end date"))
         self.assertEqual(self.s["comp"]["spiff_cost_share"], 0.125)
         self.assertIn("QC-SPIFF-2", self.ids)
+
+    def test_quarter_end_discount_is_list_value_weighted(self):
+        # was the simple mean of per-booking discounts (18.61% vs 9.83%); now weighted by list value as the wiki
+        # defines it, with the median beside it. The gap still clears 5 points, so "with deeper discounts" stays
+        b = self.s["bunching"]
+        self.assertEqual((b["discount_tail"], b["discount_rest"]), (18.4575, 9.9556))
+        self.assertEqual((b["discount_tail_median"], b["discount_rest_median"]), (18.0, 10.0))
+        self.assertIn("deeper discounts", " ".join(f["finding"] for f in self.s["findings"] if f["id"] == "QC-PAY-1"))
+        self.assertNotIn("plan_acknowledgement", self.s)
+        self.assertFalse(os.path.exists(os.path.join(self.out, "acknowledgements.csv")))
 
     def test_even_split_against_seasonality_and_bunching(self):
         self.assertIn("QC-SEA-1", self.ids)
@@ -285,9 +296,40 @@ class InYear(unittest.TestCase):
                          {"DE": 5, "FR": 3, "GB": 2, "JP": 1, "NL": 3, "US-CA": 2, "US-NY": 2})
         self.assertIn("Not legal advice", self.report)
 
+    def test_acknowledgements_measured(self):
+        a = self.s["plan_acknowledgement"]
+        self.assertEqual((a["plan_version"], a["effective_date"], a["recheck_date"]),
+                         ("FY2027 sales plan (invented)", "2027-01-01", "2027-01-31"))
+        by = a["by_country"]
+        self.assertEqual(by["US-CA"]["at_effective"], {"signed": 1, "on_plan": 2, "rate": 0.5})   # typed: 80%
+        self.assertEqual(by["US-NY"]["at_effective"], {"signed": 2, "on_plan": 2, "rate": 1.0})
+        self.assertEqual((by["DE"]["at_effective"]["rate"], by["DE"]["at_30_days"]["rate"]), (0.5, 0.75))
+        self.assertEqual(sorted(a["unsigned"]), ["Ethan Brooks", "Jonas Albrecht", "Kenji Mori"])
+        self.assertEqual(a["late"], ["Anke Vogel", "Harry Clarke", "Lucas Moreau"])
+        ca = [x for x in rows(os.path.join(self.out, "comp_audit.csv")) if x["check"] == "law_US-CA"]
+        self.assertIn("1 of 2 (50%)", ca[0]["evidence"])
+        self.assertIn("Ethan Brooks (signed another version only)", ca[0]["evidence"])
+
+    def test_acknowledgement_decoys(self):
+        st = {x["rep"]: x["status"] for x in rows(os.path.join(self.out, "acknowledgements.csv"))}
+        for r in ("Grace Kim", "Owen Walsh", "Maya Torres", "Marta Weber"):
+            self.assertEqual(st[r], "signed on time", r)
+        self.assertNotIn("Tom Fischer", st)
+        self.assertNotIn("Dana Contractor", st)
+        self.assertEqual(self.s["plan_acknowledgement"]["not_on_roster"], ["Dana Contractor"])
+
+    def test_without_the_file_the_typed_share_is_labelled_as_stated(self):
+        out = os.path.join(self.tmp, "plain")
+        code, _ = run(*IY_PLAIN, "--as-of", "2027-06-30", "--out", out)
+        self.assertEqual(code, 0)
+        ca = [x for x in rows(os.path.join(out, "comp_audit.csv")) if x["check"] == "law_US-CA"]
+        self.assertEqual(ca[0]["status"], "flag")
+        self.assertIn("80% (as stated in the comp plan, not measured)", ca[0]["evidence"])
+        self.assertFalse(os.path.exists(os.path.join(out, "acknowledgements.csv")))
+
     def test_a_dip_of_one_month_is_not_a_trigger(self):
         out = os.path.join(self.tmp, "march")
-        code, _ = run(*IY_ARGS[:-1], "2027-03-31", "--out", out)
+        code, _ = run(*IY_ARGS[:-1], "2027-03-31", "--out", out)   # --as-of is last
         self.assertEqual(code, 0)
         with open(os.path.join(out, "quota_capacity_summary.json"), encoding="utf-8") as fh:
             t = {x["trigger"]: x for x in json.load(fh)["replan"]["triggers"]}
@@ -296,13 +338,13 @@ class InYear(unittest.TestCase):
         self.assertEqual(t["T3_attrition"]["fired"], "no")    # 2 leavers: over 1.5x but not 2 more than expected
 
     def test_examples_match_a_fresh_run(self):
-        for name in OUTPUTS:
+        for name in IY_OUTPUTS:
             with self.subTest(name=name):
                 self.assertTrue(filecmp.cmp(os.path.join(EXAMPLES, "in-year", name), os.path.join(self.out, name),
                                             shallow=False), f"examples/in-year/{name} is stale: regenerate it")
 
     def test_outputs_carry_no_absolute_paths(self):
-        for name in OUTPUTS:
+        for name in IY_OUTPUTS:
             with open(os.path.join(self.out, name), encoding="utf-8") as fh:
                 self.assertNotIn(ROOT, fh.read(), name)
 

@@ -75,14 +75,22 @@ Board metrics: a `board_metrics` widget (`data`: the bridge CSV; `finance`: peri
 as a table of net new ARR, SaaS quick ratio, magic number, CAC payback, burn multiple and Rule of
 40 for the last period (or `selected`). When the finance file also has `cash`, `headcount`,
 `customers_start` and `customers_churned`, `ltv` or `cac`, the table adds runway (cash ÷
-monthly net burn; a period still running counts only the days it has run), ARR per employee, logo churn rate, LTV and
+monthly net burn), ARR per employee, logo churn rate, LTV and
 LTV:CAC; a missing input says "not assessed", and LTV and LTV:CAC need a `churn_basis` column or stay "not
 assessed". Nothing is estimated. Without those columns the table is unchanged. Each row states the formula variant and window it uses:
 magic number is the ARR version with S&M lagged one period; "CAC payback (net new ARR)" is prior-period
 S&M ÷ (net new ARR × gross margin) × 12, named for its revenue term because `revops-marketing-performance`'s
 CAC payback is on new-customer ARR (the wiki's cac-payback-period page lists both); burn multiple is "not defined" when net new ARR is zero or negative;
 Rule of 40 is ARR growth plus free-cash-flow margin over the same trailing 12 months. A metric
-whose inputs are missing says which.
+whose inputs are missing says which. Gross margin may be given as 74, "74%" or 0.74 (`gross_margin`,
+`gross_margin_pct` or `gm_pct`): a value at or below 1 is read as a fraction, and the row says so.
+Every row reads the same coverage of the period. A period counts as still running only when the
+finance file's `through_date` (or `data_through`) falls before the period's last day; then runway
+divides the burn by the days covered and every row's window says "to <date> only". `as_of` alone
+never shortens a period: when it falls inside one with no `through_date`, the rows say the period
+was read as full; a `through_date` that isn't a date, or falls before the period, is said too.
+A cohort `retention` file whose `grr_pct` never passes 1 gets a warning that it looks like
+fractions (the `_pct` columns are percents, and other widgets read the same file).
 
 Rates: give an hbar or column `low`, `high` and `n` columns and each bar gets its 95% interval
 whisker, the tooltip reads "62% (95% CI 51–72%, n=48)" and under 30 it says "small sample". When

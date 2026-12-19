@@ -173,9 +173,10 @@ cut.
 
 | Analysis | What it shows | Source |
 |---|---|---|
-| Bands, segment, product, rep | where discounting concentrates; reps at 1.5x the team average or more, with 5+ deals | [pack default] |
-| Week of quarter (1-13) | average discount by week of the fiscal quarter | spec §5; weeks are a [pack default] cut |
-| Last 14 days of the quarter vs the rest | quarter-end pressure. The 14-day window is a [pack default]. InsideSales Labs data (2017, general B2B) showed lower win rates at quarter end, as context only; it gives no day window | [vendor] |
+| Bands, segment, product, rep | where discounting concentrates. Segment, rep and week of quarter lead with the wiki's average discount: Σ(list × discount) ÷ Σ list over the group's won deals (`weighted_discount`, `by_segment_weighted`), 100% discounts left out, with the median deal discount beside it, by the same function as `discount_by_band.csv`, so the two agree. A group in more than one currency gets no weighted figure. The simple mean of per-deal discounts (each deal counted once) is kept and labelled (`avg_discount`, `by_segment`, `late_avg`, `other_avg`; `simple_mean_basis` says so). The rep outlier rule stays on the simple mean: 1.5x the team's simple mean or more, with 5+ deals; read the weighted column before calling it behaviour | wiki average discount by band; outlier ratio [pack default] |
+| Week of quarter (1-13) | average discount by week of the fiscal quarter, value-weighted with the median and the simple mean beside it | spec §5; weeks are a [pack default] cut |
+| Last 14 days of the quarter vs the rest | quarter-end pressure, as a simple mean per deal (`late_avg`, `other_avg`) with the value-weighted pair beside it (`late_weighted`, `other_weighted`). The 14-day window is a [pack default]. InsideSales Labs data (2017, general B2B) showed lower win rates at quarter end, as context only; it gives no day window | [vendor] |
+| Discount approval time (deals file) | with `requested_at` and `approved_at` on the deals file: median and 90th percentile in business hours (`approval_business_hours`, `business_hours` [9, 17], Monday to Friday) and, labelled, in calendar hours (`approval_hours`, kept as it was). The deals file can't show time waiting on the rep, so this is not the deal desk turnaround metric; that needs `--approval-requests` (Deal process) | [pack default] clock |
 | Round numbers | share of discounts on multiples of 5%; habit rather than a calculation | Winning by Design reads high, round discounts as a sign of weak process [practitioner]; the 40% flag is a [pack default] |
 | Explained variation | R-squared of discount on log deal size and term years. A low share means discounts are ad hoc or the reasons aren't recorded. "Not testable" when size, term or discount doesn't vary; "too few deals" under 10 | Ibbaka's dispersion test [practitioner]; the 30% flag is a [pack default] |
 | Win rate by band | only with lost deals; open deals left out; confounded by deal size and competition | Umbrex analysis set [practitioner] |
@@ -394,7 +395,7 @@ invoice file with no deal ID column means reconciliation is "not assessed".
 `bunching_min_under` (5), `bunching_ratio` (3), `repeat_exception_share` (0.2),
 `repeat_exception_min_deals` (10), `one_time_units` (see One-time fees), `small_sample_n` (30), `double_billing_overlap` (0.5), `credit_match_days` (60),
 `date_order` ("auto"), `fx_rates` ({}; see Currencies). For the optional deal-process inputs (see Deal
-process): `late_stages`, `security_review_late_days` (30), `early_stages`, `quote_order_tolerance_pct`
+process): `late_stages`, `security_review_late_days` (30; `false` switches the window off), `early_stages`, `quote_order_tolerance_pct`
 (0.5), `business_hours` ([9, 17]), `approval_sla_hours`, `redline_floor` (off), `size_bands`
 ([25000, 100000]).
 
@@ -407,23 +408,39 @@ the policy printed in `deal_desk_summary.json` unless your policy sets them. Hea
 
 ### Procurement and security review (`--deal-events`)
 
-One row per event: `deal_id`, `event`, `date`, optional `stage` (the deal's stage when it happened)
-and `segment` (else the deals file's). Event names are read loosely: security review requested and
-completed (words like security, questionnaire, vendor risk, with requested or completed); contract or
+One row per event: `deal_id`, `event`, `date`, optional `stage` (the deal's stage when it happened),
+`segment` (else the deals file's), `review_type` (trust centre, SIG, CAIQ, the customer's own), and
+`deal_type` and `paper` when the deals file lacks them. Event names are read loosely: security review requested,
+the seller's completed answers (answered, submitted, returned, or questionnaire completed), the buyer's approval
+(approved, passed, cleared, accepted, signed off) and a completion that doesn't say whose step it was (completed,
+done, closed, finished), with words like security, questionnaire, vendor risk; contract or
 legal sent; a redline round (redline or markup); a returned contract; signed (whole words: signed,
 signature, executed). A returned contract counts as a redline round only when the file has no redline
 events at all, so a team that logs both is not counted twice; `redline_source` says which was used.
 Unrecognised names, undated rows and deals missing from the deals file are counted, not used.
 
 - **Contract cycle time:** signature minus the first contract sent, in calendar days; median and
-  80th percentile, overall and by segment. A signature before the first send is "not assessed". The
+  80th percentile, overall and by segment, deal-size band (`size_bands` on annual list value) and paper (`paper`,
+  `contract_paper`, `paper_type` on the deals or events file). Automatic renewals and self-serve or
+  click-through deals are left out and listed by reason (`left_out`), read from a deal type column (`deal_type`,
+  `opportunity_type`; words like auto-renew, evergreen, self-serve, click-through, online) or the `self_serve` and
+  `auto_renewed` flags, as the wiki defines. A negotiated renewal stays in: it has its own contract round. A missing deal type or paper column is named in
+  `columns_missing` and in the report. Redline counts still cover every contract. A signature before the first send is "not assessed". The
   definition and the percentile follow the wiki's contract cycle time page, whose formula is its own
   reasoning [pack default]. For scale only: Common Paper's 2024 benchmark of standard templates gives
   a median of about 3 days for small businesses and 4 for enterprises [vendor]; negotiated contracts
   take longer.
-- **Security review cycle time:** the first request to the first completion after it, calendar
-  days; median and 80th percentile by segment; open reviews counted apart.
-- **Found late:** a review first asked for at a late stage or `security_review_late_days` (30) days
+- **Security review cycle time:** calendar days from the first request to the buyer's approval, the wiki's
+  definition; median and 80th percentile by segment and by `review_type`; open reviews counted apart. Which event ends
+  a review is decided once per file (`clock_end`), as `redline_source` is: when the file logs buyer approvals, a
+  review ends at its approval, a completed event before it is read as the seller's answers, and a review with
+  answers but no approval is open. Seller time (request to the seller's completed answers, `seller_days`) and buyer
+  time (answers to approval, `buyer_days`) are reported apart. A file with one completion event per review keeps
+  that event as the end and says the split is not assessed. A file whose only completion is the seller's answers
+  gives seller time only: cycle time to approval is not assessed (`clock_end` says so) and the reviews count as open.
+- **Found late, the wiki's rule** (`late_rate_wiki`, reported first): reviews first asked for at a late stage ÷ all
+  reviews, open ones included; reviews with no stage recorded are counted in `late_stage_unknown`.
+- **Found late, the pack's rule** (`late`, `late_rate`, labelled "pack rule"): a review first asked for at a late stage or `security_review_late_days` (30) days
   or less before close (the deals file's close date, else the signature; a lost deal's date is not a
   close, so lost deals are judged by stage only). Late stages: `late_stages`
   if set, else stage names with commit, contract, legal, closing, signature, procurement or closed
@@ -475,12 +492,22 @@ confounding caveat: hard deals can draw both an early discount and a loss.
 ### Deal desk turnaround (`--approval-requests`)
 
 `request_id`, `deal_id`, `level` (the approver or level), `requested_at` (when the request was
-complete), `decided_at`, optional `decision`, `request_type`. Turnaround is business hours between
-them, Monday to Friday, `business_hours` ([9, 17]) [pack default; public holidays are not known].
+complete), `decided_at`, optional `decision`, `request_type`, and time waiting on the rep: `waiting_on_rep_at` and
+`rep_replied_at` (one pause), or `waiting_on_rep_hours`. Turnaround (`definition` in the summary) is business hours
+between the request and the decision, Monday to Friday, `business_hours` ([9, 17]) [pack default; public holidays
+are not known], less the business hours waiting on the rep: the wiki stops the clock for it. A decided request still
+waiting on the rep with no end time is "not assessed"; an open one, or one whose status says it is with the rep
+(waiting on rep, sent back, info requested), is pending, not a miss. By `request_type` (`by_request_type`) as well
+as by level; a missing request type or pause column is named in the output.
 Two stamps with offsets are read in the requester's offset; one with an offset and one without is
 "not assessed: mixed time zones"; a decision before the request is "not assessed". Per level: n,
 median, 90th percentile and the share within the service level; the last two weeks of the quarter
-are reported apart. Service level, `approval_sla_hours`: by approver title or rank, default 8
+are reported apart. **SLA compliance** (`sla_compliance`, and `within_rate` per level): requests decided within
+their level's service level ÷ requests whose service level fell due by the end of the as-of day. An open request
+past its due time (`due_at`, the request time plus the service level in business hours, moved by any pause) is a
+miss, listed in `open_past_due`; an open request not yet due is pending. `over_sla` lists decided requests only. The
+as-of date is `--as-of`, else the latest close or invoice date in the files (`as_of_source` says which, and the report
+says when it was inferred); a request asked for after it is "open, asked for after the as-of date" and not judged. Service level, `approval_sla_hours`: by approver title or rank, default 8
 business hours for rank 1 and 16 for ranks 2 and 3 (one and two business days, the pack's existing
 service levels). GitLab's deal desk targets resolution within 8 hours for a basic quote request up to
 48 for complex ones and a first response within 6 business hours; Sourcegraph's deal desk service
@@ -492,7 +519,9 @@ first-pass acceptance (GitLab targets 95%).
 ### Average discount by band (`--discount-bands`)
 
 Won deals, value-weighted (1 - sum of net / sum of list on each deal's first-year value, one-time fees
-included, the same base as the report's weighted discount) with the median
+included, the same base as the report's weighted discount; the same function as the Discounting section's
+segment, rep and week cuts; the wiki asks for the total contract value, which differs only for ramp deals,
+`weighted_basis`) with the median
 deal discount beside it, by deal size (`size_bands` edges on annual list value, [25000, 100000]
 [pack default; PostHog's published discount ladder starts at $25k a year]), segment, the approval
 level the discount needs under the policy, and week of quarter. 100% discounts (trials, credits)

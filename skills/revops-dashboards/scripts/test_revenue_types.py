@@ -197,6 +197,23 @@ class ArrBridge(Base):
         self.assertIn("NRR 104.2%, GRR 90.1% (trailing 12 months, from ret.csv)", m["so_what"])
         self.assertNotIn("bridge totals", " ".join(m["notes"]))
 
+    def test_cohort_retention_given_as_fractions_is_warned_not_converted(self):
+        # GRR can't pass 100%, so a grr_pct column that never passes 1 almost surely holds fractions (0.901 = 90.1%),
+        # not retention of about 1%. The column is named _pct and the same file feeds the KPI tiles and charts,
+        # which read it as it is: converting here alone would put two NRRs on one page. Warn, visibly.
+        write_csv(os.path.join(self.dir, "retf.csv"), [["quarter", "window", "nrr_pct", "grr_pct"],
+                                                       ["2026-Q3", "trailing 12 months", "1.031", "0.912"],
+                                                       ["2026-Q4", "trailing 12 months", "1.042", "0.901"]])
+        m = self.model(self.year(retention="retf.csv"))
+        self.assertTrue(any("fractions" in x and "retf.csv" in x for x in m["warnings"]), m["warnings"])
+        # decoy: a percent file with one low GRR row is left alone
+        write_csv(os.path.join(self.dir, "retp.csv"), [["quarter", "window", "nrr_pct", "grr_pct"],
+                                                       ["2026-Q3", "trailing 12 months", "103.1", "91.2"],
+                                                       ["2026-Q4", "trailing 12 months", "104.2", "90.1"]])
+        m = self.model(self.year(retention="retp.csv"))
+        self.assertEqual(m["opts"]["metrics"]["2026-Q4"]["grr"], 90.1)
+        self.assertFalse(any("fractions" in x for x in m["warnings"]))
+
     def test_window_must_be_known(self):
         self.assertTrue(any("window" in e for e in self.errors(self.year(window="ttm4"))))
         write_csv(os.path.join(self.dir, "ret2.csv"), [["quarter", "nrr_pct", "grr_pct"], ["2026-Q4", "104", "90"]])
@@ -584,6 +601,35 @@ class BoardMetrics(Base):
         self.assertEqual(r["Magic number"]["value"], "not computed")
         self.assertIn("finance", r["Magic number"]["inputs"])
 
+    def gm_file(self, head, q4):
+        write_csv(os.path.join(self.dir, "fin.csv"), [
+            ["quarter", "sm_expense", "net_burn", head, "revenue", "free_cash_flow"],
+            ["2026-Q3", "120", "250", "", "300", "-250"],
+            ["2026-Q4", "130", "300", q4, "320", "-300"]])
+
+    def test_cac_payback_reads_gross_margin_as_a_percent_or_a_fraction(self):
+        # A finance file may give gross margin as 80 (percent) or 0.80 (fraction, the convention of
+        # revops-marketing-performance). 0.80 read as a percent made payback 100 times too long, silently.
+        w = self.files()
+        for head, q4 in (("gross_margin", "0.80"), ("gross_margin_pct", "80"), ("gross_margin", "80%"),
+                         ("gm_pct", "1")):
+            self.gm_file(head, q4)
+            r = self.by_metric(self.model(w, as_of="2027-01-15"))
+            want = "16.0 months" if q4 == "1" else "20.0 months"   # 120 / (90 x 0.80) x 12 = 20; at 100% margin 16
+            self.assertEqual(r["CAC payback (net new ARR)"]["value"], want, (head, q4))
+        self.gm_file("gross_margin", "0.80")
+        r = self.by_metric(self.model(w, as_of="2027-01-15"))
+        self.assertIn("gross margin 80% (2026-Q4; given as 0.8, read as a fraction)", r["CAC payback (net new ARR)"]["inputs"])
+        self.gm_file("gross_margin_pct", "80")
+        r = self.by_metric(self.model(w, as_of="2027-01-15"))
+        self.assertNotIn("fraction", r["CAC payback (net new ARR)"]["inputs"])
+
+    def test_cac_payback_with_no_gross_margin_is_not_defined(self):
+        w = self.files()
+        self.gm_file("gross_margin_pct", "0")
+        r = self.by_metric(self.model(w, as_of="2027-01-15"))
+        self.assertIn("not defined", r["CAC payback (net new ARR)"]["value"])
+
     def test_validation_names_missing_columns(self):
         w = self.files()
         write_csv(os.path.join(self.dir, "fin.csv"), [["quarter", "revenue"], ["2026-Q4", "1"]])
@@ -618,7 +664,14 @@ class RevenueTemplate(unittest.TestCase):
         # the six efficiency metrics, plus the board rows the sample's finance file has inputs for
         self.assertEqual(len(rows), 11)
         self.assertTrue(rows["Runway"]["value"].endswith("months"))
-        self.assertIn("61 of 92 days", rows["Runway"]["inputs"])   # Q4 has run to 2026-11-30
+        # the sample's 2026-Q4 finance row is a full quarter (no through_date): cash 10.907m / (424.6k / 3) = 77.1
+        # months. It used to be scaled to the 61 days before as_of, giving 51.1 while Rule of 40 and the quick ratio
+        # read the same row as a full quarter.
+        self.assertEqual(rows["Runway"]["value"], "77.1 months")
+        self.assertNotIn("61 of 92 days", rows["Runway"]["inputs"])
+        self.assertEqual({rows[k]["window"].split(";")[-1] for k in ("SaaS quick ratio", "Rule of 40", "Runway")},
+                         {rows["Runway"]["window"].split(";")[-1]})
+        self.assertIn("read as a full quarter", rows["Runway"]["window"])
         # planted: LTV and CAC with no churn basis are not shown as numbers
         self.assertEqual(rows["LTV:CAC"]["value"], "not assessed")
         self.assertEqual(rows["Customer lifetime value"]["value"], "not assessed")

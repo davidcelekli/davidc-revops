@@ -59,7 +59,7 @@ Counts every lead passed to sales: hand-raisers as well as the other MQLs. Statu
 
 ## Outcome by day 10
 
-Status: assessed. Lead disposition coverage: 99% (208/210) of accepted leads whose day-10 window has closed. Left out, window still open: 15.
+Status: assessed. Lead disposition coverage: 100% (209/210) of accepted leads whose day-10 window has closed had an SQL or an exit status by day 10 (the wiki's definition). Stricter, with a reason on every exit: 99% (208/210). Left out, window still open: 15.
 
 - L-0911: accepted 2026-11-02, no SQL or exit status by day 10 (2026-11-12); status now 'Working', owner Blake Moreno (leads.csv row 287)
 - L-0916: accepted 2026-10-06, Nurture on 2026-10-09 with no reason (leads.csv row 292)
@@ -89,10 +89,31 @@ Status: assessed. Expected share = weight x available business days x ramp fract
 | SDR West | 2026-11 | Emery Shah | 17 | 16.9 | 1.01 | no | 20 | in band |
 | SDR West | 2026-11 | Finley Ruiz | 8 | 8.3 | 0.97 | yes | 20 | in band |
 
+By lead tier (the wiki's measure: an even count can still be unfair if one rep gets the other tier's leads). Lowest and highest received / expected within the tier:
+
+| Team | Month | Tier | Leads | Lowest ratio | Highest ratio | Reps out of band |
+|---|---|---|---|---|---|---|
+| SDR East | 2026-09 | Hand-raiser | 22 | 0.0 (Blake Moreno) | 2.0 (Avery Lane) | 2 |
+| SDR East | 2026-09 | MQL | 22 | 0.0 (Avery Lane) | 2.0 (Blake Moreno) | 2 |
+| SDR East | 2026-10 | Hand-raiser | 22 | 0.69 (Avery Lane) | 4.78 (Casey Ortiz) | 3 |
+| SDR East | 2026-10 | MQL | 24 | 0.63 (Blake Moreno) | 4.38 (Casey Ortiz) | 2 |
+| SDR East | 2026-11 | Hand-raiser | 22 | 0.81 (Blake Moreno) | 1.12 (Avery Lane) | 0 |
+| SDR East | 2026-11 | MQL | 28 | 0.64 (Avery Lane) | 2.12 (Casey Ortiz) | 3 |
+| SDR West | 2026-04 | MQL | 6 | 1.0 (Devon Price) | 1.0 (Emery Shah) | 0 |
+| SDR West | 2026-09 | MQL | 44 | 1.0 (Devon Price) | 1.0 (Emery Shah) | 0 |
+| SDR West | 2026-10 | MQL | 45 | 0.88 (Finley Ruiz) | 1.01 (Emery Shah) | 0 |
+| SDR West | 2026-11 | Hand-raiser | 2 | 0.0 (Finley Ruiz) | 1.24 (Emery Shah) | 0 |
+| SDR West | 2026-11 | MQL | 40 | 1.0 (Devon Price) | 1.02 (Finley Ruiz) | 0 |
+
 - SDR West: 3 people on the team; a small team can run a simple rotation with a shared holiday calendar, so read the ratios as a check, not a verdict
+- SDR East / Avery Lane / 2026-09 / Hand-raiser: 2026-09: received 22 of the team's 22 Hand-raiser leads, expected 11.0 (ratio 2.0); across all tiers 22 of 44, ratio 1.0 (in band)
+- SDR East / Avery Lane / 2026-09 / MQL: 2026-09: received 0 of the team's 22 MQL leads, expected 11.0 (ratio 0.0); across all tiers 22 of 44, ratio 1.0 (in band)
+- SDR East / Blake Moreno / 2026-09 / Hand-raiser: 2026-09: received 0 of the team's 22 Hand-raiser leads, expected 11.0 (ratio 0.0); across all tiers 22 of 44, ratio 1.0 (in band)
+- SDR East / Blake Moreno / 2026-09 / MQL: 2026-09: received 22 of the team's 22 MQL leads, expected 11.0 (ratio 2.0); across all tiers 22 of 44, ratio 1.0 (in band)
 - SDR East / Avery Lane / 2026-10: 2026-10: received 16 of the team's 46 leads, expected 21.2 from weight 1, 22 available business days (ratio 0.75)
 - SDR East / Blake Moreno / 2026-10: 2026-10: received 14 of the team's 46 leads, expected 21.2 from weight 1, 22 available business days (ratio 0.66)
 - SDR East / Casey Ortiz / 2026-10: 2026-10: received 16 of the team's 46 leads, expected 3.5 from weight 1, 22 available business days and ramp (hired 2026-10-01) (ratio 4.57); the rotation ignores ramp
+- SDR East / Avery Lane / 2026-11 / MQL: 2026-11: received 8 of the team's 28 MQL leads, expected 12.5 (ratio 0.64); across all tiers 19 of 50, ratio 0.85 (in band)
 - SDR East / Blake Moreno / 2026-11: 2026-11: received 13 of the team's 50 leads, expected 16.7 from weight 1, 15 available business days (ratio 0.78)
 - SDR East / Casey Ortiz / 2026-11: 2026-11: received 18 of the team's 50 leads, expected 10.9 from weight 1, 20 available business days and ramp (hired 2026-10-01) (ratio 1.65); the rotation ignores ramp
 - L-0922: assigned to Blake Moreno on 2026-11-17, inside their time off (leads.csv row 298)
@@ -123,17 +144,17 @@ Status: assessed.
 
 SDR meeting conversion (human-booked): 75% (47/63); accepted by the AE within 8 working hours [company: GitLab]. No-shows left out: 7; inside the window: 1. The 2025 survey's quotas imply about 60% (derived from quotas, not measured) [survey: Bridge Group].
 
-| SDR | Agent | Held | Accepted | Late | Rejected | No decision | Conversion | Ramped FTE | Accepted pipeline |
+| SDR | Agent | Held | Accepted | Late | Rejected | No decision | Conversion | Ramped FTE | Accepted pipeline (late included) |
 |---|---|---|---|---|---|---|---|---|---|
 | Avery Lane | no | 29 | 21 | 0 | 7 | 1 | 72% (21/29) | 1.0 | USD 747,000 |
 | Blake Moreno | no | 5 | 5 | 0 | 0 | 0 | 100% (5/5, small sample) | 1.0 | USD 202,000 |
 | Casey Ortiz | no | 2 | 2 | 0 | 0 | 0 | 100% (2/2, small sample) | 0.22 | USD 56,000 |
-| Devon Price | no | 10 | 8 | 1 | 1 | 0 | 80% (8/10, small sample) | 1.0 | EUR 66,000; USD 213,000 |
+| Devon Price | no | 10 | 8 | 1 | 1 | 0 | 80% (8/10, small sample) | 1.0 | EUR 66,000; USD 254,000 |
 | Emery Shah | no | 13 | 7 | 0 | 6 | 0 | 54% (7/13, small sample) | 1.0 | EUR 66,000; USD 142,000 |
 | Finley Ruiz | no | 4 | 4 | 0 | 0 | 0 | 100% (4/4, small sample) | 0.22 | USD 128,000 |
 | Inbound agent | yes | 6 | 3 | 0 | 3 | 0 | 50% (3/6, small sample) |  | USD 54,000 |
 
-Pipeline per ramped SDR, annualised over 2026-09-07..2026-11-27: EUR 132,288; USD 1,491,247 (4.44 ramped SDR FTE; meetings held 63, converted 47; converted x average value: 4 x EUR 33,000; 43 x USD 34,605). Each currency on its own. Survey median USD 3.78M a year (a US figure, not converted), driven by deal size [survey: Bridge Group 2025].
+Pipeline per ramped SDR, over the 82 days covered (2026-09-07..2026-11-27), not annualised: fewer than 90 days [wiki: pipeline-per-sdr, 'annualised from a quarter']: EUR 29,719; USD 344,251 (4.44 ramped SDR FTE; meetings held 63, accepted by the AE 48 (47 inside the window, 1 late); accepted x average value: 4 x EUR 33,000; 44 x USD 34,750). Accepted after the window, counted in pipeline: USD 41,000. A late acceptance is pipeline but not a converted meeting. The amount is the meeting row's amount. Each currency on its own. Survey median USD 3.78M a year (a US figure, not converted), driven by deal size [survey: Bridge Group 2025]: not comparable with a figure for fewer days.
 
 AI agent: 6 meetings, conversion 50% (3/6, small sample); humans in the same period 67% (14/21); human baseline before the agent 79% (33/42) (compared on one definition; same definition for both: held meetings accepted by the AE within the window).
 

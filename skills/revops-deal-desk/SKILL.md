@@ -46,15 +46,15 @@ cite the primary source when available, and separate public findings from client
 | Approval policy (JSON) | Optional | Without one, the script uses default tiers **and** shows what happens in practice, so you can propose a policy. |
 | Invoice export (CSV/XLSX) | Optional | Deal ID, period start, period end (if known), amount, invoice date. Enables booked-vs-billed reconciliation; without a deal ID column it is "not assessed". Optional: `status` (void, draft, failed and uncollectible are left out of billed), `type` (credit notes and refunds net against billed) and `charge_type` (one-time rows are compared with the booked one-time fees; usage, overage or metered rows are listed apart, see Pricing model). |
 | Amendments (CSV/XLSX) | Optional | Deal ID, effective date, annual change. Adjusts the expected billing from the effective date. Optional `source_deal_id`: the deal that sold the change (an expansion billed on the parent), so that deal isn't flagged "no invoice" and a missing top-up is reported against it. |
-| Approval timestamps | Optional | `requested_at`, `approved_at` columns enable approval cycle time, and an approval dated after the close date is flagged ("approved after close"). |
-| Deal events (`--deal-events`) | Optional | `deal_id, event, date`, optional `stage`, `segment`: security review requested and completed, contract sent, redline rounds, signed. Enables contract and security-review cycle time by segment, redlines per deal and security reviews found late. |
+| Approval timestamps | Optional | `requested_at`, `approved_at` columns enable discount approval time (median and 90th percentile in business hours, with calendar hours beside it, labelled), and an approval dated after the close date is flagged ("approved after close"). It is not deal desk turnaround: that needs `--approval-requests`. |
+| Deal events (`--deal-events`) | Optional | `deal_id, event, date`, optional `stage`, `segment`, `review_type`, `deal_type`, `paper`: security review requested, the seller's completed answers, the buyer's approval, contract sent, redline rounds, signed. Enables contract cycle time (by segment, deal size and paper, automatic renewals and self-serve left out), security review cycle time to the buyer's approval (seller and buyer time apart, by review type), redlines per deal and security reviews found late. |
 | Quote history (`--quotes`) | Optional | `deal_id, stage, created, discount_pct`, optional `quote_id, quote_total, currency, primary`. Enables early discounting and discount by stage; with `quote_id`, won deals with no CRM quote and quotes with no opportunity. |
 | Quote times and details (more columns in `--quotes`) | Optional | `created_at, ready_at, sent_at` with a time of day, and `approval_requested_at, approved_at, request_type`: quote turnaround. `status` or `sent_at`, `primary`, `term_months`, `start_date`, `test_quote`: quote data integrity. `revision` (yes/no) marks a change the customer asked for after sending. |
 | Quote lines (`--quote-lines`) | Optional | `quote_id, product, quantity, net_price`, optional `approved_free`. Enables incomplete quotes and the product comparison. |
 | Booking checks (`--booking-checks`) | Optional | Order management's log, one row per submission: `deal_id, submitted_at, result`, optional `reason, corrected_fields, self_serve`. Enables booking accuracy. |
-| More deal columns | Optional | `stage` and `amount` (missing quotes and mismatches), `self_serve`, `auto_renewed`, `terms_changed`, `redlined`, `billing_frequency` (non-standard deal share). |
+| More deal columns | Optional | `stage` and `amount` (missing quotes and mismatches), `self_serve`, `auto_renewed`, `terms_changed`, `redlined`, `billing_frequency` (non-standard deal share). `deal_type` (or `opportunity_type`) and `paper` (with `--deal-events`): contract cycle time leaves out automatic renewals and self-serve deals and splits by whose paper was used; without them the report says so. |
 | Signed orders (`--orders`) | Optional | `deal_id, order_total, currency` (with `--quotes`): the file `revops-contract-extract`'s `order_row.ts` writes from each order form. Enables quote vs signed order. |
-| Approval requests (`--approval-requests`) | Optional | `request_id, deal_id, level, requested_at, decided_at`. Enables deal desk turnaround in business hours by level against a service level. |
+| Approval requests (`--approval-requests`) | Optional | `request_id, deal_id, level, requested_at, decided_at`, optional `decision`, `request_type`, `waiting_on_rep_at` and `rep_replied_at` (or `waiting_on_rep_hours`). Enables deal desk turnaround in business hours, with time waiting on the rep taken out, by level and request type, and SLA compliance against a service level as of `--as-of`: an open request past its due time is a miss. |
 | `--discount-bands` | Optional flag | Average discount by deal size, segment, approval level and week of quarter (`discount_by_band.csv`). |
 
 Amounts can carry a currency symbol or code before or after the number (`CA$ 12,000`, `12 000 EUR`,
@@ -106,7 +106,7 @@ Every key is optional, and without them each output is exactly what it was befor
 | `tiers_by_segment` | `{"SMB": [...tiers...], "Enterprise": [...]}`: a segment's own bands, matched to the deal's segment ignoring case; other segments use `tiers`. Ask for it when the company sells to both small and enterprise buyers: their normal discounts differ. |
 | `standard_uplift_pct` | The standard renewal uplift, e.g. `5`. A deal with a lower uplift is flagged as a non-standard term that escalates one level (a waived uplift is a concession). Off unless set. |
 | `infer_usage_from_dates` | `true` (default): an invoice with no `charge_type`, billed after its period on a period already billed, is read as usage and marked as inferred. `false`: only `charge_type` marks usage. |
-| `late_stages`, `security_review_late_days` | Stages at which a security review is a late find, and the window before close (30 days) that also makes it late. |
+| `late_stages`, `security_review_late_days` | Stages at which a security review is a late find (the wiki's rule, reported first), and the pack's window before close (30 days) that also makes it late in the second, labelled rate; `false` switches the window off. |
 | `early_stages` | Your stages before negotiation, where a discount counts as early. Without it, stage names are read by their words and any name that can't be placed is listed, not guessed. |
 | `approval_sla_hours`, `business_hours` | Decision service level in business hours by approver title or rank (default 8 for managers, 16 above), and the business day ([9, 17]). |
 | `metrics_from`, `metrics_to` | The period for quote turnaround, booking accuracy, non-standard deal share and quote data integrity (`YYYY-MM-DD`). Without them, everything up to the as-of date. |
@@ -179,9 +179,11 @@ Named Accounts all work as they are.
      with one-time billing, not with each contract year. Check the products the Data check reads
      as one-time or "assumed recurring"; a wrong guess shows up as a first-year overbill or a
      later underbill. A `charge_type` column settles it.
-   - Security reviews found late (asked for in commit or the contract stage, or within 30 days of
-     close) are a planning gap, not a security problem: the fix is a qualification question and a
-     close plan. Check the stage names the report could not place.
+   - Security reviews found late (the wiki's rule: asked for in commit or the contract stage; the pack's second
+     rate adds within 30 days of close) are a planning gap, not a security problem: the fix is a qualification
+     question and a close plan. Check the stage names the report could not place. Security review cycle time
+     ends at the buyer's approval when the file logs it; if it logs one completion event only, the seller and
+     buyer split is "not assessed": ask for both events.
    - Early discounts are correlational: hard deals draw both an early discount and a loss. Never
      present the win-rate gap as the discount's effect.
    - "Won with no CRM quote" can be a quote kept in another tool: ask where it lives before calling
@@ -193,8 +195,10 @@ Named Accounts all work as they are.
    - Booking accuracy needs order management's own log. Don't offer the quote vs order match as a stand-in.
    - Non-standard share: give it by count and by value, and read the types, not the total. A high share with the
      default policy may only mean the policy isn't the company's.
-   - Turnaround counts business hours from the complete request; a desk that is fast but sent back
-     by finance is not fast. Public holidays are not known to the script.
+   - Turnaround counts business hours from the complete request, less time waiting on the rep when the file
+     shows it; a desk that is fast but sent back by finance is not fast. Public holidays are not known to the
+     script. SLA compliance counts an open request past its due time as a miss as of `--as-of`: pass the date
+     the export was taken, or a request that is overdue today reads as pending.
    - "Possible double billing" means two invoices bill the same period for the same amount. Check
      the invoice numbers before calling it an error; a credit note may sit outside the export.
    - Reconciliation: "possible leakage" can still be a legitimate amendment or a credit note
@@ -238,7 +242,8 @@ Hand back the `deal-desk-report/` folder and a summary in chat:
    reason code, worst severity. Includes non-standard terms or custom lines with no approval,
    approvals dated after close and uplifts below the standard.
 2. **Discount report**: weighted and median discount, bands, by rep, segment and product, by week
-   of quarter and the last-two-weeks effect, round-number share, discounts bunched just under each
+   of quarter and the last-two-weeks effect (rep, segment and week value-weighted with the median, the simple
+   mean per deal beside it and labelled), round-number share, discounts bunched just under each
    approval line, exceptions granted again and again (overall and by segment), how much of the
    variation size and term explain, win rate by band (open deals left out) with the confounding
    caveat, and the break-even arithmetic. Per deal: effective discount with free months, and

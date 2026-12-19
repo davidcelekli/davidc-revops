@@ -135,7 +135,9 @@ class Sample(unittest.TestCase):
 
     def test_retention_by_quarter_month_and_cohort(self):
         ret = rows(os.path.join(self.out, "retention.csv"))
-        self.assertEqual({r["grain"] for r in ret}, {"month", "quarter", "cohort"})
+        self.assertEqual({r["grain"] for r in ret}, {"month", "quarter", "cohort", "trailing_12m"})
+        h = self.s["retention"]["headline"]   # the 12 months to the last whole quarter, not one quarter
+        self.assertEqual((h["window"], h["period"]), ("trailing 12 months", "2026-Q3"))
         q = [r for r in ret if r["grain"] == "quarter"]
         self.assertTrue(all(r["status"].startswith("ok") for r in q))
         self.assertTrue(any(int(r["logos_churned"]) > 0 for r in q))

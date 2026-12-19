@@ -549,6 +549,23 @@ class Support(Workdir):
         self.assertEqual(codes(s)["tickets_without_account"], ["all tickets"])
         self.assertTrue(any("duplicate row 1" in n and "spam 1" in n for n in s["notes"]))
 
+    def test_spam_and_duplicate_values_come_from_config_and_are_counted_by_tier(self):
+        t = [tk("T1"), tk("T2"), tk("T3", type="Junk"), tk("T4", status="Duplicate"), tk("T5", status="Merged"),
+             tk("T6", type="Duplicate charge"),                       # decoy: a billing question, not a duplicate
+             tk("T7", type="Spam", created="2026-01-05 10:00")]       # left out, but outside the window
+        cfg = {"excluded_ticket_values": ["spam", "duplicate", "merged", "test", "junk"]}
+        s, _, out = self.go(t, cfg=cfg)
+        sup = s["support"]
+        self.assertEqual(sup["tickets_in_window"], 3)                # T1, T2, T6
+        self.assertEqual(sup["excluded_in_window"], {"duplicate": 1, "junk": 1, "merged": 1})
+        big = next(r for r in sup["tiers"] if r["tier"] == "Enterprise")
+        self.assertEqual((big["tickets"], big["tickets_per_account"]), (3, 3.0))
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            self.assertIn("Left out as spam or duplicates in the window: 3 (duplicate 1, junk 1, merged 1)", fh.read())
+        # without the setting, "Junk" is a ticket like any other
+        s, _, _ = self.go(t)
+        self.assertEqual(s["support"]["tickets_in_window"], 4)
+
     def test_top_tier_no_faster_than_the_lowest(self):
         t = [tk("B1", reply="2026-11-02 16:00"), tk("S1", "Small", reply="2026-11-02 11:00")]
         s, _, _ = self.go(t)
@@ -674,6 +691,7 @@ DEFAULT_SOURCES = {
     ("unlinked_ticket_max",): (0.05, "[pack default]"),
     ("min_tickets_for_rate",): (20, "[pack default]"),
     ("cohort_days",): (180, "[pack default]"),
+    ("excluded_ticket_values",): (["spam", "duplicate", "merged", "test"], "`excluded_ticket_values`"),
 }
 
 

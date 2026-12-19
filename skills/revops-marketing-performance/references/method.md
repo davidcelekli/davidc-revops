@@ -30,6 +30,7 @@ Every key can be set in the config JSON. Unknown keys stop the run with a JSON e
 | `rejection_trigger` | 0.30 | [vendor: Rework, a placeholder] | Monthly rejection share above which a scoring review is due |
 | `rejection_trigger_months` | 2 | [vendor: Rework, a placeholder] | ... for this many complete months running |
 | `sal_to_opp_floor` | 0.5 | [operator] | Accepted MQLs linked to an opportunity below this share: look at scoring and definitions |
+| `accepted_to_opp_window_days` | 90 | [wiki: lead-stage-conversion-rate] | Accepted-to-opportunity counts only MQLs accepted at least this many days ago, and opportunities created by this many days after acceptance ("for example 90 days"; the same as revops-lead-lifecycle's `conversion_window_days`) |
 | `cac_lag_months` | 3 | [practitioner: Clouded Judgement] | S&M lag for CAC and payback (one quarter) |
 | `gross_margin` | null | [setting] | For payback and lifetime value. Blank: the subscription margin measured from the revenue file, else the total one; with neither, "not assessed". Never assumed |
 | `ltv_match_min` | 0.9 | [pack default] | Share of a cohort that must be found in the customer revenue file before its lifetime value is shown |
@@ -134,6 +135,12 @@ are labelled as such" (vendor: HubSpot attribution reports)]
   number a placeholder, and the report says so); MQL count up while acceptance falls under the target between the
   last two complete quarters [pack default comparison of the wiki's signal]; accepted MQLs linked to an opportunity
   below `sal_to_opp_floor` (the operator rule says "well under half"; 0.5 is the pack's reading).
+- Accepted to opportunity: accepted MQLs whose linked opportunity was created by `accepted_to_opp_window_days`
+  (90) after acceptance (one already open when the lead was accepted counts; how many is reported) / accepted MQLs accepted at least that many days before the
+  as-of date [wiki: lead-stage-conversion-rate, cohort by entry to the earlier stage, "within a stated window"].
+  Leads accepted more recently are left out and counted (`accepted_inside_conversion_window`), so a run of new
+  acceptances can't pull the rate under the floor and raise a false scoring finding. With no acceptance date
+  (accepted by status only) the MQL date stands in, and the count is reported.
 - `mql_decision_hours` counts calendar hours, not business hours: an MQL created on Friday evening is past a
   24-hour window on Saturday evening. That only moves an undecided MQL between "inside window" and "no decision";
   neither is in the denominator. Business-hour SLAs belong to `revops-lead-lifecycle`.

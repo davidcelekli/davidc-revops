@@ -91,7 +91,7 @@ Left out: Alba Reyes: not a quota role (SDR: its quota is not bookings); Bo Naka
 Weighted split of credited bookings by fiscal quarter: Q1 21%, Q2 22%, Q3 24%, Q4 33% (from 3 past year(s), weights [0.5, 0.3, 0.2], latest first).
 Plan split: Q1 25, Q2 25, Q3 25, Q4 25.
 
-Last 14 days of each quarter: 55% of credited bookings (an even spread would be 15%); average discount 18.6% there vs 9.8% otherwise.
+Last 14 days of each quarter: 55% of credited bookings (an even spread would be 15%); list-value-weighted average discount 18.5% there vs 10.0% otherwise (median 18.0% vs 10.0%; weighted by list value = booked amount / (1 - discount), 100% credits left out; on the booked amount, not the whole contract).
 
 ## Comp plan audit
 

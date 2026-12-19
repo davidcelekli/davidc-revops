@@ -52,6 +52,7 @@ DEFAULTS = {
     "rejection_trigger": 0.30,          # [vendor: Rework template, called a placeholder by its author]
     "rejection_trigger_months": 2,      # [vendor: Rework template, two months running]
     "sal_to_opp_floor": 0.5,            # [operator: "well under half" of accepted leads qualified: check scoring]
+    "accepted_to_opp_window_days": 90,  # [wiki: lead-stage-conversion-rate, "within a stated window (for example 90 days)"; revops-lead-lifecycle conversion_window_days]
     "cac_lag_months": 3,                # [practitioner: Clouded Judgement, S&M lagged one quarter]
     "gross_margin": None,               # for payback and lifetime value; blank: measured from --revenue, never assumed
     "ltv_match_min": 0.9,               # [pack default] share of a cohort found in the customer revenue file
@@ -113,7 +114,7 @@ def check_config(cfg):
         return "date_order must be dmy (03/04 is 3 April), mdy (4 March) or auto"
     for k in ("period_months", "set_at_creation_grace_days", "influence_lookback_days", "min_closed_to_rank",
               "ltv_min_churned", "small_sample", "mql_decision_hours", "rejection_trigger_months", "cac_lag_months", "pqa_window_days",
-              "free_to_paid_months"):
+              "free_to_paid_months", "accepted_to_opp_window_days"):
         if not isinstance(cfg[k], int) or isinstance(cfg[k], bool) or cfg[k] < 0:
             return f"{k} must be a whole number of 0 or more"
     if cfg["period_months"] < 1 or cfg["free_to_paid_months"] < 1:
@@ -1185,12 +1186,19 @@ def load_leads(path, cfg, notes):
     return rows, cols
 
 
+ACCEPTED_TO_OPP_DEF = ("accepted MQLs whose linked opportunity was created by {days} days after acceptance (an "
+                      "opportunity created before the acceptance counts) / "
+                      "accepted MQLs accepted at least {days} days before the as-of date (cohort by acceptance date; "
+                      "the MQL date when there is no acceptance date)")
+
+
 def mql_acceptance(leads, opps_by_id, as_of, cfg):
     """Of the MQLs in a month that sales accepted or rejected, the share accepted. MQLs still inside the decision
     window are left out; MQLs past it with no decision are counted apart ("no decision")."""
     fs = cfg["fiscal_year_start_month"]
     now = dt.datetime.combine(as_of, dt.time())
     window = dt.timedelta(hours=cfg["mql_decision_hours"])
+    conv_days = cfg["accepted_to_opp_window_days"]
     groups = defaultdict(lambda: Counter())
     reasons = defaultdict(Counter)
     mqls = [l for l in leads if l.get("mql")]
@@ -1206,8 +1214,20 @@ def mql_acceptance(leads, opps_by_id, as_of, cfg):
             g["mqls"] += 1
             if dec == "accepted":
                 g["accepted"] += 1
-                if (l.get("opportunity_id") or "").strip() in opps_by_id:
-                    g["accepted_to_opp"] += 1
+                # accepted-to-opportunity: a cohort of leads accepted long enough ago to have converted, counting
+                # opportunities created within the window [wiki: lead-stage-conversion-rate]
+                entry = l.get("accepted") or l["mql"]
+                if entry + dt.timedelta(days=conv_days) > now:
+                    g["accepted_inside_conversion_window"] += 1
+                    continue
+                g["accepted_cohort"] += 1
+                if not l.get("accepted"):
+                    g["cohort_by_mql_date"] += 1
+                o = opps_by_id.get((l.get("opportunity_id") or "").strip())
+                gap = (o["created"] - entry.date()).days if o is not None and o["created"] else None
+                if o is not None and (gap is None or gap <= conv_days):
+                    g["accepted_to_opp"] += 1   # an opportunity already open when the lead was accepted counts too
+                    g["opp_dated_before"] += gap is not None and gap < 0
             elif dec == "rejected":
                 g["rejected"] += 1
                 reasons[k][norm_key(l.get("rejection_reason")) or "(no reason)"] += 1
@@ -1226,7 +1246,9 @@ def mql_acceptance(leads, opps_by_id, as_of, cfg):
         out.append({"grain": grain, "key": key, "complete": complete.get(key, True), "mqls": g["mqls"], "accepted": g["accepted"], "rejected": g["rejected"],
                     "inside_window": g["inside_window"], "no_decision": g["no_decision"],
                     "acceptance": rate(g["accepted"], decided, cfg["small_sample"]),
-                    "accepted_to_opp": rate(g["accepted_to_opp"], g["accepted"], cfg["small_sample"]),
+                    "accepted_to_opp": rate(g["accepted_to_opp"], g["accepted_cohort"], cfg["small_sample"]),
+                    "accepted_inside_conversion_window": g["accepted_inside_conversion_window"],
+                    "cohort_by_mql_date": g["cohort_by_mql_date"], "opp_dated_before": g["opp_dated_before"],
                     "reasons": dict(reasons[(grain, key)].most_common(5))})
     return out
 
@@ -2033,7 +2055,8 @@ def build_findings(R, cfg):
             and allrow["accepted_to_opp"]["pct"] < 100 * cfg["sal_to_opp_floor"]:
         F.append(finding(
             "accepted-not-qualified", "medium", "Scoring and definitions", "accepted MQLs that became an opportunity",
-            "Of accepted MQLs, the share linked to an opportunity in the export.",
+            "Of accepted MQLs old enough to have converted, the share linked to an opportunity created by "
+            f"{cfg['accepted_to_opp_window_days']} days after acceptance: " + ACCEPTED_TO_OPP_DEF.format(days=cfg["accepted_to_opp_window_days"]) + ".",
             rate_text(allrow["accepted_to_opp"]), f"{pct(cfg['sal_to_opp_floor'], 0)} or more",
             "operator practice ('well under half': look at scoring and definitions first); 50% is the pack's reading "
             "[pack default]",
@@ -2122,6 +2145,8 @@ def write_outputs(R, F, cfg, out):
                      "high": r["acceptance"]["high"] if r["acceptance"]["high"] is not None else "",
                      "small_sample": r["acceptance"]["small_sample"],
                      "accepted_to_opp_pct": r["accepted_to_opp"]["pct"] if r["accepted_to_opp"]["pct"] is not None else "",
+                     "accepted_to_opp_n": r["accepted_to_opp"]["n"],
+                     "accepted_inside_conversion_window": r["accepted_inside_conversion_window"],
                      "top_rejection_reasons": "; ".join(f"{k} ({v})" for k, v in r["reasons"].items())} for r in R["acc"]]
         write_csv(os.path.join(out, "mql_acceptance.csv"), acc_rows, list(acc_rows[0]))
     if R["cac"]:
@@ -2186,6 +2211,13 @@ def summary_json(R, F, cfg):
         a = next(r for r in R["acc"] if r["grain"] == "all")
         out["mql_acceptance"] = {"overall": a["acceptance"], "no_decision": a["no_decision"],
                                  "inside_window": a["inside_window"],
+                                 "accepted_to_opp": a["accepted_to_opp"],
+                                 "accepted_to_opp_window_days": cfg["accepted_to_opp_window_days"],
+                                 "accepted_inside_conversion_window": a["accepted_inside_conversion_window"],
+                                 "accepted_to_opp_cohort_by_mql_date": a["cohort_by_mql_date"],
+                                 "accepted_to_opp_dated_before_acceptance": a["opp_dated_before"],
+                                 "accepted_to_opp_definition": ACCEPTED_TO_OPP_DEF.format(
+                                     days=cfg["accepted_to_opp_window_days"]),
                                  "by_channel": {r["key"]: r["acceptance"]["pct"] for r in R["acc"] if r["grain"] == "channel"},
                                  "rejection_trigger_runs": [[m for m, _ in run] for run in R["runs"]]}
     if R["bands"]:
@@ -2327,6 +2359,7 @@ def report_md(R, F, cfg):
           "A channel with enough closed deals and no win has an index of 0 and ranks last.", ""]
     # MQL acceptance
     if R["acc"]:
+        allrow_acc = next((r for r in R["acc"] if r["grain"] == "all"), None)
         L += ["## MQL acceptance", "",
               f"Accepted / (accepted + rejected), by month of MQL. Target {int(100 * cfg['mql_acceptance_target'])}% "
               "or more (operator practice; a vendor template says 70-90%). MQLs inside the "
@@ -2335,7 +2368,15 @@ def report_md(R, F, cfg):
                    [[f"{r['grain']} {r['key']}".strip(), r["mqls"], r["accepted"], r["rejected"], r["no_decision"],
                      rate_text(r["acceptance"]), rate_text(r["accepted_to_opp"])]
                     for r in R["acc"] if r["grain"] in ("all", "quarter", "channel")])
-        L += ["", "By month: mql_acceptance.csv.", ""]
+        L += ["", f"Accepted to opp: accepted MQLs whose opportunity was created by "
+              f"{cfg['accepted_to_opp_window_days']} days after acceptance, out of those accepted at least that long ago "
+              f"(cohort by acceptance date, as the wiki's stage conversion asks). Accepted too recently to judge: "
+              f"{allrow_acc['accepted_inside_conversion_window'] if allrow_acc else 0}"
+              + (f"; {allrow_acc['cohort_by_mql_date']} with no acceptance date are dated by their MQL date"
+                 if allrow_acc and allrow_acc["cohort_by_mql_date"] else "")
+              + (f"; {allrow_acc['opp_dated_before']} counted opportunities are dated before the acceptance"
+                 if allrow_acc and allrow_acc["opp_dated_before"] else "") + ".", "",
+              "By month: mql_acceptance.csv.", ""]
         if R["bands"]:
             b = R["bands"]
             L += [f"Score check (thirds at {b['cuts'][0]:g} and {b['cuts'][1]:g}): low {rate_text(b['low'])}, middle "

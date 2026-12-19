@@ -4,7 +4,7 @@ As of 2026-12-01. Read-only: nothing was changed in any system and no one was co
 
 Inputs: contracts (contracts.csv, 40 rows), signals (health_signals.csv, 654 rows), signals_long (signals_long.csv, 1962 rows), arr_movements (arr_movements.csv, 52 rows), usage (usage.csv, 654 rows), opportunities (opportunities.csv, 9 rows).
 
-Summary: 28 open contracts; 0 missed notice windows; 0 notices due in the next 14 days; 3 accounts needing action and 0 on the watch list; 0 renewal quotes over its uplift cap.
+Summary: 28 open contracts; 0 missed notice windows; 0 notices due in the next 14 days; 3 accounts needing action and 0 on the watch list; 0 renewal quotes over its uplift cap; NRR 69.6% and GRR 69.6% over the trailing 12 months to the end of 2026-Q3.
 
 ## Missed notice windows
 
@@ -93,46 +93,55 @@ Cap allows is the most the price may rise, added up over the contracts with a us
 
 ## Usage commitments
 
-Burn ratio = (consumed / committed) / (days elapsed / days in term); above 1 the commitment runs out before the term ends. Early renewal: ratio 1.2 or more, or a run-out date (at the last 3 months' pace) before the renewal; Slow burn: 0.8 or less [pack default thresholds; formula from the commitment-burn-rate working definition]. Pay-as-you-go accounts have no commitment to burn.
+Burn ratio = (consumed / committed) / (days elapsed / days in the commitment period); above 1 the commitment runs out before the period ends. Where a contract grants its commitment a year at a time (commitment period annual), the period is the current contract year and the commitment is that year's grant, as the commitment-burn-rate definition says for multi-year deals; with no commitment period given, the period is the whole term from start to renewal date, and the row says so. A monthly minimum is not assessed here. Early renewal: ratio 1.2 or more, or a run-out date (at the last 3 months' pace) before the period ends; Slow burn: 0.8 or less [pack default thresholds; formula from the commitment-burn-rate working definition]. Pay-as-you-go accounts have no commitment to burn.
 
-| Flag | Account | Contract | Renewal | Commitment | Used | Term elapsed | Burn ratio | Runs out | What |
-|---|---|---|---|---|---|---|---|---|---|
-| Early renewal | Orleton | HM-2027 | 2027-06-01 | $34,000 | 78.6% | 75.1% | 1.05 | 2027-04-25 | burn ratio 1.05; at the last 3 months' pace the commitment runs out 2027-04-25, 37 days before the renewal: open an early renewal with a bigger commitment before it runs out |
-| Slow burn | Halloway | HM-2001 | 2027-03-01 | $24,000 | 18.8% | 85.9% | 0.22 | 2033-05-24 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
-| Slow burn | Marchetti | HM-2002 | 2027-03-01 | $26,000 | 18.7% | 85.9% | 0.22 | 2033-05-24 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
-| Slow burn | Pellow | HM-2003 | 2027-03-01 | $28,000 | 18.8% | 85.9% | 0.22 | 2033-05-23 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
-| On pace | Alnmouth | HM-2038 | 2027-06-01 | $28,000 | 76.5% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
-| On pace | Bewdley | HM-2039 | 2027-06-01 | $30,000 | 76.3% | 75.1% | 1.02 | 2027-05-23 | burn ratio 1.02 |
-| On pace | Cromer | HM-2040 | 2027-06-01 | $32,000 | 76.9% | 75.1% | 1.02 | 2027-05-14 | burn ratio 1.02 |
-| On pace | Eskdale | HM-2017 | 2027-06-01 | $28,000 | 76.7% | 75.1% | 1.02 | 2027-05-11 | burn ratio 1.02 |
-| On pace | Felsham | HM-2018 | 2027-06-01 | $30,000 | 77.6% | 75.1% | 1.03 | 2027-05-03 | burn ratio 1.03 |
-| On pace | Gisburn | HM-2019 | 2027-06-01 | $32,000 | 77.4% | 75.1% | 1.03 | 2027-05-12 | burn ratio 1.03 |
-| On pace | Hexby | HM-2020 | 2027-06-01 | $34,000 | 76.4% | 75.1% | 1.02 | 2027-05-20 | burn ratio 1.02 |
-| On pace | Ilsington | HM-2021 | 2027-06-01 | $36,000 | 77.9% | 75.1% | 1.04 | 2027-05-14 | burn ratio 1.04 |
-| On pace | Jevington | HM-2022 | 2027-06-01 | $24,000 | 76.7% | 75.1% | 1.02 | 2027-05-15 | burn ratio 1.02 |
-| On pace | Kirkham | HM-2023 | 2027-06-01 | $26,000 | 76.8% | 75.1% | 1.02 | 2027-05-17 | burn ratio 1.02 |
-| On pace | Langtoft | HM-2024 | 2027-06-01 | $28,000 | 76.3% | 75.1% | 1.02 | 2027-05-17 | burn ratio 1.02 |
-| On pace | Mawgan | HM-2025 | 2027-06-01 | $30,000 | 76.4% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
-| On pace | Nettleham | HM-2026 | 2027-06-01 | $32,000 | 78.0% | 75.1% | 1.04 | 2027-05-07 | burn ratio 1.04 |
-| On pace | Pentney | HM-2028 | 2027-06-01 | $36,000 | 76.4% | 75.1% | 1.02 | 2027-05-10 | burn ratio 1.02 |
-| On pace | Quarrel Digital | HM-2004 | 2027-06-01 | $30,000 | 76.6% | 75.1% | 1.02 | 2027-05-12 | burn ratio 1.02 |
-| On pace | Quidhampton | HM-2029 | 2027-06-01 | $24,000 | 76.7% | 75.1% | 1.02 | 2027-05-20 | burn ratio 1.02 |
-| On pace | Rillaton | HM-2030 | 2027-06-01 | $26,000 | 77.3% | 75.1% | 1.03 | 2027-05-09 | burn ratio 1.03 |
-| On pace | Stalham | HM-2031 | 2027-06-01 | $28,000 | 76.6% | 75.1% | 1.02 | 2027-05-15 | burn ratio 1.02 |
-| On pace | Tibberton | HM-2032 | 2027-06-01 | $30,000 | 76.7% | 75.1% | 1.02 | 2027-05-13 | burn ratio 1.02 |
-| On pace | Ugthorpe | HM-2033 | 2027-06-01 | $32,000 | 77.1% | 75.1% | 1.03 | 2027-05-11 | burn ratio 1.03 |
-| On pace | Vowchurch | HM-2034 | 2027-06-01 | $34,000 | 77.1% | 75.1% | 1.03 | 2027-05-10 | burn ratio 1.03 |
-| On pace | Wetwang | HM-2035 | 2027-06-01 | $36,000 | 76.4% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
-| On pace | Yarpole | HM-2036 | 2027-06-01 | $24,000 | 76.4% | 75.1% | 1.02 | 2027-05-18 | burn ratio 1.02 |
-| On pace | Zeals | HM-2037 | 2027-06-01 | $26,000 | 77.8% | 75.1% | 1.04 | 2027-05-06 | burn ratio 1.04 |
+| Flag | Account | Contract | Renewal | Commitment | Measured over | Used | Period elapsed | Burn ratio | Runs out | What |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Early renewal | Orleton | HM-2027 | 2027-06-01 | $34,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 78.6% | 75.1% | 1.05 | 2027-04-25 | burn ratio 1.05; at the last 3 months' pace the commitment runs out 2027-04-25, 37 days before the renewal: open an early renewal with a bigger commitment before it runs out |
+| Slow burn | Halloway | HM-2001 | 2027-03-01 | $24,000 | 2025-06-01 to 2027-02-28 (whole term, no period given) | 18.8% | 85.9% | 0.22 | 2033-05-24 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
+| Slow burn | Marchetti | HM-2002 | 2027-03-01 | $26,000 | 2025-06-01 to 2027-02-28 (whole term, no period given) | 18.7% | 85.9% | 0.22 | 2033-05-24 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
+| Slow burn | Pellow | HM-2003 | 2027-03-01 | $28,000 | 2025-06-01 to 2027-02-28 (whole term, no period given) | 18.8% | 85.9% | 0.22 | 2033-05-23 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
+| On pace | Alnmouth | HM-2038 | 2027-06-01 | $28,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.5% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
+| On pace | Bewdley | HM-2039 | 2027-06-01 | $30,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.3% | 75.1% | 1.02 | 2027-05-23 | burn ratio 1.02 |
+| On pace | Cromer | HM-2040 | 2027-06-01 | $32,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.9% | 75.1% | 1.02 | 2027-05-14 | burn ratio 1.02 |
+| On pace | Eskdale | HM-2017 | 2027-06-01 | $28,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.7% | 75.1% | 1.02 | 2027-05-11 | burn ratio 1.02 |
+| On pace | Felsham | HM-2018 | 2027-06-01 | $30,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 77.6% | 75.1% | 1.03 | 2027-05-03 | burn ratio 1.03 |
+| On pace | Gisburn | HM-2019 | 2027-06-01 | $32,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 77.4% | 75.1% | 1.03 | 2027-05-12 | burn ratio 1.03 |
+| On pace | Hexby | HM-2020 | 2027-06-01 | $34,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.4% | 75.1% | 1.02 | 2027-05-20 | burn ratio 1.02 |
+| On pace | Ilsington | HM-2021 | 2027-06-01 | $36,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 77.9% | 75.1% | 1.04 | 2027-05-14 | burn ratio 1.04 |
+| On pace | Jevington | HM-2022 | 2027-06-01 | $24,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.7% | 75.1% | 1.02 | 2027-05-15 | burn ratio 1.02 |
+| On pace | Kirkham | HM-2023 | 2027-06-01 | $26,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.8% | 75.1% | 1.02 | 2027-05-17 | burn ratio 1.02 |
+| On pace | Langtoft | HM-2024 | 2027-06-01 | $28,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.3% | 75.1% | 1.02 | 2027-05-17 | burn ratio 1.02 |
+| On pace | Mawgan | HM-2025 | 2027-06-01 | $30,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.4% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
+| On pace | Nettleham | HM-2026 | 2027-06-01 | $32,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 78.0% | 75.1% | 1.04 | 2027-05-07 | burn ratio 1.04 |
+| On pace | Pentney | HM-2028 | 2027-06-01 | $36,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.4% | 75.1% | 1.02 | 2027-05-10 | burn ratio 1.02 |
+| On pace | Quarrel Digital | HM-2004 | 2027-06-01 | $30,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.6% | 75.1% | 1.02 | 2027-05-12 | burn ratio 1.02 |
+| On pace | Quidhampton | HM-2029 | 2027-06-01 | $24,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.7% | 75.1% | 1.02 | 2027-05-20 | burn ratio 1.02 |
+| On pace | Rillaton | HM-2030 | 2027-06-01 | $26,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 77.3% | 75.1% | 1.03 | 2027-05-09 | burn ratio 1.03 |
+| On pace | Stalham | HM-2031 | 2027-06-01 | $28,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.6% | 75.1% | 1.02 | 2027-05-15 | burn ratio 1.02 |
+| On pace | Tibberton | HM-2032 | 2027-06-01 | $30,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.7% | 75.1% | 1.02 | 2027-05-13 | burn ratio 1.02 |
+| On pace | Ugthorpe | HM-2033 | 2027-06-01 | $32,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 77.1% | 75.1% | 1.03 | 2027-05-11 | burn ratio 1.03 |
+| On pace | Vowchurch | HM-2034 | 2027-06-01 | $34,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 77.1% | 75.1% | 1.03 | 2027-05-10 | burn ratio 1.03 |
+| On pace | Wetwang | HM-2035 | 2027-06-01 | $36,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.4% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
+| On pace | Yarpole | HM-2036 | 2027-06-01 | $24,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 76.4% | 75.1% | 1.02 | 2027-05-18 | burn ratio 1.02 |
+| On pace | Zeals | HM-2037 | 2027-06-01 | $26,000 | 2025-06-01 to 2027-05-31 (whole term, no period given) | 77.8% | 75.1% | 1.04 | 2027-05-06 | burn ratio 1.04 |
 
 ## Retention
 
-GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period are outside both). Dividing the period totals by the same start gives a bridge figure, which can differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to zero; revenue churn is churned ARR / starting ARR. The 95% interval is for logo churn, a share of accounts; GRR and NRR are ratios of money and have none.
+**NRR 69.6% and GRR 69.6%** over the trailing 12 months to the end of 2026-Q3 (2025-10-01 to 2026-09-30), on the 40 accounts that held $595,000 of ARR on 2025-10-01.
+
+NRR = recurring revenue at the end of the 12 months from the accounts paying at the start (expansion, contraction and churn counted) / their recurring revenue at the start; GRR = the same with expansion left out and each account's losses capped at its starting amount. Accounts that joined inside the window are left out. This is the cohort method and 12-month window of the RevOps wiki's net revenue retention and gross revenue retention pages, and the figure to compare with annual benchmarks.
+
+| 12 months to the end of | Window | ARR at start | NRR | GRR | Logos lost | Status |
+|---|---|---|---|---|---|---|
+| 2026-Q2 | 2025-07-01 to 2026-06-30 | $595,000 | 83.4% | 83.4% | 6 of 40 | ok |
+| 2026-Q3 | 2025-10-01 to 2026-09-30 | $595,000 | 69.6% | 69.6% | 12 of 40 | ok |
+
+Quarterly NRR and GRR cover one quarter each, so they are not comparable with annual benchmarks. GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period are outside both). Dividing the period totals by the same start gives a bridge figure, which can differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to zero; revenue churn is churned ARR / starting ARR. The 95% interval is for logo churn, a share of accounts; GRR and NRR are ratios of money and have none.
 
 Amounts in USD.
 
-| Quarter | Starting | NRR | GRR | Logo churn | Revenue churn | Status |
+| Quarter | Starting | Quarterly NRR | Quarterly GRR | Logo churn | Revenue churn | Status |
 |---|---|---|---|---|---|---|
 | 2025-Q3 | $595,000 | 100.0% | 100.0% | 0 of 40 (0.0%, 95% CI 0.0%-8.8%) | 0.0% | ok |
 | 2025-Q4 | $595,000 | 100.0% | 100.0% | 0 of 40 (0.0%, 95% CI 0.0%-8.8%) | 0.0% | ok |
@@ -190,6 +199,13 @@ Calibration of the health matrix (120 days ahead, against churn, or a month's co
 ## Renewal opportunities and expansion ownership
 
 Renewals due in the next 180 days need a renewal opportunity created at least 120 days before the renewal date [pack default from the operator's T-120; no benchmark exists]; self-serve and pay-as-you-go contracts renew in billing and are not checked.
+
+Median lead time 370.5 days (renewal date - opportunity created, n=2); under 120 days: 50.0% (1 of 2; 95% CI 9.5-90.5%; small sample); 1 renewal with no opportunity counted apart. Worked lead time (renewal date - first activity on the opportunity): not assessed: the opportunities have no first activity date column.
+
+| Owner | Renewals | Median lead days | Under 120 days |
+|---|---|---|---|
+| Ana Ruiz | 1 | 101 | 100.0% (1 of 1; 95% CI 20.7-100.0%; small sample) |
+| Ben Okoro | 1 | 640 | 0.0% (0 of 1; 95% CI 0.0-79.3%; small sample) |
 
 | Contract | Account | Renewal | Days | Opportunity | Lead days | Flag |
 |---|---|---|---|---|---|---|

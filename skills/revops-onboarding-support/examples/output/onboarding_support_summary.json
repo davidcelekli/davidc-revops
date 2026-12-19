@@ -524,6 +524,16 @@
   },
   "tickets_in_window": 436,
   "unlinked": 30,
+  "excluded_in_window": {
+   "duplicate row": 2,
+   "spam": 1
+  },
+  "excluded_values": [
+   "spam",
+   "duplicate",
+   "merged",
+   "test"
+  ],
   "unlinked_share": 0.06880733944954129,
   "due_in_window": 362,
   "compliance_all": 0.9779005524861878,

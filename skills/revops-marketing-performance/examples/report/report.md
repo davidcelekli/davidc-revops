@@ -158,19 +158,21 @@ Accepted / (accepted + rejected), by month of MQL. Target 70% or more (operator 
 
 | Cut | MQLs | Accepted | Rejected | No decision | Acceptance | Accepted to opp |
 |---|---|---|---|---|---|---|
-| all | 762 | 482 | 258 | 19 | 65.1% (482 of 740; 95% CI 61.6-68.5%) | 72.2% (348 of 482; 95% CI 68.0-76.0%) |
-| quarter 2025-Q4 | 58 | 44 | 12 | 2 | 78.6% (44 of 56; 95% CI 66.2-87.3%) | 70.5% (31 of 44; 95% CI 55.8-81.8%) |
-| quarter 2026-Q1 | 153 | 104 | 47 | 2 | 68.9% (104 of 151; 95% CI 61.1-75.7%) | 82.7% (86 of 104; 95% CI 74.3-88.8%) |
-| quarter 2026-Q2 | 175 | 142 | 30 | 3 | 82.6% (142 of 172; 95% CI 76.2-87.5%) | 66.9% (95 of 142; 95% CI 58.8-74.1%) |
-| quarter 2026-Q3 | 219 | 119 | 93 | 7 | 56.1% (119 of 212; 95% CI 49.4-62.6%) | 70.6% (84 of 119; 95% CI 61.9-78.0%) |
-| quarter 2026-Q4 | 157 | 73 | 76 | 5 | 49.0% (73 of 149; 95% CI 41.1-56.9%) | 71.2% (52 of 73; 95% CI 60.0-80.3%) |
-| channel Events | 66 | 53 | 9 | 4 | 85.5% (53 of 62; 95% CI 74.7-92.2%) | 64.2% (34 of 53; 95% CI 50.7-75.7%) |
-| channel Organic | 134 | 116 | 16 | 2 | 87.9% (116 of 132; 95% CI 81.2-92.4%) | 74.1% (86 of 116; 95% CI 65.5-81.2%) |
-| channel Outbound | 30 | 27 | 3 | 0 | 90.0% (27 of 30; 95% CI 74.4-96.5%) | 74.1% (20 of 27; 95% CI 55.3-86.8%; small sample) |
-| channel Paid search | 143 | 105 | 32 | 6 | 76.6% (105 of 137; 95% CI 68.9-82.9%) | 77.1% (81 of 105; 95% CI 68.2-84.1%) |
-| channel Paid social | 269 | 80 | 182 | 7 | 30.5% (80 of 262; 95% CI 25.3-36.4%) | 70.0% (56 of 80; 95% CI 59.2-78.9%) |
-| channel Partner referral | 15 | 15 | 0 | 0 | 100.0% (15 of 15; 95% CI 79.6-100.0%; small sample) | 66.7% (10 of 15; 95% CI 41.7-84.8%; small sample) |
-| channel Webinar | 105 | 86 | 16 | 0 | 84.3% (86 of 102; 95% CI 76.0-90.1%) | 70.9% (61 of 86; 95% CI 60.6-79.5%) |
+| all | 762 | 482 | 258 | 19 | 65.1% (482 of 740; 95% CI 61.6-68.5%) | 50.7% (194 of 383; 95% CI 45.7-55.6%) |
+| quarter 2025-Q4 | 58 | 44 | 12 | 2 | 78.6% (44 of 56; 95% CI 66.2-87.3%) | 22.7% (10 of 44; 95% CI 12.8-37.0%) |
+| quarter 2026-Q1 | 153 | 104 | 47 | 2 | 68.9% (104 of 151; 95% CI 61.1-75.7%) | 44.2% (46 of 104; 95% CI 35.1-53.8%) |
+| quarter 2026-Q2 | 175 | 142 | 30 | 3 | 82.6% (142 of 172; 95% CI 76.2-87.5%) | 52.8% (75 of 142; 95% CI 44.6-60.8%) |
+| quarter 2026-Q3 | 219 | 119 | 93 | 7 | 56.1% (119 of 212; 95% CI 49.4-62.6%) | 67.7% (63 of 93; 95% CI 57.7-76.4%) |
+| quarter 2026-Q4 | 157 | 73 | 76 | 5 | 49.0% (73 of 149; 95% CI 41.1-56.9%) | n=0 |
+| channel Events | 66 | 53 | 9 | 4 | 85.5% (53 of 62; 95% CI 74.7-92.2%) | 44.4% (20 of 45; 95% CI 30.9-58.8%) |
+| channel Organic | 134 | 116 | 16 | 2 | 87.9% (116 of 132; 95% CI 81.2-92.4%) | 48.8% (42 of 86; 95% CI 38.6-59.2%) |
+| channel Outbound | 30 | 27 | 3 | 0 | 90.0% (27 of 30; 95% CI 74.4-96.5%) | 45.0% (9 of 20; 95% CI 25.8-65.8%; small sample) |
+| channel Paid search | 143 | 105 | 32 | 6 | 76.6% (105 of 137; 95% CI 68.9-82.9%) | 59.5% (50 of 84; 95% CI 48.8-69.4%) |
+| channel Paid social | 269 | 80 | 182 | 7 | 30.5% (80 of 262; 95% CI 25.3-36.4%) | 50.0% (34 of 68; 95% CI 38.4-61.6%) |
+| channel Partner referral | 15 | 15 | 0 | 0 | 100.0% (15 of 15; 95% CI 79.6-100.0%; small sample) | 30.0% (3 of 10; 95% CI 10.8-60.3%; small sample) |
+| channel Webinar | 105 | 86 | 16 | 0 | 84.3% (86 of 102; 95% CI 76.0-90.1%) | 51.4% (36 of 70; 95% CI 40.0-62.8%) |
+
+Accepted to opp: accepted MQLs whose opportunity was created by 90 days after acceptance, out of those accepted at least that long ago (cohort by acceptance date, as the wiki's stage conversion asks). Accepted too recently to judge: 99; 117 counted opportunities are dated before the acceptance.
 
 By month: mql_acceptance.csv.
 

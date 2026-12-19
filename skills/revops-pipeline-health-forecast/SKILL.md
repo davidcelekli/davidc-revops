@@ -144,6 +144,10 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
      the same rate by both are left out of the report table (counted; still in the CSV).
    - Stage conversion: stages under 30 closed deals are indicative only. Check the inferred stage
      order with the user; a wrong order corrupts every stage number.
+     Quote the entry-cohort conversion (deals that entered the stage in the history quarters, followed
+     to today) as the stage conversion, by count and by value; a row marked still maturing is a floor.
+   - Velocity: check which stage marks a deal as qualified (the report names it) and quote new business
+     apart from expansion and renewal when the data has a type column.
    - Coverage: open coverage is open pipeline / target and leaves out what has closed won; won + open
      coverage adds it back. Target coverage is 1 / the company's own week-3 conversion: the share
      of the pipeline open at week 3 (days 14-20) that closed won in the quarter. Deals created later, or
@@ -225,9 +229,11 @@ Before publishing or replacing a forecast, name the financial role that confirms
 
 Hand back the `pipeline-report/` folder and a summary in chat:
 
-1. **Pipeline health:** hygiene, win rate both ways (and which is used), stage conversion,
+1. **Pipeline health:** hygiene, win rate both ways (and which is used), stage conversion (closed deals for
+   the forecast's stage weights, and the entry cohort by count and value, open deals included),
    coverage (open, won + open and to-go, against your own target), win rate and pipeline by source
-   and segment (with a flag when one source carries most of it), velocity by segment, net new
+   and segment (with a flag when one source carries most of it), velocity from qualified open deals by
+   segment and by deal type (new business, expansion and renewal apart; the `all` row is blended), net new
    pipeline, aging, slippage, pushes without a reason, waterfall.
 2. **Forecast sheet** (`forecast.csv`): each method's number and basis, the range, the point
    estimate, the simulated P10/P50/P90 (`p10` and `p90` columns on the "simulated (P50)" row), and the

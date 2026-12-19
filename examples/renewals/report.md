@@ -4,7 +4,7 @@ As of 2026-12-01. Read-only: nothing was changed in any system and no one was co
 
 Inputs: contracts (contracts.csv, 50 rows), doc_extract (doc_extract, 4 documents), contacts (contacts.csv, 9 rows), signals (health_signals.csv, 1240 rows), arr_movements (arr_movements.csv, 173 rows), usage (usage.csv, 25 rows).
 
-Summary: 48 open contracts; 4 missed notice windows (1 auto-renewing); 4 notices due in the next 14 days; 2 accounts needing action and 1 on the watch list; 1 renewal quote over its uplift cap.
+Summary: 48 open contracts; 4 missed notice windows (1 auto-renewing); 4 notices due in the next 14 days; 2 accounts needing action and 1 on the watch list; 1 renewal quote over its uplift cap; NRR 86.1% and GRR 81.0% over the trailing 12 months to the end of 2026-Q3.
 
 ## Missed notice windows
 
@@ -162,13 +162,13 @@ Cap allows is the most the price may rise, added up over the contracts with a us
 
 ## Usage commitments
 
-Burn ratio = (consumed / committed) / (days elapsed / days in term); above 1 the commitment runs out before the term ends. Early renewal: ratio 1.2 or more, or a run-out date (at the last 3 months' pace) before the renewal; Slow burn: 0.8 or less [pack default thresholds; formula from the commitment-burn-rate working definition]. Pay-as-you-go accounts have no commitment to burn.
+Burn ratio = (consumed / committed) / (days elapsed / days in the commitment period); above 1 the commitment runs out before the period ends. Where a contract grants its commitment a year at a time (commitment period annual), the period is the current contract year and the commitment is that year's grant, as the commitment-burn-rate definition says for multi-year deals; with no commitment period given, the period is the whole term from start to renewal date, and the row says so. A monthly minimum is not assessed here. Early renewal: ratio 1.2 or more, or a run-out date (at the last 3 months' pace) before the period ends; Slow burn: 0.8 or less [pack default thresholds; formula from the commitment-burn-rate working definition]. Pay-as-you-go accounts have no commitment to burn.
 
-| Flag | Account | Contract | Renewal | Commitment | Used | Term elapsed | Burn ratio | Runs out | What |
-|---|---|---|---|---|---|---|---|---|---|
-| Early renewal | Brookvale Data | R-1025 | 2027-03-31 | $120,000 | 80.0% | 67.0% | 1.19 | 2027-01-30 | burn ratio 1.19; at the last 3 months' pace the commitment runs out 2027-01-30, 60 days before the renewal: open an early renewal with a bigger commitment before it runs out |
-| Slow burn | Tarnby Labs | R-1026 | 2027-01-31 | $90,000 | 33.3% | 83.2% | 0.4 | 2028-07-29 | burn ratio 0.4: about 60% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
-| Pay as you go | Dellowmere Metering | R-1027 | 2027-04-30 | - | - | - | - | - | no commitment to burn: watch the consumption trend; the last 3 months are +0% on the 3 before |
+| Flag | Account | Contract | Renewal | Commitment | Measured over | Used | Period elapsed | Burn ratio | Runs out | What |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Early renewal | Brookvale Data | R-1025 | 2027-03-31 | $120,000 | 2026-04-01 to 2027-03-30 (whole term, no period given) | 80.0% | 67.0% | 1.19 | 2027-01-30 | burn ratio 1.19; at the last 3 months' pace the commitment runs out 2027-01-30, 60 days before the renewal: open an early renewal with a bigger commitment before it runs out |
+| Slow burn | Tarnby Labs | R-1026 | 2027-01-31 | $90,000 | 2026-02-01 to 2027-01-30 (whole term, no period given) | 33.3% | 83.2% | 0.4 | 2028-07-29 | burn ratio 0.4: about 60% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
+| Pay as you go | Dellowmere Metering | R-1027 | 2027-04-30 | - | - | - | - | - | - | no commitment to burn: watch the consumption trend; the last 3 months are +0% on the 3 before |
 
 ## Watch list
 
@@ -180,11 +180,22 @@ Green or unscored accounts whose only signal is a quiet champion or sponsor. Wor
 
 ## Retention
 
-GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period are outside both). Dividing the period totals by the same start gives a bridge figure, which can differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to zero; revenue churn is churned ARR / starting ARR. The 95% interval is for logo churn, a share of accounts; GRR and NRR are ratios of money and have none.
+**NRR 86.1% and GRR 81.0%** over the trailing 12 months to the end of 2026-Q3 (2025-10-01 to 2026-09-30), on the 56 accounts that held $2,528,000 of ARR on 2025-10-01.
+
+NRR = recurring revenue at the end of the 12 months from the accounts paying at the start (expansion, contraction and churn counted) / their recurring revenue at the start; GRR = the same with expansion left out and each account's losses capped at its starting amount. Accounts that joined inside the window are left out. This is the cohort method and 12-month window of the RevOps wiki's net revenue retention and gross revenue retention pages, and the figure to compare with annual benchmarks.
+
+| 12 months to the end of | Window | ARR at start | NRR | GRR | Logos lost | Status |
+|---|---|---|---|---|---|---|
+| 2025-Q4 | 2025-01-01 to 2025-12-31 | $2,467,200 | 93.6% | 88.1% | 4 of 55 | ok |
+| 2026-Q1 | 2025-04-01 to 2026-03-31 | $2,472,200 | 90.5% | 84.0% | 6 of 55 | ok |
+| 2026-Q2 | 2025-07-01 to 2026-06-30 | $2,564,000 | 87.0% | 81.3% | 9 of 57 | ok |
+| 2026-Q3 | 2025-10-01 to 2026-09-30 | $2,528,000 | 86.1% | 81.0% | 10 of 56 | ok |
+
+Quarterly NRR and GRR cover one quarter each, so they are not comparable with annual benchmarks. GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period are outside both). Dividing the period totals by the same start gives a bridge figure, which can differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to zero; revenue churn is churned ARR / starting ARR. The 95% interval is for logo churn, a share of accounts; GRR and NRR are ratios of money and have none.
 
 Amounts in USD.
 
-| Quarter | Starting | NRR | GRR | Logo churn | Revenue churn | Status |
+| Quarter | Starting | Quarterly NRR | Quarterly GRR | Logo churn | Revenue churn | Status |
 |---|---|---|---|---|---|---|
 | 2025-Q1 | $2,467,200 | 100.2% | 99.6% | 0 of 55 (0.0%, 95% CI 0.0%-6.5%) | 0.0% | ok |
 | 2025-Q2 | $2,472,200 | 100.0% | 98.4% | 0 of 55 (0.0%, 95% CI 0.0%-6.5%) | 0.0% | ok |

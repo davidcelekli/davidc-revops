@@ -271,6 +271,90 @@
   }
  },
  "retention": {
+  "headline": {
+   "metric": "NRR and GRR",
+   "window": "trailing 12 months",
+   "period": "2026-Q3",
+   "window_start": "2025-10-01",
+   "window_end": "2026-09-30",
+   "nrr_pct": 69.6,
+   "grr_pct": 69.6,
+   "start": 595000.0,
+   "logos_start": 40,
+   "status": "ok",
+   "definition": "NRR = recurring revenue at the end of the 12 months from the accounts paying at the start (expansion, contraction and churn counted) / their recurring revenue at the start; GRR = the same with expansion left out and each account's losses capped at its starting amount. Accounts that joined inside the window are left out. Cohort method and trailing 12-month window of the RevOps wiki's net and gross revenue retention pages; quarterly figures cover one quarter and are not comparable with annual benchmarks.",
+   "sources": {
+    "nrr": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md",
+    "grr": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/gross-revenue-retention.md"
+   }
+  },
+  "trailing_12m": {
+   "grain": "trailing_12m",
+   "period": "2026-Q3",
+   "cohort": "",
+   "quarters_since": "",
+   "start": 595000.0,
+   "new": 0.0,
+   "expansion": 0.0,
+   "contraction": 0.0,
+   "churn": 181000.0,
+   "end": 414000.0,
+   "window": "trailing 12 months",
+   "window_start": "2025-10-01",
+   "window_end": "2026-09-30",
+   "bridge_nrr_pct": 69.6,
+   "bridge_grr_pct": 69.6,
+   "cohort_expansion": 0.0,
+   "cohort_contraction": 0.0,
+   "cohort_churn": 181000.0,
+   "nrr_pct": 69.6,
+   "grr_pct": 69.6,
+   "logos_start": 40,
+   "logos_churned": 12,
+   "logo_churn_pct": 30.0,
+   "logo_churn_low": 18.1,
+   "logo_churn_high": 45.4,
+   "revenue_churn_pct": 30.4,
+   "status": "ok",
+   "currency": "USD"
+  },
+  "quarterly": [
+   {
+    "period": "2025-Q3",
+    "window": "quarter",
+    "nrr_pct": 100.0,
+    "grr_pct": 100.0,
+    "status": "ok"
+   },
+   {
+    "period": "2025-Q4",
+    "window": "quarter",
+    "nrr_pct": 100.0,
+    "grr_pct": 100.0,
+    "status": "ok"
+   },
+   {
+    "period": "2026-Q1",
+    "window": "quarter",
+    "nrr_pct": 100.0,
+    "grr_pct": 100.0,
+    "status": "ok"
+   },
+   {
+    "period": "2026-Q2",
+    "window": "quarter",
+    "nrr_pct": 83.4,
+    "grr_pct": 83.4,
+    "status": "ok"
+   },
+   {
+    "period": "2026-Q3",
+    "window": "quarter",
+    "nrr_pct": 83.5,
+    "grr_pct": 83.5,
+    "status": "ok"
+   }
+  ],
   "currency": "USD",
   "latest_month": {
    "grain": "month",
@@ -283,6 +367,9 @@
    "contraction": 0.0,
    "churn": 27000.0,
    "end": 414000.0,
+   "window": "month",
+   "window_start": "2026-09-01",
+   "window_end": "2026-09-30",
    "bridge_nrr_pct": 93.9,
    "bridge_grr_pct": 93.9,
    "cohort_expansion": 0.0,
@@ -310,6 +397,9 @@
    "contraction": 0.0,
    "churn": 82000.0,
    "end": 414000.0,
+   "window": "quarter",
+   "window_start": "2026-07-01",
+   "window_end": "2026-09-30",
    "bridge_nrr_pct": 83.5,
    "bridge_grr_pct": 83.5,
    "cohort_expansion": 0.0,
@@ -371,6 +461,41 @@
    "HM-2037"
   ],
   "pay_as_you_go": [],
+  "measured_against": {
+   "annual_grant": [],
+   "whole_term": [],
+   "whole_term_no_period_given": [
+    "HM-2027",
+    "HM-2001",
+    "HM-2002",
+    "HM-2003",
+    "HM-2038",
+    "HM-2039",
+    "HM-2040",
+    "HM-2017",
+    "HM-2018",
+    "HM-2019",
+    "HM-2020",
+    "HM-2021",
+    "HM-2022",
+    "HM-2023",
+    "HM-2024",
+    "HM-2025",
+    "HM-2026",
+    "HM-2028",
+    "HM-2004",
+    "HM-2029",
+    "HM-2030",
+    "HM-2031",
+    "HM-2032",
+    "HM-2033",
+    "HM-2034",
+    "HM-2035",
+    "HM-2036",
+    "HM-2037"
+   ]
+  },
+  "rule": "(consumed / committed) / (days elapsed / days in the commitment period): the current contract year's grant when the commitment period is annual, else the whole term from start to renewal date; a monthly minimum is not assessed",
   "burn_fast": 1.2,
   "burn_slow": 0.8,
   "window_months": 3
@@ -436,6 +561,67 @@
  "opportunities": {
   "renewal_lead_days": 120,
   "renewal_horizon_days": 180,
+  "renewal_lead_time": {
+   "threshold_days": 120,
+   "n": 2,
+   "median_days": 370.5,
+   "under_threshold": {
+    "x": 1,
+    "n": 2,
+    "pct": 50.0,
+    "low": 9.5,
+    "high": 90.5,
+    "small_sample": true
+   },
+   "no_opportunity": 1,
+   "definition": "lead time = renewal (term end) date - renewal opportunity created date; worked lead time = renewal date - first activity on the renewal opportunity, since opportunities created automatically at signing make creation lead time look long while nothing happens (wiki renewal-opportunity-lead-time). Median and share under the threshold are over renewals due within the horizon that have an opportunity with a date; renewals with no opportunity are counted apart.",
+   "by_owner": {
+    "Ana Ruiz": {
+     "n": 1,
+     "median_days": 101,
+     "under_threshold": {
+      "x": 1,
+      "n": 1,
+      "pct": 100.0,
+      "low": 20.7,
+      "high": 100.0,
+      "small_sample": true
+     }
+    },
+    "Ben Okoro": {
+     "n": 1,
+     "median_days": 640,
+     "under_threshold": {
+      "x": 0,
+      "n": 1,
+      "pct": 0.0,
+      "low": 0.0,
+      "high": 79.3,
+      "small_sample": true
+     }
+    }
+   },
+   "by_segment": {
+    "Mid-market": {
+     "n": 2,
+     "median_days": 370.5,
+     "under_threshold": {
+      "x": 1,
+      "n": 2,
+      "pct": 50.0,
+      "low": 9.5,
+      "high": 90.5,
+      "small_sample": true
+     }
+    }
+   },
+   "worked": {
+    "status": "not assessed: the opportunities have no first activity date column",
+    "n": 0,
+    "median_days": null,
+    "under_threshold": null
+   }
+  },
   "renewal_opportunities_matched": {
    "x": 2,
    "n": 2,

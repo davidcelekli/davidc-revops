@@ -127,11 +127,13 @@ APPROVALS = [
 ]
 
 
-def run(d, *extra, deals=DEALS, policy=None):
+def run(d, *extra, deals=DEALS, policy=None, as_of="2026-11-30", book=None):
     out = os.path.join(d, "out")
     dpath = write_csv(os.path.join(d, "deals.csv"), deals)
     cmd = [sys.executable, os.path.join(HERE, "deal_check.py"), "--deals", dpath,
-           "--price-book", os.path.join(FIX, "book.csv"), "--as-of", "2026-11-30", "--out", out, *extra]
+           "--price-book", book or os.path.join(FIX, "book.csv"), "--out", out, *extra]
+    if as_of is not None:
+        cmd += ["--as-of", as_of]
     if policy is not None:
         pp = os.path.join(d, "policy.json")
         with open(pp, "w", encoding="utf-8") as fh:

@@ -88,6 +88,10 @@ INVENTORY = [
      "median trailing-12-month attainment of reps ramped for the whole window", "capacity.attainment"),
     ("attainment", "quota-capacity", "att.median.ramped.plan", "median attainment",
      "median attainment of reps ramped for the whole plan window", "attainment.median"),
+    ("NRR", "renewals", "nrr.cohort.t12m", "NRR (headline)",
+     "trailing-12-month cohort NRR: accounts paying at the start, 12 months on", "renewals_summary.json retention.headline.nrr_pct"),
+    ("GRR", "renewals", "grr.cohort.t12m", "GRR (headline)",
+     "trailing-12-month cohort GRR, losses capped at each account's start", "renewals_summary.json retention.headline.grr_pct"),
     ("NRR", "renewals", "nrr.cohort.quarter", "NRR (quarter)",
      "(start + expansion - contraction - churn) / start, accounts held at the start, one quarter",
      "renewals_summary.json retention.latest_quarter.nrr_pct"),
@@ -492,6 +496,12 @@ def x_renewals(folder, group):
     f = os.path.join(folder, "renewals_summary.json")
     s = load_json(f)
     out = []
+    h = jget(s or {}, "retention.headline") or {}
+    for fam, key in (("NRR", "nrr_pct"), ("GRR", "grr_pct")):
+        if h.get(key) is not None:
+            out.append(Obs(fam, "renewals", f"{fam.lower()}.cohort.t12m", fam, h[key], "pct",
+                           group=group, file=f, path=f"retention.headline.{key}",
+                           context=f"{fam} 12 months to {h.get('period')}"))
     for grain in ("latest_quarter",):
         r = jget(s or {}, f"retention.{grain}") or {}
         if r.get("nrr_pct") is not None:

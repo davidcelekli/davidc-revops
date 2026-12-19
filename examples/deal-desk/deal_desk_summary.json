@@ -156,54 +156,72 @@
       "30%+": 5,
       "0-10%": 10
     },
+    "simple_mean_basis": "simple mean of per-deal discounts, each deal counted once whatever its size (avg_discount, by_segment, late_avg, other_avg, vs_team and the rep outlier rule); the wiki's average discount is the value-weighted figure beside it (weighted_discount, by_segment_weighted)",
+    "weighted_basis": "sum(list x discount) / sum(list) on each deal's first-year list value, one-time fees included, the same base as the overall weighted discount; the wiki asks for the total contract value, which differs only for ramp deals",
     "by_rep": [
       {
         "rep": "R07",
         "deals": 17,
         "avg_discount": 25.5,
-        "vs_team": 1.67
+        "vs_team": 1.67,
+        "weighted_discount": 23.9,
+        "median_discount": 25.0
       },
       {
         "rep": "R01",
         "deals": 10,
         "avg_discount": 17.5,
-        "vs_team": 1.15
+        "vs_team": 1.15,
+        "weighted_discount": 17.5,
+        "median_discount": 16.9
       },
       {
         "rep": "R02",
         "deals": 16,
         "avg_discount": 14.3,
-        "vs_team": 0.93
+        "vs_team": 0.93,
+        "weighted_discount": 13.0,
+        "median_discount": 18.4
       },
       {
         "rep": "R06",
         "deals": 13,
         "avg_discount": 14.2,
-        "vs_team": 0.93
+        "vs_team": 0.93,
+        "weighted_discount": 16.6,
+        "median_discount": 15.0
       },
       {
         "rep": "R08",
         "deals": 16,
         "avg_discount": 13.5,
-        "vs_team": 0.88
+        "vs_team": 0.88,
+        "weighted_discount": 14.0,
+        "median_discount": 15.0
       },
       {
         "rep": "R05",
         "deals": 17,
         "avg_discount": 13.3,
-        "vs_team": 0.87
+        "vs_team": 0.87,
+        "weighted_discount": 12.6,
+        "median_discount": 15.0
       },
       {
         "rep": "R04",
         "deals": 11,
         "avg_discount": 10.6,
-        "vs_team": 0.7
+        "vs_team": 0.7,
+        "weighted_discount": 12.5,
+        "median_discount": 9.1
       },
       {
         "rep": "R03",
         "deals": 10,
         "avg_discount": 9.8,
-        "vs_team": 0.64
+        "vs_team": 0.64,
+        "weighted_discount": 8.6,
+        "median_discount": 8.5
       }
     ],
     "rep_outliers": [
@@ -218,6 +236,23 @@
       "Mid-market": 13.7,
       "Enterprise": 14.4,
       "Startups": 20.7
+    },
+    "by_segment_weighted": {
+      "Enterprise": {
+        "deals": 44,
+        "weighted_discount": 14.1,
+        "median_discount": 16.6
+      },
+      "Mid-market": {
+        "deals": 46,
+        "weighted_discount": 13.7,
+        "median_discount": 15.0
+      },
+      "Startups": {
+        "deals": 20,
+        "weighted_discount": 21.3,
+        "median_discount": 20.1
+      }
     },
     "by_product": {
       "Platform seat": {
@@ -237,60 +272,88 @@
       "late_deals": 18,
       "late_avg": 22.4,
       "other_avg": 13.9,
-      "undated": 0
+      "undated": 0,
+      "late_weighted": 19.8,
+      "other_weighted": 13.5
     },
     "by_week_of_quarter": {
       "1": {
         "deals": 6,
-        "avg_discount": 23.1
+        "avg_discount": 23.1,
+        "weighted_discount": 23.0,
+        "median_discount": 21.6
       },
       "2": {
         "deals": 8,
-        "avg_discount": 12.8
+        "avg_discount": 12.8,
+        "weighted_discount": 13.1,
+        "median_discount": 15.5
       },
       "3": {
         "deals": 9,
-        "avg_discount": 9.5
+        "avg_discount": 9.5,
+        "weighted_discount": 9.3,
+        "median_discount": 6.1
       },
       "4": {
         "deals": 6,
-        "avg_discount": 9.3
+        "avg_discount": 9.3,
+        "weighted_discount": 7.6,
+        "median_discount": 9.6
       },
       "5": {
         "deals": 10,
-        "avg_discount": 14.5
+        "avg_discount": 14.5,
+        "weighted_discount": 14.4,
+        "median_discount": 15.0
       },
       "6": {
         "deals": 8,
-        "avg_discount": 9.5
+        "avg_discount": 9.5,
+        "weighted_discount": 8.8,
+        "median_discount": 10.7
       },
       "7": {
         "deals": 11,
-        "avg_discount": 16.4
+        "avg_discount": 16.4,
+        "weighted_discount": 17.2,
+        "median_discount": 18.5
       },
       "8": {
         "deals": 6,
-        "avg_discount": 17.2
+        "avg_discount": 17.2,
+        "weighted_discount": 16.1,
+        "median_discount": 19.5
       },
       "9": {
         "deals": 3,
-        "avg_discount": 7.6
+        "avg_discount": 7.6,
+        "weighted_discount": 8.6,
+        "median_discount": 7.6
       },
       "10": {
         "deals": 13,
-        "avg_discount": 16.1
+        "avg_discount": 16.1,
+        "weighted_discount": 13.4,
+        "median_discount": 15.0
       },
       "11": {
         "deals": 11,
-        "avg_discount": 13.6
+        "avg_discount": 13.6,
+        "weighted_discount": 13.4,
+        "median_discount": 18.6
       },
       "12": {
         "deals": 8,
-        "avg_discount": 19.7
+        "avg_discount": 19.7,
+        "weighted_discount": 16.1,
+        "median_discount": 20.0
       },
       "13": {
         "deals": 11,
-        "avg_discount": 22.9
+        "avg_discount": 22.9,
+        "weighted_discount": 20.9,
+        "median_discount": 20.0
       }
     },
     "round_number_share": 0.326,

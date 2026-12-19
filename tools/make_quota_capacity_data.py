@@ -51,7 +51,14 @@ doesn't cover) is six months into a FY2027 plan of record, run as of 2027-06-30:
   - the comp plan's change block: the structure changed; Germany has a works council and no agreement date (flag);
     the Netherlands recorded consent and a change clause (decoy); France's formula is contractual and 70% agreed (flag);
     targets went out on 2027-02-15, after the plan took effect; 80% signed in California (flag), 100% in New York
-    (decoy); pay criteria not published (EU review); one EUR booking in 2027 is left out and named.
+    (decoy); pay criteria not published (EU review); one EUR booking in 2027 is left out and named;
+  - acknowledgements.csv (for --acknowledgements; fixed rows, no random draws): one per seller against the plan
+    version in force. Planted: Ethan Brooks (US-CA) signed only last year's plan, so California measures 1 of 2 (50%)
+    against the typed 80%; Jonas Albrecht (DE) has no row; Kenji Mori (JP) has a row with no date; Anke Vogel (DE)
+    signs 19 days late (in by the 30-day recheck); Harry Clarke (GB) and the joiner Lucas Moreau (FR) sign after
+    their due dates. Decoys: Grace Kim (US-NY) signs on the effective date; Owen Walsh writes the version in another
+    case; Maya Torres also has last year's row; the joiner Marta Weber signs on her start date; Tom Fischer, who left
+    in 2026, has no row and isn't listed; a row for Dana Contractor (not on the roster) is set aside.
 
 Standard library only. Deterministic: same seed, same files.
 
@@ -449,7 +456,36 @@ def in_year(out, seed):
     with open(os.path.join(out, "comp_plan.json"), "w", encoding="utf-8") as fh:
         json.dump(comp, fh, indent=2)
         fh.write("\n")
-    return {"reps": len(roster), "bookings": len(bookings)}
+    with open(os.path.join(out, "acknowledgements.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["rep", "plan_version", "signed_date", "receipt_date"])
+        w.writeheader()
+        w.writerows({"rep": r, "plan_version": v, "signed_date": sd, "receipt_date": rd} for r, v, sd, rd in IY_ACK)
+    return {"reps": len(roster), "bookings": len(bookings), "acknowledgements": len(IY_ACK)}
+
+
+IY_PLAN, IY_PRIOR = "FY2027 sales plan (invented)", "FY2026 sales plan (invented)"
+# rep, plan version, signed date, receipt date (receipts matter in California only)
+IY_ACK = [
+    ("Anke Vogel", IY_PLAN, "2027-01-20", ""),                     # late at the effective date, in by the recheck
+    ("Lena Hartmann", IY_PLAN, "2026-12-14", ""),
+    ("Felix Brandt", IY_PLAN, "2026-12-14", ""),
+    ("Marta Weber", IY_PLAN, "2027-03-15", ""),                    # joiner: due by her start date, signed on it
+    ("Sanne de Vries", IY_PLAN, "2026-12-11", ""),
+    ("Pieter Bakker", IY_PLAN, "2026-12-11", ""),
+    ("Noor Jansen", IY_PLAN, "2026-12-12", ""),
+    ("Camille Laurent", IY_PLAN, "2026-12-18", ""),
+    ("Hugo Mercier", IY_PLAN, "2026-12-18", ""),
+    ("Lucas Moreau", IY_PLAN, "2027-05-12", ""),                   # joiner who signs nine days after starting
+    ("Olivia Bennett", IY_PLAN, "2026-12-09", ""),
+    ("Harry Clarke", IY_PLAN, "2027-02-10", ""),                   # after the recheck
+    ("Maya Torres", IY_PRIOR, "2025-12-15", "2025-12-15"),         # last year's row beside this year's
+    ("Maya Torres", IY_PLAN, "2026-12-15", "2026-12-16"),
+    ("Ethan Brooks", IY_PRIOR, "2025-12-12", "2025-12-12"),        # last year's plan only
+    ("Grace Kim", IY_PLAN, "2027-01-01", ""),                      # on the effective date itself
+    ("Owen Walsh", IY_PLAN.lower(), "2026-12-21", ""),             # the version in another case
+    ("Kenji Mori", IY_PLAN, "", ""),                               # no date
+    ("Dana Contractor", IY_PLAN, "2026-12-01", ""),                # not on the roster
+]
 
 
 if __name__ == "__main__":

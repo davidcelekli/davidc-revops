@@ -66,6 +66,20 @@ From 736 deals closed in the window that have stage history. 'Reached' counts de
 | Negotiation | 192 | 192 | 0% | 86% (80%-90%) | 78% (72%-83%) | 7 | 10 | 19 | yes |
 | Contract sent | 165 | 165 | - | - | 91% (86%-94%) | 10 | 11 | 19 | yes |
 
+The table above follows deals by when they closed, which leaves out deals still open and favours fast closers; its win probability weights the stage forecast.
+
+**Conversion by entry cohort** (the preferred view): deals that entered each stage (or a later one) from 2025-10-01 to 2026-09-30, followed to today whatever their close date. To next = advanced / entered, by count (95% interval) and by value (amount advanced / amount entered, at today's amounts). A stage where over 20% of the cohort is still open there hasn't run a full cycle yet: read its rate as a floor.
+
+| Stage | Entered | Advanced | Still open there | To next (count) | To next (value) | Full cycle run |
+|---|---|---|---|---|---|---|
+| Discovery | 780 | 524 | 0 | 67% (64%-70%) | 64% | yes |
+| Qualified | 522 | 416 | 5 | 80% (76%-83%) | 79% | yes |
+| Demo scheduled | 399 | 298 | 4 | 75% (70%-79%) | 73% | yes |
+| Proposal sent | 280 | 205 | 1 | 73% (68%-78%) | 72% | yes |
+| Security review | 198 | 194 | 0 | 98% (95%-99%) | 96% | yes |
+| Negotiation | 196 | 167 | 2 | 85% (80%-90%) | 81% | yes |
+| Contract sent | 166 | - | 0 | - | - | yes |
+
 ## Won vs lost stage paths
 
 Deals closed in the window, compared over the same early window: their first 3 stage entries (150 won, 120 lost). Only deals with 4+ entries count, so the stage a deal closed from never enters the window; 466 shorter paths are left out. Share = deals that made the move. Full table: `stage_path_diff.csv`. Associated with winning, not proof it causes it.
@@ -135,14 +149,14 @@ Open pipeline by segment (coverage = that segment's open pipeline / the quarter'
 
 ## Velocity and pipeline creation
 
-Velocity = open deals x average won deal x win rate / median cycle days. Segments with under 10 closed deals are not scored.
+Velocity = qualified open deals (at Qualified or later, read from the stage's name; 18 open deals at an earlier stage, or a stage outside the order, are left out) x average won deal x win rate / median cycle days. Segments and deal types with under 10 closed deals are not scored.
 
-| Segment | Open deals | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | Velocity per day |
-|---|---|---|---|---|---|---|
-| all | 137 | $52,056 | 20% (18%-23%) | 57 | 736 | $25,499 |
-| Enterprise | 17 | $172,070 | 18% (12%-25%) | 119 | 130 | $4,348 |
-| Mid-market | 68 | $52,053 | 19% (15%-25%) | 73 | 262 | $9,441 |
-| Startups | 52 | $15,738 | 22% (18%-27%) | 47 | 344 | $3,846 |
+| Segment | Deal type | Open deals | Qualified open | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | Velocity per day |
+|---|---|---|---|---|---|---|---|---|
+| all | all | 137 | 119 | $52,056 | 20% (18%-23%) | 57 | 736 | $22,149 |
+| Enterprise | all | 17 | 12 | $172,070 | 18% (12%-25%) | 119 | 130 | $3,069 |
+| Mid-market | all | 68 | 61 | $52,053 | 19% (15%-25%) | 73 | 262 | $8,469 |
+| Startups | all | 52 | 46 | $15,738 | 22% (18%-27%) | 47 | 344 | $3,403 |
 
 Net new pipeline (created minus lost in the quarter; wins are conversion, not removal):
 

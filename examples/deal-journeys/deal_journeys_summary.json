@@ -7,6 +7,7 @@
     "to": "2026-09-30"
   },
   "conversion": {
+    "basis": "closed deals in the window with stage history (a close-date cohort); the tests use it",
     "differences": [
       {
         "conversion": 0.832,
@@ -31,6 +32,104 @@
         "verdict": "lower than the rest"
       }
     ],
+    "entry_cohort": {
+      "definition": "deals that entered the stage (or a later one) in the window, open ones included, followed to the as-of date: advanced / entered, by count and by current amount (the wiki's preferred cohort view)",
+      "from": "2025-10-01",
+      "open_flag": 0.2,
+      "rows": [
+        {
+          "advanced": 1018,
+          "advanced_amount": 59473500.0,
+          "conversion": 0.802,
+          "conversion_high": 0.8232,
+          "conversion_low": 0.7794,
+          "conversion_value": 0.795,
+          "entered": 1269,
+          "entered_amount": 74819800.0,
+          "lost_without_advancing": 251,
+          "maturing": false,
+          "open": 0,
+          "open_share": 0.0,
+          "order": 1,
+          "small_sample": false,
+          "stage": "Discovery",
+          "won_without_advancing": 0
+        },
+        {
+          "advanced": 835,
+          "advanced_amount": 47533300.0,
+          "conversion": 0.811,
+          "conversion_high": 0.8342,
+          "conversion_low": 0.7864,
+          "conversion_value": 0.789,
+          "entered": 1029,
+          "entered_amount": 60226800.0,
+          "lost_without_advancing": 194,
+          "maturing": false,
+          "open": 0,
+          "open_share": 0.0,
+          "order": 2,
+          "small_sample": false,
+          "stage": "Qualified",
+          "won_without_advancing": 0
+        },
+        {
+          "advanced": 696,
+          "advanced_amount": 39693200.0,
+          "conversion": 0.823,
+          "conversion_high": 0.847,
+          "conversion_low": 0.7955,
+          "conversion_value": 0.831,
+          "entered": 846,
+          "entered_amount": 47752700.0,
+          "lost_without_advancing": 150,
+          "maturing": false,
+          "open": 0,
+          "open_share": 0.0,
+          "order": 3,
+          "small_sample": false,
+          "stage": "Solution",
+          "won_without_advancing": 0
+        },
+        {
+          "advanced": 418,
+          "advanced_amount": 21845100.0,
+          "conversion": 0.597,
+          "conversion_high": 0.6329,
+          "conversion_low": 0.5604,
+          "conversion_value": 0.555,
+          "entered": 700,
+          "entered_amount": 39358000.0,
+          "lost_without_advancing": 281,
+          "maturing": false,
+          "open": 1,
+          "open_share": 0.001,
+          "order": 4,
+          "small_sample": false,
+          "stage": "Proposal",
+          "won_without_advancing": 0
+        },
+        {
+          "advanced": null,
+          "advanced_amount": null,
+          "conversion": null,
+          "conversion_high": null,
+          "conversion_low": null,
+          "conversion_value": null,
+          "entered": 426,
+          "entered_amount": 22666800.0,
+          "lost_without_advancing": 65,
+          "maturing": false,
+          "open": 0,
+          "open_share": 0.0,
+          "order": 5,
+          "small_sample": false,
+          "stage": "Negotiation",
+          "won_without_advancing": 361
+        }
+      ],
+      "to": "2026-09-30"
+    },
     "mostly_skipped": [
       "type Renewal at Solution"
     ],
@@ -687,6 +786,73 @@
     "transitions": "deals closed 2025-10-01 to 2026-09-30 and deals open on 2026-12-01, with stage history."
   },
   "single_threading": {
+    "by_type": {
+      "Expansion": {
+        "early_dm_engaged": 82,
+        "early_dm_n": 257,
+        "early_dm_not_assessed": 0,
+        "early_dm_rate": 0.319,
+        "late_open": 8,
+        "single_threaded": 6,
+        "won_with_early_dm": [
+          49,
+          80
+        ],
+        "won_without_early_dm": [
+          78,
+          169
+        ]
+      },
+      "New business": {
+        "early_dm_engaged": 211,
+        "early_dm_n": 555,
+        "early_dm_not_assessed": 0,
+        "early_dm_rate": 0.38,
+        "late_open": 40,
+        "single_threaded": 25,
+        "won_with_early_dm": [
+          56,
+          192
+        ],
+        "won_without_early_dm": [
+          72,
+          316
+        ]
+      },
+      "Partner": {
+        "early_dm_engaged": 17,
+        "early_dm_n": 39,
+        "early_dm_not_assessed": 0,
+        "early_dm_rate": 0.436,
+        "late_open": 3,
+        "single_threaded": 2,
+        "won_with_early_dm": [
+          13,
+          15
+        ],
+        "won_without_early_dm": [
+          11,
+          20
+        ]
+      },
+      "Renewal": {
+        "early_dm_engaged": 42,
+        "early_dm_n": 148,
+        "early_dm_not_assessed": 0,
+        "early_dm_rate": 0.284,
+        "late_open": 8,
+        "single_threaded": 5,
+        "won_with_early_dm": [
+          15,
+          39
+        ],
+        "won_without_early_dm": [
+          36,
+          101
+        ]
+      }
+    },
+    "early_dm_engaged": 352,
     "early_dm_n": 999,
     "early_dm_not_assessed": 0,
     "early_dm_rate": 0.352,
@@ -750,6 +916,189 @@
     "Negotiation"
   ],
   "stage_order_source": "inferred from stage history",
+  "stakeholders": {
+    "basis": "engaged contacts",
+    "definition": "distinct buyer contacts who attended a meeting or replied, summed over open opportunities / those opportunities, by current stage and deal type",
+    "file": "stakeholders_by_stage.csv",
+    "rows": [
+      {
+        "assessed": 14,
+        "basis": "engaged contacts",
+        "contacts": 26,
+        "deal_type": "all",
+        "median": 2.0,
+        "not_assessed": 0,
+        "open_deals": 14,
+        "per_opportunity": 1.86,
+        "stage": "Qualified"
+      },
+      {
+        "assessed": 12,
+        "basis": "engaged contacts",
+        "contacts": 21,
+        "deal_type": "New business",
+        "median": 2.0,
+        "not_assessed": 0,
+        "open_deals": 12,
+        "per_opportunity": 1.75,
+        "stage": "Qualified"
+      },
+      {
+        "assessed": 2,
+        "basis": "engaged contacts",
+        "contacts": 5,
+        "deal_type": "Partner",
+        "median": 2.5,
+        "not_assessed": 0,
+        "open_deals": 2,
+        "per_opportunity": 2.5,
+        "stage": "Qualified"
+      },
+      {
+        "assessed": 16,
+        "basis": "engaged contacts",
+        "contacts": 40,
+        "deal_type": "all",
+        "median": 2.0,
+        "not_assessed": 0,
+        "open_deals": 16,
+        "per_opportunity": 2.5,
+        "stage": "Solution"
+      },
+      {
+        "assessed": 4,
+        "basis": "engaged contacts",
+        "contacts": 11,
+        "deal_type": "Expansion",
+        "median": 2.0,
+        "not_assessed": 0,
+        "open_deals": 4,
+        "per_opportunity": 2.75,
+        "stage": "Solution"
+      },
+      {
+        "assessed": 11,
+        "basis": "engaged contacts",
+        "contacts": 26,
+        "deal_type": "New business",
+        "median": 2,
+        "not_assessed": 0,
+        "open_deals": 11,
+        "per_opportunity": 2.36,
+        "stage": "Solution"
+      },
+      {
+        "assessed": 1,
+        "basis": "engaged contacts",
+        "contacts": 3,
+        "deal_type": "Partner",
+        "median": 3,
+        "not_assessed": 0,
+        "open_deals": 1,
+        "per_opportunity": 3.0,
+        "stage": "Solution"
+      },
+      {
+        "assessed": 33,
+        "basis": "engaged contacts",
+        "contacts": 76,
+        "deal_type": "all",
+        "median": 2,
+        "not_assessed": 0,
+        "open_deals": 33,
+        "per_opportunity": 2.3,
+        "stage": "Proposal"
+      },
+      {
+        "assessed": 4,
+        "basis": "engaged contacts",
+        "contacts": 7,
+        "deal_type": "Expansion",
+        "median": 2.0,
+        "not_assessed": 0,
+        "open_deals": 4,
+        "per_opportunity": 1.75,
+        "stage": "Proposal"
+      },
+      {
+        "assessed": 22,
+        "basis": "engaged contacts",
+        "contacts": 49,
+        "deal_type": "New business",
+        "median": 2.0,
+        "not_assessed": 0,
+        "open_deals": 22,
+        "per_opportunity": 2.23,
+        "stage": "Proposal"
+      },
+      {
+        "assessed": 1,
+        "basis": "engaged contacts",
+        "contacts": 1,
+        "deal_type": "Partner",
+        "median": 1,
+        "not_assessed": 0,
+        "open_deals": 1,
+        "per_opportunity": 1.0,
+        "stage": "Proposal"
+      },
+      {
+        "assessed": 6,
+        "basis": "engaged contacts",
+        "contacts": 19,
+        "deal_type": "Renewal",
+        "median": 3.5,
+        "not_assessed": 0,
+        "open_deals": 6,
+        "per_opportunity": 3.17,
+        "stage": "Proposal"
+      },
+      {
+        "assessed": 10,
+        "basis": "engaged contacts",
+        "contacts": 22,
+        "deal_type": "all",
+        "median": 2.5,
+        "not_assessed": 0,
+        "open_deals": 10,
+        "per_opportunity": 2.2,
+        "stage": "Negotiation"
+      },
+      {
+        "assessed": 7,
+        "basis": "engaged contacts",
+        "contacts": 16,
+        "deal_type": "New business",
+        "median": 3,
+        "not_assessed": 0,
+        "open_deals": 7,
+        "per_opportunity": 2.29,
+        "stage": "Negotiation"
+      },
+      {
+        "assessed": 1,
+        "basis": "engaged contacts",
+        "contacts": 1,
+        "deal_type": "Partner",
+        "median": 1,
+        "not_assessed": 0,
+        "open_deals": 1,
+        "per_opportunity": 1.0,
+        "stage": "Negotiation"
+      },
+      {
+        "assessed": 2,
+        "basis": "engaged contacts",
+        "contacts": 5,
+        "deal_type": "Renewal",
+        "median": 2.5,
+        "not_assessed": 0,
+        "open_deals": 2,
+        "per_opportunity": 2.5,
+        "stage": "Negotiation"
+      }
+    ]
+  },
   "stalls": {
     "flagged": 7,
     "ids": [

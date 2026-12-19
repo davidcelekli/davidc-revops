@@ -492,6 +492,12 @@ def _retention_file(w, base, cache):
     for r in tbl["rows"]:
         out[str(r.get(pc))] = (tables.to_num(r.get(nc)), tables.to_num(r.get(gc)),
                                str(r.get(wc) or "").strip() if wc else "")
+    # GRR can't pass 100%, so a grr_pct column that never exceeds 1 almost surely holds fractions (0.901 = 90.1%).
+    # Warned, not converted: the column is named _pct and other widgets read the same file as it is.
+    grr = [v[1] for v in out.values() if v[1] is not None]
+    if grr and all(0 < g <= FRACTION_MAX for g in grr):
+        out[None] = (f"{rel}: grr_pct never passes 1, so nrr_pct and grr_pct look like fractions (0.9 for 90%); "
+                     "give them as percents (90), or every figure from this file reads 100 times too small.")
     return out
 
 
@@ -557,6 +563,8 @@ def prepare_bridge(w, model, base, cache, spec):
     if not periods:
         raise InputError(f"{w['data']}: no period has all six bridge figures")
     cohort = _retention_file(w, base, cache) if w.get("retention") else None
+    if cohort and cohort.get(None):
+        warnings.append(cohort.pop(None))
     for i, p in enumerate(periods):
         mt = metrics[p]
         if cohort is not None:
@@ -598,6 +606,12 @@ FINANCE_COLS = {"sm": ("sm_expense", "sales_marketing", "s_m", "sm", "sales_and_
                 "cust_churned": ("customers_churned", "churned_customers", "logos_churned", "churned_logos"),
                 "ltv": ("ltv", "customer_lifetime_value", "lifetime_value"), "cac": ("cac", "customer_acquisition_cost")}
 EXTRA_INPUTS = ("cash", "headcount", "cust_start", "cust_churned", "ltv", "cac")
+# The last day a finance row's figures cover. Only this makes a period "still running": as_of alone does not, since a
+# finance file closed for the quarter is often read before the quarter ends (the sample: a full 2026-Q4 seen on
+# 2026-11-30).
+THROUGH_COLS = ("through_date", "data_through", "through", "period_through", "to_date")
+# Units rule [pack default]: a gross margin at or below this is a fraction (0.74 = 74%); above it, a percent.
+FRACTION_MAX = 1.0
 BASIS_COLS = ("churn_basis", "ltv_basis", "basis")
 BOARD_FORMULAS = {
     "Net new ARR": ("new + expansion − contraction − churn = ending − starting ARR", "the period"),
@@ -613,8 +627,8 @@ BOARD_FORMULAS = {
                       "the period"),
     "Rule of 40": ("ARR growth % + free cash flow margin %, both over the same trailing 12 months (FCF variant; "
                    "some boards use EBITDA margin)", "trailing 12 months"),
-    "Runway": ("cash ÷ average monthly net burn (the period's net burn ÷ its months), in months; undrawn "
-               "financing not counted", "cash at the end of the period, burn over the period"),
+    "Runway": ("cash ÷ average monthly net burn (the period's net burn ÷ the months its figures cover), in months; "
+               "undrawn financing not counted", "cash at the end of the period, burn over the period"),
     "ARR per employee": ("ending ARR ÷ employees at the end of the period (contractors as the finance file counts "
                          "them)", "end of the period"),
     "Logo churn rate": ("customers at the start that churned ÷ customers at the start; joiners left out. A quarterly "
@@ -646,10 +660,13 @@ def prepare_board(w, model, base, cache, spec):
         fpc = _first_col(ft, ("period", "quarter", "month"))
         fcols = {k: _first_col(ft, names) for k, names in FINANCE_COLS.items()}
         bcol = _first_col(ft, BASIS_COLS)
+        tcol = _first_col(ft, THROUGH_COLS)
         extra = any(fcols[k] for k in EXTRA_INPUTS)
         for r in ft["rows"]:
             fin[str(r.get(fpc))] = {k: (tables.to_num(r.get(c)) if c else None) for k, c in fcols.items()}
             fin[str(r.get(fpc))]["basis"] = str(r.get(bcol) or "").strip() if bcol else ""
+            fin[str(r.get(fpc))]["through"] = _date(r.get(tcol)) if tcol else None
+            fin[str(r.get(fpc))]["through_raw"] = str(r.get(tcol) or "").strip() if tcol else ""
     sel = str(w.get("selected") or periods[-1])
     if sel not in bridge:
         raise InputError(f"{w['data']}: no bridge row for {sel}")
@@ -660,10 +677,13 @@ def prepare_board(w, model, base, cache, spec):
     pattern = w.get("format") or "$0,0"
     nn = b["end"] - b["start"]
     rows = []
+    fy_start = int(spec.get("fiscal_year_start_month") or 1)
+    cover = period_coverage(sel, f.get("through"), _date(spec.get("as_of")), fy_start, raw=f.get("through_raw") or "",
+                            has_finance=bool(w.get("finance")))
 
     def add(name, value, inputs):
         formula, window = BOARD_FORMULAS[name]
-        rows.append([name, value, formula, window.replace("the period", sel), inputs])
+        rows.append([name, value, formula, window.replace("the period", sel) + cover["suffix"], inputs])
 
     def need(what, *vals):
         return None if all(v is not None for v in vals) else f"needs {what} in the finance file"
@@ -677,17 +697,20 @@ def prepare_board(w, model, base, cache, spec):
     add("Magic number", "not computed" if miss or not w.get("finance") else
         (fmt.format_value(nn / sm_prev, "0.00") if sm_prev else "not defined (no S&M)"),
         (miss or f"net new ARR {sel}; S&M {prev}") if w.get("finance") else "needs a finance file (S&M by period)")
-    gm = f.get("gm")
+    gm, gm_note = margin_pct(f.get("gm"))
     miss = (need(f"S&M for {prev} and gross margin for {sel}", sm_prev, gm) if prev
             else f"needs the period before {sel}")
     if not w.get("finance") or miss:
         val = "not computed"
     elif nn <= 0:
         val = "not defined (net new ARR is zero or negative)"
+    elif gm <= 0:
+        val = "not defined (gross margin is zero or negative)"
     else:
         val = fmt.format_value(sm_prev / (nn * gm / 100) * 12, "0.0") + " months"
-    add("CAC payback (net new ARR)", val, (miss or f"S&M {prev}; gross margin {sel}") if w.get("finance")
-        else "needs a finance file (S&M and gross margin)")
+    add("CAC payback (net new ARR)", val,
+        (miss or f"S&M {prev}; gross margin {rate_text(gm)} ({sel}{gm_note})")
+        if w.get("finance") else "needs a finance file (S&M and gross margin)")
     burn = f.get("burn")
     miss = need(f"net burn for {sel}", burn)
     if not w.get("finance") or miss:
@@ -717,8 +740,7 @@ def prepare_board(w, model, base, cache, spec):
                                                                   f"{win[0]} to {sel}"
     add("Rule of 40", val, inputs)
     if extra:
-        fy_start = int(spec.get("fiscal_year_start_month") or 1)
-        _board_extras(add, b, f, sel, pattern, _date(spec.get("as_of")), fy_start=fy_start)
+        _board_extras(add, b, f, sel, pattern, cover)
     model["type"] = "table"   # drawn by the table machinery; the numbers are computed here
     keys = ["metric", "value", "formula", "window", "inputs"]
     model["data"] = {"cols": keys, "rows": rows}
@@ -732,19 +754,51 @@ def prepare_board(w, model, base, cache, spec):
     return model
 
 
-def _board_extras(add, b, f, sel, pattern, as_of=None, fy_start=1):
+def margin_pct(v):
+    """(gross margin in percent, note) from a finance cell given as 74, "74%" or 0.74. At or below FRACTION_MAX
+    the value is a fraction: the gross_margin alias is accepted, and finance files often hold fractions there."""
+    if v is None or v > FRACTION_MAX or v <= 0:
+        return v, ""
+    return v * 100, f"; given as {fmt.format_value(v, '0.0[00]')}, read as a fraction"
+
+
+def period_coverage(sel, through, as_of, fy_start=1, raw="", has_finance=True):
+    """How much of the selected period its finance row covers, decided once for every board row. A period is still
+    running only when the finance file's through date falls before the period's last day; as_of inside the period
+    is said but changes nothing, because a finance row usually holds the whole period's figures."""
+    out = {"partial": False, "suffix": "", "run": None, "total": None, "note": ""}
+    bounds = period_bounds(sel, fy_start)
+    if not bounds:
+        return out
+    total = (bounds[1] - bounds[0]).days + 1
+    full = f"{sel} read as a full {period_word(sel) or 'period'}"
+    if through and bounds[0] <= through < bounds[1]:
+        run = (through - bounds[0]).days + 1
+        out.update(partial=True, run=run, total=total,
+                   suffix=f"; {sel} to {through.isoformat()} only, per the finance file's through date",
+                   note=f" ({run} of {total} days, to {through.isoformat()})")
+    elif through and through < bounds[0]:
+        out["suffix"] = f"; {full}: its through_date {through.isoformat()} is before the {period_word(sel)} starts"
+    elif raw and not through:
+        out["suffix"] = f"; {full}: its through_date '{raw}' is not a date"
+    elif not through and as_of and bounds[0] <= as_of < bounds[1]:
+        why = ("but the finance file has no through_date saying its figures stop early" if has_finance
+               else "and the bridge row is taken to hold the whole period")
+        out["suffix"] = f"; {full}: as_of {as_of.isoformat()} falls inside it, {why}"
+    return out
+
+
+def _board_extras(add, b, f, sel, pattern, cover):
     """Runway, ARR per employee, logo churn rate, LTV and LTV:CAC from the finance file's own inputs. Nothing is
     estimated: a missing input is "not assessed", and LTV is shown only with the churn basis it rests on."""
     na = "not assessed"
     cash, burn = f.get("cash"), f.get("burn")
     n = PER_YEAR.get(period_word(sel))
     months = 12 // n if n else None
-    bounds = period_bounds(sel, fy_start)
     to_date = ""
-    if months and as_of and bounds and bounds[0] <= as_of < bounds[1]:   # a period still running: prorate by days
-        run, total = (as_of - bounds[0]).days + 1, (bounds[1] - bounds[0]).days + 1
-        months = months * run / total
-        to_date = f" ({run} of {total} days, to {as_of.isoformat()})"
+    if months and cover["partial"]:   # the finance row stops before the period ends: its burn covers those days only
+        months = months * cover["run"] / cover["total"]
+        to_date = cover["note"]
     if cash is None or burn is None:
         add("Runway", na, f"needs cash and net burn for {sel} in the finance file")
     elif not months:

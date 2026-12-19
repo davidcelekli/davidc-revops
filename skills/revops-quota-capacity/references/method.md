@@ -185,7 +185,16 @@ Compared with `quota_quarter_split` when given.
 
 **End-of-quarter bunching** [Larkin; wiki comp-pays-wrong-behaviour]. Over W's four fiscal quarters: credited
 bookings in each quarter's last `bunching_days` / all credited bookings, divided by those days' share of the
-quarter's days. Average `discount_pct` in those days against the rest.
+quarter's days. The average discount in those days against the rest is **list-value-weighted**, as the wiki metric
+average-discount-by-band defines it: Σ(list value × discount) ÷ Σ list value, where list value = booked amount ÷
+(1 − `discount_pct` ÷ 100), which equals 1 − Σ booked ÷ Σ list. The median of the per-booking discounts sits beside it
+(summary `discount_tail_median`, `discount_rest_median`). Bookings of zero or less are left out, and so are 100% credits
+(`discount_pct` of 99.5 or more, the deal desk's edge; counted in `discount_credits_left_out`). Until 2026-12-18 this was
+the simple mean of per-booking discounts; on the sample that moved the last weeks from 18.6% to 18.5% and the rest of
+the quarter from 9.8% to 10.0%. "With deeper discounts" is added at `discount_gap_pts`. Where this differs from the wiki:
+only the week-of-quarter cut is made here (deal size, segment and approval-level bands are `revops-deal-desk`'s
+`--discount-bands`), and the discount is on the booked amount, since a booking row carries no contract term, so a
+ramped multi-year deal is read on the value booked rather than the whole contract.
 
 **Credit-table audit** [operator credit table; eChai; WorldatWork; the comp one-pager]:
 
@@ -218,12 +227,34 @@ report's table and makes no row. The effective date is the plan's `effective_dat
 | law_FR | structure changed, formula contractual (flag) or not stated (review), agreement share under 1 or not stated | Cass. soc. 28.01.1998, n° 95-40.275; Code du travail L2312-8 only as a question for counsel |
 | law_FR | targets after the effective date, or no date (review) | Cass. soc. 02.03.2011, n° 08-44.977 |
 | law_GB | structure changed (review) | ERA 1996 ss.1(4)(a), 4; Employment Rights Act 2025 s.28 (new s.104I; commencement not confirmed) |
-| law_US-CA | signed (and receipted) share under 1 (flag) or not stated (review) | Cal. Labor Code §2751 |
-| law_US-NY | signed share under 1 (flag) or not stated (review) | NY Labor Law §191(1)(c) |
+| law_US-CA | signed and receipted rate at the effective date under 1 (flag); with no acknowledgements file, the typed `signed_share` under 1 (flag) or not stated (review) | Cal. Labor Code §2751 |
+| law_US-NY | signed rate at the effective date under 1 (flag); with no acknowledgements file, the typed `signed_share` as for California | NY Labor Law §191(1)(c) |
 | law_EU | any EU member state present and pay criteria not published (review) | Directive (EU) 2023/970 arts. 3(1)(a), 6, 7, 9, 34 |
 | law_scope | countries the table doesn't cover (EU states other than DE, NL and FR included: the EU row covers only the directive), a US seller with no state, a blank country (review) | none: check local law |
 | law_accounting | structure changed (review) | IFRS 15 paras 91-94, 99; ASC 340-40-25-1 to 25-4 |
 | law_change_details | no change block while the plan changes mid-year, or the block doesn't say whether the structure changed (review) | not provided is not a pass |
+
+**Signed plan acknowledgement rate** [wiki signed-plan-acknowledgement-rate] (`--acknowledgements`, summary
+`plan_acknowledgement`, `acknowledgements.csv`, report section "Signed plan acknowledgements"). Written only when the
+file is given; without it the outputs are as before, and the US rows show the comp plan's typed `signed_share` labelled
+"as stated in the comp plan, not measured".
+- Input: one row per signature, `rep, plan_version, signed_date`, optional `receipt_date`. The version in force is the
+  comp plan's `plan_version`, else its `plan_name` (matched ignoring case and spacing); the run stops if the comp plan
+  names neither, or has no `effective_date`.
+- Rate = sellers with a signature on the version in force dated on or before the day ÷ quota-role sellers in seat that
+  day (start on or before it, no end or an end on or after it). Measured at the effective date and again 30 days later
+  (`ACK_RECHECK_DAYS`, the wiki's recheck), by country and US state, and overall. A check later than `--as-of` is "not
+  due yet" (null), never 0%; a country with no seller on the plan that day has a null rate.
+- A signature on another version, one with no date, or (California, when the file has a receipt column) one with no
+  receipt doesn't count. Without a receipt column California counts signatures, says the receipts can't be shown, and
+  a 100% rate is a review, not recorded. New York shows the seller's signature only: the employer's countersignature and
+  the three-year retention are not in the file.
+- Each seller in seat between the effective date and the run date gets a status in `acknowledgements.csv`: signed on
+  time (by the effective date, or by the start date for a later joiner), signed late, signed another version only,
+  signed with no date, signed with no receipt, not signed. `unsigned` lists every status that isn't a signature in
+  time or late; `late` lists the late ones. Rows for people not on the roster are set aside and named in the notes.
+- The law_US-CA and law_US-NY status follows the effective-date rate (the 30-day rate when nobody was on the plan that
+  day); the typed share, when it differs, is named as not used. Other countries are reported without a threshold.
 
 Left out on purpose, as the fact base marks them unconfirmed or open: whether BetrVG §87(1) Nr. 11 reaches the money
 value of a quota-attainment plan (a question for counsel), the inference that the money value per commission point

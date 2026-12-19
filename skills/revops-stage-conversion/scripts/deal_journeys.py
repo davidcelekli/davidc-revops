@@ -14,11 +14,13 @@ Standard library only (openpyxl for .xlsx if installed). No network.
 Writes to --out:
   report.md                   data checks, transitions, conversion, engagement vs outcome, paths, stalls
   transitions.csv             from -> to counts and shares (start, stages, and the end: won, lost, open)
-  conversion_by_type.csv      per stage: reached -> advanced, overall, by deal type and by segment
+  conversion_by_type.csv      per stage: reached -> advanced (close-date cohort) and the entry cohort by count and
+                              value, overall, by deal type and by segment
   deal_engagement.csv         one row per deal with every engagement and timing variable
   engagement_vs_outcome.csv   win rate by band of each variable, on the equal early window and for contrast
   path_diff.csv               won vs lost stage moves over the same early window
   stalled_open_deals.csv      open deals past the won-deal P75 in their stage, or in a long silence
+  stakeholders_by_stage.csv   engaged contacts per open opportunity, by current stage and deal type
   timeline_touchpoints.csv, timeline_milestones.csv, timeline_deals.csv, timelines/*.svg   account and deal journeys
   deal_journeys_summary.json  the numbers behind the report
 
@@ -108,6 +110,9 @@ DEFAULTS = {
                                "video conference", "lunch", "dinner", "breakfast", "coffee", "besprechung", "treffen", "termin",
                                "reunión", "reunion", "réunion", "rendez vous", "riunione", "reunião", "vergadering", "afspraak"]},
     "skip_flag": 0.5,
+    # an entry cohort with more than this share still open at the stage hasn't run a full cycle yet (the wiki: a cohort
+    # needs a full sales cycle), the same default as revops-pipeline-health-forecast
+    "cohort_open_flag": 0.2,
     "stall_percentile": 75,
     "stall_min_visits": 10,
     "silence_days": None,
@@ -389,6 +394,9 @@ def load_config(path):
         raise BadInput("config: alpha must be between 0 and 1")
     if not (isinstance(cfg["skip_flag"], (int, float)) and 0 < cfg["skip_flag"] <= 1):
         raise BadInput("config: skip_flag must be a share above 0 and at most 1")
+    if not (isinstance(cfg["cohort_open_flag"], (int, float)) and not isinstance(cfg["cohort_open_flag"], bool)
+            and 0 <= cfg["cohort_open_flag"] <= 1):
+        raise BadInput("config: cohort_open_flag must be a share from 0 to 1")
     if not (isinstance(cfg["stall_percentile"], (int, float)) and 0 < cfg["stall_percentile"] <= 100):
         raise BadInput("config: stall_percentile must be between 0 and 100")
     if cfg["silence_days"] is not None and (not isinstance(cfg["silence_days"], (int, float)) or cfg["silence_days"] <= 0):
@@ -826,12 +834,71 @@ def conversion(hist, deals, order):
     return rows
 
 
-def conversion_table(data, cfg, closed):
+def entry_cohorts(hist, deals, order, start, end, cfg):
+    """The wiki's cohort view (metrics/opportunity-stage-conversion.md): per stage, the deals that reached it (entered it
+    or a later stage, so a skipped stage is passed on the day of the later entry) on a day from start to end (both
+    included; None = no bound), followed to the as-of date whatever their close date. advanced = reached a later stage;
+    open = still open without having advanced. By value uses each deal's current amount. The same rule as
+    revops-pipeline-health-forecast's entry cohorts."""
+    idx = {s: i for i, s in enumerate(order)}
+    n = len(order)
+    cnt = {k: [0] * n for k in ("entered", "advanced", "open", "won", "lost")}
+    val = {k: [0.0] * n for k in ("entered", "advanced")}
+    for d in deals:
+        if d["status"] not in ("won", "lost", "open"):
+            continue
+        got = [(idx[s], day) for s, day in hist.get(d["id"], []) if s in idx]
+        if not got:
+            continue
+        top = max(i for i, _ in got)
+        for i in range(top + 1):
+            day = min(x for j, x in got if j >= i)
+            if (start is not None and day < start) or (end is not None and day > end):
+                continue
+            a = d.get("amount") or 0.0
+            cnt["entered"][i] += 1
+            val["entered"][i] += a
+            if i < top:
+                cnt["advanced"][i] += 1
+                val["advanced"][i] += a
+            else:
+                cnt[d["status"]][i] += 1
+    rows = []
+    for i, s in enumerate(order):
+        e, adv, op = cnt["entered"][i], cnt["advanced"][i], cnt["open"][i]
+        last = i + 1 == n
+        lo, hi = ci(adv, e) if e and not last else (None, None)
+        rows.append({"order": i + 1, "stage": s, "entered": e, "advanced": None if last else adv, "open": op,
+                     "won_without_advancing": cnt["won"][i], "lost_without_advancing": cnt["lost"][i],
+                     "conversion": round(adv / e, 3) if e and not last else None,
+                     "conversion_low": lo, "conversion_high": hi,
+                     "conversion_value": round(val["advanced"][i] / val["entered"][i], 3)
+                     if val["entered"][i] and not last else None,
+                     "entered_amount": val["entered"][i], "advanced_amount": None if last else val["advanced"][i],
+                     "open_share": round(op / e, 3) if e else None,
+                     "maturing": bool(e) and op / e > cfg["cohort_open_flag"],
+                     "small_sample": e < cfg["small_sample_n"]})
+    return rows
+
+
+COHORT_KEYS = (("cohort_entered", "entered"), ("cohort_advanced", "advanced"), ("cohort_open", "open"),
+               ("cohort_conversion", "conversion"), ("cohort_conversion_low", "conversion_low"),
+               ("cohort_conversion_high", "conversion_high"), ("cohort_conversion_value", "conversion_value"),
+               ("cohort_maturing", "maturing"))
+
+
+def conversion_table(data, cfg, closed, deals=None):
     """Overall, by type and by segment, with each group's conversion tested against all other deals."""
     hist, order, small = data["hist"], data["order"], cfg["small_sample_n"]
     out = []
+    pool = [d for d in (deals if deals is not None else closed) if d["status"] in ("won", "lost", "open")]
+
+    def cohort(members):   # entry cohorts over the same window as the closed deals, open deals included
+        return {r["stage"]: {k: r[x] for k, x in COHORT_KEYS}
+                for r in entry_cohorts(hist, members, order, cfg.get("closed_from"), cfg.get("closed_to"), cfg)}
+    every = cohort(pool)
     for r in conversion(hist, closed, order):
-        out.append({"group_by": "overall", "group": "all", **r, "small_sample": r["n"] < small})
+        out.append({"group_by": "overall", "group": "all", **r, "small_sample": r["n"] < small, **every[r["stage"]]})
     tests = []
     for key, known in (("type", data["type_known"]), ("segment", data["segment_known"])):
         if not known:
@@ -839,6 +906,7 @@ def conversion_table(data, cfg, closed):
         groups = sorted({d[key] or "(blank)" for d in closed})
         members = {g: [d for d in closed if (d[key] or "(blank)") == g] for g in groups}
         own = {g: {r["stage"]: r for r in conversion(hist, members[g], order)} for g in groups}
+        cohorts = {g: cohort([d for d in pool if (d[key] or "(blank)") == g]) for g in groups}
         # a group that mostly skips a stage passes it by skipping: it is no comparison pool for that stage
         skippers = {s_: {g for g in groups if (own[g][s_]["skipped_share"] or 0) >= cfg["skip_flag"]} for s_ in order}
         for g in groups:
@@ -848,7 +916,7 @@ def conversion_table(data, cfg, closed):
                     continue
                 rest = [d for h_ in groups if h_ != g and h_ not in skippers[s_] for d in members[h_]]
                 o = {x["stage"]: x for x in conversion(hist, rest, order)}[s_]
-                row = {"group_by": key, "group": g, **r, "small_sample": r["n"] < small,
+                row = {"group_by": key, "group": g, **r, **cohorts[g][s_], "small_sample": r["n"] < small,
                        "rest_advanced": o["advanced"], "rest_n": o["n"], "rest_conversion": o["conversion"]}
                 if r["advanced"] is not None:
                     if g in skippers[s_]:
@@ -1208,9 +1276,10 @@ def decision_makers(d, path, met, roles, order, cfg, end, n_contacts, current):
 UNKNOWN_SHARE = 0.05    # a rate is given while at most this share of its deals can't be told
 
 
-def single_threading(recs):
+def single_threading(recs, by_type=True):
     """Open deals at a late stage, and those that are single-threaded; plus the early decision-maker rate and
-    win rates with and without one (closed deals that reached stage 2)."""
+    win rates with and without one (closed deals that reached stage 2), and the rate per deal type (the wiki reports
+    new business and expansion apart), each under the same not-assessed rule."""
     late = [r for r in recs if r["outcome"] == "open" and r.get("single_threaded") is not None]
     st = sorted(r["opportunity_id"] for r in late if r["single_threaded"])
     reached = [r for r in recs if r.get("dm_engaged_by_stage2") is not None]
@@ -1221,11 +1290,43 @@ def single_threading(recs):
     unknown = sum(1 for r in recs if r.get("early_dm_open"))
     if unknown > UNKNOWN_SHARE * (unknown + len(reached)):
         reached, with_dm, without = [], [], []
-    return {"early_dm_not_assessed": unknown, "late_open": len(late), "single_threaded": len(st), "ids": st,
-            "early_dm_rate": round(sum(1 for r in reached if r["dm_engaged_by_stage2"]) / len(reached), 3)
-            if reached else None, "early_dm_n": len(reached),
-            "won_with_early_dm": [sum(r["outcome"] == "won" for r in with_dm), len(with_dm)],
-            "won_without_early_dm": [sum(r["outcome"] == "won" for r in without), len(without)]}
+    out = {"early_dm_not_assessed": unknown, "late_open": len(late), "single_threaded": len(st), "ids": st,
+           "early_dm_rate": round(sum(1 for r in reached if r["dm_engaged_by_stage2"]) / len(reached), 3)
+           if reached else None, "early_dm_n": len(reached),
+           "early_dm_engaged": sum(1 for r in reached if r["dm_engaged_by_stage2"]),
+           "won_with_early_dm": [sum(r["outcome"] == "won" for r in with_dm), len(with_dm)],
+           "won_without_early_dm": [sum(r["outcome"] == "won" for r in without), len(without)]}
+    if by_type:
+        types = sorted({r.get("type") or "(blank)" for r in recs})
+        out["by_type"] = {}
+        for t in types:
+            g = single_threading([r for r in recs if (r.get("type") or "(blank)") == t], by_type=False)
+            out["by_type"][t] = {k: g[k] for k in ("early_dm_rate", "early_dm_n", "early_dm_engaged", "early_dm_not_assessed",
+                                                   "won_with_early_dm", "won_without_early_dm", "late_open",
+                                                   "single_threaded")}
+    return out
+
+
+def stakeholders_by_stage(recs, order, basis):
+    """The wiki's stakeholders per opportunity (metrics/stakeholders-per-opportunity.md): distinct buyer contacts who
+    attended a meeting or replied, summed over open opportunities, / those opportunities, by current stage, for all
+    deals and per deal type. A deal whose engagement can't be told (contacts_engaged None) is left out of both sides
+    and counted. basis "contact roles": no activities, so contacts linked with a role stand in, and say so."""
+    key = "contacts_engaged" if basis == "engaged contacts" else "contacts_with_roles"
+    idx = {s: i for i, s in enumerate(order)}
+    live = [r for r in recs if r["outcome"] == "open"]
+    groups = defaultdict(list)
+    for r in live:
+        st = r.get("current_stage") or "(blank)"
+        groups[("all", st)].append(r)
+        groups[(r.get("type") or "(blank)", st)].append(r)
+    rows = []
+    for (t, st), rs in sorted(groups.items(), key=lambda x: (idx.get(x[0][1], len(idx)), x[0][1], x[0][0] != "all", x[0][0])):
+        vals = [r[key] for r in rs if r.get(key) is not None]
+        rows.append({"stage": st, "deal_type": t, "open_deals": len(rs), "assessed": len(vals), "contacts": sum(vals),
+                     "per_opportunity": round(sum(vals) / len(vals), 2) if vals else None,
+                     "median": median(vals), "not_assessed": len(rs) - len(vals), "basis": basis})
+    return rows
 
 
 def cycle_lengths(closed, hist, cfg, type_known, order=()):
@@ -1524,9 +1625,12 @@ def stalls(open_recs, bench, silence, cfg):
     return rows
 
 
+STAKE_HEAD = ["stage", "deal_type", "open_deals", "assessed", "contacts", "per_opportunity", "median", "not_assessed", "basis"]
 CONV_HEAD = ["group_by", "group", "order", "stage", "next_stage", "reached", "advanced", "conversion", "n",
              "conversion_low", "conversion_high", "small_sample", "won", "win_rate", "win_rate_low", "win_rate_high",
-             "rest_advanced", "rest_n", "rest_conversion", "p_value", "verdict", "entered", "skipped_share"]
+             "rest_advanced", "rest_n", "rest_conversion", "p_value", "verdict", "entered", "skipped_share",
+             "cohort_entered", "cohort_advanced", "cohort_open", "cohort_conversion", "cohort_conversion_low",
+             "cohort_conversion_high", "cohort_conversion_value", "cohort_maturing"]
 
 
 # ---------- main ----------
@@ -1659,7 +1763,8 @@ def run(args, cfg, labels):
     # transitions and conversion
     trans = transitions(hist, scope, order) if hist else {"matrix": [], "deaths": [], "loops": [], "skips": [],
                                                            "lost_total": 0}
-    conv, conv_tests = conversion_table(data, cfg, closed) if hist else ([], 0)
+    conv, conv_tests = conversion_table(data, cfg, closed, data["deals"]) if hist else ([], 0)
+    cohort_rows = entry_cohorts(hist, data["deals"], order, cfg["closed_from"], cfg["closed_to"], cfg) if hist else []
     pdiff, pmeta = path_diff(hist, closed, cfg["path_window"], cfg) if hist else ([], None)
 
     # per-deal engagement
@@ -1680,6 +1785,11 @@ def run(args, cfg, labels):
             v["days_in_" + rl.norm_header(s_)] = v["days_in"].get(s_) if hist else None
         recs.append(v)
     eng_head = ENG_BASE + ["days_in_" + rl.norm_header(s_) for s_ in order]
+    sh_basis = "engaged contacts" if data["has_acts"] else "contact roles" if data["has_roles"] else None
+    stake = stakeholders_by_stage(recs, order, sh_basis) if sh_basis else []
+    if sh_basis == "contact roles":
+        not_assessed.append("Stakeholders per opportunity from engaged contacts: no activities, so contacts linked with "
+                            "a role stand in; that counts people added, not people who met or replied, and runs high.")
     evo = engagement_vs_outcome(recs, cfg) if data["has_acts"] else \
         {"rows": [], "verdicts": [], "medians": [], "findings": [], "exposure_only": [], "type_mix": []}
     role_medians = None
@@ -1701,6 +1811,7 @@ def run(args, cfg, labels):
     write_csv(os.path.join(args.out, "engagement_vs_outcome.csv"), EVO_HEAD, evo["rows"])
     write_csv(os.path.join(args.out, "path_diff.csv"), PATH_HEAD, pdiff)
     write_csv(os.path.join(args.out, "stalled_open_deals.csv"), STALL_HEAD, stalled)
+    write_csv(os.path.join(args.out, "stakeholders_by_stage.csv"), STAKE_HEAD, stake)
     timelines = None
     linked = data["has_acts"] and "id" in data["checks"]["columns"].get("activities", {})
 
@@ -1771,7 +1882,20 @@ def run(args, cfg, labels):
             "small_sample_stages": stages_by_verdict(conv, "small sample"),
             "small_comparison_stages": stages_by_verdict(conv, "small comparison group"),
             "mostly_skipped": sorted(f"{r['group_by']} {r['group']} at {r['stage']}" for r in conv
-                                     if r.get("verdict") == "mostly skipped")},
+                                     if r.get("verdict") == "mostly skipped"),
+            "basis": "closed deals in the window with stage history (a close-date cohort); the tests use it",
+            "entry_cohort": {"from": cfg["closed_from"].isoformat() if cfg["closed_from"] else None,
+                             "to": cfg["closed_to"].isoformat() if cfg["closed_to"] else None,
+                             "open_flag": cfg["cohort_open_flag"], "rows": cohort_rows,
+                             "definition": "deals that entered the stage (or a later one) in the window, open ones "
+                                           "included, followed to the as-of date: advanced / entered, by count and by "
+                                           "current amount (the wiki's preferred cohort view)"} if hist else None},
+        "stakeholders": {"basis": sh_basis, "rows": stake, "file": "stakeholders_by_stage.csv",
+                         "definition": "distinct buyer contacts who attended a meeting or replied, summed over open "
+                                       "opportunities / those opportunities, by current stage and deal type"
+                                       if sh_basis == "engaged contacts" else
+                                       "contacts linked with a role per open opportunity (no activities: engagement "
+                                       "can't be seen)" if sh_basis else None},
         "engagement": {"early_window_days": cfg["early_window_days"],
                        "engaged_means": None if not data["has_acts"] else ENGAGED_MEANS["few" if way["why"] and not by_direction else by_direction],
                        "direction": way if data["has_acts"] else None,
@@ -2012,8 +2136,9 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
                          for r in trans["skips"]) or "none") + ".", ""]
 
         L += ["## Stage conversion", "", "Scope: " + S["scopes"]["conversion"], "",
-              "Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the "
-              "next stage. The pipeline report counts stage conversion the same way. Each group is tested "
+              "Closed deals with stage history, picked by close date (a close-date cohort: it leaves out deals still open "
+              "and favours fast closers; the entry cohort below doesn't). Reached = entered the stage or any later one; "
+              "advanced = reached the next stage. The pipeline report counts stage conversion the same way. Each group is tested "
               f"against all other deals at each stage (two-proportion test, Bonferroni over {S['conversion']['tests']} "
               f"comparisons where both sides have {small}+ deals).", "",
               "| Group | Stage | Reached | Advanced | Conversion | Verdict |", "|---|---|---|---|---|---|"]
@@ -2024,6 +2149,25 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
             L.append(f"| {g} | {r['stage']} | {r['reached']} | {r['advanced']} | "
                      f"{rate_txt(r['advanced'], r['reached'], small)} | {r.get('verdict') or ''} |")
         L.append("")
+        ec = S["conversion"]["entry_cohort"]
+        if ec:
+            span = (f"from {ec['from']} to {ec['to']}" if ec["from"] and ec["to"] else
+                    f"from {ec['from']} on" if ec["from"] else f"up to {ec['to']}" if ec["to"] else "at any time")
+            L += ["**Conversion by entry cohort** (the preferred view): deals that entered each stage (or a later one) "
+                  f"{span}, open deals included, followed to the as-of date whatever their close date. Conversion = "
+                  "advanced / entered, by count and by value (amount advanced / amount entered, at today's amounts). "
+                  f"Where over {ec['open_flag']:.0%} of a cohort is still open at the stage it hasn't run a full cycle yet: "
+                  "read its rate as a floor. Per type and segment: the cohort columns in `conversion_by_type.csv`.", "",
+                  "| Group | Stage | Entered | Advanced | Still open there | Conversion (count) | Conversion (value) | Full cycle run |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for r in conv:
+                if r["advanced"] is None or r["group_by"] == "segment" or not r.get("cohort_entered"):
+                    continue
+                g = "All" if r["group_by"] == "overall" else f"{r['group_by']}: {r['group']}"
+                L.append(f"| {g} | {r['stage']} | {r['cohort_entered']} | {r['cohort_advanced']} | {r['cohort_open']} | "
+                         f"{rate_txt(r['cohort_advanced'], r['cohort_entered'], small)} | {pct(r['cohort_conversion_value'])} | "
+                         f"{'no, still maturing' if r['cohort_maturing'] else 'yes'} |")
+            L.append("")
 
     if data["has_acts"]:
         E = S["engagement"]
@@ -2065,6 +2209,22 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
               f"{num(median([r['median_days_last_comm_to_stage_change'] for r in gap if r['outcome'] == 'lost']))}. "
               "Per deal: `deal_engagement.csv`.", ""]
 
+    sh = S["stakeholders"]
+    if sh["rows"]:
+        L += ["## Stakeholders per open opportunity", "",
+              f"Scope: deals open on {S['as_of']}, by their current stage. "
+              + ("Stakeholders = distinct buyer contacts who attended a meeting or replied on the deal, summed over its "
+                 f"stage's open deals / those deals. Engaged: {S['engagement']['engaged_means']}."
+                 if sh["basis"] == "engaged contacts" else
+                 "No activities, so this counts contacts linked with a role, not people who met or replied: it runs high.")
+              + " Deals where engagement can't be told are left out of both sides and counted. Each deal type has its own "
+              "rows. Full table: `stakeholders_by_stage.csv`.", "",
+              "| Stage | Deal type | Open deals | Stakeholders per deal | Median | Not assessed |", "|---|---|---|---|---|---|"]
+        for r in sh["rows"]:
+            L.append(f"| {r['stage']} | {r['deal_type']} | {r['open_deals']} | {num(r['per_opportunity'])} | "
+                     f"{num(r['median'])} | {r['not_assessed']} |")
+        L.append("")
+
     st = S["single_threading"]
     if st and (st["late_open"] or st["early_dm_rate"] is not None or st["early_dm_not_assessed"]):
         L += ["## Decision-makers and single-threaded deals", "",
@@ -2086,6 +2246,11 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
         elif st["early_dm_not_assessed"]:
             L.append(f"- Early decision-maker rate: not assessed. On {st['early_dm_not_assessed']} deals that reached stage 2, "
                      "a reply or meeting the file doesn't show could change the answer.")
+        typed = [(t, v) for t, v in sorted(st.get("by_type", {}).items()) if v["early_dm_n"] or v["early_dm_not_assessed"]]
+        if len(typed) > 1:
+            L.append("- By deal type: " + "; ".join(
+                f"{t} {rate_txt(v['early_dm_engaged'], v['early_dm_n'], small)}"
+                if v["early_dm_rate"] is not None else f"{t} not assessed" for t, v in typed) + ".")
         L.append("")
 
     if pmeta:

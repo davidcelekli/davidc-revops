@@ -114,10 +114,12 @@ followed.
      months running triggers a scoring review [vendor template, called a placeholder]. Near 100% is a warning,
      not a success: read it beside SAL-to-SQL.
    - **Outcome by day 10:** of accepted leads whose window has closed, the share with an SQL or an exit status
-     with a reason by day 10 [vendor template].
-   - **Distribution:** per team and month, received / expected, expected from weight x available business days x
-     ramp fraction (linear over 3 months [survey; linear shape pack default]). Outside 0.8-1.25 is flagged [pack
-     default]; an over-share while ramping says "the rotation ignores ramp". Leads assigned during leave are
+     by day 10 [wiki; vendor template]. Beside it, labelled as stricter: the share with a reason on every exit.
+   - **Distribution:** per team, month and lead tier (hand-raiser, MQL), received / expected, expected from weight
+     x available business days x ramp fraction (linear over 3 months [survey; linear shape pack default]); the
+     lowest and highest ratio per team, month and tier, with the all-tier ratio beside it. Outside 0.8-1.25 is
+     flagged [pack default], all tiers together (`uneven_distribution`) and within a tier when that shows what the
+     total hides (`uneven_distribution_by_tier`: an even count where one rep gets one tier's leads); an over-share while ramping says "the rotation ignores ramp". Leads assigned during leave are
      listed. Leads at owned accounts are left out (they follow the account). Small teams get a note, not a verdict.
    - **Stages and statuses:** activity words in the stage field, stage names in the status field, stage values
      not in the configured list. Backward moves need field history: "not assessed".
@@ -125,8 +127,10 @@ followed.
      days, counting only closed windows (no published benchmark).
    - **SDR handoff:** held meetings (no-shows out, meetings still inside the 8-working-hour window out) the AE
      accepted within the window [company]. Late acceptances, no decision and rejections with no reason are listed.
-     Pipeline per ramped SDR is annualised and split into meetings held, converted, and converted x average value, each
-     currency on its own. Agent-booked meetings are compared with people on the same definition; with no human meetings
+     Pipeline per ramped SDR counts every meeting the AE accepted, late ones too (shown apart), and is split into
+     meetings held, accepted, and accepted x average value, each currency on its own. It is annualised only when the
+     meetings span at least 90 days (`pipeline_annualise_min_days`) [wiki: "annualised from a quarter"]; a shorter
+     file gives the figure for the days covered and says so. Agent-booked meetings are compared with people on the same definition; with no human meetings
      before the agent's first one, "no baseline".
    - **Routing:** with a spec, each routable lead is run through the rules (first match wins) and its owner
      compared; rules that can never fire (a specific rule under a general one) are named. Without one, read
@@ -143,7 +147,7 @@ Test routing changes on an eligible, bounded cohort. Pair faster routing with sa
 
 `lead-lifecycle-report/`: `report.md`, `findings.csv` (id, check, severity, subject, metric, definition,
 evidence, threshold), `lead_timing.csv` (one row per routable lead with both clocks and verdicts),
-`rep_balance.csv`, `sdr_handoffs.csv` (with meetings), `routing_check.csv` (with a spec),
+`rep_balance.csv` (all tiers, then expected, ratio and verdict per lead tier), `sdr_handoffs.csv` (with meetings), `routing_check.csv` (with a spec),
 `stage_conversion.csv` (MQL->SAL, SAL->SQL and SQL->SQO by source, on cohorts whose window has closed;
 `dated_before` and `not_passed_dated_before` count leads whose later stage is dated first),
 `routing_spec_draft.md` (the wiki template filled from the data; blanks are `___`) and

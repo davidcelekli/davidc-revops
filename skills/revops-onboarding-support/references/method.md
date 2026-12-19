@@ -23,6 +23,7 @@ Wiki root: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops
   "sla_goal": 0.95, "escalate_after_hours": 1, "ai_reply_counts_as_first_response": false,
   "repeat_contact_days": 7, "ticket_share_ratio": 1.5, "ticket_share_min": 0.2,
   "unlinked_ticket_max": 0.05, "min_tickets_for_rate": 20,
+  "excluded_ticket_values": ["spam", "duplicate", "merged", "test"],
   "csm_before_close_tiers": ["Enterprise"], "csat_satisfied_min": 4,
   "handoff_required": null
 }
@@ -124,9 +125,13 @@ measured. Set your own per product type.
 ## Support
 
 The window is the `window_days` (90) before the as-of date (inclusive). A tier comes from the account (the CRM
-account is the master [operator]); a ticket's own tier is used only when its account is unknown. Spam, test,
-duplicate or merged tickets and tickets raised by staff are left out and counted [wiki: first-response-time
-exclusions].
+account is the master [operator]); a ticket's own tier is used only when its account is unknown. A ticket whose
+status or type is one of `excluded_ticket_values` (spam, duplicate, merged, test; the whole value, any case), a
+repeated ticket id, and tickets raised by staff are left out of every support measure and counted [wiki:
+tickets-per-account-by-tier, "Excluded: ... spam and duplicates"; first-response-time exclusions; merged and test
+are a **[pack default]**]. The report and the JSON (`support.excluded_in_window`) give how many spam and duplicate
+tickets were left out in the window, by value; add your helpdesk's own value (such as "junk" or "abuse") to the
+list. A type such as "Duplicate charge" is not the value "duplicate" and stays in.
 
 | Measure | Formula | Threshold | Source |
 |---|---|---|---|

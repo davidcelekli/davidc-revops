@@ -66,7 +66,8 @@ For the plan, the quotas and the pay, quote this skill. For which rep owns which
 |---|---|---|
 | Roster (CSV/XLSX) | Required | rep, role, segment, start_date, end_date (blank if in seat), leave_type (voluntary, involuntary, promotion), quota (annual, plan year), prior_quota (last year's, for attainment), ote, currency. Optional `country` (ISO-3166 alpha-2; a US state as `US-CA`, or a separate `state` column beside `US`) for the plan change rules. In-year runs read starts and end dates after plan start as the year so far. Role decides who carries a bookings quota: `quota_roles`, default AE and AM. SDR, BDR, SE and CSM quotas (meetings, assists) are left out and listed. Blank or unknown roles count when the person has a quota; all are listed. |
 | Bookings (CSV/XLSX) | Recommended | deal_id, rep, close_date, amount, type, currency. Optional: prior_amount (renewals: the value renewed), discount_pct, seller_involved (self-serve), account. Types read: new, expansion/upsell, renewal, auto-renewal, step-up, self-serve, consumption/usage, commit. Without bookings, productivity comes from quota × `expected_attainment` or is "not assessed". |
-| Comp plan (JSON) | Optional | `--comp-plan`: per role `credit` (rate per booking type), `renewal_basis` (full or increase), `self_serve_rule`, `accelerators`, `single_deal_cap`, `clawback_days`, `base_rate_pct`, `pay_mix`, `quota_measure`; plan-level `effective_date`, `commission_budget`, `double_credit_pct`, `spiffs` (name, start, end, cost), and an optional `change` block for a plan that changes the prior one: `prior_plan`, `structure_changed` (formula, weighting, rates or credit rules, not just targets), `announced`, `targets_communicated`, `entities` per country (DE `works_council` yes/no/unknown and `agreed`; NL `works_council`, `consent`, `change_clause`; FR `contractual_formula`, `agreement_share`), `signed_share` per US state (`{"US-CA": 0.8}`), `criteria_published` (EU pay transparency). Shape in `templates/comp_plan.json`. Without it the comp audit says "not provided", which is not a pass. |
+| Comp plan (JSON) | Optional | `--comp-plan`: per role `credit` (rate per booking type), `renewal_basis` (full or increase), `self_serve_rule`, `accelerators`, `single_deal_cap`, `clawback_days`, `base_rate_pct`, `pay_mix`, `quota_measure`; plan-level `effective_date`, `commission_budget`, `double_credit_pct`, `spiffs` (name, start, end, cost), and an optional `change` block for a plan that changes the prior one: `prior_plan`, `structure_changed` (formula, weighting, rates or credit rules, not just targets), `announced`, `targets_communicated`, `entities` per country (DE `works_council` yes/no/unknown and `agreed`; NL `works_council`, `consent`, `change_clause`; FR `contractual_formula`, `agreement_share`), `signed_share` per US state (`{"US-CA": 0.8}`; a typed share, used only when no acknowledgements file is given and then labelled "as stated"), `criteria_published` (EU pay transparency). Optional `plan_version` names the version sellers sign (default: `plan_name`). Shape in `templates/comp_plan.json`. Without it the comp audit says "not provided", which is not a pass. |
+| Acknowledgements (CSV/XLSX) | Optional | `--acknowledgements`: one row per signature, `rep`, `plan_version`, `signed_date`, optional `receipt_date` (California needs the signed receipt). Needs `--comp-plan` (the version in force and its `effective_date`). Measures the signed plan acknowledgement rate by country and state at the effective date and 30 days later, lists who hasn't signed, and replaces the typed `signed_share` in the US-CA and US-NY rows. `templates/acknowledgements.csv`. |
 | Territory potential (CSV) | Optional | `--potential`: rep, potential. Quota share against potential share per rep. |
 | Config (JSON) | Recommended | `plan_start`, `target`, `currency`, `planned_hires`, `quota_quarter_split`, `win_rate`, `avg_deal_size`, `plan_version` (the plan of record's name), the `replan_*` trigger bands, and the thresholds in `references/method.md`. `templates/config.json`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
@@ -96,7 +97,8 @@ report and never followed.
 2. **Run:**
    ```bash
    python3 scripts/quota_capacity.py --roster roster.csv --bookings bookings.csv [--comp-plan comp_plan.json] \
-     [--potential potential.csv] [--config config.json] [--as-of YYYY-MM-DD] --out quota-report/
+     [--potential potential.csv] [--acknowledgements acknowledgements.csv] [--config config.json] \
+     [--as-of YYYY-MM-DD] --out quota-report/
    ```
    On the skill's sample data (from the pack root):
    ```bash
@@ -116,7 +118,8 @@ report and never followed.
      --roster skills/revops-quota-capacity/sample-data/in-year/roster.csv \
      --bookings skills/revops-quota-capacity/sample-data/in-year/bookings.csv \
      --comp-plan skills/revops-quota-capacity/sample-data/in-year/comp_plan.json \
-     --config skills/revops-quota-capacity/sample-data/in-year/config.json --as-of 2027-06-30 \
+     --config skills/revops-quota-capacity/sample-data/in-year/config.json \
+     --acknowledgements skills/revops-quota-capacity/sample-data/in-year/acknowledgements.csv --as-of 2027-06-30 \
      --out skills/revops-quota-capacity/examples/in-year
    ``` `tools/make_quota_capacity_data.py` rebuilds the
    sample data.
@@ -152,6 +155,9 @@ report and never followed.
      the roster quota, and the report says so.
    - **Quota-to-OTE** is not compared for a rep still ramping at plan start (a ramp quota is lower on purpose).
    - **Comp audit rows** are `flag`, `review` or `ok`; only `flag` and `review` become findings.
+   - **Quarter-end discount** (in QC-PAY-1's evidence and the timing section) is the list-value-weighted mean,
+     Σ(list value × discount) ÷ Σ list value with list value = amount ÷ (1 − discount), with the median beside it;
+     100% credits and bookings of zero or less are left out. It is read on the booked amount, not the whole contract.
    - **Reforecast triggers** run only when `--as-of` is inside the plan year; before it they say "not assessed".
      The plan sections then read the plan as built (the roster at plan start plus planned hires), and four
      triggers compare the year so far with it: bookings pace against the plan's own quarterly split (planned-to-date)
@@ -162,6 +168,11 @@ report and never followed.
      rows exist; a step the files show done is "recorded" in the report's table. Read the source column: each row
      names the instrument and article or ruling. UK s.104I commencement is not confirmed; EU obligations bind through
      national law. Hand the table to employment counsel; never tell the user a change is lawful.
+   - **Signed plan acknowledgements** (with `--acknowledgements`): sellers who signed the version in force on or
+     before the day ÷ quota-role sellers in seat that day, at the effective date and 30 days later, by country and
+     state. A signature on last year's plan, an undated one, or (California) one without a receipt doesn't count; a
+     joiner is due by their start date. The US rows then use the measured effective-date rate; without the file they
+     show the typed share labelled "as stated in the comp plan, not measured".
 4. **Write the deliverables** from the report, the CSVs and `comp_one_pager.md`. Every blank (___) in the
    one-pager is something the files don't say: ask, don't fill.
 
@@ -173,7 +184,8 @@ Compare scenarios at fixed staffing dates and separate target, modeled capacity 
 
 `quota-report/`:
 - `report.md`: findings, top-down vs bottom-up, capacity by role, ramp and attrition, attainment, quota-to-OTE,
-  seasonality and timing, comp audit and SPIFFs, quota vs potential, lenses, data notes
+  seasonality and timing, comp audit and SPIFFs, quota vs potential, plan change rules by country, signed plan
+  acknowledgements (only with `--acknowledgements`), lenses, data notes
 - `capacity.csv`
 - `ramp_curve.csv`
 - `attrition.csv`
@@ -181,10 +193,15 @@ Compare scenarios at fixed staffing dates and separate target, modeled capacity 
 - `quota_ote.csv`
 - `seasonality.csv`
 - `comp_audit.csv` (the plan change rules as `law_<CODE>` rows)
+- `acknowledgements.csv` (only with `--acknowledgements`: one row per seller on the plan, due date, signed and
+  receipt dates, status)
 - `replan.csv` (trigger, measured, plan_assumption, threshold, fired, detail; header only before the plan year)
 - `comp_one_pager.md`
 - `quota_capacity_summary.json` (`findings`, each with id, severity, metric, definition, value, threshold,
-  source and evidence; `replan` with `triggers_fired`, null before the plan year; `plan_change_law`)
+  source and evidence; `replan` with `triggers_fired`, null before the plan year; `plan_change_law`; `bunching` with
+  the list-value-weighted `discount_tail` and `discount_rest`, their medians and `discount_definition`;
+  `plan_acknowledgement` only with `--acknowledgements`: rates `by_country` and `overall` at the effective date and
+  30 days later, `unsigned`, `late`)
 
 CSV text cells starting with `=`, `+`, `-` or `@` (or their full-width forms), a tab or a carriage return get a
 leading `'`.
@@ -252,15 +269,22 @@ The AM plan, the SMB reps at 3x, a hire on a ramp quota and a four-week SPIFF ar
 `examples/prep/` is the prep run on the same files. Run before the plan year, its reforecast and plan change sections
 say "not assessed".
 
-`examples/in-year/` is an international team six months into its plan (as of 2027-06-30). It shows:
+`examples/in-year/` is an international team six months into its plan (as of 2027-06-30), run with its
+acknowledgements file. It shows:
 - bookings at 84% and 80% of planned-to-date at the ends of May and June, one planned Enterprise seat empty since
   April, four leavers against about one the plan allowed, and year-end coverage projected at 79%: QC-PLAN-1, high
 - a works council in Germany with no agreement date and a contractual formula in France with 70% agreement (flags),
-  80% signed in California (flag), targets sent after the plan took effect (DE and FR reviews), the UK notice, EU
-  pay criteria not published, accounting, and a JP seller the table doesn't cover (reviews)
+  California measured at 1 of 2 signed and receipted (50%, against the typed 80%; flag), targets sent after the plan
+  took effect (DE and FR reviews), the UK notice, EU pay criteria not published, accounting, and a JP seller the table
+  doesn't cover (reviews)
+- signed plan acknowledgements: 69% at the effective date and 75% 30 days later; not signed: Ethan Brooks (last
+  year's plan only), Jonas Albrecht (no row), Kenji Mori (no date); signed late: Anke Vogel, Harry Clarke and the
+  joiner Lucas Moreau
 
 Decoys: a one-month dip in February (rerun as of 2027-03-31: no pace trigger), the planned seat filled in March,
-recorded consent and a change clause in the Netherlands, and 100% signed in New York.
+recorded consent and a change clause in the Netherlands, 100% signed in New York (one signature on the effective date,
+one with the version in another case), a joiner who signs on her start date, a 2026 leaver with no row, and a row for
+someone not on the roster. Without `--acknowledgements` the California row reads the typed 80% "as stated".
 
 ## Grounded in
 

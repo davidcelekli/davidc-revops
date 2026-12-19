@@ -47,7 +47,7 @@ cite the primary source when available, and separate public findings from client
 | Skill outputs | To build | Any of: `revops-pipeline-health-forecast`, `revops-deal-desk`, `revops-crm-data-audit`, `revops-icp-scoring`, `revops-territories` and `revops-renewals` output folders, and a folder with the revenue CSVs (`revenue_retention.csv`, `revenue_arr_bridge.csv`, `revenue_targets.csv`, `revenue_at_risk.csv`). Their quarters are fiscal quarters, with or without FY. |
 | `commentary.json` | Optional, to build | The narrative, written with the user: situation, findings, resolution, recommendations, asks. Numbers only as `{{placeholders}}`. |
 | Config | Optional | Tolerance, fiscal year start, your column and section names (below). |
-| `definitions.json` | Optional | `--definitions` on either script: `{"definitions": [{"name", "aliases", "formula", "window", "owner", "basis", "caveat"}]}`. Adds metrics or overrides the built-in ones (below). |
+| `definitions.json` | Optional | `--definitions` on either script: the company's metric dictionary, `{"definitions": [{"name", "aliases", "formula", "window", "owner", "source", "basis", "caveat"}]}`. Adds metrics or overrides the built-in ones (below); only its entries count toward definition coverage. |
 
 **Definitions and windows.** A number can follow from its file and still not mean what the sentence
 says. The checker knows the agreed formula and window of the board metrics (NRR and GRR: cohort,
@@ -57,7 +57,13 @@ caveat printed with the claim) and their aliases ("NRR", "net dollar retention",
 The window comes from a `window` column in the data rows the claim reads, a `window` key in a JSON
 output, or `"window"` in the claim's source. A retention number on another window, or with no
 window anywhere, is PARTIAL however exactly it matches, and so is a retention target. Aliases share
-one conflict group, and `claim_check.md` reports how many claimed metrics have a written definition.
+one conflict group. `claim_check.md` reports metric-definition coverage as the wiki defines it: of
+the distinct metric names shown in the document, how many have an entry in the company's
+`definitions.json` with a formula, an owner and a source. The pack's built-in definitions don't
+count (they are listed as a starting point); interval bounds and sample sizes (a claim's `"role"`:
+`interval_low`, `interval_high`, `sample_size`, or a name ending "interval low/high") and claims
+whose quote isn't in the document are not counted. Inclusions and exclusions are not checked
+separately: write them into the formula.
 If your company really reports NRR on a quarter, say so in `definitions.json`; the pack then says
 "for 2026-Q4 alone". LTV and LTV:CAC also need their churn basis stated (a `basis` column or JSON key, or
 `"basis"` in the claim's source: "logo churn 1.5% a month, trailing 12 months", or "24-month LTV"); without
