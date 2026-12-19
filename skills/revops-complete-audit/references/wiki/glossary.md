@@ -224,6 +224,10 @@ Usage above what a customer committed or prepaid, usually charged at a higher ra
 
 The split of a seller's target pay between base salary and incentive, for example 60/40. See [Go-to-market planning, quotas and compensation](connective/gtm-planning-quotas.md).
 
+### Plan of record
+
+The approved, locked version of the annual plan that targets and quotas come from. A re-forecast sits beside it under its own name and never overwrites it. See [Plan kept after its assumptions broke](failure-modes/plan-not-reforecast.md).
+
 ### Price book
 
 The list prices for each product, by currency or segment, that quotes are built from. See [CPQ and quoting](areas/cpq-quoting.md).
@@ -257,6 +261,10 @@ A multi-year deal whose price or quantity steps up at set points, usually each y
 
 Headcount converted into fully productive sellers, counting a ramping seller as a fraction of one. See [Go-to-market planning, quotas and compensation](connective/gtm-planning-quotas.md).
 
+### Re-forecast
+
+A new, named estimate of the year's outcome, made when one of the plan's assumptions stops holding. It changes the expected number, not sellers' quotas. See [Go-to-market planning, quotas and compensation](connective/gtm-planning-quotas.md).
+
 ### Record type
 
 A CRM setting that gives one object different layouts, stages and rules, such as new business, upsell and renewal opportunities. See [Data model](connective/data-model.md).
@@ -273,6 +281,10 @@ A proposed change to a contract's text, marked up by one side for the other to a
 ### Remaining performance obligations (RPO)
 
 Contracted revenue not yet recognised; current RPO (cRPO) is the part expected within 12 months. See [Remaining performance obligations](metrics/remaining-performance-obligations.md).
+
+### Revisit date
+
+The date, recorded when a deal is lost, from which someone should come back to it, set from the loss reason (for example a competitor's contract end). See [Lost deals never reopened](failure-modes/lost-deals-never-reopened.md).
 
 ### Rule of 40
 
@@ -367,3 +379,8 @@ Software built for one industry, often bundled with payments or other financial 
 ### Win rate, narrow and broad
 
 Narrow win rate is won ÷ (won + lost). Broad win rate also counts no-decision deals in the bottom. See [Opportunity win rate](metrics/opportunity-win-rate.md).
+
+### Works council
+
+An elected body representing employees at a workplace, with legal rights to information, consultation or co-determination in some countries (for example Germany's Betriebsrat, the Netherlands' ondernemingsraad and France's CSE). See [Comp plan changed without the required steps](failure-modes/comp-change-without-required-steps.md).
+

@@ -40,12 +40,12 @@ license: MIT
 
 * [Data model](connective/data-model.md) - The objects, keys and lifecycle stages that every area reads and writes: account, contact, lead, opportunity, quote, order, contract, subscription, invoice.
 * [Enablement: playbooks, SOPs and battlecards](connective/enablement-playbooks.md) - How the go-to-market process is written down and kept current: rules of engagement, standard operating procedures, playbooks, battlecards and training.
-* [Go-to-market planning, quotas and compensation](connective/gtm-planning-quotas.md) - The yearly plan that turns a revenue target into headcount, quotas and pay: capacity planning from both ends, ratios by role, quota setting and seasonality, and how compensation plans pay and credit sellers.
+* [Go-to-market planning, quotas and compensation](connective/gtm-planning-quotas.md) *(draft)* - The yearly plan that turns a revenue target into headcount, quotas and pay: capacity planning from both ends, ratios by role, quota setting and seasonality, and how compensation plans pay and credit sellers.
 * [Handoffs](connective/handoffs.md) - Every point where work, data or a customer passes from one area to another, with its trigger, owner and required data.
 * [ICP, segmentation and territories](connective/icp-segmentation-territories.md) - Who the company sells to, how it splits that market into segments, and how it divides accounts among teams and people: the model every routing, capacity and quota decision rests on.
 * [Lead lifecycle](connective/lead-lifecycle.md) - How a person or account moves from first contact to a sales opportunity and back: stages, scoring, routing, SLAs, nurture and recycling.
 * [Operating cadences](connective/operating-cadences.md) - The recurring meetings that run the revenue engine: pipeline hygiene reviews, forecast calls, month-end lookbacks, quarterly business reviews, all-hands and board meetings.
-* [Pipeline: stages, hygiene, coverage and win/loss](connective/pipeline-management.md) - How opportunities move from creation to won or lost: stage definitions with entry and exit criteria, required fields, hygiene rules, coverage, conversion, and win/loss analysis.
+* [Pipeline: stages, hygiene, coverage and win/loss](connective/pipeline-management.md) *(draft)* - How opportunities move from creation to won or lost: stage definitions with entry and exit criteria, required fields, hygiene rules, coverage, conversion, and win/loss analysis.
 * [Reporting and dashboards](connective/reporting-dashboards.md) - The dashboards each team runs on, the single set of metric definitions behind them, and the all-hands and board decks built from them.
 * [Revenue forecasting](connective/revenue-forecasting.md) - How a company predicts what it will close and earn this period: roll-up, forecast categories and their rules, the models (stage-weighted, category-weighted, historical, consumption, renewal and expansion), and how forecast accuracy is measured.
 * [RevOps team design and hiring](connective/revops-team-design.md) - Which roles a RevOps team needs, in what order to hire them, how to organise and size the team, by company type.
@@ -58,6 +58,7 @@ license: MIT
 * [AI SDR deployed without a baseline](failure-modes/ai-sdr-without-baseline.md) - An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.
 * [Booked deal differs from the contract](failure-modes/booked-deal-differs-from-contract.md) - The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.
 * [Churn not classified](failure-modes/churn-not-classified.md) - Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.
+* [Comp plan changed without the required steps](failure-modes/comp-change-without-required-steps.md) *(draft)* - A commission plan or its targets are changed, or issued late, without the works-council agreement, employee consent, signed written plan or timing that the law in each seller's country requires.
 * [Compensation plan that pays for the wrong behaviour](failure-modes/comp-pays-wrong-behaviour.md) - Commission, credit and quota rules reward deal timing, discounting, or revenue the seller didn't influence, instead of the outcomes the company wants.
 * [Conflicting metric definitions](failure-modes/conflicting-metric-definitions.md) - The same metric name means different things in different teams, reports or decks, so the numbers disagree and meetings argue about whose number is right.
 * [Customers contacted only at renewal](failure-modes/contact-only-at-renewal.md) - Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.
@@ -72,6 +73,7 @@ license: MIT
 * [Health score never tested against churn](failure-modes/health-score-not-validated.md) - The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.
 * [ICP not usable in data](failure-modes/icp-not-in-data.md) - The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.
 * [Accounts held but not worked](failure-modes/idle-owned-accounts.md) - Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.
+* [Lost deals never reopened](failure-modes/lost-deals-never-reopened.md) *(draft)* - Deals lost for reasons that expire (timing, budget, no decision, a competitor's contract) are closed with no revisit date or owner, so nobody returns when the reason no longer holds.
 * [Manual provisioning after close](failure-modes/manual-provisioning-after-close.md) - After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.
 * [Marketing measured on lead volume](failure-modes/marketing-measured-on-lead-volume.md) - Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.
 * [No path back from nurture](failure-modes/no-recycle-path.md) - Leads that say "not now" go into nurture and never come back to sales, or come back without their history.
@@ -80,6 +82,7 @@ license: MIT
 * [Overdue invoices not chased](failure-modes/overdue-invoices-not-chased.md) - First invoices go out late and overdue balances sit with no owner, so cash arrives weeks after it should.
 * [Leads at owned accounts misrouted](failure-modes/owned-account-leads-misrouted.md) - Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.
 * [Pipeline credit disputed between teams](failure-modes/pipeline-credit-disputed.md) - Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.
+* [Plan kept after its assumptions broke](failure-modes/plan-not-reforecast.md) *(draft)* - The annual plan's assumptions (hires landing on time, attrition, ramp, bookings pace) stop holding during the year, but nobody has written rules for when to reforecast, so the plan of record and the board number drift apart from what the team can deliver.
 * [Pricing or meter change surprises customers](failure-modes/pricing-change-surprises-customers.md) - A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn.
 * [Product launched before it can be quoted](failure-modes/product-launched-before-quoting-ready.md) - A new product or bundle goes on sale before its terms, pricing, CRM and CPQ products, price book entries, calculators, order forms and billing set-up exist.
 * [Quotas set top-down without a capacity check](failure-modes/quota-without-capacity.md) - The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history.
@@ -128,6 +131,7 @@ license: MIT
 * [Average discount by band](metrics/average-discount-by-band.md) - Average discount off list price on closed-won deals, cut by deal-size band, segment, approval level and week of the quarter.
 * [Booking accuracy](metrics/booking-accuracy.md) - Share of closed-won deals whose booking matches the signed paper the first time order management or finance checks it.
 * [Bookings, billings and revenue](metrics/bookings-billings-revenue.md) - Three different numbers: contract value signed, amounts invoiced, and revenue recognised as the service is delivered.
+* [Bookings pace to plan](metrics/bookings-pace-to-plan.md) *(draft)* - Credited bookings so far in the plan year as a share of what the plan of record expected by the same date, using the plan's own phasing.
 * [Burn multiple](metrics/burn-multiple.md) - Net cash burned in a period divided by net new ARR added in the same period.
 * [CAC payback period](metrics/cac-payback-period.md) - Months of gross profit from new customers needed to recover the sales and marketing cost of winning them.
 * [Capacity coverage](metrics/capacity-coverage.md) - Planned productive sales capacity (ramped rep equivalents times steady-state productivity) divided by the bookings target.
@@ -158,6 +162,7 @@ license: MIT
 * [Lead stage conversion rate](metrics/lead-stage-conversion-rate.md) - Share of leads in one lifecycle stage that reach the next, measured by cohort.
 * [Logo churn rate](metrics/logo-churn-rate.md) - Share of customers at the start of a period who stopped being customers by its end, counted by account rather than by revenue.
 * [Loss reason quality](metrics/loss-reason-quality.md) - Share of lost opportunities with a cause-level loss reason, required detail, and, for a sample, buyer confirmation.
+* [Lost-deal return rate](metrics/lost-deal-return-rate.md) *(draft)* - Share of lost opportunities whose account has a new opportunity within a set window after the loss, reported with the win rate of those returned opportunities.
 * [LTV to CAC ratio](metrics/ltv-to-cac-ratio.md) - Customer lifetime value divided by customer acquisition cost.
 * [Magic number](metrics/magic-number.md) - New or net new ARR (or annualised revenue) generated per dollar of prior-period sales and marketing spend.
 * [Marketing spend ratio](metrics/marketing-spend-ratio.md) - Marketing spend, and sales and marketing spend together, as a share of revenue or ARR.
@@ -189,6 +194,7 @@ license: MIT
 * [SDR meeting conversion rate](metrics/sdr-meeting-conversion-rate.md) - Share of meetings held by SDRs that the account executive accepts as a qualified opportunity.
 * [Security review cycle time](metrics/security-review-cycle-time.md) - Days from the buyer's security or vendor-risk request to the buyer's approval, and how early in the deal the request arrived.
 * [Seller attrition rate](metrics/seller-attrition-rate.md) - The share of sellers in a role who leave in a year, voluntarily or not.
+* [Signed plan acknowledgement rate](metrics/signed-plan-acknowledgement-rate.md) *(draft)* - Share of sellers on a commission plan who have signed (and, where required, receipted) the current version before it takes effect.
 * [SLA compliance rate](metrics/sla-compliance-rate.md) - Share of handoffs between teams that the receiving team acted on within its written service level, by handoff, team and period.
 * [Sourced pipeline share](metrics/sourced-pipeline-share.md) - Share of new pipeline created by each source (marketing, business development, account executives, partners, the product, existing customers), with the channel recorded separately.
 * [Stage field completeness](metrics/stage-field-completeness.md) - Share of opportunities in each stage with that stage's required fields filled in.
@@ -225,6 +231,7 @@ license: MIT
 * [Automation change-control checklist](templates/automation-change-control-checklist.md) - A checklist for changing CRM and GTM automations safely: request, design, sandbox build, canary test, full test, release notes and rollback.
 * [Board deck outline and all-hands revenue slide set](templates/board-and-all-hands-deck-outline.md) - A fill-in skeleton for the revenue section of a board deck and an all-hands deck, each slide tied to a dashboard and a metric definition.
 * [Closed-won handoff package](templates/closed-won-handoff-package.md) - The fields and documents that travel from sales to onboarding and customer success, and to billing and finance, when a deal closes.
+* [Comp plan change checklist by country](templates/comp-plan-change-checklist.md) *(draft)* - A country-by-country checklist of the agreement, consent, paperwork and timing a commission plan change needs before it takes effect, with the source for each line.
 * [Customer health score spec](templates/customer-health-score-spec.md) - A fill-in spec for a customer health score, with inputs, weights, bands, actions, and a method to calibrate it against churn using snapshots, a lift table and AUC.
 * [Dashboard spec](templates/dashboard-spec.md) - A one-page spec to write before building any dashboard: the question, audience, metric definitions, filters, chart choices, refresh, owner and retirement rule.
 * [Deal desk intake form and SLA](templates/deal-desk-intake-form.md) - The fields a rep fills in to request a deal desk review, the service levels by request type, and the escalation rules.
@@ -232,9 +239,11 @@ license: MIT
 * [Forecast call agenda and forecast category definitions](templates/forecast-call-agenda.md) - A weekly forecast call agenda, written rules for commit, best case and pipeline, and the inspection questions to ask of each deal.
 * [GTM data dictionary](templates/gtm-data-dictionary.md) - A fill-in data dictionary for the go-to-market objects (account and hierarchy, contact, lead, opportunity, line items, contract, subscription and usage, renewal, case) with key fields, types, owners, stage requirements and source of truth.
 * [Lead and account routing rules spec](templates/lead-account-routing-spec.md) - A fill-in spec for routing leads and accounts: inputs, account matching, ordered rules, round robin and territory, SLAs, fallbacks, reclaim and change control.
+* [Lost-deal revisit rules](templates/lost-deal-revisit-rules.md) *(draft)* - A fill-in table that turns each loss reason into a revisit date, an owner and a do-not-revisit rule, plus the closed-lost fields that make returns measurable.
 * [Month-end lookback and QBR agenda](templates/month-end-lookback-and-qbr-agenda.md) - Fill-in agendas for the monthly lookback and the internal quarterly business review, with sales and customer success versions.
 * [Opportunity stage definitions](templates/opportunity-stage-definitions.md) - Fill-in stage tables for new business, expansion and renewal opportunities: buyer milestone, entry and exit criteria, required fields, forecast category and probability.
 * [Weekly pipeline hygiene checklist and report spec](templates/pipeline-hygiene-checklist.md) - The weekly checklist RevOps runs before the forecast call, and the spec for each exception report it uses.
+* [Reforecast trigger matrix](templates/reforecast-trigger-matrix.md) *(draft)* - A fill-in table of the plan's assumptions, the trigger that watches each one, its band, owner and response, with plan version naming.
 * [Renewal playbook and churn reason codes](templates/renewal-playbook-and-churn-codes.md) - A renewal timeline from T-120 (T-180 for large or complex renewals) to the renewal date, the renewal record set-up, renewal outcomes, and a list of avoidable and unavoidable churn reason codes.
 * [Revenue metrics in SQL](templates/revenue-metrics-sql.md) - ANSI SQL for ARR, the net new ARR bridge, GRR, NRR, logo churn, win rate, pipeline coverage, sales cycle, CAC payback and magic number, against a simple generic warehouse schema.
 * [RevOps intake and prioritisation](templates/revops-intake-and-prioritisation.md) - A request form, a scoring model and service-level tiers for the work RevOps is asked to do: reports, fields, automations, routing changes and data fixes.
@@ -249,22 +258,27 @@ license: MIT
 * [Operator case: tiering support by customer value, with a health score checked against churn](cases/operator-support-tiering-and-health-score.md) - How a B2B software company found its smallest customers filed most tickets, moved them to self-serve, and spent the freed time on its largest customers.
 * [Operator case: prepaid credits, burn-down and early renewal](cases/operator-usage-credits-and-early-renewal.md) - How a B2B software company quoted prepaid usage credits, watched burn-down to time early renewals, and credited sellers only for new money.
 * [Allot: Product compatibility and margin at quote approval](cases/public-allot-configurable-quotes.md) - The vendor sold configurations involving part combinations and commercial approval.
+* [Public case: German Federal Labour Court awards damages for targets set too late (2025)](cases/public-bag-late-targets.md) *(draft)* - An employer told a manager his company targets for 2019 only in October and set no individual targets; Germany's Federal Labour Court upheld damages of about EUR 16,000 for the variable pay he lost.
 * [CMS task order: Technical eligibility before price tradeoff](cases/public-cms-technical-eligibility.md) - Two bidders challenged the evaluation of a federal task order proposal.
 * [Daikin: Integrated quota and compensation planning](cases/public-daikin-quota-compensation.md) - A manufacturer coordinated territory planning, quotas and incentive compensation across regions.
 * [Public case: Datadog's land-and-expand model](cases/public-datadog-land-and-expand.md) - How Datadog splits selling into self-service, inside sales, enterprise and customer success, and how its filings show revenue concentrating in large, multi-product customers.
+* [Public case: Duolingo measures a one-time campaign to bring lapsed learners back (2026)](cases/public-duolingo-streak-revival.md) *(draft)* - Duolingo defined returning users by a fixed absence window, then ran a dated revival event and reported how many lapsed users came back in a filed shareholder letter.
 * [eBay: Paid-search incrementality](cases/public-ebay-paid-search.md) - eBay needed to distinguish orders credited to search ads from orders caused by those ads.
+* [Public case: Elastic re-forecasts after a sales territory redesign stalls deals (2024)](cases/public-elastic-segmentation-reforecast.md) *(draft)* - Elastic redrew its sales segments at the start of fiscal 2025, saw deals slow as accounts changed hands, cut its revenue outlook in August 2024, then raised it twice and finished above the original plan.
 * [fonio.ai: Building RevOps before the first sales hire](cases/public-fonio-first-revops-hire.md) - The business was still founder-led when it assigned dedicated RevOps work to a consultant.
 * [Gainsight: Retrospective renewal signal analysis](cases/public-gainsight-renewal-signals.md) - Gainsight wanted to check whether the risks it tracked were associated with renewal.
 * [Gina Tricot: Sales and inventory reporting definitions](cases/public-gina-tricot-reporting.md) - A fashion retailer needed coordinated decisions across retail and ecommerce.
 * [GitHub Sponsors: Dispute response and case expiry](cases/public-github-sponsors-disputes.md) - GitHub Sponsors receives one-time and recurring payments in support of open-source work.
 * [Public case: GitLab's published deal desk process and its service levels](cases/public-gitlab-deal-desk.md) - How GitLab runs its deal desk in the open: case-based intake, written service levels, approval rules and quarterly results against target, including a missed quarter.
 * [Honeycomb: Co-sell registration and partner credit](cases/public-honeycomb-partner-registration.md) - An observability vendor co-sold through a cloud marketplace.
+* [Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)](cases/public-ibm-uncapped-commissions.md) *(draft)* - Three US appeals decisions on IBM's sales incentive plans: discretion clauses defeated contract and wage claims, but plan presentations promising uncapped earnings let fraud claims go ahead.
 * [Intercom: Staged subscription billing cutover](cases/public-intercom-billing-cutover.md) - Intercom redesigned billing to support multiple purchase paths and more flexible pricing.
 * [Intercom: Narrow AI support pilot and escalation](cases/public-intercom-support-pilot.md) - Intercom wanted to meet growing support demand while improving coverage.
 * [Lowe’s: Incident reviews with accountable follow-through](cases/public-lowes-incident-learning.md) - The retailer needed to restore ecommerce services promptly when incidents disrupted customers.
 * [M4 competition: Benchmarking time-series forecasts](cases/public-m4-forecast-benchmarks.md) - The M4 researchers wanted comparable empirical evidence on forecasting approaches.
 * [Meritage Homes: Field coverage and seller incentives](cases/public-meritage-field-coverage.md) - A homebuilder wanted sellers to work more deliberately with local realtors.
 * [Public case: MongoDB's three attempts at paying sellers on a usage product](cases/public-mongodb-usage-comp.md) - How MongoDB's sales pay moved from contract value to commitments, then run rate, then the greater of the two, and what each version made sellers do.
+* [Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)](cases/public-okta-capacity-reforecast.md) *(draft)* - Okta lowered its full-year billings outlook by about $140 million in August 2022, citing the integration of two sales teams and attrition that left capacity lower than planned.
 * [Output: Subscription pause and failed-payment dunning](cases/public-output-pause-and-dunning.md) - A music software subscription company wanted to retain customers facing different reasons for leaving.
 * [PRECISION: Lead scoring and nurture at an industrial supplier](cases/public-precision-lead-scoring.md) - The industrial supplier wanted Marketing and Sales to work from better prospect information.
 * [Retool: Failed payment recovery](cases/public-retool-payment-recovery.md) - A software provider expanded self-service monetization and sought to collect cash more efficiently.
@@ -338,12 +352,16 @@ license: MIT
 * [Anthropic careers: GTM operations and systems job postings](sources/anthropic-gtm-postings-2026.md)
 * [Anthropic expands global leadership in enterprise AI, naming Chris Ciauri as Managing Director of International](sources/anthropic-intl-expansion-2025.md)
 * [Anthropic raises $30 billion Series G](sources/anthropic-series-g-2026.md)
+* [FASB: ASC 340-40, costs of obtaining a contract](sources/asc-340-40-contract-costs.md)
 * [Retention Futility: Targeting High-Risk Customers Might Be Ineffective](sources/ascarza-retention-futility-2018.md)
 * [Why I don't like the LTV metric](sources/asmartbear-ltv-2013.md)
 * [Atlassian Corp Form 10-K for FY2026](sources/atlassian-10k-fy2026.md)
 * [Atlassian F-1 registration statement (2015)](sources/atlassian-f1-2015.md)
 * [Notice of FY26 Cloud Pricing Changes from Atlassian](sources/atlassian-fy26-cloud-pricing-notice.md)
 * [Preparing a private offer for your AWS Marketplace product](sources/aws-marketplace-private-offers-docs.md)
+* [Germany: Federal Labour Court, 13 March 1984, 1 ABR 57/82 (commission scheme)](sources/bag-1-abr-57-82-commission.md)
+* [Germany: Federal Labour Court, 19 February 2025, 10 AZR 57/24 (targets set late)](sources/bag-10-azr-57-24-late-targets.md)
+* [Germany: Federal Labour Court, 17 December 2020, 8 AZR 149/20 (no target agreed)](sources/bag-8-azr-149-20-target-agreement.md)
 * [AI pricing: a reality check on effort, usage and outcomes](sources/bain-ai-pricing-reality-check-2026.md)
 * [Sales operations is dead. Long live commercial operations](sources/bain-commercial-operations-2019.md)
 * [Customer Success at a Crossroads: Evolve with AI or Fade Away](sources/bain-cs-crossroads.md)
@@ -357,6 +375,7 @@ license: MIT
 * [Battery Ventures: Building your first sales compensation plan](sources/battery-first-comp-plan-2025.md)
 * [2025 B2B SaaS Benchmarks (web report)](sources/benchmarkit-2025-site.md)
 * [Benchmarkit: 2025 B2B SaaS performance metrics benchmarks](sources/benchmarkit-2025.md)
+* [Germany: Works Constitution Act section 87 (co-determination)](sources/betrvg-87-codetermination.md)
 * [An OpenAI exec explains how his growing team helps companies move from AI hype to adoption](sources/bi-openai-fde-team-2025.md)
 * [I analyzed 1000 GTM Engineering jobs](sources/bloomberry-gtm-engineering-jobs.md)
 * [The Bridge Group: 2026 AE models, motions and metrics report](sources/bridge-group-ae-2026.md)
@@ -367,17 +386,26 @@ license: MIT
 * [The Rule of X](sources/bvp-rule-of-x-2024.md)
 * [Bessemer: scaling to $100 million](sources/bvp-scaling-to-100m.md)
 * [The State of AI 2025](sources/bvp-state-of-ai-2025.md)
+* [Netherlands: Civil Code article 7:613 (unilateral change clause)](sources/bw-7-613-unilateral-change.md)
+* [C3.ai: fiscal 2026 guidance withdrawn after a sales reorganisation](sources/c3ai-fy2026-guidance-withdrawn.md)
+* [California: Labor Code section 2751 (commission contracts)](sources/ca-labor-code-2751.md)
 * [CaptivateIQ: sales commission clawbacks](sources/captivateiq-clawbacks-2025.md)
 * [Chris Degnan on the comp mistakes fast-growing companies make](sources/captivateiq-degnan-snowflake-comp-2026.md)
+* [CaptivateIQ: state of incentive compensation (2026)](sources/captivateiq-incentive-comp-2026.md)
+* [France: Court of Cassation, social chamber, 28 January 1998, no. 95-40.275](sources/cass-soc-1998-95-40275-commission.md)
+* [France: Court of Cassation, social chamber, 2 March 2011, no. 08-44.977](sources/cass-soc-2011-08-44977-objectives.md)
+* [French Court of Cassation, social chamber, 31 January 2024, no. 22-22.709](sources/cass-soc-2024-22-22709-objectives.md)
 * [Confluent Form 10-K FY2025](sources/cflt-10k-2025.md)
 * [Confluent Q3 2025 earnings call transcript](sources/cflt-q3-2025-call.md)
 * [SaaS retention: the AI churn wave](sources/chartmogul-ai-churn-wave.md)
 * [ChartMogul: SaaS conversion report](sources/chartmogul-conversion-2026.md)
 * [SaaS Quick Ratio](sources/chartmogul-quick-ratio.md)
+* [ChartMogul: SaaS winbacks report (2026)](sources/chartmogul-saas-winbacks-2026.md)
 * [Chung, Steenburgh and Sudhir: do bonuses enhance sales productivity?](sources/chung-steenburgh-sudhir-bonuses-2014.md)
 * [ChurnZero: 2023 customer success leadership study](sources/churnzero-cs-leadership-2023.md)
 * [ChurnZero: customer renewal forecast](sources/churnzero-renewal-forecast.md)
 * [ChurnZero: 2025 customer revenue leadership study](sources/churnzero-revenue-leadership-2025.md)
+* [Cichelli: correcting a sales compensation plan in the new fiscal year (WorldatWork, 2022)](sources/cichelli-worldatwork-midyear-change-2022.md)
 * [Anthropic: Benchmarking the S-1 Data](sources/cj-anthropic-s1-2026.md)
 * [Clouded Judgement 10.30.26 – Dispelling the Myths of the Anthropic S-1](sources/cj-public-comps-2026-10.md)
 * [Clari (now Salesloft): Next-level analytics for revenue leaders](sources/clari-pipeline-change-analytics.md)
@@ -393,6 +421,7 @@ license: MIT
 * [Clozd: 5 lies your CRM is telling you about your buyers](sources/clozd-crm-loss-reasons.md)
 * [Clozd: win-loss analysis guide](sources/clozd-win-loss-guide.md)
 * [CMS task order: Technical eligibility before price tradeoff source](sources/cms-technical-eligibility.md)
+* [France: Labour Code article L2312-8 (works council consultation)](sources/code-travail-l2312-8-cse.md)
 * [Coffee: how to implement MEDDIC inside Salesforce](sources/coffee-meddic-in-salesforce.md)
 * [Common Paper: contract benchmark](sources/common-paper-benchmark.md)
 * [2026 Sales Engineering Compensation & Workload Report](sources/consensus-se-report-2026.md)
@@ -425,6 +454,8 @@ license: MIT
 * [Demand Spring glossary: marketing accepted lead](sources/demandspring-mal.md)
 * [Stop Trying to Delight Your Customers](sources/dixon-freeman-toman-hbr-2010-effort.md)
 * [Dreamdata: how to calculate and improve your B2B win rate](sources/dreamdata-win-rate.md)
+* [Duolingo: Q2 2026 shareholder letter](sources/duolingo-q2-2026-shareholder-letter.md)
+* [Duolingo: what we learned about resurrected users](sources/duolingo-resurrected-users-2017.md)
 * [eBay: Paid-search incrementality source](sources/ebay-paid-search.md)
 * [Ebsta and Pavilion: B2B sales benchmarks 2024](sources/ebsta-benchmarks-2024.md)
 * [Ebsta and Pavilion: 2025 GTM benchmarks](sources/ebsta-pavilion-2025.md)
@@ -433,11 +464,14 @@ license: MIT
 * [How the best companies pay reps in a hybrid or product-led motion](sources/echai-hybrid-comp.md)
 * [Elastic N.V. Form 10-K (fiscal year ended Apr 30, 2026)](sources/elastic-10k-fy2026.md)
 * [Elastic N.V. Form 10-Q for quarter ended 31 Oct 2026](sources/elastic-10q-q2-fy27.md)
+* [Elastic: fiscal 2025 guidance cut after sales segmentation changes](sources/elastic-fy2025-guidance.md)
 * [Etsy Form 10-K for FY2025](sources/etsy-10k-fy25.md)
+* [EU: Pay Transparency Directive (EU) 2023/970](sources/eu-pay-transparency-directive-2023-970.md)
 * [Evolv Technologies: 10-K for fiscal 2025](sources/evolv-10k-fy2025.md)
 * [Federal Acquisition Regulation 16.504 on indefinite-quantity contracts](sources/far-indefinite-quantity.md)
 * [FASB Transition Resource Group memo 57: capitalisation and amortisation of incremental costs of obtaining a contract](sources/fasb-trg-57-commissions-2016.md)
 * [The Rule of 40% For a Healthy SaaS Company](sources/feld-rule-of-40-2015.md)
+* [Fessler v. IBM (US Court of Appeals, Fourth Circuit, 2020)](sources/fessler-v-ibm-2020.md)
 * [Few: Bullet graph design specification](sources/few-bullet-graph-spec-2013.md)
 * [Why Most Dashboards Fail](sources/few-why-dashboards-fail-2007.md)
 * [Figma, Inc. Form 10-K for year ended 31 Dec 2025](sources/figma-10k-fy25.md)
@@ -451,6 +485,7 @@ license: MIT
 * [First Round Review: The most common go-to-market questions from founders](sources/firstround-gtm-questions-2023.md)
 * [The Case for Startups to Make Radical Transparency the Top Priority](sources/firstround-yesware-transparency-2015.md)
 * [Fivetran Signs Agreement to Acquire Census](sources/fivetran-acquires-census-2025.md)
+* [Fleet handbook: reopening closed-lost deals and the weekly lost-deal review](sources/fleet-handbook-closed-lost.md)
 * [FlowFuse Handbook: forecast review](sources/flowfuse-forecast-review.md)
 * [fonio.ai: Building RevOps before the first sales hire source](sources/fonio-first-revops-hire.md)
 * [MongoDB (MDB) Q4 2024 Earnings Call Transcript](sources/fool-mongodb-q4-fy24-call.md)
@@ -466,6 +501,8 @@ license: MIT
 * [AI revenue comes in hot. But can it stick?](sources/fortune-ai-revenue-2025-03.md)
 * [Founders are using creative accounting to boost lofty ARR](sources/fortune-arr-creative-accounting-2025.md)
 * [Forum for People Performance Management: an exploratory study of sales incentive programs](sources/forum-sales-incentive-study.md)
+* [Bogsnes: the rolling forecasting trap](sources/fpa-trends-bogsnes-rolling-forecast-2019.md)
+* [Kaemingk: forecasting vs planning, why mixing them fails FP&A](sources/fpa-trends-kaemingk-forecast-vs-plan-2025.md)
 * [Freshworks: customer service benchmark report 2026](sources/freshworks-cx-benchmark-2026.md)
 * [Freshworks Form 10-K FY2025](sources/frsh-10k-2025.md)
 * [Financial Times: Visual Vocabulary](sources/ft-visual-vocabulary.md)
@@ -475,6 +512,7 @@ license: MIT
 * [Gainsight: configure Renewal Center](sources/gainsight-renewal-center.md)
 * [Gainsight: Retrospective renewal signal analysis source](sources/gainsight-renewal-signals.md)
 * [GAO testimony on budget uncertainty and spending timing](sources/gao-budget-uncertainty-2017.md)
+* [Gartner: AI can generate forecasts faster than CFOs can act on them](sources/gartner-ai-forecasting-2026.md)
 * [CMOs brace for cuts as marketing budgets stay flat](sources/gartner-cmo-spend-2025-martech.md)
 * [Gartner: less than 50% of sales leaders and sellers have high confidence in forecasting accuracy](sources/gartner-forecast-confidence-2020.md)
 * [Gartner glossary: midsize enterprise](sources/gartner-midsize-enterprise.md)
@@ -496,12 +534,15 @@ license: MIT
 * [GitLab Handbook: deal desk and order management KPI results](sources/gitlab-deal-desk-kpis.md)
 * [GitLab Handbook: Deal Desk](sources/gitlab-deal-desk.md)
 * [Enterprise Area Sales Manager Handbook](sources/gitlab-enterprise-manager-operating-rhythm.md)
+* [GitLab handbook: financial planning and analysis](sources/gitlab-handbook-fpa.md)
 * [GitLab Handbook: go-to-market resources (opportunity types and stages)](sources/gitlab-handbook-gtm-stages.md)
+* [GitLab handbook: tracking past champions who change jobs](sources/gitlab-handbook-usergems-champions.md)
 * [GitLab Handbook: marketing operations (automation change management)](sources/gitlab-marketing-ops-change.md)
 * [GitLab Handbook: sales order processing](sources/gitlab-order-processing.md)
 * [GitLab Handbook: transitioning accounts from pre-sales to post-sales](sources/gitlab-presales-postsales-transition.md)
 * [GitLab Handbook: procurement](sources/gitlab-procurement.md)
 * [GitLab Handbook: Sales Commissions](sources/gitlab-sales-commissions-job-family.md)
+* [GitLab: fiscal 2021 sales compensation plan (archived handbook)](sources/gitlab-sales-comp-plan-fy21.md)
 * [GitLab Handbook: Sales Development](sources/gitlab-sales-development-handbook.md)
 * [GitLab Handbook: sales development response targets](sources/gitlab-sales-development-sla.md)
 * [GitLab Handbook: Sales job families](sources/gitlab-sales-job-families.md)
@@ -529,9 +570,12 @@ license: MIT
 * [The Short Life of Online Sales Leads](sources/hbr-2011-short-life-online-leads.md)
 * [Stop losing sales to customer indecision](sources/hbr-dixon-mckenna-indecision-2022.md)
 * [HBR Sales Management Handbook (excerpt)](sources/hbr-sales-management-handbook-2024.md)
+* [Breisig: performance and results as the basis of pay — an analysis of works agreements (Hans-Böckler-Stiftung, 2009)](sources/hbs-breisig-2009-performance-pay-agreements.md)
 * [2025 SaaS Benchmarks Report](sources/high-alpha-2025.md)
 * [Dear CRM](sources/hightouch-dear-crm-2022.md)
+* [Hills v Niksun Inc (Court of Appeal of England and Wales, 2016)](sources/hills-v-niksun-2016.md)
 * [Honeycomb: Co-sell registration and partner credit source](sources/honeycomb-partner-registration.md)
+* [Netherlands: Supreme Court, 11 July 2008 (Stoof/Mammoet)](sources/hr-2008-stoof-mammoet.md)
 * [HubSpot Form 10-K FY2025](sources/hubs-10k-2025.md)
 * [HubSpot: Create attribution reports](sources/hubspot-attribution-reports.md)
 * [HubSpot: set up and customise deal pipelines and stages](sources/hubspot-deal-pipelines.md)
@@ -564,6 +608,7 @@ license: MIT
 * [2025 Contracting Benchmark Report (landing page)](sources/ironclad-contracting-benchmark-2025.md)
 * [The Angel VC: Five ways to build a $100 million business](sources/janz-five-ways-100m-2014.md)
 * [Christoph Janz: a KPI dashboard for early-stage SaaS](sources/janz-saas-dashboard-2013.md)
+* [Jensen v. IBM (US Court of Appeals, Fourth Circuit, 2006)](sources/jensen-v-ibm-2006.md)
 * [Sentinel Event Alert 58: Inadequate hand-off communication](sources/joint-commission-sea58-handoffs-2017.md)
 * [Dave Kellogg: the first three slides of a SaaS board deck](sources/kellblog-board-deck-2020.md)
 * [Kellblog: How to present a quarterly sales forecast to your SaaS company board](sources/kellblog-board-forecast-2018.md)
@@ -591,6 +636,7 @@ license: MIT
 * [Klarna AI assistant handles two-thirds of customer service chats in its first month](sources/klarna-ai-2024.md)
 * [Klaviyo: Form S-1](sources/klaviyo-s1-2023.md)
 * [Klue: what is win-loss analysis, and how do you build a program?](sources/klue-win-loss-program.md)
+* [KPN Telecom Retail works council v. KPN (The Hague Court of Appeal, 2009)](sources/kpn-works-council-2009-target-threshold.md)
 * [Larkin: the cost of high-powered incentives, employee gaming in enterprise software sales](sources/larkin-gaming-enterprise-software-2014.md)
 * [Larkin: the cost of high-powered incentives (working paper)](sources/larkin-hbs-wp-2013.md)
 * [The Rise of the Forward Deployed Engineer and How To Do the Job Right](sources/latent-space-fde-best-practices.md)
@@ -607,12 +653,14 @@ license: MIT
 * [Pricing your AI product: Lessons from 400+ companies and 50 unicorns | Madhavan Ramanujam](sources/lenny-ramanujam-ai-pricing-2025.md)
 * [He saved OpenAI, invented the "Like" button, and built Google Maps: Bret Taylor (Sierra)](sources/lenny-taylor-sierra-2025.md)
 * [The new AI growth playbook for 2026 | How Lovable hit $200M ARR in one year](sources/lenny-verna-lovable-2025.md)
+* [Libby and Lindsay: a survey of North American budgeting practice (2010)](sources/libby-lindsay-2010-budgeting-survey.md)
 * [The 95-5 Rule](sources/linkedin-b2b-institute-95-5.md)
 * [Little’s Law for stable queues](sources/little-queuing-law.md)
 * [Lowe’s: Incident reviews with accountable follow-through source](sources/lowes-incident-learning.md)
 * [M4 competition: Benchmarking time-series forecasts source](sources/m4-forecast-benchmarks.md)
 * [The Rise of RevOps: From Buzzword to Backbone](sources/marketingops-rise-of-revops-2025.md)
 * [The oldest source for the 13% MQL to SQL benchmark never mentions MQLs](sources/marketscale-13pct-mql-sql-2026.md)
+* [Martignetti v. IBM (US Court of Appeals, Fourth Circuit, 2021)](sources/martignetti-v-ibm-2021.md)
 * [MEDDICC: increase net revenue retention](sources/meddicc-nrr-use-case.md)
 * [MEDDICC: who created MEDDIC, and the MEDDPICC elements](sources/meddicc-origin-and-elements.md)
 * [Meritage Homes: Field coverage and seller incentives source](sources/meritage-field-coverage.md)
@@ -630,8 +678,10 @@ license: MIT
 * [Oracle NetSuite: Viewing recurring revenue bridge charts](sources/netsuite-recurring-revenue-bridge.md)
 * [Nintex: DocuSign Connect for Salesforce](sources/nintex-docusign-connect.md)
 * [NIST AI Risk Management Framework](sources/nist-ai-rmf-1.md)
+* [New York: Labor Law section 191(1)(c) (commission salespersons)](sources/ny-labor-law-191-commission.md)
 * [Okta: 10-K for fiscal 2022](sources/okta-10k-fy2022.md)
 * [Okta: 10-K for fiscal 2026](sources/okta-10k-fy2026.md)
+* [Okta: Q2 fiscal 2023 earnings call](sources/okta-q2-fy2023-call.md)
 * [The State of Onboarding 2026](sources/onramp-2026.md)
 * [1 million businesses putting AI to work](sources/openai-1m-businesses-2025.md)
 * [OpenAI careers: GTM operations job postings](sources/openai-gtm-postings-2026.md)
@@ -646,6 +696,7 @@ license: MIT
 * [Pedowitz Group: what SLAs should exist between sales and marketing](sources/pedowitz-sla-guide.md)
 * [Stop the Meeting Madness](sources/perlow-hadley-eun-meeting-madness-2017.md)
 * [Default Alive or Default Dead?](sources/pg-default-alive-2015.md)
+* [Planet Labs: 10-Q for the quarter ended 31 October 2026](sources/planet-labs-10q-q3-fy2027.md)
 * [Product-led sales AMA with Kyle Poyar](sources/pocus-poyar-pls-2023.md)
 * [Pocus: definitive PQL guide, part 3](sources/pocus-pql-guide-2021.md)
 * [Scaling Go-to-Market: Lessons from Building a Revenue Engine at Ramp](sources/pocus-ramp-megan-yen-2024.md)
@@ -655,6 +706,8 @@ license: MIT
 * [PostHog Handbook: contract rules](sources/posthog-contract-rules.md)
 * [PostHog Handbook: how sales uses the CRM](sources/posthog-crm-handbook.md)
 * [PostHog Handbook: customer support](sources/posthog-customer-support.md)
+* [PostHog handbook: managing our CRM](sources/posthog-handbook-crm.md)
+* [PostHog handbook: new business sales](sources/posthog-handbook-new-sales.md)
 * [PostHog Handbook: customer health tracking](sources/posthog-health-tracking.md)
 * [PostHog Handbook: managing contracts](sources/posthog-managing-contracts.md)
 * [PostHog Handbook: product-led lead qualification and new sales](sources/posthog-sales-handbook.md)
@@ -816,8 +869,13 @@ license: MIT
 * [Vercel's AI sales agents (Jeanne Grosser)](sources/tunguz-vercel-lead-agent-2025.md)
 * [Twilio Inc. Form 10-K (year ended Dec 31, 2025)](sources/twilio-10k-2025.md)
 * [Twilio S-1 (October 2016)](sources/twilio-s1-2016.md)
+* [UK: Employment Rights Act 1996 sections 1 and 4 (written particulars)](sources/uk-era-1996-written-particulars.md)
+* [UK: Employment Rights Act 2025 section 28 (restricted variations)](sources/uk-era-2025-s28-restricted-variations.md)
+* [UK: Information and Consultation of Employees Regulations 2004](sources/uk-ice-regulations-2004.md)
 * [State of B2B Payments 2024](sources/upflow-b2b-payments-2024.md)
 * [Upwork Form 10-K for FY2025](sources/upwork-10k-fy25.md)
+* [UserGems customer story: Greenhouse](sources/usergems-greenhouse-case.md)
+* [UserGems customer story: Outreach](sources/usergems-outreach-case.md)
 * [The first 100 days of building a RevOps engine with Rosalyn Santa Elena](sources/usergems-santa-elena-revops.md)
 * [Validity: the state of CRM data management in 2024](sources/validity-crm-data-2024.md)
 * [Validity Releases State of CRM Data Management in 2025 Report](sources/validity-crm-data-2025.md)
@@ -827,11 +885,14 @@ license: MIT
 * [Average discount from list price (Vertice)](sources/vertice-avg-discount-q3-2026.md)
 * [Tips from YC: Using Asks, Metrics, and a Recap to Power Your Investor Updates](sources/visible-yc-investor-updates.md)
 * [Visionary Marketing: demand gen funnel benchmarks 2026](sources/visionary-funnel-benchmarks-2026.md)
+* [Vomberg, Homburg and Gwinner: customer reacquisition management (Journal of Marketing, 2020)](sources/vomberg-homburg-gwinner-2020-reacquisition.md)
 * [Winning by Design: how to build a powerful sales team](sources/wbd-sales-team-pods.md)
 * [Winning by Design: SPICED and the Bowtie standard](sources/wbd-spiced-and-bowtie.md)
 * [Workday Form 10-K FY2026](sources/wday-10k-fy2026.md)
 * [Weflow: how to measure sales pipeline health](sources/weflow-pipeline-health.md)
+* [Netherlands: Works Councils Act article 27 (consent right)](sources/wor-27-consent-right.md)
 * [Workato: B2B lead response times across 114 companies](sources/workato-lead-response.md)
+* [Workday Adaptive Planning: settings for plan versions](sources/workday-adaptive-plan-versions.md)
 * [Randomized impact evaluation and difference-in-differences](sources/world-bank-impact-evaluation.md)
 * [WorldatWork: sales quotas, friend or foe?](sources/worldatwork-cichelli-quotas-2022.md)
 * [WorldatWork: plug the leak, sales comp strategies to avert recurring revenue churn](sources/worldatwork-plug-the-leak-2026.md)
