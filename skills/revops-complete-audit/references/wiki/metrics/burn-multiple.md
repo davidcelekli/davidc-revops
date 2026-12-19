@@ -6,6 +6,10 @@ status: stable
 tags: [finance, efficiency, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.burn_multiple
+x-revops-synonyms: []
+x-revops-hint: "Net burn / net new ARR over the same quarter or year; not defined when net new ARR is zero or negative, so report it as undefined rather than a number."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: formula, window: period, cohort: none, grain: company, excludes: [undefined_periods], inputs: [net-new-arr], direction: lower_better }
 sources:
   - { id: sacksbm, resource: /sources/sacks-burn-multiple-2020.md }
   - { id: sacksm, resource: /sources/sacks-saas-metrics-2021.md }

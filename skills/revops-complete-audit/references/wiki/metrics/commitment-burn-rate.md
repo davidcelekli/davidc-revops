@@ -5,6 +5,10 @@ description: "How fast a customer is using up a prepaid credit balance or dollar
 status: stable
 tags: [renewals, usage-based, expansion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
+x-revops-id: revops.renewal-expansion.commitment_burn_rate
+x-revops-synonyms: ["burn ratio"]
+x-revops-hint: "Share of the commitment consumed divided by share of the term elapsed, against the current year's grant on multi-year deals granted yearly; leave out overage billed on demand and free credits."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: latest, window: point_in_time, cohort: active_at_date, grain: contract, excludes: [usage_above_commitment, free_or_promotional], direction: band }
 sources:
   - { id: snowflake, resource: /sources/snowflake-10k-fy2026.md }
   - { id: snowcall, resource: /sources/snowflake-q1-fy2026-call.md }

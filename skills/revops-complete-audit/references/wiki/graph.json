@@ -1577,6 +1577,12 @@
         "finance",
         "board",
         "retention"
+      ],
+      "id": "revops.revops-operating-system.arr_bridge",
+      "synonyms": [
+        "ARR waterfall",
+        "leaky bucket",
+        "MRR bridge"
       ]
     },
     {
@@ -1589,6 +1595,10 @@
         "finance",
         "efficiency",
         "board"
+      ],
+      "id": "revops.revops-operating-system.arr_per_employee",
+      "synonyms": [
+        "ARR per FTE"
       ]
     },
     {
@@ -1601,6 +1611,10 @@
         "systems",
         "automation",
         "crm"
+      ],
+      "id": "revops.revops-operating-system.automation_failure_rate",
+      "synonyms": [
+        "workflow error rate"
       ]
     },
     {
@@ -1612,7 +1626,8 @@
       "tags": [
         "deal-desk",
         "pricing"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.average_discount_by_band"
     },
     {
       "path": "/metrics/booking-accuracy.md",
@@ -1624,6 +1639,10 @@
         "closed-won",
         "order-management",
         "deal-desk"
+      ],
+      "id": "revops.contract-to-cash.booking_accuracy",
+      "synonyms": [
+        "opportunity approval accuracy"
       ]
     },
     {
@@ -1635,7 +1654,8 @@
       "tags": [
         "finance",
         "board"
-      ]
+      ],
+      "id": "revops.revops-operating-system.bookings_billings_revenue"
     },
     {
       "path": "/metrics/bookings-pace-to-plan.md",
@@ -1646,7 +1666,8 @@
       "tags": [
         "planning",
         "forecasting"
-      ]
+      ],
+      "id": "revops.revops-operating-system.bookings_pace_to_plan"
     },
     {
       "path": "/metrics/burn-multiple.md",
@@ -1658,7 +1679,8 @@
         "finance",
         "efficiency",
         "board"
-      ]
+      ],
+      "id": "revops.revops-operating-system.burn_multiple"
     },
     {
       "path": "/metrics/cac-payback-period.md",
@@ -1670,6 +1692,11 @@
         "sales",
         "efficiency",
         "board"
+      ],
+      "id": "revops.revops-operating-system.cac_payback_period",
+      "synonyms": [
+        "CAC payback",
+        "payback period"
       ]
     },
     {
@@ -1681,7 +1708,8 @@
       "tags": [
         "planning",
         "sales"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.capacity_coverage"
     },
     {
       "path": "/metrics/close-date-push-rate.md",
@@ -1692,7 +1720,8 @@
       "tags": [
         "pipeline",
         "sales"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.close_date_push_rate"
     },
     {
       "path": "/metrics/commit-slip-rate.md",
@@ -1704,6 +1733,11 @@
         "pipeline",
         "sales",
         "forecasting"
+      ],
+      "id": "revops.sales-deal-execution.commit_slip_rate",
+      "synonyms": [
+        "slip rate",
+        "commit slippage"
       ]
     },
     {
@@ -1716,6 +1750,10 @@
         "renewals",
         "usage-based",
         "expansion"
+      ],
+      "id": "revops.renewal-expansion.commitment_burn_rate",
+      "synonyms": [
+        "burn ratio"
       ]
     },
     {
@@ -1727,6 +1765,10 @@
       "tags": [
         "enablement",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.competitive_win_rate",
+      "synonyms": [
+        "win rate by competitor"
       ]
     },
     {
@@ -1739,6 +1781,10 @@
         "procurement",
         "legal",
         "deal-desk"
+      ],
+      "id": "revops.sales-deal-execution.contract_cycle_time",
+      "synonyms": [
+        "time to signature"
       ]
     },
     {
@@ -1751,7 +1797,8 @@
         "operations",
         "pipeline",
         "forecasting"
-      ]
+      ],
+      "id": "revops.revops-operating-system.crm_update_cutoff_compliance"
     },
     {
       "path": "/metrics/customer-acquisition-cost.md",
@@ -1764,6 +1811,11 @@
         "marketing",
         "efficiency",
         "board"
+      ],
+      "id": "revops.revops-operating-system.customer_acquisition_cost",
+      "synonyms": [
+        "CAC",
+        "blended CAC"
       ]
     },
     {
@@ -1776,6 +1828,12 @@
         "finance",
         "retention",
         "efficiency"
+      ],
+      "id": "revops.revops-operating-system.customer_lifetime_value",
+      "synonyms": [
+        "LTV",
+        "CLV",
+        "CLTV"
       ]
     },
     {
@@ -1787,6 +1845,10 @@
       "tags": [
         "customer-support",
         "customer-success"
+      ],
+      "id": "revops.delivery-customer-success.customer_satisfaction_score",
+      "synonyms": [
+        "CSAT"
       ]
     },
     {
@@ -1799,6 +1861,11 @@
         "billing",
         "collections",
         "finance"
+      ],
+      "id": "revops.contract-to-cash.days_sales_outstanding",
+      "synonyms": [
+        "DSO",
+        "debtor days"
       ]
     },
     {
@@ -1810,7 +1877,8 @@
       "tags": [
         "deal-desk",
         "service-level"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.deal_desk_turnaround_time"
     },
     {
       "path": "/metrics/deal-profile-by-segment.md",
@@ -1821,7 +1889,8 @@
       "tags": [
         "territories",
         "segmentation"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.deal_profile_by_segment"
     },
     {
       "path": "/metrics/duplicate-record-rate.md",
@@ -1832,6 +1901,10 @@
       "tags": [
         "data-model",
         "operations"
+      ],
+      "id": "revops.revops-operating-system.duplicate_record_rate",
+      "synonyms": [
+        "duplicate rate"
       ]
     },
     {
@@ -1843,6 +1916,10 @@
       "tags": [
         "enablement",
         "sales"
+      ],
+      "id": "revops.revops-operating-system.enablement_content_usage",
+      "synonyms": [
+        "content adoption"
       ]
     },
     {
@@ -1853,6 +1930,11 @@
       "status": "stable",
       "tags": [
         "customer-support"
+      ],
+      "id": "revops.delivery-customer-success.first_response_time",
+      "synonyms": [
+        "FRT",
+        "first reply time"
       ]
     },
     {
@@ -1864,6 +1946,10 @@
       "tags": [
         "forecasting",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.forecast_accuracy",
+      "synonyms": [
+        "forecast error"
       ]
     },
     {
@@ -1875,7 +1961,8 @@
       "tags": [
         "forecasting",
         "sales"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.forecast_category_conversion"
     },
     {
       "path": "/metrics/gross-margin.md",
@@ -1887,6 +1974,11 @@
         "finance",
         "board",
         "ai"
+      ],
+      "id": "revops.revops-operating-system.gross_margin",
+      "synonyms": [
+        "GM",
+        "subscription gross margin"
       ]
     },
     {
@@ -1899,6 +1991,12 @@
         "renewals",
         "retention",
         "customer-success"
+      ],
+      "id": "revops.renewal-expansion.gross_revenue_retention",
+      "synonyms": [
+        "GRR",
+        "gross dollar retention",
+        "GDR"
       ]
     },
     {
@@ -1911,6 +2009,10 @@
         "customer-success",
         "health-score",
         "retention"
+      ],
+      "id": "revops.delivery-customer-success.health_score_churn_lift",
+      "synonyms": [
+        "churn lift"
       ]
     },
     {
@@ -1922,6 +2024,10 @@
       "tags": [
         "territories",
         "segmentation"
+      ],
+      "id": "revops.sales-deal-execution.idle_owned_account_rate",
+      "synonyms": [
+        "dormant account rate"
       ]
     },
     {
@@ -1932,7 +2038,8 @@
       "status": "stable",
       "tags": [
         "lead-lifecycle"
-      ]
+      ],
+      "id": "revops.marketing-demand.lead_disposition_coverage"
     },
     {
       "path": "/metrics/lead-distribution-balance.md",
@@ -1943,7 +2050,8 @@
       "tags": [
         "lead-lifecycle",
         "routing"
-      ]
+      ],
+      "id": "revops.marketing-demand.lead_distribution_balance"
     },
     {
       "path": "/metrics/lead-reassignment-rate.md",
@@ -1953,6 +2061,10 @@
       "status": "stable",
       "tags": [
         "lead-lifecycle"
+      ],
+      "id": "revops.marketing-demand.lead_reassignment_rate",
+      "synonyms": [
+        "lead re-routing rate"
       ]
     },
     {
@@ -1963,7 +2075,8 @@
       "status": "stable",
       "tags": [
         "lead-lifecycle"
-      ]
+      ],
+      "id": "revops.marketing-demand.lead_stage_conversion_rate"
     },
     {
       "path": "/metrics/logo-churn-rate.md",
@@ -1975,6 +2088,11 @@
         "renewals",
         "retention",
         "customer-success"
+      ],
+      "id": "revops.renewal-expansion.logo_churn_rate",
+      "synonyms": [
+        "customer churn rate",
+        "logo churn"
       ]
     },
     {
@@ -1986,7 +2104,8 @@
       "tags": [
         "pipeline",
         "sales"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.loss_reason_quality"
     },
     {
       "path": "/metrics/lost-deal-return-rate.md",
@@ -1998,7 +2117,8 @@
         "pipeline",
         "sales",
         "win-loss"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.lost_deal_return_rate"
     },
     {
       "path": "/metrics/ltv-to-cac-ratio.md",
@@ -2009,6 +2129,11 @@
       "tags": [
         "efficiency",
         "finance"
+      ],
+      "id": "revops.revops-operating-system.ltv_to_cac_ratio",
+      "synonyms": [
+        "LTV:CAC",
+        "LTV/CAC"
       ]
     },
     {
@@ -2021,6 +2146,12 @@
         "sales",
         "efficiency",
         "board"
+      ],
+      "id": "revops.revops-operating-system.magic_number",
+      "synonyms": [
+        "SaaS magic number",
+        "net magic number",
+        "gross magic number"
       ]
     },
     {
@@ -2033,7 +2164,8 @@
         "marketing",
         "planning",
         "efficiency"
-      ]
+      ],
+      "id": "revops.marketing-demand.marketing_spend_ratio"
     },
     {
       "path": "/metrics/metric-definition-coverage.md",
@@ -2044,7 +2176,8 @@
       "tags": [
         "reporting",
         "operations"
-      ]
+      ],
+      "id": "revops.revops-operating-system.metric_definition_coverage"
     },
     {
       "path": "/metrics/mql-acceptance-rate.md",
@@ -2054,6 +2187,11 @@
       "status": "stable",
       "tags": [
         "lead-lifecycle"
+      ],
+      "id": "revops.marketing-demand.mql_acceptance_rate",
+      "synonyms": [
+        "SAL rate",
+        "lead acceptance rate"
       ]
     },
     {
@@ -2066,6 +2204,11 @@
         "finance",
         "board",
         "growth"
+      ],
+      "id": "revops.revops-operating-system.net_new_arr",
+      "synonyms": [
+        "net ARR",
+        "NNARR"
       ]
     },
     {
@@ -2079,6 +2222,13 @@
         "expansion",
         "retention",
         "customer-success"
+      ],
+      "id": "revops.renewal-expansion.net_revenue_retention",
+      "synonyms": [
+        "NRR",
+        "net dollar retention",
+        "NDR",
+        "dollar-based net expansion rate"
       ]
     },
     {
@@ -2090,7 +2240,8 @@
       "tags": [
         "deal-desk",
         "contracts"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.non_standard_deal_share"
     },
     {
       "path": "/metrics/onboarding-duration.md",
@@ -2100,6 +2251,10 @@
       "status": "stable",
       "tags": [
         "onboarding"
+      ],
+      "id": "revops.delivery-customer-success.onboarding_duration",
+      "synonyms": [
+        "time to onboard"
       ]
     },
     {
@@ -2111,6 +2266,10 @@
       "tags": [
         "pipeline",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.opportunity_stage_conversion",
+      "synonyms": [
+        "stage-to-stage conversion"
       ]
     },
     {
@@ -2122,6 +2281,10 @@
       "tags": [
         "pipeline",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.opportunity_win_rate",
+      "synonyms": [
+        "win rate"
       ]
     },
     {
@@ -2133,6 +2296,11 @@
       "tags": [
         "pipeline",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.pipeline_coverage",
+      "synonyms": [
+        "coverage ratio",
+        "to-go coverage"
       ]
     },
     {
@@ -2144,7 +2312,8 @@
       "tags": [
         "sdr",
         "capacity"
-      ]
+      ],
+      "id": "revops.marketing-demand.pipeline_per_sdr"
     },
     {
       "path": "/metrics/pqa-to-opportunity-rate.md",
@@ -2156,6 +2325,10 @@
         "lead-lifecycle",
         "plg",
         "hybrid-motion"
+      ],
+      "id": "revops.sales-deal-execution.pqa_to_opportunity_rate",
+      "synonyms": [
+        "PQA conversion rate"
       ]
     },
     {
@@ -2168,6 +2341,11 @@
         "customer-success",
         "adoption",
         "health-score"
+      ],
+      "id": "revops.delivery-customer-success.product_adoption_depth",
+      "synonyms": [
+        "licence utilisation",
+        "seat utilisation"
       ]
     },
     {
@@ -2180,6 +2358,10 @@
         "planning",
         "compensation",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.quota_attainment",
+      "synonyms": [
+        "attainment"
       ]
     },
     {
@@ -2192,6 +2374,10 @@
         "planning",
         "compensation",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.quota_to_ote_ratio",
+      "synonyms": [
+        "quota-to-OTE multiple"
       ]
     },
     {
@@ -2204,6 +2390,10 @@
         "cpq",
         "quoting",
         "data-quality"
+      ],
+      "id": "revops.sales-deal-execution.quote_data_integrity",
+      "synonyms": [
+        "quote exception report"
       ]
     },
     {
@@ -2215,6 +2405,10 @@
       "tags": [
         "cpq",
         "quoting"
+      ],
+      "id": "revops.sales-deal-execution.quote_turnaround_time",
+      "synonyms": [
+        "quote cycle time"
       ]
     },
     {
@@ -2225,7 +2419,8 @@
       "status": "stable",
       "tags": [
         "lead-lifecycle"
-      ]
+      ],
+      "id": "revops.marketing-demand.recycled_lead_reactivation_rate"
     },
     {
       "path": "/metrics/remaining-performance-obligations.md",
@@ -2237,6 +2432,12 @@
         "finance",
         "board",
         "public-company"
+      ],
+      "id": "revops.contract-to-cash.remaining_performance_obligations",
+      "synonyms": [
+        "RPO",
+        "cRPO",
+        "contracted backlog"
       ]
     },
     {
@@ -2248,7 +2449,8 @@
       "tags": [
         "pipeline",
         "renewals"
-      ]
+      ],
+      "id": "revops.renewal-expansion.renewal_opportunity_lead_time"
     },
     {
       "path": "/metrics/rep-ramp-time.md",
@@ -2260,6 +2462,11 @@
         "planning",
         "sales",
         "sdr"
+      ],
+      "id": "revops.sales-deal-execution.rep_ramp_time",
+      "synonyms": [
+        "ramp time",
+        "time to productivity"
       ]
     },
     {
@@ -2272,7 +2479,8 @@
         "finance",
         "board",
         "public-company"
-      ]
+      ],
+      "id": "revops.revops-operating-system.rule_of_40"
     },
     {
       "path": "/metrics/runway.md",
@@ -2284,6 +2492,10 @@
         "finance",
         "board",
         "early-stage"
+      ],
+      "id": "revops.revops-operating-system.runway",
+      "synonyms": [
+        "cash runway"
       ]
     },
     {
@@ -2296,6 +2508,10 @@
         "growth",
         "retention",
         "board"
+      ],
+      "id": "revops.revops-operating-system.saas_quick_ratio",
+      "synonyms": [
+        "quick ratio"
       ]
     },
     {
@@ -2307,6 +2523,11 @@
       "tags": [
         "pipeline",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.sales_cycle_length",
+      "synonyms": [
+        "deal cycle length",
+        "time to close"
       ]
     },
     {
@@ -2318,6 +2539,11 @@
       "tags": [
         "pipeline",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.sales_velocity",
+      "synonyms": [
+        "pipeline velocity",
+        "deal velocity"
       ]
     },
     {
@@ -2329,6 +2555,10 @@
       "tags": [
         "sdr",
         "handoff"
+      ],
+      "id": "revops.marketing-demand.sdr_meeting_conversion_rate",
+      "synonyms": [
+        "meeting-to-opportunity conversion"
       ]
     },
     {
@@ -2340,6 +2570,10 @@
       "tags": [
         "procurement",
         "security"
+      ],
+      "id": "revops.sales-deal-execution.security_review_cycle_time",
+      "synonyms": [
+        "infosec review cycle time"
       ]
     },
     {
@@ -2352,6 +2586,11 @@
         "planning",
         "sales",
         "sdr"
+      ],
+      "id": "revops.sales-deal-execution.seller_attrition_rate",
+      "synonyms": [
+        "rep attrition",
+        "sales turnover"
       ]
     },
     {
@@ -2364,7 +2603,8 @@
         "planning",
         "compensation",
         "legal"
-      ]
+      ],
+      "id": "revops.revops-operating-system.signed_plan_acknowledgement_rate"
     },
     {
       "path": "/metrics/sla-compliance-rate.md",
@@ -2375,6 +2615,11 @@
       "tags": [
         "handoffs",
         "operations"
+      ],
+      "id": "revops.revops-operating-system.sla_compliance_rate",
+      "synonyms": [
+        "service level compliance",
+        "SLA attainment"
       ]
     },
     {
@@ -2388,6 +2633,11 @@
         "sdr",
         "lead-lifecycle",
         "reporting"
+      ],
+      "id": "revops.marketing-demand.sourced_pipeline_share",
+      "synonyms": [
+        "pipeline source mix",
+        "sourced pipeline"
       ]
     },
     {
@@ -2399,7 +2649,8 @@
       "tags": [
         "pipeline",
         "sales"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.stage_field_completeness"
     },
     {
       "path": "/metrics/stakeholders-per-opportunity.md",
@@ -2410,6 +2661,10 @@
       "tags": [
         "pipeline",
         "sales"
+      ],
+      "id": "revops.sales-deal-execution.stakeholders_per_opportunity",
+      "synonyms": [
+        "buying group size"
       ]
     },
     {
@@ -2421,7 +2676,8 @@
       "tags": [
         "territories",
         "segmentation"
-      ]
+      ],
+      "id": "revops.sales-deal-execution.territory_potential_balance"
     },
     {
       "path": "/metrics/tickets-per-account-by-tier.md",
@@ -2432,7 +2688,8 @@
       "tags": [
         "customer-support",
         "customer-success"
-      ]
+      ],
+      "id": "revops.delivery-customer-success.tickets_per_account_by_tier"
     },
     {
       "path": "/metrics/time-to-assignment.md",
@@ -2443,6 +2700,10 @@
       "tags": [
         "lead-lifecycle",
         "routing"
+      ],
+      "id": "revops.marketing-demand.time_to_assignment",
+      "synonyms": [
+        "lead routing time"
       ]
     },
     {
@@ -2453,6 +2714,11 @@
       "status": "stable",
       "tags": [
         "lead-lifecycle"
+      ],
+      "id": "revops.marketing-demand.time_to_first_touch",
+      "synonyms": [
+        "speed to lead",
+        "lead response time"
       ]
     },
     {
@@ -2465,7 +2731,8 @@
         "closed-won",
         "provisioning",
         "onboarding"
-      ]
+      ],
+      "id": "revops.contract-to-cash.time_to_provision"
     },
     {
       "path": "/metrics/time-to-value.md",
@@ -2476,6 +2743,11 @@
       "tags": [
         "onboarding",
         "customer-success"
+      ],
+      "id": "revops.delivery-customer-success.time_to_value",
+      "synonyms": [
+        "TTV",
+        "time to first value"
       ]
     },
     {
@@ -2487,7 +2759,8 @@
       "tags": [
         "lead-lifecycle",
         "routing"
-      ]
+      ],
+      "id": "revops.marketing-demand.unassigned_lead_rate"
     },
     {
       "path": "/metrics/unbilled-usage-rate.md",
@@ -2499,7 +2772,8 @@
         "billing",
         "usage-based",
         "revenue-leakage"
-      ]
+      ],
+      "id": "revops.contract-to-cash.unbilled_usage_rate"
     },
     {
       "path": "/metrics/won-without-provisioning.md",
@@ -2510,6 +2784,10 @@
       "tags": [
         "closed-won",
         "provisioning"
+      ],
+      "id": "revops.contract-to-cash.won_without_provisioning",
+      "synonyms": [
+        "unprovisioned won deals"
       ]
     },
     {
@@ -37119,6 +37397,12 @@
       "to": "/connective/lead-lifecycle.md",
       "rel": "measures",
       "note": ""
+    },
+    {
+      "from": "/metrics/pqa-to-opportunity-rate.md",
+      "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": "owns the PQA threshold and its routing, as for MQLs"
     },
     {
       "from": "/metrics/product-adoption-depth.md",

@@ -6,6 +6,10 @@ status: stable
 tags: [efficiency, finance]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.ltv_to_cac_ratio
+x-revops-synonyms: ["LTV:CAC", "LTV/CAC"]
+x-revops-hint: "LTV / CAC for the same customer group, segment and period; LTV over lifetime or a fixed 12- or 24-month horizon, and state whether LTV is gross profit, contribution or net profit."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: formula, window: stated, cohort: none, grain: company, excludes: [unattributed_customers], splits: [segment, channel], inputs: [customer-lifetime-value, customer-acquisition-cost], direction: higher_better }
 sources:
   - { id: skok, resource: /sources/skok-saas-metrics-2.md }
   - { id: a16z16, resource: /sources/a16z-16-metrics-2015.md }

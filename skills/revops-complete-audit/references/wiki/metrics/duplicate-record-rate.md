@@ -5,6 +5,10 @@ description: "Share of account, contact and lead records that duplicate another 
 status: stable
 tags: [data-model, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.revops-operating-system.duplicate_record_rate
+x-revops-synonyms: ["duplicate rate"]
+x-revops-hint: "Per object, on the written matching key: records in a match group minus one survivor per group, divided by all active records; parent and child accounts and personal email domains are not duplicates."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: point_in_time, cohort: active_at_date, grain: record, excludes: [inactive_records, personal_email_domains, hierarchy_children], splits: [object, record_source], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

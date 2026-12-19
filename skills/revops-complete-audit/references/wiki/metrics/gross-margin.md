@@ -6,6 +6,10 @@ status: stable
 tags: [finance, board, ai]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.gross_margin
+x-revops-synonyms: ["GM", "subscription gross margin"]
+x-revops-hint: "(Revenue - COGS) / revenue over a quarter or trailing 12 months; COGS excludes sales, marketing, R&D and G&A, and state whether subscription, services or total margin is shown."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: stated, cohort: none, grain: company, splits: [revenue_type], direction: higher_better }
 sources:
   - { id: bvp100, resource: /sources/bvp-scaling-to-100m.md }
   - { id: sacksm, resource: /sources/sacks-saas-metrics-2021.md }

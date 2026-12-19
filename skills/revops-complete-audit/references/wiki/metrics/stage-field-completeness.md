@@ -5,6 +5,10 @@ description: "Share of opportunities in each stage with that stage's required fi
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.stage_field_completeness
+x-revops-synonyms: []
+x-revops-hint: "Per stage: open opportunities with every required field holding a valid value / open opportunities in that stage; placeholder values count as missing, and report per field too."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: point_in_time, cohort: active_at_date, grain: opportunity, splits: [stage, field], direction: higher_better }
 sources:
   - { id: hsdeal, resource: /sources/hubspot-deal-pipelines.md }
   - { id: sfpath, resource: /sources/salesforce-path.md }

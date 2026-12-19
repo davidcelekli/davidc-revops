@@ -5,6 +5,10 @@ description: "Share of open opportunities whose close date has moved out of its 
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.close_date_push_rate
+x-revops-synonyms: []
+x-revops-hint: "Of open opportunities now, the share whose current close date falls in a later period than their first committed close date; report past-due open deals (close date before today) as a separate share."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: point_in_time, cohort: active_at_date, grain: opportunity, splits: [owner, stage], direction: lower_better }
 sources:
   - { id: gongpush, resource: /sources/gong-close-date-pushes.md }
   - { id: sfval, resource: /sources/salesforce-opportunity-validation-rules.md }

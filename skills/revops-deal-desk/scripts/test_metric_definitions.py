@@ -18,6 +18,21 @@ sys.path.insert(0, HERE)
 import deal_check as m  # noqa: E402
 from test_deal_process import DEALS, EVENTS, SAMPLE, line, read_csv, run, write_csv  # noqa: E402
 
+# The wiki's machine-readable definition of each metric (generated from its Metric page). The
+# behaviour tests below also check the wiki still says what this skill does, so changing either
+# side alone fails a test.
+_WIKI_METRICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                             "revops-complete-audit", "references", "wiki", "metrics.json")
+
+
+def wiki_spec(case, slug):
+    if not os.path.exists(_WIKI_METRICS):
+        case.skipTest("the wiki is not installed next to this skill")
+    with open(_WIKI_METRICS, encoding="utf-8") as fh:
+        import json as _json
+        return next(m["spec"] for m in _json.load(fh)["metrics"] if m["slug"] == slug)
+
+
 
 def report(out):
     with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
@@ -46,6 +61,7 @@ class SlaCompliance(unittest.TestCase):
             return s["approval_turnaround"], report(out), read_csv(os.path.join(out, "approval_turnaround.csv"))
 
     def test_open_request_past_its_service_level_is_a_miss(self):
+        self.assertEqual(wiki_spec(self, "sla-compliance-rate")["cohort"], "due_in_period")
         t, text, rows = self.run_at("2026-12-02")
         cfo = t["by_level"]["CFO"]
         self.assertEqual(cfo["n"], 2)                         # turnaround is still decided requests only
@@ -67,6 +83,7 @@ class SlaCompliance(unittest.TestCase):
         self.assertEqual(t["over_sla"], [])
 
     def test_open_request_not_yet_due_is_pending(self):
+        self.assertIn("items_not_yet_due", wiki_spec(self, "sla-compliance-rate")["excludes"])
         t, text, rows = self.run_at("2026-11-30")              # Monday: 15 of 16 business hours used
         cfo = t["by_level"]["CFO"]
         self.assertEqual(cfo["within_rate"]["n"], 2)
@@ -147,6 +164,7 @@ class WeightedDiscountCuts(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_by_rep_is_weighted_by_list_value(self):
+        self.assertEqual(wiki_spec(self, "average-discount-by-band")["aggregation"], "weighted_mean")
         r1 = next(r for r in self.a["by_rep"] if r["rep"] == "R1")
         self.assertEqual(r1["weighted_discount"], 23.5)
         self.assertEqual(r1["median_discount"], 15.0)
@@ -213,6 +231,9 @@ class Turnaround(unittest.TestCase):
             return s["approval_turnaround"], report(out), read_csv(os.path.join(out, "approval_turnaround.csv"))
 
     def test_clock_stops_while_waiting_on_the_rep(self):
+        spec = wiki_spec(self, "deal-desk-turnaround-time")
+        self.assertEqual(spec["clock"], "business_hours")
+        self.assertIn("waiting_on_requester", spec["excludes"])
         rows = [
             # Mon 9:00 to Tue 13:00 is 12 business hours; 8 of them (Mon 11:00 to Tue 11:00) waiting on the rep
             {"request_id": "P1", "level": "Manager", "request_type": "Discount", "requested_at": "2026-06-01T09:00",
@@ -243,6 +264,7 @@ class Turnaround(unittest.TestCase):
         self.assertEqual(out[0]["status"], "open, waiting on the rep")
 
     def test_by_request_type_and_definition(self):
+        self.assertIn("request_type", wiki_spec(self, "deal-desk-turnaround-time")["splits"])
         rows = [{"request_id": f"R{i}", "level": "Manager", "request_type": typ, "requested_at": "2026-06-01T09:00",
                  "decided_at": f"2026-06-01T{9 + h:02d}:00"} for i, (typ, h) in
                 enumerate([("Discount", 1), ("Discount", 3), ("Redlines", 6)])]

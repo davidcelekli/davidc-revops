@@ -5,6 +5,10 @@ description: "How much of what a customer bought, or could use, they actually us
 status: stable
 tags: [customer-success, adoption, health-score]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.delivery-customer-success.product_adoption_depth
+x-revops-synonyms: ["licence utilisation", "seat utilisation"]
+x-revops-hint: "Units in active use over a rolling 30 or 90 days / units bought or available (seats, products, use cases, integrations), with a fixed activity minimum; leave out accounts still onboarding and test or sandbox keys."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: stated, cohort: active_at_date, grain: account, excludes: [in_onboarding, test_accounts], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

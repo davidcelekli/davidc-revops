@@ -5,6 +5,10 @@ description: "A seller's annual quota divided by their on-target earnings: how m
 status: stable
 tags: [planning, compensation, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.quota_to_ote_ratio
+x-revops-synonyms: ["quota-to-OTE multiple"]
+x-revops-hint: "Annual quota / annual OTE (base plus incentive at 100% of quota) per role, with quota in the same revenue measure as commission, usually recurring value, not total contract value."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: ratio_of_sums, window: year, cohort: none, grain: plan_version, splits: [role], direction: band }
 sources:
   - { id: bridgeae, resource: /sources/bridge-group-ae-2026.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

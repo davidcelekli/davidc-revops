@@ -6,6 +6,10 @@ status: stable
 tags: [finance, retention, efficiency]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.customer_lifetime_value
+x-revops-synonyms: ["LTV", "CLV", "CLTV"]
+x-revops-hint: "Built from gross profit or contribution, never revenue; with short history measure actual 12- or 24-month LTV per cohort rather than predicting lifespan, and say which version is used."
+x-revops-spec: { kind: composite, unit: currency, aggregation: formula, window: cohort_life, cohort: none, grain: account, splits: [cohort_period, segment], inputs: [gross-margin, net-revenue-retention, logo-churn-rate, customer-acquisition-cost], direction: higher_better }
 sources:
   - { id: cohen, resource: /sources/asmartbear-ltv-2013.md }
   - { id: a16z16, resource: /sources/a16z-16-metrics-2015.md }

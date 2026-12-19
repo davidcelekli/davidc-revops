@@ -5,6 +5,10 @@ description: "Win rate on closed opportunities where a named competitor was pres
 status: stable
 tags: [enablement, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.competitive_win_rate
+x-revops-synonyms: ["win rate by competitor"]
+x-revops-hint: "Per competitor: won / closed deals with that competitor recorded, over a rolling two to four quarters; keep no-decision deals in the broad rate, say narrow or broad, and show the deal count."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: stated, cohort: closed_in_period, grain: opportunity, excludes: [never_real_deals], splits: [competitor, segment], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

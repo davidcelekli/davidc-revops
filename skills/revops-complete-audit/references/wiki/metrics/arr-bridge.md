@@ -6,6 +6,10 @@ status: stable
 tags: [finance, board, retention]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.arr_bridge
+x-revops-synonyms: ["ARR waterfall", "leaky bucket", "MRR bridge"]
+x-revops-hint: "Classify each customer's change once: new (no ARR at start), expansion, contraction, churn (ARR to zero); the lines must add from starting to ending ARR, with one-off fees and not-yet-live bookings left out."
+x-revops-spec: { kind: amount, unit: currency, aggregation: sum, window: period, cohort: none, grain: account, excludes: [one_off_revenue, bookings_amounts], splits: [product, region], direction: context }
 sources:
   - { id: kboard, resource: /sources/kellblog-board-deck-2020.md }
   - { id: sacksm, resource: /sources/sacks-saas-metrics-2021.md }

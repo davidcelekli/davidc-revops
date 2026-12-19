@@ -5,6 +5,10 @@ description: "Share of CRM automation runs in a period that end in an error, plu
 status: stable
 tags: [systems, automation, crm]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.revops-operating-system.automation_failure_rate
+x-revops-synonyms: ["workflow error rate"]
+x-revops-hint: "Failed runs / all runs in the period, counted per automation; runs stopped on purpose by a condition or validation rule are not failures. Also count active automations with errors in 7 days and idle ones with no runs in 90."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: none, grain: automation, excludes: [intentional_stops], direction: lower_better }
 sources:
   - { id: hsorg, resource: /sources/hubspot-organize-workflows.md }
   - { id: sffault, resource: /sources/salesforce-trailhead-fault-paths.md }

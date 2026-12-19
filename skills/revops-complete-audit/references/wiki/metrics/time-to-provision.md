@@ -5,6 +5,10 @@ description: "Days from closed won (or the contract start date, if later) to the
 status: stable
 tags: [closed-won, provisioning, onboarding]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.contract-to-cash.time_to_provision
+x-revops-synonyms: []
+x-revops-hint: "Business days from the later of closed-won and contract start to provisioning complete, for deals provisioned in the period; median and 90th percentile, still-unprovisioned deals left out."
+x-revops-spec: { kind: duration, unit: business_days, aggregation: percentile, stats: [median, p90], clock: business_days, window: period, cohort: completed_in_period, grain: opportunity, excludes: [self_serve, open_items], splits: [product, process_mode], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

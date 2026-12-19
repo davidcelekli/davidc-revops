@@ -5,6 +5,10 @@ description: "Share of surveyed customers who rate a resolved support ticket as 
 status: stable
 tags: [customer-support, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.delivery-customer-success.customer_satisfaction_score
+x-revops-synonyms: ["CSAT"]
+x-revops-hint: "Satisfied responses (top two of five points) / all responses in the period; report the response rate beside it."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: closed_in_period, grain: survey_response, excludes: [spam_or_no_reply_tickets], splits: [tier, request_type], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

@@ -5,6 +5,10 @@ description: "Each seller's closed, credited result as a share of quota, and the
 status: stable
 tags: [planning, compensation, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.quota_attainment
+x-revops-synonyms: ["attainment"]
+x-revops-hint: "Per seller credited result / quota; report the share at or above 100%, the median and the 25th-75th spread, not the mean, for ramped sellers in seat all period; ramping reps go separately."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: percentile, stats: [share_meeting_target, median, p25, p75], window: period, cohort: start_of_window, grain: seller, excludes: [ramping_sellers], direction: higher_better }
 sources:
   - { id: bridgeae, resource: /sources/bridge-group-ae-2026.md }
   - { id: cichelli, resource: /sources/worldatwork-cichelli-quotas-2022.md }

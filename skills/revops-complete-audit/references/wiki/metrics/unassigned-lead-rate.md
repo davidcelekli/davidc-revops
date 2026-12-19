@@ -5,6 +5,10 @@ description: "Share of routable leads sitting with a default owner, a catch-all 
 status: stable
 tags: [lead-lifecycle, routing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.unassigned_lead_rate
+x-revops-synonyms: []
+x-revops-hint: "Of routable leads only, count as unassigned any owned by a default owner, a queue, an inactive user or nobody; report how long they have sat there."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: point_in_time, cohort: active_at_date, grain: lead, direction: lower_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: sfassign, resource: /sources/salesforce-assignment-rules.md }

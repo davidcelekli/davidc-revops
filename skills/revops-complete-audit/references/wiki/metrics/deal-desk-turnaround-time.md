@@ -5,6 +5,10 @@ description: "Time from a complete deal desk request to its decision, with first
 status: stable
 tags: [deal-desk, service-level]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.deal_desk_turnaround_time
+x-revops-synonyms: []
+x-revops-hint: "Business hours from a complete request to approve, reject or counter; stop the clock while waiting on the rep, report median and 90th percentile, and the quarter's last two weeks separately."
+x-revops-spec: { kind: duration, unit: business_hours, aggregation: percentile, stats: [median, p90], clock: business_hours, window: period, cohort: completed_in_period, grain: request, excludes: [waiting_on_requester], splits: [request_type, segment], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

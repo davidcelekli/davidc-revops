@@ -6,6 +6,10 @@ status: stable
 tags: [billing, collections, finance]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.contract-to-cash.days_sales_outstanding
+x-revops-synonyms: ["DSO", "debtor days"]
+x-revops-hint: "State the method: simple is month-end receivables / billed sales in the month x days; countback walks back months of billed sales; leave out amounts not yet invoiced and card payments settled at purchase."
+x-revops-spec: { kind: duration, unit: days, aggregation: formula, clock: calendar, window: month, cohort: none, grain: company, excludes: [unbilled_amounts, paid_at_purchase], inputs: [], direction: lower_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: upflow, resource: /sources/upflow-b2b-payments-2024.md }

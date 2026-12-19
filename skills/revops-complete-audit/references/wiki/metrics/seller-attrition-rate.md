@@ -5,6 +5,10 @@ description: "The share of sellers in a role who leave in a year, voluntarily or
 status: stable
 tags: [planning, sales, sdr]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.seller_attrition_rate
+x-revops-synonyms: ["rep attrition", "sales turnover"]
+x-revops-hint: "Leavers from the role in the last 12 months / average headcount in the role over those months, not start headcount; report voluntary, involuntary and promotions out of the role separately."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: trailing_12m, cohort: none, grain: seller, excludes: [promotions], splits: [role, exit_type], direction: lower_better }
 sources:
   - { id: bridgesdr, resource: /sources/bridge-group-sdr-2025.md }
   - { id: kcap, resource: /sources/kellblog-capacity-model-2020.md }

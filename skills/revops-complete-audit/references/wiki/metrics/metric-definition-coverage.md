@@ -5,6 +5,10 @@ description: "Share of the metrics shown on leadership dashboards and decks that
 status: stable
 tags: [reporting, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.revops-operating-system.metric_definition_coverage
+x-revops-synonyms: []
+x-revops-hint: "Distinct metrics in the latest cycle's leadership and board decks with a full dictionary entry (formula, inclusions, exclusions, source, owner) / distinct metrics shown; one metric under two names counts twice."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: quarter, cohort: none, grain: metric, excludes: [], direction: higher_better }
 sources:
   - { id: gitlabkpi, resource: /sources/gitlab-company-kpis.md }
   - { id: ebsta, resource: /sources/ebsta-pavilion-2025.md }

@@ -5,6 +5,10 @@ description: "Share of leads in one lifecycle stage that reach the next, measure
 status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.lead_stage_conversion_rate
+x-revops-synonyms: []
+x-revops-hint: "Cohort by the date leads entered the earlier stage, counting those reaching the later stage within a stated window (e.g. 90 days); never divide this month's stage changes by this month's entries."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: stated, cohort: entered_in_period, grain: lead, splits: [stage, source, segment, motion], direction: higher_better }
 sources:
   - { id: vis, resource: /sources/visionary-funnel-benchmarks-2026.md }
   - { id: fw2018, resource: /sources/forrester-demand-waterfall-2018.md }

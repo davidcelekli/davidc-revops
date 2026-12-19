@@ -5,6 +5,10 @@ description: "Share of closed-won deals past their provisioning service level th
 status: stable
 tags: [closed-won, provisioning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.contract-to-cash.won_without_provisioning
+x-revops-synonyms: ["unprovisioned won deals"]
+x-revops-hint: "Over deals won in the last 90 days, count only those whose provisioning service level (from the later of won date and start date) has passed; leave out future starts, self-serve and reversed deals."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: stated, cohort: closed_in_period, grain: opportunity, excludes: [items_inside_window, self_serve, reversed_deals], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

@@ -5,6 +5,10 @@ description: "Share of MQLs that sales accepts (SAL) rather than rejects, in a c
 status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.mql_acceptance_rate
+x-revops-synonyms: ["SAL rate", "lead acceptance rate"]
+x-revops-hint: "Cohort by the month the lead became an MQL: reached SAL / accepted or rejected; leave out MQLs still inside the acceptance window rather than counting them as rejected."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: entered_in_period, grain: lead, excludes: [items_inside_window], splits: [source, segment, lead_tier, reason], direction: higher_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: pedguide, resource: /sources/pedowitz-sla-guide.md }

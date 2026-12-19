@@ -6,6 +6,10 @@ status: stable
 tags: [sdr, handoff]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.marketing-demand.sdr_meeting_conversion_rate
+x-revops-synonyms: ["meeting-to-opportunity conversion"]
+x-revops-hint: "Cohort by the date the meeting was held; no-shows leave the denominator and are reported separately, and meetings still inside the AE acceptance window are left out."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: started_in_period, grain: meeting, excludes: [no_shows, items_inside_window], splits: [owner, reason], direction: higher_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: bridge, resource: /sources/bridge-group-sdr-2025.md }

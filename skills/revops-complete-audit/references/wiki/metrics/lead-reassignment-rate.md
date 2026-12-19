@@ -5,6 +5,10 @@ description: "Share of routed leads whose owner changes after the first assignme
 status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.lead_reassignment_rate
+x-revops-synonyms: ["lead re-routing rate"]
+x-revops-hint: "Leads routed in the period whose owner changed after first assignment / leads routed in the period; planned handoffs such as BDR to account executive are not reassignments. Needs owner field history."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: entered_in_period, grain: lead, excludes: [planned_handoffs], splits: [routing_rule, reason], direction: lower_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: leandata, resource: /sources/leandata-inactive-owner-reassignment.md }

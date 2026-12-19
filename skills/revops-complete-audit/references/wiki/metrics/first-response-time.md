@@ -5,6 +5,10 @@ description: "Time from a customer raising a support ticket to the first human r
 status: stable
 tags: [customer-support]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.delivery-customer-success.first_response_time
+x-revops-synonyms: ["FRT", "first reply time"]
+x-revops-hint: "Ticket creation to first human reply; automatic acknowledgements do not count. Use business or calendar hours to match how each tier's target is written; report the median per tier plus the share answered within target."
+x-revops-spec: { kind: duration, unit: business_hours, aggregation: percentile, stats: [median, share_over_target], clock: business_hours, window: period, cohort: created_in_period, grain: ticket, excludes: [spam_or_no_reply_tickets, duplicates, test_accounts], splits: [tier, contact_channel], direction: lower_better }
 sources:
   - { id: phsupport, resource: /sources/posthog-customer-support.md }
   - { id: freshworks, resource: /sources/freshworks-cx-benchmark-2026.md }

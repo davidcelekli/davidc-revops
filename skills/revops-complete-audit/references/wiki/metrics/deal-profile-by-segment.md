@@ -5,6 +5,10 @@ description: "Average deal size, sales cycle and win rate in each segment: the c
 status: stable
 tags: [territories, segmentation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.deal_profile_by_segment
+x-revops-synonyms: []
+x-revops-hint: "Per segment from closed opportunities in the period: median won contract value, median days opportunity to close, and won / (won + lost), each with its deal count; compare segments rather than reading one blended figure."
+x-revops-spec: { kind: composite, unit: mixed, aggregation: formula, stats: [median, count], window: period, cohort: closed_in_period, grain: segment, splits: [segment], inputs: [opportunity-win-rate, sales-cycle-length], direction: context }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }

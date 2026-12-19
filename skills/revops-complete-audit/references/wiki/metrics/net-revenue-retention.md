@@ -5,6 +5,10 @@ description: "Recurring revenue from an existing customer group at the end of a 
 status: stable
 tags: [renewals, expansion, retention, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
+x-revops-id: revops.renewal-expansion.net_revenue_retention
+x-revops-synonyms: ["NRR", "net dollar retention", "NDR", "dollar-based net expansion rate"]
+x-revops-hint: "Cohort method over the trailing 12 months: only customers paying at the start; leave out customers who joined in the window and one-off amounts. Report next to GRR."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: trailing_12m, cohort: start_of_window, grain: account, excludes: [new_customers_in_period, one_off_revenue, bookings_amounts], splits: [segment, pricing_model], direction: higher_better }
 sources:
   - { id: saascap, resource: /sources/saas-capital-retention-2025.md }
   - { id: benchmarkit, resource: /sources/benchmarkit-2025.md }

@@ -6,6 +6,10 @@ status: stable
 tags: [finance, board, public-company]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.contract-to-cash.remaining_performance_obligations
+x-revops-synonyms: ["RPO", "cRPO", "contracted backlog"]
+x-revops-hint: "Deferred revenue plus unbilled non-cancellable contract value at a date; cRPO is the part due as revenue in the next 12 months."
+x-revops-spec: { kind: amount, unit: currency, aggregation: sum, window: point_in_time, cohort: active_at_date, grain: contract, excludes: [cancellable_amounts, billed_in_arrears], direction: context }
 sources:
   - { id: snowflake, resource: /sources/snowflake-10k-fy2026.md }
   - { id: crm, resource: /sources/salesforce-10k-fy2026.md }

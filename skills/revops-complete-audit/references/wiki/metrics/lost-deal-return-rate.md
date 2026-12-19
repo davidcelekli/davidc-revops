@@ -5,6 +5,10 @@ description: "Share of lost opportunities whose account has a new opportunity wi
 status: draft
 tags: [pipeline, sales, win-loss]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.lost_deal_return_rate
+x-revops-synonyms: []
+x-revops-hint: "Match a new opportunity to the lost one by account, not contact, within a fixed window after the loss (e.g. 24 months); losses younger than the window are still open to return, not non-returns."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: stated, cohort: closed_in_period, grain: opportunity, excludes: [duplicates, administrative_closures, items_inside_window], splits: [reason, stage], direction: context }
 sources:
   - { id: gitstages, resource: /sources/gitlab-handbook-gtm-stages.md }
   - { id: duoblog, resource: /sources/duolingo-resurrected-users-2017.md }

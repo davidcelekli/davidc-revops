@@ -5,6 +5,10 @@ description: "How far each territory's opportunity and workload differ from the 
 status: stable
 tags: [territories, segmentation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.territory_potential_balance
+x-revops-synonyms: []
+x-revops-hint: "Within one team, a territory is out of balance when its potential or its workload is more than 15% above or below the team average; report the share of territories out of balance."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: point_in_time, cohort: active_at_date, grain: territory, splits: [team], direction: lower_better }
 sources:
   - { id: zs, resource: /sources/sellingpower-zs-territory-balance.md }
   - { id: zsinha, resource: /sources/zoltners-sinha-territory-design-2005.md }

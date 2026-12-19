@@ -5,6 +5,10 @@ description: "Days from the start of onboarding (the later of contract start and
 status: stable
 tags: [onboarding]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.delivery-customer-success.onboarding_duration
+x-revops-synonyms: ["time to onboard"]
+x-revops-hint: "Start at the later of contract start and provisioning complete, stop when exit criteria are met; median and 90th percentile days for onboardings completed in the period, by product and tier; report overdue open ones too."
+x-revops-spec: { kind: duration, unit: days, aggregation: percentile, stats: [median, p90], clock: calendar, window: period, cohort: completed_in_period, grain: account, excludes: [expansions, open_items], splits: [product, tier], direction: lower_better }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }

@@ -6,6 +6,10 @@ status: stable
 tags: [finance, board, public-company]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.rule_of_40
+x-revops-synonyms: []
+x-revops-hint: "Revenue or ARR growth % plus a profit margin % over the same 12 months; name which profit measure (EBITDA or free cash flow) is used."
+x-revops-spec: { kind: composite, unit: percent, aggregation: formula, window: trailing_12m, cohort: none, grain: company, excludes: [one_off_revenue], inputs: [], direction: higher_better }
 sources:
   - { id: feld, resource: /sources/feld-rule-of-40-2015.md }
   - { id: bvpx, resource: /sources/bvp-rule-of-x-2024.md }

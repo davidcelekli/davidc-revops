@@ -5,6 +5,10 @@ description: "Share of recurring revenue from existing customers kept over a per
 status: stable
 tags: [renewals, retention, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
+x-revops-id: revops.renewal-expansion.gross_revenue_retention
+x-revops-synonyms: ["GRR", "gross dollar retention", "GDR"]
+x-revops-hint: "Cohort of customers paying 12 months ago: cap each at their starting recurring revenue so expansion is never added back; leave out customers who joined in the window and one-off amounts."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: trailing_12m, cohort: start_of_window, grain: account, excludes: [new_customers_in_period, one_off_revenue, bookings_amounts, usage_above_commitment], splits: [deal_size_band, segment, pricing_model], direction: higher_better }
 sources:
   - { id: saascap, resource: /sources/saas-capital-retention-2025.md }
   - { id: benchmarkit, resource: /sources/benchmarkit-2025.md }

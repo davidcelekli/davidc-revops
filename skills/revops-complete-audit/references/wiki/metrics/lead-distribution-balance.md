@@ -5,6 +5,10 @@ description: "How evenly routed leads are spread across the reps in a team, adju
 status: stable
 tags: [lead-lifecycle, routing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.marketing-demand.lead_distribution_balance
+x-revops-synonyms: []
+x-revops-hint: "Per rep: leads received / leads expected from the rep's weight and available days; report the lowest and highest ratio within one team and lead tier, never across tiers."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: ratio_of_counts, stats: [min, max], window: period, cohort: none, grain: seller, splits: [team, lead_tier], direction: band }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: hsrotate, resource: /sources/hubspot-rotate-owners.md }

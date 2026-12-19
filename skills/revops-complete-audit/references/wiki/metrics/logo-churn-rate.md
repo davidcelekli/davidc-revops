@@ -5,6 +5,10 @@ description: "Share of customers at the start of a period who stopped being cust
 status: stable
 tags: [renewals, retention, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
+x-revops-id: revops.renewal-expansion.logo_churn_rate
+x-revops-synonyms: ["customer churn rate", "logo churn"]
+x-revops-hint: "Accounts active at period start that churned / accounts active at period start; count churn at contract end, not notice, and non-payment at write-off; leave out accounts that joined in the period."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: start_of_window, grain: account, excludes: [new_customers_in_period, account_merges], splits: [churn_type], direction: lower_better }
 sources:
   - { id: twilio, resource: /sources/twilio-s1-2016.md }
   - { id: bvp, resource: /sources/bvp-scaling-to-100m.md }

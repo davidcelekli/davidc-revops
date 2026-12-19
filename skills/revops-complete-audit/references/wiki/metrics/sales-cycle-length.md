@@ -5,6 +5,10 @@ description: "Days from opportunity acceptance to close, for won deals and separ
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.sales_cycle_length
+x-revops-synonyms: ["deal cycle length", "time to close"]
+x-revops-hint: "Median days from opportunity acceptance (e.g. SQO date), not creation, to close; compute won and lost deals separately and split new business from expansion."
+x-revops-spec: { kind: duration, unit: days, aggregation: median, clock: calendar, window: period, cohort: closed_in_period, grain: opportunity, splits: [outcome, segment, deal_size, deal_type], direction: lower_better }
 sources:
   - { id: gitlab, resource: /sources/gitlab-handbook-gtm-stages.md }
   - { id: sloft, resource: /sources/salesloft-pipeline-coverage.md }

@@ -5,6 +5,10 @@ description: "Days from sending the contract or order form to full signature, sp
 status: stable
 tags: [procurement, legal, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.contract_cycle_time
+x-revops-synonyms: ["time to signature"]
+x-revops-hint: "Calendar days from the first contract or order form sent to full signature; report median and 80th percentile, split by deal size, segment and paper, leaving out click-through, self-serve and automatic renewals."
+x-revops-spec: { kind: duration, unit: days, aggregation: percentile, stats: [median, p80], clock: calendar, window: period, cohort: closed_in_period, grain: contract, excludes: [self_serve, automatic_renewals], splits: [deal_size, segment, paper], direction: lower_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }

@@ -5,6 +5,10 @@ description: "Planned productive sales capacity (ramped rep equivalents times st
 status: stable
 tags: [planning, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.capacity_coverage
+x-revops-synonyms: []
+x-revops-hint: "Count each seller at their ramp fraction after expected attrition (ramped rep equivalents), times median steady-state productivity, divided by the period's bookings target; not headcount times quota."
+x-revops-spec: { kind: multiple, unit: multiple, aggregation: formula, window: period, cohort: none, grain: segment, splits: [role, segment], inputs: [rep-ramp-time, seller-attrition-rate], direction: higher_better }
 sources:
   - { id: kcap, resource: /sources/kellblog-capacity-model-2020.md }
   - { id: rre, resource: /sources/kellblog-ramped-rep-equivalents-2018.md }

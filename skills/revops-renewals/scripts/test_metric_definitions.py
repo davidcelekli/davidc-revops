@@ -18,6 +18,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import renewals as rn  # noqa: E402
 
+# The wiki's machine-readable definition of each metric (generated from its Metric page). The
+# behaviour tests below also check the wiki still says what this skill does, so changing either
+# side alone fails a test.
+_WIKI_METRICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                             "revops-complete-audit", "references", "wiki", "metrics.json")
+
+
+def wiki_spec(case, slug):
+    if not os.path.exists(_WIKI_METRICS):
+        case.skipTest("the wiki is not installed next to this skill")
+    with open(_WIKI_METRICS, encoding="utf-8") as fh:
+        import json as _json
+        return next(m["spec"] for m in _json.load(fh)["metrics"] if m["slug"] == slug)
+
+
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 SAMPLE = os.path.join(ROOT, "sample-data", "renewals")
 MH = ["account", "month", "starting", "new", "expansion", "contraction", "churn"]
@@ -68,6 +83,10 @@ class TrailingTwelveMonths(Tmp):
         return rn.retention(rn.load_movements(write_csv(os.path.join(self.d, "m.csv"), MH, rows))[0], rn.config())
 
     def test_cohort_of_accounts_paying_twelve_months_earlier(self):
+        for slug in ("net-revenue-retention", "gross-revenue-retention"):
+            spec = wiki_spec(self, slug)
+            self.assertEqual((spec["window"], spec["cohort"]), ("trailing_12m", "start_of_window"), slug)
+            self.assertIn("new_customers_in_period", spec["excludes"], slug)
         out = self.ret(YEAR)
         t = [r for r in out["rows"] if r["grain"] == "trailing_12m"]
         self.assertEqual([r["period"] for r in t], ["2025-Q4"])     # only one quarter end has 12 months behind it
@@ -232,6 +251,8 @@ class LeadTime(Tmp):
             ["O3", "Fir", "C3", "Renewal", "Open", "2026-08-01", "2027-04-01", "Ent"]]     # 243 days
 
     def test_median_and_share_under_the_threshold(self):
+        spec = wiki_spec(self, "renewal-opportunity-lead-time")
+        self.assertEqual(spec["stats"], ["median", "share_under_target"])
         s = self.go(self.OPPS)
         lt = s["renewal_lead_time"]
         self.assertEqual((lt["threshold_days"], lt["n"], lt["median_days"]), (120, 3, 120))

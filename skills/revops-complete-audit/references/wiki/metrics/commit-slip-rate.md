@@ -5,6 +5,10 @@ description: "Share of the value or deals in the commit forecast category at a f
 status: stable
 tags: [pipeline, sales, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.commit_slip_rate
+x-revops-synonyms: ["slip rate", "commit slippage"]
+x-revops-hint: "Take commit deals (or value) from a stored snapshot on a fixed day, e.g. week 3, and count those not closed won by period end; do not rebuild commit later. Split slipped deals into pushed and lost."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: period, cohort: snapshot_in_period, grain: opportunity, splits: [outcome, owner, segment], direction: lower_better }
 sources:
   - { id: sslip, resource: /sources/salesloft-deal-slippage.md }
   - { id: sfcat, resource: /sources/salesloft-forecast-categories.md }

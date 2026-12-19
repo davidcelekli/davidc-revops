@@ -5,6 +5,10 @@ description: "Share of accounts with an owner but no open opportunity and no act
 status: stable
 tags: [territories, segmentation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.idle_owned_account_rate
+x-revops-synonyms: ["dormant account rate"]
+x-revops-hint: "Owned accounts with no open opportunity and no activity in the last N days / owned accounts, with N set beyond the sales cycle; count accounts owned by deactivated users separately."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_counts, window: point_in_time, cohort: active_at_date, grain: account, excludes: [inactive_owner_records], splits: [owner, team], direction: lower_better }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }

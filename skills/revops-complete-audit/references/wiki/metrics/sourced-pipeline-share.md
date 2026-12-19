@@ -6,6 +6,10 @@ status: stable
 tags: [marketing, sdr, lead-lifecycle, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.marketing-demand.sourced_pipeline_share
+x-revops-synonyms: ["pipeline source mix", "sourced pipeline"]
+x-revops-hint: "Credit each opportunity to the source recorded when it was created; leave out renewals and report value and count."
+x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window: period, cohort: created_in_period, grain: opportunity, excludes: [renewals, duplicates], splits: [source, segment], direction: context }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: iconiq, resource: /sources/iconiq-gtm-2026.md }

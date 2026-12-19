@@ -6,6 +6,10 @@ status: stable
 tags: [finance, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"
+x-revops-id: revops.revops-operating-system.bookings_billings_revenue
+x-revops-synonyms: []
+x-revops-hint: "Three different numbers over the same period: bookings = contract value signed (say total or annual), billings = revenue + change in deferred revenue, revenue = recognised as delivered; LOIs and verbal deals are not bookings."
+x-revops-spec: { kind: amount, unit: currency, aggregation: sum, window: period, cohort: none, grain: company, excludes: [unsigned_commitments], direction: context }
 sources:
   - { id: a16z16, resource: /sources/a16z-16-metrics-2015.md }
   - { id: kbb, resource: /sources/kellblog-bookings-billings-2018.md }

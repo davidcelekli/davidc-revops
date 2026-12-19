@@ -5,6 +5,10 @@ description: "Revenue a sales team closes per day, from the number of qualified 
 status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-id: revops.sales-deal-execution.sales_velocity
+x-revops-synonyms: ["pipeline velocity", "deal velocity"]
+x-revops-hint: "Qualified open deals x win rate x average deal / cycle days, computed separately for new business and expansion, with the same win-rate and cycle definitions as their pages."
+x-revops-spec: { kind: composite, unit: currency_per_day, aggregation: formula, window: period, cohort: none, grain: opportunity, excludes: [unqualified_opportunities], splits: [deal_type, segment], inputs: [opportunity-win-rate, sales-cycle-length], direction: higher_better }
 sources:
   - { id: ebstagtm, resource: /sources/ebsta-pavilion-gtm-benchmarks-2025.md }
   - { id: sacks, resource: /sources/sacks-pipeline-metrics-2024.md }
