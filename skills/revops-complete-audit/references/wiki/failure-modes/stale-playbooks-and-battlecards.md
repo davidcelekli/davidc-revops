@@ -6,7 +6,7 @@ status: stable
 tags: [enablement, sales]
 x-revops-severity: medium
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -23,6 +23,7 @@ sources:
   - { id: sfsupport, resource: /sources/salesforce-agentforce-support-lessons-2025.md }
   - { id: sfsos, resource: /sources/salesforce-state-of-sales-2026.md }
   - { id: agroup, resource: /sources/alexander-group-revops-2024.md }
+  - { id: fca, resource: /sources/fca-rbs-natwest-mortgage-final-notice-2014.md }
 x-revops-relations:
   - { rel: occurs_in, to: /connective/enablement-playbooks.md }
   - { rel: signalled_by, to: /metrics/enablement-content-usage.md }
@@ -38,7 +39,13 @@ Some rules are never written at all: rules of engagement, lanes and SOPs live in
 disputes are settled case by case.[^operator][^unsourced] Other content is written once, as a project,
 and nobody owns it afterwards. Prices, systems and competitors change and the
 pages don't. Reps stop trusting the library and ask a colleague, and new hires learn the old
-process.[^unsourced] In one competitive-intelligence vendor's survey, ad hoc was the most common way
+process.[^unsourced] At RBS and NatWest, a June 2011 internal review noted that the mortgage sales
+process had no clear owner, and no action followed; that month compliance found parts of the
+advisers' sales guide needed updating and twice suggested a full review, which never happened.[^fca]
+Ownership was settled only in October 2012, and internal audit later recorded that the lack of an
+accountable executive had led to the process not being updated regularly
+([case](../cases/public-rbs-natwest-unowned-sales-guide.md)).[^fca] That was consumer mortgage
+advice and a process guide, not a battlecard.[^fca] In one competitive-intelligence vendor's survey, ad hoc was the most common way
 battlecards were updated (41%),[^crayon24] and in a later edition about a third of teams spent
 significant time updating them.[^crayon25] When AI agents read the content, staleness shows faster: at
 Salesforce, conflicting sources led agents to invent answers until duplicate and outdated content was
@@ -51,6 +58,8 @@ removed.[^sfagent]
 - Conflicting or duplicate copies of the same content, the problem Salesforce found behind its agents' invented answers.[^sfagent]
 - Questions reps or customers can't get answered from the content, visible in conversations handed to a human.[^sfsupport]
 - Battlecards checked against a CRM competitor field that is itself often wrong.[^clozd]
+- Process changes that reach sellers without training: RBS and NatWest changed their mortgage sales
+  process from 31 January 2012 and did not train advisers on it until late December 2012.[^fca]
 
 ## How to check
 
@@ -61,7 +70,7 @@ three recent system or pricing changes and check whether the related pages chang
 
 ## Fix
 
-- Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[^operator] Give each page a review date and report overdue pages to owners.[^unsourced]
+- Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[^operator] Give each page a review date and report overdue pages to owners.[^unsourced] At RBS and NatWest, compliance recommended a new adviser guide with a clear owner responsible for maintaining and updating it and annual testing of advisers on it; it was introduced in late December 2012.[^fca]
 - Keep one home per rule or definition and link to it, as GitLab requires for KPI definitions;[^glkpi] delete duplicates and outdated copies.[^sfagent]
 - Route system and pricing changes through a change record, as one public company must;[^glmops] adding an "affected content" line to that record is this page's recommendation.[^unsourced]
 - Refresh battlecards from current deal evidence, not memory: the operator's team used won-deal transcripts;[^operator] win-loss programmes gather buyer feedback after won and lost deals;[^fwl][^klue] Vercel runs agents over calls and email to find why deals were lost (self-reported).[^vercel] Using lost-deal evidence in battlecards is inference; see [Enablement](../connective/enablement-playbooks.md).
@@ -100,4 +109,5 @@ hard to forecast and 39% find usage hard to predict, in one vendor survey.[^sfso
 [^sfagent]: Salesforce, "From pilot to playbook: what we learned from our first year using Agentforce", 2025-09-18 (company account).
 [^sfsupport]: Salesforce, "Agentforce customer support lessons learned", 2025-04-22 (company account).
 [^sfsos]: Salesforce, "State of Sales", 7th edition, 2026.
+[^fca]: Financial Conduct Authority, "Final Notice: The Royal Bank of Scotland plc and National Westminster Bank Plc", 2014-08-27.
 [^agroup]: Alexander Group, "Revenue operations: manufacturing and distribution research findings report", 2024 (130+ companies; consultancy).

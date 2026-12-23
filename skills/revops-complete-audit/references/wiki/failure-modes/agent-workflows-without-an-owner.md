@@ -6,7 +6,7 @@ status: stable
 tags: [revops-team, ai, automation]
 x-revops-severity: medium
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: forr26, resource: /sources/forrester-revops-challenges-2026.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -17,6 +17,7 @@ sources:
   - { id: anth, resource: /sources/anthropic-gtm-postings-2026.md }
   - { id: glsys, resource: /sources/gitlab-sales-systems.md }
   - { id: coopgtme, resource: /sources/revopscoop-podcast-gtm-engineer-2026.md }
+  - { id: crt, resource: /sources/bccrt-moffatt-v-air-canada-2024.md }
 x-revops-relations:
   - { rel: occurs_in, to: /connective/revops-team-design.md }
   - { rel: occurs_in, to: /connective/systems.md }
@@ -32,11 +33,20 @@ Reps, marketers or a GTM engineer build agents for research, enrichment, routing
 
 Frontline reps now prototype agents and RevOps is expected to scale them,[^iconiq] so the number of agents grows faster than ownership rules.[^unsourced]
 
+An agent's wrong answer can become the company's liability. In 2024 a Canadian tribunal held Air
+Canada liable for its website chatbot's wrong bereavement-fare answer: the bot said a reduced rate
+could be claimed within 90 days of the ticket being issued, while the policy page it linked to said
+the policy did not apply after travel.[^crt] The tribunal rejected Air Canada's argument that it could not
+be liable for the chatbot, found it had not taken reasonable care that the chatbot was accurate, and
+ordered it to pay $812.02 ([case](../cases/public-air-canada-chatbot-liability.md)).[^crt] The
+decision does not say how Air Canada owned or reviewed the chatbot.[^crt]
+
 ## Signal
 
 - No agent has a named owner for wrong output.[^forr26]
 - Agents were switched on without a shadow period or a human baseline; see [AI SDR deployed without a baseline](ai-sdr-without-baseline.md).[^saastrv]
 - [Automation failure rate](../metrics/automation-failure-rate.md) doesn't include agent errors.[^unsourced]
+- An agent's answers differ from the written policy or price page they should match, as Air Canada's chatbot did from the bereavement page it linked to.[^crt]
 
 ## How to check
 
@@ -80,3 +90,4 @@ Frontline reps now prototype agents and RevOps is expected to scale them,[^iconi
 [^anth]: Anthropic careers, GTM operations and systems postings, read 2026-12-11. Postings expire; presence only.
 [^glsys]: GitLab Handbook, "Sales systems change management", 2026-11-04.
 [^coopgtme]: RevOps Co-op podcast, GTM engineer and RevOps hiring, 2026-08-06. Practitioner; show notes.
+[^crt]: British Columbia Civil Resolution Tribunal, "Moffatt v. Air Canada, 2024 BCCRT 149", 2024-02-14.

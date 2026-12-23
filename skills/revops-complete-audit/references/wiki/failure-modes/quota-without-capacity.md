@@ -6,7 +6,7 @@ status: stable
 tags: [planning, quotas, sales]
 x-revops-severity: high
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: kcap, resource: /sources/kellblog-capacity-model-2020.md }
   - { id: rre, resource: /sources/kellblog-ramped-rep-equivalents-2018.md }
@@ -19,6 +19,8 @@ sources:
   - { id: rimpact, resource: /sources/revops-impact-capacity-planning-2025.md }
   - { id: tun6, resource: /sources/tunguz-six-month-quotas-2018.md }
   - { id: echai, resource: /sources/echai-hybrid-comp.md }
+  - { id: marvell, resource: /sources/sec-marvell-pull-ins-order-2019.md }
+  - { id: wfsof, resource: /sources/doj-wells-fargo-statement-of-facts-2020.md }
 x-revops-relations:
   - { rel: occurs_in, to: /connective/gtm-planning-quotas.md }
   - { rel: occurs_in, to: /areas/sales.md }
@@ -36,12 +38,18 @@ The board target is divided by the number of sellers, plus an uplift, and that b
 
 Quota setting is the problem sales compensation leaders name most often: more than half of companies in one consultancy's survey, 59% in 2015.[^agquota]
 
+Two public cases show the pattern, though neither is a B2B quota plan:
+
+- At [Marvell](../cases/public-marvell-quarter-end-pull-ins.md), senior management replaced bottom-up targets with top-down ones in the fiscal 2016 operating plan in late 2014, over sales staff's protests that they were unrealistic.[^marvell] Facing a gap against guidance, it pulled future sales into each quarter with rebates, discounts and free product: $24 million in Q4 FY2015, rising to $77 million in Q2 FY2016.[^marvell]
+- At [Wells Fargo](../cases/public-wells-fargo-unattainable-sales-goals.md)'s Community Bank (retail product goals, not B2B quotas), plans were raised nearly every year through 2013, although by about 2010 parts of the bank saw them as far above market opportunity and by 2012 regional executives were regularly objecting.[^wfsof]
+
 ## Signal
 
 - Few ramped sellers reach quota, year after year. For context, 48% of AEs were at quota in one 2026 survey, so a low share is common, not proof of this failure.[^bridgeae]
 - The plan assumes every head is fully productive from the start date.[^rre]
 - Nobody can show the bottom-up capacity number next to the target.[^kcap]
 - Mid-year quota relief is common.[^cichelli]
+- Goals are cut during the year and sellers still largely miss the lowered number, as at Wells Fargo from 2012.[^wfsof]
 
 ## How to check
 
@@ -85,3 +93,5 @@ Capacity coverage is near 1 at the start of the year, and the share of ramped se
 [^rimpact]: RevOps Impact, "Sales capacity planning", 2025-07-06 (practitioner).
 [^tun6]: Tunguz, "Six-month quotas", 2018-11-25 (investor).
 [^echai]: eChai, "How do the best companies pay reps in a hybrid or product-led motion", undated.
+[^marvell]: US Securities and Exchange Commission, "In the Matter of Marvell Technology Group, Ltd.", order, Release No. 33-10684, 2019-09-16.
+[^wfsof]: US Department of Justice, "Exhibit A: Statement of Facts" (Wells Fargo deferred prosecution agreement), 2020-02-21.

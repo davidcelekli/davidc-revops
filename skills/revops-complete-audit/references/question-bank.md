@@ -1102,7 +1102,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Proof: Time to assignment
 - Fix: Give every route a named fallback owner and a watched queue with its own SLA, and set the CRM's default owner on purpose.[sfassign: vendor]
 - Fix: Set out-of-hours cover.
-- Fix: Reassign leads when an owner leaves; routing tools can find records owned by deactivated users and reroute them on a schedule.[leandata: vendor] Built-in round robin assigns only to active users, which covers new leads but not leads already owned.[hsrotate: vendor]
+- Fix: Reassign leads when an owner leaves; routing tools can find records owned by deactivated users and reroute them on a schedule.[leandata: vendor] Built-in round robin assigns only to active users, which covers new leads but not leads already owned.[hsrotate: vendor] GitLab's published rule treats a lead owner leaving or changing role as a routing event: each lead is reassigned by its status, and qualifying or qualified leads go to an inactive-user queue (case (references/wiki/cases/public-gitlab-lead-ownership-rules.md)).[gitllc: company]
 - Owner: RevOps.
 - Common snag: the fallback owner is a person who has since changed role.[unsourced]
 - Area owners: CRM administrator, Marketing operations, Sales operations
@@ -1722,7 +1722,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Signal: Lead distribution balance
 - Proof: Time to first touch
 - Fix: Weight the rotation by capacity, and pause reps who are on leave or over a cap.
-- Fix: Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)). (The figure comes from: Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025).) [bridge: survey]
+- Fix: Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)). (The figure comes from: Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025).) [bridge: survey] GitLab's published schedule gives a new SDR no leads in month 0, half the lead share in month 1 and the full share from month 2, on a quarter and then half of full quota (case (references/wiki/cases/public-gitlab-lead-ownership-rules.md)).[mr120463: company]
 - Fix: Balance by lead tier as well as by count.
 - Owner: RevOps, with sales managers.
 - Common snag: nobody updates availability, so the pauses don't happen.[unsourced]
@@ -1949,7 +1949,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Heard in: ENB-Q01, ENB-Q02, ENB-Q03, ENB-Q05, ENB-Q07, ENB-Q08, ENB-Q09, ENB-Q10
 - Signal: Enablement content usage
 - Proof: Competitive win rate, Enablement content usage
-- Fix: Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[operator: operator] Give each page a review date and report overdue pages to owners.[unsourced]
+- Fix: Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[operator: operator] Give each page a review date and report overdue pages to owners.[unsourced] At RBS and NatWest, compliance recommended a new adviser guide with a clear owner responsible for maintaining and updating it and annual testing of advisers on it; it was introduced in late December 2012.[fca: standard]
 - Fix: Keep one home per rule or definition and link to it, as GitLab requires for KPI definitions;[glkpi: company] delete duplicates and outdated copies.[sfagent: company]
 - Fix: Route system and pricing changes through a change record, as one public company must;[glmops: company] adding an "affected content" line to that record is the wiki's own suggestion.[unsourced]
 - Owner: not stated on the page

@@ -6,7 +6,7 @@ status: stable
 tags: [billing, usage-based, revenue-leakage]
 x-revops-severity: high
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
@@ -16,6 +16,7 @@ sources:
   - { id: figma, resource: /sources/figma-10k-fy25.md }
   - { id: zendesk, resource: /sources/zendesk-outcome-pricing-2024.md }
   - { id: metronome, resource: /sources/metronome-state-ubp-2025.md }
+  - { id: mfp, resource: /sources/mfp-jackson-siemens-settlement-2020.md }
 x-revops-relations:
   - { rel: occurs_in, to: /areas/billing-collections.md }
   - { rel: occurs_in, to: /areas/closed-won-handoff.md }
@@ -32,11 +33,14 @@ x-revops-relations:
 
 A customer uses more than its commitment, or uses a pay-as-you-go product, and the product counts it. But the contract rate was never loaded in billing, the meter isn't mapped to an invoice line, or usage reaches invoices by hand through a spreadsheet. The usage is billed late, at list price, or not at all.[^mgi] An analyst firm names spreadsheet usage billing and handoffs between systems bridged by hand as causes of revenue leakage, which it frames at 3–5% or more of revenue.[^mgi] Exposure is growing: 85% of SaaS companies in one vendor survey use some usage pricing.[^metronome]
 
+In [Jackson, Mississippi](../cases/public-jackson-water-unbilled.md), where the city runs the water utility, residents reported getting no bills for months or years after new meters and a new billing system came under one contract, signed at the end of 2012.[^mfp] The city's lawsuit claimed the supplier had never successfully paired such meter and billing systems before; the supplier disputed the city's account.[^mfp]
+
 ## Signal
 
 - Metered usage for an account has no matching invoice line for the period, or overage invoices appear in some months and not others.[^unsourced]
 - Usage invoices are built in a spreadsheet before they reach the billing tool.[^mgi]
 - Customers on expired private offers are still billed the discounted rate, or surprised by public rates.[^awspo]
+- After a new meter or billing system goes live, some active accounts get no invoice while others get unusually high ones, as residents reported in Jackson.[^mfp]
 
 ## How to check
 
@@ -73,3 +77,4 @@ Applies to [usage-based](../segments/usage-based.md), [hybrid pricing](../segmen
 [^figma]: Figma, 10-K for the year ended 2025-12-31, filed 2026-02-18.
 [^zendesk]: Zendesk, outcome-based pricing announcement, 2024-08-28.
 [^metronome]: Metronome, "State of usage-based pricing 2025" (vendor survey).
+[^mfp]: Seyma Bayram, Jackson Free Press (republished by Mississippi Free Press), "The Siemens Settlement, Explained", 2020-03-04 (news report).
