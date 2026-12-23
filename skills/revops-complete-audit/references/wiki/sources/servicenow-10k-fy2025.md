@@ -33,6 +33,8 @@ A public software company's annual report, including its RPO disclosure. (Servic
 - RPO excludes contracts billed in arrears under the right-to-invoice practical expedient
 - Certain AI and data solutions include a consumption component when usage exceeds fixed service credits in the subscription
 - Risk factor lists incorporating more consumption-based pricing components as a pricing-model change customers may not accept
+- Customers for its ACV band counts are entities with a unique Dun & Bradstreet global ultimate number and an active subscription; each government agency counts separately; 603 customers above $5M ACV (502 a year earlier)
+- ACV is fixed at the exchange rate when the contract is signed
 
 ## Limits and bias
 

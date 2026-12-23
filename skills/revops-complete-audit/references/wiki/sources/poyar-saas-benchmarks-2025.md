@@ -25,6 +25,7 @@ Summary of a survey of 800 mostly US B2B SaaS companies.
 - Best-in-class ARR per FTE rose to $350K at $20–50M and $400K above $50M.
 - CAC payback and NRR are the strongest predictors of profitable growth: high NRR + low payback averaged 71% growth and 47% Rule of 40; low NRR + high payback 10% and 5%.
 - AI-native companies grow about three times faster with about 5 points lower gross margin; e.g. $1–5M ARR median 110% vs 40%.
+- Growth by ARR band for B2B SaaS: under $1M 75%, $5–20M 30%, $20–50M 35%, over $50M 15% (labelled growth, not stated as median); AI-native medians 100%, 90%, 60% and 40% in the same bands
 
 ## Limits and bias
 

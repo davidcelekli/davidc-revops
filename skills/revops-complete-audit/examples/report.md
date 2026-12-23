@@ -98,7 +98,7 @@ In general (the wiki's description; not every part need hold here): Opportunitie
 - Metric to watch: Close-date push rate (`references/wiki/metrics/close-date-push-rate.md`), Commit slip rate (`references/wiki/metrics/commit-slip-rate.md`), Days since buyer evidence (`references/wiki/metrics/days-since-buyer-evidence.md`)
 - Metric that proves the fix: Close-date push rate (`references/wiki/metrics/close-date-push-rate.md`)
 - Templates: Weekly pipeline hygiene checklist and report spec (`references/wiki/templates/pipeline-hygiene-checklist.md`), Validation rule and stage-gate catalogue (`references/wiki/templates/validation-rule-catalogue.md`)
-- Cases: Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area)
+- Cases: Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023) (`references/wiki/cases/public-xl-fleet-stale-pipeline.md`)
 - Left alone, leads to: Fixed coverage rule
 
 ### 2. Stages describe seller activity, not buyer progress
@@ -117,7 +117,7 @@ In general (the wiki's description; not every part need hold here): Opportunity 
 - Metric to watch: Opportunity stage conversion (`references/wiki/metrics/opportunity-stage-conversion.md`)
 - Metric that proves the fix: Opportunity stage conversion (`references/wiki/metrics/opportunity-stage-conversion.md`)
 - Templates: Opportunity stage definitions (`references/wiki/templates/opportunity-stage-definitions.md`)
-- Cases: Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area)
+- Cases: Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area), Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023) (`references/wiki/cases/public-xl-fleet-stale-pipeline.md`, for the area)
 - Left alone, leads to: Fixed coverage rule, Stage requirements that aren't enforced (also found)
 
 ### 3. Stage requirements that aren't enforced
@@ -210,7 +210,7 @@ In general (the wiki's description; not every part need hold here): The won oppo
 - Metric to watch: Booking accuracy (`references/wiki/metrics/booking-accuracy.md`)
 - Metric that proves the fix: Booking accuracy (`references/wiki/metrics/booking-accuracy.md`)
 - Templates: Closed-won handoff package (`references/wiki/templates/closed-won-handoff-package.md`)
-- Cases: Operator case: a deal desk with a separate custom-product desk (`references/wiki/cases/operator-deal-desk-and-custom-product-desk.md`, for the area), Allot: Product compatibility and margin at quote approval (`references/wiki/cases/public-allot-configurable-quotes.md`, for the area), Intercom: Staged subscription billing cutover (`references/wiki/cases/public-intercom-billing-cutover.md`, for the area), Snyder Performance Engineering: Wholesale order handoff (`references/wiki/cases/public-snyder-wholesale-fulfillment.md`, for the area), Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area), Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable (`references/wiki/cases/operator-renewal-at-close-and-churn-coding.md`, for the area), Gina Tricot: Sales and inventory reporting definitions (`references/wiki/cases/public-gina-tricot-reporting.md`, for the area), Shopify Inbox: Buyer signals and response guardrails (`references/wiki/cases/public-shopify-inbox-buyer-signals.md`, for the area)
+- Cases: Public case: Computer Associates charged over software contracts signed after quarter end (1998–2000, charged 2004) (`references/wiki/cases/public-computer-associates-unsigned-contracts.md`), Public case: Synchronoss books licence revenue while side letters change the deal (2016) (`references/wiki/cases/public-synchronoss-side-letters.md`)
 
 ### 8. Discounting before value is agreed
 
@@ -227,7 +227,7 @@ In general (the wiki's description; not every part need hold here): Reps offer o
 - Metric to watch: Average discount by band (`references/wiki/metrics/average-discount-by-band.md`)
 - Metric that proves the fix: Opportunity win rate (`references/wiki/metrics/opportunity-win-rate.md`)
 - Templates: Discount approval matrix (`references/wiki/templates/discount-approval-matrix.md`)
-- Cases: CMS task order: Technical eligibility before price tradeoff (`references/wiki/cases/public-cms-technical-eligibility.md`, for the area), Meritage Homes: Field coverage and seller incentives (`references/wiki/cases/public-meritage-field-coverage.md`, for the area)
+- Cases: Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016) (`references/wiki/cases/public-hp-quarter-end-discount-pattern.md`), Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015) (`references/wiki/cases/public-marvell-quarter-end-pull-ins.md`)
 
 ### 9. Renewals worked late, through new-business stages
 

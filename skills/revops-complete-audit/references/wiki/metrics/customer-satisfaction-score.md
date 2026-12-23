@@ -33,7 +33,7 @@ x-revops-relations:
 ## Definition
 
 CSAT is the share of customers who say they were satisfied with a support interaction, asked in a
-short survey after a ticket is resolved. It measures one interaction. Net promoter score (NPS), which
+short survey after a ticket is resolved. It measures one interaction. [Net promoter score (NPS)](net-promoter-score.md), which
 asks how likely the customer is to recommend the company, is a more holistic relationship measure,
 and the Customer Effort Score (CES: how much effort the customer had to spend, rated 1–5) is a third
 option.[^dixon] The operator's teams watched CSAT or NPS.[^operator]

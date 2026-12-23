@@ -35,6 +35,8 @@ Annual SEC filing of a usage-priced observability platform.
 - Trailing 12-month dollar-based NRR was about 120% as of 31 Dec 2025, vs high-110%s a year earlier
 - The increase was attributed to more usage growth from existing customers
 - About 603 customers with ARR of $1.0M or more, up from 462 at end of 2024
+- Customers are accounts with a unique account identifier and an active subscription; free trial and free tier excluded; one organisation is generally one customer unless units have separate billing terms; about 32,700 customers (about 30,000 a year earlier)
+- ARR is the annual run-rate of subscription agreements at a point in time (monthly run-rate × 12)
 
 ## Limits and bias
 

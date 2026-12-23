@@ -312,7 +312,7 @@ Expansion is more revenue from an existing customer: upsell (more seats, a highe
 - **Renewal-led:** the renewal call reviews other products of interest and the proposed seats and tier.[^glcommercial]
 - **Deal-led:** each expansion is a deal of its own, with its own decision criteria and paper.[^meddiccnrr]
 
-Expansion's share of new ARR grows with scale: 15% under $1M ARR, 34% at $5–20M and 60% above $50M in one VC-published, self-reported survey.[^highalpha] Larger commitments often earn deeper discounts. One product-led company's published ladder runs from 20% at $25,000–59,000 a year to 40% at $500,000–999,000, plus 2.5% for each extra year paid upfront.[^phrules] Expansion pricing follows the same rules as new business; see [CPQ and quoting](cpq-quoting.md).
+Expansion's share of new ARR grows with scale: 15% under $1M ARR, 34% at $5–20M and 60% above $50M in one VC-published, self-reported survey; the firm's own blog calls the same figures a share of total revenue, so the base is unconfirmed (see [Expansion rate](../metrics/expansion-rate.md)).[^highalpha] Larger commitments often earn deeper discounts. One product-led company's published ladder runs from 20% at $25,000–59,000 a year to 40% at $500,000–999,000, plus 2.5% for each extra year paid upfront.[^phrules] Expansion pricing follows the same rules as new business; see [CPQ and quoting](cpq-quoting.md).
 
 Scaled companies count customers above a spend line: 906 above $1M at Snowflake (October 2026);[^snow10q] about 4,860 above $100k ARR holding 91% of ARR at Datadog, where 41% of customers used six or more products;[^ddog10q] 1,405 above $100k at Figma, which also added AI credits to all seats in 2025.[^figma]
 
@@ -380,6 +380,8 @@ Read GRR, NRR and logo churn together: NRR can hide churn behind expansion, whil
 - [Loss reason quality](../metrics/loss-reason-quality.md): whether churn reasons can be learned from.
 - [Health score churn lift](../metrics/health-score-churn-lift.md): whether the health score that sets renewal timing predicts churn.
 - [Product adoption depth](../metrics/product-adoption-depth.md): breadth of use, an input to expansion.
+- [Gross renewal rate](../metrics/gross-renewal-rate.md): renewed value against the amount up for renewal, the number the renewal forecast is judged on.
+- [Expansion rate](../metrics/expansion-rate.md): upsell, cross-sell and price from the starting cohort, the part NRR adds to GRR.
 
 ## Failure modes
 
