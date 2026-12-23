@@ -1591,7 +1591,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 `failure-modes/owned-account-leads-misrouted.md` · severity medium · effort S · areas: Lead lifecycle
 
 - Heard in: CSM-Q09, DMO-Q03, HND-Q04, ICP-Q09, LLC-Q06, LLC-Q12, SDR-Q05
-- Signal: Lead reassignment rate
+- Signal: Lead reassignment rate, Owned account touch rate
 - Proof: Lead reassignment rate
 - Fix: Match leads to accounts before routing.
 - Fix: Write the ownership rules down: a new team, a net-new opportunity or an unrelated product goes to the account executive; the same team expanding the current agreement goes to the CSM.

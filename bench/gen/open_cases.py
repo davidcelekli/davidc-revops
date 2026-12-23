@@ -257,6 +257,17 @@ def partner_inputs():
       ["P-4","Hesketh Labs","hesketh.example","AE-2","2026-11-02","2026-11-30","Closed Won","won","Closed",30000,"New Business","Partner Sourced","Alder Partners","Core",10,"Yes",""],
       ["P-5","Iverton Bank","iverton.example","AE-2","2026-09-01","2026-11-28","Closed Won","won","Closed",70000,"New Business","Partner Sourced","Cedar Cloud","Core",0,"No",""])
     return {"registrations.csv":regs,"opportunities.csv":opps,"config.json":{"timezone":"UTC","stage_values":{"Closed Won":"won","Closed Lost":"lost"}}}
+def outbound_inputs():
+    ct=table("contact_id,email,phone,name,account,account_domain,country,recipient_type,consent_basis,consent_date,consent_source,last_purchase_date,last_inquiry_date,list_source,role_relevant,channel,planned_send_date,template_id,owner,sender_domain,tps_ctps",
+      ["C-1","ana@maple.example","","Ana Field","Maple Co","maple.example","CA","corporate","implied_inquiry","","","","2026-03-01","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
+      ["C-2","ben@birchwood.example","","Ben Hale","Birchwood","birchwood.example","CA","corporate","implied_inquiry","","","","2026-09-01","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
+      ["C-3","cara@solo.example","","Cara Moss","Cara Moss Design","solo.example","GB","sole_trader","none","","","","","purchased","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
+      ["C-4","dev@quill.example","","Dev Rao","Quill Ltd","quill.example","GB","corporate","none","","","","","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
+      ["C-5","eli@oakline.example","","Eli Park","Oakline","oakline.example","US","corporate","none","","","","","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""])
+    sup=table("email,opt_out_date,channel,source",["eli@oakline.example","2026-11-20","email","unsubscribe link"])
+    tpl=table("template_id,channel,subject,body,classification,sender_name,postal_address,unsubscribe_link,list_unsubscribe_header",
+      ["T-1","email","Quick question","Hi, would a short call next week help?","marketing","Lantern Soft","1 Harbour Road, Halifax","https://lanternsoft.example/unsub","yes"])
+    return {"contacts.csv":ct,"suppression.csv":sup,"templates.csv":tpl}
 
 
 def flagged(output, key, value, column, pattern):
@@ -297,6 +308,20 @@ def partner_deals_cases():
     ]
 
 
+def outbound_compliance_cases():
+    fresh = row(email="ben@birchwood.example", action="send")
+    corporate = row(email="dev@quill.example", action="send")
+    return outbound_inputs(), [
+        check("lapsed-inquiry-held", "sends.csv", flagged("sends.csv", "email", "ana@maple.example", "findings", "OC-CON-4")),
+        check("fresh-inquiry-decoy", "sends.csv", row(email="ben@birchwood.example", action="hold"),
+              absent=True, requires=fresh),
+        check("uk-sole-trader-held", "sends.csv", row(email="cara@solo.example", action="hold")),
+        check("uk-corporate-decoy", "sends.csv", row(email="dev@quill.example", action="hold"),
+              absent=True, requires=corporate),
+        check("opted-out-suppressed", "sends.csv", row(email="eli@oakline.example", action="suppress")),
+    ]
+
+
 
 
 def scenarios():
@@ -313,6 +338,7 @@ def scenarios():
         ("cairnranked", "complete-audit", "services", "2026-12-11", audit_ranking_cases()),
         ("ridgecommit", "deal-inspection", "subscription", "2026-12-08", deal_inspection_cases()),
         ("alderchannel", "partner-deals", "subscription", "2026-12-08", partner_deals_cases()),
+        ("lanternsend", "outbound-compliance", "subscription", "2026-12-08", outbound_compliance_cases()),
     ]
 
 

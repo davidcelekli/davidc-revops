@@ -29,6 +29,7 @@ files and interview answers and leaves CRM and other operational systems read-on
 | Coverage, deal risk, stale pipeline, forecast categories and accuracy | `revops-pipeline-health-forecast` |
 | Whether each open deal's written evidence supports its stage and forecast category; signer, single-threading, silence, wins without signed paper, the commit bridge | `revops-deal-inspection` |
 | Partner deal registrations and credit: protection terms, first to register, credit and discount backed by a registration, approval times, marketplace and booking reconciliation | `revops-partner-deals` |
+| Before an outbound send: consent by country and recipient type, suppression deadlines, template content, bulk sender authentication, rules of engagement on owned accounts (not legal advice) | `revops-outbound-compliance` |
 | Why deals are won and lost, loss-reason quality, competitors | `revops-win-loss` |
 | Discount, approval and booked-vs-billed checks on deal data | `revops-deal-desk` |
 | Pricing a quote, producing an order form, checking the catalogue and price rules | `revops-cpq` |

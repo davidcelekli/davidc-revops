@@ -2362,6 +2362,18 @@
       ]
     },
     {
+      "path": "/metrics/owned-account-touch-rate.md",
+      "type": "Metric",
+      "title": "Owned account touch rate",
+      "description": "Share of planned outbound touches that the rules of engagement block or re-route because the account is a customer, has an open opportunity, or was recently worked by another owner.",
+      "status": "draft",
+      "tags": [
+        "compliance",
+        "outbound"
+      ],
+      "id": "revops.marketing-demand.owned_account_touch_rate"
+    },
+    {
       "path": "/metrics/partner-credit-coverage.md",
       "type": "Metric",
       "title": "Partner credit coverage",
@@ -2692,6 +2704,30 @@
       ]
     },
     {
+      "path": "/metrics/send-consent-coverage.md",
+      "type": "Metric",
+      "title": "Send consent coverage",
+      "description": "Share of planned touches that need consent and carry a consent basis the recipient's jurisdiction accepts.",
+      "status": "draft",
+      "tags": [
+        "compliance",
+        "outbound"
+      ],
+      "id": "revops.marketing-demand.send_consent_coverage"
+    },
+    {
+      "path": "/metrics/sender-authentication-coverage.md",
+      "type": "Metric",
+      "title": "Sender authentication coverage",
+      "description": "Share of bulk sending domains with SPF, DKIM, a DMARC policy of at least p=none, and alignment.",
+      "status": "draft",
+      "tags": [
+        "compliance",
+        "outbound"
+      ],
+      "id": "revops.marketing-demand.sender_authentication_coverage"
+    },
+    {
       "path": "/metrics/signed-paper-coverage.md",
       "type": "Metric",
       "title": "Signed paper coverage",
@@ -2790,6 +2826,30 @@
       "synonyms": [
         "buying group size"
       ]
+    },
+    {
+      "path": "/metrics/suppression-compliance-rate.md",
+      "type": "Metric",
+      "title": "Suppression compliance rate",
+      "description": "Share of opted-out addresses that received no send after the applicable legal deadline.",
+      "status": "draft",
+      "tags": [
+        "compliance",
+        "outbound"
+      ],
+      "id": "revops.marketing-demand.suppression_compliance_rate"
+    },
+    {
+      "path": "/metrics/template-compliance-rate.md",
+      "type": "Metric",
+      "title": "Template compliance rate",
+      "description": "Share of marketing templates that carry every required element: sender identity, a working unsubscribe, a postal address where required, and one-click unsubscribe for bulk consumer-mailbox sends.",
+      "status": "draft",
+      "tags": [
+        "compliance",
+        "outbound"
+      ],
+      "id": "revops.marketing-demand.template_compliance_rate"
     },
     {
       "path": "/metrics/territory-potential-balance.md",
@@ -3576,6 +3636,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/acma-avoid-sending-spam.md",
+      "type": "Source",
+      "title": "ACMA: avoid sending spam",
+      "description": "Australia's regulator: consent is needed for every address, including bought lists; every commercial message identifies the sender and carries an unsubscribe option honoured within 5 working days.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
       ]
     },
     {
@@ -4638,6 +4710,18 @@
       ]
     },
     {
+      "path": "/sources/crtc-casl-faq.md",
+      "type": "Source",
+      "title": "CRTC: Canada's anti-spam legislation FAQ and the Act",
+      "description": "Canada's regulator and the law itself: the sender must prove consent, implied consent lasts two years after a purchase and six months after an inquiry, bought lists don't create consent, and unsubscribes take effect within 10 business days.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
+      ]
+    },
+    {
       "path": "/sources/csa-ai-caiq.md",
       "type": "Source",
       "title": "AI Consensus Assessments Initiative Questionnaire (AI-CAIQ)",
@@ -4947,6 +5031,18 @@
       ]
     },
     {
+      "path": "/sources/edpb-guidelines-1-2024-legitimate-interest.md",
+      "type": "Source",
+      "title": "EDPB Guidelines 1/2024 on legitimate interest (version 2)",
+      "description": "The European Data Protection Board's guidelines: electronic direct marketing needs prior consent or the existing-customer exception, and legitimate interest can't be the basis where the ePrivacy rules require consent.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
+      ]
+    },
+    {
       "path": "/sources/elastic-10k-fy2026.md",
       "type": "Source",
       "title": "Elastic N.V. Form 10-K (fiscal year ended Apr 30, 2026)",
@@ -5033,6 +5129,18 @@
         "source",
         "compensation",
         "finance"
+      ]
+    },
+    {
+      "path": "/sources/fcc-tcpa-robocalls-texts.md",
+      "type": "Source",
+      "title": "FCC: stop unwanted robocalls and texts; TCPA revocation order (2026)",
+      "description": "The US Federal Communications Commission's consumer guide (commercial texts need written consent) and the 2026 order keeping a 10-business-day limit to honour a revocation of consent.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
       ]
     },
     {
@@ -5429,6 +5537,18 @@
       "tags": [
         "source",
         "operations"
+      ]
+    },
+    {
+      "path": "/sources/ftc-can-spam-compliance-guide.md",
+      "type": "Source",
+      "title": "FTC: CAN-SPAM Act compliance guide for business",
+      "description": "The US Federal Trade Commission's guide to CAN-SPAM: no business-to-business exception, accurate headers, a postal address, a clear opt-out and 10 business days to honour it.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
       ]
     },
     {
@@ -6073,6 +6193,18 @@
       ]
     },
     {
+      "path": "/sources/google-email-sender-guidelines.md",
+      "type": "Source",
+      "title": "Google: email sender guidelines and FAQ",
+      "description": "Google's requirements for sending to Gmail: bulk senders (5,000+ a day) need SPF, DKIM and DMARC (p=none allowed), one-click unsubscribe, a spam rate under 0.10% and never 0.30%; unsubscribes recommended within 48 hours.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
+      ]
+    },
+    {
       "path": "/sources/google-sre-postmortem.md",
       "type": "Source",
       "title": "Blameless incident review",
@@ -6414,6 +6546,18 @@
       "tags": [
         "source",
         "forecasting"
+      ]
+    },
+    {
+      "path": "/sources/ico-b2b-marketing.md",
+      "type": "Source",
+      "title": "ICO: business-to-business marketing under PECR",
+      "description": "The UK regulator's guidance: corporate subscribers can be emailed without PECR consent but must get identity and an opt-out; sole traders and unclear cases are treated as individuals; calls are screened against TPS and CTPS.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
       ]
     },
     {
@@ -7263,6 +7407,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/microsoft-outlook-high-volume-senders.md",
+      "type": "Source",
+      "title": "Microsoft: Outlook requirements for high-volume senders (2025)",
+      "description": "Microsoft's post on Outlook.com requirements for senders of 5,000+ messages a day: SPF, DKIM, DMARC of at least p=none aligned with SPF or DKIM, and a visible unsubscribe link.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
       ]
     },
     {
@@ -9888,6 +10044,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/yahoo-sender-best-practices.md",
+      "type": "Source",
+      "title": "Yahoo: sender best practices",
+      "description": "Yahoo's requirements for bulk senders: a DMARC policy of at least p=none, a one-click List-Unsubscribe header, and unsubscribes honoured within 2 days.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "compliance",
+        "outbound"
       ]
     },
     {
@@ -28954,6 +29122,12 @@
       "note": ""
     },
     {
+      "from": "/failure-modes/owned-account-leads-misrouted.md",
+      "to": "/metrics/owned-account-touch-rate.md",
+      "rel": "signalled_by",
+      "note": "outbound lists that land on accounts someone already works"
+    },
+    {
       "from": "/failure-modes/pipeline-credit-disputed.md",
       "to": "/sources/6sense-buyer-experience-2025.md",
       "rel": "cites",
@@ -37636,6 +37810,30 @@
       "note": "board and all-hands deck metric"
     },
     {
+      "from": "/metrics/owned-account-touch-rate.md",
+      "to": "/sources/gitlab-sales-development-handbook.md",
+      "rel": "cites",
+      "note": "gitsdr"
+    },
+    {
+      "from": "/metrics/owned-account-touch-rate.md",
+      "to": "/areas/sdr-bdr.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/owned-account-touch-rate.md",
+      "to": "/connective/lead-lifecycle.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/owned-account-touch-rate.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
       "from": "/metrics/partner-credit-coverage.md",
       "to": "/sources/gitlab-channel-operations.md",
       "rel": "cites",
@@ -38998,6 +39196,78 @@
       "note": "with HR, which owns the leaver records"
     },
     {
+      "from": "/metrics/send-consent-coverage.md",
+      "to": "/sources/acma-avoid-sending-spam.md",
+      "rel": "cites",
+      "note": "acma"
+    },
+    {
+      "from": "/metrics/send-consent-coverage.md",
+      "to": "/sources/crtc-casl-faq.md",
+      "rel": "cites",
+      "note": "crtc"
+    },
+    {
+      "from": "/metrics/send-consent-coverage.md",
+      "to": "/sources/edpb-guidelines-1-2024-legitimate-interest.md",
+      "rel": "cites",
+      "note": "edpb"
+    },
+    {
+      "from": "/metrics/send-consent-coverage.md",
+      "to": "/sources/ico-b2b-marketing.md",
+      "rel": "cites",
+      "note": "ico"
+    },
+    {
+      "from": "/metrics/send-consent-coverage.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/send-consent-coverage.md",
+      "to": "/areas/sdr-bdr.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/send-consent-coverage.md",
+      "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
+      "from": "/metrics/sender-authentication-coverage.md",
+      "to": "/sources/google-email-sender-guidelines.md",
+      "rel": "cites",
+      "note": "goog"
+    },
+    {
+      "from": "/metrics/sender-authentication-coverage.md",
+      "to": "/sources/microsoft-outlook-high-volume-senders.md",
+      "rel": "cites",
+      "note": "ms"
+    },
+    {
+      "from": "/metrics/sender-authentication-coverage.md",
+      "to": "/sources/yahoo-sender-best-practices.md",
+      "rel": "cites",
+      "note": "yahoo"
+    },
+    {
+      "from": "/metrics/sender-authentication-coverage.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/sender-authentication-coverage.md",
+      "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
       "from": "/metrics/signed-paper-coverage.md",
       "to": "/sources/gitlab-handbook-gtm-stages.md",
       "rel": "cites",
@@ -39374,6 +39644,72 @@
       "to": "/connective/operating-cadences.md",
       "rel": "reviewed_in",
       "note": "weekly deal reviews"
+    },
+    {
+      "from": "/metrics/suppression-compliance-rate.md",
+      "to": "/sources/acma-avoid-sending-spam.md",
+      "rel": "cites",
+      "note": "acma"
+    },
+    {
+      "from": "/metrics/suppression-compliance-rate.md",
+      "to": "/sources/crtc-casl-faq.md",
+      "rel": "cites",
+      "note": "crtc"
+    },
+    {
+      "from": "/metrics/suppression-compliance-rate.md",
+      "to": "/sources/ftc-can-spam-compliance-guide.md",
+      "rel": "cites",
+      "note": "ftc"
+    },
+    {
+      "from": "/metrics/suppression-compliance-rate.md",
+      "to": "/sources/google-email-sender-guidelines.md",
+      "rel": "cites",
+      "note": "goog"
+    },
+    {
+      "from": "/metrics/suppression-compliance-rate.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/suppression-compliance-rate.md",
+      "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
+      "from": "/metrics/template-compliance-rate.md",
+      "to": "/sources/ftc-can-spam-compliance-guide.md",
+      "rel": "cites",
+      "note": "ftc"
+    },
+    {
+      "from": "/metrics/template-compliance-rate.md",
+      "to": "/sources/google-email-sender-guidelines.md",
+      "rel": "cites",
+      "note": "goog"
+    },
+    {
+      "from": "/metrics/template-compliance-rate.md",
+      "to": "/sources/yahoo-sender-best-practices.md",
+      "rel": "cites",
+      "note": "yahoo"
+    },
+    {
+      "from": "/metrics/template-compliance-rate.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/template-compliance-rate.md",
+      "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": ""
     },
     {
       "from": "/metrics/territory-potential-balance.md",

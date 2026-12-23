@@ -30,6 +30,7 @@ cite the primary source when available, and separate public findings from client
 | "What share of MQLs does sales accept?", "does every accepted lead get an outcome by day 10?" | this skill |
 | "Do AEs accept SDR meetings, and how fast?", "pipeline per SDR?", "does the AI SDR convert like people?" | this skill, with `--meetings` |
 | "Is our routing rule order right?" | this skill, with `--routing-rules` (or the draft it writes) |
+| Before an outbound sequence: consent, opt-outs, templates, and SDR touches on owned accounts | `revops-outbound-compliance` |
 | Who is in the ICP, fit tiers, which accounts to target | `revops-icp-scoring` (it stops at a suggested route; this skill checks where leads actually went) |
 | Opportunity stages after the AE accepts, pipeline coverage, forecast | `revops-pipeline-health-forecast` |
 | Territory design and AE capacity | `revops-territories` |

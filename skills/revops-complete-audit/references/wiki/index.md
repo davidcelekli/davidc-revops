@@ -177,6 +177,7 @@ license: MIT
 * [Onboarding duration](metrics/onboarding-duration.md) - Days from the start of onboarding (the later of contract start and provisioning complete) to the onboarding exit, reported by product type and tier. Also called: time to onboard.
 * [Opportunity stage conversion](metrics/opportunity-stage-conversion.md) - Share of opportunities entering a stage that reach the next stage, and eventually close won, tracked by cohort. Also called: stage-to-stage conversion.
 * [Opportunity win rate](metrics/opportunity-win-rate.md) - Closed-won opportunities as a share of closed opportunities, with the definition stated: count or value, and how no-decision is treated. Also called: win rate.
+* [Owned account touch rate](metrics/owned-account-touch-rate.md) *(draft)* - Share of planned outbound touches that the rules of engagement block or re-route because the account is a customer, has an open opportunity, or was recently worked by another owner.
 * [Partner credit coverage](metrics/partner-credit-coverage.md) *(draft)* - Share of won partner-credited deals whose credit and any partner discount rest on an approved registration that was active on the booking date.
 * [Pipeline coverage](metrics/pipeline-coverage.md) - Open pipeline for a period divided by the target still to be closed in it. Also called: coverage ratio, to-go coverage.
 * [Pipeline per SDR](metrics/pipeline-per-sdr.md) - Value of qualified pipeline created per ramped SDR per year: the output measure for a business development team.
@@ -199,6 +200,8 @@ license: MIT
 * [SDR meeting conversion rate](metrics/sdr-meeting-conversion-rate.md) - Share of meetings held by SDRs that the account executive accepts as a qualified opportunity. Also called: meeting-to-opportunity conversion.
 * [Security review cycle time](metrics/security-review-cycle-time.md) - Days from the buyer's security or vendor-risk request to the buyer's approval, and how early in the deal the request arrived. Also called: infosec review cycle time.
 * [Seller attrition rate](metrics/seller-attrition-rate.md) - The share of sellers in a role who leave in a year, voluntarily or not. Also called: rep attrition, sales turnover.
+* [Send consent coverage](metrics/send-consent-coverage.md) *(draft)* - Share of planned touches that need consent and carry a consent basis the recipient's jurisdiction accepts.
+* [Sender authentication coverage](metrics/sender-authentication-coverage.md) *(draft)* - Share of bulk sending domains with SPF, DKIM, a DMARC policy of at least p=none, and alignment.
 * [Signed paper coverage](metrics/signed-paper-coverage.md) *(draft)* - Share of deals marked closed won whose evidence holds a signed order form or contract.
 * [Signed plan acknowledgement rate](metrics/signed-plan-acknowledgement-rate.md) *(draft)* - Share of sellers on a commission plan who have signed (and, where required, receipted) the current version before it takes effect.
 * [SLA compliance rate](metrics/sla-compliance-rate.md) - Share of handoffs between teams that the receiving team acted on within its written service level, by handoff, team and period. Also called: service level compliance, SLA attainment.
@@ -206,6 +209,8 @@ license: MIT
 * [Stage exit criteria met](metrics/stage-exit-criteria-met.md) *(draft)* - Share of open opportunities whose written evidence meets the exit criteria of the stage the CRM shows them in.
 * [Stage field completeness](metrics/stage-field-completeness.md) - Share of opportunities in each stage with that stage's required fields filled in.
 * [Stakeholders per opportunity](metrics/stakeholders-per-opportunity.md) - How many buyer-side contacts are engaged on an open opportunity, and whether a decision-maker is among them by an early stage. Also called: buying group size.
+* [Suppression compliance rate](metrics/suppression-compliance-rate.md) *(draft)* - Share of opted-out addresses that received no send after the applicable legal deadline.
+* [Template compliance rate](metrics/template-compliance-rate.md) *(draft)* - Share of marketing templates that carry every required element: sender identity, a working unsubscribe, a postal address where required, and one-click unsubscribe for bulk consumer-mailbox sends.
 * [Territory potential balance](metrics/territory-potential-balance.md) - How far each territory's opportunity and workload differ from the team average.
 * [Tickets per account by tier](metrics/tickets-per-account-by-tier.md) - Support tickets per account in each customer tier, read next to each tier's share of clients and revenue.
 * [Time to assignment](metrics/time-to-assignment.md) - Time from a lead becoming routable to it having a named owner who has been alerted. Also called: lead routing time.
@@ -349,6 +354,7 @@ license: MIT
 * [Andreessen Horowitz podcast: predictable revenue and usage-based pricing](sources/a16z-usage-predictable-revenue.md)
 * [Vertical SaaS: Now with AI Inside](sources/a16z-vertical-saas-ai-inside.md)
 * [Accenture Form 10-K for FY2025](sources/accenture-10k-fy25.md)
+* [ACMA: avoid sending spam](sources/acma-avoid-sending-spam.md)
 * [2026 SaaS benchmarks takeaways](sources/aleph-benchmarkit-2026.md)
 * [CAC payback period SaaS 2026](sources/aleph-benchmarkit-cac-2026.md)
 * [Alexander Group: setting pay mix with a structured approach](sources/alexander-group-pay-mix.md)
@@ -445,6 +451,7 @@ license: MIT
 * [Crayon: state of market intelligence 2026](sources/crayon-market-intelligence-2026.md)
 * [Crayon's 2025 State of CI Report](sources/crayon-state-of-ci-2025.md)
 * [Creatio Academy: assess opportunities with MEDDPICC](sources/creatio-meddpicc.md)
+* [CRTC: Canada's anti-spam legislation FAQ and the Act](sources/crtc-casl-faq.md)
 * [AI Consensus Assessments Initiative Questionnaire (AI-CAIQ)](sources/csa-ai-caiq.md)
 * [Cloud Security Alliance: what is CAIQ?](sources/csa-caiq.md)
 * [Why Security Questionnaires Are a Familiar but Ineffective Norm for Assessing Risk](sources/csa-vanta-security-questionnaires-2025.md)
@@ -473,6 +480,7 @@ license: MIT
 * [GTM Benchmarks 2025](sources/ebsta-pavilion-gtm-benchmarks-2025.md)
 * [Ebsta: deal qualification guide](sources/ebsta-qualification-scoring.md)
 * [How the best companies pay reps in a hybrid or product-led motion](sources/echai-hybrid-comp.md)
+* [EDPB Guidelines 1/2024 on legitimate interest (version 2)](sources/edpb-guidelines-1-2024-legitimate-interest.md)
 * [Elastic N.V. Form 10-K (fiscal year ended Apr 30, 2026)](sources/elastic-10k-fy2026.md)
 * [Elastic N.V. Form 10-Q for quarter ended 31 Oct 2026](sources/elastic-10q-q2-fy27.md)
 * [Elastic: fiscal 2025 guidance cut after sales segmentation changes](sources/elastic-fy2025-guidance.md)
@@ -481,6 +489,7 @@ license: MIT
 * [Evolv Technologies: 10-K for fiscal 2025](sources/evolv-10k-fy2025.md)
 * [Federal Acquisition Regulation 16.504 on indefinite-quantity contracts](sources/far-indefinite-quantity.md)
 * [FASB Transition Resource Group memo 57: capitalisation and amortisation of incremental costs of obtaining a contract](sources/fasb-trg-57-commissions-2016.md)
+* [FCC: stop unwanted robocalls and texts; TCPA revocation order (2026)](sources/fcc-tcpa-robocalls-texts.md)
 * [The Rule of 40% For a Healthy SaaS Company](sources/feld-rule-of-40-2015.md)
 * [Fessler v. IBM (US Court of Appeals, Fourth Circuit, 2020)](sources/fessler-v-ibm-2020.md)
 * [Few: Bullet graph design specification](sources/few-bullet-graph-spec-2013.md)
@@ -517,6 +526,7 @@ license: MIT
 * [Freshworks: customer service benchmark report 2026](sources/freshworks-cx-benchmark-2026.md)
 * [Freshworks Form 10-K FY2025](sources/frsh-10k-2025.md)
 * [Financial Times: Visual Vocabulary](sources/ft-visual-vocabulary.md)
+* [FTC: CAN-SPAM Act compliance guide for business](sources/ftc-can-spam-compliance-guide.md)
 * [Fullcast: pipeline change report](sources/fullcast-pipeline-change.md)
 * [Gainsight: customer success team planning and cost benchmarks](sources/gainsight-cs-cost-2016.md)
 * [Gainsight: highlights from the Customer Success Index 2023](sources/gainsight-cs-index-2023.md)
@@ -575,6 +585,7 @@ license: MIT
 * [Gong customer story: MEDDPICC adoption and win rates](sources/gong-perk-meddpicc-2026.md)
 * [Gong: the Sandler selling system](sources/gong-sandler.md)
 * [Gong: win rates and win/loss analytics](sources/gong-win-rate-definition.md)
+* [Google: email sender guidelines and FAQ](sources/google-email-sender-guidelines.md)
 * [Blameless incident review](sources/google-sre-postmortem.md)
 * [A new look at free-to-paid conversion](sources/growth-unhinged-free-to-paid-2026.md)
 * [Growth Unhinged: Do you need a GTM engineer?](sources/growth-unhinged-gtm-engineer-2025.md)
@@ -606,6 +617,7 @@ license: MIT
 * [HubSpot: Create sales reports in the sales analytics suite](sources/hubspot-sales-analytics-reports.md)
 * [HubSpot Knowledge Base: understand objects](sources/hubspot-understand-objects.md)
 * [Hyndman and Athanasopoulos: Forecasting, principles and practice (3rd edition), evaluating forecast accuracy](sources/hyndman-fpp3-forecast-accuracy.md)
+* [ICO: business-to-business marketing under PECR](sources/ico-b2b-marketing.md)
 * [Growth and Efficiency (State of Software 2025 insight)](sources/iconiq-growth-and-efficiency.md)
 * [State of Go-to-Market 2026](sources/iconiq-gtm-2026.md)
 * [Building the Modern GTM Org (2026)](sources/iconiq-modern-gtm-org-2026.md)
@@ -683,6 +695,7 @@ license: MIT
 * [State of Usage-Based Pricing 2025](sources/metronome-state-ubp-2025.md)
 * [MGI Research: revenue leakage](sources/mgi-revenue-leakage-2025.md)
 * [Azure Consumption Commitment Benefit (Microsoft Learn)](sources/microsoft-macc-marketplace.md)
+* [Microsoft: Outlook requirements for high-volume senders (2025)](sources/microsoft-outlook-high-volume-senders.md)
 * [Microsoft Partner Center: register deals](sources/microsoft-partner-center-register-deals.md)
 * [Stanford GSB: eliminating sales quotas may stimulate profits (Misra and Nair)](sources/misra-nair-quota-removal-2011.md)
 * [Misra and Nair: a structural model of sales-force compensation dynamics](sources/misra-nair-ratchet-2011.md)
@@ -921,6 +934,7 @@ license: MIT
 * [World Commerce & Contracting: contract management (August 2025)](sources/worldcc-contract-mgmt-2025.md)
 * [World Commerce & Contracting: most negotiated terms 2024](sources/worldcc-negotiated-terms-2024.md)
 * [2024 Sales Forecasting Benchmark Report](sources/xactly-forecasting-benchmark-2024.md)
+* [Yahoo: sender best practices](sources/yahoo-sender-best-practices.md)
 * [Startup pricing 101](sources/yc-hale-pricing-101.md)
 * [Enterprise Sales for Founders](sources/yc-koomen-enterprise-sales-2024.md)
 * [YourSurprise: Currency flows and treasury consolidation source](sources/yoursurprise-currency.md)

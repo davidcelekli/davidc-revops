@@ -1516,6 +1516,32 @@
    "computed_by": []
   },
   {
+   "id": "revops.marketing-demand.owned_account_touch_rate",
+   "slug": "owned-account-touch-rate",
+   "path": "/metrics/owned-account-touch-rate.md",
+   "title": "Owned account touch rate",
+   "synonyms": [],
+   "description": "Share of planned outbound touches that the rules of engagement block or re-route because the account is a customer, has an open opportunity, or was recently worked by another owner.",
+   "hint": "Planned touches matched to an account that the rules of engagement block or re-route (customer, open opportunity or renewal, another owner active in 30 days, partner registration) / planned touches matched to an account.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "point_in_time",
+    "cohort": "none",
+    "grain": "record",
+    "splits": [
+     "owner",
+     "reason"
+    ],
+    "direction": "lower_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-outbound-compliance"
+   ]
+  },
+  {
    "id": "revops.sales-deal-execution.partner_credit_coverage",
    "slug": "partner-credit-coverage",
    "path": "/metrics/partner-credit-coverage.md",
@@ -2153,6 +2179,58 @@
    "computed_by": []
   },
   {
+   "id": "revops.marketing-demand.send_consent_coverage",
+   "slug": "send-consent-coverage",
+   "path": "/metrics/send-consent-coverage.md",
+   "title": "Send consent coverage",
+   "synonyms": [],
+   "description": "Share of planned touches that need consent and carry a consent basis the recipient's jurisdiction accepts.",
+   "hint": "Planned touches where the jurisdiction and recipient type require consent, with an accepted basis dated inside its window / planned touches where consent is required; not legal advice.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "point_in_time",
+    "cohort": "none",
+    "grain": "record",
+    "splits": [
+     "region",
+     "channel",
+     "source"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-outbound-compliance"
+   ]
+  },
+  {
+   "id": "revops.marketing-demand.sender_authentication_coverage",
+   "slug": "sender-authentication-coverage",
+   "path": "/metrics/sender-authentication-coverage.md",
+   "title": "Sender authentication coverage",
+   "synonyms": [],
+   "description": "Share of bulk sending domains with SPF, DKIM, a DMARC policy of at least p=none, and alignment.",
+   "hint": "Sending domains over 5,000 messages a day to consumer mailboxes with SPF, DKIM, DMARC (p=none or stricter) and alignment / such domains; values as the user reports them.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "point_in_time",
+    "cohort": "none",
+    "grain": "record",
+    "splits": [
+     "channel"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-outbound-compliance"
+   ]
+  },
+  {
    "id": "revops.sales-deal-execution.signed_paper_coverage",
    "slug": "signed-paper-coverage",
    "path": "/metrics/signed-paper-coverage.md",
@@ -2338,6 +2416,57 @@
    },
    "additivity": "non_additive",
    "computed_by": []
+  },
+  {
+   "id": "revops.marketing-demand.suppression_compliance_rate",
+   "slug": "suppression-compliance-rate",
+   "path": "/metrics/suppression-compliance-rate.md",
+   "title": "Suppression compliance rate",
+   "synonyms": [],
+   "description": "Share of opted-out addresses that received no send after the applicable legal deadline.",
+   "hint": "Opted-out addresses with no send after opt-out date + the strictest applicable deadline (US and Canada 10 business days, Australia 5 working days) / opted-out addresses seen in the send log or list.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "period",
+    "cohort": "none",
+    "grain": "record",
+    "splits": [
+     "region",
+     "channel"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-outbound-compliance"
+   ]
+  },
+  {
+   "id": "revops.marketing-demand.template_compliance_rate",
+   "slug": "template-compliance-rate",
+   "path": "/metrics/template-compliance-rate.md",
+   "title": "Template compliance rate",
+   "synonyms": [],
+   "description": "Share of marketing templates that carry every required element: sender identity, a working unsubscribe, a postal address where required, and one-click unsubscribe for bulk consumer-mailbox sends.",
+   "hint": "Marketing templates with every element the applicable rules require / marketing templates; a template labelled service whose content promotes counts as marketing.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "point_in_time",
+    "cohort": "none",
+    "grain": "content_asset",
+    "splits": [
+     "channel"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-outbound-compliance"
+   ]
   },
   {
    "id": "revops.sales-deal-execution.territory_potential_balance",
