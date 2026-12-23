@@ -77,6 +77,23 @@
     "slow-untiered-lead-response"
    ]
   },
+  "MKT-Q12": {
+   "answer": "Whatever the list vendor says. We email the UK, Germany and Canada from the same sequence, and nobody records a basis or a date.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "outbound-without-consent-check"
+   ]
+  },
+  "MKT-Q13": {
+   "answer": "Within the hour: one suppression list that every tool reads before a send. The legal limit is ten business days; we keep well inside it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "MKT-Q14": {
+   "answer": "One bulk domain with SPF, DKIM and DMARC. Every marketing email carries one-click unsubscribe, and spam complaints stay under 0.1%.",
+   "evidence": "interview",
+   "heard": []
+  },
   "ONB-Q04": {
    "answer": "We show the product and ask for questions. There is no written plan.",
    "evidence": "interview, and the export it named",

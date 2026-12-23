@@ -998,20 +998,32 @@
    ]
   },
   "failure-modes/bulk-sender-rules-unmet.md": {
-   "status": "audit_interview",
+   "status": "tested",
    "grades": "flag",
    "tests": [
+    {
+     "skill": "outbound-compliance",
+     "types": [
+      "bulk_without_authentication",
+      "template_missing_list_unsubscribe_header",
+      "template_missing_postal_address",
+      "below_bulk_threshold",
+      "transactional_needs_no_unsubscribe"
+     ]
+    },
     {
      "skill": "complete-audit",
      "types": [
       "failure_mode_found",
       "healthy_answer_not_diagnosed",
-      "severity_and_effort"
+      "severity_and_effort",
+      "failure_mode_from_data",
+      "healthy_evidence_not_diagnosed",
+      "finding_from_skill_output"
      ],
-     "cited": false
+     "cited": true
     }
-   ],
-   "reason": "Sender authentication and template content are read by the outbound send check, which is not yet in the simulated worlds; the audit asks."
+   ]
   },
   "failure-modes/churn-not-classified.md": {
    "status": "tested",
@@ -1035,8 +1047,20 @@
    ]
   },
   "failure-modes/comp-change-without-required-steps.md": {
-   "status": "not_testable",
-   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity checks it (law_* rows of comp_audit.csv by country), and its own tests grade planted cases and decoys on an in-year sample. The bench will grade it when the companies are next generated."
+   "status": "audit_interview",
+   "reason": "Planted as interview answers in the cohort-3 companies since their answers were regenerated on 2026-12-23. No skill output in the simulated worlds shows it, so the audit settles it from what the team answers; the skill's own tests grade the data check.",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
   },
   "failure-modes/comp-pays-wrong-behaviour.md": {
    "status": "tested",
@@ -1349,8 +1373,20 @@
    ]
   },
   "failure-modes/lost-deals-never-reopened.md": {
-   "status": "not_testable",
-   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-win-loss computes it (WL-REV-1 to WL-REV-3), and its own tests grade planted cases and decoys on sample data. The bench will grade it when the companies are next generated."
+   "status": "audit_interview",
+   "reason": "Planted as interview answers in the cohort-3 companies since their answers were regenerated on 2026-12-23. No skill output in the simulated worlds shows it, so the audit settles it from what the team answers; the skill's own tests grade the data check.",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
   },
   "failure-modes/manual-provisioning-after-close.md": {
    "status": "tested",
@@ -1470,36 +1506,57 @@
    ]
   },
   "failure-modes/opt-outs-not-honoured.md": {
-   "status": "audit_interview",
+   "status": "tested",
    "grades": "flag",
    "tests": [
+    {
+     "skill": "outbound-compliance",
+     "types": [
+      "opted_out_planned",
+      "sent_after_deadline",
+      "sent_before_opt_out"
+     ]
+    },
     {
      "skill": "complete-audit",
      "types": [
       "failure_mode_found",
       "healthy_answer_not_diagnosed",
-      "severity_and_effort"
+      "severity_and_effort",
+      "failure_mode_from_data",
+      "healthy_evidence_not_diagnosed",
+      "finding_from_skill_output"
      ],
-     "cited": false
+     "cited": true
     }
-   ],
-   "reason": "Opt-out handling across tools is read by the outbound send check, which is not yet in the simulated worlds; the audit asks."
+   ]
   },
   "failure-modes/outbound-without-consent-check.md": {
-   "status": "audit_interview",
+   "status": "tested",
    "grades": "flag",
    "tests": [
+    {
+     "skill": "outbound-compliance",
+     "types": [
+      "consent_lapsed",
+      "consent_missing",
+      "consent_inside_window",
+      "corporate_needs_no_consent"
+     ]
+    },
     {
      "skill": "complete-audit",
      "types": [
       "failure_mode_found",
       "healthy_answer_not_diagnosed",
-      "severity_and_effort"
+      "severity_and_effort",
+      "failure_mode_from_data",
+      "healthy_evidence_not_diagnosed",
+      "finding_from_skill_output"
      ],
-     "cited": false
+     "cited": true
     }
-   ],
-   "reason": "Consent records are read by the outbound send check, which is not yet in the simulated worlds; the audit asks."
+   ]
   },
   "failure-modes/overdue-invoices-not-chased.md": {
    "status": "tested",
@@ -1554,20 +1611,32 @@
    ]
   },
   "failure-modes/partner-registration-rules-not-enforced.md": {
-   "status": "audit_interview",
+   "status": "tested",
    "grades": "flag",
    "tests": [
+    {
+     "skill": "partner-deals",
+     "types": [
+      "extended_past_limit",
+      "submitted_after_rfp",
+      "registration_lapses_before_close",
+      "extension_inside_limit",
+      "registered_before_rfp"
+     ]
+    },
     {
      "skill": "complete-audit",
      "types": [
       "failure_mode_found",
       "healthy_answer_not_diagnosed",
-      "severity_and_effort"
+      "severity_and_effort",
+      "failure_mode_from_data",
+      "healthy_evidence_not_diagnosed",
+      "finding_from_skill_output"
      ],
-     "cited": false
+     "cited": true
     }
-   ],
-   "reason": "Registrations are read by the partner deals skill, which is not yet in the simulated worlds; the audit asks."
+   ]
   },
   "failure-modes/pipeline-credit-disputed.md": {
    "status": "tested",
@@ -1593,8 +1662,20 @@
    ]
   },
   "failure-modes/plan-not-reforecast.md": {
-   "status": "not_testable",
-   "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity computes it (QC-PLAN-1, four re-forecast triggers), and its own tests grade planted cases and decoys on an in-year sample. The bench will grade it when the companies are next generated."
+   "status": "audit_interview",
+   "reason": "Planted as interview answers in the cohort-3 companies since their answers were regenerated on 2026-12-23. No skill output in the simulated worlds shows it, so the audit settles it from what the team answers; the skill's own tests grade the data check.",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": true
+    }
+   ]
   },
   "failure-modes/pricing-change-surprises-customers.md": {
    "status": "tested",
