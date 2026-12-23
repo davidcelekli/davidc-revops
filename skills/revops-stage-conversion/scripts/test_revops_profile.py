@@ -70,6 +70,14 @@ class Read(unittest.TestCase):
         self.assertFalse(rp.is_audit_shape({"segments": {"Enterprise": {"weights": "start"}}}))
         self.assertTrue(rp.is_audit_shape({"segments": {"size": ["smb", "mid-market"]}}))
 
+    def test_a_null_axis_is_left_out_as_the_audit_does(self):
+        p = rp.read({"segments": {"size": "smb", "motion": None}})
+        self.assertEqual(p["shape"], "audit")
+        self.assertEqual(p["client"], {"size": ["smb"]})
+        self.assertIn("motion", p["not_given"])
+        with self.assertRaises(rp.ProfileError):
+            rp.read({"segments": {"size": None}})
+
     def test_nothing_readable_is_an_error(self):
         for raw in ([], {}, {"motion": "sales-led"}, {"company": "x"}):
             with self.assertRaises(rp.ProfileError):

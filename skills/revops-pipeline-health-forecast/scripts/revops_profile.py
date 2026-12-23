@@ -74,10 +74,12 @@ class ProfileError(ValueError):
 
 def is_audit_shape(raw):
     """True for the audit's shape: "segments" maps axes to slugs. revops-renewals' own "segments" maps
-    customer-segment names to objects, so the value type tells the two apart."""
+    customer-segment names to objects, so the value type tells the two apart. A null axis is allowed, as
+    revops-complete-audit allows it: read() leaves it out like an axis that is not given."""
     segs = raw.get("segments") if isinstance(raw, dict) else None
     return isinstance(segs, dict) and bool(segs) and all(
-        isinstance(v, str) or (isinstance(v, list) and all(isinstance(x, str) for x in v)) for v in segs.values())
+        v is None or isinstance(v, str) or (isinstance(v, list) and all(isinstance(x, str) for x in v))
+        for v in segs.values())
 
 
 def read(raw):
