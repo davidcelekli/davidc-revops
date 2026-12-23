@@ -1,0 +1,80 @@
+{
+  "adapted": [
+    "Led with the wiki failure modes this run found (Health score never tested against churn).",
+    "Kept 4 of 4 wiki lines that name this company's segments; left out lines that name only other segments.",
+    "No worked case shares an axis with this profile, so none is called closest.",
+    "Not matched on size, motion, offering, deal complexity, data sensitivity, market focus: the profile does not give them.",
+    "From the renewals profile: motion 'sales-led' has no single matching segment, so it is left out.",
+    "From the renewals profile: product 'application' has no single matching segment, so it is left out."
+  ],
+  "cases": [],
+  "found": [
+    "Health score never tested against churn"
+  ],
+  "lines": [
+    {
+      "failure_mode": "Renewals worked late, through new-business stages",
+      "found": false,
+      "page": "areas/renewals-expansion.md",
+      "page_title": "Renewals and expansion",
+      "segments": [
+        "seat-subscription"
+      ],
+      "text": "Seat subscription: What changes: Renewal turns on seats and tier.[glcommercial: company]; What good looks like: Licence use reviewed at day 270, before the quote.[glcommercial: company]; Warning sign: Paid seats unused until cut at renewal.[unsourced]"
+    },
+    {
+      "failure_mode": "Usage revenue forecast like bookings",
+      "found": false,
+      "page": "areas/finance-revenue-recognition.md",
+      "page_title": "Finance and revenue recognition",
+      "segments": [
+        "seat-subscription"
+      ],
+      "text": "Seat subscription: What changes: Annual invoices in advance.[salesforce: filing]; What good looks like: cRPO reported with growth and currency effects.[salesforce: filing]; Warning sign: Billings read as bookings; a three-year prepay inflates billings.[kellblog: practitioner]"
+    },
+    {
+      "failure_mode": "Usage revenue forecast like bookings",
+      "found": false,
+      "page": "connective/revenue-forecasting.md",
+      "page_title": "Revenue forecasting",
+      "segments": [
+        "seat-subscription"
+      ],
+      "text": "Seat subscription: Roll-up: standard weekly roll-up[unsourced]; Main model: category-weighted bookings plus a renewal forecast[churnzero: vendor]; Categories and rules: standard categories[sfforecast: vendor]; Accuracy focus: bookings error and gross retention forecast error[churnzero: vendor]"
+    },
+    {
+      "failure_mode": "Pricing or meter change surprises customers",
+      "found": false,
+      "page": "areas/billing-collections.md",
+      "page_title": "Billing and collections",
+      "segments": [
+        "seat-subscription"
+      ],
+      "text": "Seat subscription: What changes: Most customers pay annually in advance.[okta: filing]; What good looks like: Contractual uplifts applied at renewal.[cpaper: vendor]; Warning sign: Uplift agreed in the contract but never invoiced.[unsourced]"
+    }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+    "client": {
+      "model": [
+        "seat-subscription"
+      ]
+    },
+    "company": null,
+    "dropped": [
+      "motion 'sales-led' has no single matching segment, so it is left out",
+      "product 'application' has no single matching segment, so it is left out"
+    ],
+    "not_given": [
+      "size",
+      "motion",
+      "offering",
+      "complexity",
+      "data-sensitivity",
+      "market-focus"
+    ],
+    "shape": "renewals"
+  },
+  "profile_line": "pricing model Seat subscription",
+  "skill": "revops-renewals"
+}

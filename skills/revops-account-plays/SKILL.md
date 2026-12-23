@@ -57,6 +57,7 @@ cite the primary source when available, and separate public findings from client
 | Contacts (`--contacts`) | Advised | `account_id`, `name`, `title`, `role` (economic_buyer, champion, user, other), `last_engaged_date`, `email`. Without it no play names a contact. |
 | Holds (`--holds`) | Advised | `account_id`, `reason` (open_opportunity, renewal_negotiation, other_owner, legal, do_not_contact, partner_registration), `until`. Any other reason still blocks. |
 | Config (`--config`, JSON) | Optional | Thresholds, weights, the weekly cap, your words for signal types, roles and hold reasons. **Set `pqa_usage_threshold`**: until it is set, usage starts no play. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 | `--as-of` | Optional | The date of the export (default: the latest signal date). Pass it: signal windows, intent expiry, engagement and holds are measured from it. |
 
 Header-only templates: `templates/accounts.csv`, `templates/catalog.csv`, `templates/signals.csv`,

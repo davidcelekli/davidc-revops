@@ -49,6 +49,7 @@ cite the primary source when available, and separate public findings from client
 | Field-owner notes | Optional | Object, field, owner, source system. Overrides the field list. |
 | Trusted source | Optional | Account ID or domain plus industry, employees, country from a source the user trusts. Enables the accuracy score. |
 | `--as-of` date, config JSON | Optional | Thresholds in `references/method.md`. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 | `--previous` earlier audit folder | Optional | Adds a "Change since last run" table. Without it the report says "first run". |
 | `--decisions` decisions CSV | Optional | Earlier review verdicts by finding fingerprint, so settled findings stop coming back. Template: `templates/decisions.csv` (below). |
 | Field list with `description` and `last_used` | Optional (governance) | Turns on fields with no description, fields that repeat another's meaning ("Segment", "Legacy Segment"), picklists offering a catch-all value (Other, Misc) and fields not written for 365 days. Columns: `templates/fields.csv`. |

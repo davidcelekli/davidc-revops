@@ -56,6 +56,7 @@ def _beside(name):
 
 fdisc = _beside("forecast_discipline")
 dates_rule = _beside("date_order")
+revops_profile = _beside("revops_profile")
 
 ALIASES = {
     "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id", "hs_object_id"],
@@ -2447,7 +2448,7 @@ def discipline_lines(disc, cfg):
     return L
 
 
-def main():
+def _main():
     try:
         return run()
     except InputError as e:
@@ -2475,6 +2476,8 @@ def run():
                     help="your stated pipeline coverage rule (e.g. 3); per segment: coverage_target_by_segment in --config")
     ap.add_argument("--prep", action="store_true",
                     help="profile the files and propose a config in the user's own names, then stop")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -4162,6 +4165,16 @@ def run():
     print(json.dumps({"out": os.path.abspath(a.out), "as_of": as_of.isoformat(), "open": len(open_deals),
                       "risks": len(risks), "not_assessed": len(not_assessed)}, indent=1))
     return 0
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"error": msg}))
+    return 1
 
 
 if __name__ == "__main__":
