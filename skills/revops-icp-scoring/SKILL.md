@@ -26,6 +26,7 @@ cite the primary source when available, and separate public findings from client
 |---|---|
 | "Define our ICP", "score these prospects", "which accounts should reps work first" | this skill |
 | Splitting accounts into territories or rep books | `revops-territories` (feed it this skill's scores) |
+| The next play for existing customers and targets in a book (protect, expand, new-logo), from headroom and first-party signals | `revops-account-plays` |
 | Coverage, forecast, deal risk | `revops-pipeline-health-forecast` |
 | CRM data is too messy to trust (duplicates, blanks) | `revops-crm-data-audit` first |
 | Writing outreach to the ranked accounts | a prospecting or copywriting skill |

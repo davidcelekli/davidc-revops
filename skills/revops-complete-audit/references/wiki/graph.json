@@ -415,6 +415,18 @@
       ]
     },
     {
+      "path": "/cases/public-ibm-ontarget-wallet.md",
+      "type": "Case Study",
+      "title": "Public case: IBM estimates each account's wallet and moves sellers to it (2010)",
+      "description": "IBM's OnTARGET and MAP tools found sales opportunities at existing accounts and non-customers, estimated each account's wallet, and moved part of the sales force to accounts with higher expected revenue.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "expansion"
+      ]
+    },
+    {
       "path": "/cases/public-ibm-uncapped-commissions.md",
       "type": "Case Study",
       "title": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)",
@@ -447,6 +459,18 @@
       "tags": [
         "case",
         "public"
+      ]
+    },
+    {
+      "path": "/cases/public-linkedin-account-prioritizer.md",
+      "type": "Case Study",
+      "title": "Public case: LinkedIn ranks every account in a rep's book, with the reasons (2023)",
+      "description": "LinkedIn built an engine that scores each account in an account director's book, explains the top drivers, and tested it by showing scores for a random half of each rep's accounts.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "expansion"
       ]
     },
     {
@@ -1594,6 +1618,21 @@
       "tags": []
     },
     {
+      "path": "/metrics/accounts-per-rep.md",
+      "type": "Metric",
+      "title": "Accounts per rep",
+      "description": "Number of accounts owned by each rep, compared with the range for the rep's deal-size band.",
+      "status": "draft",
+      "tags": [
+        "capacity",
+        "territories"
+      ],
+      "id": "revops.renewal-expansion.accounts_per_rep",
+      "synonyms": [
+        "book size"
+      ]
+    },
+    {
       "path": "/metrics/arr-bridge.md",
       "type": "Metric",
       "title": "ARR bridge",
@@ -1982,6 +2021,18 @@
       ]
     },
     {
+      "path": "/metrics/economic-buyer-coverage.md",
+      "type": "Metric",
+      "title": "Economic buyer coverage",
+      "description": "Share of planned account plays whose account has an economic buyer on file who was engaged within the set window.",
+      "status": "draft",
+      "tags": [
+        "expansion",
+        "customer-success"
+      ],
+      "id": "revops.renewal-expansion.economic_buyer_coverage"
+    },
+    {
       "path": "/metrics/enablement-content-usage.md",
       "type": "Metric",
       "title": "Enablement content usage",
@@ -1994,6 +2045,22 @@
       "id": "revops.revops-operating-system.enablement_content_usage",
       "synonyms": [
         "content adoption"
+      ]
+    },
+    {
+      "path": "/metrics/expansion-headroom.md",
+      "type": "Metric",
+      "title": "Expansion headroom",
+      "description": "List-price value an account could still buy: products it doesn't own, seats used beyond those licensed, and the gap to a higher edition, reported per axis and in total.",
+      "status": "draft",
+      "tags": [
+        "expansion",
+        "customer-success"
+      ],
+      "id": "revops.renewal-expansion.expansion_headroom",
+      "synonyms": [
+        "whitespace",
+        "wallet gap"
       ]
     },
     {
@@ -2103,6 +2170,18 @@
       "synonyms": [
         "dormant account rate"
       ]
+    },
+    {
+      "path": "/metrics/intent-only-account-rate.md",
+      "type": "Metric",
+      "title": "Intent-only account rate",
+      "description": "Share of accounts with a fresh signal whose only fresh signals are third-party intent or hiring data.",
+      "status": "draft",
+      "tags": [
+        "expansion",
+        "marketing"
+      ],
+      "id": "revops.marketing-demand.intent_only_account_rate"
     },
     {
       "path": "/metrics/lead-disposition-coverage.md",
@@ -2412,6 +2491,18 @@
         "capacity"
       ],
       "id": "revops.marketing-demand.pipeline_per_sdr"
+    },
+    {
+      "path": "/metrics/plays-per-rep-week.md",
+      "type": "Metric",
+      "title": "Plays per rep per week",
+      "description": "Number of new account plays scheduled for each rep this week, against the weekly cap.",
+      "status": "draft",
+      "tags": [
+        "capacity",
+        "expansion"
+      ],
+      "id": "revops.renewal-expansion.plays_per_rep_week"
     },
     {
       "path": "/metrics/pqa-to-opportunity-rate.md",
@@ -3849,6 +3940,17 @@
       ]
     },
     {
+      "path": "/sources/atlassian-q2-fy26-shareholder-letter.md",
+      "type": "Source",
+      "title": "Atlassian: second quarter fiscal 2026 shareholder letter",
+      "description": "Atlassian's letter for the quarter ended December 2025: cloud net revenue retention above 120%, with customers expanding through more users, apps and upgrades.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "expansion"
+      ]
+    },
+    {
       "path": "/sources/aws-marketplace-private-offers-docs.md",
       "type": "Source",
       "title": "Preparing a private offer for your AWS Marketplace product",
@@ -4710,6 +4812,17 @@
       ]
     },
     {
+      "path": "/sources/crowdstrike-q4-fy2025-8k.md",
+      "type": "Source",
+      "title": "CrowdStrike: fourth quarter fiscal 2025 results (Form 8-K exhibit)",
+      "description": "CrowdStrike's results release for the quarter ended 31 January 2025, filed with the SEC, including module adoption rates and gross retention.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "expansion"
+      ]
+    },
+    {
       "path": "/sources/crtc-casl-faq.md",
       "type": "Source",
       "title": "CRTC: Canada's anti-spam legislation FAQ and the Act",
@@ -5375,6 +5488,17 @@
       ]
     },
     {
+      "path": "/sources/forrester-intent-data-providers-2025.md",
+      "type": "Source",
+      "title": "Forrester: how to evaluate intent data providers (2025)",
+      "description": "An analyst blog on comparing intent data providers, naming the rapid decay of insight value as a challenge.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing"
+      ]
+    },
+    {
       "path": "/sources/forrester-revenue-waterfall-2021.md",
       "type": "Source",
       "title": "Forrester debuts next-generation B2B Revenue Waterfall",
@@ -5978,6 +6102,18 @@
       "tags": [
         "source",
         "deal-desk"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-product-principles-pql.md",
+      "type": "Source",
+      "title": "GitLab Handbook: product principles, product-qualified leads",
+      "description": "GitLab's product principles on product-qualified leads: usage-based or hand-raise, with the usage level agreed between product, marketing and sales.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "expansion",
+        "leads"
       ]
     },
     {
@@ -6660,6 +6796,18 @@
       ]
     },
     {
+      "path": "/sources/informs-ibm-ontarget-edelman.md",
+      "type": "Source",
+      "title": "INFORMS: IBM's OnTARGET and MAP sales tools (Edelman Prize finalist)",
+      "description": "A professional society's fact sheet on IBM's analytics for finding sales opportunities at existing accounts and non-customers, and for moving sellers to accounts with more expected revenue.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "expansion",
+        "research"
+      ]
+    },
+    {
       "path": "/sources/insidesales-mit-lead-response-2007.md",
       "type": "Source",
       "title": "The InsideSales.com/MIT Lead Response Management Study (summary)",
@@ -7111,6 +7259,18 @@
       ]
     },
     {
+      "path": "/sources/lawrence-2010-ibm-sales-productivity.md",
+      "type": "Source",
+      "title": "Lawrence et al.: operations research improves sales force productivity at IBM (Interfaces, 2010)",
+      "description": "The paper describing IBM's OnTARGET and MAP tools, with the authors' estimate of their business impact.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "expansion",
+        "research"
+      ]
+    },
+    {
       "path": "/sources/leandata-inactive-owner-reassignment.md",
       "type": "Source",
       "title": "LeanData: reassigning records owned by inactive users",
@@ -7262,6 +7422,18 @@
       "tags": [
         "source",
         "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/linkedin-account-prioritizer-2023.md",
+      "type": "Source",
+      "title": "Jena, Yang and Tan: account prioritisation engine with explainable AI (KDD 2023)",
+      "description": "LinkedIn's paper on the engine that ranks accounts for its account directors, with the reasons behind each score and a randomised test within each rep's book.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "expansion",
+        "research"
       ]
     },
     {
@@ -9771,6 +9943,17 @@
       ]
     },
     {
+      "path": "/sources/usergems-champion-tracking.md",
+      "type": "Source",
+      "title": "UserGems: champion tracking",
+      "description": "A vendor's blog claiming deals with previous champions have a 54% larger deal size.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "sales"
+      ]
+    },
+    {
       "path": "/sources/usergems-greenhouse-case.md",
       "type": "Source",
       "title": "UserGems customer story: Greenhouse",
@@ -9945,6 +10128,17 @@
       "tags": [
         "source",
         "pipeline"
+      ]
+    },
+    {
+      "path": "/sources/winning-by-design-target-account-list.md",
+      "type": "Source",
+      "title": "Winning by Design: calculating your target account list",
+      "description": "A sales consultancy's blueprint for sizing a rep's book: about 1,500 selling hours a year and a range of named accounts per rep for each deal-size band.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "capacity"
       ]
     },
     {
@@ -18448,6 +18642,36 @@
       "note": ""
     },
     {
+      "from": "/cases/public-ibm-ontarget-wallet.md",
+      "to": "/sources/informs-ibm-ontarget-edelman.md",
+      "rel": "cites",
+      "note": "ibm"
+    },
+    {
+      "from": "/cases/public-ibm-ontarget-wallet.md",
+      "to": "/sources/lawrence-2010-ibm-sales-productivity.md",
+      "rel": "cites",
+      "note": "law"
+    },
+    {
+      "from": "/cases/public-ibm-ontarget-wallet.md",
+      "to": "/connective/icp-segmentation-territories.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-ibm-ontarget-wallet.md",
+      "to": "/failure-modes/unclear-expansion-ownership.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-ibm-ontarget-wallet.md",
+      "to": "/metrics/expansion-headroom.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-ibm-uncapped-commissions.md",
       "to": "/sources/fessler-v-ibm-2020.md",
       "rel": "cites",
@@ -18547,6 +18771,30 @@
       "from": "/cases/public-intercom-support-pilot.md",
       "to": "/sources/intercom-support-pilot.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-linkedin-account-prioritizer.md",
+      "to": "/sources/linkedin-account-prioritizer-2023.md",
+      "rel": "cites",
+      "note": "li"
+    },
+    {
+      "from": "/cases/public-linkedin-account-prioritizer.md",
+      "to": "/areas/renewals-expansion.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-linkedin-account-prioritizer.md",
+      "to": "/failure-modes/idle-owned-accounts.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-linkedin-account-prioritizer.md",
+      "to": "/metrics/idle-owned-account-rate.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -28487,6 +28735,12 @@
     },
     {
       "from": "/failure-modes/idle-owned-accounts.md",
+      "to": "/metrics/accounts-per-rep.md",
+      "rel": "signalled_by",
+      "note": "books larger than the deal size allows leave accounts idle"
+    },
+    {
+      "from": "/failure-modes/idle-owned-accounts.md",
       "to": "/metrics/idle-owned-account-rate.md",
       "rel": "signalled_by",
       "note": ""
@@ -31997,6 +32251,12 @@
     },
     {
       "from": "/failure-modes/unclear-expansion-ownership.md",
+      "to": "/metrics/expansion-headroom.md",
+      "rel": "signalled_by",
+      "note": "headroom on accounts nobody is working"
+    },
+    {
+      "from": "/failure-modes/unclear-expansion-ownership.md",
       "to": "/metrics/lead-reassignment-rate.md",
       "rel": "signalled_by",
       "note": "expansion leads moved between sales and CS"
@@ -33775,6 +34035,36 @@
       "from": "/glossary.md",
       "to": "/segments/vertical-saas.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/accounts-per-rep.md",
+      "to": "/sources/linkedin-account-prioritizer-2023.md",
+      "rel": "cites",
+      "note": "li"
+    },
+    {
+      "from": "/metrics/accounts-per-rep.md",
+      "to": "/sources/winning-by-design-target-account-list.md",
+      "rel": "cites",
+      "note": "wbd"
+    },
+    {
+      "from": "/metrics/accounts-per-rep.md",
+      "to": "/metrics/idle-owned-account-rate.md",
+      "rel": "leading_indicator_of",
+      "note": ""
+    },
+    {
+      "from": "/metrics/accounts-per-rep.md",
+      "to": "/connective/icp-segmentation-territories.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/accounts-per-rep.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
       "note": ""
     },
     {
@@ -35584,6 +35874,30 @@
       "note": "runs matching rules and merges"
     },
     {
+      "from": "/metrics/economic-buyer-coverage.md",
+      "to": "/sources/gitlab-meddppicc.md",
+      "rel": "cites",
+      "note": "gitmedd"
+    },
+    {
+      "from": "/metrics/economic-buyer-coverage.md",
+      "to": "/metrics/stakeholders-per-opportunity.md",
+      "rel": "leading_indicator_of",
+      "note": ""
+    },
+    {
+      "from": "/metrics/economic-buyer-coverage.md",
+      "to": "/areas/renewals-expansion.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/economic-buyer-coverage.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
       "from": "/metrics/enablement-content-usage.md",
       "to": "/sources/crayon-ci-2024.md",
       "rel": "cites",
@@ -35636,6 +35950,36 @@
       "to": "/roles/enablement-manager.md",
       "rel": "owned_by",
       "note": "at the operator's company enablement measured battlecard use"
+    },
+    {
+      "from": "/metrics/expansion-headroom.md",
+      "to": "/sources/atlassian-q2-fy26-shareholder-letter.md",
+      "rel": "cites",
+      "note": "atl"
+    },
+    {
+      "from": "/metrics/expansion-headroom.md",
+      "to": "/sources/crowdstrike-q4-fy2025-8k.md",
+      "rel": "cites",
+      "note": "crwd"
+    },
+    {
+      "from": "/metrics/expansion-headroom.md",
+      "to": "/sources/informs-ibm-ontarget-edelman.md",
+      "rel": "cites",
+      "note": "ibm"
+    },
+    {
+      "from": "/metrics/expansion-headroom.md",
+      "to": "/areas/renewals-expansion.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/expansion-headroom.md",
+      "to": "/roles/customer-success-operations.md",
+      "rel": "owned_by",
+      "note": ""
     },
     {
       "from": "/metrics/first-response-time.md",
@@ -36282,6 +36626,30 @@
     {
       "from": "/metrics/idle-owned-account-rate.md",
       "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
+      "from": "/metrics/intent-only-account-rate.md",
+      "to": "/sources/forrester-intent-data-providers-2025.md",
+      "rel": "cites",
+      "note": "forr"
+    },
+    {
+      "from": "/metrics/intent-only-account-rate.md",
+      "to": "/sources/gitlab-product-principles-pql.md",
+      "rel": "cites",
+      "note": "gitpql"
+    },
+    {
+      "from": "/metrics/intent-only-account-rate.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/intent-only-account-rate.md",
+      "to": "/roles/marketing-operations.md",
       "rel": "owned_by",
       "note": ""
     },
@@ -38047,6 +38415,24 @@
       "from": "/metrics/pipeline-per-sdr.md",
       "to": "/connective/operating-cadences.md",
       "rel": "reviewed_in",
+      "note": ""
+    },
+    {
+      "from": "/metrics/plays-per-rep-week.md",
+      "to": "/sources/winning-by-design-target-account-list.md",
+      "rel": "cites",
+      "note": "wbd"
+    },
+    {
+      "from": "/metrics/plays-per-rep-week.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/plays-per-rep-week.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
       "note": ""
     },
     {

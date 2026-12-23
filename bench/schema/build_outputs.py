@@ -81,6 +81,8 @@ SPEC = {
         "partner_deals_summary.json": []}, "")},
     "outbound-compliance": {"main": ("../skills/revops-outbound-compliance/examples", {
         "sends.csv": ["row"], "outbound_compliance_summary.json": []}, "")},
+    "account-plays": {"main": ("../skills/revops-account-plays/examples", {
+        "plays.csv": ["account_id"], "account_plays_summary.json": []}, "")},
 }
 
 

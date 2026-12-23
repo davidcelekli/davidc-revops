@@ -1891,6 +1891,61 @@
      }
     }
    }
+  },
+  "account-plays": {
+   "main": {
+    "example_dir": "skills/revops-account-plays/examples",
+    "note": "",
+    "files": {
+     "plays.csv": {
+      "format": "csv",
+      "id_columns": [
+       "account_id"
+      ],
+      "columns": [
+       "rank",
+       "account_id",
+       "account",
+       "owner",
+       "segment",
+       "is_customer",
+       "arr",
+       "play",
+       "priority",
+       "points",
+       "drivers",
+       "contact",
+       "contact_title",
+       "contact_role",
+       "contact_why",
+       "contact_flags",
+       "status",
+       "holdout_group",
+       "total_headroom",
+       "reason_no_play"
+      ]
+     },
+     "account_plays_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "accounts",
+       "as_of",
+       "config_used",
+       "customers",
+       "deferred",
+       "findings",
+       "held",
+       "metrics",
+       "notes",
+       "plays",
+       "signals",
+       "skill",
+       "this_week"
+      ]
+     }
+    }
+   }
   }
  }
 }

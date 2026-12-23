@@ -268,6 +268,27 @@ def outbound_inputs():
     tpl=table("template_id,channel,subject,body,classification,sender_name,postal_address,unsubscribe_link,list_unsubscribe_header",
       ["T-1","email","Quick question","Hi, would a short call next week help?","marketing","Lantern Soft","1 Harbour Road, Halifax","https://lanternsoft.example/unsub","yes"])
     return {"contacts.csv":ct,"suppression.csv":sup,"templates.csv":tpl}
+def account_inputs():
+    acc=table("account_id,account,segment,owner,arr,is_customer,products_owned,seats_licensed,seats_used,edition,employees,renewal_date,health,churn_risk",
+      ["A-1","Tarn Freight","Mid-market","AE-1",120000,"yes","Core",100,120,"Pro",500,"2027-09-01","Green",""],
+      ["A-2","Wick Health","Mid-market","AE-1",110000,"yes","Core",100,40,"Pro",400,"2027-08-01","Red","high"],
+      ["A-3","Yarrow Tools","Mid-market","AE-1",90000,"yes","Core",80,70,"Pro",300,"2027-10-01","Green",""],
+      ["A-4","Zephyr Bank","Mid-market","AE-1",0,"no","",0,0,"",900,"","",""],
+      ["A-5","Umber Retail","Mid-market","AE-1",95000,"yes","Core",80,79,"Pro",350,"2027-06-01","Green",""])
+    cat=table("product,edition,list_price,seat_price",["Core","Standard",20000,200],["Core","Pro",35000,300],["Insights","",25000,""])
+    sig=table("account_id,type,date,value,source,note",
+      ["A-1","hand_raise","2026-12-02","","in-app","Asked for Insights pricing"],
+      ["A-2","usage","2026-12-01","900","product","weekly active users"],
+      ["A-3","usage","2026-12-01","950","product","weekly active users"],
+      ["A-4","intent","2026-12-03","","intent vendor","researching category"],
+      ["A-5","hand_raise","2026-12-04","","in-app","Asked about Insights"])
+    con=table("account_id,name,title,role,last_engaged_date,email",
+      ["A-1","Rosa Lind","VP Ops","economic_buyer","2026-11-20","rosa@tarn.example"],
+      ["A-2","Omar Vale","VP Ops","economic_buyer","2026-11-20","omar@wick.example"],
+      ["A-3","Ines Kort","VP Ops","economic_buyer","2026-11-20","ines@yarrow.example"],
+      ["A-5","Lena Brook","VP Ops","economic_buyer","2026-11-20","lena@umber.example"])
+    holds=table("account_id,reason,until",["A-5","renewal_negotiation","2027-01-31"])
+    return {"accounts.csv":acc,"catalog.csv":cat,"signals.csv":sig,"contacts.csv":con,"holds.csv":holds,"config.json":{"pqa_usage_threshold":500}}
 
 
 def flagged(output, key, value, column, pattern):
@@ -322,6 +343,16 @@ def outbound_compliance_cases():
     ]
 
 
+def account_plays_cases():
+    intent = row(account_id="A-4", play="none")
+    held = row(account_id="A-5", play="none")
+    return account_inputs(), [
+        check("protect-before-expand", "plays.csv", row(account_id="A-2", play="protect")),
+        check("hand-raise-expand", "plays.csv", row(account_id="A-1", play="expand")),
+        check("usage-over-threshold-expand", "plays.csv", row(account_id="A-3", play="expand")),
+        check("intent-only-decoy", "plays.csv", row(account_id="A-4", play="expand"), absent=True, requires=intent),
+        check("held-account-decoy", "plays.csv", row(account_id="A-5", play="expand"), absent=True, requires=held),
+    ]
 
 
 def scenarios():
@@ -339,6 +370,7 @@ def scenarios():
         ("ridgecommit", "deal-inspection", "subscription", "2026-12-08", deal_inspection_cases()),
         ("alderchannel", "partner-deals", "subscription", "2026-12-08", partner_deals_cases()),
         ("lanternsend", "outbound-compliance", "subscription", "2026-12-08", outbound_compliance_cases()),
+        ("tarnbook", "account-plays", "subscription", "2026-12-08", account_plays_cases()),
     ]
 
 

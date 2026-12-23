@@ -23,6 +23,7 @@ sources:
   - { id: lemkinvp, resource: /sources/saastr-vp-cs-quotas.md }
   - { id: tunguzcomp, resource: /sources/tunguz-csm-comp-2015.md }
 x-revops-relations:
+  - { rel: signalled_by, to: /metrics/expansion-headroom.md, note: "headroom on accounts nobody is working" }
   - { rel: occurs_in, to: /areas/customer-success.md }
   - { rel: occurs_in, to: /areas/renewals-expansion.md }
   - { rel: signalled_by, to: /metrics/lead-reassignment-rate.md, note: "expansion leads moved between sales and CS" }

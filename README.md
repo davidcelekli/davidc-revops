@@ -25,6 +25,7 @@ or a CSV import file with `--execute` after writing a rollback file. The other s
 | [`revops-cpq`](skills/revops-cpq/SKILL.md) | What does this quote cost, does any discount need approval, and can we produce and sign the order form? | ready |
 | [`revops-contract-extract`](skills/revops-contract-extract/SKILL.md) | What does the signed paper actually say: prices, term, renewal, notice and payment terms, with page citations? | ready |
 | [`revops-call-notes-to-crm`](skills/revops-call-notes-to-crm/SKILL.md) | What did the call change: which CRM fields are missing or out of date, each with the sentence it came from? | ready |
+| [`revops-account-plays`](skills/revops-account-plays/SKILL.md) | Which play should each account in a book get this week (protect, expand or new-logo), why, with whom, and what blocks it? | ready |
 | [`revops-renewals`](skills/revops-renewals/SKILL.md) | Which renewals and notice deadlines are coming, where is uplift owed or capped, which accounts are at risk, how is retention trending? | ready |
 | [`revops-stage-conversion`](skills/revops-stage-conversion/SKILL.md) | How do deals really move: where they stall or die, conversion by deal type, and how contacts, touchpoints and gaps between them relate to winning? | ready |
 | [`revops-board-deck-check`](skills/revops-board-deck-check/SKILL.md) | Is every number in this QBR or board deck true, and can we build one where every number traces to the data? | ready |
@@ -77,8 +78,8 @@ agents load.
 | [Renewal and expansion](https://davidcelekli.com/wiki/stages/renewal-expansion) | Renewal ownership and timing, churn classification, usage renewals and retention metrics |
 | [The RevOps operating system](https://davidcelekli.com/wiki/stages/revops-operating-system) | Planning and quotas, data model, systems, handoffs, reporting, cadences, enablement and RevOps team design |
 
-Beneath the stages are 95 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
-26 segments and 39 cases, with 610 source notes. Pages are linked by typed relations, so an agent can
+Beneath the stages are 100 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
+26 segments and 41 cases, with 619 source notes. Pages are linked by typed relations, so an agent can
 walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
 
 **Every metric has one machine-readable definition.** Each metric page's header carries:
@@ -326,6 +327,7 @@ Last updated 17 December 2026 (Python 3, Node 24):
 
 | Suite | Tests | Result |
 |---|---|---|
+| revops-account-plays | 84 | pass |
 | revops-billing-collections | 154 | pass |
 | revops-board-deck-check | 176 | pass |
 | revops-call-notes-to-crm | 249 | pass |
@@ -426,6 +428,7 @@ revops-icp-scoring            fit score per account
 revops-outbound-compliance    check consent, opt-outs, templates and ownership before an outbound send
 revops-lead-lifecycle         route each lead to the right owner fast, and hand it off cleanly
 revops-territories            balanced books, built on fit and potential
+revops-account-plays          the next play for each account in a book, with its reasons and limits
 revops-quota-capacity         enough ramped reps for the target, fair quotas, a comp plan that pays for the right things
 revops-marketing-performance  which channels bring pipeline that wins, and what it costs to get it back
 revops-pipeline-health-forecast      coverage, deal risk, forecast

@@ -125,6 +125,7 @@ license: MIT
 
 # Metrics
 
+* [Accounts per rep](metrics/accounts-per-rep.md) *(draft)* - Number of accounts owned by each rep, compared with the range for the rep's deal-size band. Also called: book size.
 * [ARR bridge](metrics/arr-bridge.md) - How annual recurring revenue moved from the start to the end of a period: new, expansion, contraction and churn. Also called: ARR waterfall, leaky bucket, MRR bridge.
 * [ARR per employee (ARR per FTE)](metrics/arr-per-employee.md) - Annual recurring revenue divided by full-time-equivalent headcount. Also called: ARR per FTE.
 * [Automation failure rate](metrics/automation-failure-rate.md) - Share of CRM automation runs in a period that end in an error, plus a count of active automations that failed or ran nothing at all. Also called: workflow error rate.
@@ -151,7 +152,9 @@ license: MIT
 * [Deal desk turnaround time](metrics/deal-desk-turnaround-time.md) - Time from a complete deal desk request to its decision, with first-time approval accuracy tracked alongside.
 * [Deal profile by segment](metrics/deal-profile-by-segment.md) - Average deal size, sales cycle and win rate in each segment: the check that segments really differ.
 * [Duplicate record rate](metrics/duplicate-record-rate.md) - Share of account, contact and lead records that duplicate another record of the same object, by a written matching key. Also called: duplicate rate.
+* [Economic buyer coverage](metrics/economic-buyer-coverage.md) *(draft)* - Share of planned account plays whose account has an economic buyer on file who was engaged within the set window.
 * [Enablement content usage](metrics/enablement-content-usage.md) - How much of the enablement library reps actually use, and on which deals: opens of playbooks, SOPs and battlecards by rep, page and open opportunity. Also called: content adoption.
+* [Expansion headroom](metrics/expansion-headroom.md) *(draft)* - List-price value an account could still buy: products it doesn't own, seats used beyond those licensed, and the gap to a higher edition, reported per axis and in total. Also called: whitespace, wallet gap.
 * [First response time](metrics/first-response-time.md) - Time from a customer raising a support ticket to the first human reply, reported by support tier against that tier's target. Also called: FRT, first reply time.
 * [Forecast accuracy](metrics/forecast-accuracy.md) - How far the forecast made at a fixed point in a period was from the actual result, measured the same way every period. Also called: forecast error.
 * [Forecast category conversion](metrics/forecast-category-conversion.md) - For each forecast category (commit, best case, pipeline), the share of its value at a fixed point in the period that closed won in the period.
@@ -159,6 +162,7 @@ license: MIT
 * [Gross revenue retention (GRR)](metrics/gross-revenue-retention.md) - Share of recurring revenue from existing customers kept over a period, counting churn and downgrades but not expansion, so it can't exceed 100%. Also called: GRR, gross dollar retention, GDR.
 * [Health score churn lift](metrics/health-score-churn-lift.md) - How much more often accounts the health score marked at risk actually churned, compared with all accounts: the check that the score predicts anything. Also called: churn lift.
 * [Idle owned account rate](metrics/idle-owned-account-rate.md) - Share of accounts with an owner but no open opportunity and no activity for longer than the agreed period. Also called: dormant account rate.
+* [Intent-only account rate](metrics/intent-only-account-rate.md) *(draft)* - Share of accounts with a fresh signal whose only fresh signals are third-party intent or hiring data.
 * [Lead disposition coverage](metrics/lead-disposition-coverage.md) - Share of worked leads that reach an outcome (qualified, disqualified, nurture or recycled) within the SLA window.
 * [Lead distribution balance](metrics/lead-distribution-balance.md) - How evenly routed leads are spread across the reps in a team, adjusted for each rep's capacity.
 * [Lead reassignment rate](metrics/lead-reassignment-rate.md) - Share of routed leads whose owner changes after the first assignment. Also called: lead re-routing rate.
@@ -181,6 +185,7 @@ license: MIT
 * [Partner credit coverage](metrics/partner-credit-coverage.md) *(draft)* - Share of won partner-credited deals whose credit and any partner discount rest on an approved registration that was active on the booking date.
 * [Pipeline coverage](metrics/pipeline-coverage.md) - Open pipeline for a period divided by the target still to be closed in it. Also called: coverage ratio, to-go coverage.
 * [Pipeline per SDR](metrics/pipeline-per-sdr.md) - Value of qualified pipeline created per ramped SDR per year: the output measure for a business development team.
+* [Plays per rep per week](metrics/plays-per-rep-week.md) *(draft)* - Number of new account plays scheduled for each rep this week, against the weekly cap.
 * [PQA conversion to opportunity](metrics/pqa-to-opportunity-rate.md) - Share of product qualified accounts that a rep works and turns into an opportunity within an agreed time. Also called: PQA conversion rate.
 * [Product adoption depth](metrics/product-adoption-depth.md) - How much of what a customer bought, or could use, they actually use: share of licences active, products or modules in use, use cases live, or integrations connected. Also called: licence utilisation, seat utilisation.
 * [Quota attainment](metrics/quota-attainment.md) - Each seller's closed, credited result as a share of quota, and the share of sellers at or above quota. Also called: attainment.
@@ -283,9 +288,11 @@ license: MIT
 * [GitHub Sponsors: Dispute response and case expiry](cases/public-github-sponsors-disputes.md) - GitHub Sponsors receives one-time and recurring payments in support of open-source work.
 * [Public case: GitLab's published deal desk process and its service levels](cases/public-gitlab-deal-desk.md) - How GitLab runs its deal desk in the open: case-based intake, written service levels, approval rules and quarterly results against target, including a missed quarter.
 * [Honeycomb: Co-sell registration and partner credit](cases/public-honeycomb-partner-registration.md) - An observability vendor co-sold through a cloud marketplace.
+* [Public case: IBM estimates each account's wallet and moves sellers to it (2010)](cases/public-ibm-ontarget-wallet.md) *(draft)* - IBM's OnTARGET and MAP tools found sales opportunities at existing accounts and non-customers, estimated each account's wallet, and moved part of the sales force to accounts with higher expected revenue.
 * [Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)](cases/public-ibm-uncapped-commissions.md) *(draft)* - Three US appeals decisions on IBM's sales incentive plans: discretion clauses defeated contract and wage claims, but plan presentations promising uncapped earnings let fraud claims go ahead.
 * [Intercom: Staged subscription billing cutover](cases/public-intercom-billing-cutover.md) - Intercom redesigned billing to support multiple purchase paths and more flexible pricing.
 * [Intercom: Narrow AI support pilot and escalation](cases/public-intercom-support-pilot.md) - Intercom wanted to meet growing support demand while improving coverage.
+* [Public case: LinkedIn ranks every account in a rep's book, with the reasons (2023)](cases/public-linkedin-account-prioritizer.md) *(draft)* - LinkedIn built an engine that scores each account in an account director's book, explains the top drivers, and tested it by showing scores for a random half of each rep's accounts.
 * [Lowe’s: Incident reviews with accountable follow-through](cases/public-lowes-incident-learning.md) - The retailer needed to restore ecommerce services promptly when incidents disrupted customers.
 * [M4 competition: Benchmarking time-series forecasts](cases/public-m4-forecast-benchmarks.md) - The M4 researchers wanted comparable empirical evidence on forecasting approaches.
 * [Meritage Homes: Field coverage and seller incentives](cases/public-meritage-field-coverage.md) - A homebuilder wanted sellers to work more deliberately with local realtors.
@@ -373,6 +380,7 @@ license: MIT
 * [Atlassian Corp Form 10-K for FY2026](sources/atlassian-10k-fy2026.md)
 * [Atlassian F-1 registration statement (2015)](sources/atlassian-f1-2015.md)
 * [Notice of FY26 Cloud Pricing Changes from Atlassian](sources/atlassian-fy26-cloud-pricing-notice.md)
+* [Atlassian: second quarter fiscal 2026 shareholder letter](sources/atlassian-q2-fy26-shareholder-letter.md)
 * [Preparing a private offer for your AWS Marketplace product](sources/aws-marketplace-private-offers-docs.md)
 * [AWS Partner Central: opportunity rules](sources/aws-partner-central-opportunities.md)
 * [Germany: Federal Labour Court, 13 March 1984, 1 ABR 57/82 (commission scheme)](sources/bag-1-abr-57-82-commission.md)
@@ -451,6 +459,7 @@ license: MIT
 * [Crayon: state of market intelligence 2026](sources/crayon-market-intelligence-2026.md)
 * [Crayon's 2025 State of CI Report](sources/crayon-state-of-ci-2025.md)
 * [Creatio Academy: assess opportunities with MEDDPICC](sources/creatio-meddpicc.md)
+* [CrowdStrike: fourth quarter fiscal 2025 results (Form 8-K exhibit)](sources/crowdstrike-q4-fy2025-8k.md)
 * [CRTC: Canada's anti-spam legislation FAQ and the Act](sources/crtc-casl-faq.md)
 * [AI Consensus Assessments Initiative Questionnaire (AI-CAIQ)](sources/csa-ai-caiq.md)
 * [Cloud Security Alliance: what is CAIQ?](sources/csa-caiq.md)
@@ -511,6 +520,7 @@ license: MIT
 * [MongoDB (MDB) Q4 2024 Earnings Call Transcript](sources/fool-mongodb-q4-fy24-call.md)
 * [Forma.ai: the expert guide to SPIFFs](sources/forma-spiffs-2025.md)
 * [The Demand Waterfall: what sales operations needs to know](sources/forrester-demand-waterfall-2018.md)
+* [Forrester: how to evaluate intent data providers (2025)](sources/forrester-intent-data-providers-2025.md)
 * [Forrester debuts next-generation B2B Revenue Waterfall](sources/forrester-revenue-waterfall-2021.md)
 * [One year at Forrester, three familiar RevOps challenges](sources/forrester-revops-challenges-2026.md)
 * [Revenue operations: nine myths and two realities](sources/forrester-revops-myths-2023.md)
@@ -566,6 +576,7 @@ license: MIT
 * [GitLab Handbook: sales order processing](sources/gitlab-order-processing.md)
 * [GitLab Handbook: transitioning accounts from pre-sales to post-sales](sources/gitlab-presales-postsales-transition.md)
 * [GitLab Handbook: procurement](sources/gitlab-procurement.md)
+* [GitLab Handbook: product principles, product-qualified leads](sources/gitlab-product-principles-pql.md)
 * [GitLab Handbook: Sales Commissions](sources/gitlab-sales-commissions-job-family.md)
 * [GitLab: fiscal 2021 sales compensation plan (archived handbook)](sources/gitlab-sales-comp-plan-fy21.md)
 * [GitLab Handbook: Sales Development](sources/gitlab-sales-development-handbook.md)
@@ -627,6 +638,7 @@ license: MIT
 * [IFRS 15 Revenue from Contracts with Customers](sources/ifrs15-standard-page.md)
 * [Model for Improvement and PDSA](sources/ihi-model-for-improvement.md)
 * [INFORMS: setting prices centrally yields higher profits than local pricing](sources/informs-central-pricing-2015.md)
+* [INFORMS: IBM's OnTARGET and MAP sales tools (Edelman Prize finalist)](sources/informs-ibm-ontarget-edelman.md)
 * [The InsideSales.com/MIT Lead Response Management Study (summary)](sources/insidesales-mit-lead-response-2007.md)
 * [Intercom: Staged subscription billing cutover source](sources/intercom-billing-cutover.md)
 * [Customer Service Transformation Report 2026](sources/intercom-cs-transformation-2026.md)
@@ -668,6 +680,7 @@ license: MIT
 * [Larkin: the cost of high-powered incentives, employee gaming in enterprise software sales](sources/larkin-gaming-enterprise-software-2014.md)
 * [Larkin: the cost of high-powered incentives (working paper)](sources/larkin-hbs-wp-2013.md)
 * [The Rise of the Forward Deployed Engineer and How To Do the Job Right](sources/latent-space-fde-best-practices.md)
+* [Lawrence et al.: operations research improves sales force productivity at IBM (Interfaces, 2010)](sources/lawrence-2010-ibm-sales-productivity.md)
 * [LeanData: reassigning records owned by inactive users](sources/leandata-inactive-owner-reassignment.md)
 * [$1M to $10M: The enterprise sales playbook with Jen Abel](sources/lenny-abel-enterprise-2025.md)
 * [The ultimate guide to founder-led sales | Jen Abel (JJELLYFISH)](sources/lenny-abel-founder-led-2024.md)
@@ -682,6 +695,7 @@ license: MIT
 * [He saved OpenAI, invented the "Like" button, and built Google Maps: Bret Taylor (Sierra)](sources/lenny-taylor-sierra-2025.md)
 * [The new AI growth playbook for 2026 | How Lovable hit $200M ARR in one year](sources/lenny-verna-lovable-2025.md)
 * [Libby and Lindsay: a survey of North American budgeting practice (2010)](sources/libby-lindsay-2010-budgeting-survey.md)
+* [Jena, Yang and Tan: account prioritisation engine with explainable AI (KDD 2023)](sources/linkedin-account-prioritizer-2023.md)
 * [The 95-5 Rule](sources/linkedin-b2b-institute-95-5.md)
 * [Little’s Law for stable queues](sources/little-queuing-law.md)
 * [Lowe’s: Incident reviews with accountable follow-through source](sources/lowes-incident-learning.md)
@@ -909,6 +923,7 @@ license: MIT
 * [UK: Information and Consultation of Employees Regulations 2004](sources/uk-ice-regulations-2004.md)
 * [State of B2B Payments 2024](sources/upflow-b2b-payments-2024.md)
 * [Upwork Form 10-K for FY2025](sources/upwork-10k-fy25.md)
+* [UserGems: champion tracking](sources/usergems-champion-tracking.md)
 * [UserGems customer story: Greenhouse](sources/usergems-greenhouse-case.md)
 * [UserGems customer story: Outreach](sources/usergems-outreach-case.md)
 * [The first 100 days of building a RevOps engine with Rosalyn Santa Elena](sources/usergems-santa-elena-revops.md)
@@ -925,6 +940,7 @@ license: MIT
 * [Winning by Design: SPICED and the Bowtie standard](sources/wbd-spiced-and-bowtie.md)
 * [Workday Form 10-K FY2026](sources/wday-10k-fy2026.md)
 * [Weflow: how to measure sales pipeline health](sources/weflow-pipeline-health.md)
+* [Winning by Design: calculating your target account list](sources/winning-by-design-target-account-list.md)
 * [Netherlands: Works Councils Act article 27 (consent right)](sources/wor-27-consent-right.md)
 * [Workato: B2B lead response times across 114 companies](sources/workato-lead-response.md)
 * [Workday Adaptive Planning: settings for plan versions](sources/workday-adaptive-plan-versions.md)

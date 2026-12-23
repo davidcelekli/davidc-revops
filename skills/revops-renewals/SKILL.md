@@ -31,6 +31,7 @@ cite the primary source when available, and separate public findings from client
 | "Which usage customers will run out of commitment before renewal?" | this skill, with `--usage` |
 | "Which signals should our health score use, and which of them actually predict churn?" | this skill, with `--profile` (and `--signals-long` for your own signals) |
 | "Are renewal opportunities created in time?", "who owns expansion?" | this skill, with `--opportunities` |
+| Which accounts to expand or protect this week, with a named contact and a weekly cap per rep | `revops-account-plays` |
 | Reading the contract itself (term, notice, cap with page citations) | `revops-contract-extract` first, then this skill on its output |
 | A dashboard of the ARR bridge or retention | `revops-dashboards` (its one-period window, `"window": "period"`, matches retention.csv's bridge_* columns; its default is trailing 12 months) |
 | Writing the renewal email or running the save play | not this skill (see `customer-success`) |
