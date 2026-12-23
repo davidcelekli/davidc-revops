@@ -333,7 +333,7 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | revops-call-notes-to-crm | 249 | pass |
 | revops-complete-audit | 140 | pass |
 | revops-contract-extract (Node) | 771 | pass |
-| revops-cpq (Node) | 329 | pass |
+| revops-cpq (Node) | 334 | pass |
 | revops-crm-data-audit | 333 | pass |
 | revops-dashboards | 461 | pass |
 | revops-deal-desk | 374 | pass |
