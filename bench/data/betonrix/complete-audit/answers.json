@@ -5,29 +5,22 @@
    "evidence": "interview",
    "heard": []
   },
-  "CAD-Q01": {
-   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+  "BIL-Q08": {
+   "answer": "Nobody owns it. We notice when cash is short.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "reviews-without-actions"
+    "overdue-invoices-not-chased"
    ]
   },
-  "CPQ-Q07": {
-   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "CSM-Q01": {
-   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+  "CWH-Q04": {
+   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
    "evidence": "interview",
    "heard": []
   },
   "DDK-Q01": {
-   "answer": "It depends who you ask. Approvals are in chat.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unclear-discount-authority"
-   ]
+   "answer": "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval.",
+   "evidence": "interview",
+   "heard": []
   },
   "DMO-Q08": {
    "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
@@ -36,29 +29,29 @@
     "undocumented-crm-fields"
    ]
   },
-  "FIN-Q08": {
-   "answer": "Eleven. Most were promises in emails that never reached us.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "side-terms-outside-deal-desk"
-   ]
-  },
   "ICP-Q01": {
    "answer": "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
    "evidence": "interview",
    "heard": []
   },
-  "LLC-Q01": {
-   "answer": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers.",
+  "ICP-Q11": {
+   "answer": "From the target. We divided it by the open seats and hired against that.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "undefined-lifecycle-stages"
+    "quota-without-capacity"
    ]
   },
   "LLC-Q04": {
    "answer": "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
    "evidence": "interview",
    "heard": []
+  },
+  "MKT-Q01": {
+   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "marketing-measured-on-lead-volume"
+   ]
   },
   "ONB-Q01": {
    "answer": "A name and a start date. The CSM asks the customer why they bought.",
@@ -87,9 +80,18 @@
    ]
   },
   "PIP-Q05": {
-   "answer": "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
-   "evidence": "interview",
-   "heard": []
+   "answer": "Three times quota, for every team, because that is the rule everyone uses.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "fixed-coverage-rule"
+   ]
+  },
+  "PLN-Q18": {
+   "answer": "One plan for everyone, emailed in March. Nobody asked the German works council, and half the Californians never signed.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "comp-change-without-required-steps"
+   ]
   },
   "REN-Q10": {
    "answer": "We know the total. The reason is blank on most of them.",
@@ -98,22 +100,20 @@
     "churn-not-classified"
    ]
   },
-  "RTD-Q01": {
-   "answer": "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
+  "REN-Q11": {
+   "answer": "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
    "evidence": "interview",
    "heard": []
   },
-  "SAL-Q03": {
-   "answer": "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+  "RPT-Q03": {
+   "answer": "Once, in March. Now each metric has one owner and one formula, on the first page.",
    "evidence": "interview",
    "heard": []
   },
-  "SYS-Q04": {
-   "answer": "Straight in production on a Friday. We found out on Monday.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "untested-automation-changes"
-   ]
+  "SDR-Q10": {
+   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+   "evidence": "interview",
+   "heard": []
   }
  },
  "maturity": {

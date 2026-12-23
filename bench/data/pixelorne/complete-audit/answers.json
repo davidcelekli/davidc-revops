@@ -1,10 +1,10 @@
 {
  "answers": {
-  "BIL-Q06": {
-   "answer": "They found out from the invoice. We refunded about forty and stopped counting.",
+  "CAD-Q02": {
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "pricing-change-surprises-customers"
+    "forecast-call-on-stale-data"
    ]
   },
   "CPQ-Q07": {
@@ -22,19 +22,24 @@
    "evidence": "interview",
    "heard": []
   },
-  "DMO-Q03": {
-   "answer": "From whatever was typed at signup. One group is eleven accounts in three segments, with no parent.",
+  "ENB-Q02": {
+   "answer": "In a shared drive, with no owner. The main battlecard is about a product they stopped selling in 2023.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "account-hierarchy-missing"
+    "stale-playbooks-and-battlecards"
+   ]
+  },
+  "FIN-Q08": {
+   "answer": "Eleven. Most were promises in emails that never reached us.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "side-terms-outside-deal-desk"
    ]
   },
   "ICP-Q02": {
-   "answer": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "segments-dont-predict-deals"
-   ]
+   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
+   "evidence": "interview",
+   "heard": []
   },
   "ICP-Q04": {
    "answer": "On nothing. They follow who joined first, and two reps have most of the good accounts.",
@@ -45,11 +50,6 @@
   },
   "LLC-Q13": {
    "answer": "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "LLC-Q18": {
-   "answer": "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
    "evidence": "interview",
    "heard": []
   },
@@ -77,12 +77,10 @@
    "evidence": "interview",
    "heard": []
   },
-  "PIP-Q06": {
-   "answer": "It depends on the report. Some leave out the no-decisions, some divide by everything opened.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "undefined-win-rate"
-   ]
+  "PIP-Q18": {
+   "answer": "The rep sets a revisit date from the reason, the competitor's renewal for most. Ops sends the due list monthly; no-need losses aren't on it.",
+   "evidence": "interview",
+   "heard": []
   },
   "PLN-Q01": {
    "answer": "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap.",
@@ -96,11 +94,6 @@
     "redlines-on-every-deal"
    ]
   },
-  "REN-Q01": {
-   "answer": "120 days, or 180 for anything marked at risk. One started at two weeks last quarter: the customer had signed a 60-day pilot.",
-   "evidence": "interview",
-   "heard": []
-  },
   "REN-Q11": {
    "answer": "We put the commitment in the month it was signed, like any booking, and call that the revenue.",
    "evidence": "interview, and the export it named",
@@ -113,6 +106,13 @@
    "evidence": "interview, and the export it named",
    "heard": [
     "agent-workflows-without-an-owner"
+   ]
+  },
+  "SYS-Q04": {
+   "answer": "Straight in production on a Friday. We found out on Monday.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untested-automation-changes"
    ]
   }
  },

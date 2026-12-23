@@ -7,6 +7,11 @@
     "forecast-call-on-stale-data"
    ]
   },
+  "CPQ-Q07": {
+   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+   "evidence": "interview",
+   "heard": []
+  },
   "CPQ-Q09": {
    "answer": "We don't know. Billing finds them one by one and changes the invoice by hand.",
    "evidence": "interview, and the export it named",
@@ -26,8 +31,8 @@
     "context-lost-at-cs-handoff"
    ]
   },
-  "DMO-Q03": {
-   "answer": "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+  "DDK-Q04": {
+   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
    "evidence": "interview",
    "heard": []
   },
@@ -43,23 +48,11 @@
     "sla-breaches-not-tracked"
    ]
   },
-  "LLC-Q03": {
-   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
-   "evidence": "interview",
-   "heard": []
-  },
   "LLC-Q07": {
    "answer": "It is closed as lost and nobody looks again.",
    "evidence": "interview, and the export it named",
    "heard": [
     "no-recycle-path"
-   ]
-  },
-  "LLC-Q13": {
-   "answer": "It sits with no owner. We found ninety of them last month.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unassigned-leads"
    ]
   },
   "LLC-Q18": {
@@ -74,10 +67,12 @@
     "onboarding-without-success-criteria"
    ]
   },
-  "PIP-Q07": {
-   "answer": "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
-   "evidence": "interview",
-   "heard": []
+  "PIP-Q01": {
+   "answer": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "seller-activity-stages"
+   ]
   },
   "PLN-Q07": {
    "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
@@ -96,6 +91,11 @@
     "unclear-expansion-ownership"
    ]
   },
+  "SAL-Q03": {
+   "answer": "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
+   "evidence": "interview",
+   "heard": []
+  },
   "SAL-Q04": {
    "answer": "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
    "evidence": "interview",
@@ -108,11 +108,11 @@
     "sdr-handoff-without-criteria"
    ]
   },
-  "SYS-Q04": {
-   "answer": "Straight in production on a Friday. We found out on Monday.",
+  "SYS-Q06": {
+   "answer": "Maybe forty, in three tools. Two of them assign the owner, and we don't know which runs last.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "untested-automation-changes"
+    "opaque-routing-rules"
    ]
   }
  },

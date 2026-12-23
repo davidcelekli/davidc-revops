@@ -1,22 +1,15 @@
 {
  "answers": {
-  "BIL-Q01": {
-   "answer": "Typed from the order form. One in ten has a different quantity from the quote.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "quote-order-mismatch"
-   ]
-  },
   "BIL-Q03": {
    "answer": "The meter writes the line at the contract rate, and finance samples ten a month.",
    "evidence": "interview",
    "heard": []
   },
-  "CAD-Q01": {
-   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+  "BIL-Q06": {
+   "answer": "They found out from the invoice. We refunded about forty and stopped counting.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "reviews-without-actions"
+    "pricing-change-surprises-customers"
    ]
   },
   "CAD-Q05": {
@@ -26,17 +19,17 @@
     "forecast-bias"
    ]
   },
+  "CPQ-Q01": {
+   "answer": "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+   "evidence": "interview",
+   "heard": []
+  },
   "CSM-Q03": {
    "answer": "When the renewal comes up. There is no date of last contact anywhere.",
    "evidence": "interview, and the export it named",
    "heard": [
     "contact-only-at-renewal"
    ]
-  },
-  "CWH-Q04": {
-   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
-   "evidence": "interview",
-   "heard": []
   },
   "FCS-Q01": {
    "answer": "Each manager calls a number from experience; commit means whatever they need it to mean.",
@@ -45,11 +38,6 @@
     "forecast-without-category-rules"
    ]
   },
-  "ICP-Q02": {
-   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
-   "evidence": "interview",
-   "heard": []
-  },
   "ICP-Q11": {
    "answer": "From the target. We divided it by the open seats and hired against that.",
    "evidence": "interview, and the export it named",
@@ -57,18 +45,18 @@
     "quota-without-capacity"
    ]
   },
-  "LLC-Q11": {
-   "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "LLC-Q01": {
+   "answer": "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q07": {
+   "answer": "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
    "evidence": "interview",
    "heard": []
   },
   "LLC-Q14": {
    "answer": "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "ONB-Q01": {
-   "answer": "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
    "evidence": "interview",
    "heard": []
   },
@@ -80,17 +68,26 @@
    ]
   },
   "PIP-Q06": {
-   "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+   "answer": "It depends on the report. Some leave out the no-decisions, some divide by everything opened.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undefined-win-rate"
+   ]
+  },
+  "PIP-Q07": {
+   "answer": "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
    "evidence": "interview",
    "heard": []
+  },
+  "PIP-Q18": {
+   "answer": "Nobody. Closed lost is the end of it; we've found old losses come back to a competitor's renewal without us.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "lost-deals-never-reopened"
+   ]
   },
   "PSC-Q03": {
    "answer": "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "REN-Q03": {
-   "answer": "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
    "evidence": "interview",
    "heard": []
   },
@@ -101,6 +98,11 @@
     "churn-not-classified"
    ]
   },
+  "REN-Q11": {
+   "answer": "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
+   "evidence": "interview",
+   "heard": []
+  },
   "RPT-Q06": {
    "answer": "An analyst, from eight exports, for four days. The two decks had different churn last time.",
    "evidence": "interview, and the export it named",
@@ -108,12 +110,10 @@
     "decks-built-by-hand"
    ]
   },
-  "RTD-Q07": {
-   "answer": "One agent that books meetings. Support owns it and fixes it; we have no figure from before it started.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "ai-sdr-without-baseline"
-   ]
+  "SAL-Q13": {
+   "answer": "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
+   "evidence": "interview",
+   "heard": []
   }
  },
  "maturity": {

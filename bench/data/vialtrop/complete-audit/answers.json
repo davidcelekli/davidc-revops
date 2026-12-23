@@ -7,17 +7,17 @@
     "pricing-change-surprises-customers"
    ]
   },
-  "CAD-Q01": {
-   "answer": "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "CPQ-Q07": {
-   "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
+  "CAD-Q02": {
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "product-launched-before-quoting-ready"
+    "forecast-call-on-stale-data"
    ]
+  },
+  "CSM-Q01": {
+   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+   "evidence": "interview",
+   "heard": []
   },
   "CSM-Q09": {
    "answer": "To the web form, so it lands with a random new-business rep and takes a week to come back.",
@@ -26,22 +26,34 @@
     "owned-account-leads-misrouted"
    ]
   },
-  "DDK-Q01": {
-   "answer": "It depends who you ask. Approvals are in chat.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unclear-discount-authority"
-   ]
+  "DMO-Q08": {
+   "answer": "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+   "evidence": "interview",
+   "heard": []
   },
   "FCS-Q01": {
    "answer": "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
    "evidence": "interview",
    "heard": []
   },
-  "LLC-Q11": {
-   "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+  "ICP-Q05": {
+   "answer": "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
    "evidence": "interview",
    "heard": []
+  },
+  "LLC-Q07": {
+   "answer": "It is closed as lost and nobody looks again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "no-recycle-path"
+   ]
+  },
+  "LLC-Q11": {
+   "answer": "Somewhere in three tools. The person who built it left, and nobody dares touch it.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "opaque-routing-rules"
+   ]
   },
   "LLC-Q13": {
    "answer": "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
@@ -53,24 +65,15 @@
    "evidence": "interview",
    "heard": []
   },
-  "MKT-Q01": {
-   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "marketing-measured-on-lead-volume"
-   ]
-  },
   "PIP-Q06": {
    "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
    "evidence": "interview",
    "heard": []
   },
-  "PSC-Q06": {
-   "answer": "Everyone negotiates, even at two thousand a year. Legal sees every contract.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "redlines-on-every-deal"
-   ]
+  "PIP-Q18": {
+   "answer": "The rep sets a revisit date from the reason, the competitor's renewal for most. Ops sends the due list monthly; no-need losses aren't on it.",
+   "evidence": "interview",
+   "heard": []
   },
   "REN-Q02": {
    "answer": "Nobody calls between onboarding and the renewal notice.",
@@ -79,27 +82,17 @@
     "contact-only-at-renewal"
    ]
   },
-  "REN-Q05": {
-   "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
+  "RTD-Q07": {
+   "answer": "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
    "evidence": "interview",
    "heard": []
   },
-  "RPT-Q03": {
-   "answer": "Once, in March. Now each metric has one owner and one formula, on the first page.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "SDR-Q07": {
-   "answer": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June.",
+  "SAL-Q13": {
+   "answer": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one.",
    "evidence": "interview, and the export it named",
    "heard": [
     "unplanned-ramp-and-attrition"
    ]
-  },
-  "SUP-Q02": {
-   "answer": "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
-   "evidence": "interview",
-   "heard": []
   },
   "SYS-Q02": {
    "answer": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in.",
@@ -113,6 +106,13 @@
    "evidence": "interview, and the export it named",
    "heard": [
     "booked-deal-differs-from-contract"
+   ]
+  },
+  "SYS-Q04": {
+   "answer": "Straight in production on a Friday. We found out on Monday.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "untested-automation-changes"
    ]
   }
  },

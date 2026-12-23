@@ -1,27 +1,48 @@
 {
  "answers": {
-  "BIL-Q03": {
-   "answer": "Someone exports the meter and types the overage. Nobody compares it with the rate in the contract.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unbilled-usage"
-   ]
-  },
   "BIL-Q06": {
    "answer": "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded.",
    "evidence": "interview",
    "heard": []
+  },
+  "CAD-Q04": {
+   "answer": "Nothing changed. The same forty deals with last quarter's dates are on the list again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-pipeline"
+   ]
+  },
+  "CPQ-Q07": {
+   "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "product-launched-before-quoting-ready"
+   ]
   },
   "CWH-Q02": {
    "answer": "The desk checks every one. Last quarter it found two differences and fixed both before the invoice.",
    "evidence": "interview",
    "heard": []
   },
-  "DDK-Q09": {
-   "answer": "The rep says yes and tells engineering after the signature. Two of those are still not built.",
+  "DDK-Q01": {
+   "answer": "It depends who you ask. Approvals are in chat.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "custom-deal-without-feasibility-check"
+    "unclear-discount-authority"
+   ]
+  },
+  "DMO-Q08": {
+   "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undocumented-crm-fields"
+   ]
+  },
+  "FIN-Q01": {
+   "answer": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "conflicting-metric-definitions"
    ]
   },
   "ICP-Q02": {
@@ -30,11 +51,9 @@
    "heard": []
   },
   "LLC-Q03": {
-   "answer": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "stale-scoring-model"
-   ]
+   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+   "evidence": "interview",
+   "heard": []
   },
   "LLC-Q07": {
    "answer": "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
@@ -77,13 +96,6 @@
    "evidence": "interview",
    "heard": []
   },
-  "PLN-Q01": {
-   "answer": "It started from the board's number, divided by the reps we have. Nobody asked if they could carry it.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "quota-without-capacity"
-   ]
-  },
   "REN-Q05": {
    "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
    "evidence": "interview",
@@ -97,22 +109,10 @@
    ]
   },
   "RPT-Q06": {
-   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "RTD-Q07": {
-   "answer": "One agent that books meetings. Support owns it and fixes it; we have no figure from before it started.",
+   "answer": "An analyst, from eight exports, for four days. The two decks had different churn last time.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "ai-sdr-without-baseline"
-   ]
-  },
-  "SYS-Q06": {
-   "answer": "Maybe forty, in three tools. Two of them assign the owner, and we don't know which runs last.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "opaque-routing-rules"
+    "decks-built-by-hand"
    ]
   }
  },

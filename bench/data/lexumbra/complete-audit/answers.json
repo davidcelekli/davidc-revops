@@ -1,5 +1,10 @@
 {
  "answers": {
+  "CAD-Q01": {
+   "answer": "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
+   "evidence": "interview",
+   "heard": []
+  },
   "CPQ-Q01": {
    "answer": "In a spreadsheet on the rep's laptop; most are never linked to a deal.",
    "evidence": "interview, and the export it named",
@@ -7,13 +12,13 @@
     "quotes-outside-the-crm"
    ]
   },
-  "CSM-Q03": {
-   "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
+  "CPQ-Q09": {
+   "answer": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
    "evidence": "interview",
    "heard": []
   },
-  "CWH-Q04": {
-   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
+  "CSM-Q03": {
+   "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
    "evidence": "interview",
    "heard": []
   },
@@ -24,8 +29,18 @@
     "context-lost-at-cs-handoff"
    ]
   },
+  "DDK-Q04": {
+   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+   "evidence": "interview",
+   "heard": []
+  },
   "DDK-Q09": {
    "answer": "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "FCS-Q04": {
+   "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
    "evidence": "interview",
    "heard": []
   },
@@ -48,10 +63,12 @@
     "icp-not-in-data"
    ]
   },
-  "LLC-Q03": {
-   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
-   "evidence": "interview",
-   "heard": []
+  "ICP-Q05": {
+   "answer": "As many as they like, for as long as they like. One rep holds 900 and has called 40.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "idle-owned-accounts"
+   ]
   },
   "ONB-Q04": {
    "answer": "We show the product and ask for questions. There is no written plan.",
@@ -67,15 +84,8 @@
     "undefined-win-rate"
    ]
   },
-  "PLN-Q01": {
-   "answer": "It started from the board's number, divided by the reps we have. Nobody asked if they could carry it.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "quota-without-capacity"
-   ]
-  },
-  "REN-Q05": {
-   "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
+  "PSC-Q06": {
+   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
    "evidence": "interview",
    "heard": []
   },
@@ -85,16 +95,6 @@
    "heard": [
     "unreliable-loss-reasons"
    ]
-  },
-  "REN-Q11": {
-   "answer": "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "RTD-Q07": {
-   "answer": "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
-   "evidence": "interview",
-   "heard": []
   },
   "SAL-Q08": {
    "answer": "When a rep notices. One customer had bought online the day before and got a higher quote from us.",
@@ -110,8 +110,8 @@
     "unplanned-ramp-and-attrition"
    ]
   },
-  "SDR-Q10": {
-   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "SUP-Q02": {
+   "answer": "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
    "evidence": "interview",
    "heard": []
   }

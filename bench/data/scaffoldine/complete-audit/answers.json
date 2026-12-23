@@ -1,18 +1,9 @@
 {
  "answers": {
   "BIL-Q08": {
-   "answer": "Nobody owns it. We notice when cash is short.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "overdue-invoices-not-chased"
-   ]
-  },
-  "CAD-Q02": {
-   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "forecast-call-on-stale-data"
-   ]
+   "answer": "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+   "evidence": "interview",
+   "heard": []
   },
   "CAD-Q05": {
    "answer": "There are calls, but commit means something else on each team, so last quarter's can't be added up.",
@@ -21,15 +12,12 @@
     "forecast-without-category-rules"
    ]
   },
-  "CPQ-Q01": {
-   "answer": "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "DMO-Q08": {
-   "answer": "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
-   "evidence": "interview",
-   "heard": []
+  "DDK-Q01": {
+   "answer": "It depends who you ask. Approvals are in chat.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-discount-authority"
+   ]
   },
   "ENB-Q02": {
    "answer": "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October.",
@@ -43,23 +31,23 @@
     "forecast-bias"
    ]
   },
+  "FIN-Q08": {
+   "answer": "Eleven. Most were promises in emails that never reached us.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "side-terms-outside-deal-desk"
+   ]
+  },
   "ICP-Q02": {
    "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
    "evidence": "interview",
    "heard": []
   },
-  "LLC-Q07": {
-   "answer": "It is closed as lost and nobody looks again.",
+  "LLC-Q01": {
+   "answer": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "no-recycle-path"
-   ]
-  },
-  "LLC-Q13": {
-   "answer": "It sits with no owner. We found ninety of them last month.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unassigned-leads"
+    "undefined-lifecycle-stages"
    ]
   },
   "LLC-Q14": {
@@ -74,13 +62,32 @@
    "evidence": "interview",
    "heard": []
   },
-  "PLN-Q01": {
-   "answer": "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap.",
+  "ONB-Q04": {
+   "answer": "Each has a plan with a baseline and a date. One customer refused to share a baseline, and we wrote that down.",
    "evidence": "interview",
    "heard": []
   },
+  "PIP-Q01": {
+   "answer": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "seller-activity-stages"
+   ]
+  },
   "PSC-Q03": {
    "answer": "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PSC-Q06": {
+   "answer": "Everyone negotiates, even at two thousand a year. Legal sees every contract.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "redlines-on-every-deal"
+   ]
+  },
+  "REN-Q10": {
+   "answer": "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
    "evidence": "interview",
    "heard": []
   },
@@ -95,13 +102,6 @@
    "answer": "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
    "evidence": "interview",
    "heard": []
-  },
-  "SDR-Q02": {
-   "answer": "If they turned up, it counts. AEs say half of them were a waste of time.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "sdr-handoff-without-criteria"
-   ]
   },
   "SDR-Q10": {
    "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",

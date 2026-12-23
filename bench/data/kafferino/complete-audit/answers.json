@@ -7,20 +7,8 @@
     "overdue-invoices-not-chased"
    ]
   },
-  "CAD-Q01": {
-   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "reviews-without-actions"
-   ]
-  },
-  "CAD-Q02": {
-   "answer": "Thursday 17:00. Later changes count for next week, and we list who was late.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "CPQ-Q09": {
-   "answer": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
+  "CPQ-Q07": {
+   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
    "evidence": "interview",
    "heard": []
   },
@@ -43,18 +31,25 @@
    "evidence": "interview",
    "heard": []
   },
-  "FCS-Q04": {
-   "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
+  "DMO-Q03": {
+   "answer": "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
    "evidence": "interview",
    "heard": []
   },
-  "ICP-Q04": {
-   "answer": "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "DMO-Q08": {
+   "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "undocumented-crm-fields"
+   ]
+  },
+  "ICP-Q05": {
+   "answer": "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
    "evidence": "interview",
    "heard": []
   },
-  "LLC-Q13": {
-   "answer": "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
+  "LLC-Q04": {
+   "answer": "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
    "evidence": "interview",
    "heard": []
   },
@@ -72,15 +67,22 @@
     "pipeline-credit-disputed"
    ]
   },
-  "ONB-Q01": {
-   "answer": "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
+  "PIP-Q07": {
+   "answer": "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
    "evidence": "interview",
    "heard": []
   },
-  "PLN-Q07": {
-   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+  "PIP-Q18": {
+   "answer": "The rep sets a revisit date from the reason, the competitor's renewal for most. Ops sends the due list monthly; no-need losses aren't on it.",
    "evidence": "interview",
    "heard": []
+  },
+  "PSC-Q03": {
+   "answer": "Usually when their procurement team sends the questionnaire, the week we expected to sign.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "security-review-found-late"
+   ]
   },
   "REN-Q02": {
    "answer": "Nobody calls between onboarding and the renewal notice.",
@@ -89,8 +91,13 @@
     "contact-only-at-renewal"
    ]
   },
-  "SAL-Q01": {
-   "answer": "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
+  "SDR-Q02": {
+   "answer": "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q10": {
+   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
    "evidence": "interview",
    "heard": []
   },
@@ -106,13 +113,6 @@
    "evidence": "interview, and the export it named",
    "heard": [
     "booked-deal-differs-from-contract"
-   ]
-  },
-  "SYS-Q04": {
-   "answer": "Straight in production on a Friday. We found out on Monday.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "untested-automation-changes"
    ]
   }
  },

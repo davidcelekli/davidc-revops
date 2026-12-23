@@ -1,5 +1,19 @@
 {
  "answers": {
+  "BIL-Q03": {
+   "answer": "Someone exports the meter and types the overage. Nobody compares it with the rate in the contract.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unbilled-usage"
+   ]
+  },
+  "CAD-Q01": {
+   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "reviews-without-actions"
+   ]
+  },
   "CAD-Q05": {
    "answer": "There are calls, but commit means something else on each team, so last quarter's can't be added up.",
    "evidence": "interview, and the export it named",
@@ -8,11 +22,9 @@
    ]
   },
   "CPQ-Q01": {
-   "answer": "In a spreadsheet on the rep's laptop; most are never linked to a deal.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "quotes-outside-the-crm"
-   ]
+   "answer": "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+   "evidence": "interview",
+   "heard": []
   },
   "CSM-Q01": {
    "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
@@ -31,6 +43,13 @@
    "evidence": "interview",
    "heard": []
   },
+  "DMO-Q03": {
+   "answer": "From whatever was typed at signup. One group is eleven accounts in three segments, with no parent.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "account-hierarchy-missing"
+   ]
+  },
   "FCS-Q04": {
    "answer": "Two managers are always 30% high. We take it off in our heads.",
    "evidence": "interview, and the export it named",
@@ -38,41 +57,34 @@
     "forecast-bias"
    ]
   },
-  "FIN-Q01": {
-   "answer": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "conflicting-metric-definitions"
-   ]
-  },
-  "FIN-Q06": {
-   "answer": "Signed and not yet recognised; next year's part is split out. The board sees it beside the forecast, with a note that it is not one.",
-   "evidence": "interview",
-   "heard": []
-  },
   "HND-Q09": {
    "answer": "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
    "evidence": "interview",
    "heard": []
   },
-  "LLC-Q14": {
-   "answer": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share.",
+  "LLC-Q03": {
+   "answer": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "uneven-lead-distribution"
+    "stale-scoring-model"
    ]
   },
-  "ONB-Q04": {
-   "answer": "Each has a plan with a baseline and a date. One customer refused to share a baseline, and we wrote that down.",
+  "MKT-Q01": {
+   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "marketing-measured-on-lead-volume"
+   ]
+  },
+  "MKT-Q10": {
+   "answer": "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose.",
    "evidence": "interview",
    "heard": []
   },
-  "PIP-Q05": {
-   "answer": "Three times quota, for every team, because that is the rule everyone uses.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "fixed-coverage-rule"
-   ]
+  "PLN-Q18": {
+   "answer": "A checklist per country. Germany agreed it with the works council in November; every Californian signed before January. Targets went out on day one.",
+   "evidence": "interview",
+   "heard": []
   },
   "PSC-Q03": {
    "answer": "Usually when their procurement team sends the questionnaire, the week we expected to sign.",
@@ -88,25 +100,13 @@
     "contact-only-at-renewal"
    ]
   },
-  "REN-Q10": {
-   "answer": "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+  "RPT-Q06": {
+   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
    "evidence": "interview",
    "heard": []
-  },
-  "RTD-Q01": {
-   "answer": "Whatever comes in. The list is the ticket queue, first come, first served.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "revops-as-ticket-queue"
-   ]
   },
   "SAL-Q01": {
    "answer": "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "SAL-Q04": {
-   "answer": "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
    "evidence": "interview",
    "heard": []
   },

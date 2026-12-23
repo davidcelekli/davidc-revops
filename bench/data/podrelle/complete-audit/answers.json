@@ -5,6 +5,13 @@
    "evidence": "interview",
    "heard": []
   },
+  "CAD-Q01": {
+   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "reviews-without-actions"
+   ]
+  },
   "CPQ-Q07": {
    "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
    "evidence": "interview, and the export it named",
@@ -24,15 +31,13 @@
     "context-lost-at-cs-handoff"
    ]
   },
-  "DDK-Q09": {
-   "answer": "The rep says yes and tells engineering after the signature. Two of those are still not built.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "custom-deal-without-feasibility-check"
-   ]
-  },
   "DMO-Q08": {
    "answer": "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "ICP-Q01": {
+   "answer": "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
    "evidence": "interview",
    "heard": []
   },
@@ -41,18 +46,13 @@
    "evidence": "interview",
    "heard": []
   },
-  "ICP-Q05": {
-   "answer": "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
+  "LLC-Q01": {
+   "answer": "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
    "evidence": "interview",
    "heard": []
   },
   "LLC-Q06": {
    "answer": "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "LLC-Q07": {
-   "answer": "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
    "evidence": "interview",
    "heard": []
   },
@@ -82,11 +82,25 @@
    "evidence": "interview",
    "heard": []
   },
+  "PLN-Q16": {
+   "answer": "None written. We're 20% behind with three seats still empty, and the board deck still shows the January plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "plan-not-reforecast"
+   ]
+  },
   "PSC-Q03": {
    "answer": "Usually when their procurement team sends the questionnaire, the week we expected to sign.",
    "evidence": "interview, and the export it named",
    "heard": [
     "security-review-found-late"
+   ]
+  },
+  "PSC-Q06": {
+   "answer": "Everyone negotiates, even at two thousand a year. Legal sees every contract.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "redlines-on-every-deal"
    ]
   },
   "REN-Q11": {
@@ -96,24 +110,10 @@
     "usage-forecast-as-bookings"
    ]
   },
-  "RPT-Q03": {
-   "answer": "Every quarter. Finance and sales each bring their own ARR.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "conflicting-metric-definitions"
-   ]
-  },
   "SAL-Q03": {
    "answer": "After the proposal; the field is locked until then. Buyers do ask on the first call, and reps have a line for it.",
    "evidence": "interview",
    "heard": []
-  },
-  "SDR-Q10": {
-   "answer": "An agent has written to every lead since May. Nobody noted what people converted before that.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "ai-sdr-without-baseline"
-   ]
   }
  },
  "maturity": {

@@ -1,7 +1,7 @@
 {
  "answers": {
-  "CPQ-Q01": {
-   "answer": "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
+  "BIL-Q06": {
+   "answer": "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded.",
    "evidence": "interview",
    "heard": []
   },
@@ -12,11 +12,6 @@
     "context-lost-at-cs-handoff"
    ]
   },
-  "DDK-Q04": {
-   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
-   "evidence": "interview",
-   "heard": []
-  },
   "DDK-Q09": {
    "answer": "The rep says yes and tells engineering after the signature. Two of those are still not built.",
    "evidence": "interview, and the export it named",
@@ -24,25 +19,44 @@
     "custom-deal-without-feasibility-check"
    ]
   },
+  "DMO-Q03": {
+   "answer": "From whatever was typed at signup. One group is eleven accounts in three segments, with no parent.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "account-hierarchy-missing"
+   ]
+  },
   "FIN-Q06": {
    "answer": "Signed and not yet recognised; next year's part is split out. The board sees it beside the forecast, with a note that it is not one.",
    "evidence": "interview",
    "heard": []
   },
-  "ICP-Q05": {
-   "answer": "As many as they like, for as long as they like. One rep holds 900 and has called 40.",
+  "HND-Q05": {
+   "answer": "Forever. Nothing happens; a third have had no activity this year.",
    "evidence": "interview, and the export it named",
    "heard": [
     "idle-owned-accounts"
    ]
   },
-  "LLC-Q03": {
-   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+  "HND-Q09": {
+   "answer": "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q04": {
+   "answer": "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
    "evidence": "interview",
    "heard": []
   },
   "LLC-Q07": {
-   "answer": "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+   "answer": "It is closed as lost and nobody looks again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "no-recycle-path"
+   ]
+  },
+  "LLC-Q18": {
+   "answer": "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
    "evidence": "interview",
    "heard": []
   },
@@ -53,24 +67,10 @@
     "onboarding-without-success-criteria"
    ]
   },
-  "PIP-Q05": {
-   "answer": "Three times quota, for every team, because that is the rule everyone uses.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "fixed-coverage-rule"
-   ]
-  },
-  "PIP-Q07": {
-   "answer": "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
+  "PLN-Q18": {
+   "answer": "A checklist per country. Germany agreed it with the works council in November; every Californian signed before January. Targets went out on day one.",
    "evidence": "interview",
    "heard": []
-  },
-  "PLN-Q05": {
-   "answer": "Equal heads per region. One region has four times the accounts of another.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unbalanced-territories"
-   ]
   },
   "PSC-Q03": {
    "answer": "Usually when their procurement team sends the questionnaire, the week we expected to sign.",
@@ -86,25 +86,25 @@
     "renewal-not-created-at-close"
    ]
   },
-  "REN-Q11": {
-   "answer": "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "RPT-Q02": {
-   "answer": "Everyone knows what ARR and retention are, and those are written. Win rate isn't; each dashboard has its own.",
+  "SAL-Q04": {
+   "answer": "A third of open deals have a close date in the past. We tidy up at quarter end.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "undefined-win-rate"
+    "stale-pipeline"
    ]
-  },
-  "SAL-Q13": {
-   "answer": "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
-   "evidence": "interview",
-   "heard": []
   },
   "SDR-Q02": {
    "answer": "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q10": {
+   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SUP-Q02": {
+   "answer": "Four hours for the top plan, a day for the rest, read weekly. One queue, sorted by promise.",
    "evidence": "interview",
    "heard": []
   },

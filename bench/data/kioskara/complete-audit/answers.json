@@ -5,20 +5,12 @@
    "evidence": "interview",
    "heard": []
   },
-  "CPQ-Q01": {
-   "answer": "From the opportunity. Finance exports them to a spreadsheet afterwards, for its own review.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "CPQ-Q07": {
-   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "CSM-Q03": {
-   "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
-   "evidence": "interview",
-   "heard": []
+  "CPQ-Q08": {
+   "answer": "There is a list for products. Price changes aren't on it, and customers learn of them from the invoice.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "pricing-change-surprises-customers"
+   ]
   },
   "CWH-Q04": {
    "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
@@ -39,17 +31,20 @@
     "custom-deal-without-feasibility-check"
    ]
   },
+  "DMO-Q08": {
+   "answer": "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
+   "evidence": "interview",
+   "heard": []
+  },
   "FCS-Q04": {
    "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
    "evidence": "interview",
    "heard": []
   },
-  "HND-Q09": {
-   "answer": "Nothing happens. The targets are on a slide, and nobody measures them.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "sla-breaches-not-tracked"
-   ]
+  "FIN-Q06": {
+   "answer": "Signed and not yet recognised; next year's part is split out. The board sees it beside the forecast, with a note that it is not one.",
+   "evidence": "interview",
+   "heard": []
   },
   "LLC-Q01": {
    "answer": "There is no document. Ask marketing and sales what a qualified lead is and you get two answers.",
@@ -64,6 +59,11 @@
    "heard": [
     "no-recycle-path"
    ]
+  },
+  "LLC-Q11": {
+   "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+   "evidence": "interview",
+   "heard": []
   },
   "LLC-Q18": {
    "answer": "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
@@ -84,13 +84,6 @@
     "onboarding-without-success-criteria"
    ]
   },
-  "PIP-Q03": {
-   "answer": "The guide lists five fields. Nothing stops you, so most deals in proposal have two of them.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unenforced-stage-requirements"
-   ]
-  },
   "PLN-Q07": {
    "answer": "The same rate on everything, automatic renewals included. The best paid rep opened no new account this year.",
    "evidence": "interview, and the export it named",
@@ -103,6 +96,11 @@
    "evidence": "interview",
    "heard": []
   },
+  "PSC-Q06": {
+   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
+   "evidence": "interview",
+   "heard": []
+  },
   "REN-Q10": {
    "answer": "We know the total. The reason is blank on most of them.",
    "evidence": "interview, and the export it named",
@@ -110,10 +108,12 @@
     "churn-not-classified"
    ]
   },
-  "RPT-Q03": {
-   "answer": "Once, in March. Now each metric has one owner and one formula, on the first page.",
-   "evidence": "interview",
-   "heard": []
+  "SYS-Q07": {
+   "answer": "None block and none warn. The list is in the onboarding deck.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unenforced-stage-requirements"
+   ]
   }
  },
  "maturity": {

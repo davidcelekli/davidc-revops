@@ -1,9 +1,11 @@
 {
  "answers": {
-  "BIL-Q06": {
-   "answer": "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded.",
-   "evidence": "interview",
-   "heard": []
+  "BIL-Q08": {
+   "answer": "Nobody owns it. We notice when cash is short.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "overdue-invoices-not-chased"
+   ]
   },
   "CAD-Q05": {
    "answer": "There are calls, but commit means something else on each team, so last quarter's can't be added up.",
@@ -38,13 +40,6 @@
     "forecast-bias"
    ]
   },
-  "FIN-Q08": {
-   "answer": "Eleven. Most were promises in emails that never reached us.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "side-terms-outside-deal-desk"
-   ]
-  },
   "ICP-Q02": {
    "answer": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups.",
    "evidence": "interview, and the export it named",
@@ -52,23 +47,23 @@
     "segments-dont-predict-deals"
    ]
   },
+  "LLC-Q07": {
+   "answer": "It goes to nurture with a return date; some do get closed for good, when the company shuts.",
+   "evidence": "interview",
+   "heard": []
+  },
   "LLC-Q13": {
    "answer": "A catch-all queue with a named owner, cleared every morning. It had ninety leads at launch and none since.",
    "evidence": "interview",
    "heard": []
   },
+  "LLC-Q18": {
+   "answer": "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
+   "evidence": "interview",
+   "heard": []
+  },
   "MKT-Q01": {
    "answer": "We count leads, but the target and the bonus are on pipeline that sales accepted.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "ONB-Q04": {
-   "answer": "Each has a plan with a baseline and a date. One customer refused to share a baseline, and we wrote that down.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "PIP-Q03": {
-   "answer": "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
    "evidence": "interview",
    "heard": []
   },
@@ -78,6 +73,11 @@
    "heard": [
     "fixed-coverage-rule"
    ]
+  },
+  "PIP-Q18": {
+   "answer": "The rep sets a revisit date from the reason, the competitor's renewal for most. Ops sends the due list monthly; no-need losses aren't on it.",
+   "evidence": "interview",
+   "heard": []
   },
   "PLN-Q01": {
    "answer": "From both. The target was 15% above what the team can carry, so we moved two launches and wrote down the rest as a gap.",

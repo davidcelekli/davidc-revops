@@ -1,17 +1,5 @@
 {
  "answers": {
-  "BIL-Q08": {
-   "answer": "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "CAD-Q02": {
-   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "forecast-call-on-stale-data"
-   ]
-  },
   "CWH-Q02": {
    "answer": "Nobody does. Finance finds one when the customer complains about the invoice.",
    "evidence": "interview, and the export it named",
@@ -50,20 +38,37 @@
    "evidence": "interview",
    "heard": []
   },
+  "LLC-Q01": {
+   "answer": "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q03": {
+   "answer": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-scoring-model"
+   ]
+  },
   "LLC-Q04": {
    "answer": "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
    "evidence": "interview",
    "heard": []
   },
-  "MKT-Q01": {
-   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+  "MKT-Q10": {
+   "answer": "On call rota; a demo request at night gets a person within the hour. Ebook downloads can wait two days, on purpose.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PLN-Q16": {
+   "answer": "None written. We're 20% behind with three seats still empty, and the board deck still shows the January plan.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "marketing-measured-on-lead-volume"
+    "plan-not-reforecast"
    ]
   },
-  "MKT-Q05": {
-   "answer": "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+  "PLN-Q18": {
+   "answer": "A checklist per country. Germany agreed it with the works council in November; every Californian signed before January. Targets went out on day one.",
    "evidence": "interview",
    "heard": []
   },
@@ -80,11 +85,6 @@
    "heard": [
     "renewals-worked-late"
    ]
-  },
-  "REN-Q10": {
-   "answer": "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
-   "evidence": "interview",
-   "heard": []
   },
   "REN-Q11": {
    "answer": "From usage trends for metered customers and by opportunity for the rest. The two are shown on separate lines and never added.",
