@@ -7995,7 +7995,7 @@
     "partner_deals_summary.json"
    ],
    "sample_data": "sample-data/registrations.csv",
-   "notes": "Read-only: proposals.csv is never written to a CRM or partner portal. Programme rules differ (term from approval or submission, first to register as the rule or one factor); set them in the config. Credit types the programme doesn't define, such as influenced, go to the notes and get no credit check. Not mapped to a wiki failure mode yet: PD-EXP-2, PD-EXP-3, PD-TND-1, PD-INC-1, PD-REL-1, PD-CRD-3, PD-REC-1.",
+   "notes": "Read-only: proposals.csv is never written to a CRM or partner portal. Programme rules differ (term from approval or submission, first to register as the rule or one factor); set them in the config. Credit types the programme doesn't define, such as influenced, go to the notes and get no credit check. Not mapped: PD-SEC-1 (instruction-like text in a cell).",
    "crosswalk": [
     {
      "check": "PD-CRD-1",
@@ -8393,6 +8393,188 @@
      "questions": [
       "CWH-Q03"
      ]
+    },
+    {
+     "check": "PD-EXP-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-EXP-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-EXP-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-EXP-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-TND-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-TND-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-INC-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-INC-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-REL-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-REL-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-CRD-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CRD-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-REC-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-REC-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
     }
    ],
    "measures": [
@@ -8509,7 +8691,7 @@
     "outbound_compliance_summary.json"
    ],
    "sample_data": "sample-data/contacts.csv",
-   "notes": "Not legal advice. Read-only, no network, never sends mail or queries DNS. Rules are dated data in references/rules.json; the report prints the read date. Not mapped to a wiki failure mode yet: OC-CON-1, OC-CON-2, OC-CON-3, OC-CON-4, OC-CON-5, OC-CON-6, OC-PRV-1, OC-PRV-2, OC-JUR-1, OC-JUR-2, OC-SMS-1, OC-CAL-1, OC-SUP-1, OC-SUP-2, OC-SUP-3, OC-SUP-4, OC-BLK-1, OC-BLK-2, OC-TPL-1, OC-TPL-2, OC-TPL-3, OC-TPL-4, OC-TPL-5.",
+   "notes": "Not legal advice. Read-only, no network, never sends mail or queries DNS. Rules are dated data in references/rules.json; the report prints the read date. Not mapped: OC-SMS-2 (SMS opt-out wording, a pack default), OC-CAP (company touch caps), OC-SEC-1 and OC-DAT-1 (input notes).",
    "crosswalk": [
     {
      "check": "OC-ROE-1",
@@ -8669,6 +8851,616 @@
      "questions": [
       "LLC-Q06",
       "LLC-Q11"
+     ]
+    },
+    {
+     "check": "OC-CON-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-3",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-3"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-4",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-4"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-5",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-5"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-6",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-6"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-PRV-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-PRV-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-PRV-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-PRV-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-JUR-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-JUR-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-JUR-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-JUR-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-SMS-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SMS-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CAL-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CAL-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-SUP-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SUP-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "opt-outs-not-honoured"
+     ],
+     "metrics": [
+      "suppression-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q13"
+     ]
+    },
+    {
+     "check": "OC-SUP-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SUP-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "opt-outs-not-honoured"
+     ],
+     "metrics": [
+      "suppression-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q13"
+     ]
+    },
+    {
+     "check": "OC-SUP-3",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SUP-3"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "opt-outs-not-honoured"
+     ],
+     "metrics": [
+      "suppression-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q13"
+     ]
+    },
+    {
+     "check": "OC-SUP-4",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SUP-4"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "opt-outs-not-honoured"
+     ],
+     "metrics": [
+      "suppression-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q13"
+     ]
+    },
+    {
+     "check": "OC-BLK-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-BLK-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "sender-authentication-coverage"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-BLK-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-BLK-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "sender-authentication-coverage"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-3",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-3"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-4",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-4"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-5",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-5"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
      ]
     }
    ],

@@ -147,6 +147,42 @@
    ]
   },
   {
+   "id": "MKT-Q12",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/areas/marketing.md",
+   "stage": "references/wiki/stages/marketing-demand.md",
+   "text": "Which countries do you email, and what consent basis do you record for each contact, with its date and source?",
+   "listen_for": [
+    "outbound-without-consent-check"
+   ]
+  },
+  {
+   "id": "MKT-Q13",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/areas/marketing.md",
+   "stage": "references/wiki/stages/marketing-demand.md",
+   "text": "When someone unsubscribes in one tool, how fast does every other sending tool stop emailing them?",
+   "listen_for": [
+    "opt-outs-not-honoured"
+   ]
+  },
+  {
+   "id": "MKT-Q14",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/areas/marketing.md",
+   "stage": "references/wiki/stages/marketing-demand.md",
+   "text": "Which domains send in bulk, and are they authenticated with SPF, DKIM and DMARC? Do marketing emails carry one-click unsubscribe?",
+   "listen_for": [
+    "bulk-sender-rules-unmet"
+   ]
+  },
+  {
    "id": "SDR-Q01",
    "status": "ask",
    "reasons": [],
@@ -280,6 +316,18 @@
    "text": "Which sign-ups or product accounts do SDRs contact, and what do they offer developers?",
    "listen_for": [
     "self-serve-and-sales-split"
+   ]
+  },
+  {
+   "id": "SDR-Q12",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/areas/sdr-bdr.md",
+   "stage": "references/wiki/stages/marketing-demand.md",
+   "text": "Before a sequence launches, how do you check that each contact's country and recipient type allow it, and where does a bought list's consent come from?",
+   "listen_for": [
+    "outbound-without-consent-check"
    ]
   },
   {
@@ -940,6 +988,18 @@
    "text": "How are partner and marketplace discounts approved, and can you see total margin on a partner deal?",
    "listen_for": [
     "unclear-discount-authority"
+   ]
+  },
+  {
+   "id": "DDK-Q12",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/areas/deal-desk.md",
+   "stage": "references/wiki/stages/sales-deal-execution.md",
+   "text": "At booking, who checks that a partner's registration was approved, still active and first for that account before credit or a partner discount is given?",
+   "listen_for": [
+    "partner-registration-rules-not-enforced"
    ]
   },
   {

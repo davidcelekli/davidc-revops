@@ -301,6 +301,7 @@ Some deals ask for something the price book doesn't contain. At one software com
 - [Side terms agreed outside the deal desk](../failure-modes/side-terms-outside-deal-desk.md): terms finance never sees, which can affect revenue recognition.
 - [Custom deal sold without a feasibility check](../failure-modes/custom-deal-without-feasibility-check.md): custom or roadmap commitments signed before anyone checks delivery.
 - [Compensation plan that pays for the wrong behaviour](../failure-modes/comp-pays-wrong-behaviour.md): the plan rewards quarter-end timing and discounting.
+- [Partner registration rules not enforced](../failure-modes/partner-registration-rules-not-enforced.md): partner credit without a valid registration.
 
 ## Auditor questions
 
@@ -335,6 +336,8 @@ Some deals ask for something the price book doesn't contain. At one software com
 - **DDK-Q11** How are partner and marketplace discounts approved, and can you see total margin on a partner deal?
   - Ask if: [Partner channel](../segments/partner-channel.md), [Marketplace](../segments/marketplace.md)
   - Listen for: [Unclear discount authority](../failure-modes/unclear-discount-authority.md)
+- **DDK-Q12** At booking, who checks that a partner's registration was approved, still active and first for that account before credit or a partner discount is given?
+  - Listen for: [Partner registration rules not enforced](../failure-modes/partner-registration-rules-not-enforced.md)
 
 ## Maturity rubric
 

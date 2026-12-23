@@ -319,6 +319,7 @@ AI agents now answer and qualify inbound, re-engage dormant leads and research a
 - [Accounts held but not worked](../failure-modes/idle-owned-accounts.md): SDRs locked out of idle accounts.
 - [Ramp and attrition left out of the plan](../failure-modes/unplanned-ramp-and-attrition.md): the team is always short.
 - [Compensation plan that pays for the wrong behaviour](../failure-modes/comp-pays-wrong-behaviour.md): pay for meetings, not pipeline.
+- [Outbound sent without a consent check](../failure-modes/outbound-without-consent-check.md): sends that need consent go without one.
 
 ## Auditor questions
 
@@ -350,6 +351,8 @@ AI agents now answer and qualify inbound, re-engage dormant leads and research a
 - **SDR-Q11** Which sign-ups or product accounts do SDRs contact, and what do they offer developers?
   - Ask if: [PLG](../segments/plg.md), [Hybrid motion](../segments/hybrid-motion.md), [API product](../segments/api-product.md), [Data product](../segments/data-product.md)
   - Listen for: [Self-serve and sales run as separate funnels](../failure-modes/self-serve-and-sales-split.md)
+- **SDR-Q12** Before a sequence launches, how do you check that each contact's country and recipient type allow it, and where does a bought list's consent come from?
+  - Listen for: [Outbound sent without a consent check](../failure-modes/outbound-without-consent-check.md)
 
 ## Maturity rubric
 

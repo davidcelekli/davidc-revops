@@ -997,6 +997,22 @@
     }
    ]
   },
+  "failure-modes/bulk-sender-rules-unmet.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": false
+    }
+   ],
+   "reason": "Sender authentication and template content are read by the outbound send check, which is not yet in the simulated worlds; the audit asks."
+  },
   "failure-modes/churn-not-classified.md": {
    "status": "tested",
    "grades": "flag",
@@ -1453,6 +1469,38 @@
     }
    ]
   },
+  "failure-modes/opt-outs-not-honoured.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": false
+    }
+   ],
+   "reason": "Opt-out handling across tools is read by the outbound send check, which is not yet in the simulated worlds; the audit asks."
+  },
+  "failure-modes/outbound-without-consent-check.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": false
+    }
+   ],
+   "reason": "Consent records are read by the outbound send check, which is not yet in the simulated worlds; the audit asks."
+  },
   "failure-modes/overdue-invoices-not-chased.md": {
    "status": "tested",
    "grades": "flag",
@@ -1504,6 +1552,22 @@
      "cited": true
     }
    ]
+  },
+  "failure-modes/partner-registration-rules-not-enforced.md": {
+   "status": "audit_interview",
+   "grades": "flag",
+   "tests": [
+    {
+     "skill": "complete-audit",
+     "types": [
+      "failure_mode_found",
+      "healthy_answer_not_diagnosed",
+      "severity_and_effort"
+     ],
+     "cited": false
+    }
+   ],
+   "reason": "Registrations are read by the partner deals skill, which is not yet in the simulated worlds; the audit asks."
   },
   "failure-modes/pipeline-credit-disputed.md": {
    "status": "tested",

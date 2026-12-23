@@ -2,8 +2,8 @@
  "counts": {
   "areas": 13,
   "connective_topics": 12,
-  "failure_modes": 69,
-  "questions": 305,
+  "failure_modes": 73,
+  "questions": 310,
   "rubrics": 13,
   "segments": 26,
   "stages": 6
@@ -474,6 +474,82 @@
     }
    ],
    "title": "Booked deal differs from the contract"
+  },
+  {
+   "applies_to": [],
+   "cases": [],
+   "caused_by": [],
+   "causes": [],
+   "description": "High-volume email to Gmail, Yahoo and Outlook addresses goes out without SPF, DKIM, a DMARC policy or one-click unsubscribe, or from templates missing identity and an opt-out, so it lands in spam or is rejected.",
+   "effort": "S",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "goog",
+       "label": "vendor",
+       "source": "/sources/google-email-sender-guidelines.md"
+      },
+      {
+       "id": "ftc",
+       "label": "standard",
+       "source": "/sources/ftc-can-spam-compliance-guide.md"
+      }
+     ],
+     "text": "Authenticate every sending domain before it sends in bulk; add one-click unsubscribe headers; review templates by content, not label.[goog: vendor][ftc: standard]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/sender-authentication-coverage.md",
+     "title": "Sender authentication coverage"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/areas/marketing.md",
+     "title": "Marketing"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: marketing operations with IT."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/marketing-operations.md",
+     "title": "Marketing operations"
+    },
+    {
+     "path": "/roles/revops-leader.md",
+     "title": "RevOps leader"
+    }
+   ],
+   "path": "/failure-modes/bulk-sender-rules-unmet.md",
+   "questions": [
+    "MKT-Q14"
+   ],
+   "severity": "medium",
+   "signalled_by": [
+    {
+     "path": "/metrics/sender-authentication-coverage.md",
+     "title": "Sender authentication coverage"
+    },
+    {
+     "path": "/metrics/template-compliance-rate.md",
+     "title": "Template compliance rate"
+    }
+   ],
+   "slug": "bulk-sender-rules-unmet",
+   "snag": null,
+   "stages": [
+    "/stages/marketing-demand.md"
+   ],
+   "templates": [],
+   "title": "Bulk email sent without meeting mailbox provider rules"
   },
   {
    "applies_to": [],
@@ -3147,6 +3223,168 @@
   },
   {
    "applies_to": [],
+   "cases": [],
+   "caused_by": [],
+   "causes": [],
+   "description": "People who unsubscribed keep getting email past the legal deadline, because each sending tool keeps its own suppression list.",
+   "effort": "S",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "unsourced",
+       "label": "none",
+       "source": null
+      }
+     ],
+     "text": "One suppression list, synced to every sending tool within a day, and a pre-send check that blocks any listed address or domain.[unsourced]",
+     "unsourced": true
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/suppression-compliance-rate.md",
+     "title": "Suppression compliance rate"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/areas/marketing.md",
+     "title": "Marketing"
+    },
+    {
+     "path": "/areas/sdr-bdr.md",
+     "title": "Business development (SDR/BDR)"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: marketing operations."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/marketing-operations.md",
+     "title": "Marketing operations"
+    },
+    {
+     "path": "/roles/revops-leader.md",
+     "title": "RevOps leader"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/opt-outs-not-honoured.md",
+   "questions": [
+    "MKT-Q13"
+   ],
+   "severity": "high",
+   "signalled_by": [
+    {
+     "path": "/metrics/suppression-compliance-rate.md",
+     "title": "Suppression compliance rate"
+    }
+   ],
+   "slug": "opt-outs-not-honoured",
+   "snag": null,
+   "stages": [
+    "/stages/marketing-demand.md"
+   ],
+   "templates": [],
+   "title": "Opt-outs not honoured in time"
+  },
+  {
+   "applies_to": [],
+   "cases": [],
+   "caused_by": [],
+   "causes": [],
+   "description": "Sequences go out to bought or scraped lists with no check that each contact's country and recipient type allow it, so touches that need consent are sent without one.",
+   "effort": "M",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "unsourced",
+       "label": "none",
+       "source": null
+      }
+     ],
+     "text": "Record country, recipient type, consent basis, consent date and list source on every contact; hold any touch that needs consent and has none, before it is sent.[unsourced]",
+     "unsourced": true
+    },
+    {
+     "evidence": [
+      {
+       "id": "unsourced",
+       "label": "none",
+       "source": null
+      }
+     ],
+     "text": "Keep the rules as dated data with their sources, and have counsel confirm them; this is not legal advice.[unsourced]",
+     "unsourced": true
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/send-consent-coverage.md",
+     "title": "Send consent coverage"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/areas/marketing.md",
+     "title": "Marketing"
+    },
+    {
+     "path": "/areas/sdr-bdr.md",
+     "title": "Business development (SDR/BDR)"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: marketing operations, with the SDR leader."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/marketing-operations.md",
+     "title": "Marketing operations"
+    },
+    {
+     "path": "/roles/revops-leader.md",
+     "title": "RevOps leader"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/outbound-without-consent-check.md",
+   "questions": [
+    "MKT-Q12",
+    "SDR-Q12"
+   ],
+   "severity": "high",
+   "signalled_by": [
+    {
+     "path": "/metrics/send-consent-coverage.md",
+     "title": "Send consent coverage"
+    }
+   ],
+   "slug": "outbound-without-consent-check",
+   "snag": null,
+   "stages": [
+    "/stages/marketing-demand.md"
+   ],
+   "templates": [],
+   "title": "Outbound sent without a consent check"
+  },
+  {
+   "applies_to": [],
    "cases": [
     {
      "path": "/cases/public-retool-payment-recovery.md",
@@ -3347,13 +3585,96 @@
   },
   {
    "applies_to": [],
+   "cases": [],
+   "caused_by": [],
+   "causes": [
+    "/failure-modes/pipeline-credit-disputed.md"
+   ],
+   "description": "Partner credit and discounts are paid on registrations that expired, came second, were filed after the deal was already in the pipeline, or don't exist, because nobody checks the programme's own rules at booking.",
+   "effort": "M",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "unsourced",
+       "label": "none",
+       "source": null
+      }
+     ],
+     "text": "Check registration status, term and conflicts at approval and again at booking; write the programme's rules (term start, extensions, time zone, tender rule) into one config; list exceptions for approval.[unsourced]",
+     "unsourced": true
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/partner-credit-coverage.md",
+     "title": "Partner credit coverage"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/areas/deal-desk.md",
+     "title": "Deal desk"
+    },
+    {
+     "path": "/areas/sales.md",
+     "title": "Sales"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: deal desk with partner operations."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/deal-desk.md",
+     "title": "Deal desk"
+    },
+    {
+     "path": "/roles/enablement-manager.md",
+     "title": "Enablement manager"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/partner-registration-rules-not-enforced.md",
+   "questions": [
+    "DDK-Q12"
+   ],
+   "severity": "medium",
+   "signalled_by": [
+    {
+     "path": "/metrics/partner-credit-coverage.md",
+     "title": "Partner credit coverage"
+    },
+    {
+     "path": "/metrics/registration-conflict-rate.md",
+     "title": "Registration conflict rate"
+    }
+   ],
+   "slug": "partner-registration-rules-not-enforced",
+   "snag": null,
+   "stages": [
+    "/stages/sales-deal-execution.md"
+   ],
+   "templates": [],
+   "title": "Partner registration rules not enforced"
+  },
+  {
+   "applies_to": [],
    "cases": [
     {
      "path": "/cases/public-honeycomb-partner-registration.md",
      "title": "Honeycomb: Co-sell registration and partner credit"
     }
    ],
-   "caused_by": [],
+   "caused_by": [
+    "/failure-modes/partner-registration-rules-not-enforced.md"
+   ],
    "causes": [],
    "description": "Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.",
    "effort": "S",
@@ -9669,6 +9990,26 @@
   {
    "ask_if": [],
    "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "DDK-Q12",
+   "listen_for": [
+    "/failure-modes/partner-registration-rules-not-enforced.md"
+   ],
+   "page": "/areas/deal-desk.md",
+   "page_title": "Deal desk",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/sales-deal-execution.md",
+   "text": "At booking, who checks that a partner's registration was approved, still active and first for that account before credit or a partner discount is given?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
    "follow_up": "ask whether pilots or contracts with opt-outs count as ARR.",
    "follow_up_questions": [],
    "id": "FIN-Q01",
@@ -10105,6 +10446,66 @@
    },
    "stage": "/stages/marketing-demand.md",
    "text": "How much of the plan covers existing customers, and how do partner-sourced leads reach the CRM?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "MKT-Q12",
+   "listen_for": [
+    "/failure-modes/outbound-without-consent-check.md"
+   ],
+   "page": "/areas/marketing.md",
+   "page_title": "Marketing",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/marketing-demand.md",
+   "text": "Which countries do you email, and what consent basis do you record for each contact, with its date and source?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "MKT-Q13",
+   "listen_for": [
+    "/failure-modes/opt-outs-not-honoured.md"
+   ],
+   "page": "/areas/marketing.md",
+   "page_title": "Marketing",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/marketing-demand.md",
+   "text": "When someone unsubscribes in one tool, how fast does every other sending tool stop emailing them?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "MKT-Q14",
+   "listen_for": [
+    "/failure-modes/bulk-sender-rules-unmet.md"
+   ],
+   "page": "/areas/marketing.md",
+   "page_title": "Marketing",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/marketing-demand.md",
+   "text": "Which domains send in bulk, and are they authenticated with SPF, DKIM and DMARC? Do marketing emails carry one-click unsubscribe?"
   },
   {
    "ask_if": [],
@@ -11515,6 +11916,26 @@
    },
    "stage": "/stages/marketing-demand.md",
    "text": "Which sign-ups or product accounts do SDRs contact, and what do they offer developers?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "SDR-Q12",
+   "listen_for": [
+    "/failure-modes/outbound-without-consent-check.md"
+   ],
+   "page": "/areas/sdr-bdr.md",
+   "page_title": "Business development (SDR/BDR)",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/marketing-demand.md",
+   "text": "Before a sequence launches, how do you check that each contact's country and recipient type allow it, and where does a bought list's consent come from?"
   },
   {
    "ask_if": [],
@@ -15092,6 +15513,7 @@
   "/failure-modes/agent-workflows-without-an-owner.md": "AI workflows without an owner",
   "/failure-modes/ai-sdr-without-baseline.md": "AI SDR deployed without a baseline",
   "/failure-modes/booked-deal-differs-from-contract.md": "Booked deal differs from the contract",
+  "/failure-modes/bulk-sender-rules-unmet.md": "Bulk email sent without meeting mailbox provider rules",
   "/failure-modes/churn-not-classified.md": "Churn not classified",
   "/failure-modes/comp-change-without-required-steps.md": "Comp plan changed without the required steps",
   "/failure-modes/comp-pays-wrong-behaviour.md": "Compensation plan that pays for the wrong behaviour",
@@ -15114,8 +15536,11 @@
   "/failure-modes/no-recycle-path.md": "No path back from nurture",
   "/failure-modes/onboarding-without-success-criteria.md": "Onboarding without success criteria",
   "/failure-modes/opaque-routing-rules.md": "Routing rules nobody can explain",
+  "/failure-modes/opt-outs-not-honoured.md": "Opt-outs not honoured in time",
+  "/failure-modes/outbound-without-consent-check.md": "Outbound sent without a consent check",
   "/failure-modes/overdue-invoices-not-chased.md": "Overdue invoices not chased",
   "/failure-modes/owned-account-leads-misrouted.md": "Leads at owned accounts misrouted",
+  "/failure-modes/partner-registration-rules-not-enforced.md": "Partner registration rules not enforced",
   "/failure-modes/pipeline-credit-disputed.md": "Pipeline credit disputed between teams",
   "/failure-modes/plan-not-reforecast.md": "Plan kept after its assumptions broke",
   "/failure-modes/pricing-change-surprises-customers.md": "Pricing or meter change surprises customers",
@@ -15854,6 +16279,7 @@
    "code": "DDK",
    "failure_modes": [
     "/failure-modes/custom-deal-without-feasibility-check.md",
+    "/failure-modes/partner-registration-rules-not-enforced.md",
     "/failure-modes/redlines-on-every-deal.md",
     "/failure-modes/side-terms-outside-deal-desk.md",
     "/failure-modes/sla-breaches-not-tracked.md",
@@ -15882,7 +16308,8 @@
     "DDK-Q08",
     "DDK-Q09",
     "DDK-Q10",
-    "DDK-Q11"
+    "DDK-Q11",
+    "DDK-Q12"
    ],
    "rubric": [
     {
@@ -16127,7 +16554,10 @@
    ],
    "code": "MKT",
    "failure_modes": [
+    "/failure-modes/bulk-sender-rules-unmet.md",
     "/failure-modes/marketing-measured-on-lead-volume.md",
+    "/failure-modes/opt-outs-not-honoured.md",
+    "/failure-modes/outbound-without-consent-check.md",
     "/failure-modes/pipeline-credit-disputed.md"
    ],
    "kind": "area",
@@ -16153,7 +16583,10 @@
     "MKT-Q08",
     "MKT-Q09",
     "MKT-Q10",
-    "MKT-Q11"
+    "MKT-Q11",
+    "MKT-Q12",
+    "MKT-Q13",
+    "MKT-Q14"
    ],
    "rubric": [
     {
@@ -16661,6 +17094,7 @@
     "/failure-modes/forecast-bias.md",
     "/failure-modes/forecast-without-category-rules.md",
     "/failure-modes/lost-deals-never-reopened.md",
+    "/failure-modes/partner-registration-rules-not-enforced.md",
     "/failure-modes/quota-without-capacity.md",
     "/failure-modes/single-threaded-deals.md",
     "/failure-modes/unplanned-ramp-and-attrition.md"
@@ -16805,6 +17239,8 @@
    "code": "SDR",
    "failure_modes": [
     "/failure-modes/ai-sdr-without-baseline.md",
+    "/failure-modes/opt-outs-not-honoured.md",
+    "/failure-modes/outbound-without-consent-check.md",
     "/failure-modes/sdr-handoff-without-criteria.md",
     "/failure-modes/unplanned-ramp-and-attrition.md"
    ],
@@ -16831,7 +17267,8 @@
     "SDR-Q08",
     "SDR-Q09",
     "SDR-Q10",
-    "SDR-Q11"
+    "SDR-Q11",
+    "SDR-Q12"
    ],
    "rubric": [
     {

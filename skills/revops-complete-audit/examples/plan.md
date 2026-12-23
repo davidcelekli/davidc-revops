@@ -2,7 +2,7 @@
 
 Profile: Horizontal SaaS, Hybrid motion, Hybrid pricing, Inside sales, Mid-market, Product-led growth (PLG), Sensitive data, Simple deals, Software platform.
 
-287 questions to ask, 18 skipped for this profile. Questions come from the wiki; each line names the page that owns it. Mark a failure mode as heard only when the answer or the evidence shows it.
+292 questions to ask, 18 skipped for this profile. Questions come from the wiki; each line names the page that owns it. Mark a failure mode as heard only when the answer or the evidence shows it.
 
 ## 1. Marketing and demand
 
@@ -34,6 +34,12 @@ Page: `references/wiki/areas/marketing.md`
   - Listen for: Slow or untiered lead response (`slow-untiered-lead-response`)
 - **MKT-Q11** How much of the plan covers existing customers, and how do partner-sourced leads reach the CRM?
   - Listen for: Pipeline credit disputed between teams (`pipeline-credit-disputed`)
+- **MKT-Q12** Which countries do you email, and what consent basis do you record for each contact, with its date and source?
+  - Listen for: Outbound sent without a consent check (`outbound-without-consent-check`)
+- **MKT-Q13** When someone unsubscribes in one tool, how fast does every other sending tool stop emailing them?
+  - Listen for: Opt-outs not honoured in time (`opt-outs-not-honoured`)
+- **MKT-Q14** Which domains send in bulk, and are they authenticated with SPF, DKIM and DMARC? Do marketing emails carry one-click unsubscribe?
+  - Listen for: Bulk email sent without meeting mailbox provider rules (`bulk-sender-rules-unmet`)
 
 ### Business development (SDR/BDR)
 
@@ -64,6 +70,8 @@ Page: `references/wiki/areas/sdr-bdr.md`
   - Follow-up: ask who reviews the agent's conversations and how often.
 - **SDR-Q11** Which sign-ups or product accounts do SDRs contact, and what do they offer developers?
   - Listen for: Self-serve and sales run as separate funnels (`self-serve-and-sales-split`)
+- **SDR-Q12** Before a sequence launches, how do you check that each contact's country and recipient type allow it, and where does a bought list's consent come from?
+  - Listen for: Outbound sent without a consent check (`outbound-without-consent-check`)
 
 ### ICP, segmentation and territories
 
@@ -198,6 +206,8 @@ Page: `references/wiki/areas/deal-desk.md`
   - Listen for: Custom deal sold without a feasibility check (`custom-deal-without-feasibility-check`)
 - **DDK-Q10** Has a deal ever been signed on a promise of a future feature? Who approved it, and did finance know?
   - Listen for: Custom deal sold without a feasibility check (`custom-deal-without-feasibility-check`); Side terms agreed outside the deal desk (`side-terms-outside-deal-desk`)
+- **DDK-Q12** At booking, who checks that a partner's registration was approved, still active and first for that account before credit or a partner discount is given?
+  - Listen for: Partner registration rules not enforced (`partner-registration-rules-not-enforced`)
 
 ### Procurement, security and compliance review
 

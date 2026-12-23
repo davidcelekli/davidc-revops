@@ -16,14 +16,14 @@
  "kit_counts": {
   "areas": 13,
   "connective_topics": 12,
-  "failure_modes": 69,
-  "questions": 305,
+  "failure_modes": 73,
+  "questions": 310,
   "rubrics": 13,
   "segments": 26,
   "stages": 6
  },
  "coverage": {
-  "planned": 287,
+  "planned": 292,
   "skipped": 18,
   "answered": 15,
   "planned_unanswered": [
@@ -37,6 +37,9 @@
    "MKT-Q09",
    "MKT-Q10",
    "MKT-Q11",
+   "MKT-Q12",
+   "MKT-Q13",
+   "MKT-Q14",
    "SDR-Q01",
    "SDR-Q02",
    "SDR-Q03",
@@ -48,6 +51,7 @@
    "SDR-Q09",
    "SDR-Q10",
    "SDR-Q11",
+   "SDR-Q12",
    "ICP-Q01",
    "ICP-Q02",
    "ICP-Q03",
@@ -96,6 +100,7 @@
    "DDK-Q08",
    "DDK-Q09",
    "DDK-Q10",
+   "DDK-Q12",
    "PSC-Q01",
    "PSC-Q03",
    "PSC-Q04",
@@ -303,11 +308,11 @@
   "unanswered_by_topic": [
    {
     "topic": "Marketing",
-    "questions": 10
+    "questions": 13
    },
    {
     "topic": "Business development (SDR/BDR)",
-    "questions": 11
+    "questions": 12
    },
    {
     "topic": "ICP, segmentation and territories",
@@ -323,7 +328,7 @@
    },
    {
     "topic": "Deal desk",
-    "questions": 9
+    "questions": 10
    },
    {
     "topic": "Procurement, security and compliance review",
