@@ -4,6 +4,7 @@ title: "Public case: Marvell sets top-down targets, then buys quarter-end pull-i
 description: "The SEC found that Marvell replaced bottom-up targets with top-down ones its sales staff called unrealistic, then used rebates, discounts and free product to pull future sales into the quarter."
 status: draft
 tags: [case, public, planning, deal-desk, forecasting]
+x-revops-case-profile: { size: enterprise, offering: physical-product, industry: "semiconductors", ownership: public, era: 2015 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: marvell, resource: /sources/sec-marvell-pull-ins-order-2019.md }
@@ -45,6 +46,12 @@ The board learned of the pull-ins in August 2015. Marvell announced an internal 
 - The same pattern shows up in deal data: in one enterprise software study, deals pulled into a quarter were discounted 6.2 points more on average.[^larkinwp]
 - **Check to apply:** for the last three quarters, list every discount, rebate, free product or extended term approved in the final two weeks. For each, record whether it moved a ship or close date from a later quarter, and compare the total with the gap between the bottom-up forecast and the target.
 - **Evidence boundary:** the order shows top-down company targets, sales objections and quarter-end concessions in one chip supplier. It doesn't give individual quotas, capacity figures or discount sizes beyond one example, and it doesn't show a discount offered before value was agreed in a single deal.
+
+## How it transfers
+
+- **What carries over:** Top-down targets that the sales team says it cannot reach push pressure into the last weeks of the quarter, where rebates, discounts and free product buy timing rather than new demand, and each pull-in leaves the next quarter further behind.[^marvell]
+- **What was specific to this case:** A chip maker that depends on a few key customers and ships against their forecasts, with quarterly revenue guidance of $880–900 million; the findings come from a settled SEC order that Marvell neither admitted nor denied.[^marvell]
+- **For a smaller or differently priced company:** List every concession approved in the last two weeks of each quarter and whether it moved a close or ship date forward; a subscription company should look for early renewals, extra free months or prepaid terms used the same way.
 
 [^marvell]: US Securities and Exchange Commission, "In the Matter of Marvell Technology Group, Ltd.", order, Release No. 33-10684, 2019-09-16.
 [^larkinwp]: Ian Larkin, "The cost of high-powered incentives", Harvard Business School working paper 13-073, 2013-02-20.

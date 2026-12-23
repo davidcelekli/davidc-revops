@@ -4,6 +4,7 @@ title: "Public case: Inspire Medical cuts its outlook after launching a device c
 description: "Inspire Medical Systems fully launched Inspire V in May 2025 while centres still had to complete training, contracting and onboarding before buying it; in August it cut its 2025 revenue outlook, saying the launch was slower than expected."
 status: draft
 tags: [case, public, cpq, planning]
+x-revops-case-profile: { offering: physical-product, complexity: complex-deal, industry: "medical devices", ownership: public, era: 2025 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: insprel, resource: /sources/inspire-q2-2025-results-release.md }
@@ -44,6 +45,12 @@ The company pushed out the timeline for completing the transition.[^insprel] In 
 - An old product's inventory and a waiting customer base slow the switch even after the paperwork is ready.[^insq2]
 - **Check to apply:** for the last launch, list the on-sale date beside the dates when the contract terms, order form, price book entry and the customer's billing or reimbursement path were ready, and count the customers who could actually place an order in the first 30 days.
 - **Evidence boundary:** the filings show that contracting, onboarding and payer coding lagged the launch and that guidance was cut. They say nothing about Inspire's quoting tools, price books or its own invoicing, and the billing problem sat with centres and payers, not with Inspire's billing.
+
+## How it transfers
+
+- **What carries over:** A launch date only counts once customers can actually buy: the contract terms, onboarding steps and the customer's billing path need to be ready by the on-sale date.[^insq2][^ins10k]
+- **What was specific to this case:** Inspire sold an implanted device mainly to U.S. hospitals and surgery centres, which had to meet training, contracting and onboarding criteria before buying; they also had to bill payers under a procedure code that was still unsettled, and they held stock of the older device.[^insq2][^ins10k]
+- **For a smaller or differently priced company:** Run the same check on the last launch at a software or smaller company: put the on-sale date beside the dates the price book entry, order form and billing setup were live, and count customers who could place an order in the first 30 days.
 
 [^insprel]: Inspire Medical Systems, second quarter 2025 results release (Form 8-K exhibit), 2025-08-04.
 [^insq2]: Inspire Medical Systems, Form 10-Q for the quarter ended 30 June 2025, 2025-08-04.

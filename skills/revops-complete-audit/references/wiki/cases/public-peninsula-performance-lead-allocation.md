@@ -4,6 +4,7 @@ title: "Public case: Peninsula gives its best leads to last quarter's top seller
 description: "A UK employment tribunal found Peninsula allocated premier leads and seminars by recent performance, so a salesman returning from sick leave got none, and he read it as being undermined."
 status: draft
 tags: [case, public, routing, lead-lifecycle]
+x-revops-case-profile: { motion: field-sales, era: 2017 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: tarbuck, resource: /sources/tarbuck-v-peninsula-2017.md }
@@ -43,5 +44,11 @@ The tribunal found the allocation decisions were neither deliberate nor improper
 - A seller who loses leads under a performance rule may read it as personal even when it is applied as written: here a rule the tribunal found proper still fed a long-serving seller's reasons for resigning.[^tarbuck]
 - **Check to apply:** for each rep, compare premier-lead share with days available and recent leave; check that the allocation rule says how leave and part-time hours are treated, and that the sellers it affects have been told.
 - **Evidence boundary:** one tribunal's findings, mostly from the employer's evidence, in a case where the allocation complaints failed. It does not show what the rule did to sales or retention across the team.
+
+## How it transfers
+
+- **What carries over:** Allocating leads by last quarter's results ignores time off and reduced hours, so a seller back from sick leave restarts with weaker leads; here, even a rule the tribunal found proper fed a seller's reasons for resigning.[^tarbuck]
+- **What was specific to this case:** Peninsula paid field sellers commission on new business, gave premier leads and seminars to recent top performers, and let a telesales manager weigh her own staff's commission; the facts come from one UK tribunal judgment.[^tarbuck]
+- **For a smaller or differently priced company:** Compare, in a team of a few reps, each rep's premier-lead share with the days they worked in the period, and write down whether leave pauses or resets their performance score.
 
 [^tarbuck]: Employment Tribunals (Manchester), "Mr L Tarbuck v Peninsula Business Services Ltd: 2404056/2014, Reserved Judgment and Reasons", 2017-05-10.

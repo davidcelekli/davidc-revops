@@ -24,6 +24,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import case_match  # noqa: E402
+
 DEFAULT_ROOT = os.path.normpath(os.path.join(HERE, "..", "references", "wiki"))
 
 # Files at any level that are not nodes. index.md and log.md are OKF's reserved
@@ -386,6 +389,8 @@ def build_graph(root, pages):
             nodes[-1]["id"] = h["x-revops-id"]
         if as_list(h.get("x-revops-synonyms")):
             nodes[-1]["synonyms"] = as_list(h.get("x-revops-synonyms"))
+        if isinstance(h.get("x-revops-case-profile"), dict):
+            nodes[-1]["case_profile"] = h["x-revops-case-profile"]
     return nodes, edges, errors
 
 
@@ -422,6 +427,37 @@ def _section(clean, title):
     return clean[m.end(): m.end() + nxt.start()] if nxt else clean[m.end():]
 
 
+def segment_axes(pages):
+    """Segment slug -> axis, read from each Segment page's tags as the audit kit reads it."""
+    out = {}
+    for path, pg in pages.items():
+        if pg["header"].get("type") == SEG:
+            tags = [t for t in as_list(pg["header"].get("tags")) if t != "segment"]
+            out[os.path.basename(path)[:-3]] = tags[0] if tags else "other"
+    return out
+
+
+def _lint_case(path, pg, seg_axis, backlog):
+    """A Case Study's profile and transfer section. Public cases need both; others go to the backlog."""
+    errors, public = [], os.path.basename(path).startswith("public-")
+    h = pg["header"]
+    if "x-revops-case-profile" in h:
+        errors += case_match.validate_profile(h["x-revops-case-profile"], seg_axis)
+    elif public:
+        errors.append("public case needs x-revops-case-profile (use {} when nothing is known)")
+    else:
+        backlog.append((path, "case has no x-revops-case-profile yet"))
+    sec = _section(pg["clean"], case_match.TRANSFER_HEADING)
+    if sec is None:
+        if public:
+            errors.append("public case needs a '## %s' section" % case_match.TRANSFER_HEADING)
+        else:
+            backlog.append((path, "case has no '%s' section yet" % case_match.TRANSFER_HEADING))
+    else:
+        errors += case_match.parse_transfer(sec)[1]
+    return errors
+
+
 def lint(root, today=None):
     today = today or datetime.date.today().isoformat()
     pages, errors = load(root)
@@ -429,6 +465,7 @@ def lint(root, today=None):
     errors += gerr
     backlog = []
     types = {p: pg["header"].get("type") for p, pg in pages.items()}
+    seg_axis = segment_axes(pages)
     item_ids = {}
 
     for path, pg in sorted(pages.items()):
@@ -446,6 +483,8 @@ def lint(root, today=None):
             backlog.append((path, "draft: not yet reviewed by the maintainer"))
         if t in HEADINGS:
             got, want = _headings(pg["body"]), HEADINGS[t]
+            if t == CASE and got == want + [case_match.TRANSFER_HEADING]:
+                want = got
             if got != want:
                 errors.append((path, "headings must be exactly, in order: %s (found: %s)"
                                % (" | ".join(want), " | ".join(got) or "none")))
@@ -459,6 +498,8 @@ def lint(root, today=None):
                     errors.append((path, "Summary may not contain [^unsourced] claims"))
                 if not summ.strip() or "_Not written yet._" in summ:
                     backlog.append((path, "Summary not written yet"))
+        if t == CASE:
+            errors += [(path, e) for e in _lint_case(path, pg, seg_axis, backlog)]
         if t == STG and not str(h.get("x-revops-order", "")).isdigit():
             errors.append((path, "Stage page needs an integer x-revops-order"))
         stale = h.get("stale_after")

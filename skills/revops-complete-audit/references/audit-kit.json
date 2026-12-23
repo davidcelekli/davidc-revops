@@ -1,4 +1,754 @@
 {
+ "cases": {
+  "/cases/operator-crm-governance-and-automation-release.md": {
+   "profile": {},
+   "title": "Operator case: CRM governance with stage gates and canary-tested automations",
+   "transfer": {}
+  },
+  "/cases/operator-deal-desk-and-custom-product-desk.md": {
+   "profile": {},
+   "title": "Operator case: a deal desk with a separate custom-product desk",
+   "transfer": {}
+  },
+  "/cases/operator-renewal-at-close-and-churn-coding.md": {
+   "profile": {},
+   "title": "Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable",
+   "transfer": {}
+  },
+  "/cases/operator-support-tiering-and-health-score.md": {
+   "profile": {},
+   "title": "Operator case: tiering support by customer value, with a health score checked against churn",
+   "transfer": {}
+  },
+  "/cases/operator-usage-credits-and-early-renewal.md": {
+   "profile": {},
+   "title": "Operator case: prepaid credits, burn-down and early renewal",
+   "transfer": {}
+  },
+  "/cases/public-air-canada-chatbot-liability.md": {
+   "profile": {
+    "era": "2024",
+    "industry": "airline"
+   },
+   "title": "Public case: Air Canada held liable for its website chatbot's wrong fare advice (2024)",
+   "transfer": {
+    "adapt": "Apply the same check to any AI reply tool, even one bot on a pricing page or an SDR agent at a small company: list the ten topics it is most asked about (price, refunds, contract terms), and compare a monthly sample of answers with the price list or terms page.",
+    "carries": "A company is held to what its customer-facing AI tells people, the same as its own web pages, so each such tool needs an owner and a written source of truth its answers are checked against.[crt: standard][forr26: research]",
+    "specific": "This was an airline's support chatbot giving fare-policy advice to a consumer, decided by a small claims tribunal in British Columbia on written evidence, which ordered Air Canada to pay $812.02.[crt: standard]"
+   }
+  },
+  "/cases/public-allot-configurable-quotes.md": {
+   "profile": {},
+   "title": "Allot: Product compatibility and margin at quote approval",
+   "transfer": {
+    "adapt": "Replace CPQ rules, in a company with a short price list and no configurable bundles, with a written list of products that can't be sold together and a margin floor checked in the quote template; replay one invalid and one low-margin quote each quarter.",
+    "carries": "Product compatibility and margin checks sit inside the quote approval flow as rules, so an incompatible configuration or a low-margin quote is stopped before approval instead of being corrected downstream.[public-record: vendor]",
+    "specific": "The company sold configurable combinations of parts, and its business applications team maintained the CPQ rules; the account comes from the CPQ vendor and does not separate the effect of each rule.[public-record: vendor]"
+   }
+  },
+  "/cases/public-arca-territory-balance.md": {
+   "profile": {
+    "era": "2010",
+    "industry": "soft drink bottling and distribution",
+    "offering": "physical-product"
+   },
+   "title": "Public case: Embotelladoras ARCA replaces hand-drawn, unbalanced sales territories with a balancing model (2010)",
+   "transfer": {
+    "adapt": "Run the same check in a spreadsheet: for a team of five to ten reps, list each rep's account count, open pipeline and potential as a share of the team average and flag anyone more than 15% off; an optimisation model only pays when thousands of accounts must be placed. A usage-priced company should balance on current consumption and expected growth rather than on customer count.",
+    "carries": "Measure each territory's customer count and demand against the team average and a stated tolerance; ARCA's model held all 50 territories within 5 percent of target, where the hand-drawn ones had been up to 25 percent off.[arca: research]",
+    "specific": "These were route-sales and delivery territories for a soft-drink bottler in one city, with about 65,000 customers located by GPS and balanced on customer count and demand, not on account potential.[arca: research]"
+   }
+  },
+  "/cases/public-bag-late-targets.md": {
+   "profile": {
+    "era": "2025"
+   },
+   "title": "Public case: German Federal Labour Court awards damages for targets set too late (2025)",
+   "transfer": {
+    "adapt": "Check the issue date of every quota letter or target email against the period start, even where there is no works council or formal plan document; a smaller company that sets targets in a spreadsheet still needs a dated record showing that each person received theirs.",
+    "carries": "Quotas and targets have to be issued at the start of the period, with proof of the date; targets set after most of the period has passed can no longer motivate, so setting them late did not cure the breach.[bag25: standard]",
+    "specific": "A German employer had promised managers their targets by 1 March in a works agreement, in a country where the works council co-determines pay structure; the employee was a manager rather than a seller, and the court awarded him EUR 16,035.94 in damages for the lost variable pay.[bag25: standard][betrvg: standard]"
+   }
+  },
+  "/cases/public-blackline-security-review-slips.md": {
+   "profile": {
+    "complexity": "complex-deal",
+    "data-sensitivity": "sensitive-data",
+    "era": "2026",
+    "industry": "financial close and accounting software",
+    "offering": "software-platform",
+    "ownership": "public"
+   },
+   "title": "Public case: BlackLine's deals slip as buyers' security, risk and compliance teams join longer reviews (2026)",
+   "transfer": {
+    "adapt": "Run the same check at a smaller company with 30-to-90-day deals on any deal where the buyer handles personal or financial data: record at first meeting whether a security questionnaire or data-processing agreement is needed and who signs it, and keep a ready answer pack so one review does not add a month to a short cycle.",
+    "carries": "Once buyers bring security, risk and compliance reviewers into a deal, the close date is only reliable if the plan for that deal names those reviewers and the date their review should finish.[blq2: filing]",
+    "specific": "BlackLine sold financial close and accounting software into large enterprise pursuits with 9-to-12-month cycles, and the new questions were about its AI governance model and AI agents, while regulators had not finalised AI guidance.[blq2: filing]"
+   }
+  },
+  "/cases/public-cms-technical-eligibility.md": {
+   "profile": {
+    "complexity": "complex-deal",
+    "era": "2018",
+    "industry": "US federal procurement"
+   },
+   "title": "CMS task order: Technical eligibility before price tradeoff",
+   "transfer": {
+    "adapt": "Run the same check for private-sector RFPs with a one-page matrix of mandatory requirements, an owner and the evidence for each line, reviewed by someone outside the bid team two days before the deadline.",
+    "carries": "Check the technical approach and work breakdown against each published requirement before the bid goes in, because the buyer judges technical eligibility before weighing price.[public-record: standard]",
+    "specific": "This was a US federal task order, evaluated against a published solicitation and reviewed by GAO after two bidders protested; the decision applies to that solicitation only.[public-record: standard]"
+   }
+  },
+  "/cases/public-computer-associates-unsigned-contracts.md": {
+   "profile": {
+    "era": "2004",
+    "industry": "software",
+    "offering": "software-platform",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: Computer Associates charged over software contracts signed after quarter end (1998–2000, charged 2004)",
+   "transfer": {
+    "adapt": "Run the check on every deal closed in the last five working days of each month or quarter, comparing the CRM close date with the e-signature completion time. A subscription or usage-priced company should also check that no contract start date or first invoice comes before the signature.",
+    "carries": "A booking must rest on a contract both parties signed within the period, shown by when the signed copy arrived rather than the date typed on it; the SEC alleged at least 363 contracts were booked before they were executed.[litrel: standard]",
+    "specific": "A listed software company selling licence contracts under pressure to meet Wall Street's quarterly estimates; the SEC alleged its head of sales took part and that Finance and Sales Accounting were not told about the backdated signatures.[litrel: standard]"
+   }
+  },
+  "/cases/public-daikin-quota-compensation.md": {
+   "profile": {
+    "industry": "manufacturing",
+    "offering": "physical-product"
+   },
+   "title": "Daikin: Integrated quota and compensation planning",
+   "transfer": {
+    "adapt": "Rebuild three payouts by hand from the approved plan, the quota sheet and HR start dates; a company with a few reps can do this in a spreadsheet each quarter without buying a planning tool.",
+    "carries": "When territory, quota and commission work is done by hand in separate places, each department ends up with a different view; the control is to tie planning to the Finance and HR systems and keep one quota and commission report.[public-record: vendor]",
+    "specific": "A manufacturer planning territories, quotas and incentive pay across regions, told through vendor material that reports faster planning but publishes no measured payout accuracy.[public-record: vendor]"
+   }
+  },
+  "/cases/public-datadog-land-and-expand.md": {
+   "profile": {
+    "era": "2026",
+    "industry": "observability software",
+    "model": "usage-based",
+    "motion": [
+     "plg",
+     "inside-sales",
+     "partner-channel",
+     "hybrid-motion"
+    ],
+    "offering": "software-platform",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: Datadog's land-and-expand model",
+   "transfer": {
+    "adapt": "Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year), show each band's share of recurring revenue and products per customer, and name who owns renewals and upsell for each band.",
+    "carries": "Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[ddogs1: filing][ddog10q: filing]",
+    "specific": "Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[ddog10k: filing][ddogs1: filing]"
+   }
+  },
+  "/cases/public-duolingo-streak-revival.md": {
+   "profile": {
+    "era": "2026",
+    "industry": "consumer learning app",
+    "ownership": "public"
+   },
+   "title": "Public case: Duolingo measures a one-time campaign to bring lapsed learners back (2026)",
+   "transfer": {
+    "adapt": "Define a return, for a B2B company with a few hundred closed-lost deals a year, as a lost deal reopened after at least 90 days; tag each reopen with the campaign behind it and compare the win rate of reopened deals with new ones after two quarters.",
+    "carries": "Write down what counts as a return, with a fixed absence window, run the win-back as a dated campaign, and track whether those who come back stay.[duoblog: company][duoletter: filing]",
+    "specific": "Duolingo is a consumer app reporting to shareholders: 15.4 million learners revived streaks in one June event, and the filed letter gives no retention figure for them.[duoletter: filing]"
+   }
+  },
+  "/cases/public-dynatrace-account-resegmentation.md": {
+   "profile": {
+    "era": "2024",
+    "industry": "observability software",
+    "motion": "partner-channel",
+    "offering": "software-platform",
+    "ownership": "public"
+   },
+   "title": "Public case: Dynatrace re-segments toward its largest accounts and moves over 30% of accounts to new reps (2024)",
+   "transfer": {
+    "adapt": "Run the same comparison with fewer segments: rank accounts on one simple potential measure such as employee count or current spend, count each rep's top-tier accounts, and move only accounts with no open opportunity. A company with deal cycles of a few weeks will see the effect of a re-cut within one quarter, so review it then.",
+    "carries": "Compare accounts per rep with where propensity to spend sits, and before a re-cut total the ARR and open pipeline on the accounts that would change owner; Dynatrace moved more than 30% of accounts and said those moved had little ARR or pipeline.[dt24: filing][dt25: filing]",
+    "specific": "A listed observability software company selling to a target market it calls the global 15,000, with deal cycles of about six to nine months and a mid-market it could move to partners and inside sales.[dt25: filing][dt24: filing]"
+   }
+  },
+  "/cases/public-ebay-paid-search.md": {
+   "profile": {
+    "era": "2014"
+   },
+   "title": "eBay: Paid-search incrementality",
+   "transfer": {
+    "adapt": "Pause brand-keyword ads in some regions or weeks and compare orders or sign-ups with the regions left running; a smaller company with few conversions needs a longer test window, and a sales-led company should compare pipeline created, not clicks.",
+    "carries": "Orders credited to an ad are not the same as orders caused by it; a holdout that removes ad exposure for some eligible buyers measures what the ads actually add.[public-record: research]",
+    "specific": "A field experiment at eBay in its study periods, where customers already looking for eBay clicked paid results without changing their decision to buy, and brand-keyword ads showed no measurable short-term benefit.[public-record: research]"
+   }
+  },
+  "/cases/public-elastic-segmentation-reforecast.md": {
+   "profile": {
+    "era": "2024",
+    "industry": "search and observability software",
+    "offering": "software-platform",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: Elastic re-forecasts after a sales territory redesign stalls deals (2024)",
+   "transfer": {
+    "adapt": "Run the same check by hand when a smaller company reassigns accounts after hiring its second or third rep: list every moved account with its open deals, and in the first four weeks confirm each one has had a touch from its new owner and that its stage has not stalled.",
+    "carries": "A territory or segment redesign should be treated as a plan assumption, with deal progression on moved accounts tracked from the first month and a re-forecast that changes the number and the spend together.[elastic: filing]",
+    "specific": "Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in Europe.[elastic: filing]"
+   }
+  },
+  "/cases/public-fonio-first-revops-hire.md": {
+   "profile": {
+    "size": "early-stage"
+   },
+   "title": "fonio.ai: Building RevOps before the first sales hire",
+   "transfer": {
+    "adapt": "Apply the same check in a company that already has sellers by starting from its most painful current handoff, and count manual steps and records missing key fields before adding tools.",
+    "carries": "Put the CRM and pipelines in place, connecting marketing, sales and partnerships, before the first seller joins, so the first hire inherits a working system.[public-record: practitioner]",
+    "specific": "The company was still founder-led and used an outside consultant for the work; the account is the consultant's own promotional narrative and shows no causal effect.[public-record: practitioner]"
+   }
+  },
+  "/cases/public-gainsight-renewal-signals.md": {
+   "profile": {
+    "era": "2017",
+    "offering": "software-platform"
+   },
+   "title": "Gainsight: Retrospective renewal signal analysis",
+   "transfer": {
+    "adapt": "Check the sample first: a company with a few dozen renewals a year can compare renewal rates above and below one or two usage thresholds, but has too few outcomes to fit a model. A usage-priced company can test the change in consumption over the 90 days before renewal as its first indicator.",
+    "carries": "Test a health or risk score against accounts whose renewal outcome is known, using indicators recorded before the decision, such as feature usage and active-user share.[public-record: company]",
+    "specific": "This was the company's own retrospective analysis of its own customers; it reported associations, not prospective accuracy or the effect of acting on the score.[public-record: company]"
+   }
+  },
+  "/cases/public-gina-tricot-reporting.md": {
+   "profile": {
+    "industry": "fashion retail",
+    "offering": "physical-product"
+   },
+   "title": "Gina Tricot: Sales and inventory reporting definitions",
+   "transfer": {
+    "adapt": "Recompute one revenue figure from raw transactions in each source system and reconcile refunds and returns; a subscription company does the same by comparing bookings in the CRM with invoices in billing.",
+    "carries": "Marketing, sales, inventory and revenue figures from separate sources need one set of definitions and one grain before a cross-channel report can be trusted.[public-record: vendor]",
+    "specific": "A fashion retailer selling through stores and ecommerce, described by its analytics vendor, which reports changes in decision speed but does not establish causal revenue lift.[public-record: vendor]"
+   }
+  },
+  "/cases/public-github-sponsors-disputes.md": {
+   "profile": {
+    "industry": "open-source sponsorship payments"
+   },
+   "title": "GitHub Sponsors: Dispute response and case expiry",
+   "transfer": {
+    "adapt": "Run the check at a smaller subscription company with a handful of chargebacks a month from the payment processor's dispute export: list each dispute's deadline, whether it was answered, and the outcome, and count how many expired unanswered.",
+    "carries": "Automated evidence preparation cut the manual work of answering chargebacks.[public-record: vendor] The check is to count every eligible dispute, not only the ones answered, and track expiry, time to submit, win rate and net recovery after fees.",
+    "specific": "The account is Stripe's write-up of a platform taking one-time and recurring payments for open-source work, and it gives no independent comparison or full denominator.[public-record: vendor]"
+   }
+  },
+  "/cases/public-gitlab-deal-desk.md": {
+   "profile": {
+    "complexity": "complex-deal",
+    "era": "2023",
+    "offering": "software-platform",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: GitLab's published deal desk process and its service levels",
+   "transfer": {
+    "adapt": "Keep, for a company with a few hundred deals a quarter, the case-on-the-opportunity rule and one response target, set the legal-review floor near its own median deal size, and count finance rejections as well as turnaround.",
+    "carries": "Every deal-desk request goes through a case on the opportunity, with written response and resolution targets, and results against those targets are published each quarter, including misses.[gitdd: company][gitkpi: company]",
+    "specific": "GitLab is a large, sales-led company selling to enterprises, handling over 12,000 deal-desk cases in a quarter, with legal thresholds of $25,000 and $100,000 set for its own deal sizes.[gitdd: company][gitkpi: company][gitstages: company]"
+   }
+  },
+  "/cases/public-gitlab-lead-ownership-rules.md": {
+   "profile": {
+    "era": "2023",
+    "ownership": "public"
+   },
+   "title": "Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)",
+   "transfer": {
+    "adapt": "With two or three SDRs and no routing tool, run the 90-day check by hand: filter open leads by owner against the list of current users, and reassign any held by a leaver to a named person the same week. A product-led company should apply the same rule to product-qualified leads and trial accounts, not only to form fills.",
+    "carries": "Write down, by lead status, where each lead goes when its owner leaves or changes role, and tie a new SDR's lead share to the ramp schedule and quota month by month.[gitllc: company][mr120463: company]",
+    "specific": "GitLab routes inbound leads through a routing tool with regional round robin pools and publishes these rules in a public handbook changed by merge requests; the sources report no results.[gitllc: company][mr120463: company]"
+   }
+  },
+  "/cases/public-gitlab-win-rate-definition.md": {
+   "profile": {
+    "era": "2019"
+   },
+   "title": "Public case: GitLab narrows and qualifies its win rate in its public handbook (2019–2021)",
+   "transfer": {
+    "adapt": "Write the win rate formula on the dashboard itself and recompute it from the CRM for one quarter; a company with few deals should use a cohort of deals created at least one sales cycle ago, because a handful of recent wins moves a period rate a lot.",
+    "carries": "A win rate needs its population, its denominator and its timing written down, and a period view of closed deals reads high for recent months because wins close faster than losses.[gl25811: company][gl33634: company][gl49711: company]",
+    "specific": "GitLab keeps its sales definitions in a public handbook and changes them through dated merge requests, so each change is visible; it limited win rate to sales-assisted deals, and its services team kept its own rate outside the CRM.[gl25811: company][gl93503: company]"
+   }
+  },
+  "/cases/public-honeycomb-partner-registration.md": {
+   "profile": {
+    "industry": "observability",
+    "motion": "partner-channel"
+   },
+   "title": "Honeycomb: Co-sell registration and partner credit",
+   "transfer": {
+    "adapt": "Do the same check in a spreadsheet at a smaller company with one reseller or referral partner: give each partner deal one ID in the CRM, and each quarter split bookings into partner sourced, partner influenced and partner transacted.",
+    "carries": "Integrating the CRM with the partner portal let co-sell submissions and updates move between them without copying.[public-record: vendor] The check is to follow each partner opportunity ID from submission to acceptance, progression and a booked outcome.",
+    "specific": "This was an observability vendor co-selling through a cloud marketplace, and the reported gain (submissions doubled in 11 days) concerns registration, not incremental wins; the write-up is AWS's account.[public-record: vendor]"
+   }
+  },
+  "/cases/public-hp-quarter-end-discount-pattern.md": {
+   "profile": {
+    "era": "2016",
+    "industry": "printing supplies",
+    "motion": "partner-channel",
+    "offering": "physical-product",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)",
+   "transfer": {
+    "adapt": "Run the same plot, for a direct-selling or subscription company, on new bookings and renewals by week of quarter, and flag reps or segments whose final-two-week discount is more than five points above their first-month average.",
+    "carries": "Track discount depth by week of the quarter: quarter-end discounts used to pull orders forward taught HP's channel to wait for larger third-month discounts, at lower margins.[hp: standard]",
+    "specific": "HP sold ink and toner through distributors and resellers as a listed company whose filings omitted the effect of the pull-ins; unwinding them cut about $450 million of supplies revenue.[hp: standard]"
+   }
+  },
+  "/cases/public-ibm-ontarget-wallet.md": {
+   "profile": {
+    "era": "2010"
+   },
+   "title": "Public case: IBM estimates each account's wallet and moves sellers to it (2010)",
+   "transfer": {
+    "adapt": "Without a modelling team, estimate wallet from one or two public proxies such as employee count or number of sites times a typical spend per unit, rank accounts by the gap to current spend, and check that each rep's top ten accounts by gap have an open opportunity or a planned play. A usage-priced company can use consumption by peer accounts of similar size as the wallet estimate.",
+    "carries": "Estimate each account's wallet, find the gap to current spend, and move seller time toward accounts with the higher expected revenue; IBM's MAP tool did this and redeployed a subset of its sales resources.[ibm: research]",
+    "specific": "IBM sold to a very large base of existing accounts and prospects, and the impact of hundreds of millions of dollars a year is the estimate of authors who were IBM staff.[ibm: research][law: research]"
+   }
+  },
+  "/cases/public-ibm-uncapped-commissions.md": {
+   "profile": {
+    "era": "2006"
+   },
+   "title": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)",
+   "transfer": {
+    "adapt": "Put the plan letter and the kickoff slides side by side and list every cap, decelerator, large-deal review and discretion clause that appears in one but not the other; a smaller company with a one-page plan still needs any windfall rule written down before the period starts.",
+    "carries": "The plan document, the plan presentation and what managers say must match; discretion clauses protected IBM against contract and wage-law claims but not against fraud claims built on slides that called earnings uncapped.[jensen: standard][fessler: standard][martignetti: standard]",
+    "specific": "The disputes ran in a US federal appeals court under Virginia and Maryland law, over single large deals, a 1% rate above 200% of quota and an alleged cap at 300% of quota applied after the sale.[jensen: standard][fessler: standard][martignetti: standard]"
+   }
+  },
+  "/cases/public-inspire-launch-before-contracting.md": {
+   "profile": {
+    "complexity": "complex-deal",
+    "era": "2025",
+    "industry": "medical devices",
+    "offering": "physical-product",
+    "ownership": "public"
+   },
+   "title": "Public case: Inspire Medical cuts its outlook after launching a device centres could not yet buy (2025)",
+   "transfer": {
+    "adapt": "Run the same check on the last launch at a software or smaller company: put the on-sale date beside the dates the price book entry, order form and billing setup were live, and count customers who could place an order in the first 30 days.",
+    "carries": "A launch date only counts once customers can actually buy: the contract terms, onboarding steps and the customer's billing path need to be ready by the on-sale date.[insq2: filing][ins10k: filing]",
+    "specific": "Inspire sold an implanted device mainly to U.S. hospitals and surgery centres, which had to meet training, contracting and onboarding criteria before buying; they also had to bill payers under a procedure code that was still unsettled, and they held stock of the older device.[insq2: filing][ins10k: filing]"
+   }
+  },
+  "/cases/public-intercom-billing-cutover.md": {
+   "profile": {
+    "motion": "hybrid-motion"
+   },
+   "title": "Intercom: Staged subscription billing cutover",
+   "transfer": {
+    "adapt": "Run a single test wave of 20 to 50 customers in a smaller company with one purchase path, reconciling invoice count, amount and tax line by line against the old system before moving the rest.",
+    "carries": "Use one integration layer for self-service and sales-led subscriptions, migrate customers in waves, and keep CRM, tax and billing records consistent at each wave.[public-record: vendor]",
+    "specific": "Intercom ran both purchase paths and wanted more flexible pricing; the account is Stripe's, with an intermediate snapshot and no billing-accuracy figures.[public-record: vendor]"
+   }
+  },
+  "/cases/public-intercom-support-pilot.md": {
+   "profile": {},
+   "title": "Intercom: Narrow AI support pilot and escalation",
+   "transfer": {
+    "adapt": "For a small support team, limit the pilot to one request type and one customer tier, and compare repeat contacts and escalations each week with the month before; keep the scope fixed until there are enough tickets in the pilot to see a change.",
+    "carries": "Start automated support on a subset of customers and on high-volume informational requests, then widen the knowledge and human routing step by step.[public-record: company]",
+    "specific": "Intercom reported the results of its own rollout, including a share of volume resolved and an estimated staffing counterfactual that is not independently verified.[public-record: company]"
+   }
+  },
+  "/cases/public-jackson-water-unbilled.md": {
+   "profile": {
+    "era": "2020",
+    "industry": "municipal water utility",
+    "model": "usage-based",
+    "ownership": "public-sector"
+   },
+   "title": "Public case: Jackson, Mississippi residents report no water bills after a meter and billing rollout (2020)",
+   "transfer": {
+    "adapt": "Reconcile the usage export from the metering or product system against invoice lines each billing period; a usage-priced software company runs the same count on its usage records, and a seat-priced one compares active seats with billed seats.",
+    "carries": "Where usage is metered, the link between the meter and the billing system is the risk, so count accounts with recorded usage and no invoice every period.[mfp: practitioner]",
+    "specific": "A city water utility installed new meters and a new billing system together under one $90 million contract; the account of the failures rests on residents' reports and the city's claims, which Siemens disputed.[mfp: practitioner]"
+   }
+  },
+  "/cases/public-linkedin-account-prioritizer.md": {
+   "profile": {
+    "era": "2023"
+   },
+   "title": "Public case: LinkedIn ranks every account in a rep's book, with the reasons (2023)",
+   "transfer": {
+    "adapt": "Run the same test without a data science team using a simple rule-based score: show the score and its top two reasons on half of each rep's accounts, hide it on the other half, and compare renewal and expansion after one cycle.",
+    "carries": "Ranked account lists need their reasons shown in plain words, and their effect should be measured with a holdout inside each rep's book over at least one sales cycle.[li: company]",
+    "specific": "LinkedIn's account directors each held about 5 to 60 or more accounts with 3-to-6-month cycles, and the reported +8.08% renewal growth applied only when reps visited the product where scores were shown; the report was written by LinkedIn staff about their own system.[li: company]"
+   }
+  },
+  "/cases/public-lowes-incident-learning.md": {
+   "profile": {
+    "era": "2021",
+    "industry": "retail ecommerce"
+   },
+   "title": "Lowe’s: Incident reviews with accountable follow-through",
+   "transfer": {
+    "adapt": "Apply the same process in a small revenue team with a shared log of failed routing, duplicate invoices or bad CRM updates, one owner per incident, and a monthly check that each action closed and the failure didn't recur.",
+    "carries": "Name an incident captain, keep the timeline, run a postmortem and track each action item to closure; it transfers as an operating process, not an outcome target.[public-record: practitioner]",
+    "specific": "Lowe’s is a retailer whose ecommerce services faced customers directly, and its own engineers describe the program, crediting faster recovery to several changes at once.[public-record: practitioner]"
+   }
+  },
+  "/cases/public-m4-forecast-benchmarks.md": {
+   "profile": {
+    "era": "2020",
+    "industry": "forecasting research"
+   },
+   "title": "M4 competition: Benchmarking time-series forecasts",
+   "transfer": {
+    "adapt": "With only a few years of monthly bookings, use last period and the same month last year as benchmarks and score the forecast from a handful of past quarter starts. A usage-priced company should forecast consumption from existing customers separately from new contracts.",
+    "carries": "Compare any forecasting method with a simple benchmark on the same horizon and under the same evaluation rules, as M4 did across 100,000 time series.[public-record: research]",
+    "specific": "M4 was a research competition across many time series, not a sales pipeline at one company, so its accuracy figures do not transfer as targets.[public-record: research]"
+   }
+  },
+  "/cases/public-marvell-quarter-end-pull-ins.md": {
+   "profile": {
+    "era": "2015",
+    "industry": "semiconductors",
+    "offering": "physical-product",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)",
+   "transfer": {
+    "adapt": "List every concession approved in the last two weeks of each quarter and whether it moved a close or ship date forward; a subscription company should look for early renewals, extra free months or prepaid terms used the same way.",
+    "carries": "Top-down targets that the sales team says it cannot reach push pressure into the last weeks of the quarter, where rebates, discounts and free product buy timing rather than new demand, and each pull-in leaves the next quarter further behind.[marvell: standard]",
+    "specific": "A chip maker that depends on a few key customers and ships against their forecasts, with quarterly revenue guidance of $880–900 million; the findings come from a settled SEC order that Marvell neither admitted nor denied.[marvell: standard]"
+   }
+  },
+  "/cases/public-meritage-field-coverage.md": {
+   "profile": {
+    "industry": "homebuilding",
+    "motion": "partner-channel"
+   },
+   "title": "Meritage Homes: Field coverage and seller incentives",
+   "transfer": {
+    "adapt": "Compare two similar regions at a smaller company with referral partners, one with the change and one without, on partner meetings and qualified conversions, and check each partner commission against the approved rate.",
+    "carries": "The company combined account mapping, workflow-based coaching and property-level visibility into commission amounts.[public-record: vendor] The check is to measure coverage changes in matched geographies, and audit commission eligibility and rate changes separately from territory results.",
+    "specific": "This was a homebuilder whose sellers worked with local realtors, and the vendor-authored account bundles several changes (mapping, coaching and commission visibility) and reports results only qualitatively.[public-record: vendor]"
+   }
+  },
+  "/cases/public-merrill-lynch-account-distribution.md": {
+   "profile": {
+    "era": "2012",
+    "industry": "securities brokerage",
+    "size": "enterprise"
+   },
+   "title": "Public case: Merrill Lynch account distributions that rewarded past success (2012)",
+   "transfer": {
+    "adapt": "List, in a team of five to twenty reps, every account or lead handed out in the last year with the rule and score used, and compare shares by tenure and team; the same compounding can show within a few quarters.",
+    "carries": "A rule that gives new accounts to whoever did best last time compounds early differences, so test whether last period's allocation predicts this period's ranking.[mcr: standard]",
+    "specific": "Merrill Lynch had about 15,000 brokers in 600 branches, reassigned departing brokers' accounts under company criteria that local managers could add to, and settled a class action for $160 million.[mcr: standard][chc: research]"
+   }
+  },
+  "/cases/public-mongodb-usage-comp.md": {
+   "profile": {
+    "era": "2024",
+    "industry": "cloud database software",
+    "model": [
+     "usage-based",
+     "hybrid-pricing"
+    ],
+    "motion": "hybrid-motion",
+    "offering": "software-platform",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: MongoDB's three attempts at paying sellers on a usage product",
+   "transfer": {
+    "adapt": "A seat-priced company can credit on contract value and skip most of this. A smaller usage-priced company should pick one crediting rule, model what it would have paid on the last four quarters of real accounts, and list the behaviour it rewards before launching it.",
+    "carries": "Each crediting rule on a usage product had a side effect: crediting on commitments inflated them, and crediting on run rate led to renewals pulled forward and clawbacks.[gill: practitioner] The ARR definition for usage revenue, with its look-back window, needs to be written down.[mdb10k: filing]",
+    "specific": "MongoDB is a listed company whose Atlas cloud database, 73% of revenue in fiscal 2026, is recognised mainly on usage and sold both self-serve and through sales-led annual contracts.[mdb10k: filing]"
+   }
+  },
+  "/cases/public-okta-capacity-reforecast.md": {
+   "profile": {
+    "era": "2022",
+    "industry": "identity software",
+    "offering": "software-platform",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)",
+   "transfer": {
+    "adapt": "Track hires against plan, start dates and departures every month and recompute ramped capacity from them; a company with a handful of reps should treat one unfilled seat or one early leaver as the trigger to redo the quota plan.",
+    "carries": "A capacity plan rests on hires landing and sellers staying, so when attrition or integration breaks that assumption the outlook should be redone at once rather than after a quarter's results.[okta22: filing]",
+    "specific": "Okta was combining its own and Auth0's sales teams after an acquisition, had started the year with a very aggressive hiring plan, and cut its full-year billings outlook by about $140 million.[okta22: filing]"
+   }
+  },
+  "/cases/public-output-pause-and-dunning.md": {
+   "profile": {
+    "industry": "music software",
+    "offering": "software-platform"
+   },
+   "title": "Output: Subscription pause and failed-payment dunning",
+   "transfer": {
+    "adapt": "Run the same split at a company with annual contracts rather than monthly plans: count renewals lost to payment failure separately from customers who ask to stop, and track how many paused accounts resume paying within a fixed window, such as 90 days.",
+    "carries": "Treat failed payments and customers who want a break as different problems: a longer dunning window for the first, a pause option for the second, each measured separately.[public-record: vendor]",
+    "specific": "This was a music software subscription company, and the account is Recurly's case, which does not establish the effect on fully canceled customers.[public-record: vendor]"
+   }
+  },
+  "/cases/public-peninsula-performance-lead-allocation.md": {
+   "profile": {
+    "era": "2017",
+    "motion": "field-sales"
+   },
+   "title": "Public case: Peninsula gives its best leads to last quarter's top sellers (2017 judgment)",
+   "transfer": {
+    "adapt": "Compare, in a team of a few reps, each rep's premier-lead share with the days they worked in the period, and write down whether leave pauses or resets their performance score.",
+    "carries": "Allocating leads by last quarter's results ignores time off and reduced hours, so a seller back from sick leave restarts with weaker leads; here, even a rule the tribunal found proper fed a seller's reasons for resigning.[tarbuck: standard]",
+    "specific": "Peninsula paid field sellers commission on new business, gave premier leads and seminars to recent top performers, and let a telesales manager weigh her own staff's commission; the facts come from one UK tribunal judgment.[tarbuck: standard]"
+   }
+  },
+  "/cases/public-precision-lead-scoring.md": {
+   "profile": {
+    "industry": "industrial supply",
+    "offering": "physical-product"
+   },
+   "title": "PRECISION: Lead scoring and nurture at an industrial supplier",
+   "transfer": {
+    "adapt": "With a few hundred leads a quarter, use two or three score bands and compare acceptance rate and pipeline per lead across them each quarter. A product-led company should weight product usage above email opens.",
+    "carries": "Score leads on both form data and observed behaviour, automate early nurture, and pass contacts to Sales later, once they are suitable.[public-record: vendor]",
+    "specific": "An industrial supplier moved off a CRM that lacked the scoring and nurture it wanted; the account is the CRM vendor's customer story, with no controlled estimate of the score's effect.[public-record: vendor]"
+   }
+  },
+  "/cases/public-rbs-natwest-unowned-sales-guide.md": {
+   "profile": {
+    "era": "2014",
+    "industry": "retail banking (mortgages)"
+   },
+   "title": "Public case: RBS and NatWest fined after their mortgage sales process and adviser guide had no owner (2014)",
+   "transfer": {
+    "adapt": "Find the owner and last review date of each playbook and list the changes made since; in a smaller company where one person owns sales, check that pricing or process changes reach the written guide and the reps within a set number of days.",
+    "carries": "A sales process and the guide sellers use need a named owner who updates them when rules or process change, and a process change is not live until sellers are trained on it.[fca: standard]",
+    "specific": "Two UK banks selling regulated mortgage advice, where one unit designed products and another sold them, which left the sales process without an owner for over a year; the regulator imposed a penalty of £14,474,600.[fca: standard]"
+   }
+  },
+  "/cases/public-retool-payment-recovery.md": {
+   "profile": {
+    "industry": "software",
+    "motion": "plg",
+    "offering": "software-platform"
+   },
+   "title": "Retool: Failed payment recovery",
+   "transfer": {
+    "adapt": "Run the same check on overdue invoices at a sales-led company that invoices annually: take the invoices that were 30 days past due a month ago, and report what share of their value has been collected and by which method (card, bank transfer).",
+    "carries": "Automated billing and payment retries recovered failed payments, and bank transfers were supported alongside cards.[public-record: vendor] The check is recovered dollars over all eligible failed dollars at a fixed horizon.",
+    "specific": "This was a software provider expanding self-service monetization, and the account is Stripe's, without the failed-invoice denominator or a control.[public-record: vendor]"
+   }
+  },
+  "/cases/public-salesforce-ai-agents-first-year.md": {
+   "profile": {
+    "era": "2025",
+    "industry": "AI agent software",
+    "offering": "software-platform"
+   },
+   "title": "Public case: Salesforce's first year running AI agents in its own support and sales development",
+   "transfer": {
+    "adapt": "Measure an AI agent, in a company with a few hundred dormant leads, against a human-worked control group on meetings booked and pipeline created, and audit a sample of its \"I don't know\" answers for missing fields.",
+    "carries": "Clean the lead data and help content before judging an AI agent, steer it with goals instead of block lists, and review handed-off conversations for missing knowledge.[sf1: company][sfsup: company]",
+    "specific": "Salesforce ran its own AI agent product at large volume, over 1.5 million support requests and 43,000 leads, and reported the results itself without pipeline-quality denominators.[sf1: company]"
+   }
+  },
+  "/cases/public-shopify-inbox-buyer-signals.md": {
+   "profile": {
+    "industry": "merchant software",
+    "offering": "software-platform"
+   },
+   "title": "Shopify Inbox: Buyer signals and response guardrails",
+   "transfer": {
+    "adapt": "Without enough volume to randomise, switch the signal on and off by alternate week or by rep and compare the share of conversations or leads answered and the time to first reply; wait for downstream conversion before claiming a revenue effect.",
+    "carries": "Expose a new signal to a randomly assigned group and compare it with the existing experience, measuring response coverage and response time separately.[public-record: company]",
+    "specific": "Shopify ran the experiment with merchants on its own product; it found higher reply coverage, no statistically detectable change in response time, and no established revenue effect.[public-record: company]"
+   }
+  },
+  "/cases/public-siebel-unsigned-contracts.md": {
+   "profile": {
+    "era": "2005",
+    "industry": "CRM software",
+    "offering": "software-platform",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: Siebel misses its quarter on contracts left unsigned in the final days (2005)",
+   "transfer": {
+    "adapt": "List each deal forecast to sign in the last two weeks with its unsigned documents and signer; a company with monthly or self-serve contracts should instead track the share of each month's bookings that signs in the last three days.",
+    "carries": "A deal is not closed until the paper is signed, so commit deals due to sign in the last days of a quarter need evidence for each signature date.[siebel: practitioner][gitstages: company]",
+    "specific": "Siebel sold CRM software mostly as large license deals that closed at quarter end, and the contracts it could not finalise left expected revenue about $40 million under analysts' consensus.[siebel: practitioner]"
+   }
+  },
+  "/cases/public-snowflake-consumption-model.md": {
+   "profile": {
+    "era": "2025",
+    "model": "usage-based",
+    "motion": [
+     "plg",
+     "partner-channel",
+     "hybrid-motion"
+    ],
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay",
+   "transfer": {
+    "adapt": "Run the same checks monthly from billing data at a smaller usage-priced company: compare each account's committed amount with its actual usage run-rate, forecast from the run-rate, and check what share of each rep's pay last year came from new logos versus existing accounts.",
+    "carries": "In a consumption model, forecast revenue from observed usage and revise it often, keep contracted backlog apart from timing, and check that the pay plan still rewards new-logo selling.[snowcall: filing][snow10k: filing][degnan: practitioner]",
+    "specific": "Snowflake is a listed company where about 97% of revenue came from capacity contracts recognised as customers consume, with 4,159 sales and marketing staff.[snow10k: filing] The new-logo pipeline problem is the former sales leader's account, not a company filing.[degnan: practitioner]"
+   }
+  },
+  "/cases/public-snyder-wholesale-fulfillment.md": {
+   "profile": {
+    "industry": "vehicle performance products",
+    "offering": "physical-product"
+   },
+   "title": "Snyder Performance Engineering: Wholesale order handoff",
+   "transfer": {
+    "adapt": "Apply the same trace, in a software or subscription company, to closed-won deals: follow each order line to provisioning and the first invoice, and count orders that needed manual re-entry.",
+    "carries": "Integrate ordering with finance and shipping tools and set wholesale terms per account, so an order reaches the warehouse without being keyed in by hand.[public-record: vendor]",
+    "specific": "The company sold vehicle performance products to wholesale buyers alongside retail customers, and the account is Shopify's, with no fulfillment error baseline.[public-record: vendor]"
+   }
+  },
+  "/cases/public-street-onboarding-capacity.md": {
+   "profile": {
+    "industry": "property technology",
+    "offering": "software-platform"
+   },
+   "title": "Street Group: Concurrent onboarding capacity",
+   "transfer": {
+    "adapt": "With two or three implementers, a shared tracker of open projects with signed start date, go-live date and rework is enough. A self-serve or low-touch product should measure time to first value rather than projects per specialist.",
+    "carries": "Centralise onboarding and use standard project workflows so active projects per specialist are visible.[public-record: vendor]",
+    "specific": "A property technology provider's account published by its project-tool vendor; it reports more projects per specialist but does not establish on-time acceptance or quality.[public-record: vendor]"
+   }
+  },
+  "/cases/public-synchronoss-side-letters.md": {
+   "profile": {
+    "era": "2016",
+    "industry": "software and services for telecommunications companies",
+    "offering": "software-platform",
+    "ownership": "public"
+   },
+   "title": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)",
+   "transfer": {
+    "adapt": "Collect, for each large deal booked in the last two weeks of a quarter, every agreement and side email with that customer within 90 days and confirm finance saw them; a subscription company that recognises revenue over the term should still look for side promises on payment, refunds or free periods.",
+    "carries": "Every document negotiated with a deal counts toward its terms, so finance needs the side letters, separately dated agreements and emails, not only the first contract signed.[order: standard]",
+    "specific": "Synchronoss turned existing SaaS arrangements into perpetual licences to recognise revenue upfront, while side letters changed payment and contingency; it later restated about $190 million of revenue and paid a $12.5 million SEC penalty.[order: standard][secpr: standard]"
+   }
+  },
+  "/cases/public-toast-finance-lift.md": {
+   "profile": {
+    "industry": "restaurant software",
+    "market-focus": "vertical-saas",
+    "offering": "software-platform"
+   },
+   "title": "Toast: Finance and Marketing test demand generation",
+   "transfer": {
+    "adapt": "Run the same matched-market test at a company with a longer B2B cycle but read it later: pick a few matched regions, change spend in half of them, and measure pipeline created over at least one full sales cycle, not only site traffic.",
+    "carries": "Marketing and Finance worked on measurement together, using matched-market tests for incremental traffic.[public-record: vendor] The check is to write down the endpoint and test unit first, and keep traffic lift, wins and incremental acquisition cost as separate numbers.",
+    "specific": "This was a restaurant software seller with a relatively short purchasing cycle, and the account is a Google-hosted case; it reports more new customer wins in the broader program but does not isolate their cause.[public-record: vendor]"
+   }
+  },
+  "/cases/public-uipath-late-procurement-error.md": {
+   "profile": {
+    "complexity": "complex-deal",
+    "era": "2024",
+    "industry": "automation software",
+    "offering": "software-platform",
+    "ownership": "public"
+   },
+   "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
+   "transfer": {
+    "adapt": "Apply the paper-process questions, in a company with fewer and smaller deals, to any deal above its median size due to close in the last three weeks of the quarter, and record the buyer's confirmation of signer and process.",
+    "carries": "Ask, for each commit deal, who signs, what the paper path is and whether there is time to finish it in the quarter, and inspect the deal size as well as the close date.[gitmedd: company][uipath: filing]",
+    "specific": "UiPath relied on large multi-year expansion deals at existing customers and reported the miss on an earnings call, cutting guidance the same day it announced a change of CEO.[uipath: filing]"
+   }
+  },
+  "/cases/public-unity-runtime-fee.md": {
+   "profile": {
+    "era": "2023",
+    "industry": "game engine software",
+    "model": "seat-subscription",
+    "offering": "software-platform"
+   },
+   "title": "Public case: Unity announces a per-install fee, apologises and later cancels it (2023)",
+   "transfer": {
+    "adapt": "A smaller company can run the same check by hand: compute the new bill for every account, speak to the ten most affected before announcing, and give at least one renewal cycle of notice. A seat-priced company adding a usage charge should check that customers can see the usage figure themselves before the first invoice.",
+    "carries": "Consult customers and model their new bills before changing what is metered; Unity apologised for not doing so and later replaced the new meter with a seat price rise.[letter: company][cancel: company]",
+    "specific": "A game engine sold on seat-based subscription plans added a per-install meter based on counts only Unity held, and the games community reacted almost unanimously against it.[gwo: practitioner][tc: practitioner][letter: company]"
+   }
+  },
+  "/cases/public-veritas-manual-order-entry.md": {
+   "profile": {
+    "era": "2005",
+    "industry": "software",
+    "offering": "software-platform",
+    "ownership": "public"
+   },
+   "title": "Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005)",
+   "transfer": {
+    "adapt": "Trace ten won deals from the signed document to the order and the invoice and count the fields typed by hand and the ones that differ; a smaller company without a separate order system compares the CRM deal with the invoice instead.",
+    "carries": "Each time a person retypes an order from the customer's document into a system, the deal can change on the way; the planned fix was validation of manual orders, automated controls in the order system and standard terms.[veritas: filing]",
+    "specific": "VERITAS reported a material weakness in its 10-K for 2004, with an auditor attestation, from manual order entry combined with weak review of multiple-element software arrangements.[veritas: filing]"
+   }
+  },
+  "/cases/public-wells-fargo-unattainable-sales-goals.md": {
+   "profile": {
+    "era": "2010",
+    "industry": "retail banking",
+    "size": "enterprise"
+   },
+   "title": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)",
+   "transfer": {
+    "adapt": "Run the same check at a smaller B2B company on two plan years: list every mid-year quota reduction and the share of reps who still missed the reduced number, and compare total quota with reps times ramped productivity from past attainment.",
+    "carries": "Repeated mid-year quota cuts, and sellers still missing the lowered number, show that a plan was not built from capacity and market opportunity.[wfsof: standard]",
+    "specific": "This was a large bank's retail branch network with product-count goals and incentive pay for products sold, where unattainable goals led thousands of employees to open unauthorized accounts and ended in a $3 billion criminal and civil resolution.[wfsof: standard][wfdoj: standard]"
+   }
+  },
+  "/cases/public-xl-fleet-stale-pipeline.md": {
+   "profile": {
+    "era": "2023",
+    "industry": "hybrid systems for commercial fleet vehicles",
+    "offering": "physical-product",
+    "ownership": "public"
+   },
+   "title": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)",
+   "transfer": {
+    "adapt": "Run the same check before each board or lender meeting in a private company: show the pipeline total with and without inactive-owner and no-contact opportunities, next to the conversion rate measured over the last four quarters.",
+    "carries": "Before a pipeline figure leaves the sales team, take out opportunities owned by people who have left or with no recent buyer contact, and use only a conversion rate measured on closed periods.[sec: standard]",
+    "specific": "XL Fleet's pipeline was quoted to investors in a SPAC merger, came from a CRM built to organise and motivate reps, and reps were told to build three to five times their target.[sec: standard]"
+   }
+  },
+  "/cases/public-yoursurprise-currency.md": {
+   "profile": {
+    "industry": "retail",
+    "offering": "physical-product"
+   },
+   "title": "YourSurprise: Currency flows and treasury consolidation",
+   "transfer": {
+    "adapt": "A company billing in one currency can skip this. One that bills a few customers abroad should check that invoice, payment and FX rate date sit in the same currency in the ledger before reading aging.",
+    "carries": "Consolidate treasury workflows and hold local currency accounts for selected flows; an audit of such a setup reconciles balances by entity and currency before comparing aging.[public-record: vendor]",
+    "specific": "An international retailer receiving and spending money in several currencies, constrained by its existing bank; the account comes from the FX vendor and gives no AR reconciliation or aging result.[public-record: vendor]"
+   }
+  }
+ },
  "counts": {
   "areas": 13,
   "connective_topics": 12,
@@ -14,6 +764,22 @@
     "/segments/enterprise.md",
     "/segments/mid-market.md",
     "/segments/partner-channel.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise",
+      "mid-market",
+      "partner-channel"
+     ],
+     "text": "Most serious in enterprise and mid-market, where one group buys through many teams, and in partner-led sales, where a partner and its customers must be told apart."
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "In product-led companies the same problem shows as users and workspaces never grouped under one company."
+    }
    ],
    "cases": [
     {
@@ -122,6 +888,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-air-canada-chatbot-liability.md",
@@ -236,6 +1003,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Risk is highest where inbound volume is high and each lead is valuable, because errors scale quickly; enterprise and complex-deal teams should keep a human on the first conversation with named accounts.[unsourced]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-salesforce-ai-agents-first-year.md",
@@ -345,6 +1120,15 @@
     "/segments/complex-deal.md",
     "/segments/enterprise.md",
     "/segments/mid-market.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise",
+      "mid-market"
+     ],
+     "text": "Common where reps add terms by hand to order forms, as in some mid-market teams, and in enterprise deals with redlines.[operator: operator]"
+    }
    ],
    "cases": [
     {
@@ -491,6 +1275,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-priced customers shrink as often as they leave, so contraction needs its own reasons.[cflt: filing]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-renewal-at-close-and-churn-coding.md",
@@ -607,6 +1399,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-bag-late-targets.md",
@@ -736,6 +1529,27 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg",
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md) and product-led (references/wiki/segments/plg.md): crediting consumption and self-serve revenue is the main design problem.[a16z: practitioner][echai: practitioner] At MongoDB, by one former sales-operations leader's account, paying on commitments led to oversized deals and top-up deals, and paying on run rate above the commitment led reps to pull renewals forward and to clawbacks.[gill: practitioner] At Snowflake, by its former CRO's account, devaluing new-logo business before the IPO sent reps to the installed base, and new-logo pipeline dried up within two to three years.[degnan: practitioner] Earlier, renewal quotas became unreachable once customers could roll unused consumption over; a top rep quit and the renewal quota was dropped.[degnanfr: practitioner]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): long cycles give sellers most control over timing.[larkin: research]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner and channel (references/wiki/segments/partner-channel.md): double crediting between direct and partner sellers; no source read.[unsourced]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-ibm-uncapped-commissions.md",
@@ -892,6 +1706,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-priced and AI-native companies are most exposed, for the reasons above.[snowflake: filing][contrary: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-gina-tricot-reporting.md",
@@ -1022,6 +1844,28 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based: revenue falls the month usage falls, so contact has to follow usage; the operator's teams also treated surges in consumption as a reason to call.[operator: operator]"
+    },
+    {
+     "segments": [
+      "plg",
+      "smb"
+     ],
+     "text": "Product-led and SMB: one-to-one cadence is unaffordable; contact is in-product and by email, with a pooled team.[tunguz: practitioner]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise and complex deals: named relationships and regular meetings.[tunguz: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-renewal-at-close-and-churn-coding.md",
@@ -1156,6 +2000,28 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise and complex deals: worst with many stakeholders and promises; bring the CSM in before close.[glhandoff: company] Leaving implementation to the customer can mean, as at Optimizely, customers who never used the product by renewal.[koomen: practitioner]"
+    },
+    {
+     "segments": [
+      "api-product",
+      "data-product"
+     ],
+     "text": "API and data products: add technical contacts and integration needs, in the operator's experience.[operator: operator]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led and self-serve: the risk moves to upgrades, where an account that grew without a seller has no handoff at all.[unsourced]"
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -1302,6 +2168,21 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "data-product"
+     ],
+     "text": "Data products: custom data slices, field bundles and delivery methods are routine, so a standing custom-product desk pays off.[operator: operator]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise and complex deals: roadmap requests need executive approval before contract language.[gitdd: company]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-deal-desk-and-custom-product-desk.md",
@@ -1426,6 +2307,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Worse where revenue sits outside the CRM, such as usage-based companies whose consumption lives in billing or product systems; see Reporting and dashboards (references/wiki/connective/reporting-dashboards.md)."
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -1552,6 +2441,21 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg",
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md) and product-led (references/wiki/segments/plg.md) teams use a fixed ladder with no early negotiation.[phrules: company]"
+    },
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md) founders ask whether a 30% discount means removing 30% of the value.[abel: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-hp-quarter-end-discount-pattern.md",
@@ -1662,6 +2566,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise teams with low win rates carry higher multiples by value but fewer deals by count, spread over more quarters.[kenough: practitioner][sloft: vendor]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-priced expansion shouldn't use coverage at all.[revengine: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-xl-fleet-stale-pipeline.md",
@@ -1764,6 +2682,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md) and long cycles: a few deals decide the period and sellers control timing, so bias matters most.[larkin: research]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-siebel-unsigned-contracts.md",
@@ -1904,6 +2830,22 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise",
+      "mid-market"
+     ],
+     "text": "Worse in mid-market and enterprise teams with several layers of roll-up, where an old record can pass through three calls unchanged (inference).[unsourced]"
+    },
+    {
+     "segments": [
+      "plg",
+      "usage-based"
+     ],
+     "text": "Less relevant to self-serve and consumption revenue, which is forecast from product and billing data rather than from deals (inference).[unsourced]"
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -2039,6 +2981,21 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md) and complex deals (references/wiki/segments/complex-deal.md): commit also needs the buyer's signing process known and started.[operator: operator]"
+    },
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md) and high-volume teams forecast more from rates than deal by deal, so category rules matter less.[unsourced]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-uipath-late-procurement-error.md",
@@ -2181,6 +3138,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/operator-support-tiering-and-health-score.md",
@@ -2294,6 +3252,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "vertical-saas"
+     ],
+     "text": "Matters most where the ICP rests on a domain-specific measure that data vendors don't carry, as in the maintainer's vertical software example (inference).[unsourced]"
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -2386,6 +3352,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-linkedin-account-prioritizer.md",
@@ -2500,6 +3467,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Complex, enterprise deals lose to competitors on multi-year contracts, so the revisit date comes from the contract term the buyer signed.[gitstages: company]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led companies see lapsed users return on their own and measure it as a reactivation rate over a fixed window, as Duolingo does.[duoblog: company]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-duolingo-streak-revival.md",
@@ -2621,6 +3602,20 @@
     "/segments/complex-deal.md",
     "/segments/data-product.md",
     "/segments/usage-based.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "api-product"
+     ],
+     "text": "Worst for data and API products and custom deals, where delivery parameters define the product.[operator: operator]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based and credit deals lose revenue when metering isn't set up.[snowflake: filing]"
+    }
    ],
    "cases": [
     {
@@ -2764,6 +3759,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Worst in inbound-heavy mid-market teams with a large SDR function to feed.[unsourced]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise and account-based teams measure opportunities and buying groups instead of leads.[fw2021: company]"
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -2859,6 +3868,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-salesforce-ai-agents-first-year.md",
@@ -2948,6 +3958,27 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Seat-priced: measure licence activation.[glonb: company]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-priced: set a consumption milestone, because new customers' consumption is the least predictable; missing it also delays revenue.[revengine: practitioner]"
+    },
+    {
+     "segments": [
+      "plg",
+      "smb"
+     ],
+     "text": "Tech-touch SMB and product-led: plans are templated and criteria are product events, so the failure shows as unmeasured activation.[unsourced]"
+    }
+   ],
    "cases": [],
    "caused_by": [
     "/failure-modes/context-lost-at-cs-handoff.md"
@@ -3071,6 +4102,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -3179,6 +4211,21 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg",
+      "smb"
+     ],
+     "text": "Card-heavy SMB (references/wiki/segments/smb.md) and product-led (references/wiki/segments/plg.md) businesses see short payment delays.[upflow: vendor]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md) sellers face supplier set-up and purchase-order rules at the buyer.[gitproc: company]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-retool-payment-recovery.md",
@@ -3284,6 +4331,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [],
    "caused_by": [
     "/failure-modes/account-hierarchy-missing.md",
@@ -3379,6 +4427,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-honeycomb-partner-registration.md",
@@ -3497,6 +4546,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-elastic-segmentation-reforecast.md",
@@ -3645,6 +4695,22 @@
     "/segments/plg.md",
     "/segments/usage-based.md"
    ],
+   "by_segment": [
+    {
+     "segments": [
+      "hybrid-pricing",
+      "plg",
+      "usage-based"
+     ],
+     "text": "Worst in usage-based (references/wiki/segments/usage-based.md), hybrid pricing (references/wiki/segments/hybrid-pricing.md) and product-led (references/wiki/segments/plg.md) businesses, where customers see the change only on the charge, as Cursor's customers did.[cursor: company]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise subscriptions usually take the change at renewal.[atlnotice: company]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-unity-runtime-fee.md",
@@ -3759,6 +4825,21 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "api-product",
+      "early-stage"
+     ],
+     "text": "Worse where products change often (early-stage companies, data and API products with custom bundles) and where billing depends on metering."
+    },
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Lighter for a seat-priced add-on on an existing plan.[unsourced]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-inspire-launch-before-contracting.md",
@@ -3876,6 +4957,21 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): little history; one investor suggests objectives, then logo counts, then six-month adjustable quotas before annual ones.[tun6: practitioner]"
+    },
+    {
+     "segments": [
+      "plg",
+      "usage-based"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and usage-based (references/wiki/segments/usage-based.md): revenue sellers don't drive shouldn't sit in quota; credit self-serve only with seller involvement.[echai: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-marvell-quarter-end-pull-ins.md",
@@ -4007,6 +5103,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "data-product"
+     ],
+     "text": "Most costly with multi-year ramps, usage commitments with overage, data products with custom delivery parameters and partner resale, where more numbers pass between more systems.[operator: operator]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-synchronoss-side-letters.md",
@@ -4131,6 +5235,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Low risk where a few fixed-price plans are sold self-serve."
+    },
+    {
+     "segments": [
+      "data-product"
+     ],
+     "text": "High risk with custom bundles, usage pricing, multi-year ramps or data products whose delivery parameters vary per deal, because each adds numbers someone must retype.[operator: operator]"
+    }
+   ],
    "cases": [],
    "caused_by": [
     "/failure-modes/product-launched-before-quoting-ready.md"
@@ -4237,6 +5355,28 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg",
+      "smb",
+      "transactional"
+     ],
+     "text": "SMB, product-led, transactional: any redline is a warning sign; companies have sold on click-through terms with no sales team.[atlassian: filing]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market: a standard master agreement and DPA on request, with no redlines or only playbook fallbacks.[operator: operator]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise: redlines are normal above the floor; the aim is a short cycle and consistent terms, not none.[gitneg: company]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-gitlab-deal-desk.md",
@@ -4368,6 +5508,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Self-serve monthly plans renew in billing.[mongo10q: filing]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-renewal-at-close-and-churn-coding.md",
@@ -4498,6 +5646,15 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg",
+      "usage-based"
+     ],
+     "text": "Usage-priced renewals hinge on committed against actual consumption, and small self-serve accounts often renew without an opportunity.[unsourced]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-renewal-at-close-and-churn-coding.md",
@@ -4644,6 +5801,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "services-heavy"
+     ],
+     "text": "Most costly where many teams depend on each other's actions, such as hybrid motions and services-heavy companies (inference).[unsourced]"
+    },
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Point Nine warns startups to keep the cadence going when busy, since that is when it matters most.[p9rhythm: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-lowes-incident-learning.md",
@@ -4773,6 +5944,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early stage: often one person reporting to the CEO, absorbing every request.[rwiz: survey]"
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [],
@@ -4870,6 +6049,15 @@
    "applies_to": [
     "/segments/hybrid-pricing.md",
     "/segments/usage-based.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "hybrid-pricing",
+      "usage-based"
+     ],
+     "text": "Applies to usage-based (references/wiki/segments/usage-based.md) and hybrid pricing (references/wiki/segments/hybrid-pricing.md) companies, and to any company that bills in arrears, since ServiceNow excludes arrears-billed contracts from RPO.[servicenow: filing][snowflake: filing]"
+    }
    ],
    "cases": [
     {
@@ -4976,6 +6164,15 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "inside-sales",
+      "mid-market"
+     ],
+     "text": "Matters most for inside-sales and mid-market pods with dedicated SDRs."
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -5081,6 +6278,29 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise",
+      "sensitive-data"
+     ],
+     "text": "Enterprise, complex deals and sensitive data: reviews are near certain and long; plan them from discovery.[gitproc: company][phsales: company]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market: shorter reviews, often answered from the trust centre alone.[unsourced]"
+    },
+    {
+     "segments": [
+      "plg",
+      "smb"
+     ],
+     "text": "SMB and product-led: usually no review, but when a self-serve account grows, procurement and legal steps appear and need a person.[pocus: vendor]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-blackline-security-review-slips.md",
@@ -5219,6 +6439,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Matters most in vertical markets, where a domain measure beats headcount, and in usage-priced businesses, where spend grows after the first sale (inference).[unsourced]"
+    }
+   ],
    "cases": [],
    "caused_by": [
     "/failure-modes/icp-not-in-data.md"
@@ -5323,6 +6551,33 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Only applies to product-led and hybrid companies."
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "It is worst where self-serve plans reach large contract sizes (inference).[unsourced]"
+    },
+    {
+     "segments": [
+      "enterprise",
+      "plg"
+     ],
+     "text": "Enterprise stays mainly sales-led even in product-led companies.[verna: practitioner]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Separate self-serve reporting on its own is not the failure."
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-usage-credits-and-early-renewal.md",
@@ -5448,6 +6703,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "A basic early-stage funnel has five stages, one of them optional.[firstround: practitioner]"
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -5558,6 +6821,27 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg",
+      "smb"
+     ],
+     "text": "SMB and product-led: standard paper with no redlines below a deal-size floor leaves little room for side terms.[phrules: company]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise: redlines put terms in the contract, which is safer, but roadmap promises need their own approval.[gitdd: company]"
+    },
+    {
+     "segments": [
+      "physical-product"
+     ],
+     "text": "Physical products and hardware: one hardware company's material weakness came from extra-contractual terms in sales agreements.[evolv: filing]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-gitlab-deal-desk.md",
@@ -5698,6 +6982,23 @@
     "/segments/enterprise.md",
     "/segments/mid-market.md"
    ],
+   "by_segment": [
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise",
+      "mid-market"
+     ],
+     "text": "Matters most in enterprise (references/wiki/segments/enterprise.md), mid-market (references/wiki/segments/mid-market.md) and complex deals (references/wiki/segments/complex-deal.md) with large buying groups, where the signer may be the CFO, legal, a business-unit head or procurement.[abel: practitioner]"
+    },
+    {
+     "segments": [
+      "smb",
+      "transactional"
+     ],
+     "text": "In transactional SMB deals the buyer often decides alone, so the test is whether that person is engaged.[unsourced]"
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -5794,6 +7095,21 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise",
+      "mid-market"
+     ],
+     "text": "Worst where many teams hand work to each other, as at mid-market and enterprise companies with separate sales development (SDR), account executive (AE), deal desk, order and customer success (CS) teams.[unsourced]"
+    },
+    {
+     "segments": [
+      "complex-deal"
+     ],
+     "text": "In complex deals, quarter-end volume makes untracked deal desk delays costly; one deal desk keeps working late requests at month and quarter end.[glhours: company]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-gitlab-deal-desk.md",
@@ -5946,6 +7262,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [],
    "caused_by": [
     "/failure-modes/ai-sdr-without-baseline.md",
@@ -6051,6 +7368,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [],
    "caused_by": [
     "/failure-modes/undefined-lifecycle-stages.md"
@@ -6141,6 +7459,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Worse in long enterprise cycles, where age thresholds scale with the cycle and large deals can sit open for quarters.[khair: practitioner]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-priced expansion is forecast from usage, not kept as open opportunities.[revengine: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-xl-fleet-stale-pipeline.md",
@@ -6291,6 +7623,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "At usage-priced companies, stale pricing guidance lands on sellers who already struggle: 40% find revenue hard to forecast and 39% find usage hard to predict, in one vendor survey.[sfsos: vendor]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-rbs-natwest-unowned-sales-guide.md",
@@ -6407,6 +7747,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [],
    "caused_by": [
     "/failure-modes/icp-not-in-data.md",
@@ -6490,6 +7831,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-gitlab-lead-ownership-rules.md",
@@ -6608,6 +7950,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-arca-territory-balance.md",
@@ -6716,6 +8059,16 @@
     "/segments/api-product.md",
     "/segments/hybrid-pricing.md",
     "/segments/usage-based.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "api-product",
+      "hybrid-pricing",
+      "usage-based"
+     ],
+     "text": "Applies to usage-based (references/wiki/segments/usage-based.md), hybrid pricing (references/wiki/segments/hybrid-pricing.md) and API product (references/wiki/segments/api-product.md) businesses, where metered usage is a large share of revenue.[datadog: filing]"
+    }
    ],
    "cases": [
     {
@@ -6831,6 +8184,28 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "smb",
+      "transactional"
+     ],
+     "text": "SMB and transactional: fixed ladders and few exceptions work.[posthog: company]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise and complex deals: more levels, larger discounts and terms as well as price, so the matrix and its record matter more.[larkinwp: research][operator: operator]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based: the discount on committed credits and the overage price both need rules; one operator priced overage 40–50% above the committed credit price.[operator: operator]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-deal-desk-and-custom-product-desk.md",
@@ -6975,6 +8350,15 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "hybrid-pricing",
+      "usage-based"
+     ],
+     "text": "Usage-based and hybrid pricing: expansion is often consumption growth, not an opportunity; lanes cover who acts on a commitment upgrade.[a16zcomp: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-usage-credits-and-early-renewal.md",
@@ -7148,6 +8532,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage companies can work from a one-page version (inference).[unsourced]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise and account-based companies need account- or buying-group-level stages as well.[fw2021: company]"
+    }
+   ],
    "cases": [],
    "caused_by": [],
    "causes": [
@@ -7249,6 +8647,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) companies also keep free-to-paid conversion, measured on cohorts, apart from sales win rates.[lenny: survey]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-gitlab-win-rate-definition.md",
@@ -7367,6 +8773,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage companies feel it less but build it in fast, and need only a short list of key fields; sensitive-data companies also mark which fields hold personal data.[unsourced]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-crm-governance-and-automation-release.md",
@@ -7489,6 +8903,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise deals add paper process, legal, security and close-plan fields and approval for large deals.[gitlab: company][sfval: vendor]"
+    },
+    {
+     "segments": [
+      "transactional"
+     ],
+     "text": "Short transactional sales can run one hard gate, such as economic buyer and pain before proposal, with soft warnings elsewhere.[coffee: vendor]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-crm-governance-and-automation-release.md",
@@ -7635,6 +9063,7 @@
   },
   {
    "applies_to": [],
+   "by_segment": [],
    "cases": [
     {
      "path": "/cases/public-gitlab-lead-ownership-rules.md",
@@ -7744,6 +9173,14 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md) roles ramp longest, up to a year in one practitioner's estimate, so the gap is largest there.[vanta: practitioner][rimpact: practitioner]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/public-okta-capacity-reforecast.md",
@@ -7880,6 +9317,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise teams with few, large deals interview on most strategic losses; high-volume teams use surveys or AI-led interviews.[klue: vendor][clozdg: vendor]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led companies also capture cancellation reasons in the product.[unsourced]"
+    }
+   ],
    "cases": [],
    "caused_by": [
     "/failure-modes/unenforced-stage-requirements.md"
@@ -7993,6 +9444,16 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise",
+      "plg",
+      "transactional"
+     ],
+     "text": "In our reasoning, it matters most where automations run without a person watching (high-volume transactional and product-led motions), and costs more per incident on enterprise deals, where a broken renewal or delivery automation hits fewer but larger deals.[unsourced]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-crm-governance-and-automation-release.md",
@@ -8107,6 +9568,20 @@
   },
   {
    "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Hybrid and PLG motions: worst where many small self-serve accounts sit next to a few large sales-led ones.[tcpls: practitioner][operator: operator]"
+    },
+    {
+     "segments": [
+      "api-product"
+     ],
+     "text": "API products: developers adopt through self-service, so docs carry most of the load.[twilio: filing]"
+    }
+   ],
    "cases": [
     {
      "path": "/cases/operator-support-tiering-and-health-score.md",
@@ -8228,6 +9703,15 @@
    "applies_to": [
     "/segments/hybrid-pricing.md",
     "/segments/usage-based.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "hybrid-pricing",
+      "usage-based"
+     ],
+     "text": "Applies to usage-based (references/wiki/segments/usage-based.md) and hybrid pricing (references/wiki/segments/hybrid-pricing.md); hybrid companies forecast the fixed part like bookings and the overage like usage.[revengine: practitioner]"
+    }
    ],
    "cases": [
     {
@@ -8358,7 +9842,7 @@
   }
  ],
  "generated_from": "references/wiki (run scripts/build_audit_kit.py to refresh)",
- "kit_version": 1,
+ "kit_version": 2,
  "questions": [
   {
    "ask_if": [],
@@ -15323,6 +16807,63 @@
  },
  "topics": [
   {
+   "by_segment": [
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): What changes: Many small accounts paying by card.[upflow: vendor]; What good looks like: Card on file, with failed payments retried.[unsourced]; Warning sign: Small invoices chased by hand.[unsourced]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Net terms, sometimes added by hand to order forms.[operator: operator]; What good looks like: Payment and billing terms reach billing as fields, not from the PDF.[operator: operator]; Warning sign: Terms on the order form that billing never saw.[unsourced]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: Annual invoices in advance on typical 30-day terms, as at Salesforce;[salesforce: filing] buyers need banking and tax details before paying a new supplier.[gitproc: company]; What good looks like: Supplier set-up done before the first invoice.[gitproc: company]; Warning sign: First invoice stuck in the buyer's supplier set-up.[gitproc: company]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md) and Product-led (references/wiki/segments/plg.md): What changes: The same product billed by card and by invoice; MongoDB bills self-serve monthly in arrears and sales-led customers on annual contracts.[mongoq: filing]; What good looks like: One account view of both; at Elastic, monthly cloud is 10% of revenue against 41% annual.[elasticq: filing]; Warning sign: A customer billed twice after moving to a contract.[unsourced]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: Commitments billed upfront, usage in arrears.[snowflake: filing][datadog: filing]; What good looks like: Overage invoiced monthly from metered usage at the contract rate.[datadog: filing]; Warning sign: Usage delivered and never invoiced.[mgi: research]"
+    },
+    {
+     "segments": [
+      "hybrid-pricing"
+     ],
+     "text": "Hybrid pricing (references/wiki/segments/hybrid-pricing.md): What changes: Seats or a platform fee plus credits or consumption.[servicenow: filing][figma: filing]; What good looks like: Consumption above included credits billed as its own component, as at ServiceNow.[servicenow: filing]; Warning sign: Credits granted with seats but never enforced; Figma planned to enforce limits only from March 2026.[figma: filing]"
+    },
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Seat subscription (references/wiki/segments/seat-subscription.md): What changes: Most customers pay annually in advance.[okta: filing]; What good looks like: Contractual uplifts applied at renewal.[cpaper: vendor]; Warning sign: Uplift agreed in the contract but never invoiced.[unsourced]"
+    },
+    {
+     "segments": [
+      "api-product"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md): What changes: Most revenue is usage-based and reacts to the economy faster than subscription.[twilio: filing]; What good looks like: Usage billed straight from metering.[unsourced]; Warning sign: Usage billing planned as if it were steady subscription revenue.[twilio: filing]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner channel (references/wiki/segments/partner-channel.md): What changes: A cloud marketplace bills and collects; AWS private offers set price, terms and instalments.[awspo: company]; What good looks like: Eligible Azure marketplace purchases count against the buyer's cloud commitment.[macc: company]; Warning sign: Marketplace fees eroding margin unseen.[datadog: filing]"
+    }
+   ],
    "cases": [
     "/cases/public-github-sponsors-disputes.md",
     "/cases/public-intercom-billing-cutover.md",
@@ -15469,6 +17010,51 @@
    "title": "Billing and collections"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Order form plus master agreement, with special terms added by hand.[operator: operator]; What good looks like: Any hand-added term is checked before the deal counts.[unsourced]; Warning sign: Special terms live only in the PDF.[unsourced]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: Redlined paper; PostHog accepts the customer's own paper usually only above about $200k a year.[phrules: company]; What good looks like: Order management compares the signed paper with the booking; finance approves it.[glkpi: company]; Warning sign: Price changes in the redlines missing from the booking; price is the most disputed contract term in one survey.[worldccterms: survey]"
+    },
+    {
+     "segments": [
+      "hybrid-motion"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: MongoDB bills self-serve usage monthly in arrears and sales-led customers on annual contracts.[mongoq: filing]; What good looks like: The contract attaches to the existing self-serve account.[unsourced]; Warning sign: Double billing when the self-serve plan isn't cancelled.[unsourced]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: Revenue follows consumption, not the contract.[snowflake: filing]; What good looks like: Metering and committed and overage rates loaded before the start date.[operator: operator]; Warning sign: Usage billed at the wrong rate, or not at all.[mgi: research]"
+    },
+    {
+     "segments": [
+      "data-product"
+     ],
+     "text": "Data product (references/wiki/segments/data-product.md): What changes: A custom product is a data slice, field bundle, frequency and delivery method.[operator: operator]; What good looks like: Delivery parameters captured on the quote and passed on automatically.[operator: operator]; Warning sign: A technical team retypes them from the order form.[operator: operator]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "simple-deal"
+     ],
+     "text": "Simple deal (references/wiki/segments/simple-deal.md) and Complex deal (references/wiki/segments/complex-deal.md): What changes: Complex deals carry ramps, custom products, several desks and redlines.[operator: operator]; What good looks like: Simple deals provision with no human step; complex deals are won only when every desk has approved.[operator: operator]; Warning sign: A person still starts provisioning for a standard deal.[operator: operator]"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: A data-processing agreement sets how data is processed and returned.[gdpr: standard]; What good looks like: Its terms (data types, sub-processors, deletion) reach the delivery team.[gdpr: standard]; Warning sign: Provisioning in a region or with a sub-processor the agreement doesn't allow.[gdpr: standard]"
+    }
+   ],
    "cases": [
     "/cases/operator-deal-desk-and-custom-product-desk.md",
     "/cases/public-allot-configurable-quotes.md",
@@ -15609,6 +17195,63 @@
    "title": "Closed-won handoff"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: prices still being found[koomen: practitioner]; What good looks like: price from what the problem costs the buyer; don't quote heavy-implementation deals until the need is understood[koomen: practitioner]; Warning sign: —"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: more products, discounts and payment options[operator: operator]; What good looks like: CPQ tied to the CRM; standard order form; approvals only on exceptions[operator: operator]; Warning sign: quotes in spreadsheets; amount typed by hand[operator: operator]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md), Complex deals (references/wiki/segments/complex-deal.md): What changes: multi-year, ramps (prices that step up each year), redlines, several approvers[operator: operator]; What good looks like: versions locked after approval; terms changed only above a deal-size floor; deal moves only when every desk approves[gitorder: company][gitlab: company][operator: operator]; Warning sign: approved quote edited before sending[gitorder: company]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md): What changes: self-serve plans plus sales contracts above a spend threshold[posthog: company]; What good looks like: checkout is the quote below it; sales quotes follow published discount levels[phrules: company]; Warning sign: —"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: commitments, credits, on-demand use billed in arrears[snowflake: filing]; What good looks like: commitment, rate and overage rate on the quote; calculators set list price[operator: operator]; Warning sign: overage never billed[mgi: research]"
+    },
+    {
+     "segments": [
+      "data-product"
+     ],
+     "text": "Data product (references/wiki/segments/data-product.md): What changes: custom slices, field bundles, delivery frequency and method[operator: operator]; What good looks like: a calculator per product and bundle; delivery parameters on the quote[operator: operator]; Warning sign: delivery parameters typed in after closed-won[operator: operator]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner and channel (references/wiki/segments/partner-channel.md): What changes: marketplace private offers act as the quote[awspo: company]; What good looks like: standard offers built from a rate card[awspo: company]; Warning sign: —"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: data-processing terms are part of the order[gdpr: standard]; What good looks like: standard data-processing agreement linked from the order form; security documents self-served[gitnego: company][gitassure: company]; Warning sign: —"
+    },
+    {
+     "segments": [
+      "low-data-sensitivity"
+     ],
+     "text": "Low data sensitivity (references/wiki/segments/low-data-sensitivity.md): What changes: —; What good looks like: click-through terms on the order form[operator: operator]; Warning sign: —"
+    }
+   ],
    "cases": [
     "/cases/operator-deal-desk-and-custom-product-desk.md",
     "/cases/operator-usage-credits-and-early-renewal.md",
@@ -15731,6 +17374,58 @@
    "title": "CPQ and quoting"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: Founders or a first CSM cover every account. One investor says hire the first CSM once there is one large or a few mid-size customers.[lemkin13: practitioner] One CS leader says start with one or two.[berner: practitioner]; What good looks like: CS owns renewals at most companies under $5M revenue in one vendor survey.[cz23: vendor]; Warning sign: Too few renewals to test a score, but a weighted formula is built anyway; review each churned account instead.[hackernoon: practitioner]"
+    },
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): What changes: Pooled, tech-touch coverage.[tunguz: practitioner]; What good looks like: Automated email and in-product contact, with a human called in by risk triggers.[tunguz: practitioner]; Warning sign: Named CSMs assigned to small accounts they can never call.[tunguz: practitioner]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Reviews twice a year in one investor's rules of thumb.[tunguz: practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator: operator]; Warning sign: The same cadence for every account.[tunguz: practitioner]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: Few accounts per CSM; quarterly reviews.[tunguz: practitioner]; What good looks like: Near-weekly contact, several relationships per account, a quarterly executive review.[operator: operator][tunguz: practitioner]; Warning sign: One relationship per account; the champion leaves and nobody knows.[skok: practitioner]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md): What changes: Usage is visible in the product; one product-led company scores health on engagement and stickiness.[phhealth: company]; What good looks like: Product signals, grouped by account, decide when a human joins.[pocus: vendor][phsales: company] Where a buyer is in the user base but the account isn't product-qualified, CS runs hands-on activation.[verna: practitioner]; Warning sign: Large self-serve accounts with no owner.[unsourced]"
+    },
+    {
+     "segments": [
+      "hybrid-pricing",
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md), Hybrid pricing (references/wiki/segments/hybrid-pricing.md): What changes: Revenue follows consumption. Datadog credits its net retention to usage growth at existing customers, and MongoDB its growth to consumption by large customers.[ddog10k: filing][mongodb: filing]; What good looks like: Usage trends drive check-ins and expansion forecasts, not open opportunities.[revengine: practitioner][operator: operator]; Warning sign: Overage grows but nobody proposes a bigger commitment.[operator: operator]"
+    },
+    {
+     "segments": [
+      "api-product",
+      "software-platform"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md), Software platform (references/wiki/segments/software-platform.md): What changes: Adoption is keys, products called and use cases.[operator: operator] Datadog reports 61% of customers on four or more products.[ddog10q: filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator: operator]; Warning sign: A customer uses one module and is scored healthy.[operator: operator]"
+    },
+    {
+     "segments": [
+      "complex-deal"
+     ],
+     "text": "Complex deal (references/wiki/segments/complex-deal.md): What changes: Several buyers and promises made during the sale.[murphy: practitioner]; What good looks like: The success measures from the sale are checked at each review.[murphy: practitioner][gltrans: company]; Warning sign: Reviews report activity, not the outcomes the customer bought for.[meddiccnrr: vendor]"
+    }
+   ],
    "cases": [
     "/cases/operator-support-tiering-and-health-score.md",
     "/cases/public-gainsight-renewal-signals.md"
@@ -15858,6 +17553,52 @@
    "title": "Customer success"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "smb",
+      "transactional"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md), Transactional (references/wiki/segments/transactional.md): What changes: Many small accounts; CS coverage pooled.[tunguz: practitioner] Klarna's AI assistant handled about two-thirds of service chats in its first month.[klarna: company]; What good looks like: Self-serve help first, with a published target per plan.[phsupport: company][operator: operator]; Warning sign: Small accounts raise most tickets and take the time enterprise accounts need.[operator: operator]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: Few accounts carry most revenue; at one public company about 590 customers were about 72% of run-rate revenue.[datadog: filing]; What good looks like: The fastest target, a named contact, open issues visible to the CSM.[phsupport: company][gltransition: company]; Warning sign: The CSM learns of an outage from the customer.[operator: operator]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md), Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: Self-serve handles smaller accounts and sales large deals.[tcpls: practitioner]; What good looks like: Targets rise with the paid plan; free users lean on docs and community.[phsupport: company]; Warning sign: Free users share a queue with paying enterprise customers.[phsupport: company]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: Customers control when they consume, and usage swings.[snowflake: filing]; What good looks like: Billing and usage questions are tagged and passed to the CSM.[unsourced]; Warning sign: Bill-shock tickets handled one by one.[unsourced]"
+    },
+    {
+     "segments": [
+      "api-product"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md): What changes: Developers adopt through self-service and don't want sales calls.[twilio: filing][decibel: practitioner]; What good looks like: Docs and code samples answer most questions; technical escalations can go to sales engineers.[twilio: filing][naase: survey]; Warning sign: Integration tickets bounce between support and engineering.[unsourced]"
+    },
+    {
+     "segments": [
+      "complex-deal"
+     ],
+     "text": "Complex deal (references/wiki/segments/complex-deal.md): What changes: Contracts can promise custom response times or named contacts.[gltransition: company]; What good looks like: Contracted support terms are in the handoff and on the account.[gltransition: company]; Warning sign: Support learns of a custom service level when the customer quotes it.[unsourced]"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: Support staff may see customer data, and security questions continue after the sale.[gdpr: standard][glassure: company]; What good looks like: Support works only on documented instructions; security questions go first to self-service trust material.[gdpr: standard][glassure: company]; Warning sign: Customer data pasted into tickets with no access rule.[gdpr: standard]"
+    }
+   ],
    "cases": [
     "/cases/operator-support-tiering-and-health-score.md",
     "/cases/public-air-canada-chatbot-liability.md",
@@ -15985,6 +17726,65 @@
    "title": "Customer support"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: Before product-market fit, pricing is the founder's job.[koomen: practitioner]; What good looks like: Price from what the problem costs the buyer; treat each pricing conversation as an experiment;[koomen: practitioner] discount only for something back, such as a two-year reference.[abel: practitioner]; Warning sign: Selling a few self-serve seats at SMB prices, which anchors the later enterprise price.[abel25: practitioner]"
+    },
+    {
+     "segments": [
+      "plg",
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md), PLG (references/wiki/segments/plg.md): What changes: High volume, standard paper; sales leads come from product and billing thresholds.[phsales: company]; What good looks like: A published ladder tied to spend and upfront payment, with no approval inside it and no discount on monthly plans.[phrules: company]; Warning sign: Sales discounts below the self-serve price.[unsourced]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Discounts, custom terms and term combinations, but no redlines.[operator: operator]; What good looks like: One operator's desk reviewed these the same business day.[operator: operator]; Warning sign: Special terms added to order forms without review.[unsourced]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: Larger discounts, redlines, longer terms.[operator: operator] Many enterprise buyers expect 10–20% off.[saastrdisc: practitioner]; What good looks like: Redlines only above a deal-size floor, at one operator's company and one product-led company;[operator: operator][phrules: company] legal in the chain, as in one vendor's training example.[sfappr: vendor]; Warning sign: Discounts deepen at quarter end.[larkinwp: research]"
+    },
+    {
+     "segments": [
+      "api-product",
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md), API product (references/wiki/segments/api-product.md): What changes: Commitments, credits and overage instead of seats;[snowflake: filing] large users may have no commitment.[twilio: filing]; What good looks like: Commitment sized to expected use;[poyarusage: practitioner] overage priced by rule against the credit price, as at one operator's company.[operator: operator]; Warning sign: Commitments sold far above usage to hit a bookings target.[poyarusage: practitioner]"
+    },
+    {
+     "segments": [
+      "data-product"
+     ],
+     "text": "Data product (references/wiki/segments/data-product.md): What changes: Custom slices, field bundles, delivery frequency and method.[operator: operator]; What good looks like: A separate custom-product desk with engineering approval before signature.[operator: operator]; Warning sign: Custom data deals signed before anyone checks delivery.[unsourced]"
+    },
+    {
+     "segments": [
+      "software-platform"
+     ],
+     "text": "Software platform (references/wiki/segments/software-platform.md): What changes: Roadmap and feature requests in negotiations.[gitdd: company]; What good looks like: Roadmap-dependent deals need executive approval before contract language.[gitdd: company]; Warning sign: Features promised in emails.[unsourced]"
+    },
+    {
+     "segments": [
+      "marketplace",
+      "partner-channel"
+     ],
+     "text": "Partner channel (references/wiki/segments/partner-channel.md), Marketplace (references/wiki/segments/marketplace.md): What changes: Marketplace private offers can carry custom prices, instalments and renewal uplifts;[awspo: company] eligible purchases can draw down a customer's cloud commitment.[macc: company]; What good looks like: Partner, marketplace and direct discounts follow one matrix, so total margin is visible.[unsourced]; Warning sign: Private offers created outside the deal desk.[unsourced]"
+    },
+    {
+     "segments": [
+      "physical-product"
+     ],
+     "text": "Physical product (references/wiki/segments/physical-product.md): What changes: Sales agreements can carry extra-contractual terms.[evolv: filing]; What good looks like: All financially significant terms reach finance before signature, as one hardware company now requires.[evolv: filing]; Warning sign: Revenue recognised without considering extra-contractual terms.[evolv: filing]"
+    }
+   ],
    "cases": [
     "/cases/operator-deal-desk-and-custom-product-desk.md",
     "/cases/public-allot-configurable-quotes.md",
@@ -16123,6 +17923,62 @@
    "title": "Deal desk"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: ARR used loosely.[fortune: practitioner]; What good looks like: ARR counts only recurring, live contracts; pilots and one-off fees reported apart.[fortune: practitioner][a16z16: practitioner]; Warning sign: Pilots or contracts with opt-outs counted as ARR.[fortune: practitioner]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: Multi-year contracts invoiced in advance; ServiceNow's subscriptions typically run three years.[servicenow: filing][salesforce: filing]; What good looks like: RPO and cRPO tracked with their exclusions.[servicenow: filing]; Warning sign: Redlined terms finance never saw changing revenue timing.[evolv: filing]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: Revenue follows consumption; customers control timing.[snowflake: filing][mongodb: filing]; What good looks like: Committed, expected and variable streams forecast apart; RPO read as a floor.[revengine: practitioner][snowflake: filing]; Warning sign: Commitments forecast as if they were revenue.[revengine: practitioner]"
+    },
+    {
+     "segments": [
+      "hybrid-pricing"
+     ],
+     "text": "Hybrid pricing (references/wiki/segments/hybrid-pricing.md): What changes: Fixed fees plus usage.[servicenow: filing][glean: practitioner]; What good looks like: Fixed and variable parts reported apart; run-rate labelled as such.[glean: practitioner][deloittevc: research]; Warning sign: Seat fees and usage blended into one ARR figure.[glean: practitioner]"
+    },
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Seat subscription (references/wiki/segments/seat-subscription.md): What changes: Annual invoices in advance.[salesforce: filing]; What good looks like: cRPO reported with growth and currency effects.[salesforce: filing]; Warning sign: Billings read as bookings; a three-year prepay inflates billings.[kellblog: practitioner]"
+    },
+    {
+     "segments": [
+      "services-heavy"
+     ],
+     "text": "Services-heavy (references/wiki/segments/services-heavy.md): What changes: Services can be separate performance obligations.[deloitte: standard]; What good looks like: Services reported apart; Veeva's services and other were 16% of revenue.[veeva: filing]; Warning sign: Services priced inside the subscription with no line of their own.[unsourced]"
+    },
+    {
+     "segments": [
+      "physical-product"
+     ],
+     "text": "Physical product (references/wiki/segments/physical-product.md): What changes: Revenue at a point in time, often on delivery or acceptance.[ifrs15: standard]; What good looks like: Every financially significant term reaches finance before signing.[evolv: filing]; Warning sign: A material weakness from terms outside the sales agreement.[evolv: filing]"
+    },
+    {
+     "segments": [
+      "api-product"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md): What changes: Most revenue is usage-based.[twilio: filing]; What good looks like: Revenue forecast from usage trends, not pipeline.[revengine: practitioner]; Warning sign: Usage revenue planned like subscription revenue.[twilio: filing]"
+    },
+    {
+     "segments": [
+      "complex-deal"
+     ],
+     "text": "Complex deal (references/wiki/segments/complex-deal.md): What changes: Bundles, ramps, credits, custom products.[operator: operator]; What good looks like: Each booked line maps to a performance obligation finance has defined.[ifrs15: standard]; Warning sign: Promises in emails that nobody booked.[evolv: filing]"
+    }
+   ],
    "cases": [
     "/cases/public-computer-associates-unsigned-contracts.md",
     "/cases/public-intercom-billing-cutover.md",
@@ -16262,6 +18118,64 @@
    "title": "Finance and revenue recognition"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: Founder-led selling; What good looks like: Founder-led sales is the main motion for 44% of companies under $1M ARR in one 2026 survey.[gu: survey]; Warning sign: Budget set from a large-enterprise benchmark: the best-known one samples mostly $1B+ companies.[gartner: survey]"
+    },
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): What changes: Small deals, high volume; What good looks like: Product-led entry leads deals under $5K (35%);[gu: survey] payback is fastest at low contract values (11 months under $5K).[aleph: vendor]; Warning sign: Sales-touched acquisition for deals that can't pay it back.[bvp: practitioner]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Inbound and outbound both matter; What good looks like: Inbound (31%) and outbound (25%) lead the $5–50K band;[gu: survey] written MQL definitions and an SLA with sales.[pedguide: vendor]; Warning sign: MQL acceptance well under about 70%.[operator: operator]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: Buying groups, long cycles; What good looks like: Outbound (31%), inbound (24%) and ABM (19%) lead deals over $50K;[gu: survey] the lifecycle tracks buying groups, not single leads.[fw2021: company]; Warning sign: Lead volume reported for accounts that buy through committees.[fw2021: company]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md): What changes: The product is the first channel; What good looks like: Free-to-paid measured (median 8% in a 2026 survey);[f2p: practitioner] product-qualified leads passed to sales.[pql: vendor]; Warning sign: Sign-ups sent to sales without fit, value and intent tests.[pql: vendor]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "usage-based"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md), Usage-based (references/wiki/segments/usage-based.md): What changes: Self-serve and sales on one base; What good looks like: Low-touch trial and adoption, sales on expansion (Atlassian);[atlassian: filing] sign-ups and marketplace listings nurtured low-touch (Elastic).[elastic: filing]; Warning sign: Usage signals that never reach the account's rep.[operator: operator]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner channel (references/wiki/segments/partner-channel.md): What changes: Partners create demand; What good looks like: Partners measured as a source: at HubSpot, partner-involved customers were about 25% of customers and 49% of revenue.[hubspot: filing]; Warning sign: Partner-sourced and partner-influenced deals in one field (inference).[unsourced]"
+    },
+    {
+     "segments": [
+      "software-platform"
+     ],
+     "text": "Software platform (references/wiki/segments/software-platform.md): What changes: Large installed base; What good looks like: Over 90% of Atlassian's FY2026 revenue came from accounts that existed a year earlier.[atlassian: filing]; Warning sign: A demand plan that covers new logos only.[fw2021: company]"
+    },
+    {
+     "segments": [
+      "api-product",
+      "data-product"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md), Data product (references/wiki/segments/data-product.md): What changes: Developers sign up first; What good looks like: Developer sign-ups treated as product signals; developer products convert free-to-paid at about half the rate of others.[lenny: survey]; Warning sign: A developer tool judged against a general SaaS conversion benchmark.[lenny: survey]"
+    }
+   ],
    "cases": [
     "/cases/public-ebay-paid-search.md",
     "/cases/public-honeycomb-partner-registration.md",
@@ -16389,6 +18303,64 @@
    "title": "Marketing"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): What changes: Many small accounts; pooled tech-touch coverage of 100–500 accounts per CSM.[tunguz: practitioner]; What good looks like: A knowledge base and better onboarding let low tiers help themselves, in the operator's experience.[operator: operator]; Warning sign: Low tiers raise most tickets, as the operator saw before onboarding was improved.[operator: operator]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: A named CSM or onboarding specialist; onboarding in days to weeks.[operator: operator]; What good looks like: Kickoff with a success plan; check-ins every two to three weeks.[operator: operator]; Warning sign: Customers go quiet after kickoff with no next meeting booked.[operator: operator]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md), Complex deal (references/wiki/segments/complex-deal.md): What changes: Many stakeholders; one large company introduces the CSM before close.[glhandoff: company] A YC partner calls treating implementation as the customer's job the biggest founder mistake in enterprise sales.[koomen: practitioner]; What good looks like: The handoff covers objectives, stakeholders, risks, services scope and promises.[glhandoff: company][murphy: practitioner]; Warning sign: The customer repeats to the CSM what it told sales, or promises surface at kickoff.[murphy: practitioner]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md), Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: Customers onboard themselves before anyone talks to them.[twilio: filing][elastic10q: filing] Datadog's professional services are immaterial.[ddog10q: filing]; What good looks like: A buyer in the user base without a product-qualified account gets hands-on activation from CS, in one practitioner's model.[verna: practitioner]; Warning sign: A sales-assisted upgrade restarts onboarding from scratch.[unsourced]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: Revenue follows consumption, so slow onboarding delays revenue; new customers' consumption is the least predictable.[revengine: practitioner][snowflake: filing]; What good looks like: First value is a consumption milestone in the success plan.[revengine: practitioner]; Warning sign: Committed credits sit unused months after go-live.[unsourced]"
+    },
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Seat subscription (references/wiki/segments/seat-subscription.md): What changes: One company records first value at 10% of licences used.[glonb: company]; What good looks like: A dated licence-activation target in the success plan.[glonb: company]; Warning sign: Seats bought but not assigned after the first month.[unsourced]"
+    },
+    {
+     "segments": [
+      "services-heavy"
+     ],
+     "text": "Services-heavy (references/wiki/segments/services-heavy.md): What changes: Implementation is a project; at Veeva, services and other revenue were 16% of fiscal 2026 revenue.[veeva: filing]; What good looks like: Services scope travels in the handoff, and milestones sit in the success plan.[glhandoff: company]; Warning sign: Scope discovered after kickoff; the project overruns.[unsourced]"
+    },
+    {
+     "segments": [
+      "api-product"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md): What changes: The customer's engineers must integrate and test, so onboarding takes longer.[operator: operator]; What good looks like: Integration plan, test environment and named customer engineers agreed at kickoff; progress judged by movement toward production use.[decibel: practitioner][operator: operator]; Warning sign: Keys issued, then weeks of silence while the integration stalls.[unsourced]"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: Data can't flow until processing terms and controls are in place.[gdpr: standard]; What good looks like: The data-processing agreement is signed before data moves.[gdpr: standard]; Warning sign: Onboarding waits on legal or security after kickoff.[unsourced]"
+    }
+   ],
    "cases": [
     "/cases/operator-support-tiering-and-health-score.md",
     "/cases/public-snyder-wholesale-fulfillment.md",
@@ -16520,6 +18492,53 @@
    "title": "Product delivery, onboarding and implementation"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "smb",
+      "transactional"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md), transactional (references/wiki/segments/transactional.md): What changes: Little or no procurement; some companies sold on click-through with no sales team.[atlassian: filing]; What good looks like: Click-through or order form on published terms; no redlines.[atlassian: filing][phrules: company]; Warning sign: Legal time spent on small deals.[unsourced]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: DPA requests on standard paper; lighter security questions.[operator: operator]; What good looks like: Standard master agreement, DPA on request, no redlines.[operator: operator]; Warning sign: Reps typing new terms into order forms without review.[operator: operator]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md), complex deal (references/wiki/segments/complex-deal.md): What changes: Full buying group; possible bidding.[gitproc: company][operator: operator][forr26: survey] AI buying now runs like traditional software buying, with security and cost weighted more.[a16zcio: practitioner]; What good looks like: Close plan with each review, owner and date agreed with the buyer; redlines only above a floor.[sfcat: vendor][gitstages: company][gitneg: company]; Warning sign: No decision: the buyer never finishes its own process.[jolt: practitioner][forr24: survey]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md): What changes: Self-serve buyers click through; larger accounts bring procurement and legal later.[pocus: vendor]; What good looks like: Admin and security needs such as single sign-on handled in the product.[slack: filing]; Warning sign: A growing account stalls when procurement asks for paper nobody owns.[pocus: vendor]"
+    },
+    {
+     "segments": [
+      "api-product",
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md), API product (references/wiki/segments/api-product.md): What changes: Security review, DPA and sometimes health-data terms on nearly every deal.[phsales: company]; What good looks like: Asked at qualification; trust pack and DPA self-serve.[phsales: company][gitassure: company]; Warning sign: Review found after price is agreed.[unsourced]"
+    },
+    {
+     "segments": [
+      "data-product"
+     ],
+     "text": "Data product (references/wiki/segments/data-product.md): What changes: Questions on data origin, licence scope and personal data.[unsourced]; What good looks like: Permitted-use terms, DPA and sub-processor list ready.[gdpr: standard]; Warning sign: Custom data slices sold on terms that don't cover them.[unsourced]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner and channel (references/wiki/segments/partner-channel.md): What changes: Marketplace private offers carry the seller's own licence (up to five documents on AWS).[awspo: company]; What good looks like: Private offers follow the same approval matrix.[unsourced]; Warning sign: Private offers made outside the deal desk.[unsourced]"
+    }
+   ],
    "cases": [
     "/cases/public-blackline-security-review-slips.md",
     "/cases/public-cms-technical-eligibility.md"
@@ -16645,6 +18664,63 @@
    "title": "Procurement, security and compliance review"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: CS owns renewals at 75% of companies under $5M revenue (vendor survey).[cz23: vendor]; What good looks like: A named renewal owner; under about 50 customers, one account manager can hold them all.[coop: practitioner]; Warning sign: Pay rewards only new business, so renewals drift to operations.[coop: practitioner]"
+    },
+    {
+     "segments": [
+      "simple-deal",
+      "smb",
+      "transactional"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md), Transactional (references/wiki/segments/transactional.md), Simple deal (references/wiki/segments/simple-deal.md): What changes: Many small, sticky renewals.; What good looks like: Finance or operations sends and automates renewals for high-renewal products; one founder did this past $20M ARR.[lemkin: practitioner] Only at-risk or expanding accounts get a worked opportunity.[tunguzcs: practitioner]; Warning sign: Sales reps handling renewals and selling less new business.[lemkin: practitioner]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: CSMs carry more accounts and meet less often.[tunguzcs: practitioner]; What good looks like: Work starts about 120 days out, after check-ins every few weeks.[operator: operator]; Warning sign: First renewal conversation in the final month.[gainsight: vendor]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md), Complex deal (references/wiki/segments/complex-deal.md): What changes: Dedicated renewal teams or account management are more common.[cz23: vendor] Each renewal is a deal of its own.[meddiccnrr: vendor]; What good looks like: Planning four months out, customer contact ten weeks out;[glrenew: company] champion and economic buyer re-confirmed.[meddiccnrr: vendor]; Warning sign: The champion left months ago and nobody noticed.[skok: practitioner]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md), Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: Self-serve accounts renew in billing.[phsales: company] Atlassian's first sales team focused on renewals.[dietrich: practitioner]; What good looks like: Usage thresholds route growing accounts to a person; expansion ARR drives seller pay.[phsales: company][verna: practitioner]; Warning sign: Self-serve and sales both claim one expansion."
+    },
+    {
+     "segments": [
+      "api-product",
+      "hybrid-pricing",
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md), Hybrid pricing (references/wiki/segments/hybrid-pricing.md), API product (references/wiki/segments/api-product.md): What changes: Customers control when they consume.[snowflake: filing]; What good looks like: Commitment burn is tracked; fast burn opens an early renewal.[operator: operator]; Warning sign: Rollover terms make renewal quotas unreachable, as at early Snowflake.[degnan: practitioner]"
+    },
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Seat subscription (references/wiki/segments/seat-subscription.md): What changes: Renewal turns on seats and tier.[glcommercial: company]; What good looks like: Licence use reviewed at day 270, before the quote.[glcommercial: company]; Warning sign: Paid seats unused until cut at renewal.[unsourced]"
+    },
+    {
+     "segments": [
+      "marketplace",
+      "partner-channel"
+     ],
+     "text": "Partner channel (references/wiki/segments/partner-channel.md), Marketplace (references/wiki/segments/marketplace.md): What changes: The partner or marketplace may hold the renewal.[unsourced] Confluent customers draw down cloud-provider commitments through marketplaces.[cflt: filing]; What good looks like: These renewals appear in the CRM with the same outcomes as direct ones.[unsourced]; Warning sign: Marketplace churn missing from retention reports.[unsourced]"
+    }
+   ],
    "cases": [
     "/cases/operator-renewal-at-close-and-churn-coding.md",
     "/cases/operator-usage-credits-and-early-renewal.md",
@@ -16793,6 +18869,86 @@
    "title": "Renewals and expansion"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: Founders sell before product-market fit.[koomen: practitioner]; What good looks like: The founder runs sales as experiments, prices from the cost of the problem, and owns implementation until the customer gets value.[koomen: practitioner]; Warning sign: Six-figure deals that nobody uses by renewal, as at Optimizely.[koomen: practitioner]"
+    },
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): What changes: High volume, short cycles; AE and CS roles merge.[bridgeae: survey]; What good looks like: Below about $25,000 average deal size, AEs own renewal and expansion as well.[bridgeae: survey]; Warning sign: Hiring sellers without data on which demand is simple and which is complex, as Vanta's CRO describes.[vanta: practitioner]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Inside AEs with pooled or ratio-based SEs.[consensus: vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[consensus: vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[consensus: vendor]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: Larger buying groups, longer cycles, technical and security reviews.[ebsta25: vendor][abel: practitioner]; What good looks like: Decision-makers engaged in the first two stages;[ebsta25: vendor] a technical win before the commercial offer.[gitwin: company]; Warning sign: Single-threaded late-stage deals; close dates moved more than three times.[ebsta24: vendor]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md): What changes: Sales enters from product and billing thresholds.[posthog: company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[posthog: company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]"
+    },
+    {
+     "segments": [
+      "hybrid-motion"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: Self-serve and demo-led entry for the same product.[ramp26: company][figma: filing]; What good looks like: Clear rules for when a self-serve account gets a seller, as Figma and Ramp run both paths.[figma: filing][ramp26: company]; Warning sign: Sales and self-serve competing for the same account; see Self-serve and sales split (references/wiki/failure-modes/self-serve-and-sales-split.md).[unsourced]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: Commitments, consumption and expansion matter more than the first deal.[snowflake: filing][cflt: filing]; What good looks like: Comp rewards new workloads and committed capacity, not only upfront size;[mdbcall: filing][snowflake: filing] no commit required before first use.[gabrisko: practitioner]; Warning sign: Commitments sized far above use, or reps drifting to the install base.[gill: practitioner][degnan: practitioner]"
+    },
+    {
+     "segments": [
+      "field-sales"
+     ],
+     "text": "Field sales (references/wiki/segments/field-sales.md): What changes: Long cycles, many stakeholders, account teams.[gitent: company]; What good looks like: The full account team consults on chosen deals each month, as at GitLab.[gitent: company]; Warning sign: Enterprise ramp of 6–12 months left out of the plan.[vanta: practitioner]"
+    },
+    {
+     "segments": [
+      "vertical-saas"
+     ],
+     "text": "Vertical SaaS (references/wiki/segments/vertical-saas.md): What changes: Local, consultative selling to one industry.[toast: filing]; What good looks like: Teams organised by customer size, type and geography, as at Toast;[toast: filing] demos built on industry-like data.[gabrisko: practitioner]; Warning sign: A slide deck where buyers expect a working build.[gabrisko: practitioner]"
+    },
+    {
+     "segments": [
+      "horizontal-saas"
+     ],
+     "text": "Horizontal SaaS (references/wiki/segments/horizontal-saas.md): What changes: Self-serve land, sales-led enterprise expansion.[atlassian: filing]; What good looks like: Sales expands large existing customers and does little prospecting, as at Atlassian.[atlassian: filing][dietrich: practitioner]; Warning sign: Field sellers chasing small new logos the self-serve flywheel would win.[unsourced]"
+    },
+    {
+     "segments": [
+      "complex-deal"
+     ],
+     "text": "Complex deal (references/wiki/segments/complex-deal.md): What changes: Many products, approvers and technical risk.[rippling: practitioner]; What good looks like: Product specialists join only where buyer, economics and purchase timing differ, as at Rippling.[rippling: practitioner]; Warning sign: Generalist reps pitching dozens of products badly.[rippling: practitioner]"
+    },
+    {
+     "segments": [
+      "services-heavy"
+     ],
+     "text": "Services-heavy (references/wiki/segments/services-heavy.md): What changes: Deployment work is part of winning.[a16zfde: practitioner]; What good looks like: Deployment staff measured on reaching production and a business metric, as at OpenAI.[tnw: practitioner]; Warning sign: Services given free with no gross-margin tracking.[a16zfde: practitioner]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner channel (references/wiki/segments/partner-channel.md): What changes: Partners source and co-sell.[ebstagtm: vendor]; What good looks like: Partner-referred deals tracked as their own source; they scored best on one vendor's efficiency index.[ebstagtm: vendor]; Warning sign: Partner deals invisible in the CRM.[unsourced]"
+    }
+   ],
    "cases": [
     "/cases/public-cms-technical-eligibility.md",
     "/cases/public-hp-quarter-end-discount-pattern.md",
@@ -16941,6 +19097,54 @@
    "title": "Sales"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What good looks like: Founder-led selling is the main motion for 44% of companies under $1M ARR;[gu: survey] the founder plus a couple of sellers show repeatable conversion before scaling.[kazanjy: practitioner] Ramp's first repeatable channel was cold email.[ramp: vendor]; Warning sign: SDRs hired before first meetings convert at a repeatable rate.[kazanjy: practitioner]"
+    },
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): What good looks like: Below about $25K average deal size, roles consolidate (AEs own renewal and expansion), so a separate SDR layer is less common.[bridgeae: survey]; Warning sign: A full SDR-AE-CSM chain on small deals."
+    },
+    {
+     "segments": [
+      "inside-sales",
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md), Inside sales (references/wiki/segments/inside-sales.md): What good looks like: The classic pod: about 1 SDR to 2–2.4 AEs, aligned to AE territories,[bridge: survey][wbd: practitioner] with written handoff criteria.[vis: vendor]; Warning sign: SDRs paid on meetings the AE never accepts.[bridge: survey]"
+    },
+    {
+     "segments": [
+      "enterprise",
+      "field-sales"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md), Field sales (references/wiki/segments/field-sales.md): What good looks like: Outbound and account-based plays lead deals over $50K;[gu: survey] decision-makers engaged in the first two stages (vendor data).[ebsta: vendor]; Warning sign: SDRs and AEs prospecting the same account.[operator: operator]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md), Hybrid motion (references/wiki/segments/hybrid-motion.md): What good looks like: SDRs work accounts past product thresholds;[posthog: company] outreach to free sign-ups went with faster growth (2023 survey).[ovbench: survey] Gamma's sales began by answering team inbound.[gamma: practitioner]; Warning sign: Every sign-up called."
+    },
+    {
+     "segments": [
+      "api-product",
+      "data-product"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md), Data product (references/wiki/segments/data-product.md): What good looks like: Technical BDRs judged on moving developers toward production use, not contact attempts.[decibel: practitioner]; Warning sign: Cold calls to developers who signed up to try the product.[decibel: practitioner]"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What good looks like: Qualification asks about data-processing, health-data and security-review needs.[posthog: company]; Warning sign: Security needs found at contract."
+    }
+   ],
    "cases": [
     "/cases/public-honeycomb-partner-registration.md",
     "/cases/public-precision-lead-scoring.md",
@@ -17082,6 +19286,63 @@
    "title": "Business development (SDR/BDR)"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: few objects and fields; What good looks like: in our reasoning, a short list of key fields[unsourced]; Warning sign: dozens of unused custom fields"
+    },
+    {
+     "segments": [
+      "enterprise",
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md), Enterprise (references/wiki/segments/enterprise.md): What changes: several buying units per group[operator: operator]; What good looks like: grandparent, parent, child; spend bands at parent level[operator: operator][snowflake: filing]; Warning sign: a catch-all account over 10,000 children[ldv: standard]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md): What changes: users and workspaces, not form leads; What good looks like: sign-ups create contacts and match to accounts automatically[posthog: company]; Warning sign: users never grouped under companies"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: top-ups, commits and on-demand use[posthog: company][snowflake: filing]; What good looks like: own types for top-ups; committed vs expected fields; a written annualising window[posthog: company][revengine: practitioner][mongodb: filing]; Warning sign: a spike month annualised as ARR[mongodb: filing]"
+    },
+    {
+     "segments": [
+      "hybrid-pricing"
+     ],
+     "text": "Hybrid pricing (references/wiki/segments/hybrid-pricing.md): What changes: fixed and usage charges on one deal[glean: practitioner]; What good looks like: run-rate labelled as run-rate[glean: practitioner]; Warning sign: one amount field for both"
+    },
+    {
+     "segments": [
+      "services-heavy"
+     ],
+     "text": "Services-heavy (references/wiki/segments/services-heavy.md): What changes: delivery projects after the deal; What good looks like: a custom delivery object linked to the deal[operator: operator]; services out of ARR[a16zmore: practitioner]; Warning sign: services fees in ARR[a16zmore: practitioner]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner and channel (references/wiki/segments/partner-channel.md): What changes: partner accounts and registered deals; What good looks like: a partner account type; partner on the opportunity[operator: operator]; Warning sign: partners counted as customers"
+    },
+    {
+     "segments": [
+      "api-product"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md): What changes: developers sign up; usage by key; What good looks like: an active-customer rule written down[twilio: filing]; Warning sign: no usage on the account"
+    },
+    {
+     "segments": [
+      "software-platform"
+     ],
+     "text": "Software platform (references/wiki/segments/software-platform.md): What changes: modules and add-ons; What good looks like: product-level line items[revrenew: practitioner]; Warning sign: add-ons with no product detail"
+    }
+   ],
    "cases": [
     "/cases/operator-crm-governance-and-automation-release.md",
     "/cases/operator-renewal-at-close-and-churn-coding.md",
@@ -17132,6 +19393,40 @@
    "title": "Data model"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: few large deals; seller ramp 6–12 months in one CRO's account[vanta: practitioner]; What good looks like: buyer interviews on strategic deals feed loss and competitor evidence[klue: vendor][fwl: research]; Warning sign: battlecards built on seller loss reasons, which differ from buyers' 50–70% of the time (vendor)[cv: vendor]"
+    },
+    {
+     "segments": [
+      "smb",
+      "transactional"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md) and transactional (references/wiki/segments/transactional.md): What changes: high deal volume; What good looks like: win-loss evidence from AI-led interviews, surveys and call analysis[klue: vendor][clozdg: vendor]; Warning sign: relying on surveys alone, which get 3–5% response against 15–30% for interviews (vendor)[clozdg: vendor]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: sales follows product usage[phsales: company]; What good looks like: written product and billing thresholds for when an account goes to sales[phsales: company]; Warning sign: every new signup treated as a lead[verna: practitioner]"
+    },
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Seat subscription (references/wiki/segments/seat-subscription.md): What changes: renewals follow the contract timeline[glcomm: company]; What good looks like: situation guides for each point, such as a day-270 renewal call[glcomm: company]; Warning sign: —"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: deals may need custom data-processing or health-data agreements and a security review[phsales: company]; What good looks like: qualification asks about them early, as at one developer-tools company[phsales: company]; Warning sign: —"
+    }
+   ],
    "cases": [
     "/cases/public-meritage-field-coverage.md",
     "/cases/public-rbs-natwest-unowned-sales-guide.md"
@@ -17170,6 +19465,38 @@
    "title": "Enablement: playbooks, SOPs and battlecards"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): Capacity: founders sell first[koomen: practitioner]; Quotas: objectives, logo counts, six-month quotas[tun6: practitioner]; Pay and credit: 50/50, first-year value[lemkin: practitioner]"
+    },
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): Capacity: AE and CSM roles merge[bridgeae: survey]; Quotas: about 3x OTE[lemkin: practitioner]; Pay and credit: pay on cash for monthly billing[lemkin: practitioner]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): Capacity: fewer AEs per SE; pods[naase: survey][operator: operator]; Quotas: annual, account plans; 4–5x OTE[cichelli: practitioner][lemkin: practitioner]; Pay and credit: flat accelerators[larkin: research]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md): Capacity: few or no sellers[gamma: practitioner]; Quotas: self-serve in assigned accounts[echai: practitioner]; Pay and credit: pay on expansion[verna: practitioner]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): Capacity: headcount growth rate[mdbcall: filing]; Quotas: commitments, net ARR or consumption; not compared[degnan: practitioner][gill: practitioner][cflt: filing]; Pay and credit: renewals on the increase only[operator: operator]"
+    }
+   ],
    "cases": [
     "/cases/operator-usage-credits-and-early-renewal.md",
     "/cases/public-bag-late-targets.md",
@@ -17238,6 +19565,50 @@
    "title": "Go-to-market planning, quotas and compensation"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: a YC partner says founders should own implementation[koomen: practitioner]; What good looks like: an implementation owner named at close[koomen: practitioner]; Warning sign: customers not live at renewal[koomen: practitioner]"
+    },
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): What changes: AE and CS roles merge below about $25,000 deal size[bridgeae: survey]; What good looks like: agent-first support with a staffed handoff[hubq3: filing]; Warning sign: agent handoff rate pushed to zero[sfagentsup: company]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: separate SDR, sales and CS teams hand work to each other[operator: operator]; What good looks like: written SLAs with accept or dispute, and dashboards per team[glsdr: company][operator: operator]; Warning sign: no accept-or-dispute step[glsdr: company]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: long deals with many promises and stakeholders[gltransition: company]; What good looks like: CSM introduced before close; quarterly account-team reviews[gltransition: company][glrhythm: company]; FDEs to production at AI labs[biopenai: practitioner]; Warning sign: customer repeats goals to CS[murphy: practitioner]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md): What changes: most customers never meet sales[verna: practitioner]; What good looks like: a product-qualified score hands accounts to sales; support tiered by plan[verna: practitioner][phsupport: company]; Warning sign: sales contacts self-serve users with no buyer present[verna: practitioner]"
+    },
+    {
+     "segments": [
+      "services-heavy"
+     ],
+     "text": "Services-heavy (references/wiki/segments/services-heavy.md): What changes: delivery receives scope and promises[gltransition: company]; What good looks like: services scope in the handoff record; implementation staff aligned with AEs but not on quota[gltransition: company][a16zfde: practitioner]; Warning sign: delivery starts without agreed scope[gltransition: company]"
+    },
+    {
+     "segments": [
+      "data-product"
+     ],
+     "text": "Data product (references/wiki/segments/data-product.md): What changes: delivery needs data parameters[operator: operator]; What good looks like: data slice, fields, frequency and method in the closed-won record[operator: operator]; Warning sign: the customer repeats themselves to delivery[murphy: practitioner]"
+    }
+   ],
    "cases": [
     "/cases/public-gitlab-deal-desk.md",
     "/cases/public-salesforce-ai-agents-first-year.md"
@@ -17289,6 +19660,46 @@
    "title": "Handoffs"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): ICP and segmentation: one beachhead: firmographics plus readiness to change[operator: operator]; Territory model: round robin[operator: operator]; founder-led selling for 44% under $1M ARR[gu: survey]; Staffing: generalists first[zoltners: research]"
+    },
+    {
+     "segments": [
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md): ICP and segmentation: contract value and churn, not headcount[bvp: practitioner]; Territory model: capped pool or round robin[operator: operator][sharecrm: vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[gainsight: vendor][bridgeae: survey]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[servicenow: filing]; Territory model: named accounts, planned one by one[cichelli: practitioner]; Staffing: high-touch CSMs, about 22 accounts each[gainsight: vendor]"
+    },
+    {
+     "segments": [
+      "plg",
+      "usage-based"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and usage-based (references/wiki/segments/usage-based.md): ICP and segmentation: fit at account level (PQAs)[poyar: vendor]; spend cohorts[datadog25: filing][snowflake26: filing]; Territory model: self-serve, inside and enterprise tiers[datadog: filing]; a PQA score threshold sends an account to sales[verna: practitioner]; Staffing: pay weighted to the stages sales influences[a16z: practitioner]"
+    },
+    {
+     "segments": [
+      "physical-product"
+     ],
+     "text": "Physical product (references/wiki/segments/physical-product.md): ICP and segmentation: customer size, type and geography[toast: filing]; Territory model: geography, in-market teams[toast: filing]; Staffing: no source"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "sensitive-data"
+     ],
+     "text": "Complex deals (references/wiki/segments/complex-deal.md), sensitive data (references/wiki/segments/sensitive-data.md): ICP and segmentation: regulated industries split out[operator: operator]; Territory model: an industry territory[operator: operator]; Staffing: pods of BDR, AE, SE and CSM[operator: operator]"
+    }
+   ],
    "cases": [
     "/cases/public-arca-territory-balance.md",
     "/cases/public-daikin-quota-compensation.md",
@@ -17339,6 +19750,44 @@
    "title": "ICP, segmentation and territories"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner and channel (references/wiki/segments/partner-channel.md): What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+    },
+    {
+     "segments": [
+      "field-sales"
+     ],
+     "text": "Field sales (references/wiki/segments/field-sales.md): What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+    }
+   ],
    "cases": [
     "/cases/public-gitlab-lead-ownership-rules.md",
     "/cases/public-honeycomb-partner-registration.md",
@@ -17408,6 +19857,46 @@
    "title": "Lead lifecycle"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What good looks like: weekly forecast call; one weekly review covering hygiene, forecast and coaching; monthly or quarterly planning with owners[p9rhythm: practitioner][pn: practitioner]; Warning sign: cadence dropped when busy[p9rhythm: practitioner]"
+    },
+    {
+     "segments": [
+      "smb",
+      "transactional"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md), Transactional (references/wiki/segments/transactional.md): What good looks like: automated hygiene;[rcoop: practitioner] coverage measured monthly[k30: practitioner]; Warning sign: quarterly coverage treated as meaningful[k30: practitioner]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md), Complex deals (references/wiki/segments/complex-deal.md): What good looks like: separate hygiene review, forecast call and deal reviews, rolled up weekly[operator: operator][balderton: practitioner]; Warning sign: merged meetings that run long; deal coaching inside the call[operator: operator][balderton: practitioner]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What good looks like: biggest deals inspected weekly;[snow: practitioner] out-quarter and account reviews[glrhythm: company]; Warning sign: large deals slip for quarters unreviewed (inference)[unsourced]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What good looks like: RevOps more often under Finance;[iconiqgtm: survey] consumption reviewed apart from bookings (inference)[unsourced]; Warning sign: consumption forecast in the bookings call (inference)[unsourced]"
+    },
+    {
+     "segments": [
+      "partner-channel"
+     ],
+     "text": "Partner and channel (references/wiki/segments/partner-channel.md): What good looks like: channel connect every two weeks or monthly[glent: company]; Warning sign: partner deals updated after the call (inference)[unsourced]"
+    }
+   ],
    "cases": [
     "/cases/public-lowes-incident-learning.md"
    ],
@@ -17452,6 +19941,47 @@
    "title": "Operating cadences"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What changes: founder sells; little history; What good looks like: about five stages with exit criteria, tracked from day one, in a spreadsheet if need be;[firstround: practitioner] the funnel runs through implementation[koomen: practitioner]; Warning sign: deals closed that nobody uses by renewal[koomen: practitioner]"
+    },
+    {
+     "segments": [
+      "simple-deal",
+      "smb"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md) and simple deals (references/wiki/segments/simple-deal.md): What changes: short cycles, high volume; What good looks like: light qualification such as BANT;[gongbant: vendor] monthly coverage;[k30: practitioner] automated auto-close[rcoop: practitioner]; Warning sign: quarterly coverage read on day one of a 30-day-cycle business[k30: practitioner]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md) and complex deals (references/wiki/segments/complex-deal.md): What changes: long cycles, buying groups, technical risk; What good looks like: buyer-verified stages with a technical win;[gitlab: company][gitwin: company] two-quarter coverage view;[sloft: vendor] managers check large deals slipping two quarters[khair: practitioner]; Warning sign: single-threaded late-stage deals; 30 large deals per rep[kenough: practitioner]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[posthog: company] free-to-paid kept apart from sales win rate[lenny: survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: revenue follows consumption; What good looks like: committed and expected consumption in separate fields;[revengine: practitioner] coverage on committed new business only;[revengine: practitioner] no settled method yet[a16zpod: practitioner]; Warning sign: one amount field mixing commitment and consumption[unsourced]"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: security and privacy reviews; What good looks like: data-processing and security questions asked at qualification[posthog: company][operator: operator]; Warning sign: close dates pushed for review at the last stage[unsourced]"
+    }
+   ],
    "cases": [
     "/cases/operator-crm-governance-and-automation-release.md",
     "/cases/public-xl-fleet-stale-pipeline.md"
@@ -17516,6 +20046,50 @@
    "title": "Pipeline: stages, hygiene, coverage and win/loss"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): What good looks like: One spreadsheet dashboard;[janz: practitioner] growth and runway lead the board deck[sacks: practitioner][hsacksm: practitioner]; Warning sign: Board meeting monthly[sacks: practitioner]"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What good looks like: Every team cuts by the same segment and territory fields[operator: operator]; Warning sign: Teams' numbers don't reconcile (the wiki's inference)[unsourced]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What good looks like: Consumption defined in the dictionary; net retention on a stated window, such as Snowflake's two years[snowflake: filing]; Warning sign: Usage not tracked; a vendor survey found this common[sfsos: vendor]"
+    },
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Seat subscription (references/wiki/segments/seat-subscription.md): What good looks like: ARR leaky bucket and churn against ARR up for renewal in every deck[kboard: practitioner]; Warning sign: Net churn shown without gross[a16z: practitioner]"
+    },
+    {
+     "segments": [
+      "services-heavy"
+     ],
+     "text": "Services-heavy (references/wiki/segments/services-heavy.md): What good looks like: Services kept out of ARR and reported apart[a16z: practitioner]; Warning sign: Services counted in ARR[a16z: practitioner]"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md): What good looks like: MRR walks and cohorts from billing data[stripe: vendor][a16zmore: practitioner]; Warning sign: Usage left out of MRR with no view of its own[stripe: vendor]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What good looks like: Quarter-start pipeline snapshots and RPO in the pack[kprog: practitioner][now: filing]; Warning sign: Coverage looks fine in week 1, then burns off[ktrouble: practitioner]"
+    }
+   ],
    "cases": [
     "/cases/public-gina-tricot-reporting.md",
     "/cases/public-gitlab-win-rate-definition.md"
@@ -17566,6 +20140,47 @@
    "title": "Reporting and dashboards"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early-stage (references/wiki/segments/early-stage.md): Roll-up: founder or leader reviews the forecast weekly against commitments[pointnine: practitioner]; Main model: deal by deal; too little history for weights[unsourced]; Categories and rules: forecast = closed + commit + a conservative share of upside[pointnine: practitioner]; Accuracy focus: ranges, not points[unsourced]"
+    },
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md) and complex deals (references/wiki/segments/complex-deal.md): Roll-up: weekly calls plus monthly consults on selected deals with the full account team[gitent: company]; Main model: manager call, checked against weighted views[ktri: practitioner]; Categories and rules: commit needs the signing process known and started[operator: operator]; Accuracy focus: a few deals decide the quarter; watch quarter-end discounting[larkin: research]"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and hybrid motion (references/wiki/segments/hybrid-motion.md): Roll-up: self-serve forecast apart from sellers'[unsourced]; Main model: historical for self-serve, pipeline for sales-assisted deals[unsourced]; Categories and rules: no double count of self-serve revenue in seller accounts[echai: practitioner]; Accuracy focus: error by lane[unsourced]"
+    },
+    {
+     "segments": [
+      "hybrid-pricing",
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md) and hybrid pricing (references/wiki/segments/hybrid-pricing.md): Roll-up: finance-led, with RevOps relatively often reporting to finance[iconiqorg: survey]; Main model: committed, expected and variable consumption, as ranges[revengine: practitioner]; Categories and rules: categories only for new committed deals[revengine: practitioner]; Accuracy focus: consumption error apart from bookings[unsourced]; visibility is limited[mongodb: filing]"
+    },
+    {
+     "segments": [
+      "seat-subscription"
+     ],
+     "text": "Seat subscription (references/wiki/segments/seat-subscription.md): Roll-up: standard weekly roll-up[unsourced]; Main model: category-weighted bookings plus a renewal forecast[churnzero: vendor]; Categories and rules: standard categories[sfforecast: vendor]; Accuracy focus: bookings error and gross retention forecast error[churnzero: vendor]"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): Roll-up: security and legal review status in the call[unsourced]; Main model: standard; Categories and rules: commit needs reviews started[operator: operator]; Accuracy focus: pushes from late reviews tracked[unsourced]"
+    }
+   ],
    "cases": [
     "/cases/public-datadog-land-and-expand.md",
     "/cases/public-m4-forecast-benchmarks.md",
@@ -17621,6 +20236,32 @@
    "title": "Revenue forecasting"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "early-stage"
+     ],
+     "text": "Early stage (references/wiki/segments/early-stage.md): Practice: First hire; What good looks like: One generalist by about 8 reps, owning CRM, reporting, forecasting or comp.[saastrops: practitioner][santa: practitioner]; Warning sign: A senior leader hired with nobody to build, or no ops at 15 reps.[santa: practitioner][saastrops: practitioner]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): Practice: Specialised families; What good looks like: Separate systems, planning, analytics, deal desk, commissions and enablement teams.[glfam: company]; Warning sign: One analyst carrying comp, forecasting and systems.[unsourced]"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): Practice: Data-heavy RevOps; What good looks like: About 30% of RevOps time on data and reporting; Finance has sight of forecast assumptions.[iconiq: survey]; Warning sign: Usage data not reaching the RevOps model.[unsourced]"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): Practice: Audited change; What good looks like: Systems and comp changes recorded for audit.[glcomm: company][anth: company]; Warning sign: Agent or automation changes without a record.[glsys: company]"
+    }
+   ],
    "cases": [
     "/cases/public-fonio-first-revops-hire.md"
    ],
@@ -17655,6 +20296,32 @@
    "title": "RevOps team design and hiring"
   },
   {
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md): What changes: custom terms and approvals[unsourced]; What good looks like: approval blocks;[sfval: vendor] one forecast system plus an account view[glrhythm: company]; Warning sign: booking differs from contract (references/wiki/failure-modes/booked-deal-differs-from-contract.md)"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md): What changes: sign-ups create records[posthog: company]; What good looks like: inbound split between people and agents[gamma: practitioner]; Warning sign: duplicate contacts (see Data model (references/wiki/connective/data-model.md))"
+    },
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md): What changes: data work is about 30% of RevOps time[iconiqgtm: survey]; What good looks like: usage from warehouse to CRM and billing[hightouch: vendor]; Warning sign: unbilled usage (references/wiki/failure-modes/unbilled-usage.md)"
+    },
+    {
+     "segments": [
+      "services-heavy"
+     ],
+     "text": "Services-heavy (references/wiki/segments/services-heavy.md): What changes: delivery is the product[unsourced]; What good looks like: delivery record with scope and hours on close[operator: operator][unsourced]; Warning sign: won deals with no delivery record (references/wiki/failure-modes/manual-provisioning-after-close.md)"
+    }
+   ],
    "cases": [
     "/cases/operator-crm-governance-and-automation-release.md",
     "/cases/public-air-canada-chatbot-liability.md",

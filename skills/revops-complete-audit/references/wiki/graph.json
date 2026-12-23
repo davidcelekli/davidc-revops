@@ -261,7 +261,11 @@
         "public",
         "ai",
         "customer-support"
-      ]
+      ],
+      "case_profile": {
+        "industry": "airline",
+        "era": "2024"
+      }
     },
     {
       "path": "/cases/public-allot-configurable-quotes.md",
@@ -272,7 +276,8 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {}
     },
     {
       "path": "/cases/public-arca-territory-balance.md",
@@ -284,7 +289,12 @@
         "case",
         "public",
         "territories"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "soft drink bottling and distribution",
+        "era": "2010"
+      }
     },
     {
       "path": "/cases/public-bag-late-targets.md",
@@ -297,7 +307,10 @@
         "public",
         "compensation",
         "legal"
-      ]
+      ],
+      "case_profile": {
+        "era": "2025"
+      }
     },
     {
       "path": "/cases/public-blackline-security-review-slips.md",
@@ -311,7 +324,15 @@
         "procurement",
         "security",
         "pipeline"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "complexity": "complex-deal",
+        "data-sensitivity": "sensitive-data",
+        "industry": "financial close and accounting software",
+        "ownership": "public",
+        "era": "2026"
+      }
     },
     {
       "path": "/cases/public-cms-technical-eligibility.md",
@@ -322,7 +343,12 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "complexity": "complex-deal",
+        "industry": "US federal procurement",
+        "era": "2018"
+      }
     },
     {
       "path": "/cases/public-computer-associates-unsigned-contracts.md",
@@ -336,7 +362,14 @@
         "closed-won",
         "revenue-recognition",
         "enforcement"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "industry": "software",
+        "ownership": "public",
+        "era": "2004"
+      }
     },
     {
       "path": "/cases/public-daikin-quota-compensation.md",
@@ -347,7 +380,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "manufacturing"
+      }
     },
     {
       "path": "/cases/public-datadog-land-and-expand.md",
@@ -361,7 +398,21 @@
         "usage-based",
         "plg",
         "expansion"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "motion": [
+          "plg",
+          "inside-sales",
+          "partner-channel",
+          "hybrid-motion"
+        ],
+        "model": "usage-based",
+        "offering": "software-platform",
+        "industry": "observability software",
+        "ownership": "public",
+        "era": "2026"
+      }
     },
     {
       "path": "/cases/public-duolingo-streak-revival.md",
@@ -373,7 +424,12 @@
         "case",
         "public",
         "win-back"
-      ]
+      ],
+      "case_profile": {
+        "industry": "consumer learning app",
+        "ownership": "public",
+        "era": "2026"
+      }
     },
     {
       "path": "/cases/public-dynatrace-account-resegmentation.md",
@@ -386,7 +442,14 @@
         "public",
         "territories",
         "segmentation"
-      ]
+      ],
+      "case_profile": {
+        "motion": "partner-channel",
+        "offering": "software-platform",
+        "industry": "observability software",
+        "ownership": "public",
+        "era": "2024"
+      }
     },
     {
       "path": "/cases/public-ebay-paid-search.md",
@@ -397,7 +460,10 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "era": "2014"
+      }
     },
     {
       "path": "/cases/public-elastic-segmentation-reforecast.md",
@@ -411,7 +477,14 @@
         "planning",
         "forecasting",
         "territories"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "industry": "search and observability software",
+        "ownership": "public",
+        "era": "2024"
+      }
     },
     {
       "path": "/cases/public-fonio-first-revops-hire.md",
@@ -422,7 +495,10 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "size": "early-stage"
+      }
     },
     {
       "path": "/cases/public-gainsight-renewal-signals.md",
@@ -433,7 +509,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "era": "2017"
+      }
     },
     {
       "path": "/cases/public-gina-tricot-reporting.md",
@@ -444,7 +524,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "fashion retail"
+      }
     },
     {
       "path": "/cases/public-github-sponsors-disputes.md",
@@ -455,7 +539,10 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "industry": "open-source sponsorship payments"
+      }
     },
     {
       "path": "/cases/public-gitlab-deal-desk.md",
@@ -467,7 +554,14 @@
         "case",
         "public",
         "deal-desk"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "complexity": "complex-deal",
+        "ownership": "public",
+        "era": "2023"
+      }
     },
     {
       "path": "/cases/public-gitlab-lead-ownership-rules.md",
@@ -480,7 +574,11 @@
         "public",
         "routing",
         "lead-lifecycle"
-      ]
+      ],
+      "case_profile": {
+        "ownership": "public",
+        "era": "2023"
+      }
     },
     {
       "path": "/cases/public-gitlab-win-rate-definition.md",
@@ -493,7 +591,10 @@
         "public",
         "pipeline",
         "reporting"
-      ]
+      ],
+      "case_profile": {
+        "era": "2019"
+      }
     },
     {
       "path": "/cases/public-honeycomb-partner-registration.md",
@@ -504,7 +605,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "motion": "partner-channel",
+        "industry": "observability"
+      }
     },
     {
       "path": "/cases/public-hp-quarter-end-discount-pattern.md",
@@ -517,7 +622,15 @@
         "public",
         "deal-desk",
         "sales"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "motion": "partner-channel",
+        "offering": "physical-product",
+        "industry": "printing supplies",
+        "ownership": "public",
+        "era": "2016"
+      }
     },
     {
       "path": "/cases/public-ibm-ontarget-wallet.md",
@@ -529,7 +642,10 @@
         "case",
         "public",
         "expansion"
-      ]
+      ],
+      "case_profile": {
+        "era": "2010"
+      }
     },
     {
       "path": "/cases/public-ibm-uncapped-commissions.md",
@@ -542,7 +658,10 @@
         "public",
         "compensation",
         "legal"
-      ]
+      ],
+      "case_profile": {
+        "era": "2006"
+      }
     },
     {
       "path": "/cases/public-inspire-launch-before-contracting.md",
@@ -555,7 +674,14 @@
         "public",
         "cpq",
         "planning"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "complexity": "complex-deal",
+        "industry": "medical devices",
+        "ownership": "public",
+        "era": "2025"
+      }
     },
     {
       "path": "/cases/public-intercom-billing-cutover.md",
@@ -566,7 +692,10 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "motion": "hybrid-motion"
+      }
     },
     {
       "path": "/cases/public-intercom-support-pilot.md",
@@ -577,7 +706,8 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {}
     },
     {
       "path": "/cases/public-jackson-water-unbilled.md",
@@ -591,7 +721,13 @@
         "billing",
         "usage-based",
         "revenue-leakage"
-      ]
+      ],
+      "case_profile": {
+        "model": "usage-based",
+        "industry": "municipal water utility",
+        "ownership": "public-sector",
+        "era": "2020"
+      }
     },
     {
       "path": "/cases/public-linkedin-account-prioritizer.md",
@@ -603,7 +739,10 @@
         "case",
         "public",
         "expansion"
-      ]
+      ],
+      "case_profile": {
+        "era": "2023"
+      }
     },
     {
       "path": "/cases/public-lowes-incident-learning.md",
@@ -614,7 +753,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "industry": "retail ecommerce",
+        "era": "2021"
+      }
     },
     {
       "path": "/cases/public-m4-forecast-benchmarks.md",
@@ -625,7 +768,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "industry": "forecasting research",
+        "era": "2020"
+      }
     },
     {
       "path": "/cases/public-marvell-quarter-end-pull-ins.md",
@@ -639,7 +786,14 @@
         "planning",
         "deal-desk",
         "forecasting"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "physical-product",
+        "industry": "semiconductors",
+        "ownership": "public",
+        "era": "2015"
+      }
     },
     {
       "path": "/cases/public-meritage-field-coverage.md",
@@ -650,7 +804,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "motion": "partner-channel",
+        "industry": "homebuilding"
+      }
     },
     {
       "path": "/cases/public-merrill-lynch-account-distribution.md",
@@ -663,7 +821,12 @@
         "public",
         "routing",
         "lead-lifecycle"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "industry": "securities brokerage",
+        "era": "2012"
+      }
     },
     {
       "path": "/cases/public-mongodb-usage-comp.md",
@@ -676,7 +839,19 @@
         "public",
         "usage-based",
         "compensation"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "motion": "hybrid-motion",
+        "model": [
+          "usage-based",
+          "hybrid-pricing"
+        ],
+        "offering": "software-platform",
+        "industry": "cloud database software",
+        "ownership": "public",
+        "era": "2024"
+      }
     },
     {
       "path": "/cases/public-okta-capacity-reforecast.md",
@@ -689,7 +864,14 @@
         "public",
         "planning",
         "forecasting"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "industry": "identity software",
+        "ownership": "public",
+        "era": "2022"
+      }
     },
     {
       "path": "/cases/public-output-pause-and-dunning.md",
@@ -700,7 +882,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "music software"
+      }
     },
     {
       "path": "/cases/public-peninsula-performance-lead-allocation.md",
@@ -713,7 +899,11 @@
         "public",
         "routing",
         "lead-lifecycle"
-      ]
+      ],
+      "case_profile": {
+        "motion": "field-sales",
+        "era": "2017"
+      }
     },
     {
       "path": "/cases/public-precision-lead-scoring.md",
@@ -724,7 +914,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "industrial supply"
+      }
     },
     {
       "path": "/cases/public-rbs-natwest-unowned-sales-guide.md",
@@ -737,7 +931,11 @@
         "public",
         "sales",
         "enablement"
-      ]
+      ],
+      "case_profile": {
+        "industry": "retail banking (mortgages)",
+        "era": "2014"
+      }
     },
     {
       "path": "/cases/public-retool-payment-recovery.md",
@@ -748,7 +946,12 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "motion": "plg",
+        "offering": "software-platform",
+        "industry": "software"
+      }
     },
     {
       "path": "/cases/public-salesforce-ai-agents-first-year.md",
@@ -762,7 +965,12 @@
         "ai-agents",
         "customer-support",
         "sdr-bdr"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "AI agent software",
+        "era": "2025"
+      }
     },
     {
       "path": "/cases/public-shopify-inbox-buyer-signals.md",
@@ -773,7 +981,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "merchant software"
+      }
     },
     {
       "path": "/cases/public-siebel-unsigned-contracts.md",
@@ -786,7 +998,14 @@
         "public",
         "forecasting",
         "sales"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "industry": "CRM software",
+        "ownership": "public",
+        "era": "2005"
+      }
     },
     {
       "path": "/cases/public-snowflake-consumption-model.md",
@@ -800,7 +1019,18 @@
         "usage-based",
         "forecasting",
         "compensation"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "motion": [
+          "plg",
+          "partner-channel",
+          "hybrid-motion"
+        ],
+        "model": "usage-based",
+        "ownership": "public",
+        "era": "2025"
+      }
     },
     {
       "path": "/cases/public-snyder-wholesale-fulfillment.md",
@@ -811,7 +1041,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "vehicle performance products"
+      }
     },
     {
       "path": "/cases/public-street-onboarding-capacity.md",
@@ -822,7 +1056,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "property technology"
+      }
     },
     {
       "path": "/cases/public-synchronoss-side-letters.md",
@@ -836,7 +1074,13 @@
         "closed-won",
         "revenue-recognition",
         "enforcement"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "software and services for telecommunications companies",
+        "ownership": "public",
+        "era": "2016"
+      }
     },
     {
       "path": "/cases/public-toast-finance-lift.md",
@@ -847,7 +1091,12 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "market-focus": "vertical-saas",
+        "industry": "restaurant software"
+      }
     },
     {
       "path": "/cases/public-uipath-late-procurement-error.md",
@@ -860,7 +1109,14 @@
         "public",
         "forecasting",
         "sales"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "complexity": "complex-deal",
+        "industry": "automation software",
+        "ownership": "public",
+        "era": "2024"
+      }
     },
     {
       "path": "/cases/public-unity-runtime-fee.md",
@@ -874,7 +1130,13 @@
         "pricing",
         "billing",
         "usage-based"
-      ]
+      ],
+      "case_profile": {
+        "model": "seat-subscription",
+        "offering": "software-platform",
+        "industry": "game engine software",
+        "era": "2023"
+      }
     },
     {
       "path": "/cases/public-veritas-manual-order-entry.md",
@@ -887,7 +1149,13 @@
         "public",
         "cpq",
         "revenue-recognition"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "software",
+        "ownership": "public",
+        "era": "2005"
+      }
     },
     {
       "path": "/cases/public-wells-fargo-unattainable-sales-goals.md",
@@ -900,7 +1168,12 @@
         "public",
         "planning",
         "quotas"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "industry": "retail banking",
+        "era": "2010"
+      }
     },
     {
       "path": "/cases/public-xl-fleet-stale-pipeline.md",
@@ -913,7 +1186,13 @@
         "public",
         "pipeline",
         "forecasting"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "hybrid systems for commercial fleet vehicles",
+        "ownership": "public",
+        "era": "2023"
+      }
     },
     {
       "path": "/cases/public-yoursurprise-currency.md",
@@ -924,7 +1203,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "retail"
+      }
     },
     {
       "path": "/connective/data-model.md",

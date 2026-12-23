@@ -4,7 +4,8 @@ title: "Public case: Duolingo measures a one-time campaign to bring lapsed learn
 description: "Duolingo defined returning users by a fixed absence window, then ran a dated revival event and reported how many lapsed users came back in a filed shareholder letter."
 status: draft
 tags: [case, public, win-back]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
+x-revops-case-profile: { industry: "consumer learning app", ownership: public, era: 2026 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: duoletter, resource: /sources/duolingo-q2-2026-shareholder-letter.md }
   - { id: duoblog, resource: /sources/duolingo-resurrected-users-2017.md }
@@ -40,6 +41,12 @@ In June 2026 Duolingo ran Streak Revival, a one-time event: eligible learners co
 - Define a return by a fixed absence window before measuring it.[^duoblog]
 - Run the win-back as a dated campaign and count who came back from it.[^duoletter]
 - Measure what happens after the return; returning users may not stay like new ones.[^duoblog]
+
+## How it transfers
+
+- **What carries over:** Write down what counts as a return, with a fixed absence window, run the win-back as a dated campaign, and track whether those who come back stay.[^duoblog][^duoletter]
+- **What was specific to this case:** Duolingo is a consumer app reporting to shareholders: 15.4 million learners revived streaks in one June event, and the filed letter gives no retention figure for them.[^duoletter]
+- **For a smaller or differently priced company:** Define a return, for a B2B company with a few hundred closed-lost deals a year, as a lost deal reopened after at least 90 days; tag each reopen with the campaign behind it and compare the win rate of reopened deals with new ones after two quarters.
 
 [^duoletter]: Duolingo, Q2 2026 shareholder letter, SEC filing, 2026-08-05.
 [^duoblog]: Walsh, "Back from the brink: what Duolingo learned about its resurrected users", Duolingo, 2017-08-30.

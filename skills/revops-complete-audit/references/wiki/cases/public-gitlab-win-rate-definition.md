@@ -4,6 +4,7 @@ title: "Public case: GitLab narrows and qualifies its win rate in its public han
 description: "GitLab's public handbook narrowed its win rate to sales-assisted deals, added a separate close rate, and warned that recent win rates read high; a services team later wrote down its own win rate."
 status: draft
 tags: [case, public, pipeline, reporting]
+x-revops-case-profile: { era: 2019 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: gl25811, resource: /sources/gitlab-mr-win-rate-sales-assisted-2019.md }
@@ -50,6 +51,12 @@ As of May 2020 the sales page held two named rates, win rate and close rate, and
 - A team-level rate for a different population is fine when, as here, its population and formula are written down; the risk is a rate kept outside the CRM that nobody else can reproduce.[^gl93503]
 - **Check to apply:** recompute last quarter's win rate three ways (all closed deals, sales-assisted closed deals, and the cohort of deals created two quarters earlier) and ask which one each dashboard shows.
 - **Evidence boundary:** the merge requests show the definitions and their dates. They don't show the reported rates, the internal discussion behind most changes, or whether decisions changed as a result.
+
+## How it transfers
+
+- **What carries over:** A win rate needs its population, its denominator and its timing written down, and a period view of closed deals reads high for recent months because wins close faster than losses.[^gl25811][^gl33634][^gl49711]
+- **What was specific to this case:** GitLab keeps its sales definitions in a public handbook and changes them through dated merge requests, so each change is visible; it limited win rate to sales-assisted deals, and its services team kept its own rate outside the CRM.[^gl25811][^gl93503]
+- **For a smaller or differently priced company:** Write the win rate formula on the dashboard itself and recompute it from the CRM for one quarter; a company with few deals should use a cohort of deals created at least one sales cycle ago, because a handful of recent wins moves a period rate a lot.
 
 [^gl25811]: GitLab, handbook merge request 25811, "Add clarity to win rate", 2019-07-11.
 [^gl33634]: GitLab, handbook merge request 33634, "Adding Close Rate - to differentiate from Win Rate", 2019-10-29.

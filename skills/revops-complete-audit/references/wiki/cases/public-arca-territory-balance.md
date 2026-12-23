@@ -4,6 +4,7 @@ title: "Public case: Embotelladoras ARCA replaces hand-drawn, unbalanced sales t
 description: "A Mexican Coca-Cola bottler's hand-drawn Monterrey territories were up to 25 percent off target on customers and demand; a model held all 50 within 5 percent and cut workload spread by 24 percent."
 status: draft
 tags: [case, public, territories]
+x-revops-case-profile: { offering: physical-product, industry: "soft drink bottling and distribution", era: 2010 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: arca, resource: /sources/lopez-perez-rios-mercado-arca-territory-2013.md }
@@ -50,6 +51,12 @@ As reported by the authors and the company:[^arca]
 - Showing the spread, territory by territory, against a stated tolerance is what moved management to accept a redesign.[^arca]
 - **Check to apply:** for each team, compute every territory's account count, demand or potential, and workload as a share of the team average, and list those more than 15% above or below; then ask when territories were last re-cut and on what measure.
 - **Evidence boundary:** one company's self-reported results, without a control group, in route sales and delivery. It balances on customer count and demand, not on account potential, and the paper is inconsistent on some figures (imbalance, planning time, start date).
+
+## How it transfers
+
+- **What carries over:** Measure each territory's customer count and demand against the team average and a stated tolerance; ARCA's model held all 50 territories within 5 percent of target, where the hand-drawn ones had been up to 25 percent off.[^arca]
+- **What was specific to this case:** These were route-sales and delivery territories for a soft-drink bottler in one city, with about 65,000 customers located by GPS and balanced on customer count and demand, not on account potential.[^arca]
+- **For a smaller or differently priced company:** Run the same check in a spreadsheet: for a team of five to ten reps, list each rep's account count, open pipeline and potential as a share of the team average and flag anyone more than 15% off; an optimisation model only pays when thousands of accounts must be placed. A usage-priced company should balance on current consumption and expected growth rather than on customer count.
 
 [^arca]: López-Pérez and Ríos-Mercado, "Embotelladoras ARCA Uses Operations Research to Improve Territory Design Plans", Interfaces 43(3), 2013.
 [^zs]: Selling Power, "Territorial dominance: perfect balance", 2010-02-02 (quoting ZS Associates).

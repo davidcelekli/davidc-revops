@@ -4,6 +4,7 @@ title: "Public case: Air Canada held liable for its website chatbot's wrong fare
 description: "A Canadian tribunal found in February 2024 that Air Canada had not taken reasonable care over its support chatbot's accuracy and rejected its argument that it was not liable for what the chatbot said."
 status: draft
 tags: [case, public, ai, customer-support]
+x-revops-case-profile: { industry: "airline", era: 2024 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: crt, resource: /sources/bccrt-moffatt-v-air-canada-2024.md }
@@ -44,6 +45,12 @@ The tribunal found negligent misrepresentation and ordered Air Canada to pay $81
 - The bot and the policy page it linked to gave different answers, and the customer acted on the bot's. Each AI workflow that talks to customers or prospects needs a named owner for wrong output.[^forr26]
 - **Check to apply:** for every AI agent that answers buyers or customers (chat, email replies, SDR agents), name the owner, find the written source of truth it must match (price list, policy, terms), and test a sample of its answers on those topics against that source each month.
 - **Evidence boundary:** the decision shows a wrong answer, a contradicting policy page, a liability defence that the tribunal rejected and a finding of no reasonable care. It does not show whether Air Canada had an owner, review rule or change control for the chatbot, or whether the chatbot was ever corrected.
+
+## How it transfers
+
+- **What carries over:** A company is held to what its customer-facing AI tells people, the same as its own web pages, so each such tool needs an owner and a written source of truth its answers are checked against.[^crt][^forr26]
+- **What was specific to this case:** This was an airline's support chatbot giving fare-policy advice to a consumer, decided by a small claims tribunal in British Columbia on written evidence, which ordered Air Canada to pay $812.02.[^crt]
+- **For a smaller or differently priced company:** Apply the same check to any AI reply tool, even one bot on a pricing page or an SDR agent at a small company: list the ten topics it is most asked about (price, refunds, contract terms), and compare a monthly sample of answers with the price list or terms page.
 
 [^crt]: British Columbia Civil Resolution Tribunal, "Moffatt v. Air Canada, 2024 BCCRT 149", 2024-02-14.
 [^forr26]: Forrester, "One year at Forrester, three familiar RevOps challenges", 2026-12-03.

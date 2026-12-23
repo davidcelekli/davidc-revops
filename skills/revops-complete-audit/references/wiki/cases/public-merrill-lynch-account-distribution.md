@@ -4,6 +4,7 @@ title: "Public case: Merrill Lynch account distributions that rewarded past succ
 description: "A US appeals court let black brokers challenge, as a class, Merrill Lynch's rule of handing departing brokers' accounts to the brokers with the best records; the case settled for $160 million with changes to account distribution."
 status: draft
 tags: [case, public, routing, lead-lifecycle]
+x-revops-case-profile: { size: enterprise, industry: "securities brokerage", era: 2012 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: mcr, resource: /sources/mcreynolds-v-merrill-lynch-2012.md }
@@ -45,6 +46,12 @@ The settlement fund was $160 million, with $25 million set aside for extraordina
 - Allocation rules set centrally, with local discretion on top, are still the company's rules: the court treated them as company-wide practices open to challenge.[^mcr]
 - **Check to apply:** for every distribution of accounts or leads in the last year, list who received what, the rule used and the score that won; compare shares by rep tenure, team and demographic group, and test whether last period's allocation predicts this period's performance ranking.
 - **Evidence boundary:** the court ruled only on class certification and found no discrimination; the settlement summary says account distribution changed but not how. Reassigned accounts are not inbound leads, though the distribution rule works the same way.
+
+## How it transfers
+
+- **What carries over:** A rule that gives new accounts to whoever did best last time compounds early differences, so test whether last period's allocation predicts this period's ranking.[^mcr]
+- **What was specific to this case:** Merrill Lynch had about 15,000 brokers in 600 branches, reassigned departing brokers' accounts under company criteria that local managers could add to, and settled a class action for $160 million.[^mcr][^chc]
+- **For a smaller or differently priced company:** List, in a team of five to twenty reps, every account or lead handed out in the last year with the rule and score used, and compare shares by tenure and team; the same compounding can show within a few quarters.
 
 [^mcr]: US Court of Appeals for the Seventh Circuit, "McReynolds v. Merrill Lynch, Pierce, Fenner & Smith, Inc.", No. 11-3639, 2012-02-24.
 [^chc]: Civil Rights Litigation Clearinghouse, "McReynolds v. Merrill Lynch & Co." case summary, 2018-03-18 (latest listed update).
