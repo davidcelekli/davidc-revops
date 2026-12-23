@@ -251,6 +251,19 @@
       ]
     },
     {
+      "path": "/cases/public-air-canada-chatbot-liability.md",
+      "type": "Case Study",
+      "title": "Public case: Air Canada held liable for its website chatbot's wrong fare advice (2024)",
+      "description": "A Canadian tribunal found in February 2024 that Air Canada had not taken reasonable care over its support chatbot's accuracy and rejected its argument that it was not liable for what the chatbot said.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "ai",
+        "customer-support"
+      ]
+    },
+    {
       "path": "/cases/public-allot-configurable-quotes.md",
       "type": "Case Study",
       "title": "Allot: Product compatibility and margin at quote approval",
@@ -457,6 +470,32 @@
       ]
     },
     {
+      "path": "/cases/public-gitlab-lead-ownership-rules.md",
+      "type": "Case Study",
+      "title": "Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)",
+      "description": "GitLab's public handbook sets where every lead goes when its owner leaves, and how much of the lead flow a new SDR gets each month of ramp; a published practice, not a reported failure.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "routing",
+        "lead-lifecycle"
+      ]
+    },
+    {
+      "path": "/cases/public-gitlab-win-rate-definition.md",
+      "type": "Case Study",
+      "title": "Public case: GitLab narrows and qualifies its win rate in its public handbook (2019–2021)",
+      "description": "GitLab's public handbook narrowed its win rate to sales-assisted deals, added a separate close rate, and warned that recent win rates read high; a services team later wrote down its own win rate.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "pipeline",
+        "reporting"
+      ]
+    },
+    {
       "path": "/cases/public-honeycomb-partner-registration.md",
       "type": "Case Study",
       "title": "Honeycomb: Co-sell registration and partner credit",
@@ -503,6 +542,19 @@
         "public",
         "compensation",
         "legal"
+      ]
+    },
+    {
+      "path": "/cases/public-inspire-launch-before-contracting.md",
+      "type": "Case Study",
+      "title": "Public case: Inspire Medical cuts its outlook after launching a device centres could not yet buy (2025)",
+      "description": "Inspire Medical Systems fully launched Inspire V in May 2025 while centres still had to complete training, contracting and onboarding before buying it; in August it cut its 2025 revenue outlook, saying the launch was slower than expected.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "cpq",
+        "planning"
       ]
     },
     {
@@ -601,6 +653,19 @@
       ]
     },
     {
+      "path": "/cases/public-merrill-lynch-account-distribution.md",
+      "type": "Case Study",
+      "title": "Public case: Merrill Lynch account distributions that rewarded past success (2012)",
+      "description": "A US appeals court let black brokers challenge, as a class, Merrill Lynch's rule of handing departing brokers' accounts to the brokers with the best records; the case settled for $160 million with changes to account distribution.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "routing",
+        "lead-lifecycle"
+      ]
+    },
+    {
       "path": "/cases/public-mongodb-usage-comp.md",
       "type": "Case Study",
       "title": "Public case: MongoDB's three attempts at paying sellers on a usage product",
@@ -638,6 +703,19 @@
       ]
     },
     {
+      "path": "/cases/public-peninsula-performance-lead-allocation.md",
+      "type": "Case Study",
+      "title": "Public case: Peninsula gives its best leads to last quarter's top sellers (2017 judgment)",
+      "description": "A UK employment tribunal found Peninsula allocated premier leads and seminars by recent performance, so a salesman returning from sick leave got none, and he read it as being undermined.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "routing",
+        "lead-lifecycle"
+      ]
+    },
+    {
       "path": "/cases/public-precision-lead-scoring.md",
       "type": "Case Study",
       "title": "PRECISION: Lead scoring and nurture at an industrial supplier",
@@ -646,6 +724,19 @@
       "tags": [
         "case",
         "public"
+      ]
+    },
+    {
+      "path": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "type": "Case Study",
+      "title": "Public case: RBS and NatWest fined after their mortgage sales process and adviser guide had no owner (2014)",
+      "description": "The UK regulator found that for over a year no one at RBS and NatWest owned or updated the advised mortgage sales process, adviser guidance was out of date and process changes reached advisers without training.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "sales",
+        "enablement"
       ]
     },
     {
@@ -783,6 +874,19 @@
         "pricing",
         "billing",
         "usage-based"
+      ]
+    },
+    {
+      "path": "/cases/public-veritas-manual-order-entry.md",
+      "type": "Case Study",
+      "title": "Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005)",
+      "description": "VERITAS Software reported a material weakness for 2004 because information on manual customer orders was keyed into its order system without validation, causing revenue recognition errors.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "cpq",
+        "revenue-recognition"
       ]
     },
     {
@@ -4577,6 +4681,19 @@
       ]
     },
     {
+      "path": "/sources/bccrt-moffatt-v-air-canada-2024.md",
+      "type": "Source",
+      "title": "Moffatt v. Air Canada, 2024 BCCRT 149 (British Columbia Civil Resolution Tribunal)",
+      "description": "Small claims decision holding Air Canada liable for wrong bereavement-fare advice given by the support chatbot on its website.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai",
+        "customer-support",
+        "court"
+      ]
+    },
+    {
       "path": "/sources/bdo-cecl-non-financial-2022.md",
       "type": "Source",
       "title": "BDO: CECL for non-financial institutions",
@@ -5138,6 +5255,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/clearinghouse-mcreynolds-merrill-settlement.md",
+      "type": "Source",
+      "title": "Civil Rights Litigation Clearinghouse: McReynolds v. Merrill Lynch & Co. case summary",
+      "description": "A university case database's summary of the Merrill Lynch broker discrimination case, including the 2013 settlement and its programmatic relief.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
       ]
     },
     {
@@ -5901,6 +6030,19 @@
         "source",
         "compensation",
         "finance"
+      ]
+    },
+    {
+      "path": "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md",
+      "type": "Source",
+      "title": "FCA Final Notice: The Royal Bank of Scotland plc and National Westminster Bank Plc (2014)",
+      "description": "UK Financial Conduct Authority penalty notice on advised mortgage sales from June 2011 to March 2013, including a sales process with no owner and out-of-date adviser guidance.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "enforcement",
+        "sales",
+        "enablement"
       ]
     },
     {
@@ -6744,6 +6886,17 @@
       ]
     },
     {
+      "path": "/sources/gitlab-handbook-lead-lifecycle.md",
+      "type": "Source",
+      "title": "GitLab Handbook: lead lifecycle management",
+      "description": "A public company's lead and contact statuses, lifecycle classification fields and offboarding reassignment rules (live page).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle"
+      ]
+    },
+    {
       "path": "/sources/gitlab-handbook-usergems-champions.md",
       "type": "Source",
       "title": "GitLab handbook: tracking past champions who change jobs",
@@ -6774,6 +6927,66 @@
       "tags": [
         "source",
         "pipeline"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-close-rate-2019.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 33634: close rate added beside win rate",
+      "description": "A merged change to GitLab's public sales handbook, October 2019, adding a close rate measured against created opportunities to tell it apart from win rate.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "reporting"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-ps-win-rate-2021.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 93503: professional services win rate tracked outside the CRM",
+      "description": "A merged change to GitLab's public handbook, November 2021, defining a professional services win rate tracked in scoping issues rather than the CRM.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "reporting"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-sdr-routing-levels-2023.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 120463: SDR lead routing levels update",
+      "description": "A merged change to GitLab's public sales development handbook tying each new SDR's lead share and quota to a monthly ramp schedule, February 2023.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-win-rate-explanation-2020.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 49711: why the recent win rate looks high",
+      "description": "A merged change to GitLab's public sales handbook, May 2020, warning that recent win rates read high because wins close faster than losses.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "reporting"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-win-rate-sales-assisted-2019.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 25811: win rate limited to sales-assisted deals",
+      "description": "A merged change to GitLab's public sales handbook, July 2019, narrowing the win rate definition to sales-assisted opportunities.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "reporting"
       ]
     },
     {
@@ -7571,6 +7784,51 @@
       ]
     },
     {
+      "path": "/sources/inspire-fy2025-10k.md",
+      "type": "Source",
+      "title": "Inspire Medical Systems: 10-K for fiscal 2025",
+      "description": "A medical device company's annual report for 2025, giving full-year revenue and describing confusion over the billing code for its new device.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing"
+      ]
+    },
+    {
+      "path": "/sources/inspire-q2-2025-10q.md",
+      "type": "Source",
+      "title": "Inspire Medical Systems: 10-Q for the quarter ended 30 June 2025",
+      "description": "A medical device company's quarterly report, saying centres had to meet training, contracting and onboarding criteria before they could buy its newly launched device.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq"
+      ]
+    },
+    {
+      "path": "/sources/inspire-q2-2025-results-release.md",
+      "type": "Source",
+      "title": "Inspire Medical Systems: second quarter 2025 results release",
+      "description": "A medical device company's SEC-filed results release of 4 August 2025, cutting its 2025 revenue outlook after a slower than expected launch of its new device.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "planning",
+        "cpq"
+      ]
+    },
+    {
+      "path": "/sources/inspire-q3-2025-10q.md",
+      "type": "Source",
+      "title": "Inspire Medical Systems: 10-Q for the quarter ended 30 September 2025",
+      "description": "A medical device company's quarterly report, extending the expected period of delays while centres completed training, contracting and onboarding for its new device.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq"
+      ]
+    },
+    {
       "path": "/sources/intempt-iconiq-gtm-2026-costs.md",
       "type": "Source",
       "title": "Intempt: Your GTM team has seven jobs and three people (citing ICONIQ 2026)",
@@ -8359,6 +8617,18 @@
       ]
     },
     {
+      "path": "/sources/mcreynolds-v-merrill-lynch-2012.md",
+      "type": "Source",
+      "title": "McReynolds v. Merrill Lynch (US Court of Appeals, Seventh Circuit, 2012)",
+      "description": "An appeals ruling that let black brokers challenge, as a class, Merrill Lynch's company-wide teaming and account distribution policies.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
+      ]
+    },
+    {
       "path": "/sources/meddicc-nrr-use-case.md",
       "type": "Source",
       "title": "MEDDICC: increase net revenue retention",
@@ -8558,6 +8828,18 @@
       "tags": [
         "source",
         "operations"
+      ]
+    },
+    {
+      "path": "/sources/nbc-merrill-160m-settlement-2013.md",
+      "type": "Source",
+      "title": "NBC News: Merrill Lynch agrees to settle racial bias suit for $160 million",
+      "description": "A news report of the preliminary settlement of the Merrill Lynch broker discrimination suit.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
       ]
     },
     {
@@ -10641,6 +10923,18 @@
       ]
     },
     {
+      "path": "/sources/tarbuck-v-peninsula-2017.md",
+      "type": "Source",
+      "title": "Tarbuck v Peninsula Business Services Ltd (Employment Tribunal, Manchester, 2017)",
+      "description": "A tribunal judgment in which a field salesman's best leads and seminars went to recent top performers, and he read the allocation as being undermined.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
+      ]
+    },
+    {
       "path": "/sources/techcrunch-11x-2025.md",
       "type": "Source",
       "title": "a16z- and Benchmark-backed 11x has been claiming customers it doesn't have",
@@ -11157,6 +11451,18 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/veritas-fy2004-10k.md",
+      "type": "Source",
+      "title": "VERITAS Software: 10-K for fiscal 2004",
+      "description": "A software company's annual report for 2004, reporting a material weakness from manual customer orders keyed into its order system without validation.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq",
+        "revenue-recognition"
       ]
     },
     {
@@ -19357,6 +19663,36 @@
       "note": ""
     },
     {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/sources/bccrt-moffatt-v-air-canada-2024.md",
+      "rel": "cites",
+      "note": "crt"
+    },
+    {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/sources/forrester-revops-challenges-2026.md",
+      "rel": "cites",
+      "note": "forr26"
+    },
+    {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/areas/customer-support.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/connective/systems.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/failure-modes/agent-workflows-without-an-owner.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-allot-configurable-quotes.md",
       "to": "/sources/allot-configurable-quotes.md",
       "rel": "cites",
@@ -19957,6 +20293,90 @@
       "note": ""
     },
     {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/sources/gitlab-handbook-lead-lifecycle.md",
+      "rel": "cites",
+      "note": "gitllc"
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/sources/gitlab-mr-sdr-routing-levels-2023.md",
+      "rel": "cites",
+      "note": "mr120463"
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/connective/lead-lifecycle.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/failure-modes/unassigned-leads.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/failure-modes/uneven-lead-distribution.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/metrics/unassigned-lead-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/sources/gitlab-mr-close-rate-2019.md",
+      "rel": "cites",
+      "note": "gl33634"
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/sources/gitlab-mr-ps-win-rate-2021.md",
+      "rel": "cites",
+      "note": "gl93503"
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/sources/gitlab-mr-win-rate-explanation-2020.md",
+      "rel": "cites",
+      "note": "gl49711"
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/sources/gitlab-mr-win-rate-sales-assisted-2019.md",
+      "rel": "cites",
+      "note": "gl25811"
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/failure-modes/undefined-win-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/metrics/metric-definition-coverage.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/metrics/opportunity-win-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-honeycomb-partner-registration.md",
       "to": "/sources/honeycomb-partner-registration.md",
       "rel": "cites",
@@ -20081,6 +20501,42 @@
       "to": "/failure-modes/comp-pays-wrong-behaviour.md",
       "rel": "illustrates",
       "note": ""
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/sources/inspire-fy2025-10k.md",
+      "rel": "cites",
+      "note": "ins10k"
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/sources/inspire-q2-2025-10q.md",
+      "rel": "cites",
+      "note": "insq2"
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/sources/inspire-q2-2025-results-release.md",
+      "rel": "cites",
+      "note": "insprel"
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/sources/inspire-q3-2025-10q.md",
+      "rel": "cites",
+      "note": "insq3"
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/areas/cpq-quoting.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/failure-modes/product-launched-before-quoting-ready.md",
+      "rel": "illustrates",
+      "note": "launch ran ahead of customer contracting and of settled billing codes; no evidence on quoting tools"
     },
     {
       "from": "/cases/public-intercom-billing-cutover.md",
@@ -20323,6 +20779,42 @@
       "note": ""
     },
     {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/sources/clearinghouse-mcreynolds-merrill-settlement.md",
+      "rel": "cites",
+      "note": "chc"
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/sources/mcreynolds-v-merrill-lynch-2012.md",
+      "rel": "cites",
+      "note": "mcr"
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/sources/nbc-merrill-160m-settlement-2013.md",
+      "rel": "cites",
+      "note": "nbc"
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/connective/lead-lifecycle.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/failure-modes/uneven-lead-distribution.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/metrics/lead-distribution-balance.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-mongodb-usage-comp.md",
       "to": "/sources/fool-mongodb-q4-fy24-call.md",
       "rel": "cites",
@@ -20449,6 +20941,30 @@
       "note": ""
     },
     {
+      "from": "/cases/public-peninsula-performance-lead-allocation.md",
+      "to": "/sources/tarbuck-v-peninsula-2017.md",
+      "rel": "cites",
+      "note": "tarbuck"
+    },
+    {
+      "from": "/cases/public-peninsula-performance-lead-allocation.md",
+      "to": "/connective/lead-lifecycle.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-peninsula-performance-lead-allocation.md",
+      "to": "/failure-modes/uneven-lead-distribution.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-peninsula-performance-lead-allocation.md",
+      "to": "/metrics/lead-distribution-balance.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-precision-lead-scoring.md",
       "to": "/sources/precision-lead-scoring.md",
       "rel": "cites",
@@ -20470,6 +20986,30 @@
       "from": "/cases/public-precision-lead-scoring.md",
       "to": "/sources/precision-lead-scoring.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "to": "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md",
+      "rel": "cites",
+      "note": "fca"
+    },
+    {
+      "from": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "to": "/areas/sales.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "to": "/connective/enablement-playbooks.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "to": "/failure-modes/stale-playbooks-and-battlecards.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -20919,6 +21459,36 @@
     {
       "from": "/cases/public-unity-runtime-fee.md",
       "to": "/failure-modes/pricing-change-surprises-customers.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/sources/veritas-fy2004-10k.md",
+      "rel": "cites",
+      "note": "veritas"
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/areas/closed-won-handoff.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/areas/finance-revenue-recognition.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/failure-modes/quote-order-mismatch.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/metrics/booking-accuracy.md",
       "rel": "illustrates",
       "note": ""
     },
