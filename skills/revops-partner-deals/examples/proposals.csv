@@ -1,0 +1,25 @@
+object,id,field,current,proposed,why,finding,approve,note
+opportunity,OPP-301,partner credit,Partner Sourced,"remove partner credit, or record an approved exception","registration not active on the booked date: REG-201: expired 2026-10-13, before 2026-11-20",PD-EXP-1,,never written by this skill: a person decides
+opportunity,OPP-302,partner credit,Partner Sourced,"remove partner credit, or record an approved exception","registration not active on the booked date: REG-202: expired 2026-11-30, before 2026-12-01",PD-EXP-1,,never written by this skill: a person decides
+registration,REG-205,expires_at,,extend or re-register,protection ends before the deal can close,PD-EXP-2,,never written by this skill: a person decides
+registration,REG-206,expires_at,,extend or re-register,protection ends before the deal can close,PD-EXP-2,,never written by this skill: a person decides
+registration,REG-207,expires_at,2027-02-17,2027-02-17,past the extension limit: the partner re-registers,PD-EXP-3,,never written by this skill: a person decides
+registration,REG-211,status,Approved,review: reject or record why both stand,REG-210 (Brightvale Partners) registered first,PD-CON-1,,never written by this skill: a person decides
+opportunity,OPP-320,sourced registration,"REG-220, REG-221",keep REG-220 only,only one approved sourced registration per opportunity,PD-CON-2,,never written by this skill: a person decides
+registration,REG-230,credit_type,Partner Sourced,"co-sell, or reject",the account was already in the pipeline (OPP-330),PD-CON-3,,never written by this skill: a person decides
+opportunity,OPP-340,source,Partner Sourced,"co-sell or direct, or link an approved sourced registration",partner sourced with no approved sourced registration,PD-CRD-1,,never written by this skill: a person decides
+opportunity,OPP-341,source,Partner Sourced,"co-sell or direct, or link an approved sourced registration",partner sourced with no approved sourced registration,PD-CRD-1,,never written by this skill: a person decides
+opportunity,OPP-345,source,AE Generated,partner sourced,approved sourced registration REG-245,PD-CRD-2,,never written by this skill: a person decides
+registration,REG-250,private_offer_id,,link the private offer,marketplace credit needs an offer to reconcile against,PD-CRD-3,,never written by this skill: a person decides
+opportunity,OPP-355,partner_discount_applied,Yes,"no, or record an approved exception","no approved, active registration",PD-DSC-1,,never written by this skill: a person decides
+opportunity,OPP-357,partner_discount_applied,Yes,no,flat renewals are not eligible,PD-DSC-2,,never written by this skill: a person decides
+opportunity,OPP-358,partner_discount_applied,Yes,no,"under the programme floor $10,000",PD-DSC-3,,never written by this skill: a person decides
+registration,REG-262,status,Submitted,decide: approve or reject,waiting 4 business days,PD-SLA-2,,never written by this skill: a person decides
+registration,REG-270,status,Approved,rejected,submitted after the tender was published,PD-TND-1,,never written by this skill: a person decides
+opportunity,OPP-375,private_offer_id,,link the private offer,marketplace deal can't be reconciled without its offer,PD-MKT-1,,never written by this skill: a person decides
+private offer,PO-9001,opportunity,"OPP-376, OPP-377",link to one opportunity,"one private offer, one opportunity",PD-MKT-2,,never written by this skill: a person decides
+registration,REG-280,opportunity_id,,link or let it expire,approved registration with no opportunity,PD-REC-1,,never written by this skill: a person decides
+opportunity,OPP-385,booking,,"book it, or explain why not",won partner deal with no booking,PD-REC-2,,never written by this skill: a person decides
+opportunity,OPP-386,amount,50000.0,45000.0,booked amount differs beyond 1%,PD-REC-3,,never written by this skill: a person decides
+opportunity,OPP-391,partner,Cobaltine Integration Group,"Brightvale Partners, or record the customer's written instruction",incumbent partner changed without an instruction,PD-INC-1,,never written by this skill: a person decides
+opportunity,OPP-396,partner,,review: Brightvale Partners may hold related-deal protection,inside the related-deal window after OPP-395,PD-REL-1,,never written by this skill: a person decides

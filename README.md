@@ -16,6 +16,7 @@ or a CSV import file with `--execute` after writing a rollback file. The other s
 |---|---|---|
 | [`revops-icp-scoring`](skills/revops-icp-scoring/SKILL.md) | Who are our best customers, and which prospects look like them? | ready |
 | [`revops-deal-desk`](skills/revops-deal-desk/SKILL.md) | Are deals priced and approved by the rules, where is margin leaking, does billing match bookings? | ready |
+| [`revops-partner-deals`](skills/revops-partner-deals/SKILL.md) | Is every partner-credited deal and partner discount backed by an approved, active registration, which registrations conflict, and do marketplace offers and bookings reconcile? | ready |
 | [`revops-territories`](skills/revops-territories/SKILL.md) | Which segmentation fits, are territories balanced, what's the smallest fair set of moves? | ready |
 | [`revops-pipeline-health-forecast`](skills/revops-pipeline-health-forecast/SKILL.md) | Is there enough real pipeline, which deals are at risk, and what will close? | ready |
 | [`revops-deal-inspection`](skills/revops-deal-inspection/SKILL.md) | Does each open deal's written evidence, in the buyer's own words, support its stage and forecast category, and how did commit move since the last call? | ready |
@@ -75,8 +76,8 @@ agents load.
 | [Renewal and expansion](https://davidcelekli.com/wiki/stages/renewal-expansion) | Renewal ownership and timing, churn classification, usage renewals and retention metrics |
 | [The RevOps operating system](https://davidcelekli.com/wiki/stages/revops-operating-system) | Planning and quotas, data model, systems, handoffs, reporting, cadences, enablement and RevOps team design |
 
-Beneath the stages are 88 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
-26 segments and 39 cases, with 595 source notes. Pages are linked by typed relations, so an agent can
+Beneath the stages are 90 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
+26 segments and 39 cases, with 601 source notes. Pages are linked by typed relations, so an agent can
 walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
 
 **Every metric has one machine-readable definition.** Each metric page's header carries:
@@ -338,6 +339,7 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | revops-lead-lifecycle | 154 | pass |
 | revops-marketing-performance | 148 | pass |
 | revops-onboarding-support | 135 | pass |
+| revops-partner-deals | 90 | pass |
 | revops-pipeline-health-forecast | 318 | pass |
 | revops-quota-capacity | 201 | pass |
 | revops-renewals | 310 | pass |
@@ -426,6 +428,7 @@ revops-marketing-performance  which channels bring pipeline that wins, and what 
 revops-pipeline-health-forecast      coverage, deal risk, forecast
 revops-deal-inspection        whether each commit deal's evidence, in the buyer's words, earns its category
 revops-deal-desk              pricing discipline on the deals that close
+revops-partner-deals          partner registrations and credit that follow the programme's rules
 revops-billing-collections    invoice what was sold, collect it, and bill the usage
 revops-onboarding-support     provision, onboard to first value, and meet support targets
 revops-dashboards             any of the above, or your own exports, as one page

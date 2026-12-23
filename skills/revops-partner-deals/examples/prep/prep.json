@@ -1,0 +1,270 @@
+{
+  "skill": "revops-partner-deals",
+  "files": {
+    "registrations": {
+      "file": "registrations.csv",
+      "rows": 55,
+      "fields": {
+        "account": "account",
+        "amount": "amount",
+        "approved": "approved_at",
+        "cosell": "cloud_cosell_id",
+        "credit_type": "credit_type",
+        "decided": "decided_at",
+        "domain": "account_domain",
+        "expires": "expires_at",
+        "extensions": "extensions",
+        "id": "registration_id",
+        "notes": "notes",
+        "opportunity": "opportunity_id",
+        "partner": "partner",
+        "private_offer": "private_offer_id",
+        "product": "product",
+        "rfp": "rfp_published_at",
+        "status": "status",
+        "submitted": "submitted_at"
+      },
+      "not_matched": [
+        "submitted_by"
+      ],
+      "suggested": {},
+      "values": {
+        "partner": {
+          "Brightvale Partners": 13,
+          "Cobaltine Integration Group": 12,
+          "Dunmorrow IT Services": 11,
+          "Keyhaven Cloud Resellers": 11,
+          "Larchwick Advisory": 8
+        },
+        "submitted_by": {
+          "deals@brightvale.example": 13,
+          "registrations@cobaltine.example": 12,
+          "cosell@keyhaven.example": 11,
+          "sales@dunmorrow.example": 11,
+          "team@larchwick.example": 8
+        },
+        "product": {
+          "Insight Cloud": 47,
+          "Data Connectors": 5,
+          "Governance Pack": 2,
+          "Insight Cloud; Data Connectors": 1
+        },
+        "decided": {
+          "2026-11-03": 1,
+          "2026-11-24": 1
+        },
+        "status": {
+          "Approved": 48,
+          "Submitted": 3,
+          "Expired": 2,
+          "Rejected": 2
+        },
+        "credit_type": {
+          "Partner Sourced": 42,
+          "Marketplace": 6,
+          "Co-Sell": 5,
+          "Influenced": 1,
+          "Visibility Only": 1
+        },
+        "rfp": {
+          "2026-10-01": 1,
+          "2026-10-20": 1
+        },
+        "cosell": {
+          "O-7781190": 1,
+          "O-7781203": 1,
+          "O-7781244": 1
+        },
+        "private_offer": {
+          "PO-9001": 2,
+          "PO-9101": 1,
+          "PO-9102": 1
+        }
+      }
+    },
+    "opportunities": {
+      "file": "opportunities.csv",
+      "rows": 58,
+      "fields": {
+        "account": "account",
+        "amount": "amount",
+        "close": "close_date",
+        "created": "created_at",
+        "deal_type": "deal_type",
+        "discount_applied": "partner_discount_applied",
+        "discount_pct": "discount_pct",
+        "domain": "account_domain",
+        "forecast_category": "forecast_category",
+        "id": "opportunity_id",
+        "instruction": "customer_instruction",
+        "owner": "owner",
+        "partner": "partner",
+        "product": "product",
+        "source": "source",
+        "stage": "stage",
+        "status": "status"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "owner": {
+          "Tobias Lind": 21,
+          "Ines Varga": 16,
+          "Priya Nair": 11,
+          "Malik Osei": 10
+        },
+        "stage": {
+          "Closed Won": 23,
+          "Propose": 13,
+          "Negotiate": 11,
+          "Qualify": 10,
+          "Closed Lost": 1
+        },
+        "status": {
+          "won": 23,
+          "lost": 1
+        },
+        "forecast_category": {
+          "Pipeline": 29,
+          "Closed": 24,
+          "Commit": 4,
+          "Best Case": 1
+        },
+        "deal_type": {
+          "New Business": 52,
+          "Upsell": 3,
+          "Renewal": 2,
+          "Flat Renewal": 1
+        },
+        "source": {
+          "Partner Sourced": 35,
+          "Co-Sell": 9,
+          "AE Generated": 7,
+          "Marketplace": 6,
+          "SDR Generated": 1
+        },
+        "partner": {
+          "Cobaltine Integration Group": 12,
+          "Keyhaven Cloud Resellers": 12,
+          "Brightvale Partners": 10,
+          "Dunmorrow IT Services": 9,
+          "Larchwick Advisory": 8
+        },
+        "product": {
+          "Insight Cloud": 49,
+          "Governance Pack": 5,
+          "Data Connectors": 4
+        },
+        "discount_applied": {
+          "No": 52,
+          "Yes": 6
+        }
+      }
+    },
+    "bookings": {
+      "file": "bookings.csv",
+      "rows": 22,
+      "fields": {
+        "amount": "booked_amount",
+        "booked": "booked_at",
+        "opportunity": "opportunity_id",
+        "private_offer": "private_offer_id"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "opportunity": {
+          "OPP-301": 1,
+          "OPP-302": 1,
+          "OPP-303": 1,
+          "OPP-304": 1,
+          "OPP-319": 1,
+          "OPP-335": 1,
+          "OPP-340": 1,
+          "OPP-355": 1,
+          "OPP-375": 1,
+          "OPP-376": 1,
+          "OPP-377": 1,
+          "OPP-386": 1,
+          "OPP-387": 1,
+          "OPP-390": 1,
+          "OPP-392": 1,
+          "OPP-395": 1,
+          "OPP-399": 1,
+          "OPP-401": 1,
+          "OPP-402": 1,
+          "OPP-404": 1,
+          "OPP-407": 1,
+          "OPP-410": 1
+        },
+        "private_offer": {
+          "PO-9001": 2,
+          "PO-9101": 1
+        },
+        "booked": {
+          "2026-12-02": 3,
+          "2025-11-14": 1,
+          "2025-12-19": 1,
+          "2026-06-01": 1,
+          "2026-10-15": 1,
+          "2026-10-20": 1,
+          "2026-10-30": 1,
+          "2026-11-10": 1,
+          "2026-11-12": 1,
+          "2026-11-17": 1,
+          "2026-11-20": 1,
+          "2026-11-24": 1,
+          "2026-11-26": 1,
+          "2026-12-01": 1,
+          "2026-12-03": 1,
+          "2026-12-04": 1,
+          "2026-12-05T21:00:00-06:00": 1,
+          "2026-12-07": 1,
+          "2026-12-08": 1,
+          "2026-12-11": 1
+        }
+      }
+    }
+  },
+  "proposed_config": {
+    "credit_types": {
+      "Partner Sourced": "sourced",
+      "Marketplace": "marketplace",
+      "Co-Sell": "co-sell",
+      "Visibility Only": "visibility-only"
+    },
+    "status_values": {
+      "Approved": "approved",
+      "Submitted": "submitted",
+      "Expired": "expired",
+      "Rejected": "rejected"
+    },
+    "source_values": {
+      "Partner Sourced": "sourced",
+      "Co-Sell": "co-sell",
+      "AE Generated": "direct",
+      "Marketplace": "marketplace",
+      "SDR Generated": "direct"
+    },
+    "deal_types": {
+      "New Business": "new",
+      "Upsell": "upsell",
+      "Renewal": "renewal",
+      "Flat Renewal": "flat renewal"
+    },
+    "stage_values": {
+      "Closed Won": "won",
+      "Propose": "open",
+      "Negotiate": "open",
+      "Qualify": "open",
+      "Closed Lost": "lost"
+    }
+  },
+  "to_confirm": [
+    "what these credit types mean (sourced, co-sell, marketplace or visibility-only); a value no programme defines, such as influenced, stays unmapped and earns no credit: Influenced",
+    "the programme's time zone under `timezone` (for example America/Chicago); without it dates are compared in UTC",
+    "the protection term: days (`term_days`, default 90), counted from approval or submission (`term_start`), extension length and how many (`extension_days` 30, `max_extensions` 1)",
+    "the approval service level in business days (`sla_business_days`, default 2) and any holidays",
+    "the deal value floor for a registration discount (`min_amount`, default off) and whether the programme protects related deals after a sourced win (`related_deal_days`, default off)"
+  ]
+}

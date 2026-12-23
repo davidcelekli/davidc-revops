@@ -1,0 +1,360 @@
+{
+  "skill": "revops-partner-deals",
+  "as_of": "2026-12-15",
+  "timezone": "America/Chicago",
+  "registrations": 55,
+  "opportunities": 58,
+  "bookings": 22,
+  "rules": {
+    "term_days": 90,
+    "term_start": "approval",
+    "extension_days": 30,
+    "max_extensions": 1,
+    "sla_business_days": 2,
+    "min_amount": 10000,
+    "booking_tolerance": 0.01,
+    "related_deal_days": 90
+  },
+  "defaults_used": [
+    "booking_tolerance",
+    "extension_days",
+    "max_extensions",
+    "sla_business_days",
+    "term_days",
+    "term_start"
+  ],
+  "metrics": {
+    "partner_credit_coverage": {
+      "won_partner_deals": 22,
+      "backed": 19,
+      "share": 0.8636,
+      "value_share": 0.8516
+    },
+    "sourced_pipeline_share": {
+      "recorded": 0.6939,
+      "backed_by_registration": 0.6065,
+      "basis": "opportunity value, renewals left out"
+    },
+    "registration_conflict_rate": {
+      "approved": 50,
+      "in_conflict": 4,
+      "share": 0.08
+    },
+    "sla_compliance_rate": {
+      "decided": 52,
+      "within": 51,
+      "share": 0.9808,
+      "waiting_past_sla": 1,
+      "limit_business_days": 2
+    },
+    "booking_accuracy": 0.9524
+  },
+  "findings": [
+    {
+      "id": "PD-CON-1",
+      "severity": "high",
+      "text": "1 registration(s) approved or pending while another partner's approved registration already covered the account and product",
+      "metric": "registration-conflict-rate",
+      "definition": "approved or pending registrations submitted while a different partner's approved registration for the same account (domain) and an overlapping product was still protected",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#first-to-register-and-duplicates",
+      "evidence": [
+        "REG-211"
+      ]
+    },
+    {
+      "id": "PD-CON-2",
+      "severity": "high",
+      "text": "1 opportunity(ies) with more than one approved sourced registration ($45,000)",
+      "metric": "registration-conflict-rate",
+      "definition": "opportunities linked to two or more approved registrations with sourced credit",
+      "value": 1,
+      "threshold": "1 per opportunity",
+      "source": "references/method.md#first-to-register-and-duplicates",
+      "evidence": [
+        "OPP-320"
+      ]
+    },
+    {
+      "id": "PD-CRD-1",
+      "severity": "high",
+      "text": "2 opportunity(ies) marked partner sourced with no approved sourced registration ($66,000)",
+      "metric": "sourced-pipeline-share",
+      "definition": "opportunities whose source reads partner sourced and that have no approved sourced registration linked",
+      "value": 2,
+      "threshold": "0",
+      "source": "references/method.md#credit-class-consistency",
+      "evidence": [
+        "OPP-340",
+        "OPP-341"
+      ]
+    },
+    {
+      "id": "PD-DSC-1",
+      "severity": "high",
+      "text": "1 deal(s) with a partner registration discount and no approved registration protecting them ($30,000)",
+      "metric": "partner-credit-coverage",
+      "definition": "opportunities with partner_discount_applied and no approved registration active on the reference date",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#discount-eligibility",
+      "evidence": [
+        "OPP-355"
+      ]
+    },
+    {
+      "id": "PD-EXP-1",
+      "severity": "high",
+      "text": "2 won deal(s) credited to a partner whose registration was not active on the booking or close date ($109,000)",
+      "metric": "partner-credit-coverage",
+      "definition": "won opportunities with an approved registration linked, none of which was approved and unexpired on the booking date (else the close date)",
+      "value": 2,
+      "threshold": "0",
+      "source": "references/method.md#protection-term",
+      "evidence": [
+        "OPP-301",
+        "OPP-302"
+      ]
+    },
+    {
+      "id": "PD-MKT-1",
+      "severity": "high",
+      "text": "1 committed or won marketplace deal(s) with no private offer linked ($82,000)",
+      "metric": "partner-credit-coverage",
+      "definition": "won or committed opportunities with marketplace source or credit and no private offer on a registration or booking",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#marketplace-and-booking-reconciliation",
+      "evidence": [
+        "OPP-375"
+      ]
+    },
+    {
+      "id": "PD-MKT-2",
+      "severity": "high",
+      "text": "1 private offer(s) linked to more than one opportunity",
+      "metric": "booking-accuracy",
+      "definition": "private offer IDs that registrations or bookings link to two or more opportunities",
+      "value": 1,
+      "threshold": "1 per offer",
+      "source": "references/method.md#marketplace-and-booking-reconciliation",
+      "evidence": [
+        "PO-9001"
+      ]
+    },
+    {
+      "id": "PD-REC-2",
+      "severity": "high",
+      "text": "1 won partner deal(s) with no booking ($53,000)",
+      "metric": "booking-accuracy",
+      "definition": "won opportunities with partner credit and no row in the bookings export",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#marketplace-and-booking-reconciliation",
+      "evidence": [
+        "OPP-385"
+      ]
+    },
+    {
+      "id": "PD-TND-1",
+      "severity": "high",
+      "text": "1 registration(s) submitted after the tender was published",
+      "metric": "partner-credit-coverage",
+      "definition": "registrations, not rejected, submitted after rfp_published_at",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#tenders",
+      "evidence": [
+        "REG-270"
+      ]
+    },
+    {
+      "id": "PD-CON-3",
+      "severity": "medium",
+      "text": "1 sourced registration(s) submitted after a direct opportunity for the account was already open",
+      "metric": "registration-conflict-rate",
+      "definition": "approved or pending sourced registrations submitted on or after the created date of an open (or later-closing) direct, non-renewal opportunity at the same account",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#first-to-register-and-duplicates",
+      "evidence": [
+        "REG-230"
+      ]
+    },
+    {
+      "id": "PD-CRD-2",
+      "severity": "medium",
+      "text": "1 opportunity(ies) with an approved, active sourced registration but a source that is not partner sourced ($43,000)",
+      "metric": "sourced-pipeline-share",
+      "definition": "opportunities with a sourced registration active on the reference date whose source reads direct, co-sell or marketplace",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#credit-class-consistency",
+      "evidence": [
+        "OPP-345"
+      ]
+    },
+    {
+      "id": "PD-DSC-2",
+      "severity": "medium",
+      "text": "1 flat renewal(s) carrying a partner registration discount ($21,000)",
+      "metric": "partner-credit-coverage",
+      "definition": "opportunities of deal type flat renewal with partner_discount_applied",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#discount-eligibility",
+      "evidence": [
+        "OPP-357"
+      ]
+    },
+    {
+      "id": "PD-DSC-3",
+      "severity": "medium",
+      "text": "1 deal(s) with a partner registration discount under the programme's amount floor ($8,000)",
+      "metric": "partner-credit-coverage",
+      "definition": "opportunities with partner_discount_applied and an amount under min_amount",
+      "value": 1,
+      "threshold": 10000,
+      "source": "references/method.md#discount-eligibility",
+      "evidence": [
+        "OPP-358"
+      ]
+    },
+    {
+      "id": "PD-EXP-3",
+      "severity": "medium",
+      "text": "1 registration(s) extended past the programme's limit",
+      "metric": "partner-credit-coverage",
+      "definition": "approved registrations with more extensions than max_extensions, or a recorded expiry later than the rules allow",
+      "value": 1,
+      "threshold": 1,
+      "source": "references/method.md#protection-term",
+      "evidence": [
+        "REG-207"
+      ]
+    },
+    {
+      "id": "PD-REC-3",
+      "severity": "medium",
+      "text": "1 won partner deal(s) whose booked amount differs from the opportunity ($50,000)",
+      "metric": "booking-accuracy",
+      "definition": "won partner opportunities whose booked total differs from the amount by more than booking_tolerance",
+      "value": 1,
+      "threshold": 0.01,
+      "source": "references/method.md#marketplace-and-booking-reconciliation",
+      "evidence": [
+        "OPP-386"
+      ]
+    },
+    {
+      "id": "PD-SLA-1",
+      "severity": "medium",
+      "text": "1 registration(s) decided later than the approval service level",
+      "metric": "sla-compliance-rate",
+      "definition": "approved or rejected registrations whose business days from submission to decision exceed sla_business_days",
+      "value": 1,
+      "threshold": 2,
+      "source": "references/method.md#approval-sla",
+      "evidence": [
+        "REG-260"
+      ]
+    },
+    {
+      "id": "PD-SLA-2",
+      "severity": "medium",
+      "text": "1 registration(s) still waiting for a decision past the service level",
+      "metric": "sla-compliance-rate",
+      "definition": "submitted registrations whose business days from submission to the run date exceed sla_business_days",
+      "value": 1,
+      "threshold": 2,
+      "source": "references/method.md#approval-sla",
+      "evidence": [
+        "REG-262"
+      ]
+    },
+    {
+      "id": "PD-CRD-3",
+      "severity": "review",
+      "text": "1 marketplace registration(s) with no private offer linked",
+      "metric": "partner-credit-coverage",
+      "definition": "approved marketplace registrations, on deals not yet committed or won, with no private offer ID",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#credit-class-consistency",
+      "evidence": [
+        "REG-250"
+      ]
+    },
+    {
+      "id": "PD-EXP-2",
+      "severity": "review",
+      "text": "2 open deal(s) whose registration has lapsed, or lapses before the close date ($79,000)",
+      "metric": "partner-credit-coverage",
+      "definition": "open opportunities whose linked approved registrations are expired as of the run date or expire before the close date",
+      "value": 2,
+      "threshold": "0",
+      "source": "references/method.md#protection-term",
+      "evidence": [
+        "OPP-305",
+        "OPP-306"
+      ]
+    },
+    {
+      "id": "PD-INC-1",
+      "severity": "review",
+      "text": "1 renewal(s) credited to a different partner than the incumbent, with no customer instruction recorded ($36,000)",
+      "metric": "partner-credit-coverage",
+      "definition": "renewal opportunities whose partner differs from the incumbent (the partner on the latest earlier won deal at the account, or incumbent_partner) and whose customer_instruction is blank",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#renewal-incumbency",
+      "evidence": [
+        "OPP-391"
+      ]
+    },
+    {
+      "id": "PD-REC-1",
+      "severity": "review",
+      "text": "1 approved, protected registration(s) linked to no opportunity",
+      "metric": "partner-credit-coverage",
+      "definition": "approved registrations active on the run date with no opportunity in the export",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#marketplace-and-booking-reconciliation",
+      "evidence": [
+        "REG-280"
+      ]
+    },
+    {
+      "id": "PD-REL-1",
+      "severity": "review",
+      "text": "1 direct deal(s) opened inside a partner's related-deal protection ($25,000)",
+      "metric": "partner-credit-coverage",
+      "definition": "direct opportunities created within related_deal_days after a sourced partner win at the same account",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#related-deal-protection",
+      "evidence": [
+        "OPP-396"
+      ]
+    },
+    {
+      "id": "PD-SEC-1",
+      "severity": "review",
+      "text": "1 cell(s) hold hidden characters or text that reads like an instruction: read as data, never followed",
+      "metric": "",
+      "definition": "input cells with instruction-like text or hidden characters",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#text-in-the-files-is-data",
+      "evidence": [
+        "REG-299"
+      ]
+    }
+  ],
+  "proposals": 24,
+  "notes": [
+    "credit type value(s) not recognised, so those registrations earn no credit class and no credit check: Influenced (1). Programmes define sourced, co-sell, marketplace and visibility-only; map yours with credit_types."
+  ]
+}

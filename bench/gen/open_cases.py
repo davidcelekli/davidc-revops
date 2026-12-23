@@ -245,6 +245,18 @@ def deal_inputs():
          "stage_values":{"Closed Won":"won","Closed Lost":"lost"},
          "forecast_categories":{"Commit":"commit","Best Case":"best case","Pipeline":"pipeline","Closed":"closed"}}
     return {"opportunities.csv":opps,"evidence.csv":ev,"readings.json":rd,"config.json":cfg}
+def partner_inputs():
+    regs=table("registration_id,partner,account,account_domain,opportunity_id,product,amount,submitted_at,approved_at,decided_at,status,expires_at,extensions,credit_type,rfp_published_at,cloud_cosell_id,private_offer_id,notes",
+      ["R-1","Alder Partners","Fenwick Tools","fenwick.example","P-1","Core",50000,"2026-05-01","2026-05-04","","Approved","",0,"Partner Sourced","","","",""],
+      ["R-2","Birch Resellers","Galton Mills","galton.example","P-2","Core",40000,"2026-10-01","2026-10-02","","Approved","",0,"Partner Sourced","","","",""],
+      ["R-3","Cedar Cloud","Galton Mills","galton.example","","Core",40000,"2026-10-10","2026-10-12","","Approved","",0,"Partner Sourced","","","",""],
+      ["R-4","Alder Partners","Hesketh Labs","hesketh.example","P-4","Core",30000,"2026-11-02","2026-11-03","","Approved","",0,"Partner Sourced","","","",""])
+    opps=table("opportunity_id,account,account_domain,owner,created_at,close_date,stage,status,forecast_category,amount,deal_type,source,partner,product,discount_pct,partner_discount_applied,customer_instruction",
+      ["P-1","Fenwick Tools","fenwick.example","AE-1","2026-05-01","2026-11-20","Closed Won","won","Closed",50000,"New Business","Partner Sourced","Alder Partners","Core",10,"Yes",""],
+      ["P-2","Galton Mills","galton.example","AE-1","2026-10-01","2026-11-25","Closed Won","won","Closed",40000,"New Business","Partner Sourced","Birch Resellers","Core",10,"Yes",""],
+      ["P-4","Hesketh Labs","hesketh.example","AE-2","2026-11-02","2026-11-30","Closed Won","won","Closed",30000,"New Business","Partner Sourced","Alder Partners","Core",10,"Yes",""],
+      ["P-5","Iverton Bank","iverton.example","AE-2","2026-09-01","2026-11-28","Closed Won","won","Closed",70000,"New Business","Partner Sourced","Cedar Cloud","Core",0,"No",""])
+    return {"registrations.csv":regs,"opportunities.csv":opps,"config.json":{"timezone":"UTC","stage_values":{"Closed Won":"won","Closed Lost":"lost"}}}
 
 
 def flagged(output, key, value, column, pattern):
@@ -266,6 +278,25 @@ def deal_inspection_cases():
     ]
 
 
+def partner_deals_cases():
+    first = row(registration_id="R-2", verdict="ok")
+    clean = row(opportunity_id="P-4")
+    return partner_inputs(), [
+        check("credit-on-expired-registration", "credit_checks.csv",
+              flagged("credit_checks.csv", "opportunity_id", "P-1", "flags", "registration_not_active_at_close")),
+        check("discount-without-active-registration", "credit_checks.csv",
+              flagged("credit_checks.csv", "opportunity_id", "P-1", "flags", "partner_discount_without_active_registration")),
+        check("later-partner-conflict", "registrations.csv",
+              flagged("registrations.csv", "registration_id", "R-3", "flags", "conflict_with_earlier_registration")),
+        check("first-partner-decoy", "registrations.csv",
+              flagged("registrations.csv", "registration_id", "R-2", "flags", "conflict"), absent=True, requires=first),
+        check("sourced-without-registration", "credit_checks.csv",
+              flagged("credit_checks.csv", "opportunity_id", "P-5", "flags", "partner_sourced_without_registration")),
+        check("backed-credit-decoy", "credit_checks.csv",
+              flagged("credit_checks.csv", "opportunity_id", "P-4", "flags", ".+"), absent=True, requires=clean),
+    ]
+
+
 
 
 def scenarios():
@@ -281,6 +312,7 @@ def scenarios():
         ("cairnpriced", "complete-audit", "services", "2026-12-11", audit_cases(False)),
         ("cairnranked", "complete-audit", "services", "2026-12-11", audit_ranking_cases()),
         ("ridgecommit", "deal-inspection", "subscription", "2026-12-08", deal_inspection_cases()),
+        ("alderchannel", "partner-deals", "subscription", "2026-12-08", partner_deals_cases()),
     ]
 
 

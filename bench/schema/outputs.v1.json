@@ -1755,6 +1755,92 @@
      }
     }
    }
+  },
+  "partner-deals": {
+   "main": {
+    "example_dir": "skills/revops-partner-deals/examples",
+    "note": "",
+    "files": {
+     "registrations.csv": {
+      "format": "csv",
+      "id_columns": [
+       "registration_id"
+      ],
+      "columns": [
+       "registration_id",
+       "partner",
+       "account",
+       "account_key",
+       "product",
+       "credit_type",
+       "credit_class",
+       "status",
+       "submitted",
+       "approved",
+       "expires",
+       "expiry_basis",
+       "extensions",
+       "opportunity_id",
+       "opportunity_state",
+       "reference_date",
+       "active_at_reference",
+       "why_not_active",
+       "business_days_to_decision",
+       "private_offer_id",
+       "cloud_cosell_id",
+       "verdict",
+       "flags",
+       "why"
+      ]
+     },
+     "credit_checks.csv": {
+      "format": "csv",
+      "id_columns": [
+       "opportunity_id"
+      ],
+      "columns": [
+       "opportunity_id",
+       "account",
+       "account_key",
+       "state",
+       "committed",
+       "deal_type",
+       "source",
+       "source_class",
+       "partner",
+       "amount",
+       "reference_date",
+       "reference_basis",
+       "registrations",
+       "active_registrations",
+       "sourced_registration_active",
+       "partner_discount_applied",
+       "private_offers",
+       "bookings",
+       "flags",
+       "why"
+      ]
+     },
+     "partner_deals_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "as_of",
+       "bookings",
+       "defaults_used",
+       "findings",
+       "metrics",
+       "notes",
+       "opportunities",
+       "proposals",
+       "registrations",
+       "rules",
+       "skill",
+       "timezone"
+      ]
+     }
+    }
+   }
   }
  }
 }

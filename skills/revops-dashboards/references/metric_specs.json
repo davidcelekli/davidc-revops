@@ -559,6 +559,15 @@
    "window": "period"
   },
   {
+   "id": "revops.sales-deal-execution.partner_credit_coverage",
+   "slug": "partner-credit-coverage",
+   "title": "Partner credit coverage",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "period"
+  },
+  {
    "id": "revops.sales-deal-execution.pipeline_coverage",
    "slug": "pipeline-coverage",
    "title": "Pipeline coverage",
@@ -654,6 +663,15 @@
    "additivity": "non_additive",
    "unit": "percent",
    "window": "stated"
+  },
+  {
+   "id": "revops.sales-deal-execution.registration_conflict_rate",
+   "slug": "registration-conflict-rate",
+   "title": "Registration conflict rate",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "point_in_time"
   },
   {
    "id": "revops.contract-to-cash.remaining_performance_obligations",

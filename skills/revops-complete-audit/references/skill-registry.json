@@ -7558,6 +7558,492 @@
      "path": "metrics.commit_bridge.change"
     }
    ]
+  },
+  {
+   "name": "revops-partner-deals",
+   "entrypoint": "scripts/partner_deals.py",
+   "runtime": "python3",
+   "stages": [
+    2
+   ],
+   "questions": [
+    "Is every partner-credited win and partner discount backed by an approved registration that was active on the booking date?",
+    "Which registrations conflict: two partners on one account, two sourced registrations on one deal, or a deal already in the direct pipeline?",
+    "Does the opportunity's source match the registrations behind it?",
+    "Are registrations approved within the programme's service level?",
+    "Do marketplace private offers and bookings reconcile to the opportunities?"
+   ],
+   "inputs": [
+    {
+     "key": "registrations",
+     "flag": "--registrations",
+     "required": true,
+     "files": [
+      "registrations.csv",
+      "registrations.xlsx"
+     ],
+     "what": "Deal registration export: partner, account domain, product, submitted, approved, status, expiry, credit type",
+     "skill_folder_only": true
+    },
+    {
+     "key": "opportunities",
+     "flag": "--opportunities",
+     "required": true,
+     "files": [
+      "opportunities.csv",
+      "opportunities.xlsx"
+     ],
+     "what": "Opportunity export: account domain, created, close date, stage, amount, deal type, source, partner, discount",
+     "skill_folder_only": true
+    },
+    {
+     "key": "bookings",
+     "flag": "--bookings",
+     "required": false,
+     "files": [
+      "bookings.csv"
+     ],
+     "what": "Bookings or marketplace export: opportunity or private offer ID, booked amount, booked date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config from the prep run: term length and start, extensions, programme time zone, approval service level",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/partner_deals.py --registrations {registrations} --opportunities {opportunities} [--bookings {bookings}] [--config {config}] --out {out}",
+   "auto_run": true,
+   "auto_run_reason": "deterministic on exports; without a configured time zone it compares in UTC and says so",
+   "outputs": [
+    "report.md",
+    "registrations.csv",
+    "conflicts.csv",
+    "credit_checks.csv",
+    "reconciliation.csv",
+    "proposals.csv",
+    "partner_deals_summary.json"
+   ],
+   "sample_data": "sample-data/registrations.csv",
+   "notes": "Read-only: proposals.csv is never written to a CRM or partner portal. Programme rules differ (term from approval or submission, first to register as the rule or one factor); set them in the config. Credit types the programme doesn't define, such as influenced, go to the notes and get no credit check. Not mapped to a wiki failure mode yet: PD-EXP-2, PD-EXP-3, PD-TND-1, PD-INC-1, PD-REL-1, PD-CRD-3, PD-REC-1.",
+   "crosswalk": [
+    {
+     "check": "PD-CRD-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CRD-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "sourced-pipeline-share"
+     ],
+     "questions": [
+      "MKT-Q05",
+      "MKT-Q06"
+     ]
+    },
+    {
+     "check": "PD-CRD-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CRD-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "sourced-pipeline-share"
+     ],
+     "questions": [
+      "MKT-Q05",
+      "MKT-Q07"
+     ]
+    },
+    {
+     "check": "PD-CON-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CON-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "registration-conflict-rate"
+     ],
+     "questions": [
+      "MKT-Q06"
+     ]
+    },
+    {
+     "check": "PD-CON-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CON-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "registration-conflict-rate"
+     ],
+     "questions": [
+      "MKT-Q06"
+     ]
+    },
+    {
+     "check": "PD-CON-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CON-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "registration-conflict-rate"
+     ],
+     "questions": [
+      "MKT-Q07",
+      "LLC-Q10"
+     ]
+    },
+    {
+     "check": "PD-EXP-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-EXP-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "MKT-Q05"
+     ]
+    },
+    {
+     "check": "PD-DSC-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-DSC-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "unclear-discount-authority"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q01",
+      "DDK-Q02"
+     ]
+    },
+    {
+     "check": "PD-DSC-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-DSC-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "unclear-discount-authority"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q01"
+     ]
+    },
+    {
+     "check": "PD-DSC-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-DSC-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "unclear-discount-authority"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q03"
+     ]
+    },
+    {
+     "check": "PD-SLA-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-SLA-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "sla-breaches-not-tracked"
+     ],
+     "metrics": [
+      "sla-compliance-rate"
+     ],
+     "questions": [
+      "HND-Q01",
+      "HND-Q07"
+     ]
+    },
+    {
+     "check": "PD-SLA-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-SLA-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "sla-breaches-not-tracked"
+     ],
+     "metrics": [
+      "sla-compliance-rate"
+     ],
+     "questions": [
+      "HND-Q08"
+     ]
+    },
+    {
+     "check": "PD-REC-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-REC-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "booked-deal-differs-from-contract"
+     ],
+     "metrics": [
+      "booking-accuracy"
+     ],
+     "questions": [
+      "CWH-Q02",
+      "BIL-Q07"
+     ]
+    },
+    {
+     "check": "PD-REC-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-REC-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "quote-order-mismatch"
+     ],
+     "metrics": [
+      "booking-accuracy"
+     ],
+     "questions": [
+      "CPQ-Q02",
+      "BIL-Q01"
+     ]
+    },
+    {
+     "check": "PD-MKT-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-MKT-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "booked-deal-differs-from-contract"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "CWH-Q01"
+     ]
+    },
+    {
+     "check": "PD-MKT-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-MKT-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "booked-deal-differs-from-contract"
+     ],
+     "metrics": [
+      "booking-accuracy"
+     ],
+     "questions": [
+      "CWH-Q03"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "partner-credit-coverage",
+     "file": "partner_deals_summary.json",
+     "kind": "json",
+     "path": "metrics.partner_credit_coverage.share"
+    },
+    {
+     "metric": "registration-conflict-rate",
+     "file": "partner_deals_summary.json",
+     "kind": "json",
+     "path": "metrics.registration_conflict_rate.share"
+    }
+   ]
   }
  ],
  "interview_only": [

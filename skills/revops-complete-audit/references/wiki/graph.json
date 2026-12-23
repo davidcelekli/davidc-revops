@@ -2362,6 +2362,18 @@
       ]
     },
     {
+      "path": "/metrics/partner-credit-coverage.md",
+      "type": "Metric",
+      "title": "Partner credit coverage",
+      "description": "Share of won partner-credited deals whose credit and any partner discount rest on an approved registration that was active on the booking date.",
+      "status": "draft",
+      "tags": [
+        "partners",
+        "sales"
+      ],
+      "id": "revops.sales-deal-execution.partner_credit_coverage"
+    },
+    {
       "path": "/metrics/pipeline-coverage.md",
       "type": "Metric",
       "title": "Pipeline coverage",
@@ -2495,6 +2507,18 @@
         "lead-lifecycle"
       ],
       "id": "revops.marketing-demand.recycled_lead_reactivation_rate"
+    },
+    {
+      "path": "/metrics/registration-conflict-rate.md",
+      "type": "Metric",
+      "title": "Registration conflict rate",
+      "description": "Share of approved deal registrations that conflict: a later registration for an account and product another partner already holds, a second sourced registration on one opportunity, or one filed after the account was already in the direct pipeline.",
+      "status": "draft",
+      "tags": [
+        "partners",
+        "sales"
+      ],
+      "id": "revops.sales-deal-execution.registration_conflict_rate"
     },
     {
       "path": "/metrics/remaining-performance-obligations.md",
@@ -3761,6 +3785,17 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/aws-partner-central-opportunities.md",
+      "type": "Source",
+      "title": "AWS Partner Central: opportunity rules",
+      "description": "AWS's partner documentation: five business days to accept or reject a referred opportunity, involvement types of visibility only or co-sell, close dates that can't be in the past, and marketplace private offers linked to opportunities.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "partners"
       ]
     },
     {
@@ -5573,6 +5608,28 @@
       ]
     },
     {
+      "path": "/sources/gitlab-channel-operations.md",
+      "type": "Source",
+      "title": "GitLab Handbook: channel operations",
+      "description": "GitLab's internal channel operations rules: one approved partner-sourced registration per opportunity, the registration sets the opportunity's source, the discount follows the registration, and renewal incumbency changes only on the customer's written instruction.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "partners"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-channel-working-with-gitlab.md",
+      "type": "Source",
+      "title": "GitLab Handbook: channel partners, working with GitLab",
+      "description": "GitLab's public rules for channel partners: a 90-day registration term from approval, a 30-day extension, order of receipt as one approval factor, no flat renewals, and approval service levels.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "partners"
+      ]
+    },
+    {
       "path": "/sources/gitlab-commercial-enablement.md",
       "type": "Source",
       "title": "GitLab Handbook: commercial sales enablement (customer journey)",
@@ -7209,6 +7266,17 @@
       ]
     },
     {
+      "path": "/sources/microsoft-partner-center-register-deals.md",
+      "type": "Source",
+      "title": "Microsoft Partner Center: register deals",
+      "description": "Microsoft's rules for registering co-sell deals: dates in UTC, a USD 25,000 floor, manual review when several partners are involved, and 60 days after signature to register.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "partners"
+      ]
+    },
+    {
       "path": "/sources/misra-nair-quota-removal-2011.md",
       "type": "Source",
       "title": "Stanford GSB: eliminating sales quotas may stimulate profits (Misra and Nair)",
@@ -7305,6 +7373,17 @@
       "tags": [
         "source",
         "operations"
+      ]
+    },
+    {
+      "path": "/sources/nightfall-deal-registration-terms.md",
+      "type": "Source",
+      "title": "Nightfall AI: deal registration terms",
+      "description": "A security vendor's partner terms: approval for the first registering partner only, a $20,000 floor, tenders ineligible unless approved before publication, and a 90-day expiry.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "partners"
       ]
     },
     {
@@ -8806,6 +8885,17 @@
       "tags": [
         "source",
         "territories"
+      ]
+    },
+    {
+      "path": "/sources/semgrep-deal-registration-rules.md",
+      "type": "Source",
+      "title": "Semgrep: deal registration program rules",
+      "description": "A security vendor's partner rules: not already registered by another partner or in its own pipeline, closed within 120 days of submission or re-registered, and related-deal pricing for 90 days.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "partners"
       ]
     },
     {
@@ -28925,6 +29015,18 @@
     },
     {
       "from": "/failure-modes/pipeline-credit-disputed.md",
+      "to": "/metrics/partner-credit-coverage.md",
+      "rel": "signalled_by",
+      "note": "partner credit with no active registration behind it"
+    },
+    {
+      "from": "/failure-modes/pipeline-credit-disputed.md",
+      "to": "/metrics/registration-conflict-rate.md",
+      "rel": "signalled_by",
+      "note": "two partners, or a partner and a rep, claim the same deal"
+    },
+    {
+      "from": "/failure-modes/pipeline-credit-disputed.md",
       "to": "/metrics/sourced-pipeline-share.md",
       "rel": "signalled_by",
       "note": ""
@@ -37534,6 +37636,42 @@
       "note": "board and all-hands deck metric"
     },
     {
+      "from": "/metrics/partner-credit-coverage.md",
+      "to": "/sources/gitlab-channel-operations.md",
+      "rel": "cites",
+      "note": "gitops"
+    },
+    {
+      "from": "/metrics/partner-credit-coverage.md",
+      "to": "/sources/gitlab-channel-working-with-gitlab.md",
+      "rel": "cites",
+      "note": "gitw"
+    },
+    {
+      "from": "/metrics/partner-credit-coverage.md",
+      "to": "/sources/microsoft-partner-center-register-deals.md",
+      "rel": "cites",
+      "note": "msft"
+    },
+    {
+      "from": "/metrics/partner-credit-coverage.md",
+      "to": "/areas/deal-desk.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/partner-credit-coverage.md",
+      "to": "/connective/pipeline-management.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/partner-credit-coverage.md",
+      "to": "/roles/deal-desk.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
       "from": "/metrics/pipeline-coverage.md",
       "to": "/sources/ebsta-benchmarks-2024.md",
       "rel": "cites",
@@ -38130,6 +38268,36 @@
     {
       "from": "/metrics/recycled-lead-reactivation-rate.md",
       "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
+      "from": "/metrics/registration-conflict-rate.md",
+      "to": "/sources/gitlab-channel-operations.md",
+      "rel": "cites",
+      "note": "gitops"
+    },
+    {
+      "from": "/metrics/registration-conflict-rate.md",
+      "to": "/sources/nightfall-deal-registration-terms.md",
+      "rel": "cites",
+      "note": "nf"
+    },
+    {
+      "from": "/metrics/registration-conflict-rate.md",
+      "to": "/sources/semgrep-deal-registration-rules.md",
+      "rel": "cites",
+      "note": "sem"
+    },
+    {
+      "from": "/metrics/registration-conflict-rate.md",
+      "to": "/areas/deal-desk.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/registration-conflict-rate.md",
+      "to": "/roles/deal-desk.md",
       "rel": "owned_by",
       "note": ""
     },

@@ -76,6 +76,9 @@ SPEC = {
     "complete-audit": {"main": ("../skills/revops-complete-audit/examples", {"report.json": []}, "")},
     "deal-inspection": {"main": ("../skills/revops-deal-inspection/examples", {
         "deals.csv": ["deal"], "deal_inspection_summary.json": []}, "")},
+    "partner-deals": {"main": ("../skills/revops-partner-deals/examples", {
+        "registrations.csv": ["registration_id"], "credit_checks.csv": ["opportunity_id"],
+        "partner_deals_summary.json": []}, "")},
 }
 
 
