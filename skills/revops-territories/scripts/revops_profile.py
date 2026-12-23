@@ -253,7 +253,7 @@ def tailor(profile, guidance, out_dir=None):
             ", ".join(names[:4]), " and %d more" % (len(names) - 4) if len(names) > 4 else ""))
     else:
         adapted.append("This run found none of the wiki failure modes its checks map to, so the lines follow the "
-                       "skill's usual order.")
+                       "wiki's order of those failure modes.")
     shown = lines[:MAX_LINES]
     if shown:
         adapted.append("Kept %d of %d wiki lines that name this company's segments; left out lines that name only "
@@ -282,7 +282,8 @@ def render(result):
     a report names no file."""
     out = [SECTION, "", "Profile: %s." % result["profile_line"], ""]
     if result["lines"]:
-        out.append("What the RevOps wiki says for companies like this, for what this run found first:")
+        out.append("What the RevOps wiki says for companies like this%s:" % (
+            ", for what this run found first" if result["found"] else ""))
         out.append("")
         for x in result["lines"]:
             where = "" if x["page_title"] == x["failure_mode"] else "; wiki page %s" % x["page_title"]
@@ -291,8 +292,8 @@ def render(result):
                 "; found in this run" if x["found"] else "", where, x["text"]))
         out.append("")
     for c in result["cases"]:
-        out.append("Closest worked case: %s (%s). Why it applies: %s What differs: %s" % (
-            c["title"], c["case_profile"] or "no profile on the page",
+        out.append("Closest worked case for %s: %s (%s). Why it applies: %s What differs: %s" % (
+            c["failure_mode"], c["title"], c["case_profile"] or "no profile on the page",
             c["why"] or "the page gives no transfer notes.", c["differs"] or "no known difference on the profile's axes."))
         out.append("")
     out.append("What was adapted: %s %s" % (" ".join(result["adapted"]), result["note"]))

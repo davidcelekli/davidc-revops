@@ -15,8 +15,8 @@
    "title": "Public case: Embotelladoras ARCA replaces hand-drawn, unbalanced sales territories with a balancing model (2010)",
    "transfer": {
     "adapt": "Run the same check in a spreadsheet: for a team of five to ten reps, list each rep's account count, open pipeline and potential as a share of the team average and flag anyone more than 15% off; an optimisation model only pays when thousands of accounts must be placed. A usage-priced company should balance on current consumption and expected growth rather than on customer count.",
-    "carries": "Measure each territory's customer count and demand against the team average and a stated tolerance; ARCA's model held all 50 territories within 5 percent of target, where the hand-drawn ones had been up to 25 percent off.[arca: research]",
-    "specific": "These were route-sales and delivery territories for a soft-drink bottler in one city, with about 65,000 customers located by GPS and balanced on customer count and demand, not on account potential.[arca: research]"
+    "carries": "Measure each territory's customer count and demand against the team average and a stated tolerance; ARCA's model held all 50 territories within 5 percent of target, where the hand-drawn ones had been up to 25 percent off.[research]",
+    "specific": "These were route-sales and delivery territories for a soft-drink bottler in one city, with about 65,000 customers located by GPS and balanced on customer count and demand, not on account potential.[research]"
    }
   },
   "cases/public-daikin-quota-compensation.md": {
@@ -27,8 +27,8 @@
    "title": "Daikin: Integrated quota and compensation planning",
    "transfer": {
     "adapt": "Rebuild three payouts by hand from the approved plan, the quota sheet and HR start dates; a company with a few reps can do this in a spreadsheet each quarter without buying a planning tool.",
-    "carries": "When territory, quota and commission work is done by hand in separate places, each department ends up with a different view; the control is to tie planning to the Finance and HR systems and keep one quota and commission report.[public-record: vendor]",
-    "specific": "A manufacturer planning territories, quotas and incentive pay across regions, told through vendor material that reports faster planning but publishes no measured payout accuracy.[public-record: vendor]"
+    "carries": "When territory, quota and commission work is done by hand in separate places, each department ends up with a different view; the control is to tie planning to the Finance and HR systems and keep one quota and commission report.[vendor]",
+    "specific": "A manufacturer planning territories, quotas and incentive pay across regions, told through vendor material that reports faster planning but publishes no measured payout accuracy.[vendor]"
    }
   },
   "cases/public-datadog-land-and-expand.md": {
@@ -49,8 +49,8 @@
    "title": "Public case: Datadog's land-and-expand model",
    "transfer": {
     "adapt": "Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year), show each band's share of recurring revenue and products per customer, and name who owns renewals and upsell for each band.",
-    "carries": "Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[ddogs1: filing][ddog10q: filing]",
-    "specific": "Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[ddog10k: filing][ddogs1: filing]"
+    "carries": "Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[filing][filing]",
+    "specific": "Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[filing][filing]"
    }
   },
   "cases/public-dynatrace-account-resegmentation.md": {
@@ -64,8 +64,8 @@
    "title": "Public case: Dynatrace re-segments toward its largest accounts and moves over 30% of accounts to new reps (2024)",
    "transfer": {
     "adapt": "Run the same comparison with fewer segments: rank accounts on one simple potential measure such as employee count or current spend, count each rep's top-tier accounts, and move only accounts with no open opportunity. A company with deal cycles of a few weeks will see the effect of a re-cut within one quarter, so review it then.",
-    "carries": "Compare accounts per rep with where propensity to spend sits, and before a re-cut total the ARR and open pipeline on the accounts that would change owner; Dynatrace moved more than 30% of accounts and said those moved had little ARR or pipeline.[dt24: filing][dt25: filing]",
-    "specific": "A listed observability software company selling to a target market it calls the global 15,000, with deal cycles of about six to nine months and a mid-market it could move to partners and inside sales.[dt25: filing][dt24: filing]"
+    "carries": "Compare accounts per rep with where propensity to spend sits, and before a re-cut total the ARR and open pipeline on the accounts that would change owner; Dynatrace moved more than 30% of accounts and said those moved had little ARR or pipeline.[filing][filing]",
+    "specific": "A listed observability software company selling to a target market it calls the global 15,000, with deal cycles of about six to nine months and a mid-market it could move to partners and inside sales.[filing][filing]"
    }
   },
   "cases/public-elastic-segmentation-reforecast.md": {
@@ -79,8 +79,8 @@
    "title": "Public case: Elastic re-forecasts after a sales territory redesign stalls deals (2024)",
    "transfer": {
     "adapt": "Run the same check by hand when a smaller company reassigns accounts after hiring its second or third rep: list every moved account with its open deals, and in the first four weeks confirm each one has had a touch from its new owner and that its stage has not stalled.",
-    "carries": "A territory or segment redesign should be treated as a plan assumption, with deal progression on moved accounts tracked from the first month and a re-forecast that changes the number and the spend together.[elastic: filing]",
-    "specific": "Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in Europe.[elastic: filing]"
+    "carries": "A territory or segment redesign should be treated as a plan assumption, with deal progression on moved accounts tracked from the first month and a re-forecast that changes the number and the spend together.[filing]",
+    "specific": "Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in Europe.[filing]"
    }
   },
   "cases/public-ibm-ontarget-wallet.md": {
@@ -90,8 +90,8 @@
    "title": "Public case: IBM estimates each account's wallet and moves sellers to it (2010)",
    "transfer": {
     "adapt": "Without a modelling team, estimate wallet from one or two public proxies such as employee count or number of sites times a typical spend per unit, rank accounts by the gap to current spend, and check that each rep's top ten accounts by gap have an open opportunity or a planned play. A usage-priced company can use consumption by peer accounts of similar size as the wallet estimate.",
-    "carries": "Estimate each account's wallet, find the gap to current spend, and move seller time toward accounts with the higher expected revenue; IBM's MAP tool did this and redeployed a subset of its sales resources.[ibm: research]",
-    "specific": "IBM sold to a very large base of existing accounts and prospects, and the impact of hundreds of millions of dollars a year is the estimate of authors who were IBM staff.[ibm: research][law: research]"
+    "carries": "Estimate each account's wallet, find the gap to current spend, and move seller time toward accounts with the higher expected revenue; IBM's MAP tool did this and redeployed a subset of its sales resources.[research]",
+    "specific": "IBM sold to a very large base of existing accounts and prospects, and the impact of hundreds of millions of dollars a year is the estimate of authors who were IBM staff.[research][research]"
    }
   },
   "cases/public-linkedin-account-prioritizer.md": {
@@ -101,8 +101,8 @@
    "title": "Public case: LinkedIn ranks every account in a rep's book, with the reasons (2023)",
    "transfer": {
     "adapt": "Run the same test without a data science team using a simple rule-based score: show the score and its top two reasons on half of each rep's accounts, hide it on the other half, and compare renewal and expansion after one cycle.",
-    "carries": "Ranked account lists need their reasons shown in plain words, and their effect should be measured with a holdout inside each rep's book over at least one sales cycle.[li: company]",
-    "specific": "LinkedIn's account directors each held about 5 to 60 or more accounts with 3-to-6-month cycles, and the reported +8.08% renewal growth applied only when reps visited the product where scores were shown; the report was written by LinkedIn staff about their own system.[li: company]"
+    "carries": "Ranked account lists need their reasons shown in plain words, and their effect should be measured with a holdout inside each rep's book over at least one sales cycle.[company]",
+    "specific": "LinkedIn's account directors each held about 5 to 60 or more accounts with 3-to-6-month cycles, and the reported +8.08% renewal growth applied only when reps visited the product where scores were shown; the report was written by LinkedIn staff about their own system.[company]"
    }
   },
   "cases/public-marvell-quarter-end-pull-ins.md": {
@@ -116,8 +116,8 @@
    "title": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)",
    "transfer": {
     "adapt": "List every concession approved in the last two weeks of each quarter and whether it moved a close or ship date forward; a subscription company should look for early renewals, extra free months or prepaid terms used the same way.",
-    "carries": "Top-down targets that the sales team says it cannot reach push pressure into the last weeks of the quarter, where rebates, discounts and free product buy timing rather than new demand, and each pull-in leaves the next quarter further behind.[marvell: standard]",
-    "specific": "A chip maker that depends on a few key customers and ships against their forecasts, with quarterly revenue guidance of $880–900 million; the findings come from a settled SEC order that Marvell neither admitted nor denied.[marvell: standard]"
+    "carries": "Top-down targets that the sales team says it cannot reach push pressure into the last weeks of the quarter, where rebates, discounts and free product buy timing rather than new demand, and each pull-in leaves the next quarter further behind.[standard]",
+    "specific": "A chip maker that depends on a few key customers and ships against their forecasts, with quarterly revenue guidance of $880–900 million; the findings come from a settled SEC order that Marvell neither admitted nor denied.[standard]"
    }
   },
   "cases/public-meritage-field-coverage.md": {
@@ -128,8 +128,8 @@
    "title": "Meritage Homes: Field coverage and seller incentives",
    "transfer": {
     "adapt": "Compare two similar regions at a smaller company with referral partners, one with the change and one without, on partner meetings and qualified conversions, and check each partner commission against the approved rate.",
-    "carries": "The company combined account mapping, workflow-based coaching and property-level visibility into commission amounts.[public-record: vendor] The check is to measure coverage changes in matched geographies, and audit commission eligibility and rate changes separately from territory results.",
-    "specific": "This was a homebuilder whose sellers worked with local realtors, and the vendor-authored account bundles several changes (mapping, coaching and commission visibility) and reports results only qualitatively.[public-record: vendor]"
+    "carries": "The company combined account mapping, workflow-based coaching and property-level visibility into commission amounts.[vendor] The check is to measure coverage changes in matched geographies, and audit commission eligibility and rate changes separately from territory results.",
+    "specific": "This was a homebuilder whose sellers worked with local realtors, and the vendor-authored account bundles several changes (mapping, coaching and commission visibility) and reports results only qualitatively.[vendor]"
    }
   },
   "cases/public-wells-fargo-unattainable-sales-goals.md": {
@@ -141,8 +141,8 @@
    "title": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)",
    "transfer": {
     "adapt": "Run the same check at a smaller B2B company on two plan years: list every mid-year quota reduction and the share of reps who still missed the reduced number, and compare total quota with reps times ramped productivity from past attainment.",
-    "carries": "Repeated mid-year quota cuts, and sellers still missing the lowered number, show that a plan was not built from capacity and market opportunity.[wfsof: standard]",
-    "specific": "This was a large bank's retail branch network with product-count goals and incentive pay for products sold, where unattainable goals led thousands of employees to open unauthorized accounts and ended in a $3 billion criminal and civil resolution.[wfsof: standard][wfdoj: standard]"
+    "carries": "Repeated mid-year quota cuts, and sellers still missing the lowered number, show that a plan was not built from capacity and market opportunity.[standard]",
+    "specific": "This was a large bank's retail branch network with product-count goals and incentive pay for products sold, where unattainable goals led thousands of employees to open unauthorized accounts and ended in a $3 billion criminal and civil resolution.[standard][standard]"
    }
   }
  },
@@ -155,39 +155,39 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator: operator]; Territory model: round robin[operator: operator]; founder-led selling for 44% under $1M ARR[gu: survey]; Staffing: generalists first[zoltners: research]"
+       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator]; Territory model: round robin[operator]; founder-led selling for 44% under $1M ARR[survey]; Staffing: generalists first[research]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[bvp: practitioner]; Territory model: capped pool or round robin[operator: operator][sharecrm: vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[gainsight: vendor][bridgeae: survey]"
+       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[practitioner]; Territory model: capped pool or round robin[operator][vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[vendor][survey]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[servicenow: filing]; Territory model: named accounts, planned one by one[cichelli: practitioner]; Staffing: high-touch CSMs, about 22 accounts each[gainsight: vendor]"
+       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[filing]; Territory model: named accounts, planned one by one[practitioner]; Staffing: high-touch CSMs, about 22 accounts each[vendor]"
       },
       {
        "segments": [
         "plg",
         "usage-based"
        ],
-       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[poyar: vendor]; spend cohorts[datadog25: filing][snowflake26: filing]; Territory model: self-serve, inside and enterprise tiers[datadog: filing]; a PQA score threshold sends an account to sales[verna: practitioner]; Staffing: pay weighted to the stages sales influences[a16z: practitioner]"
+       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[vendor]; spend cohorts[filing][filing]; Territory model: self-serve, inside and enterprise tiers[filing]; a PQA score threshold sends an account to sales[practitioner]; Staffing: pay weighted to the stages sales influences[practitioner]"
       },
       {
        "segments": [
         "physical-product"
        ],
-       "text": "Physical product: ICP and segmentation: customer size, type and geography[toast: filing]; Territory model: geography, in-market teams[toast: filing]; Staffing: no source"
+       "text": "Physical product: ICP and segmentation: customer size, type and geography[filing]; Territory model: geography, in-market teams[filing]; Staffing: no source"
       },
       {
        "segments": [
         "complex-deal",
         "sensitive-data"
        ],
-       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator: operator]; Territory model: an industry territory[operator: operator]; Staffing: pods of BDR, AE, SE and CSM[operator: operator]"
+       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator]; Territory model: an industry territory[operator]; Staffing: pods of BDR, AE, SE and CSM[operator]"
       }
      ],
      "page": "connective/icp-segmentation-territories.md",
@@ -214,141 +214,20 @@
    "title": "Unbalanced territories"
   },
   {
-   "areas": [
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: What changes: Founders sell before product-market fit.[koomen: practitioner]; What good looks like: The founder runs sales as experiments, prices from the cost of the problem, and owns implementation until the customer gets value.[koomen: practitioner]; Warning sign: Six-figure deals that nobody uses by renewal, as at Optimizely.[koomen: practitioner]"
-      },
-      {
-       "segments": [
-        "smb"
-       ],
-       "text": "SMB: What changes: High volume, short cycles; AE and CS roles merge.[bridgeae: survey]; What good looks like: Below about $25,000 average deal size, AEs own renewal and expansion as well.[bridgeae: survey]; Warning sign: Hiring sellers without data on which demand is simple and which is complex, as Vanta's CRO describes.[vanta: practitioner]"
-      },
-      {
-       "segments": [
-        "mid-market"
-       ],
-       "text": "Mid-market: What changes: Inside AEs with pooled or ratio-based SEs.[consensus: vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[consensus: vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[consensus: vendor]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: What changes: Larger buying groups, longer cycles, technical and security reviews.[ebsta25: vendor][abel: practitioner]; What good looks like: Decision-makers engaged in the first two stages;[ebsta25: vendor] a technical win before the commercial offer.[gitwin: company]; Warning sign: Single-threaded late-stage deals; close dates moved more than three times.[ebsta24: vendor]"
-      },
-      {
-       "segments": [
-        "plg"
-       ],
-       "text": "PLG: What changes: Sales enters from product and billing thresholds.[posthog: company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[posthog: company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]"
-      },
-      {
-       "segments": [
-        "hybrid-motion"
-       ],
-       "text": "Hybrid motion: What changes: Self-serve and demo-led entry for the same product.[ramp26: company][figma: filing]; What good looks like: Clear rules for when a self-serve account gets a seller, as Figma and Ramp run both paths.[figma: filing][ramp26: company]; Warning sign: Sales and self-serve competing for the same account; see Self-serve and sales split.[unsourced]"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: What changes: Commitments, consumption and expansion matter more than the first deal.[snowflake: filing][cflt: filing]; What good looks like: Comp rewards new workloads and committed capacity, not only upfront size;[mdbcall: filing][snowflake: filing] no commit required before first use.[gabrisko: practitioner]; Warning sign: Commitments sized far above use, or reps drifting to the install base.[gill: practitioner][degnan: practitioner]"
-      },
-      {
-       "segments": [
-        "field-sales"
-       ],
-       "text": "Field sales: What changes: Long cycles, many stakeholders, account teams.[gitent: company]; What good looks like: The full account team consults on chosen deals each month, as at GitLab.[gitent: company]; Warning sign: Enterprise ramp of 6–12 months left out of the plan.[vanta: practitioner]"
-      },
-      {
-       "segments": [
-        "vertical-saas"
-       ],
-       "text": "Vertical SaaS: What changes: Local, consultative selling to one industry.[toast: filing]; What good looks like: Teams organised by customer size, type and geography, as at Toast;[toast: filing] demos built on industry-like data.[gabrisko: practitioner]; Warning sign: A slide deck where buyers expect a working build.[gabrisko: practitioner]"
-      },
-      {
-       "segments": [
-        "horizontal-saas"
-       ],
-       "text": "Horizontal SaaS: What changes: Self-serve land, sales-led enterprise expansion.[atlassian: filing]; What good looks like: Sales expands large existing customers and does little prospecting, as at Atlassian.[atlassian: filing][dietrich: practitioner]; Warning sign: Field sellers chasing small new logos the self-serve flywheel would win.[unsourced]"
-      },
-      {
-       "segments": [
-        "complex-deal"
-       ],
-       "text": "Complex deal: What changes: Many products, approvers and technical risk.[rippling: practitioner]; What good looks like: Product specialists join only where buyer, economics and purchase timing differ, as at Rippling.[rippling: practitioner]; Warning sign: Generalist reps pitching dozens of products badly.[rippling: practitioner]"
-      },
-      {
-       "segments": [
-        "services-heavy"
-       ],
-       "text": "Services-heavy: What changes: Deployment work is part of winning.[a16zfde: practitioner]; What good looks like: Deployment staff measured on reaching production and a business metric, as at OpenAI.[tnw: practitioner]; Warning sign: Services given free with no gross-margin tracking.[a16zfde: practitioner]"
-      },
-      {
-       "segments": [
-        "partner-channel"
-       ],
-       "text": "Partner channel: What changes: Partners source and co-sell.[ebstagtm: vendor]; What good looks like: Partner-referred deals tracked as their own source; they scored best on one vendor's efficiency index.[ebstagtm: vendor]; Warning sign: Partner deals invisible in the CRM.[unsourced]"
-      }
-     ],
-     "page": "areas/sales.md",
-     "title": "Sales"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: Capacity: founders sell first[koomen: practitioner]; Quotas: objectives, logo counts, six-month quotas[tun6: practitioner]; Pay and credit: 50/50, first-year value[lemkin: practitioner]"
-      },
-      {
-       "segments": [
-        "smb"
-       ],
-       "text": "SMB: Capacity: AE and CSM roles merge[bridgeae: survey]; Quotas: about 3x OTE[lemkin: practitioner]; Pay and credit: pay on cash for monthly billing[lemkin: practitioner]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: Capacity: fewer AEs per SE; pods[naase: survey][operator: operator]; Quotas: annual, account plans; 4–5x OTE[cichelli: practitioner][lemkin: practitioner]; Pay and credit: flat accelerators[larkin: research]"
-      },
-      {
-       "segments": [
-        "plg"
-       ],
-       "text": "Product-led: Capacity: few or no sellers[gamma: practitioner]; Quotas: self-serve in assigned accounts[echai: practitioner]; Pay and credit: pay on expansion[verna: practitioner]"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: Capacity: headcount growth rate[mdbcall: filing]; Quotas: commitments, net ARR or consumption; not compared[degnan: practitioner][gill: practitioner][cflt: filing]; Pay and credit: renewals on the increase only[operator: operator]"
-      }
-     ],
-     "page": "connective/gtm-planning-quotas.md",
-     "title": "Go-to-market planning, quotas and compensation"
-    }
-   ],
+   "areas": [],
    "by_segment": [
     {
      "segments": [
       "early-stage"
      ],
-     "text": "Early-stage: little history; one investor suggests objectives, then logo counts, then six-month adjustable quotas before annual ones.[tun6: practitioner]"
+     "text": "Early-stage: little history; one investor suggests objectives, then logo counts, then six-month adjustable quotas before annual ones.[practitioner]"
     },
     {
      "segments": [
       "plg",
       "usage-based"
      ],
-     "text": "Product-led and usage-based: revenue sellers don't drive shouldn't sit in quota; credit self-serve only with seller involvement.[echai: practitioner]"
+     "text": "Product-led and usage-based: revenue sellers don't drive shouldn't sit in quota; credit self-serve only with seller involvement.[practitioner]"
     }
    ],
    "cases": [
@@ -374,39 +253,39 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator: operator]; Territory model: round robin[operator: operator]; founder-led selling for 44% under $1M ARR[gu: survey]; Staffing: generalists first[zoltners: research]"
+       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator]; Territory model: round robin[operator]; founder-led selling for 44% under $1M ARR[survey]; Staffing: generalists first[research]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[bvp: practitioner]; Territory model: capped pool or round robin[operator: operator][sharecrm: vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[gainsight: vendor][bridgeae: survey]"
+       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[practitioner]; Territory model: capped pool or round robin[operator][vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[vendor][survey]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[servicenow: filing]; Territory model: named accounts, planned one by one[cichelli: practitioner]; Staffing: high-touch CSMs, about 22 accounts each[gainsight: vendor]"
+       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[filing]; Territory model: named accounts, planned one by one[practitioner]; Staffing: high-touch CSMs, about 22 accounts each[vendor]"
       },
       {
        "segments": [
         "plg",
         "usage-based"
        ],
-       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[poyar: vendor]; spend cohorts[datadog25: filing][snowflake26: filing]; Territory model: self-serve, inside and enterprise tiers[datadog: filing]; a PQA score threshold sends an account to sales[verna: practitioner]; Staffing: pay weighted to the stages sales influences[a16z: practitioner]"
+       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[vendor]; spend cohorts[filing][filing]; Territory model: self-serve, inside and enterprise tiers[filing]; a PQA score threshold sends an account to sales[practitioner]; Staffing: pay weighted to the stages sales influences[practitioner]"
       },
       {
        "segments": [
         "physical-product"
        ],
-       "text": "Physical product: ICP and segmentation: customer size, type and geography[toast: filing]; Territory model: geography, in-market teams[toast: filing]; Staffing: no source"
+       "text": "Physical product: ICP and segmentation: customer size, type and geography[filing]; Territory model: geography, in-market teams[filing]; Staffing: no source"
       },
       {
        "segments": [
         "complex-deal",
         "sensitive-data"
        ],
-       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator: operator]; Territory model: an industry territory[operator: operator]; Staffing: pods of BDR, AE, SE and CSM[operator: operator]"
+       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator]; Territory model: an industry territory[operator]; Staffing: pods of BDR, AE, SE and CSM[operator]"
       }
      ],
      "page": "connective/icp-segmentation-territories.md",
@@ -436,100 +315,39 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: few objects and fields; What good looks like: in our reasoning, a short list of key fields[unsourced]; Warning sign: dozens of unused custom fields"
-      },
-      {
-       "segments": [
-        "enterprise",
-        "mid-market"
-       ],
-       "text": "Mid-market, Enterprise: What changes: several buying units per group[operator: operator]; What good looks like: grandparent, parent, child; spend bands at parent level[operator: operator][snowflake: filing]; Warning sign: a catch-all account over 10,000 children[ldv: standard]"
-      },
-      {
-       "segments": [
-        "plg"
-       ],
-       "text": "Product-led: What changes: users and workspaces, not form leads; What good looks like: sign-ups create contacts and match to accounts automatically[posthog: company]; Warning sign: users never grouped under companies"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: What changes: top-ups, commits and on-demand use[posthog: company][snowflake: filing]; What good looks like: own types for top-ups; committed vs expected fields; a written annualising window[posthog: company][revengine: practitioner][mongodb: filing]; Warning sign: a spike month annualised as ARR[mongodb: filing]"
-      },
-      {
-       "segments": [
-        "hybrid-pricing"
-       ],
-       "text": "Hybrid pricing: What changes: fixed and usage charges on one deal[glean: practitioner]; What good looks like: run-rate labelled as run-rate[glean: practitioner]; Warning sign: one amount field for both"
-      },
-      {
-       "segments": [
-        "services-heavy"
-       ],
-       "text": "Services-heavy: What changes: delivery projects after the deal; What good looks like: a custom delivery object linked to the deal[operator: operator]; services out of ARR[a16zmore: practitioner]; Warning sign: services fees in ARR[a16zmore: practitioner]"
-      },
-      {
-       "segments": [
-        "partner-channel"
-       ],
-       "text": "Partner and channel: What changes: partner accounts and registered deals; What good looks like: a partner account type; partner on the opportunity[operator: operator]; Warning sign: partners counted as customers"
-      },
-      {
-       "segments": [
-        "api-product"
-       ],
-       "text": "API product: What changes: developers sign up; usage by key; What good looks like: an active-customer rule written down[twilio: filing]; Warning sign: no usage on the account"
-      },
-      {
-       "segments": [
-        "software-platform"
-       ],
-       "text": "Software platform: What changes: modules and add-ons; What good looks like: product-level line items[revrenew: practitioner]; Warning sign: add-ons with no product detail"
-      }
-     ],
-     "page": "connective/data-model.md",
-     "title": "Data model"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator: operator]; Territory model: round robin[operator: operator]; founder-led selling for 44% under $1M ARR[gu: survey]; Staffing: generalists first[zoltners: research]"
+       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator]; Territory model: round robin[operator]; founder-led selling for 44% under $1M ARR[survey]; Staffing: generalists first[research]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[bvp: practitioner]; Territory model: capped pool or round robin[operator: operator][sharecrm: vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[gainsight: vendor][bridgeae: survey]"
+       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[practitioner]; Territory model: capped pool or round robin[operator][vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[vendor][survey]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[servicenow: filing]; Territory model: named accounts, planned one by one[cichelli: practitioner]; Staffing: high-touch CSMs, about 22 accounts each[gainsight: vendor]"
+       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[filing]; Territory model: named accounts, planned one by one[practitioner]; Staffing: high-touch CSMs, about 22 accounts each[vendor]"
       },
       {
        "segments": [
         "plg",
         "usage-based"
        ],
-       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[poyar: vendor]; spend cohorts[datadog25: filing][snowflake26: filing]; Territory model: self-serve, inside and enterprise tiers[datadog: filing]; a PQA score threshold sends an account to sales[verna: practitioner]; Staffing: pay weighted to the stages sales influences[a16z: practitioner]"
+       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[vendor]; spend cohorts[filing][filing]; Territory model: self-serve, inside and enterprise tiers[filing]; a PQA score threshold sends an account to sales[practitioner]; Staffing: pay weighted to the stages sales influences[practitioner]"
       },
       {
        "segments": [
         "physical-product"
        ],
-       "text": "Physical product: ICP and segmentation: customer size, type and geography[toast: filing]; Territory model: geography, in-market teams[toast: filing]; Staffing: no source"
+       "text": "Physical product: ICP and segmentation: customer size, type and geography[filing]; Territory model: geography, in-market teams[filing]; Staffing: no source"
       },
       {
        "segments": [
         "complex-deal",
         "sensitive-data"
        ],
-       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator: operator]; Territory model: an industry territory[operator: operator]; Staffing: pods of BDR, AE, SE and CSM[operator: operator]"
+       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator]; Territory model: an industry territory[operator]; Staffing: pods of BDR, AE, SE and CSM[operator]"
       }
      ],
      "page": "connective/icp-segmentation-territories.md",
@@ -579,39 +397,39 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator: operator]; Territory model: round robin[operator: operator]; founder-led selling for 44% under $1M ARR[gu: survey]; Staffing: generalists first[zoltners: research]"
+       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator]; Territory model: round robin[operator]; founder-led selling for 44% under $1M ARR[survey]; Staffing: generalists first[research]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[bvp: practitioner]; Territory model: capped pool or round robin[operator: operator][sharecrm: vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[gainsight: vendor][bridgeae: survey]"
+       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[practitioner]; Territory model: capped pool or round robin[operator][vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[vendor][survey]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[servicenow: filing]; Territory model: named accounts, planned one by one[cichelli: practitioner]; Staffing: high-touch CSMs, about 22 accounts each[gainsight: vendor]"
+       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[filing]; Territory model: named accounts, planned one by one[practitioner]; Staffing: high-touch CSMs, about 22 accounts each[vendor]"
       },
       {
        "segments": [
         "plg",
         "usage-based"
        ],
-       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[poyar: vendor]; spend cohorts[datadog25: filing][snowflake26: filing]; Territory model: self-serve, inside and enterprise tiers[datadog: filing]; a PQA score threshold sends an account to sales[verna: practitioner]; Staffing: pay weighted to the stages sales influences[a16z: practitioner]"
+       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[vendor]; spend cohorts[filing][filing]; Territory model: self-serve, inside and enterprise tiers[filing]; a PQA score threshold sends an account to sales[practitioner]; Staffing: pay weighted to the stages sales influences[practitioner]"
       },
       {
        "segments": [
         "physical-product"
        ],
-       "text": "Physical product: ICP and segmentation: customer size, type and geography[toast: filing]; Territory model: geography, in-market teams[toast: filing]; Staffing: no source"
+       "text": "Physical product: ICP and segmentation: customer size, type and geography[filing]; Territory model: geography, in-market teams[filing]; Staffing: no source"
       },
       {
        "segments": [
         "complex-deal",
         "sensitive-data"
        ],
-       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator: operator]; Territory model: an industry territory[operator: operator]; Staffing: pods of BDR, AE, SE and CSM[operator: operator]"
+       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator]; Territory model: an industry territory[operator]; Staffing: pods of BDR, AE, SE and CSM[operator]"
       }
      ],
      "page": "connective/icp-segmentation-territories.md",
@@ -656,39 +474,39 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator: operator]; Territory model: round robin[operator: operator]; founder-led selling for 44% under $1M ARR[gu: survey]; Staffing: generalists first[zoltners: research]"
+       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator]; Territory model: round robin[operator]; founder-led selling for 44% under $1M ARR[survey]; Staffing: generalists first[research]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[bvp: practitioner]; Territory model: capped pool or round robin[operator: operator][sharecrm: vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[gainsight: vendor][bridgeae: survey]"
+       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[practitioner]; Territory model: capped pool or round robin[operator][vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[vendor][survey]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[servicenow: filing]; Territory model: named accounts, planned one by one[cichelli: practitioner]; Staffing: high-touch CSMs, about 22 accounts each[gainsight: vendor]"
+       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[filing]; Territory model: named accounts, planned one by one[practitioner]; Staffing: high-touch CSMs, about 22 accounts each[vendor]"
       },
       {
        "segments": [
         "plg",
         "usage-based"
        ],
-       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[poyar: vendor]; spend cohorts[datadog25: filing][snowflake26: filing]; Territory model: self-serve, inside and enterprise tiers[datadog: filing]; a PQA score threshold sends an account to sales[verna: practitioner]; Staffing: pay weighted to the stages sales influences[a16z: practitioner]"
+       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[vendor]; spend cohorts[filing][filing]; Territory model: self-serve, inside and enterprise tiers[filing]; a PQA score threshold sends an account to sales[practitioner]; Staffing: pay weighted to the stages sales influences[practitioner]"
       },
       {
        "segments": [
         "physical-product"
        ],
-       "text": "Physical product: ICP and segmentation: customer size, type and geography[toast: filing]; Territory model: geography, in-market teams[toast: filing]; Staffing: no source"
+       "text": "Physical product: ICP and segmentation: customer size, type and geography[filing]; Territory model: geography, in-market teams[filing]; Staffing: no source"
       },
       {
        "segments": [
         "complex-deal",
         "sensitive-data"
        ],
-       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator: operator]; Territory model: an industry territory[operator: operator]; Staffing: pods of BDR, AE, SE and CSM[operator: operator]"
+       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator]; Territory model: an industry territory[operator]; Staffing: pods of BDR, AE, SE and CSM[operator]"
       }
      ],
      "page": "connective/icp-segmentation-territories.md",
@@ -726,5 +544,8 @@
   }
  ],
  "guidance_version": 1,
+ "home_areas": [
+  "connective/icp-segmentation-territories.md"
+ ],
  "skill": "revops-territories"
 }

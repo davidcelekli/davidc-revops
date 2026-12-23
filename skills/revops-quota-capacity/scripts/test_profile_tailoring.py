@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""--profile: the same run under two company profiles leads with different wiki guidance, and a bad profile stops
+"""--profile: the same run's output under two company profiles leads with different wiki guidance, and a bad profile stops
 the run before anything is written. Without --profile the report is unchanged (the sample and example tests)."""
 import json
 import os
@@ -25,26 +25,39 @@ SMALL = {"company": "Small product-led company", "segments": {"size": "smb", "mo
          "pricing_model": "usage-based", "deal_complexity": "simple-deal", "offering": "api-product"}}
 # what a report's reader can't act on: flags, skill names, file paths
 LEAK = re.compile(r"(?<![\w-])--[a-z][a-z-]+|\brevops-[a-z-]+|\b[\w-]+/[\w./-]+\.(?:md|json|csv|py)\b|SKILL\.md")
+sys.path.insert(0, HERE)
+import revops_profile  # noqa: E402
+try:   # the skill's own check of what a report's reader sees, when it has one
+    from test_reader_words import leaks as own_leaks  # noqa: E402
+except ImportError:
+    try:
+        from test_reader_text import reader_leaks as own_leaks  # noqa: E402
+    except ImportError:
+        own_leaks = None
 
 
 @unittest.skipUnless(all(os.path.exists(a) for a in INPUTS if os.sep in a), "sample data not alongside")
 class ProfileTailoring(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        """One run under the large company's profile; the small company's tailoring of the same run's output is
+        worked out in process (the section is added after the run, so the skill's own work is the same)."""
         cls.tmp = tempfile.mkdtemp()
-        cls.runs = {}
-        for name, prof in (("big", BIG), ("small", SMALL)):
-            path = os.path.join(cls.tmp, name + ".json")
-            with open(path, "w", encoding="utf-8") as fh:
-                json.dump(prof, fh)
-            out = os.path.join(cls.tmp, name)
-            p = subprocess.run([sys.executable, SCRIPT, *INPUTS, "--profile", path, "--out", out],
-                               capture_output=True, text=True)
-            assert p.returncode == 0, p.stdout + p.stderr
-            with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
-                report = fh.read()
-            with open(os.path.join(out, "profile_tailoring.json"), encoding="utf-8") as fh:
-                cls.runs[name] = (report, json.load(fh))
+        path = os.path.join(cls.tmp, "big.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(BIG, fh)
+        out = os.path.join(cls.tmp, "big")
+        p = subprocess.run([sys.executable, SCRIPT, *INPUTS, "--profile", path, "--out", out],
+                           capture_output=True, text=True)
+        assert p.returncode == 0, p.stdout + p.stderr
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            report = fh.read()
+        with open(os.path.join(out, "profile_tailoring.json"), encoding="utf-8") as fh:
+            cls.runs = {"big": (report, json.load(fh))}
+        with open(revops_profile.guidance_path(SCRIPT), encoding="utf-8") as fh:
+            cls.guidance = json.load(fh)
+        small = revops_profile.tailor(revops_profile.read(SMALL), cls.guidance, out)
+        cls.runs["small"] = ("# Report\n\n" + revops_profile.render(small), json.loads(json.dumps(small)))
 
     @classmethod
     def tearDownClass(cls):
@@ -76,6 +89,24 @@ class ProfileTailoring(unittest.TestCase):
                                                    "sensitive-data"})
         for x in small["lines"]:
             self.assertTrue(set(x["segments"]) & {"smb", "plg", "usage-based", "simple-deal", "api-product"})
+
+    def test_lines_come_from_this_skill_s_own_pages(self):
+        home = set(self.guidance["home_areas"])
+        for name in ("big", "small"):
+            for x in self.runs[name][1]["lines"]:
+                self.assertTrue(x["page"].startswith("failure-modes/") or x["page"] in home, x["page"])
+
+    def test_the_reader_sees_no_skill_words_even_when_nothing_was_found(self):
+        guidance = self.guidance
+        empty = os.path.join(self.tmp, "empty")
+        os.makedirs(empty, exist_ok=True)
+        texts = [self.section("big")[1], self.section("small")[1],
+                 revops_profile.render(revops_profile.tailor(revops_profile.read(BIG), guidance, empty))]
+        self.assertNotIn("found in this run", texts[2])
+        for text in texts:
+            self.assertEqual(LEAK.findall(text), [])
+            if own_leaks:
+                self.assertEqual(own_leaks(text), [])
 
     def test_a_bad_profile_stops_before_any_output(self):
         path = os.path.join(self.tmp, "bad.json")

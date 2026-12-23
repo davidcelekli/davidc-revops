@@ -17,8 +17,8 @@
    "title": "Public case: Computer Associates charged over software contracts signed after quarter end (1998–2000, charged 2004)",
    "transfer": {
     "adapt": "Run the check on every deal closed in the last five working days of each month or quarter, comparing the CRM close date with the e-signature completion time. A subscription or usage-priced company should also check that no contract start date or first invoice comes before the signature.",
-    "carries": "A booking must rest on a contract both parties signed within the period, shown by when the signed copy arrived rather than the date typed on it; the SEC alleged at least 363 contracts were booked before they were executed.[litrel: standard]",
-    "specific": "A listed software company selling licence contracts under pressure to meet Wall Street's quarterly estimates; the SEC alleged its head of sales took part and that Finance and Sales Accounting were not told about the backdated signatures.[litrel: standard]"
+    "carries": "A booking must rest on a contract both parties signed within the period, shown by when the signed copy arrived rather than the date typed on it; the SEC alleged at least 363 contracts were booked before they were executed.[standard]",
+    "specific": "A listed software company selling licence contracts under pressure to meet Wall Street's quarterly estimates; the SEC alleged its head of sales took part and that Finance and Sales Accounting were not told about the backdated signatures.[standard]"
    }
   },
   "cases/public-gitlab-deal-desk.md": {
@@ -32,8 +32,8 @@
    "title": "Public case: GitLab's published deal desk process and its service levels",
    "transfer": {
     "adapt": "Keep, for a company with a few hundred deals a quarter, the case-on-the-opportunity rule and one response target, set the legal-review floor near its own median deal size, and count finance rejections as well as turnaround.",
-    "carries": "Every deal-desk request goes through a case on the opportunity, with written response and resolution targets, and results against those targets are published each quarter, including misses.[gitdd: company][gitkpi: company]",
-    "specific": "GitLab is a large, sales-led company selling to enterprises, handling over 12,000 deal-desk cases in a quarter, with legal thresholds of $25,000 and $100,000 set for its own deal sizes.[gitdd: company][gitkpi: company][gitstages: company]"
+    "carries": "Every deal-desk request goes through a case on the opportunity, with written response and resolution targets, and results against those targets are published each quarter, including misses.[company][company]",
+    "specific": "GitLab is a large, sales-led company selling to enterprises, handling over 12,000 deal-desk cases in a quarter, with legal thresholds of $25,000 and $100,000 set for its own deal sizes.[company][company][company]"
    }
   },
   "cases/public-honeycomb-partner-registration.md": {
@@ -44,8 +44,8 @@
    "title": "Honeycomb: Co-sell registration and partner credit",
    "transfer": {
     "adapt": "Do the same check in a spreadsheet at a smaller company with one reseller or referral partner: give each partner deal one ID in the CRM, and each quarter split bookings into partner sourced, partner influenced and partner transacted.",
-    "carries": "Integrating the CRM with the partner portal let co-sell submissions and updates move between them without copying.[public-record: vendor] The check is to follow each partner opportunity ID from submission to acceptance, progression and a booked outcome.",
-    "specific": "This was an observability vendor co-selling through a cloud marketplace, and the reported gain (submissions doubled in 11 days) concerns registration, not incremental wins; the write-up is AWS's account.[public-record: vendor]"
+    "carries": "Integrating the CRM with the partner portal let co-sell submissions and updates move between them without copying.[vendor] The check is to follow each partner opportunity ID from submission to acceptance, progression and a booked outcome.",
+    "specific": "This was an observability vendor co-selling through a cloud marketplace, and the reported gain (submissions doubled in 11 days) concerns registration, not incremental wins; the write-up is AWS's account.[vendor]"
    }
   },
   "cases/public-intercom-support-pilot.md": {
@@ -53,8 +53,8 @@
    "title": "Intercom: Narrow AI support pilot and escalation",
    "transfer": {
     "adapt": "For a small support team, limit the pilot to one request type and one customer tier, and compare repeat contacts and escalations each week with the month before; keep the scope fixed until there are enough tickets in the pilot to see a change.",
-    "carries": "Start automated support on a subset of customers and on high-volume informational requests, then widen the knowledge and human routing step by step.[public-record: company]",
-    "specific": "Intercom reported the results of its own rollout, including a share of volume resolved and an estimated staffing counterfactual that is not independently verified.[public-record: company]"
+    "carries": "Start automated support on a subset of customers and on high-volume informational requests, then widen the knowledge and human routing step by step.[company]",
+    "specific": "Intercom reported the results of its own rollout, including a share of volume resolved and an estimated staffing counterfactual that is not independently verified.[company]"
    }
   },
   "cases/public-synchronoss-side-letters.md": {
@@ -67,8 +67,8 @@
    "title": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)",
    "transfer": {
     "adapt": "Collect, for each large deal booked in the last two weeks of a quarter, every agreement and side email with that customer within 90 days and confirm finance saw them; a subscription company that recognises revenue over the term should still look for side promises on payment, refunds or free periods.",
-    "carries": "Every document negotiated with a deal counts toward its terms, so finance needs the side letters, separately dated agreements and emails, not only the first contract signed.[order: standard]",
-    "specific": "Synchronoss turned existing SaaS arrangements into perpetual licences to recognise revenue upfront, while side letters changed payment and contingency; it later restated about $190 million of revenue and paid a $12.5 million SEC penalty.[order: standard][secpr: standard]"
+    "carries": "Every document negotiated with a deal counts toward its terms, so finance needs the side letters, separately dated agreements and emails, not only the first contract signed.[standard]",
+    "specific": "Synchronoss turned existing SaaS arrangements into perpetual licences to recognise revenue upfront, while side letters changed payment and contingency; it later restated about $190 million of revenue and paid a $12.5 million SEC penalty.[standard][standard]"
    }
   },
   "cases/public-veritas-manual-order-entry.md": {
@@ -81,8 +81,8 @@
    "title": "Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005)",
    "transfer": {
     "adapt": "Trace ten won deals from the signed document to the order and the invoice and count the fields typed by hand and the ones that differ; a smaller company without a separate order system compares the CRM deal with the invoice instead.",
-    "carries": "Each time a person retypes an order from the customer's document into a system, the deal can change on the way; the planned fix was validation of manual orders, automated controls in the order system and standard terms.[veritas: filing]",
-    "specific": "VERITAS reported a material weakness in its 10-K for 2004, with an auditor attestation, from manual order entry combined with weak review of multiple-element software arrangements.[veritas: filing]"
+    "carries": "Each time a person retypes an order from the customer's document into a system, the deal can change on the way; the planned fix was validation of manual orders, automated controls in the order system and standard terms.[filing]",
+    "specific": "VERITAS reported a material weakness in its 10-K for 2004, with an auditor attestation, from manual order entry combined with weak review of multiple-element software arrangements.[filing]"
    }
   }
  },
@@ -95,99 +95,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Founder-led selling; What good looks like: Founder-led sales is the main motion for 44% of companies under $1M ARR in one 2026 survey.[gu: survey]; Warning sign: Budget set from a large-enterprise benchmark: the best-known one samples mostly $1B+ companies.[gartner: survey]"
-      },
-      {
-       "segments": [
-        "smb"
-       ],
-       "text": "SMB: What changes: Small deals, high volume; What good looks like: Product-led entry leads deals under $5K (35%);[gu: survey] payback is fastest at low contract values (11 months under $5K).[aleph: vendor]; Warning sign: Sales-touched acquisition for deals that can't pay it back.[bvp: practitioner]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Inbound and outbound both matter; What good looks like: Inbound (31%) and outbound (25%) lead the $5–50K band;[gu: survey] written MQL definitions and an SLA with sales.[pedguide: vendor]; Warning sign: MQL acceptance well under about 70%.[operator: operator]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Buying groups, long cycles; What good looks like: Outbound (31%), inbound (24%) and ABM (19%) lead deals over $50K;[gu: survey] the lifecycle tracks buying groups, not single leads.[fw2021: company]; Warning sign: Lead volume reported for accounts that buy through committees.[fw2021: company]"
-      },
-      {
-       "segments": [
-        "plg"
-       ],
-       "text": "PLG: What changes: The product is the first channel; What good looks like: Free-to-paid measured (median 8% in a 2026 survey);[f2p: practitioner] product-qualified leads passed to sales.[pql: vendor]; Warning sign: Sign-ups sent to sales without fit, value and intent tests.[pql: vendor]"
-      },
-      {
-       "segments": [
-        "hybrid-motion",
-        "usage-based"
-       ],
-       "text": "Hybrid motion, Usage-based: What changes: Self-serve and sales on one base; What good looks like: Low-touch trial and adoption, sales on expansion (Atlassian);[atlassian: filing] sign-ups and marketplace listings nurtured low-touch (Elastic).[elastic: filing]; Warning sign: Usage signals that never reach the account's rep.[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner channel: What changes: Partners create demand; What good looks like: Partners measured as a source: at HubSpot, partner-involved customers were about 25% of customers and 49% of revenue.[hubspot: filing]; Warning sign: Partner-sourced and partner-influenced deals in one field (inference).[unsourced]"
-      },
-      {
-       "segments": [
-        "software-platform"
-       ],
-       "text": "Software platform: What changes: Large installed base; What good looks like: Over 90% of Atlassian's FY2026 revenue came from accounts that existed a year earlier.[atlassian: filing]; Warning sign: A demand plan that covers new logos only.[fw2021: company]"
-      },
-      {
-       "segments": [
-        "api-product",
-        "data-product"
-       ],
-       "text": "API product, Data product: What changes: Developers sign up first; What good looks like: Developer sign-ups treated as product signals; developer products convert free-to-paid at about half the rate of others.[lenny: survey]; Warning sign: A developer tool judged against a general SaaS conversion benchmark.[lenny: survey]"
-      }
-     ],
-     "page": "areas/marketing.md",
-     "title": "Marketing"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
-      },
-      {
-       "segments": [
-        "mid-market"
-       ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
-      },
-      {
-       "segments": [
-        "partner-channel"
-       ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -260,56 +198,56 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: prices still being found[koomen: practitioner]; What good looks like: price from what the problem costs the buyer; don't quote heavy-implementation deals until the need is understood[koomen: practitioner]; Warning sign: —"
+       "text": "Early-stage: What changes: prices still being found[practitioner]; What good looks like: price from what the problem costs the buyer; don't quote heavy-implementation deals until the need is understood[practitioner]; Warning sign: —"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: more products, discounts and payment options[operator: operator]; What good looks like: CPQ tied to the CRM; standard order form; approvals only on exceptions[operator: operator]; Warning sign: quotes in spreadsheets; amount typed by hand[operator: operator]"
+       "text": "Mid-market: What changes: more products, discounts and payment options[operator]; What good looks like: CPQ tied to the CRM; standard order form; approvals only on exceptions[operator]; Warning sign: quotes in spreadsheets; amount typed by hand[operator]"
       },
       {
        "segments": [
         "complex-deal",
         "enterprise"
        ],
-       "text": "Enterprise, Complex deals: What changes: multi-year, ramps (prices that step up each year), redlines, several approvers[operator: operator]; What good looks like: versions locked after approval; terms changed only above a deal-size floor; deal moves only when every desk approves[gitorder: company][gitlab: company][operator: operator]; Warning sign: approved quote edited before sending[gitorder: company]"
+       "text": "Enterprise, Complex deals: What changes: multi-year, ramps (prices that step up each year), redlines, several approvers[operator]; What good looks like: versions locked after approval; terms changed only above a deal-size floor; deal moves only when every desk approves[company][company][operator]; Warning sign: approved quote edited before sending[company]"
       },
       {
        "segments": [
         "plg"
        ],
-       "text": "Product-led: What changes: self-serve plans plus sales contracts above a spend threshold[posthog: company]; What good looks like: checkout is the quote below it; sales quotes follow published discount levels[phrules: company]; Warning sign: —"
+       "text": "Product-led: What changes: self-serve plans plus sales contracts above a spend threshold[company]; What good looks like: checkout is the quote below it; sales quotes follow published discount levels[company]; Warning sign: —"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: commitments, credits, on-demand use billed in arrears[snowflake: filing]; What good looks like: commitment, rate and overage rate on the quote; calculators set list price[operator: operator]; Warning sign: overage never billed[mgi: research]"
+       "text": "Usage-based: What changes: commitments, credits, on-demand use billed in arrears[filing]; What good looks like: commitment, rate and overage rate on the quote; calculators set list price[operator]; Warning sign: overage never billed[research]"
       },
       {
        "segments": [
         "data-product"
        ],
-       "text": "Data product: What changes: custom slices, field bundles, delivery frequency and method[operator: operator]; What good looks like: a calculator per product and bundle; delivery parameters on the quote[operator: operator]; Warning sign: delivery parameters typed in after closed-won[operator: operator]"
+       "text": "Data product: What changes: custom slices, field bundles, delivery frequency and method[operator]; What good looks like: a calculator per product and bundle; delivery parameters on the quote[operator]; Warning sign: delivery parameters typed in after closed-won[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: marketplace private offers act as the quote[awspo: company]; What good looks like: standard offers built from a rate card[awspo: company]; Warning sign: —"
+       "text": "Partner and channel: What changes: marketplace private offers act as the quote[company]; What good looks like: standard offers built from a rate card[company]; Warning sign: —"
       },
       {
        "segments": [
         "sensitive-data"
        ],
-       "text": "Sensitive data: What changes: data-processing terms are part of the order[gdpr: standard]; What good looks like: standard data-processing agreement linked from the order form; security documents self-served[gitnego: company][gitassure: company]; Warning sign: —"
+       "text": "Sensitive data: What changes: data-processing terms are part of the order[standard]; What good looks like: standard data-processing agreement linked from the order form; security documents self-served[company][company]; Warning sign: —"
       },
       {
        "segments": [
         "low-data-sensitivity"
        ],
-       "text": "Low data sensitivity: What changes: —; What good looks like: click-through terms on the order form[operator: operator]; Warning sign: —"
+       "text": "Low data sensitivity: What changes: —; What good looks like: click-through terms on the order form[operator]; Warning sign: —"
       }
      ],
      "page": "areas/cpq-quoting.md",
@@ -321,58 +259,58 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Before product-market fit, pricing is the founder's job.[koomen: practitioner]; What good looks like: Price from what the problem costs the buyer; treat each pricing conversation as an experiment;[koomen: practitioner] discount only for something back, such as a two-year reference.[abel: practitioner]; Warning sign: Selling a few self-serve seats at SMB prices, which anchors the later enterprise price.[abel25: practitioner]"
+       "text": "Early-stage: What changes: Before product-market fit, pricing is the founder's job.[practitioner]; What good looks like: Price from what the problem costs the buyer; treat each pricing conversation as an experiment;[practitioner] discount only for something back, such as a two-year reference.[practitioner]; Warning sign: Selling a few self-serve seats at SMB prices, which anchors the later enterprise price.[practitioner]"
       },
       {
        "segments": [
         "plg",
         "smb"
        ],
-       "text": "SMB, PLG: What changes: High volume, standard paper; sales leads come from product and billing thresholds.[phsales: company]; What good looks like: A published ladder tied to spend and upfront payment, with no approval inside it and no discount on monthly plans.[phrules: company]; Warning sign: Sales discounts below the self-serve price.[unsourced]"
+       "text": "SMB, PLG: What changes: High volume, standard paper; sales leads come from product and billing thresholds.[company]; What good looks like: A published ladder tied to spend and upfront payment, with no approval inside it and no discount on monthly plans.[company]; Warning sign: Sales discounts below the self-serve price.[unsourced]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Discounts, custom terms and term combinations, but no redlines.[operator: operator]; What good looks like: One operator's desk reviewed these the same business day.[operator: operator]; Warning sign: Special terms added to order forms without review.[unsourced]"
+       "text": "Mid-market: What changes: Discounts, custom terms and term combinations, but no redlines.[operator]; What good looks like: One operator's desk reviewed these the same business day.[operator]; Warning sign: Special terms added to order forms without review.[unsourced]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Larger discounts, redlines, longer terms.[operator: operator] Many enterprise buyers expect 10–20% off.[saastrdisc: practitioner]; What good looks like: Redlines only above a deal-size floor, at one operator's company and one product-led company;[operator: operator][phrules: company] legal in the chain, as in one vendor's training example.[sfappr: vendor]; Warning sign: Discounts deepen at quarter end.[larkinwp: research]"
+       "text": "Enterprise: What changes: Larger discounts, redlines, longer terms.[operator] Many enterprise buyers expect 10–20% off.[practitioner]; What good looks like: Redlines only above a deal-size floor, at one operator's company and one product-led company;[operator][company] legal in the chain, as in one vendor's training example.[vendor]; Warning sign: Discounts deepen at quarter end.[research]"
       },
       {
        "segments": [
         "api-product",
         "usage-based"
        ],
-       "text": "Usage-based, API product: What changes: Commitments, credits and overage instead of seats;[snowflake: filing] large users may have no commitment.[twilio: filing]; What good looks like: Commitment sized to expected use;[poyarusage: practitioner] overage priced by rule against the credit price, as at one operator's company.[operator: operator]; Warning sign: Commitments sold far above usage to hit a bookings target.[poyarusage: practitioner]"
+       "text": "Usage-based, API product: What changes: Commitments, credits and overage instead of seats;[filing] large users may have no commitment.[filing]; What good looks like: Commitment sized to expected use;[practitioner] overage priced by rule against the credit price, as at one operator's company.[operator]; Warning sign: Commitments sold far above usage to hit a bookings target.[practitioner]"
       },
       {
        "segments": [
         "data-product"
        ],
-       "text": "Data product: What changes: Custom slices, field bundles, delivery frequency and method.[operator: operator]; What good looks like: A separate custom-product desk with engineering approval before signature.[operator: operator]; Warning sign: Custom data deals signed before anyone checks delivery.[unsourced]"
+       "text": "Data product: What changes: Custom slices, field bundles, delivery frequency and method.[operator]; What good looks like: A separate custom-product desk with engineering approval before signature.[operator]; Warning sign: Custom data deals signed before anyone checks delivery.[unsourced]"
       },
       {
        "segments": [
         "software-platform"
        ],
-       "text": "Software platform: What changes: Roadmap and feature requests in negotiations.[gitdd: company]; What good looks like: Roadmap-dependent deals need executive approval before contract language.[gitdd: company]; Warning sign: Features promised in emails.[unsourced]"
+       "text": "Software platform: What changes: Roadmap and feature requests in negotiations.[company]; What good looks like: Roadmap-dependent deals need executive approval before contract language.[company]; Warning sign: Features promised in emails.[unsourced]"
       },
       {
        "segments": [
         "marketplace",
         "partner-channel"
        ],
-       "text": "Partner channel, Marketplace: What changes: Marketplace private offers can carry custom prices, instalments and renewal uplifts;[awspo: company] eligible purchases can draw down a customer's cloud commitment.[macc: company]; What good looks like: Partner, marketplace and direct discounts follow one matrix, so total margin is visible.[unsourced]; Warning sign: Private offers created outside the deal desk.[unsourced]"
+       "text": "Partner channel, Marketplace: What changes: Marketplace private offers can carry custom prices, instalments and renewal uplifts;[company] eligible purchases can draw down a customer's cloud commitment.[company]; What good looks like: Partner, marketplace and direct discounts follow one matrix, so total margin is visible.[unsourced]; Warning sign: Private offers created outside the deal desk.[unsourced]"
       },
       {
        "segments": [
         "physical-product"
        ],
-       "text": "Physical product: What changes: Sales agreements can carry extra-contractual terms.[evolv: filing]; What good looks like: All financially significant terms reach finance before signature, as one hardware company now requires.[evolv: filing]; Warning sign: Revenue recognised without considering extra-contractual terms.[evolv: filing]"
+       "text": "Physical product: What changes: Sales agreements can carry extra-contractual terms.[filing]; What good looks like: All financially significant terms reach finance before signature, as one hardware company now requires.[filing]; Warning sign: Revenue recognised without considering extra-contractual terms.[filing]"
       }
      ],
      "page": "areas/deal-desk.md",
@@ -385,20 +323,20 @@
       "smb",
       "transactional"
      ],
-     "text": "SMB and transactional: fixed ladders and few exceptions work.[posthog: company]"
+     "text": "SMB and transactional: fixed ladders and few exceptions work.[company]"
     },
     {
      "segments": [
       "complex-deal",
       "enterprise"
      ],
-     "text": "Enterprise and complex deals: more levels, larger discounts and terms as well as price, so the matrix and its record matter more.[larkinwp: research][operator: operator]"
+     "text": "Enterprise and complex deals: more levels, larger discounts and terms as well as price, so the matrix and its record matter more.[research][operator]"
     },
     {
      "segments": [
       "usage-based"
      ],
-     "text": "Usage-based: the discount on committed credits and the overage price both need rules; one operator priced overage 40–50% above the committed credit price.[operator: operator]"
+     "text": "Usage-based: the discount on committed credits and the overage price both need rules; one operator priced overage 40–50% above the committed credit price.[operator]"
     }
    ],
    "cases": [
@@ -440,110 +378,60 @@
      "by_segment": [
       {
        "segments": [
-        "smb",
-        "transactional"
-       ],
-       "text": "SMB, Transactional: What changes: Many small accounts; CS coverage pooled.[tunguz: practitioner] Klarna's AI assistant handled about two-thirds of service chats in its first month.[klarna: company]; What good looks like: Self-serve help first, with a published target per plan.[phsupport: company][operator: operator]; Warning sign: Small accounts raise most tickets and take the time enterprise accounts need.[operator: operator]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: What changes: Few accounts carry most revenue; at one public company about 590 customers were about 72% of run-rate revenue.[datadog: filing]; What good looks like: The fastest target, a named contact, open issues visible to the CSM.[phsupport: company][gltransition: company]; Warning sign: The CSM learns of an outage from the customer.[operator: operator]"
-      },
-      {
-       "segments": [
-        "hybrid-motion",
-        "plg"
-       ],
-       "text": "PLG, Hybrid motion: What changes: Self-serve handles smaller accounts and sales large deals.[tcpls: practitioner]; What good looks like: Targets rise with the paid plan; free users lean on docs and community.[phsupport: company]; Warning sign: Free users share a queue with paying enterprise customers.[phsupport: company]"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: What changes: Customers control when they consume, and usage swings.[snowflake: filing]; What good looks like: Billing and usage questions are tagged and passed to the CSM.[unsourced]; Warning sign: Bill-shock tickets handled one by one.[unsourced]"
-      },
-      {
-       "segments": [
-        "api-product"
-       ],
-       "text": "API product: What changes: Developers adopt through self-service and don't want sales calls.[twilio: filing][decibel: practitioner]; What good looks like: Docs and code samples answer most questions; technical escalations can go to sales engineers.[twilio: filing][naase: survey]; Warning sign: Integration tickets bounce between support and engineering.[unsourced]"
-      },
-      {
-       "segments": [
-        "complex-deal"
-       ],
-       "text": "Complex deal: What changes: Contracts can promise custom response times or named contacts.[gltransition: company]; What good looks like: Contracted support terms are in the handoff and on the account.[gltransition: company]; Warning sign: Support learns of a custom service level when the customer quotes it.[unsourced]"
-      },
-      {
-       "segments": [
-        "sensitive-data"
-       ],
-       "text": "Sensitive data: What changes: Support staff may see customer data, and security questions continue after the sale.[gdpr: standard][glassure: company]; What good looks like: Support works only on documented instructions; security questions go first to self-service trust material.[gdpr: standard][glassure: company]; Warning sign: Customer data pasted into tickets with no access rule.[gdpr: standard]"
-      }
-     ],
-     "page": "areas/customer-support.md",
-     "title": "Customer support"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Before product-market fit, pricing is the founder's job.[koomen: practitioner]; What good looks like: Price from what the problem costs the buyer; treat each pricing conversation as an experiment;[koomen: practitioner] discount only for something back, such as a two-year reference.[abel: practitioner]; Warning sign: Selling a few self-serve seats at SMB prices, which anchors the later enterprise price.[abel25: practitioner]"
+       "text": "Early-stage: What changes: Before product-market fit, pricing is the founder's job.[practitioner]; What good looks like: Price from what the problem costs the buyer; treat each pricing conversation as an experiment;[practitioner] discount only for something back, such as a two-year reference.[practitioner]; Warning sign: Selling a few self-serve seats at SMB prices, which anchors the later enterprise price.[practitioner]"
       },
       {
        "segments": [
         "plg",
         "smb"
        ],
-       "text": "SMB, PLG: What changes: High volume, standard paper; sales leads come from product and billing thresholds.[phsales: company]; What good looks like: A published ladder tied to spend and upfront payment, with no approval inside it and no discount on monthly plans.[phrules: company]; Warning sign: Sales discounts below the self-serve price.[unsourced]"
+       "text": "SMB, PLG: What changes: High volume, standard paper; sales leads come from product and billing thresholds.[company]; What good looks like: A published ladder tied to spend and upfront payment, with no approval inside it and no discount on monthly plans.[company]; Warning sign: Sales discounts below the self-serve price.[unsourced]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Discounts, custom terms and term combinations, but no redlines.[operator: operator]; What good looks like: One operator's desk reviewed these the same business day.[operator: operator]; Warning sign: Special terms added to order forms without review.[unsourced]"
+       "text": "Mid-market: What changes: Discounts, custom terms and term combinations, but no redlines.[operator]; What good looks like: One operator's desk reviewed these the same business day.[operator]; Warning sign: Special terms added to order forms without review.[unsourced]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Larger discounts, redlines, longer terms.[operator: operator] Many enterprise buyers expect 10–20% off.[saastrdisc: practitioner]; What good looks like: Redlines only above a deal-size floor, at one operator's company and one product-led company;[operator: operator][phrules: company] legal in the chain, as in one vendor's training example.[sfappr: vendor]; Warning sign: Discounts deepen at quarter end.[larkinwp: research]"
+       "text": "Enterprise: What changes: Larger discounts, redlines, longer terms.[operator] Many enterprise buyers expect 10–20% off.[practitioner]; What good looks like: Redlines only above a deal-size floor, at one operator's company and one product-led company;[operator][company] legal in the chain, as in one vendor's training example.[vendor]; Warning sign: Discounts deepen at quarter end.[research]"
       },
       {
        "segments": [
         "api-product",
         "usage-based"
        ],
-       "text": "Usage-based, API product: What changes: Commitments, credits and overage instead of seats;[snowflake: filing] large users may have no commitment.[twilio: filing]; What good looks like: Commitment sized to expected use;[poyarusage: practitioner] overage priced by rule against the credit price, as at one operator's company.[operator: operator]; Warning sign: Commitments sold far above usage to hit a bookings target.[poyarusage: practitioner]"
+       "text": "Usage-based, API product: What changes: Commitments, credits and overage instead of seats;[filing] large users may have no commitment.[filing]; What good looks like: Commitment sized to expected use;[practitioner] overage priced by rule against the credit price, as at one operator's company.[operator]; Warning sign: Commitments sold far above usage to hit a bookings target.[practitioner]"
       },
       {
        "segments": [
         "data-product"
        ],
-       "text": "Data product: What changes: Custom slices, field bundles, delivery frequency and method.[operator: operator]; What good looks like: A separate custom-product desk with engineering approval before signature.[operator: operator]; Warning sign: Custom data deals signed before anyone checks delivery.[unsourced]"
+       "text": "Data product: What changes: Custom slices, field bundles, delivery frequency and method.[operator]; What good looks like: A separate custom-product desk with engineering approval before signature.[operator]; Warning sign: Custom data deals signed before anyone checks delivery.[unsourced]"
       },
       {
        "segments": [
         "software-platform"
        ],
-       "text": "Software platform: What changes: Roadmap and feature requests in negotiations.[gitdd: company]; What good looks like: Roadmap-dependent deals need executive approval before contract language.[gitdd: company]; Warning sign: Features promised in emails.[unsourced]"
+       "text": "Software platform: What changes: Roadmap and feature requests in negotiations.[company]; What good looks like: Roadmap-dependent deals need executive approval before contract language.[company]; Warning sign: Features promised in emails.[unsourced]"
       },
       {
        "segments": [
         "marketplace",
         "partner-channel"
        ],
-       "text": "Partner channel, Marketplace: What changes: Marketplace private offers can carry custom prices, instalments and renewal uplifts;[awspo: company] eligible purchases can draw down a customer's cloud commitment.[macc: company]; What good looks like: Partner, marketplace and direct discounts follow one matrix, so total margin is visible.[unsourced]; Warning sign: Private offers created outside the deal desk.[unsourced]"
+       "text": "Partner channel, Marketplace: What changes: Marketplace private offers can carry custom prices, instalments and renewal uplifts;[company] eligible purchases can draw down a customer's cloud commitment.[company]; What good looks like: Partner, marketplace and direct discounts follow one matrix, so total margin is visible.[unsourced]; Warning sign: Private offers created outside the deal desk.[unsourced]"
       },
       {
        "segments": [
         "physical-product"
        ],
-       "text": "Physical product: What changes: Sales agreements can carry extra-contractual terms.[evolv: filing]; What good looks like: All financially significant terms reach finance before signature, as one hardware company now requires.[evolv: filing]; Warning sign: Revenue recognised without considering extra-contractual terms.[evolv: filing]"
+       "text": "Physical product: What changes: Sales agreements can carry extra-contractual terms.[filing]; What good looks like: All financially significant terms reach finance before signature, as one hardware company now requires.[filing]; Warning sign: Revenue recognised without considering extra-contractual terms.[filing]"
       }
      ],
      "page": "areas/deal-desk.md",
@@ -555,43 +443,43 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: a YC partner says founders should own implementation[koomen: practitioner]; What good looks like: an implementation owner named at close[koomen: practitioner]; Warning sign: customers not live at renewal[koomen: practitioner]"
+       "text": "Early-stage: What changes: a YC partner says founders should own implementation[practitioner]; What good looks like: an implementation owner named at close[practitioner]; Warning sign: customers not live at renewal[practitioner]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: What changes: AE and CS roles merge below about $25,000 deal size[bridgeae: survey]; What good looks like: agent-first support with a staffed handoff[hubq3: filing]; Warning sign: agent handoff rate pushed to zero[sfagentsup: company]"
+       "text": "SMB: What changes: AE and CS roles merge below about $25,000 deal size[survey]; What good looks like: agent-first support with a staffed handoff[filing]; Warning sign: agent handoff rate pushed to zero[company]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: separate SDR, sales and CS teams hand work to each other[operator: operator]; What good looks like: written SLAs with accept or dispute, and dashboards per team[glsdr: company][operator: operator]; Warning sign: no accept-or-dispute step[glsdr: company]"
+       "text": "Mid-market: What changes: separate SDR, sales and CS teams hand work to each other[operator]; What good looks like: written SLAs with accept or dispute, and dashboards per team[company][operator]; Warning sign: no accept-or-dispute step[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: long deals with many promises and stakeholders[gltransition: company]; What good looks like: CSM introduced before close; quarterly account-team reviews[gltransition: company][glrhythm: company]; FDEs to production at AI labs[biopenai: practitioner]; Warning sign: customer repeats goals to CS[murphy: practitioner]"
+       "text": "Enterprise: What changes: long deals with many promises and stakeholders[company]; What good looks like: CSM introduced before close; quarterly account-team reviews[company][company]; FDEs to production at AI labs[practitioner]; Warning sign: customer repeats goals to CS[practitioner]"
       },
       {
        "segments": [
         "plg"
        ],
-       "text": "Product-led: What changes: most customers never meet sales[verna: practitioner]; What good looks like: a product-qualified score hands accounts to sales; support tiered by plan[verna: practitioner][phsupport: company]; Warning sign: sales contacts self-serve users with no buyer present[verna: practitioner]"
+       "text": "Product-led: What changes: most customers never meet sales[practitioner]; What good looks like: a product-qualified score hands accounts to sales; support tiered by plan[practitioner][company]; Warning sign: sales contacts self-serve users with no buyer present[practitioner]"
       },
       {
        "segments": [
         "services-heavy"
        ],
-       "text": "Services-heavy: What changes: delivery receives scope and promises[gltransition: company]; What good looks like: services scope in the handoff record; implementation staff aligned with AEs but not on quota[gltransition: company][a16zfde: practitioner]; Warning sign: delivery starts without agreed scope[gltransition: company]"
+       "text": "Services-heavy: What changes: delivery receives scope and promises[company]; What good looks like: services scope in the handoff record; implementation staff aligned with AEs but not on quota[company][practitioner]; Warning sign: delivery starts without agreed scope[company]"
       },
       {
        "segments": [
         "data-product"
        ],
-       "text": "Data product: What changes: delivery needs data parameters[operator: operator]; What good looks like: data slice, fields, frequency and method in the closed-won record[operator: operator]; Warning sign: the customer repeats themselves to delivery[murphy: practitioner]"
+       "text": "Data product: What changes: delivery needs data parameters[operator]; What good looks like: data slice, fields, frequency and method in the closed-won record[operator]; Warning sign: the customer repeats themselves to delivery[practitioner]"
       }
      ],
      "page": "connective/handoffs.md",
@@ -603,37 +491,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -652,7 +540,7 @@
      "segments": [
       "complex-deal"
      ],
-     "text": "In complex deals, quarter-end volume makes untracked deal desk delays costly; one deal desk keeps working late requests at month and quarter end.[glhours: company]"
+     "text": "In complex deals, quarter-end volume makes untracked deal desk delays costly; one deal desk keeps working late requests at month and quarter end.[company]"
     }
    ],
    "cases": [
@@ -682,125 +570,14 @@
    "title": "SLA breaches not tracked"
   },
   {
-   "areas": [
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "mid-market"
-       ],
-       "text": "Mid-market: What changes: Order form plus master agreement, with special terms added by hand.[operator: operator]; What good looks like: Any hand-added term is checked before the deal counts.[unsourced]; Warning sign: Special terms live only in the PDF.[unsourced]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: What changes: Redlined paper; PostHog accepts the customer's own paper usually only above about $200k a year.[phrules: company]; What good looks like: Order management compares the signed paper with the booking; finance approves it.[glkpi: company]; Warning sign: Price changes in the redlines missing from the booking; price is the most disputed contract term in one survey.[worldccterms: survey]"
-      },
-      {
-       "segments": [
-        "hybrid-motion"
-       ],
-       "text": "Hybrid motion: What changes: MongoDB bills self-serve usage monthly in arrears and sales-led customers on annual contracts.[mongoq: filing]; What good looks like: The contract attaches to the existing self-serve account.[unsourced]; Warning sign: Double billing when the self-serve plan isn't cancelled.[unsourced]"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: What changes: Revenue follows consumption, not the contract.[snowflake: filing]; What good looks like: Metering and committed and overage rates loaded before the start date.[operator: operator]; Warning sign: Usage billed at the wrong rate, or not at all.[mgi: research]"
-      },
-      {
-       "segments": [
-        "data-product"
-       ],
-       "text": "Data product: What changes: A custom product is a data slice, field bundle, frequency and delivery method.[operator: operator]; What good looks like: Delivery parameters captured on the quote and passed on automatically.[operator: operator]; Warning sign: A technical team retypes them from the order form.[operator: operator]"
-      },
-      {
-       "segments": [
-        "complex-deal",
-        "simple-deal"
-       ],
-       "text": "Simple deal and Complex deal: What changes: Complex deals carry ramps, custom products, several desks and redlines.[operator: operator]; What good looks like: Simple deals provision with no human step; complex deals are won only when every desk has approved.[operator: operator]; Warning sign: A person still starts provisioning for a standard deal.[operator: operator]"
-      },
-      {
-       "segments": [
-        "sensitive-data"
-       ],
-       "text": "Sensitive data: What changes: A data-processing agreement sets how data is processed and returned.[gdpr: standard]; What good looks like: Its terms (data types, sub-processors, deletion) reach the delivery team.[gdpr: standard]; Warning sign: Provisioning in a region or with a sub-processor the agreement doesn't allow.[gdpr: standard]"
-      }
-     ],
-     "page": "areas/closed-won-handoff.md",
-     "title": "Closed-won handoff"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: What changes: few objects and fields; What good looks like: in our reasoning, a short list of key fields[unsourced]; Warning sign: dozens of unused custom fields"
-      },
-      {
-       "segments": [
-        "enterprise",
-        "mid-market"
-       ],
-       "text": "Mid-market, Enterprise: What changes: several buying units per group[operator: operator]; What good looks like: grandparent, parent, child; spend bands at parent level[operator: operator][snowflake: filing]; Warning sign: a catch-all account over 10,000 children[ldv: standard]"
-      },
-      {
-       "segments": [
-        "plg"
-       ],
-       "text": "Product-led: What changes: users and workspaces, not form leads; What good looks like: sign-ups create contacts and match to accounts automatically[posthog: company]; Warning sign: users never grouped under companies"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: What changes: top-ups, commits and on-demand use[posthog: company][snowflake: filing]; What good looks like: own types for top-ups; committed vs expected fields; a written annualising window[posthog: company][revengine: practitioner][mongodb: filing]; Warning sign: a spike month annualised as ARR[mongodb: filing]"
-      },
-      {
-       "segments": [
-        "hybrid-pricing"
-       ],
-       "text": "Hybrid pricing: What changes: fixed and usage charges on one deal[glean: practitioner]; What good looks like: run-rate labelled as run-rate[glean: practitioner]; Warning sign: one amount field for both"
-      },
-      {
-       "segments": [
-        "services-heavy"
-       ],
-       "text": "Services-heavy: What changes: delivery projects after the deal; What good looks like: a custom delivery object linked to the deal[operator: operator]; services out of ARR[a16zmore: practitioner]; Warning sign: services fees in ARR[a16zmore: practitioner]"
-      },
-      {
-       "segments": [
-        "partner-channel"
-       ],
-       "text": "Partner and channel: What changes: partner accounts and registered deals; What good looks like: a partner account type; partner on the opportunity[operator: operator]; Warning sign: partners counted as customers"
-      },
-      {
-       "segments": [
-        "api-product"
-       ],
-       "text": "API product: What changes: developers sign up; usage by key; What good looks like: an active-customer rule written down[twilio: filing]; Warning sign: no usage on the account"
-      },
-      {
-       "segments": [
-        "software-platform"
-       ],
-       "text": "Software platform: What changes: modules and add-ons; What good looks like: product-level line items[revrenew: practitioner]; Warning sign: add-ons with no product detail"
-      }
-     ],
-     "page": "connective/data-model.md",
-     "title": "Data model"
-    }
-   ],
+   "areas": [],
    "by_segment": [
     {
      "segments": [
       "enterprise",
       "mid-market"
      ],
-     "text": "Common where reps add terms by hand to order forms, as in some mid-market teams, and in enterprise deals with redlines.[operator: operator]"
+     "text": "Common where reps add terms by hand to order forms, as in some mid-market teams, and in enterprise deals with redlines.[operator]"
     }
    ],
    "cases": [
@@ -845,56 +622,56 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: prices still being found[koomen: practitioner]; What good looks like: price from what the problem costs the buyer; don't quote heavy-implementation deals until the need is understood[koomen: practitioner]; Warning sign: —"
+       "text": "Early-stage: What changes: prices still being found[practitioner]; What good looks like: price from what the problem costs the buyer; don't quote heavy-implementation deals until the need is understood[practitioner]; Warning sign: —"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: more products, discounts and payment options[operator: operator]; What good looks like: CPQ tied to the CRM; standard order form; approvals only on exceptions[operator: operator]; Warning sign: quotes in spreadsheets; amount typed by hand[operator: operator]"
+       "text": "Mid-market: What changes: more products, discounts and payment options[operator]; What good looks like: CPQ tied to the CRM; standard order form; approvals only on exceptions[operator]; Warning sign: quotes in spreadsheets; amount typed by hand[operator]"
       },
       {
        "segments": [
         "complex-deal",
         "enterprise"
        ],
-       "text": "Enterprise, Complex deals: What changes: multi-year, ramps (prices that step up each year), redlines, several approvers[operator: operator]; What good looks like: versions locked after approval; terms changed only above a deal-size floor; deal moves only when every desk approves[gitorder: company][gitlab: company][operator: operator]; Warning sign: approved quote edited before sending[gitorder: company]"
+       "text": "Enterprise, Complex deals: What changes: multi-year, ramps (prices that step up each year), redlines, several approvers[operator]; What good looks like: versions locked after approval; terms changed only above a deal-size floor; deal moves only when every desk approves[company][company][operator]; Warning sign: approved quote edited before sending[company]"
       },
       {
        "segments": [
         "plg"
        ],
-       "text": "Product-led: What changes: self-serve plans plus sales contracts above a spend threshold[posthog: company]; What good looks like: checkout is the quote below it; sales quotes follow published discount levels[phrules: company]; Warning sign: —"
+       "text": "Product-led: What changes: self-serve plans plus sales contracts above a spend threshold[company]; What good looks like: checkout is the quote below it; sales quotes follow published discount levels[company]; Warning sign: —"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: commitments, credits, on-demand use billed in arrears[snowflake: filing]; What good looks like: commitment, rate and overage rate on the quote; calculators set list price[operator: operator]; Warning sign: overage never billed[mgi: research]"
+       "text": "Usage-based: What changes: commitments, credits, on-demand use billed in arrears[filing]; What good looks like: commitment, rate and overage rate on the quote; calculators set list price[operator]; Warning sign: overage never billed[research]"
       },
       {
        "segments": [
         "data-product"
        ],
-       "text": "Data product: What changes: custom slices, field bundles, delivery frequency and method[operator: operator]; What good looks like: a calculator per product and bundle; delivery parameters on the quote[operator: operator]; Warning sign: delivery parameters typed in after closed-won[operator: operator]"
+       "text": "Data product: What changes: custom slices, field bundles, delivery frequency and method[operator]; What good looks like: a calculator per product and bundle; delivery parameters on the quote[operator]; Warning sign: delivery parameters typed in after closed-won[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: marketplace private offers act as the quote[awspo: company]; What good looks like: standard offers built from a rate card[awspo: company]; Warning sign: —"
+       "text": "Partner and channel: What changes: marketplace private offers act as the quote[company]; What good looks like: standard offers built from a rate card[company]; Warning sign: —"
       },
       {
        "segments": [
         "sensitive-data"
        ],
-       "text": "Sensitive data: What changes: data-processing terms are part of the order[gdpr: standard]; What good looks like: standard data-processing agreement linked from the order form; security documents self-served[gitnego: company][gitassure: company]; Warning sign: —"
+       "text": "Sensitive data: What changes: data-processing terms are part of the order[standard]; What good looks like: standard data-processing agreement linked from the order form; security documents self-served[company][company]; Warning sign: —"
       },
       {
        "segments": [
         "low-data-sensitivity"
        ],
-       "text": "Low data sensitivity: What changes: —; What good looks like: click-through terms on the order form[operator: operator]; Warning sign: —"
+       "text": "Low data sensitivity: What changes: —; What good looks like: click-through terms on the order form[operator]; Warning sign: —"
       }
      ],
      "page": "areas/cpq-quoting.md",
@@ -906,43 +683,43 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: a YC partner says founders should own implementation[koomen: practitioner]; What good looks like: an implementation owner named at close[koomen: practitioner]; Warning sign: customers not live at renewal[koomen: practitioner]"
+       "text": "Early-stage: What changes: a YC partner says founders should own implementation[practitioner]; What good looks like: an implementation owner named at close[practitioner]; Warning sign: customers not live at renewal[practitioner]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: What changes: AE and CS roles merge below about $25,000 deal size[bridgeae: survey]; What good looks like: agent-first support with a staffed handoff[hubq3: filing]; Warning sign: agent handoff rate pushed to zero[sfagentsup: company]"
+       "text": "SMB: What changes: AE and CS roles merge below about $25,000 deal size[survey]; What good looks like: agent-first support with a staffed handoff[filing]; Warning sign: agent handoff rate pushed to zero[company]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: separate SDR, sales and CS teams hand work to each other[operator: operator]; What good looks like: written SLAs with accept or dispute, and dashboards per team[glsdr: company][operator: operator]; Warning sign: no accept-or-dispute step[glsdr: company]"
+       "text": "Mid-market: What changes: separate SDR, sales and CS teams hand work to each other[operator]; What good looks like: written SLAs with accept or dispute, and dashboards per team[company][operator]; Warning sign: no accept-or-dispute step[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: long deals with many promises and stakeholders[gltransition: company]; What good looks like: CSM introduced before close; quarterly account-team reviews[gltransition: company][glrhythm: company]; FDEs to production at AI labs[biopenai: practitioner]; Warning sign: customer repeats goals to CS[murphy: practitioner]"
+       "text": "Enterprise: What changes: long deals with many promises and stakeholders[company]; What good looks like: CSM introduced before close; quarterly account-team reviews[company][company]; FDEs to production at AI labs[practitioner]; Warning sign: customer repeats goals to CS[practitioner]"
       },
       {
        "segments": [
         "plg"
        ],
-       "text": "Product-led: What changes: most customers never meet sales[verna: practitioner]; What good looks like: a product-qualified score hands accounts to sales; support tiered by plan[verna: practitioner][phsupport: company]; Warning sign: sales contacts self-serve users with no buyer present[verna: practitioner]"
+       "text": "Product-led: What changes: most customers never meet sales[practitioner]; What good looks like: a product-qualified score hands accounts to sales; support tiered by plan[practitioner][company]; Warning sign: sales contacts self-serve users with no buyer present[practitioner]"
       },
       {
        "segments": [
         "services-heavy"
        ],
-       "text": "Services-heavy: What changes: delivery receives scope and promises[gltransition: company]; What good looks like: services scope in the handoff record; implementation staff aligned with AEs but not on quota[gltransition: company][a16zfde: practitioner]; Warning sign: delivery starts without agreed scope[gltransition: company]"
+       "text": "Services-heavy: What changes: delivery receives scope and promises[company]; What good looks like: services scope in the handoff record; implementation staff aligned with AEs but not on quota[company][practitioner]; Warning sign: delivery starts without agreed scope[company]"
       },
       {
        "segments": [
         "data-product"
        ],
-       "text": "Data product: What changes: delivery needs data parameters[operator: operator]; What good looks like: data slice, fields, frequency and method in the closed-won record[operator: operator]; Warning sign: the customer repeats themselves to delivery[murphy: practitioner]"
+       "text": "Data product: What changes: delivery needs data parameters[operator]; What good looks like: data slice, fields, frequency and method in the closed-won record[operator]; Warning sign: the customer repeats themselves to delivery[practitioner]"
       }
      ],
      "page": "connective/handoffs.md",
@@ -954,7 +731,7 @@
      "segments": [
       "data-product"
      ],
-     "text": "Most costly with multi-year ramps, usage commitments with overage, data products with custom delivery parameters and partner resale, where more numbers pass between more systems.[operator: operator]"
+     "text": "Most costly with multi-year ramps, usage commitments with overage, data products with custom delivery parameters and partner resale, where more numbers pass between more systems.[operator]"
     }
    ],
    "cases": [
@@ -977,5 +754,11 @@
   }
  ],
  "guidance_version": 1,
+ "home_areas": [
+  "areas/cpq-quoting.md",
+  "areas/deal-desk.md",
+  "connective/handoffs.md",
+  "connective/lead-lifecycle.md"
+ ],
  "skill": "revops-partner-deals"
 }

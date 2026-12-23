@@ -135,7 +135,7 @@ class Tailor(unittest.TestCase):
             text = fh.read()
         self.assertTrue(text.startswith("# Example report\n\n## For a company like this\n\nProfile: Big buyer: "))
         self.assertTrue(text.endswith("\n\nBody.\n"))
-        self.assertIn("Closest worked case: Big co", text)
+        self.assertIn("Closest worked case for Problem A: Big co", text)
         self.assertIn("What was adapted:", text)
         self.assertNotIn("exactly", text)
         with open(os.path.join(out, rp.OUT_FILE)) as fh:

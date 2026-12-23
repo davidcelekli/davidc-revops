@@ -20,8 +20,8 @@
    "title": "CMS task order: Technical eligibility before price tradeoff",
    "transfer": {
     "adapt": "Run the same check for private-sector RFPs with a one-page matrix of mandatory requirements, an owner and the evidence for each line, reviewed by someone outside the bid team two days before the deadline.",
-    "carries": "Check the technical approach and work breakdown against each published requirement before the bid goes in, because the buyer judges technical eligibility before weighing price.[public-record: standard]",
-    "specific": "This was a US federal task order, evaluated against a published solicitation and reviewed by GAO after two bidders protested; the decision applies to that solicitation only.[public-record: standard]"
+    "carries": "Check the technical approach and work breakdown against each published requirement before the bid goes in, because the buyer judges technical eligibility before weighing price.[standard]",
+    "specific": "This was a US federal task order, evaluated against a published solicitation and reviewed by GAO after two bidders protested; the decision applies to that solicitation only.[standard]"
    }
   },
   "cases/public-datadog-land-and-expand.md": {
@@ -42,8 +42,8 @@
    "title": "Public case: Datadog's land-and-expand model",
    "transfer": {
     "adapt": "Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year), show each band's share of recurring revenue and products per customer, and name who owns renewals and upsell for each band.",
-    "carries": "Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[ddogs1: filing][ddog10q: filing]",
-    "specific": "Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[ddog10k: filing][ddogs1: filing]"
+    "carries": "Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[filing][filing]",
+    "specific": "Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[filing][filing]"
    }
   },
   "cases/public-hp-quarter-end-discount-pattern.md": {
@@ -58,8 +58,8 @@
    "title": "Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)",
    "transfer": {
     "adapt": "Run the same plot, for a direct-selling or subscription company, on new bookings and renewals by week of quarter, and flag reps or segments whose final-two-week discount is more than five points above their first-month average.",
-    "carries": "Track discount depth by week of the quarter: quarter-end discounts used to pull orders forward taught HP's channel to wait for larger third-month discounts, at lower margins.[hp: standard]",
-    "specific": "HP sold ink and toner through distributors and resellers as a listed company whose filings omitted the effect of the pull-ins; unwinding them cut about $450 million of supplies revenue.[hp: standard]"
+    "carries": "Track discount depth by week of the quarter: quarter-end discounts used to pull orders forward taught HP's channel to wait for larger third-month discounts, at lower margins.[standard]",
+    "specific": "HP sold ink and toner through distributors and resellers as a listed company whose filings omitted the effect of the pull-ins; unwinding them cut about $450 million of supplies revenue.[standard]"
    }
   },
   "cases/public-ibm-ontarget-wallet.md": {
@@ -69,8 +69,8 @@
    "title": "Public case: IBM estimates each account's wallet and moves sellers to it (2010)",
    "transfer": {
     "adapt": "Without a modelling team, estimate wallet from one or two public proxies such as employee count or number of sites times a typical spend per unit, rank accounts by the gap to current spend, and check that each rep's top ten accounts by gap have an open opportunity or a planned play. A usage-priced company can use consumption by peer accounts of similar size as the wallet estimate.",
-    "carries": "Estimate each account's wallet, find the gap to current spend, and move seller time toward accounts with the higher expected revenue; IBM's MAP tool did this and redeployed a subset of its sales resources.[ibm: research]",
-    "specific": "IBM sold to a very large base of existing accounts and prospects, and the impact of hundreds of millions of dollars a year is the estimate of authors who were IBM staff.[ibm: research][law: research]"
+    "carries": "Estimate each account's wallet, find the gap to current spend, and move seller time toward accounts with the higher expected revenue; IBM's MAP tool did this and redeployed a subset of its sales resources.[research]",
+    "specific": "IBM sold to a very large base of existing accounts and prospects, and the impact of hundreds of millions of dollars a year is the estimate of authors who were IBM staff.[research][research]"
    }
   },
   "cases/public-linkedin-account-prioritizer.md": {
@@ -80,8 +80,8 @@
    "title": "Public case: LinkedIn ranks every account in a rep's book, with the reasons (2023)",
    "transfer": {
     "adapt": "Run the same test without a data science team using a simple rule-based score: show the score and its top two reasons on half of each rep's accounts, hide it on the other half, and compare renewal and expansion after one cycle.",
-    "carries": "Ranked account lists need their reasons shown in plain words, and their effect should be measured with a holdout inside each rep's book over at least one sales cycle.[li: company]",
-    "specific": "LinkedIn's account directors each held about 5 to 60 or more accounts with 3-to-6-month cycles, and the reported +8.08% renewal growth applied only when reps visited the product where scores were shown; the report was written by LinkedIn staff about their own system.[li: company]"
+    "carries": "Ranked account lists need their reasons shown in plain words, and their effect should be measured with a holdout inside each rep's book over at least one sales cycle.[company]",
+    "specific": "LinkedIn's account directors each held about 5 to 60 or more accounts with 3-to-6-month cycles, and the reported +8.08% renewal growth applied only when reps visited the product where scores were shown; the report was written by LinkedIn staff about their own system.[company]"
    }
   },
   "cases/public-marvell-quarter-end-pull-ins.md": {
@@ -95,8 +95,8 @@
    "title": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)",
    "transfer": {
     "adapt": "List every concession approved in the last two weeks of each quarter and whether it moved a close or ship date forward; a subscription company should look for early renewals, extra free months or prepaid terms used the same way.",
-    "carries": "Top-down targets that the sales team says it cannot reach push pressure into the last weeks of the quarter, where rebates, discounts and free product buy timing rather than new demand, and each pull-in leaves the next quarter further behind.[marvell: standard]",
-    "specific": "A chip maker that depends on a few key customers and ships against their forecasts, with quarterly revenue guidance of $880–900 million; the findings come from a settled SEC order that Marvell neither admitted nor denied.[marvell: standard]"
+    "carries": "Top-down targets that the sales team says it cannot reach push pressure into the last weeks of the quarter, where rebates, discounts and free product buy timing rather than new demand, and each pull-in leaves the next quarter further behind.[standard]",
+    "specific": "A chip maker that depends on a few key customers and ships against their forecasts, with quarterly revenue guidance of $880–900 million; the findings come from a settled SEC order that Marvell neither admitted nor denied.[standard]"
    }
   },
   "cases/public-meritage-field-coverage.md": {
@@ -107,8 +107,8 @@
    "title": "Meritage Homes: Field coverage and seller incentives",
    "transfer": {
     "adapt": "Compare two similar regions at a smaller company with referral partners, one with the change and one without, on partner meetings and qualified conversions, and check each partner commission against the approved rate.",
-    "carries": "The company combined account mapping, workflow-based coaching and property-level visibility into commission amounts.[public-record: vendor] The check is to measure coverage changes in matched geographies, and audit commission eligibility and rate changes separately from territory results.",
-    "specific": "This was a homebuilder whose sellers worked with local realtors, and the vendor-authored account bundles several changes (mapping, coaching and commission visibility) and reports results only qualitatively.[public-record: vendor]"
+    "carries": "The company combined account mapping, workflow-based coaching and property-level visibility into commission amounts.[vendor] The check is to measure coverage changes in matched geographies, and audit commission eligibility and rate changes separately from territory results.",
+    "specific": "This was a homebuilder whose sellers worked with local realtors, and the vendor-authored account bundles several changes (mapping, coaching and commission visibility) and reports results only qualitatively.[vendor]"
    }
   },
   "cases/public-rbs-natwest-unowned-sales-guide.md": {
@@ -119,8 +119,8 @@
    "title": "Public case: RBS and NatWest fined after their mortgage sales process and adviser guide had no owner (2014)",
    "transfer": {
     "adapt": "Find the owner and last review date of each playbook and list the changes made since; in a smaller company where one person owns sales, check that pricing or process changes reach the written guide and the reps within a set number of days.",
-    "carries": "A sales process and the guide sellers use need a named owner who updates them when rules or process change, and a process change is not live until sellers are trained on it.[fca: standard]",
-    "specific": "Two UK banks selling regulated mortgage advice, where one unit designed products and another sold them, which left the sales process without an owner for over a year; the regulator imposed a penalty of £14,474,600.[fca: standard]"
+    "carries": "A sales process and the guide sellers use need a named owner who updates them when rules or process change, and a process change is not live until sellers are trained on it.[standard]",
+    "specific": "Two UK banks selling regulated mortgage advice, where one unit designed products and another sold them, which left the sales process without an owner for over a year; the regulator imposed a penalty of £14,474,600.[standard]"
    }
   },
   "cases/public-wells-fargo-unattainable-sales-goals.md": {
@@ -132,8 +132,8 @@
    "title": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)",
    "transfer": {
     "adapt": "Run the same check at a smaller B2B company on two plan years: list every mid-year quota reduction and the share of reps who still missed the reduced number, and compare total quota with reps times ramped productivity from past attainment.",
-    "carries": "Repeated mid-year quota cuts, and sellers still missing the lowered number, show that a plan was not built from capacity and market opportunity.[wfsof: standard]",
-    "specific": "This was a large bank's retail branch network with product-count goals and incentive pay for products sold, where unattainable goals led thousands of employees to open unauthorized accounts and ended in a $3 billion criminal and civil resolution.[wfsof: standard][wfdoj: standard]"
+    "carries": "Repeated mid-year quota cuts, and sellers still missing the lowered number, show that a plan was not built from capacity and market opportunity.[standard]",
+    "specific": "This was a large bank's retail branch network with product-count goals and incentive pay for products sold, where unattainable goals led thousands of employees to open unauthorized accounts and ended in a $3 billion criminal and civil resolution.[standard][standard]"
    }
   }
  },
@@ -146,51 +146,51 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Founders or a first CSM cover every account. One investor says hire the first CSM once there is one large or a few mid-size customers.[lemkin13: practitioner] One CS leader says start with one or two.[berner: practitioner]; What good looks like: CS owns renewals at most companies under $5M revenue in one vendor survey.[cz23: vendor]; Warning sign: Too few renewals to test a score, but a weighted formula is built anyway; review each churned account instead.[hackernoon: practitioner]"
+       "text": "Early-stage: What changes: Founders or a first CSM cover every account. One investor says hire the first CSM once there is one large or a few mid-size customers.[practitioner] One CS leader says start with one or two.[practitioner]; What good looks like: CS owns renewals at most companies under $5M revenue in one vendor survey.[vendor]; Warning sign: Too few renewals to test a score, but a weighted formula is built anyway; review each churned account instead.[practitioner]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: What changes: Pooled, tech-touch coverage.[tunguz: practitioner]; What good looks like: Automated email and in-product contact, with a human called in by risk triggers.[tunguz: practitioner]; Warning sign: Named CSMs assigned to small accounts they can never call.[tunguz: practitioner]"
+       "text": "SMB: What changes: Pooled, tech-touch coverage.[practitioner]; What good looks like: Automated email and in-product contact, with a human called in by risk triggers.[practitioner]; Warning sign: Named CSMs assigned to small accounts they can never call.[practitioner]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Reviews twice a year in one investor's rules of thumb.[tunguz: practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator: operator]; Warning sign: The same cadence for every account.[tunguz: practitioner]"
+       "text": "Mid-market: What changes: Reviews twice a year in one investor's rules of thumb.[practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator]; Warning sign: The same cadence for every account.[practitioner]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Few accounts per CSM; quarterly reviews.[tunguz: practitioner]; What good looks like: Near-weekly contact, several relationships per account, a quarterly executive review.[operator: operator][tunguz: practitioner]; Warning sign: One relationship per account; the champion leaves and nobody knows.[skok: practitioner]"
+       "text": "Enterprise: What changes: Few accounts per CSM; quarterly reviews.[practitioner]; What good looks like: Near-weekly contact, several relationships per account, a quarterly executive review.[operator][practitioner]; Warning sign: One relationship per account; the champion leaves and nobody knows.[practitioner]"
       },
       {
        "segments": [
         "plg"
        ],
-       "text": "PLG: What changes: Usage is visible in the product; one product-led company scores health on engagement and stickiness.[phhealth: company]; What good looks like: Product signals, grouped by account, decide when a human joins.[pocus: vendor][phsales: company] Where a buyer is in the user base but the account isn't product-qualified, CS runs hands-on activation.[verna: practitioner]; Warning sign: Large self-serve accounts with no owner.[unsourced]"
+       "text": "PLG: What changes: Usage is visible in the product; one product-led company scores health on engagement and stickiness.[company]; What good looks like: Product signals, grouped by account, decide when a human joins.[vendor][company] Where a buyer is in the user base but the account isn't product-qualified, CS runs hands-on activation.[practitioner]; Warning sign: Large self-serve accounts with no owner.[unsourced]"
       },
       {
        "segments": [
         "hybrid-pricing",
         "usage-based"
        ],
-       "text": "Usage-based, Hybrid pricing: What changes: Revenue follows consumption. Datadog credits its net retention to usage growth at existing customers, and MongoDB its growth to consumption by large customers.[ddog10k: filing][mongodb: filing]; What good looks like: Usage trends drive check-ins and expansion forecasts, not open opportunities.[revengine: practitioner][operator: operator]; Warning sign: Overage grows but nobody proposes a bigger commitment.[operator: operator]"
+       "text": "Usage-based, Hybrid pricing: What changes: Revenue follows consumption. Datadog credits its net retention to usage growth at existing customers, and MongoDB its growth to consumption by large customers.[filing][filing]; What good looks like: Usage trends drive check-ins and expansion forecasts, not open opportunities.[practitioner][operator]; Warning sign: Overage grows but nobody proposes a bigger commitment.[operator]"
       },
       {
        "segments": [
         "api-product",
         "software-platform"
        ],
-       "text": "API product, Software platform: What changes: Adoption is keys, products called and use cases.[operator: operator] Datadog reports 61% of customers on four or more products.[ddog10q: filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator: operator]; Warning sign: A customer uses one module and is scored healthy.[operator: operator]"
+       "text": "API product, Software platform: What changes: Adoption is keys, products called and use cases.[operator] Datadog reports 61% of customers on four or more products.[filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator]; Warning sign: A customer uses one module and is scored healthy.[operator]"
       },
       {
        "segments": [
         "complex-deal"
        ],
-       "text": "Complex deal: What changes: Several buyers and promises made during the sale.[murphy: practitioner]; What good looks like: The success measures from the sale are checked at each review.[murphy: practitioner][gltrans: company]; Warning sign: Reviews report activity, not the outcomes the customer bought for.[meddiccnrr: vendor]"
+       "text": "Complex deal: What changes: Several buyers and promises made during the sale.[practitioner]; What good looks like: The success measures from the sale are checked at each review.[practitioner][company]; Warning sign: Reviews report activity, not the outcomes the customer bought for.[vendor]"
       }
      ],
      "page": "areas/customer-success.md",
@@ -202,21 +202,21 @@
      "segments": [
       "usage-based"
      ],
-     "text": "Usage-based: revenue falls the month usage falls, so contact has to follow usage; the operator's teams also treated surges in consumption as a reason to call.[operator: operator]"
+     "text": "Usage-based: revenue falls the month usage falls, so contact has to follow usage; the operator's teams also treated surges in consumption as a reason to call.[operator]"
     },
     {
      "segments": [
       "plg",
       "smb"
      ],
-     "text": "Product-led and SMB: one-to-one cadence is unaffordable; contact is in-product and by email, with a pooled team.[tunguz: practitioner]"
+     "text": "Product-led and SMB: one-to-one cadence is unaffordable; contact is in-product and by email, with a pooled team.[practitioner]"
     },
     {
      "segments": [
       "complex-deal",
       "enterprise"
      ],
-     "text": "Enterprise and complex deals: named relationships and regular meetings.[tunguz: practitioner]"
+     "text": "Enterprise and complex deals: named relationships and regular meetings.[practitioner]"
     }
    ],
    "cases": [
@@ -244,7 +244,7 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: CS owns renewals at 75% of companies under $5M revenue (vendor survey).[cz23: vendor]; What good looks like: A named renewal owner; under about 50 customers, one account manager can hold them all.[coop: practitioner]; Warning sign: Pay rewards only new business, so renewals drift to operations.[coop: practitioner]"
+       "text": "Early-stage: What changes: CS owns renewals at 75% of companies under $5M revenue (vendor survey).[vendor]; What good looks like: A named renewal owner; under about 50 customers, one account manager can hold them all.[practitioner]; Warning sign: Pay rewards only new business, so renewals drift to operations.[practitioner]"
       },
       {
        "segments": [
@@ -252,27 +252,27 @@
         "smb",
         "transactional"
        ],
-       "text": "SMB, Transactional, Simple deal: What changes: Many small, sticky renewals.; What good looks like: Finance or operations sends and automates renewals for high-renewal products; one founder did this past $20M ARR.[lemkin: practitioner] Only at-risk or expanding accounts get a worked opportunity.[tunguzcs: practitioner]; Warning sign: Sales reps handling renewals and selling less new business.[lemkin: practitioner]"
+       "text": "SMB, Transactional, Simple deal: What changes: Many small, sticky renewals.; What good looks like: Finance or operations sends and automates renewals for high-renewal products; one founder did this past $20M ARR.[practitioner] Only at-risk or expanding accounts get a worked opportunity.[practitioner]; Warning sign: Sales reps handling renewals and selling less new business.[practitioner]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: CSMs carry more accounts and meet less often.[tunguzcs: practitioner]; What good looks like: Work starts about 120 days out, after check-ins every few weeks.[operator: operator]; Warning sign: First renewal conversation in the final month.[gainsight: vendor]"
+       "text": "Mid-market: What changes: CSMs carry more accounts and meet less often.[practitioner]; What good looks like: Work starts about 120 days out, after check-ins every few weeks.[operator]; Warning sign: First renewal conversation in the final month.[vendor]"
       },
       {
        "segments": [
         "complex-deal",
         "enterprise"
        ],
-       "text": "Enterprise, Complex deal: What changes: Dedicated renewal teams or account management are more common.[cz23: vendor] Each renewal is a deal of its own.[meddiccnrr: vendor]; What good looks like: Planning four months out, customer contact ten weeks out;[glrenew: company] champion and economic buyer re-confirmed.[meddiccnrr: vendor]; Warning sign: The champion left months ago and nobody noticed.[skok: practitioner]"
+       "text": "Enterprise, Complex deal: What changes: Dedicated renewal teams or account management are more common.[vendor] Each renewal is a deal of its own.[vendor]; What good looks like: Planning four months out, customer contact ten weeks out;[company] champion and economic buyer re-confirmed.[vendor]; Warning sign: The champion left months ago and nobody noticed.[practitioner]"
       },
       {
        "segments": [
         "hybrid-motion",
         "plg"
        ],
-       "text": "Product-led, Hybrid motion: What changes: Self-serve accounts renew in billing.[phsales: company] Atlassian's first sales team focused on renewals.[dietrich: practitioner]; What good looks like: Usage thresholds route growing accounts to a person; expansion ARR drives seller pay.[phsales: company][verna: practitioner]; Warning sign: Self-serve and sales both claim one expansion."
+       "text": "Product-led, Hybrid motion: What changes: Self-serve accounts renew in billing.[company] Atlassian's first sales team focused on renewals.[practitioner]; What good looks like: Usage thresholds route growing accounts to a person; expansion ARR drives seller pay.[company][practitioner]; Warning sign: Self-serve and sales both claim one expansion."
       },
       {
        "segments": [
@@ -280,69 +280,24 @@
         "hybrid-pricing",
         "usage-based"
        ],
-       "text": "Usage-based, Hybrid pricing, API product: What changes: Customers control when they consume.[snowflake: filing]; What good looks like: Commitment burn is tracked; fast burn opens an early renewal.[operator: operator]; Warning sign: Rollover terms make renewal quotas unreachable, as at early Snowflake.[degnan: practitioner]"
+       "text": "Usage-based, Hybrid pricing, API product: What changes: Customers control when they consume.[filing]; What good looks like: Commitment burn is tracked; fast burn opens an early renewal.[operator]; Warning sign: Rollover terms make renewal quotas unreachable, as at early Snowflake.[practitioner]"
       },
       {
        "segments": [
         "seat-subscription"
        ],
-       "text": "Seat subscription: What changes: Renewal turns on seats and tier.[glcommercial: company]; What good looks like: Licence use reviewed at day 270, before the quote.[glcommercial: company]; Warning sign: Paid seats unused until cut at renewal.[unsourced]"
+       "text": "Seat subscription: What changes: Renewal turns on seats and tier.[company]; What good looks like: Licence use reviewed at day 270, before the quote.[company]; Warning sign: Paid seats unused until cut at renewal.[unsourced]"
       },
       {
        "segments": [
         "marketplace",
         "partner-channel"
        ],
-       "text": "Partner channel, Marketplace: What changes: The partner or marketplace may hold the renewal.[unsourced] Confluent customers draw down cloud-provider commitments through marketplaces.[cflt: filing]; What good looks like: These renewals appear in the CRM with the same outcomes as direct ones.[unsourced]; Warning sign: Marketplace churn missing from retention reports.[unsourced]"
+       "text": "Partner channel, Marketplace: What changes: The partner or marketplace may hold the renewal.[unsourced] Confluent customers draw down cloud-provider commitments through marketplaces.[filing]; What good looks like: These renewals appear in the CRM with the same outcomes as direct ones.[unsourced]; Warning sign: Marketplace churn missing from retention reports.[unsourced]"
       }
      ],
      "page": "areas/renewals-expansion.md",
      "title": "Renewals and expansion"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: What changes: founder sells; little history; What good looks like: about five stages with exit criteria, tracked from day one, in a spreadsheet if need be;[firstround: practitioner] the funnel runs through implementation[koomen: practitioner]; Warning sign: deals closed that nobody uses by renewal[koomen: practitioner]"
-      },
-      {
-       "segments": [
-        "simple-deal",
-        "smb"
-       ],
-       "text": "SMB and simple deals: What changes: short cycles, high volume; What good looks like: light qualification such as BANT;[gongbant: vendor] monthly coverage;[k30: practitioner] automated auto-close[rcoop: practitioner]; Warning sign: quarterly coverage read on day one of a 30-day-cycle business[k30: practitioner]"
-      },
-      {
-       "segments": [
-        "complex-deal",
-        "enterprise"
-       ],
-       "text": "Enterprise and complex deals: What changes: long cycles, buying groups, technical risk; What good looks like: buyer-verified stages with a technical win;[gitlab: company][gitwin: company] two-quarter coverage view;[sloft: vendor] managers check large deals slipping two quarters[khair: practitioner]; Warning sign: single-threaded late-stage deals; 30 large deals per rep[kenough: practitioner]"
-      },
-      {
-       "segments": [
-        "hybrid-motion",
-        "plg"
-       ],
-       "text": "Product-led and hybrid motion: What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[posthog: company] free-to-paid kept apart from sales win rate[lenny: survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: What changes: revenue follows consumption; What good looks like: committed and expected consumption in separate fields;[revengine: practitioner] coverage on committed new business only;[revengine: practitioner] no settled method yet[a16zpod: practitioner]; Warning sign: one amount field mixing commitment and consumption[unsourced]"
-      },
-      {
-       "segments": [
-        "sensitive-data"
-       ],
-       "text": "Sensitive data: What changes: security and privacy reviews; What good looks like: data-processing and security questions asked at qualification[posthog: company][operator: operator]; Warning sign: close dates pushed for review at the last stage[unsourced]"
-      }
-     ],
-     "page": "connective/pipeline-management.md",
-     "title": "Pipeline: stages, hygiene, coverage and win/loss"
     }
    ],
    "by_segment": [
@@ -379,51 +334,51 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Founders or a first CSM cover every account. One investor says hire the first CSM once there is one large or a few mid-size customers.[lemkin13: practitioner] One CS leader says start with one or two.[berner: practitioner]; What good looks like: CS owns renewals at most companies under $5M revenue in one vendor survey.[cz23: vendor]; Warning sign: Too few renewals to test a score, but a weighted formula is built anyway; review each churned account instead.[hackernoon: practitioner]"
+       "text": "Early-stage: What changes: Founders or a first CSM cover every account. One investor says hire the first CSM once there is one large or a few mid-size customers.[practitioner] One CS leader says start with one or two.[practitioner]; What good looks like: CS owns renewals at most companies under $5M revenue in one vendor survey.[vendor]; Warning sign: Too few renewals to test a score, but a weighted formula is built anyway; review each churned account instead.[practitioner]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: What changes: Pooled, tech-touch coverage.[tunguz: practitioner]; What good looks like: Automated email and in-product contact, with a human called in by risk triggers.[tunguz: practitioner]; Warning sign: Named CSMs assigned to small accounts they can never call.[tunguz: practitioner]"
+       "text": "SMB: What changes: Pooled, tech-touch coverage.[practitioner]; What good looks like: Automated email and in-product contact, with a human called in by risk triggers.[practitioner]; Warning sign: Named CSMs assigned to small accounts they can never call.[practitioner]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Reviews twice a year in one investor's rules of thumb.[tunguz: practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator: operator]; Warning sign: The same cadence for every account.[tunguz: practitioner]"
+       "text": "Mid-market: What changes: Reviews twice a year in one investor's rules of thumb.[practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator]; Warning sign: The same cadence for every account.[practitioner]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Few accounts per CSM; quarterly reviews.[tunguz: practitioner]; What good looks like: Near-weekly contact, several relationships per account, a quarterly executive review.[operator: operator][tunguz: practitioner]; Warning sign: One relationship per account; the champion leaves and nobody knows.[skok: practitioner]"
+       "text": "Enterprise: What changes: Few accounts per CSM; quarterly reviews.[practitioner]; What good looks like: Near-weekly contact, several relationships per account, a quarterly executive review.[operator][practitioner]; Warning sign: One relationship per account; the champion leaves and nobody knows.[practitioner]"
       },
       {
        "segments": [
         "plg"
        ],
-       "text": "PLG: What changes: Usage is visible in the product; one product-led company scores health on engagement and stickiness.[phhealth: company]; What good looks like: Product signals, grouped by account, decide when a human joins.[pocus: vendor][phsales: company] Where a buyer is in the user base but the account isn't product-qualified, CS runs hands-on activation.[verna: practitioner]; Warning sign: Large self-serve accounts with no owner.[unsourced]"
+       "text": "PLG: What changes: Usage is visible in the product; one product-led company scores health on engagement and stickiness.[company]; What good looks like: Product signals, grouped by account, decide when a human joins.[vendor][company] Where a buyer is in the user base but the account isn't product-qualified, CS runs hands-on activation.[practitioner]; Warning sign: Large self-serve accounts with no owner.[unsourced]"
       },
       {
        "segments": [
         "hybrid-pricing",
         "usage-based"
        ],
-       "text": "Usage-based, Hybrid pricing: What changes: Revenue follows consumption. Datadog credits its net retention to usage growth at existing customers, and MongoDB its growth to consumption by large customers.[ddog10k: filing][mongodb: filing]; What good looks like: Usage trends drive check-ins and expansion forecasts, not open opportunities.[revengine: practitioner][operator: operator]; Warning sign: Overage grows but nobody proposes a bigger commitment.[operator: operator]"
+       "text": "Usage-based, Hybrid pricing: What changes: Revenue follows consumption. Datadog credits its net retention to usage growth at existing customers, and MongoDB its growth to consumption by large customers.[filing][filing]; What good looks like: Usage trends drive check-ins and expansion forecasts, not open opportunities.[practitioner][operator]; Warning sign: Overage grows but nobody proposes a bigger commitment.[operator]"
       },
       {
        "segments": [
         "api-product",
         "software-platform"
        ],
-       "text": "API product, Software platform: What changes: Adoption is keys, products called and use cases.[operator: operator] Datadog reports 61% of customers on four or more products.[ddog10q: filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator: operator]; Warning sign: A customer uses one module and is scored healthy.[operator: operator]"
+       "text": "API product, Software platform: What changes: Adoption is keys, products called and use cases.[operator] Datadog reports 61% of customers on four or more products.[filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator]; Warning sign: A customer uses one module and is scored healthy.[operator]"
       },
       {
        "segments": [
         "complex-deal"
        ],
-       "text": "Complex deal: What changes: Several buyers and promises made during the sale.[murphy: practitioner]; What good looks like: The success measures from the sale are checked at each review.[murphy: practitioner][gltrans: company]; Warning sign: Reviews report activity, not the outcomes the customer bought for.[meddiccnrr: vendor]"
+       "text": "Complex deal: What changes: Several buyers and promises made during the sale.[practitioner]; What good looks like: The success measures from the sale are checked at each review.[practitioner][company]; Warning sign: Reviews report activity, not the outcomes the customer bought for.[vendor]"
       }
      ],
      "page": "areas/customer-success.md",
@@ -435,7 +390,7 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: CS owns renewals at 75% of companies under $5M revenue (vendor survey).[cz23: vendor]; What good looks like: A named renewal owner; under about 50 customers, one account manager can hold them all.[coop: practitioner]; Warning sign: Pay rewards only new business, so renewals drift to operations.[coop: practitioner]"
+       "text": "Early-stage: What changes: CS owns renewals at 75% of companies under $5M revenue (vendor survey).[vendor]; What good looks like: A named renewal owner; under about 50 customers, one account manager can hold them all.[practitioner]; Warning sign: Pay rewards only new business, so renewals drift to operations.[practitioner]"
       },
       {
        "segments": [
@@ -443,27 +398,27 @@
         "smb",
         "transactional"
        ],
-       "text": "SMB, Transactional, Simple deal: What changes: Many small, sticky renewals.; What good looks like: Finance or operations sends and automates renewals for high-renewal products; one founder did this past $20M ARR.[lemkin: practitioner] Only at-risk or expanding accounts get a worked opportunity.[tunguzcs: practitioner]; Warning sign: Sales reps handling renewals and selling less new business.[lemkin: practitioner]"
+       "text": "SMB, Transactional, Simple deal: What changes: Many small, sticky renewals.; What good looks like: Finance or operations sends and automates renewals for high-renewal products; one founder did this past $20M ARR.[practitioner] Only at-risk or expanding accounts get a worked opportunity.[practitioner]; Warning sign: Sales reps handling renewals and selling less new business.[practitioner]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: CSMs carry more accounts and meet less often.[tunguzcs: practitioner]; What good looks like: Work starts about 120 days out, after check-ins every few weeks.[operator: operator]; Warning sign: First renewal conversation in the final month.[gainsight: vendor]"
+       "text": "Mid-market: What changes: CSMs carry more accounts and meet less often.[practitioner]; What good looks like: Work starts about 120 days out, after check-ins every few weeks.[operator]; Warning sign: First renewal conversation in the final month.[vendor]"
       },
       {
        "segments": [
         "complex-deal",
         "enterprise"
        ],
-       "text": "Enterprise, Complex deal: What changes: Dedicated renewal teams or account management are more common.[cz23: vendor] Each renewal is a deal of its own.[meddiccnrr: vendor]; What good looks like: Planning four months out, customer contact ten weeks out;[glrenew: company] champion and economic buyer re-confirmed.[meddiccnrr: vendor]; Warning sign: The champion left months ago and nobody noticed.[skok: practitioner]"
+       "text": "Enterprise, Complex deal: What changes: Dedicated renewal teams or account management are more common.[vendor] Each renewal is a deal of its own.[vendor]; What good looks like: Planning four months out, customer contact ten weeks out;[company] champion and economic buyer re-confirmed.[vendor]; Warning sign: The champion left months ago and nobody noticed.[practitioner]"
       },
       {
        "segments": [
         "hybrid-motion",
         "plg"
        ],
-       "text": "Product-led, Hybrid motion: What changes: Self-serve accounts renew in billing.[phsales: company] Atlassian's first sales team focused on renewals.[dietrich: practitioner]; What good looks like: Usage thresholds route growing accounts to a person; expansion ARR drives seller pay.[phsales: company][verna: practitioner]; Warning sign: Self-serve and sales both claim one expansion."
+       "text": "Product-led, Hybrid motion: What changes: Self-serve accounts renew in billing.[company] Atlassian's first sales team focused on renewals.[practitioner]; What good looks like: Usage thresholds route growing accounts to a person; expansion ARR drives seller pay.[company][practitioner]; Warning sign: Self-serve and sales both claim one expansion."
       },
       {
        "segments": [
@@ -471,20 +426,20 @@
         "hybrid-pricing",
         "usage-based"
        ],
-       "text": "Usage-based, Hybrid pricing, API product: What changes: Customers control when they consume.[snowflake: filing]; What good looks like: Commitment burn is tracked; fast burn opens an early renewal.[operator: operator]; Warning sign: Rollover terms make renewal quotas unreachable, as at early Snowflake.[degnan: practitioner]"
+       "text": "Usage-based, Hybrid pricing, API product: What changes: Customers control when they consume.[filing]; What good looks like: Commitment burn is tracked; fast burn opens an early renewal.[operator]; Warning sign: Rollover terms make renewal quotas unreachable, as at early Snowflake.[practitioner]"
       },
       {
        "segments": [
         "seat-subscription"
        ],
-       "text": "Seat subscription: What changes: Renewal turns on seats and tier.[glcommercial: company]; What good looks like: Licence use reviewed at day 270, before the quote.[glcommercial: company]; Warning sign: Paid seats unused until cut at renewal.[unsourced]"
+       "text": "Seat subscription: What changes: Renewal turns on seats and tier.[company]; What good looks like: Licence use reviewed at day 270, before the quote.[company]; Warning sign: Paid seats unused until cut at renewal.[unsourced]"
       },
       {
        "segments": [
         "marketplace",
         "partner-channel"
        ],
-       "text": "Partner channel, Marketplace: What changes: The partner or marketplace may hold the renewal.[unsourced] Confluent customers draw down cloud-provider commitments through marketplaces.[cflt: filing]; What good looks like: These renewals appear in the CRM with the same outcomes as direct ones.[unsourced]; Warning sign: Marketplace churn missing from retention reports.[unsourced]"
+       "text": "Partner channel, Marketplace: What changes: The partner or marketplace may hold the renewal.[unsourced] Confluent customers draw down cloud-provider commitments through marketplaces.[filing]; What good looks like: These renewals appear in the CRM with the same outcomes as direct ones.[unsourced]; Warning sign: Marketplace churn missing from retention reports.[unsourced]"
       }
      ],
      "page": "areas/renewals-expansion.md",
@@ -497,7 +452,7 @@
       "hybrid-pricing",
       "usage-based"
      ],
-     "text": "Usage-based and hybrid pricing: expansion is often consumption growth, not an opportunity; lanes cover who acts on a commitment upgrade.[a16zcomp: practitioner]"
+     "text": "Usage-based and hybrid pricing: expansion is often consumption growth, not an opportunity; lanes cover who acts on a commitment upgrade.[practitioner]"
     }
    ],
    "cases": [
@@ -535,79 +490,79 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Founders sell before product-market fit.[koomen: practitioner]; What good looks like: The founder runs sales as experiments, prices from the cost of the problem, and owns implementation until the customer gets value.[koomen: practitioner]; Warning sign: Six-figure deals that nobody uses by renewal, as at Optimizely.[koomen: practitioner]"
+       "text": "Early-stage: What changes: Founders sell before product-market fit.[practitioner]; What good looks like: The founder runs sales as experiments, prices from the cost of the problem, and owns implementation until the customer gets value.[practitioner]; Warning sign: Six-figure deals that nobody uses by renewal, as at Optimizely.[practitioner]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: What changes: High volume, short cycles; AE and CS roles merge.[bridgeae: survey]; What good looks like: Below about $25,000 average deal size, AEs own renewal and expansion as well.[bridgeae: survey]; Warning sign: Hiring sellers without data on which demand is simple and which is complex, as Vanta's CRO describes.[vanta: practitioner]"
+       "text": "SMB: What changes: High volume, short cycles; AE and CS roles merge.[survey]; What good looks like: Below about $25,000 average deal size, AEs own renewal and expansion as well.[survey]; Warning sign: Hiring sellers without data on which demand is simple and which is complex, as Vanta's CRO describes.[practitioner]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Inside AEs with pooled or ratio-based SEs.[consensus: vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[consensus: vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[consensus: vendor]"
+       "text": "Mid-market: What changes: Inside AEs with pooled or ratio-based SEs.[vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[vendor]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Larger buying groups, longer cycles, technical and security reviews.[ebsta25: vendor][abel: practitioner]; What good looks like: Decision-makers engaged in the first two stages;[ebsta25: vendor] a technical win before the commercial offer.[gitwin: company]; Warning sign: Single-threaded late-stage deals; close dates moved more than three times.[ebsta24: vendor]"
+       "text": "Enterprise: What changes: Larger buying groups, longer cycles, technical and security reviews.[vendor][practitioner]; What good looks like: Decision-makers engaged in the first two stages;[vendor] a technical win before the commercial offer.[company]; Warning sign: Single-threaded late-stage deals; close dates moved more than three times.[vendor]"
       },
       {
        "segments": [
         "plg"
        ],
-       "text": "PLG: What changes: Sales enters from product and billing thresholds.[posthog: company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[posthog: company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]"
+       "text": "PLG: What changes: Sales enters from product and billing thresholds.[company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]"
       },
       {
        "segments": [
         "hybrid-motion"
        ],
-       "text": "Hybrid motion: What changes: Self-serve and demo-led entry for the same product.[ramp26: company][figma: filing]; What good looks like: Clear rules for when a self-serve account gets a seller, as Figma and Ramp run both paths.[figma: filing][ramp26: company]; Warning sign: Sales and self-serve competing for the same account; see Self-serve and sales split.[unsourced]"
+       "text": "Hybrid motion: What changes: Self-serve and demo-led entry for the same product.[company][filing]; What good looks like: Clear rules for when a self-serve account gets a seller, as Figma and Ramp run both paths.[filing][company]; Warning sign: Sales and self-serve competing for the same account; see Self-serve and sales split.[unsourced]"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: Commitments, consumption and expansion matter more than the first deal.[snowflake: filing][cflt: filing]; What good looks like: Comp rewards new workloads and committed capacity, not only upfront size;[mdbcall: filing][snowflake: filing] no commit required before first use.[gabrisko: practitioner]; Warning sign: Commitments sized far above use, or reps drifting to the install base.[gill: practitioner][degnan: practitioner]"
+       "text": "Usage-based: What changes: Commitments, consumption and expansion matter more than the first deal.[filing][filing]; What good looks like: Comp rewards new workloads and committed capacity, not only upfront size;[filing][filing] no commit required before first use.[practitioner]; Warning sign: Commitments sized far above use, or reps drifting to the install base.[practitioner][practitioner]"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: Long cycles, many stakeholders, account teams.[gitent: company]; What good looks like: The full account team consults on chosen deals each month, as at GitLab.[gitent: company]; Warning sign: Enterprise ramp of 6–12 months left out of the plan.[vanta: practitioner]"
+       "text": "Field sales: What changes: Long cycles, many stakeholders, account teams.[company]; What good looks like: The full account team consults on chosen deals each month, as at GitLab.[company]; Warning sign: Enterprise ramp of 6–12 months left out of the plan.[practitioner]"
       },
       {
        "segments": [
         "vertical-saas"
        ],
-       "text": "Vertical SaaS: What changes: Local, consultative selling to one industry.[toast: filing]; What good looks like: Teams organised by customer size, type and geography, as at Toast;[toast: filing] demos built on industry-like data.[gabrisko: practitioner]; Warning sign: A slide deck where buyers expect a working build.[gabrisko: practitioner]"
+       "text": "Vertical SaaS: What changes: Local, consultative selling to one industry.[filing]; What good looks like: Teams organised by customer size, type and geography, as at Toast;[filing] demos built on industry-like data.[practitioner]; Warning sign: A slide deck where buyers expect a working build.[practitioner]"
       },
       {
        "segments": [
         "horizontal-saas"
        ],
-       "text": "Horizontal SaaS: What changes: Self-serve land, sales-led enterprise expansion.[atlassian: filing]; What good looks like: Sales expands large existing customers and does little prospecting, as at Atlassian.[atlassian: filing][dietrich: practitioner]; Warning sign: Field sellers chasing small new logos the self-serve flywheel would win.[unsourced]"
+       "text": "Horizontal SaaS: What changes: Self-serve land, sales-led enterprise expansion.[filing]; What good looks like: Sales expands large existing customers and does little prospecting, as at Atlassian.[filing][practitioner]; Warning sign: Field sellers chasing small new logos the self-serve flywheel would win.[unsourced]"
       },
       {
        "segments": [
         "complex-deal"
        ],
-       "text": "Complex deal: What changes: Many products, approvers and technical risk.[rippling: practitioner]; What good looks like: Product specialists join only where buyer, economics and purchase timing differ, as at Rippling.[rippling: practitioner]; Warning sign: Generalist reps pitching dozens of products badly.[rippling: practitioner]"
+       "text": "Complex deal: What changes: Many products, approvers and technical risk.[practitioner]; What good looks like: Product specialists join only where buyer, economics and purchase timing differ, as at Rippling.[practitioner]; Warning sign: Generalist reps pitching dozens of products badly.[practitioner]"
       },
       {
        "segments": [
         "services-heavy"
        ],
-       "text": "Services-heavy: What changes: Deployment work is part of winning.[a16zfde: practitioner]; What good looks like: Deployment staff measured on reaching production and a business metric, as at OpenAI.[tnw: practitioner]; Warning sign: Services given free with no gross-margin tracking.[a16zfde: practitioner]"
+       "text": "Services-heavy: What changes: Deployment work is part of winning.[practitioner]; What good looks like: Deployment staff measured on reaching production and a business metric, as at OpenAI.[practitioner]; Warning sign: Services given free with no gross-margin tracking.[practitioner]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner channel: What changes: Partners source and co-sell.[ebstagtm: vendor]; What good looks like: Partner-referred deals tracked as their own source; they scored best on one vendor's efficiency index.[ebstagtm: vendor]; Warning sign: Partner deals invisible in the CRM.[unsourced]"
+       "text": "Partner channel: What changes: Partners source and co-sell.[vendor]; What good looks like: Partner-referred deals tracked as their own source; they scored best on one vendor's efficiency index.[vendor]; Warning sign: Partner deals invisible in the CRM.[unsourced]"
       }
      ],
      "page": "areas/sales.md",
@@ -621,7 +576,7 @@
       "enterprise",
       "mid-market"
      ],
-     "text": "Matters most in enterprise, mid-market and complex deals with large buying groups, where the signer may be the CFO, legal, a business-unit head or procurement.[abel: practitioner]"
+     "text": "Matters most in enterprise, mid-market and complex deals with large buying groups, where the signer may be the CFO, legal, a business-unit head or procurement.[practitioner]"
     },
     {
      "segments": [
@@ -660,52 +615,7 @@
    "title": "Single-threaded deals"
   },
   {
-   "areas": [
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator: operator]; Territory model: round robin[operator: operator]; founder-led selling for 44% under $1M ARR[gu: survey]; Staffing: generalists first[zoltners: research]"
-      },
-      {
-       "segments": [
-        "smb"
-       ],
-       "text": "SMB: ICP and segmentation: contract value and churn, not headcount[bvp: practitioner]; Territory model: capped pool or round robin[operator: operator][sharecrm: vendor]; Staffing: low-touch CSMs; AE and CSM roles often merged[gainsight: vendor][bridgeae: survey]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: ICP and segmentation: spend cohorts, e.g. customers above $5M ACV[servicenow: filing]; Territory model: named accounts, planned one by one[cichelli: practitioner]; Staffing: high-touch CSMs, about 22 accounts each[gainsight: vendor]"
-      },
-      {
-       "segments": [
-        "plg",
-        "usage-based"
-       ],
-       "text": "Product-led and usage-based: ICP and segmentation: fit at account level (PQAs)[poyar: vendor]; spend cohorts[datadog25: filing][snowflake26: filing]; Territory model: self-serve, inside and enterprise tiers[datadog: filing]; a PQA score threshold sends an account to sales[verna: practitioner]; Staffing: pay weighted to the stages sales influences[a16z: practitioner]"
-      },
-      {
-       "segments": [
-        "physical-product"
-       ],
-       "text": "Physical product: ICP and segmentation: customer size, type and geography[toast: filing]; Territory model: geography, in-market teams[toast: filing]; Staffing: no source"
-      },
-      {
-       "segments": [
-        "complex-deal",
-        "sensitive-data"
-       ],
-       "text": "Complex deals, sensitive data: ICP and segmentation: regulated industries split out[operator: operator]; Territory model: an industry territory[operator: operator]; Staffing: pods of BDR, AE, SE and CSM[operator: operator]"
-      }
-     ],
-     "page": "connective/icp-segmentation-territories.md",
-     "title": "ICP, segmentation and territories"
-    }
-   ],
+   "areas": [],
    "by_segment": [],
    "cases": [
     "cases/public-linkedin-account-prioritizer.md"
@@ -740,119 +650,83 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Founders sell before product-market fit.[koomen: practitioner]; What good looks like: The founder runs sales as experiments, prices from the cost of the problem, and owns implementation until the customer gets value.[koomen: practitioner]; Warning sign: Six-figure deals that nobody uses by renewal, as at Optimizely.[koomen: practitioner]"
+       "text": "Early-stage: What changes: Founders sell before product-market fit.[practitioner]; What good looks like: The founder runs sales as experiments, prices from the cost of the problem, and owns implementation until the customer gets value.[practitioner]; Warning sign: Six-figure deals that nobody uses by renewal, as at Optimizely.[practitioner]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: What changes: High volume, short cycles; AE and CS roles merge.[bridgeae: survey]; What good looks like: Below about $25,000 average deal size, AEs own renewal and expansion as well.[bridgeae: survey]; Warning sign: Hiring sellers without data on which demand is simple and which is complex, as Vanta's CRO describes.[vanta: practitioner]"
+       "text": "SMB: What changes: High volume, short cycles; AE and CS roles merge.[survey]; What good looks like: Below about $25,000 average deal size, AEs own renewal and expansion as well.[survey]; Warning sign: Hiring sellers without data on which demand is simple and which is complex, as Vanta's CRO describes.[practitioner]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Inside AEs with pooled or ratio-based SEs.[consensus: vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[consensus: vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[consensus: vendor]"
+       "text": "Mid-market: What changes: Inside AEs with pooled or ratio-based SEs.[vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[vendor]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Larger buying groups, longer cycles, technical and security reviews.[ebsta25: vendor][abel: practitioner]; What good looks like: Decision-makers engaged in the first two stages;[ebsta25: vendor] a technical win before the commercial offer.[gitwin: company]; Warning sign: Single-threaded late-stage deals; close dates moved more than three times.[ebsta24: vendor]"
+       "text": "Enterprise: What changes: Larger buying groups, longer cycles, technical and security reviews.[vendor][practitioner]; What good looks like: Decision-makers engaged in the first two stages;[vendor] a technical win before the commercial offer.[company]; Warning sign: Single-threaded late-stage deals; close dates moved more than three times.[vendor]"
       },
       {
        "segments": [
         "plg"
        ],
-       "text": "PLG: What changes: Sales enters from product and billing thresholds.[posthog: company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[posthog: company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]"
+       "text": "PLG: What changes: Sales enters from product and billing thresholds.[company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]"
       },
       {
        "segments": [
         "hybrid-motion"
        ],
-       "text": "Hybrid motion: What changes: Self-serve and demo-led entry for the same product.[ramp26: company][figma: filing]; What good looks like: Clear rules for when a self-serve account gets a seller, as Figma and Ramp run both paths.[figma: filing][ramp26: company]; Warning sign: Sales and self-serve competing for the same account; see Self-serve and sales split.[unsourced]"
+       "text": "Hybrid motion: What changes: Self-serve and demo-led entry for the same product.[company][filing]; What good looks like: Clear rules for when a self-serve account gets a seller, as Figma and Ramp run both paths.[filing][company]; Warning sign: Sales and self-serve competing for the same account; see Self-serve and sales split.[unsourced]"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: Commitments, consumption and expansion matter more than the first deal.[snowflake: filing][cflt: filing]; What good looks like: Comp rewards new workloads and committed capacity, not only upfront size;[mdbcall: filing][snowflake: filing] no commit required before first use.[gabrisko: practitioner]; Warning sign: Commitments sized far above use, or reps drifting to the install base.[gill: practitioner][degnan: practitioner]"
+       "text": "Usage-based: What changes: Commitments, consumption and expansion matter more than the first deal.[filing][filing]; What good looks like: Comp rewards new workloads and committed capacity, not only upfront size;[filing][filing] no commit required before first use.[practitioner]; Warning sign: Commitments sized far above use, or reps drifting to the install base.[practitioner][practitioner]"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: Long cycles, many stakeholders, account teams.[gitent: company]; What good looks like: The full account team consults on chosen deals each month, as at GitLab.[gitent: company]; Warning sign: Enterprise ramp of 6–12 months left out of the plan.[vanta: practitioner]"
+       "text": "Field sales: What changes: Long cycles, many stakeholders, account teams.[company]; What good looks like: The full account team consults on chosen deals each month, as at GitLab.[company]; Warning sign: Enterprise ramp of 6–12 months left out of the plan.[practitioner]"
       },
       {
        "segments": [
         "vertical-saas"
        ],
-       "text": "Vertical SaaS: What changes: Local, consultative selling to one industry.[toast: filing]; What good looks like: Teams organised by customer size, type and geography, as at Toast;[toast: filing] demos built on industry-like data.[gabrisko: practitioner]; Warning sign: A slide deck where buyers expect a working build.[gabrisko: practitioner]"
+       "text": "Vertical SaaS: What changes: Local, consultative selling to one industry.[filing]; What good looks like: Teams organised by customer size, type and geography, as at Toast;[filing] demos built on industry-like data.[practitioner]; Warning sign: A slide deck where buyers expect a working build.[practitioner]"
       },
       {
        "segments": [
         "horizontal-saas"
        ],
-       "text": "Horizontal SaaS: What changes: Self-serve land, sales-led enterprise expansion.[atlassian: filing]; What good looks like: Sales expands large existing customers and does little prospecting, as at Atlassian.[atlassian: filing][dietrich: practitioner]; Warning sign: Field sellers chasing small new logos the self-serve flywheel would win.[unsourced]"
+       "text": "Horizontal SaaS: What changes: Self-serve land, sales-led enterprise expansion.[filing]; What good looks like: Sales expands large existing customers and does little prospecting, as at Atlassian.[filing][practitioner]; Warning sign: Field sellers chasing small new logos the self-serve flywheel would win.[unsourced]"
       },
       {
        "segments": [
         "complex-deal"
        ],
-       "text": "Complex deal: What changes: Many products, approvers and technical risk.[rippling: practitioner]; What good looks like: Product specialists join only where buyer, economics and purchase timing differ, as at Rippling.[rippling: practitioner]; Warning sign: Generalist reps pitching dozens of products badly.[rippling: practitioner]"
+       "text": "Complex deal: What changes: Many products, approvers and technical risk.[practitioner]; What good looks like: Product specialists join only where buyer, economics and purchase timing differ, as at Rippling.[practitioner]; Warning sign: Generalist reps pitching dozens of products badly.[practitioner]"
       },
       {
        "segments": [
         "services-heavy"
        ],
-       "text": "Services-heavy: What changes: Deployment work is part of winning.[a16zfde: practitioner]; What good looks like: Deployment staff measured on reaching production and a business metric, as at OpenAI.[tnw: practitioner]; Warning sign: Services given free with no gross-margin tracking.[a16zfde: practitioner]"
+       "text": "Services-heavy: What changes: Deployment work is part of winning.[practitioner]; What good looks like: Deployment staff measured on reaching production and a business metric, as at OpenAI.[practitioner]; Warning sign: Services given free with no gross-margin tracking.[practitioner]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner channel: What changes: Partners source and co-sell.[ebstagtm: vendor]; What good looks like: Partner-referred deals tracked as their own source; they scored best on one vendor's efficiency index.[ebstagtm: vendor]; Warning sign: Partner deals invisible in the CRM.[unsourced]"
+       "text": "Partner channel: What changes: Partners source and co-sell.[vendor]; What good looks like: Partner-referred deals tracked as their own source; they scored best on one vendor's efficiency index.[vendor]; Warning sign: Partner deals invisible in the CRM.[unsourced]"
       }
      ],
      "page": "areas/sales.md",
      "title": "Sales"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: Capacity: founders sell first[koomen: practitioner]; Quotas: objectives, logo counts, six-month quotas[tun6: practitioner]; Pay and credit: 50/50, first-year value[lemkin: practitioner]"
-      },
-      {
-       "segments": [
-        "smb"
-       ],
-       "text": "SMB: Capacity: AE and CSM roles merge[bridgeae: survey]; Quotas: about 3x OTE[lemkin: practitioner]; Pay and credit: pay on cash for monthly billing[lemkin: practitioner]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: Capacity: fewer AEs per SE; pods[naase: survey][operator: operator]; Quotas: annual, account plans; 4–5x OTE[cichelli: practitioner][lemkin: practitioner]; Pay and credit: flat accelerators[larkin: research]"
-      },
-      {
-       "segments": [
-        "plg"
-       ],
-       "text": "Product-led: Capacity: few or no sellers[gamma: practitioner]; Quotas: self-serve in assigned accounts[echai: practitioner]; Pay and credit: pay on expansion[verna: practitioner]"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: Capacity: headcount growth rate[mdbcall: filing]; Quotas: commitments, net ARR or consumption; not compared[degnan: practitioner][gill: practitioner][cflt: filing]; Pay and credit: renewals on the increase only[operator: operator]"
-      }
-     ],
-     "page": "connective/gtm-planning-quotas.md",
-     "title": "Go-to-market planning, quotas and compensation"
     }
    ],
    "by_segment": [
@@ -860,14 +734,14 @@
      "segments": [
       "early-stage"
      ],
-     "text": "Early-stage: little history; one investor suggests objectives, then logo counts, then six-month adjustable quotas before annual ones.[tun6: practitioner]"
+     "text": "Early-stage: little history; one investor suggests objectives, then logo counts, then six-month adjustable quotas before annual ones.[practitioner]"
     },
     {
      "segments": [
       "plg",
       "usage-based"
      ],
-     "text": "Product-led and usage-based: revenue sellers don't drive shouldn't sit in quota; credit self-serve only with seller involvement.[echai: practitioner]"
+     "text": "Product-led and usage-based: revenue sellers don't drive shouldn't sit in quota; credit self-serve only with seller involvement.[practitioner]"
     }
    ],
    "cases": [
@@ -898,5 +772,10 @@
   }
  ],
  "guidance_version": 1,
+ "home_areas": [
+  "areas/customer-success.md",
+  "areas/renewals-expansion.md",
+  "areas/sales.md"
+ ],
  "skill": "revops-account-plays"
 }

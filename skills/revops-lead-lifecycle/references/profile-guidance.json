@@ -8,8 +8,8 @@
    "title": "eBay: Paid-search incrementality",
    "transfer": {
     "adapt": "Pause brand-keyword ads in some regions or weeks and compare orders or sign-ups with the regions left running; a smaller company with few conversions needs a longer test window, and a sales-led company should compare pipeline created, not clicks.",
-    "carries": "Orders credited to an ad are not the same as orders caused by it; a holdout that removes ad exposure for some eligible buyers measures what the ads actually add.[public-record: research]",
-    "specific": "A field experiment at eBay in its study periods, where customers already looking for eBay clicked paid results without changing their decision to buy, and brand-keyword ads showed no measurable short-term benefit.[public-record: research]"
+    "carries": "Orders credited to an ad are not the same as orders caused by it; a holdout that removes ad exposure for some eligible buyers measures what the ads actually add.[research]",
+    "specific": "A field experiment at eBay in its study periods, where customers already looking for eBay clicked paid results without changing their decision to buy, and brand-keyword ads showed no measurable short-term benefit.[research]"
    }
   },
   "cases/public-gitlab-deal-desk.md": {
@@ -23,8 +23,8 @@
    "title": "Public case: GitLab's published deal desk process and its service levels",
    "transfer": {
     "adapt": "Keep, for a company with a few hundred deals a quarter, the case-on-the-opportunity rule and one response target, set the legal-review floor near its own median deal size, and count finance rejections as well as turnaround.",
-    "carries": "Every deal-desk request goes through a case on the opportunity, with written response and resolution targets, and results against those targets are published each quarter, including misses.[gitdd: company][gitkpi: company]",
-    "specific": "GitLab is a large, sales-led company selling to enterprises, handling over 12,000 deal-desk cases in a quarter, with legal thresholds of $25,000 and $100,000 set for its own deal sizes.[gitdd: company][gitkpi: company][gitstages: company]"
+    "carries": "Every deal-desk request goes through a case on the opportunity, with written response and resolution targets, and results against those targets are published each quarter, including misses.[company][company]",
+    "specific": "GitLab is a large, sales-led company selling to enterprises, handling over 12,000 deal-desk cases in a quarter, with legal thresholds of $25,000 and $100,000 set for its own deal sizes.[company][company][company]"
    }
   },
   "cases/public-gitlab-lead-ownership-rules.md": {
@@ -35,8 +35,8 @@
    "title": "Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)",
    "transfer": {
     "adapt": "With two or three SDRs and no routing tool, run the 90-day check by hand: filter open leads by owner against the list of current users, and reassign any held by a leaver to a named person the same week. A product-led company should apply the same rule to product-qualified leads and trial accounts, not only to form fills.",
-    "carries": "Write down, by lead status, where each lead goes when its owner leaves or changes role, and tie a new SDR's lead share to the ramp schedule and quota month by month.[gitllc: company][mr120463: company]",
-    "specific": "GitLab routes inbound leads through a routing tool with regional round robin pools and publishes these rules in a public handbook changed by merge requests; the sources report no results.[gitllc: company][mr120463: company]"
+    "carries": "Write down, by lead status, where each lead goes when its owner leaves or changes role, and tie a new SDR's lead share to the ramp schedule and quota month by month.[company][company]",
+    "specific": "GitLab routes inbound leads through a routing tool with regional round robin pools and publishes these rules in a public handbook changed by merge requests; the sources report no results.[company][company]"
    }
   },
   "cases/public-honeycomb-partner-registration.md": {
@@ -47,8 +47,8 @@
    "title": "Honeycomb: Co-sell registration and partner credit",
    "transfer": {
     "adapt": "Do the same check in a spreadsheet at a smaller company with one reseller or referral partner: give each partner deal one ID in the CRM, and each quarter split bookings into partner sourced, partner influenced and partner transacted.",
-    "carries": "Integrating the CRM with the partner portal let co-sell submissions and updates move between them without copying.[public-record: vendor] The check is to follow each partner opportunity ID from submission to acceptance, progression and a booked outcome.",
-    "specific": "This was an observability vendor co-selling through a cloud marketplace, and the reported gain (submissions doubled in 11 days) concerns registration, not incremental wins; the write-up is AWS's account.[public-record: vendor]"
+    "carries": "Integrating the CRM with the partner portal let co-sell submissions and updates move between them without copying.[vendor] The check is to follow each partner opportunity ID from submission to acceptance, progression and a booked outcome.",
+    "specific": "This was an observability vendor co-selling through a cloud marketplace, and the reported gain (submissions doubled in 11 days) concerns registration, not incremental wins; the write-up is AWS's account.[vendor]"
    }
   },
   "cases/public-intercom-support-pilot.md": {
@@ -56,8 +56,8 @@
    "title": "Intercom: Narrow AI support pilot and escalation",
    "transfer": {
     "adapt": "For a small support team, limit the pilot to one request type and one customer tier, and compare repeat contacts and escalations each week with the month before; keep the scope fixed until there are enough tickets in the pilot to see a change.",
-    "carries": "Start automated support on a subset of customers and on high-volume informational requests, then widen the knowledge and human routing step by step.[public-record: company]",
-    "specific": "Intercom reported the results of its own rollout, including a share of volume resolved and an estimated staffing counterfactual that is not independently verified.[public-record: company]"
+    "carries": "Start automated support on a subset of customers and on high-volume informational requests, then widen the knowledge and human routing step by step.[company]",
+    "specific": "Intercom reported the results of its own rollout, including a share of volume resolved and an estimated staffing counterfactual that is not independently verified.[company]"
    }
   },
   "cases/public-merrill-lynch-account-distribution.md": {
@@ -69,8 +69,8 @@
    "title": "Public case: Merrill Lynch account distributions that rewarded past success (2012)",
    "transfer": {
     "adapt": "List, in a team of five to twenty reps, every account or lead handed out in the last year with the rule and score used, and compare shares by tenure and team; the same compounding can show within a few quarters.",
-    "carries": "A rule that gives new accounts to whoever did best last time compounds early differences, so test whether last period's allocation predicts this period's ranking.[mcr: standard]",
-    "specific": "Merrill Lynch had about 15,000 brokers in 600 branches, reassigned departing brokers' accounts under company criteria that local managers could add to, and settled a class action for $160 million.[mcr: standard][chc: research]"
+    "carries": "A rule that gives new accounts to whoever did best last time compounds early differences, so test whether last period's allocation predicts this period's ranking.[standard]",
+    "specific": "Merrill Lynch had about 15,000 brokers in 600 branches, reassigned departing brokers' accounts under company criteria that local managers could add to, and settled a class action for $160 million.[standard][research]"
    }
   },
   "cases/public-peninsula-performance-lead-allocation.md": {
@@ -81,8 +81,8 @@
    "title": "Public case: Peninsula gives its best leads to last quarter's top sellers (2017 judgment)",
    "transfer": {
     "adapt": "Compare, in a team of a few reps, each rep's premier-lead share with the days they worked in the period, and write down whether leave pauses or resets their performance score.",
-    "carries": "Allocating leads by last quarter's results ignores time off and reduced hours, so a seller back from sick leave restarts with weaker leads; here, even a rule the tribunal found proper fed a seller's reasons for resigning.[tarbuck: standard]",
-    "specific": "Peninsula paid field sellers commission on new business, gave premier leads and seminars to recent top performers, and let a telesales manager weigh her own staff's commission; the facts come from one UK tribunal judgment.[tarbuck: standard]"
+    "carries": "Allocating leads by last quarter's results ignores time off and reduced hours, so a seller back from sick leave restarts with weaker leads; here, even a rule the tribunal found proper fed a seller's reasons for resigning.[standard]",
+    "specific": "Peninsula paid field sellers commission on new business, gave premier leads and seminars to recent top performers, and let a telesales manager weigh her own staff's commission; the facts come from one UK tribunal judgment.[standard]"
    }
   },
   "cases/public-precision-lead-scoring.md": {
@@ -93,8 +93,8 @@
    "title": "PRECISION: Lead scoring and nurture at an industrial supplier",
    "transfer": {
     "adapt": "With a few hundred leads a quarter, use two or three score bands and compare acceptance rate and pipeline per lead across them each quarter. A product-led company should weight product usage above email opens.",
-    "carries": "Score leads on both form data and observed behaviour, automate early nurture, and pass contacts to Sales later, once they are suitable.[public-record: vendor]",
-    "specific": "An industrial supplier moved off a CRM that lacked the scoring and nurture it wanted; the account is the CRM vendor's customer story, with no controlled estimate of the score's effect.[public-record: vendor]"
+    "carries": "Score leads on both form data and observed behaviour, automate early nurture, and pass contacts to Sales later, once they are suitable.[vendor]",
+    "specific": "An industrial supplier moved off a CRM that lacked the scoring and nurture it wanted; the account is the CRM vendor's customer story, with no controlled estimate of the score's effect.[vendor]"
    }
   },
   "cases/public-salesforce-ai-agents-first-year.md": {
@@ -106,8 +106,8 @@
    "title": "Public case: Salesforce's first year running AI agents in its own support and sales development",
    "transfer": {
     "adapt": "Measure an AI agent, in a company with a few hundred dormant leads, against a human-worked control group on meetings booked and pipeline created, and audit a sample of its \"I don't know\" answers for missing fields.",
-    "carries": "Clean the lead data and help content before judging an AI agent, steer it with goals instead of block lists, and review handed-off conversations for missing knowledge.[sf1: company][sfsup: company]",
-    "specific": "Salesforce ran its own AI agent product at large volume, over 1.5 million support requests and 43,000 leads, and reported the results itself without pipeline-quality denominators.[sf1: company]"
+    "carries": "Clean the lead data and help content before judging an AI agent, steer it with goals instead of block lists, and review handed-off conversations for missing knowledge.[company][company]",
+    "specific": "Salesforce ran its own AI agent product at large volume, over 1.5 million support requests and 43,000 leads, and reported the results itself without pipeline-quality denominators.[company]"
    }
   },
   "cases/public-shopify-inbox-buyer-signals.md": {
@@ -118,8 +118,8 @@
    "title": "Shopify Inbox: Buyer signals and response guardrails",
    "transfer": {
     "adapt": "Without enough volume to randomise, switch the signal on and off by alternate week or by rep and compare the share of conversations or leads answered and the time to first reply; wait for downstream conversion before claiming a revenue effect.",
-    "carries": "Expose a new signal to a randomly assigned group and compare it with the existing experience, measuring response coverage and response time separately.[public-record: company]",
-    "specific": "Shopify ran the experiment with merchants on its own product; it found higher reply coverage, no statistically detectable change in response time, and no established revenue effect.[public-record: company]"
+    "carries": "Expose a new signal to a randomly assigned group and compare it with the existing experience, measuring response coverage and response time separately.[company]",
+    "specific": "Shopify ran the experiment with merchants on its own product; it found higher reply coverage, no statistically detectable change in response time, and no established revenue effect.[company]"
    }
   },
   "cases/public-toast-finance-lift.md": {
@@ -131,8 +131,8 @@
    "title": "Toast: Finance and Marketing test demand generation",
    "transfer": {
     "adapt": "Run the same matched-market test at a company with a longer B2B cycle but read it later: pick a few matched regions, change spend in half of them, and measure pipeline created over at least one full sales cycle, not only site traffic.",
-    "carries": "Marketing and Finance worked on measurement together, using matched-market tests for incremental traffic.[public-record: vendor] The check is to write down the endpoint and test unit first, and keep traffic lift, wins and incremental acquisition cost as separate numbers.",
-    "specific": "This was a restaurant software seller with a relatively short purchasing cycle, and the account is a Google-hosted case; it reports more new customer wins in the broader program but does not isolate their cause.[public-record: vendor]"
+    "carries": "Marketing and Finance worked on measurement together, using matched-market tests for incremental traffic.[vendor] The check is to write down the endpoint and test unit first, and keep traffic lift, wins and incremental acquisition cost as separate numbers.",
+    "specific": "This was a restaurant software seller with a relatively short purchasing cycle, and the account is a Google-hosted case; it reports more new customer wins in the broader program but does not isolate their cause.[vendor]"
    }
   }
  },
@@ -145,37 +145,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -218,37 +218,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -287,37 +287,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -353,37 +353,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -433,99 +433,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Founder-led selling; What good looks like: Founder-led sales is the main motion for 44% of companies under $1M ARR in one 2026 survey.[gu: survey]; Warning sign: Budget set from a large-enterprise benchmark: the best-known one samples mostly $1B+ companies.[gartner: survey]"
-      },
-      {
-       "segments": [
-        "smb"
-       ],
-       "text": "SMB: What changes: Small deals, high volume; What good looks like: Product-led entry leads deals under $5K (35%);[gu: survey] payback is fastest at low contract values (11 months under $5K).[aleph: vendor]; Warning sign: Sales-touched acquisition for deals that can't pay it back.[bvp: practitioner]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Inbound and outbound both matter; What good looks like: Inbound (31%) and outbound (25%) lead the $5–50K band;[gu: survey] written MQL definitions and an SLA with sales.[pedguide: vendor]; Warning sign: MQL acceptance well under about 70%.[operator: operator]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Buying groups, long cycles; What good looks like: Outbound (31%), inbound (24%) and ABM (19%) lead deals over $50K;[gu: survey] the lifecycle tracks buying groups, not single leads.[fw2021: company]; Warning sign: Lead volume reported for accounts that buy through committees.[fw2021: company]"
-      },
-      {
-       "segments": [
-        "plg"
-       ],
-       "text": "PLG: What changes: The product is the first channel; What good looks like: Free-to-paid measured (median 8% in a 2026 survey);[f2p: practitioner] product-qualified leads passed to sales.[pql: vendor]; Warning sign: Sign-ups sent to sales without fit, value and intent tests.[pql: vendor]"
-      },
-      {
-       "segments": [
-        "hybrid-motion",
-        "usage-based"
-       ],
-       "text": "Hybrid motion, Usage-based: What changes: Self-serve and sales on one base; What good looks like: Low-touch trial and adoption, sales on expansion (Atlassian);[atlassian: filing] sign-ups and marketplace listings nurtured low-touch (Elastic).[elastic: filing]; Warning sign: Usage signals that never reach the account's rep.[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner channel: What changes: Partners create demand; What good looks like: Partners measured as a source: at HubSpot, partner-involved customers were about 25% of customers and 49% of revenue.[hubspot: filing]; Warning sign: Partner-sourced and partner-influenced deals in one field (inference).[unsourced]"
-      },
-      {
-       "segments": [
-        "software-platform"
-       ],
-       "text": "Software platform: What changes: Large installed base; What good looks like: Over 90% of Atlassian's FY2026 revenue came from accounts that existed a year earlier.[atlassian: filing]; Warning sign: A demand plan that covers new logos only.[fw2021: company]"
-      },
-      {
-       "segments": [
-        "api-product",
-        "data-product"
-       ],
-       "text": "API product, Data product: What changes: Developers sign up first; What good looks like: Developer sign-ups treated as product signals; developer products convert free-to-paid at about half the rate of others.[lenny: survey]; Warning sign: A developer tool judged against a general SaaS conversion benchmark.[lenny: survey]"
-      }
-     ],
-     "page": "areas/marketing.md",
-     "title": "Marketing"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
-      },
-      {
-       "segments": [
-        "mid-market"
-       ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
-      },
-      {
-       "segments": [
-        "partner-channel"
-       ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -543,7 +481,7 @@
      "segments": [
       "enterprise"
      ],
-     "text": "Enterprise and account-based teams measure opportunities and buying groups instead of leads.[fw2021: company]"
+     "text": "Enterprise and account-based teams measure opportunities and buying groups instead of leads.[company]"
     }
    ],
    "cases": [
@@ -574,200 +512,39 @@
      "by_segment": [
       {
        "segments": [
-        "smb",
-        "transactional"
-       ],
-       "text": "SMB, Transactional: What changes: Many small accounts; CS coverage pooled.[tunguz: practitioner] Klarna's AI assistant handled about two-thirds of service chats in its first month.[klarna: company]; What good looks like: Self-serve help first, with a published target per plan.[phsupport: company][operator: operator]; Warning sign: Small accounts raise most tickets and take the time enterprise accounts need.[operator: operator]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: What changes: Few accounts carry most revenue; at one public company about 590 customers were about 72% of run-rate revenue.[datadog: filing]; What good looks like: The fastest target, a named contact, open issues visible to the CSM.[phsupport: company][gltransition: company]; Warning sign: The CSM learns of an outage from the customer.[operator: operator]"
-      },
-      {
-       "segments": [
-        "hybrid-motion",
-        "plg"
-       ],
-       "text": "PLG, Hybrid motion: What changes: Self-serve handles smaller accounts and sales large deals.[tcpls: practitioner]; What good looks like: Targets rise with the paid plan; free users lean on docs and community.[phsupport: company]; Warning sign: Free users share a queue with paying enterprise customers.[phsupport: company]"
-      },
-      {
-       "segments": [
-        "usage-based"
-       ],
-       "text": "Usage-based: What changes: Customers control when they consume, and usage swings.[snowflake: filing]; What good looks like: Billing and usage questions are tagged and passed to the CSM.[unsourced]; Warning sign: Bill-shock tickets handled one by one.[unsourced]"
-      },
-      {
-       "segments": [
-        "api-product"
-       ],
-       "text": "API product: What changes: Developers adopt through self-service and don't want sales calls.[twilio: filing][decibel: practitioner]; What good looks like: Docs and code samples answer most questions; technical escalations can go to sales engineers.[twilio: filing][naase: survey]; Warning sign: Integration tickets bounce between support and engineering.[unsourced]"
-      },
-      {
-       "segments": [
-        "complex-deal"
-       ],
-       "text": "Complex deal: What changes: Contracts can promise custom response times or named contacts.[gltransition: company]; What good looks like: Contracted support terms are in the handoff and on the account.[gltransition: company]; Warning sign: Support learns of a custom service level when the customer quotes it.[unsourced]"
-      },
-      {
-       "segments": [
-        "sensitive-data"
-       ],
-       "text": "Sensitive data: What changes: Support staff may see customer data, and security questions continue after the sale.[gdpr: standard][glassure: company]; What good looks like: Support works only on documented instructions; security questions go first to self-service trust material.[gdpr: standard][glassure: company]; Warning sign: Customer data pasted into tickets with no access rule.[gdpr: standard]"
-      }
-     ],
-     "page": "areas/customer-support.md",
-     "title": "Customer support"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: Before product-market fit, pricing is the founder's job.[koomen: practitioner]; What good looks like: Price from what the problem costs the buyer; treat each pricing conversation as an experiment;[koomen: practitioner] discount only for something back, such as a two-year reference.[abel: practitioner]; Warning sign: Selling a few self-serve seats at SMB prices, which anchors the later enterprise price.[abel25: practitioner]"
-      },
-      {
-       "segments": [
-        "plg",
-        "smb"
-       ],
-       "text": "SMB, PLG: What changes: High volume, standard paper; sales leads come from product and billing thresholds.[phsales: company]; What good looks like: A published ladder tied to spend and upfront payment, with no approval inside it and no discount on monthly plans.[phrules: company]; Warning sign: Sales discounts below the self-serve price.[unsourced]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: Discounts, custom terms and term combinations, but no redlines.[operator: operator]; What good looks like: One operator's desk reviewed these the same business day.[operator: operator]; Warning sign: Special terms added to order forms without review.[unsourced]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: Larger discounts, redlines, longer terms.[operator: operator] Many enterprise buyers expect 10–20% off.[saastrdisc: practitioner]; What good looks like: Redlines only above a deal-size floor, at one operator's company and one product-led company;[operator: operator][phrules: company] legal in the chain, as in one vendor's training example.[sfappr: vendor]; Warning sign: Discounts deepen at quarter end.[larkinwp: research]"
-      },
-      {
-       "segments": [
-        "api-product",
-        "usage-based"
-       ],
-       "text": "Usage-based, API product: What changes: Commitments, credits and overage instead of seats;[snowflake: filing] large users may have no commitment.[twilio: filing]; What good looks like: Commitment sized to expected use;[poyarusage: practitioner] overage priced by rule against the credit price, as at one operator's company.[operator: operator]; Warning sign: Commitments sold far above usage to hit a bookings target.[poyarusage: practitioner]"
-      },
-      {
-       "segments": [
-        "data-product"
-       ],
-       "text": "Data product: What changes: Custom slices, field bundles, delivery frequency and method.[operator: operator]; What good looks like: A separate custom-product desk with engineering approval before signature.[operator: operator]; Warning sign: Custom data deals signed before anyone checks delivery.[unsourced]"
-      },
-      {
-       "segments": [
-        "software-platform"
-       ],
-       "text": "Software platform: What changes: Roadmap and feature requests in negotiations.[gitdd: company]; What good looks like: Roadmap-dependent deals need executive approval before contract language.[gitdd: company]; Warning sign: Features promised in emails.[unsourced]"
-      },
-      {
-       "segments": [
-        "marketplace",
-        "partner-channel"
-       ],
-       "text": "Partner channel, Marketplace: What changes: Marketplace private offers can carry custom prices, instalments and renewal uplifts;[awspo: company] eligible purchases can draw down a customer's cloud commitment.[macc: company]; What good looks like: Partner, marketplace and direct discounts follow one matrix, so total margin is visible.[unsourced]; Warning sign: Private offers created outside the deal desk.[unsourced]"
-      },
-      {
-       "segments": [
-        "physical-product"
-       ],
-       "text": "Physical product: What changes: Sales agreements can carry extra-contractual terms.[evolv: filing]; What good looks like: All financially significant terms reach finance before signature, as one hardware company now requires.[evolv: filing]; Warning sign: Revenue recognised without considering extra-contractual terms.[evolv: filing]"
-      }
-     ],
-     "page": "areas/deal-desk.md",
-     "title": "Deal desk"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: What changes: a YC partner says founders should own implementation[koomen: practitioner]; What good looks like: an implementation owner named at close[koomen: practitioner]; Warning sign: customers not live at renewal[koomen: practitioner]"
-      },
-      {
-       "segments": [
-        "smb"
-       ],
-       "text": "SMB: What changes: AE and CS roles merge below about $25,000 deal size[bridgeae: survey]; What good looks like: agent-first support with a staffed handoff[hubq3: filing]; Warning sign: agent handoff rate pushed to zero[sfagentsup: company]"
-      },
-      {
-       "segments": [
-        "mid-market"
-       ],
-       "text": "Mid-market: What changes: separate SDR, sales and CS teams hand work to each other[operator: operator]; What good looks like: written SLAs with accept or dispute, and dashboards per team[glsdr: company][operator: operator]; Warning sign: no accept-or-dispute step[glsdr: company]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: What changes: long deals with many promises and stakeholders[gltransition: company]; What good looks like: CSM introduced before close; quarterly account-team reviews[gltransition: company][glrhythm: company]; FDEs to production at AI labs[biopenai: practitioner]; Warning sign: customer repeats goals to CS[murphy: practitioner]"
-      },
-      {
-       "segments": [
-        "plg"
-       ],
-       "text": "Product-led: What changes: most customers never meet sales[verna: practitioner]; What good looks like: a product-qualified score hands accounts to sales; support tiered by plan[verna: practitioner][phsupport: company]; Warning sign: sales contacts self-serve users with no buyer present[verna: practitioner]"
-      },
-      {
-       "segments": [
-        "services-heavy"
-       ],
-       "text": "Services-heavy: What changes: delivery receives scope and promises[gltransition: company]; What good looks like: services scope in the handoff record; implementation staff aligned with AEs but not on quota[gltransition: company][a16zfde: practitioner]; Warning sign: delivery starts without agreed scope[gltransition: company]"
-      },
-      {
-       "segments": [
-        "data-product"
-       ],
-       "text": "Data product: What changes: delivery needs data parameters[operator: operator]; What good looks like: data slice, fields, frequency and method in the closed-won record[operator: operator]; Warning sign: the customer repeats themselves to delivery[murphy: practitioner]"
-      }
-     ],
-     "page": "connective/handoffs.md",
-     "title": "Handoffs"
-    },
-    {
-     "by_segment": [
-      {
-       "segments": [
-        "early-stage"
-       ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
-      },
-      {
-       "segments": [
-        "mid-market"
-       ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
-      },
-      {
-       "segments": [
-        "enterprise"
-       ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -786,7 +563,7 @@
      "segments": [
       "complex-deal"
      ],
-     "text": "In complex deals, quarter-end volume makes untracked deal desk delays costly; one deal desk keeps working late requests at month and quarter end.[glhours: company]"
+     "text": "In complex deals, quarter-end volume makes untracked deal desk delays costly; one deal desk keeps working late requests at month and quarter end.[company]"
     }
    ],
    "cases": [
@@ -835,37 +612,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -922,37 +699,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -970,7 +747,7 @@
      "segments": [
       "enterprise"
      ],
-     "text": "Enterprise and account-based companies need account- or buying-group-level stages as well.[fw2021: company]"
+     "text": "Enterprise and account-based companies need account- or buying-group-level stages as well.[company]"
     }
    ],
    "cases": [
@@ -1008,37 +785,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -1070,37 +847,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -1141,47 +918,47 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What good looks like: Founder-led selling is the main motion for 44% of companies under $1M ARR;[gu: survey] the founder plus a couple of sellers show repeatable conversion before scaling.[kazanjy: practitioner] Ramp's first repeatable channel was cold email.[ramp: vendor]; Warning sign: SDRs hired before first meetings convert at a repeatable rate.[kazanjy: practitioner]"
+       "text": "Early-stage: What good looks like: Founder-led selling is the main motion for 44% of companies under $1M ARR;[survey] the founder plus a couple of sellers show repeatable conversion before scaling.[practitioner] Ramp's first repeatable channel was cold email.[vendor]; Warning sign: SDRs hired before first meetings convert at a repeatable rate.[practitioner]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: What good looks like: Below about $25K average deal size, roles consolidate (AEs own renewal and expansion), so a separate SDR layer is less common.[bridgeae: survey]; Warning sign: A full SDR-AE-CSM chain on small deals."
+       "text": "SMB: What good looks like: Below about $25K average deal size, roles consolidate (AEs own renewal and expansion), so a separate SDR layer is less common.[survey]; Warning sign: A full SDR-AE-CSM chain on small deals."
       },
       {
        "segments": [
         "inside-sales",
         "mid-market"
        ],
-       "text": "Mid-market, Inside sales: What good looks like: The classic pod: about 1 SDR to 2–2.4 AEs, aligned to AE territories,[bridge: survey][wbd: practitioner] with written handoff criteria.[vis: vendor]; Warning sign: SDRs paid on meetings the AE never accepts.[bridge: survey]"
+       "text": "Mid-market, Inside sales: What good looks like: The classic pod: about 1 SDR to 2–2.4 AEs, aligned to AE territories,[survey][practitioner] with written handoff criteria.[vendor]; Warning sign: SDRs paid on meetings the AE never accepts.[survey]"
       },
       {
        "segments": [
         "enterprise",
         "field-sales"
        ],
-       "text": "Enterprise, Field sales: What good looks like: Outbound and account-based plays lead deals over $50K;[gu: survey] decision-makers engaged in the first two stages (vendor data).[ebsta: vendor]; Warning sign: SDRs and AEs prospecting the same account.[operator: operator]"
+       "text": "Enterprise, Field sales: What good looks like: Outbound and account-based plays lead deals over $50K;[survey] decision-makers engaged in the first two stages (vendor data).[vendor]; Warning sign: SDRs and AEs prospecting the same account.[operator]"
       },
       {
        "segments": [
         "hybrid-motion",
         "plg"
        ],
-       "text": "PLG, Hybrid motion: What good looks like: SDRs work accounts past product thresholds;[posthog: company] outreach to free sign-ups went with faster growth (2023 survey).[ovbench: survey] Gamma's sales began by answering team inbound.[gamma: practitioner]; Warning sign: Every sign-up called."
+       "text": "PLG, Hybrid motion: What good looks like: SDRs work accounts past product thresholds;[company] outreach to free sign-ups went with faster growth (2023 survey).[survey] Gamma's sales began by answering team inbound.[practitioner]; Warning sign: Every sign-up called."
       },
       {
        "segments": [
         "api-product",
         "data-product"
        ],
-       "text": "API product, Data product: What good looks like: Technical BDRs judged on moving developers toward production use, not contact attempts.[decibel: practitioner]; Warning sign: Cold calls to developers who signed up to try the product.[decibel: practitioner]"
+       "text": "API product, Data product: What good looks like: Technical BDRs judged on moving developers toward production use, not contact attempts.[practitioner]; Warning sign: Cold calls to developers who signed up to try the product.[practitioner]"
       },
       {
        "segments": [
         "sensitive-data"
        ],
-       "text": "Sensitive data: What good looks like: Qualification asks about data-processing, health-data and security-review needs.[posthog: company]; Warning sign: Security needs found at contract."
+       "text": "Sensitive data: What good looks like: Qualification asks about data-processing, health-data and security-review needs.[company]; Warning sign: Security needs found at contract."
       }
      ],
      "page": "areas/sdr-bdr.md",
@@ -1238,47 +1015,47 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What good looks like: Founder-led selling is the main motion for 44% of companies under $1M ARR;[gu: survey] the founder plus a couple of sellers show repeatable conversion before scaling.[kazanjy: practitioner] Ramp's first repeatable channel was cold email.[ramp: vendor]; Warning sign: SDRs hired before first meetings convert at a repeatable rate.[kazanjy: practitioner]"
+       "text": "Early-stage: What good looks like: Founder-led selling is the main motion for 44% of companies under $1M ARR;[survey] the founder plus a couple of sellers show repeatable conversion before scaling.[practitioner] Ramp's first repeatable channel was cold email.[vendor]; Warning sign: SDRs hired before first meetings convert at a repeatable rate.[practitioner]"
       },
       {
        "segments": [
         "smb"
        ],
-       "text": "SMB: What good looks like: Below about $25K average deal size, roles consolidate (AEs own renewal and expansion), so a separate SDR layer is less common.[bridgeae: survey]; Warning sign: A full SDR-AE-CSM chain on small deals."
+       "text": "SMB: What good looks like: Below about $25K average deal size, roles consolidate (AEs own renewal and expansion), so a separate SDR layer is less common.[survey]; Warning sign: A full SDR-AE-CSM chain on small deals."
       },
       {
        "segments": [
         "inside-sales",
         "mid-market"
        ],
-       "text": "Mid-market, Inside sales: What good looks like: The classic pod: about 1 SDR to 2–2.4 AEs, aligned to AE territories,[bridge: survey][wbd: practitioner] with written handoff criteria.[vis: vendor]; Warning sign: SDRs paid on meetings the AE never accepts.[bridge: survey]"
+       "text": "Mid-market, Inside sales: What good looks like: The classic pod: about 1 SDR to 2–2.4 AEs, aligned to AE territories,[survey][practitioner] with written handoff criteria.[vendor]; Warning sign: SDRs paid on meetings the AE never accepts.[survey]"
       },
       {
        "segments": [
         "enterprise",
         "field-sales"
        ],
-       "text": "Enterprise, Field sales: What good looks like: Outbound and account-based plays lead deals over $50K;[gu: survey] decision-makers engaged in the first two stages (vendor data).[ebsta: vendor]; Warning sign: SDRs and AEs prospecting the same account.[operator: operator]"
+       "text": "Enterprise, Field sales: What good looks like: Outbound and account-based plays lead deals over $50K;[survey] decision-makers engaged in the first two stages (vendor data).[vendor]; Warning sign: SDRs and AEs prospecting the same account.[operator]"
       },
       {
        "segments": [
         "hybrid-motion",
         "plg"
        ],
-       "text": "PLG, Hybrid motion: What good looks like: SDRs work accounts past product thresholds;[posthog: company] outreach to free sign-ups went with faster growth (2023 survey).[ovbench: survey] Gamma's sales began by answering team inbound.[gamma: practitioner]; Warning sign: Every sign-up called."
+       "text": "PLG, Hybrid motion: What good looks like: SDRs work accounts past product thresholds;[company] outreach to free sign-ups went with faster growth (2023 survey).[survey] Gamma's sales began by answering team inbound.[practitioner]; Warning sign: Every sign-up called."
       },
       {
        "segments": [
         "api-product",
         "data-product"
        ],
-       "text": "API product, Data product: What good looks like: Technical BDRs judged on moving developers toward production use, not contact attempts.[decibel: practitioner]; Warning sign: Cold calls to developers who signed up to try the product.[decibel: practitioner]"
+       "text": "API product, Data product: What good looks like: Technical BDRs judged on moving developers toward production use, not contact attempts.[practitioner]; Warning sign: Cold calls to developers who signed up to try the product.[practitioner]"
       },
       {
        "segments": [
         "sensitive-data"
        ],
-       "text": "Sensitive data: What good looks like: Qualification asks about data-processing, health-data and security-review needs.[posthog: company]; Warning sign: Security needs found at contract."
+       "text": "Sensitive data: What good looks like: Qualification asks about data-processing, health-data and security-review needs.[company]; Warning sign: Security needs found at contract."
       }
      ],
      "page": "areas/sdr-bdr.md",
@@ -1317,37 +1094,37 @@
        "segments": [
         "early-stage"
        ],
-       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[gu: survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator: operator]; Warning sign: predictive scoring with few closed deals[operator: operator]"
+       "text": "Early-stage: What changes: founder-led selling leads at 44% of companies under $1M ARR[survey]; What good looks like: A/B/C fit tiers, same-day follow-up[operator]; Warning sign: predictive scoring with few closed deals[operator]"
       },
       {
        "segments": [
         "mid-market"
        ],
-       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[gitsla: company]; Warning sign: MQL means different things to each team[fw2018: company]"
+       "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
       },
       {
        "segments": [
         "enterprise"
        ],
-       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[gu: survey]; What good looks like: account-level scoring; buying groups tracked[fw2021: company]; Warning sign: one junior contact counted as a qualified account[operator: operator]"
+       "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
       },
       {
        "segments": [
         "partner-channel"
        ],
-       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[hubspot25: filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
+       "text": "Partner and channel: What changes: partner-involved customers drove about 49% of HubSpot's 2025 revenue[filing]; What good looks like: deal registration and a written collision rule[unsourced]; Warning sign: channel conflict over a lead"
       },
       {
        "segments": [
         "field-sales"
        ],
-       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator: operator]; Warning sign: round robin across named accounts"
+       "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
       },
       {
        "segments": [
         "usage-based"
        ],
-       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator: operator] customers expand self-serve first, as at Datadog[datadog25: filing]; Warning sign: usage spikes nobody sees"
+       "text": "Usage-based: What changes: consumption is the buying signal; What good looks like: usage thresholds trigger sales or CSM outreach;[operator] customers expand self-serve first, as at Datadog[filing]; Warning sign: usage spikes nobody sees"
       }
      ],
      "page": "connective/lead-lifecycle.md",
@@ -1405,5 +1182,9 @@
   }
  ],
  "guidance_version": 1,
+ "home_areas": [
+  "areas/sdr-bdr.md",
+  "connective/lead-lifecycle.md"
+ ],
  "skill": "revops-lead-lifecycle"
 }
