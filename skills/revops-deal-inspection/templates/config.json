@@ -1,0 +1,89 @@
+{
+  "criteria": [
+    "metrics",
+    "economic_buyer",
+    "decision_criteria",
+    "decision_process",
+    "paper_process",
+    "identify_pain",
+    "champion",
+    "competition"
+  ],
+  "stages": [
+    {
+      "name": "Discovery",
+      "partial": [],
+      "confirmed": []
+    },
+    {
+      "name": "Qualified",
+      "partial": [
+        "identify_pain",
+        "champion"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Solution",
+      "partial": [
+        "metrics",
+        "decision_criteria"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Proposal",
+      "partial": [
+        "economic_buyer",
+        "decision_process"
+      ],
+      "confirmed": [
+        "identify_pain"
+      ]
+    },
+    {
+      "name": "Negotiation",
+      "partial": [
+        "paper_process"
+      ],
+      "confirmed": [
+        "economic_buyer"
+      ]
+    }
+  ],
+  "stage_values": {},
+  "forecast_categories": {},
+  "categories": {
+    "commit": {
+      "confirmed": [
+        "economic_buyer",
+        "decision_process",
+        "paper_process"
+      ],
+      "partial": [
+        "champion"
+      ],
+      "min_stage": "Negotiation"
+    },
+    "best case": {
+      "confirmed": [
+        "identify_pain"
+      ],
+      "partial": [
+        "champion",
+        "economic_buyer"
+      ],
+      "min_stage": "Solution"
+    }
+  },
+  "stale_days": 14,
+  "min_buyer_contacts": 2,
+  "single_thread_min_amount": 0,
+  "push_limit": 2,
+  "fiscal_year_start_month": 1,
+  "period_start": null,
+  "period_end": null,
+  "own_domains": [],
+  "date_order": "auto",
+  "patterns": {}
+}

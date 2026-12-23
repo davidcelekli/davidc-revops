@@ -18,6 +18,7 @@ or a CSV import file with `--execute` after writing a rollback file. The other s
 | [`revops-deal-desk`](skills/revops-deal-desk/SKILL.md) | Are deals priced and approved by the rules, where is margin leaking, does billing match bookings? | ready |
 | [`revops-territories`](skills/revops-territories/SKILL.md) | Which segmentation fits, are territories balanced, what's the smallest fair set of moves? | ready |
 | [`revops-pipeline-health-forecast`](skills/revops-pipeline-health-forecast/SKILL.md) | Is there enough real pipeline, which deals are at risk, and what will close? | ready |
+| [`revops-deal-inspection`](skills/revops-deal-inspection/SKILL.md) | Does each open deal's written evidence, in the buyer's own words, support its stage and forecast category, and how did commit move since the last call? | ready |
 | [`revops-crm-data-audit`](skills/revops-crm-data-audit/SKILL.md) | How trustworthy is the CRM, and what fixes come first? | ready |
 | [`revops-dashboards`](skills/revops-dashboards/SKILL.md) | How do we show it: KPIs against target and the charts that explain them, as one readable page? | ready |
 | [`revops-cpq`](skills/revops-cpq/SKILL.md) | What does this quote cost, does any discount need approval, and can we produce and sign the order form? | ready |
@@ -74,8 +75,8 @@ agents load.
 | [Renewal and expansion](https://davidcelekli.com/wiki/stages/renewal-expansion) | Renewal ownership and timing, churn classification, usage renewals and retention metrics |
 | [The RevOps operating system](https://davidcelekli.com/wiki/stages/revops-operating-system) | Planning and quotas, data model, systems, handoffs, reporting, cadences, enablement and RevOps team design |
 
-Beneath the stages are 83 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
-26 segments and 37 cases, with 588 source notes. Pages are linked by typed relations, so an agent can
+Beneath the stages are 88 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
+26 segments and 39 cases, with 595 source notes. Pages are linked by typed relations, so an agent can
 walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
 
 **Every metric has one machine-readable definition.** Each metric page's header carries:
@@ -332,6 +333,7 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | revops-crm-data-audit | 333 | pass |
 | revops-dashboards | 461 | pass |
 | revops-deal-desk | 374 | pass |
+| revops-deal-inspection | 74 | pass |
 | revops-icp-scoring | 185 | pass |
 | revops-lead-lifecycle | 154 | pass |
 | revops-marketing-performance | 148 | pass |
@@ -372,7 +374,7 @@ and none without the skills. A median plan with the skills took 33 seconds, agai
 The scenarios reuse the same library of notes and the judge is the same model as the writer, so practitioner ratings are still pending.
 Dataset checks and judge repeatability use [Gradia](https://www.gradiahq.com)'s evaluation harness.
 
-`bench/` tests all 19 skills against 100 simulated companies of different sizes, industries, eras and sales
+`bench/` tests the first 19 skills against 100 simulated companies of different sizes, industries, eras and sales
 motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and transactional; AI-native
 start-ups through legacy firms), from 12 people to large groups, in 17 currencies. Each company's CRM, GTM, billing,
 call and document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys and messy
@@ -422,6 +424,7 @@ revops-territories            balanced books, built on fit and potential
 revops-quota-capacity         enough ramped reps for the target, fair quotas, a comp plan that pays for the right things
 revops-marketing-performance  which channels bring pipeline that wins, and what it costs to get it back
 revops-pipeline-health-forecast      coverage, deal risk, forecast
+revops-deal-inspection        whether each commit deal's evidence, in the buyer's words, earns its category
 revops-deal-desk              pricing discipline on the deals that close
 revops-billing-collections    invoice what was sold, collect it, and bill the usage
 revops-onboarding-support     provision, onboard to first value, and meet support targets

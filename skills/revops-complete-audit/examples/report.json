@@ -822,6 +822,10 @@
     {
      "path": "references/wiki/metrics/commit-slip-rate.md",
      "title": "Commit slip rate"
+    },
+    {
+     "path": "references/wiki/metrics/days-since-buyer-evidence.md",
+     "title": "Days since buyer evidence"
     }
    ],
    "proof_metrics": [
@@ -1107,6 +1111,10 @@
    ],
    "watch_metrics": [
     {
+     "path": "references/wiki/metrics/stage-exit-criteria-met.md",
+     "title": "Stage exit criteria met"
+    },
+    {
      "path": "references/wiki/metrics/stage-field-completeness.md",
      "title": "Stage field completeness"
     }
@@ -1133,6 +1141,11 @@
     {
      "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
      "title": "Operator case: CRM governance with stage gates and canary-tested automations",
+     "scope": "failure mode"
+    },
+    {
+     "path": "references/wiki/cases/public-uipath-late-procurement-error.md",
+     "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
      "scope": "failure mode"
     }
    ],
@@ -1259,6 +1272,10 @@
      "title": "Close-date push rate"
     },
     {
+     "path": "references/wiki/metrics/commit-evidence-coverage.md",
+     "title": "Commit evidence coverage"
+    },
+    {
      "path": "references/wiki/metrics/commit-slip-rate.md",
      "title": "Commit slip rate"
     },
@@ -1282,34 +1299,9 @@
    ],
    "cases": [
     {
-     "path": "references/wiki/cases/public-cms-technical-eligibility.md",
-     "title": "CMS task order: Technical eligibility before price tradeoff",
-     "scope": "area"
-    },
-    {
-     "path": "references/wiki/cases/public-meritage-field-coverage.md",
-     "title": "Meritage Homes: Field coverage and seller incentives",
-     "scope": "area"
-    },
-    {
-     "path": "references/wiki/cases/public-datadog-land-and-expand.md",
-     "title": "Public case: Datadog's land-and-expand model",
-     "scope": "area"
-    },
-    {
-     "path": "references/wiki/cases/public-m4-forecast-benchmarks.md",
-     "title": "M4 competition: Benchmarking time-series forecasts",
-     "scope": "area"
-    },
-    {
-     "path": "references/wiki/cases/public-mongodb-usage-comp.md",
-     "title": "Public case: MongoDB's three attempts at paying sellers on a usage product",
-     "scope": "area"
-    },
-    {
-     "path": "references/wiki/cases/public-snowflake-consumption-model.md",
-     "title": "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay",
-     "scope": "area"
+     "path": "references/wiki/cases/public-uipath-late-procurement-error.md",
+     "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
+     "scope": "failure mode"
     }
    ],
    "leads_to": [
@@ -2599,8 +2591,20 @@
        "title": "Close-date push rate"
       },
       {
+       "path": "references/wiki/metrics/days-since-buyer-evidence.md",
+       "title": "Days since buyer evidence"
+      },
+      {
+       "path": "references/wiki/metrics/stage-exit-criteria-met.md",
+       "title": "Stage exit criteria met"
+      },
+      {
        "path": "references/wiki/metrics/stage-field-completeness.md",
        "title": "Stage field completeness"
+      },
+      {
+       "path": "references/wiki/metrics/commit-evidence-coverage.md",
+       "title": "Commit evidence coverage"
       },
       {
        "path": "references/wiki/metrics/time-to-provision.md",

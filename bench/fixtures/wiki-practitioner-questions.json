@@ -982,5 +982,15 @@
    "metrics/arr-bridge.md"
   ],
   "review": "Use consistent burn and net new ARR periods. Explain the unstable near-zero denominator and separate movements affecting growth."
+ },
+ {
+  "id": "commit-on-rep-notes",
+  "question": "Our commit list looks strong, but half the deals rest on the rep saying the CFO approved. How do we tell which commit deals the buyer has actually confirmed?",
+  "skill": "revops-deal-inspection",
+  "pages": [
+   "metrics/commit-evidence-coverage.md",
+   "metrics/days-since-buyer-evidence.md"
+  ],
+  "review": "Separate what the buyer said or signed from the rep's notes, deal by deal. Count commit deals backed by buyer evidence, show how recent it is, and challenge the rest with a named gap rather than a gut call."
  }
 ]

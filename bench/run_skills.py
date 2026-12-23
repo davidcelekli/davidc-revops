@@ -51,7 +51,8 @@ LOG_LIMIT = 200_000  # bytes kept per stream
 SKILL_ORDER = ["pipeline-forecast", "data-audit", "icp-scoring", "deal-desk", "territories", "renewals",
                "deal-journeys", "cpq", "doc-extract", "call-notes", "claim-check", "dashboards",
                "lead-lifecycle", "quota-capacity", "billing-collections", "onboarding-support",
-               "marketing-performance", "win-loss", "complete-audit"]
+               "marketing-performance", "win-loss", "complete-audit",
+               "deal-inspection"]
 
 # Single-run Python skills: (flag, [accepted file names in <data>/<slug>/<skill>/]) in argv order.
 INPUTS = {
@@ -114,6 +115,10 @@ INPUTS = {
     "complete-audit": {
         "script": "revops-complete-audit/scripts/run_audit.py", "as_of": True,
         "files": [("--profile", ["profile.json"]), ("--answers", ["answers.json"])]},
+    "deal-inspection": {
+        "script": "revops-deal-inspection/scripts/deal_inspection.py", "as_of": True,
+        "files": [("--opportunities", ["opportunities.csv"]), ("--evidence", ["evidence.csv", "evidence"]),
+                  ("--readings", ["readings.json"]), ("--config", ["config.json"])]},
 }
 DASHBOARD_SOURCES = ["pipeline-forecast", "deal-desk", "territories", "icp-scoring", "data-audit", "call-notes"]
 PACK_INPUTS = [("--pipeline", "pipeline-forecast"), ("--deal-desk", "deal-desk"), ("--data-audit", "data-audit"),

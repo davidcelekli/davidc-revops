@@ -27,6 +27,7 @@ sources:
   - { id: ebsta24, resource: /sources/ebsta-benchmarks-2024.md }
   - { id: gitcmr, resource: /sources/gitlab-commercial-manager-operating-rhythm.md }
 x-revops-relations:
+  - { rel: signalled_by, to: /metrics/days-since-buyer-evidence.md, note: "the buyer has gone quiet while the deal stays open" }
   - { rel: occurs_in, to: /connective/pipeline-management.md }
   - { rel: signalled_by, to: /metrics/close-date-push-rate.md }
   - { rel: fix_verified_by, to: /metrics/close-date-push-rate.md }

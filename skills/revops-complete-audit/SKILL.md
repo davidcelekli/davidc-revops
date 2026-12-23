@@ -27,6 +27,7 @@ files and interview answers and leaves CRM and other operational systems read-on
 | Sourced vs influenced pipeline, CAC payback by channel, PQL/PQA conversion | `revops-marketing-performance` |
 | How deals move between stages, stage conversion, where they stall | `revops-stage-conversion` |
 | Coverage, deal risk, stale pipeline, forecast categories and accuracy | `revops-pipeline-health-forecast` |
+| Whether each open deal's written evidence supports its stage and forecast category; signer, single-threading, silence, wins without signed paper, the commit bridge | `revops-deal-inspection` |
 | Why deals are won and lost, loss-reason quality, competitors | `revops-win-loss` |
 | Discount, approval and booked-vs-billed checks on deal data | `revops-deal-desk` |
 | Pricing a quote, producing an order form, checking the catalogue and price rules | `revops-cpq` |

@@ -1689,6 +1689,72 @@
      }
     }
    }
+  },
+  "deal-inspection": {
+   "main": {
+    "example_dir": "skills/revops-deal-inspection/examples",
+    "note": "",
+    "files": {
+     "deals.csv": {
+      "format": "csv",
+      "id_columns": [
+       "deal"
+      ],
+      "columns": [
+       "deal",
+       "name",
+       "account",
+       "owner",
+       "amount",
+       "currency",
+       "status",
+       "stage",
+       "evidenced_stage",
+       "next_stage_blocked_by",
+       "category",
+       "category_meaning",
+       "evidenced_category",
+       "gap",
+       "why_not_commit",
+       "close_date",
+       "push_count",
+       "next_step_date",
+       "last_buyer_evidence",
+       "buyer_people",
+       "evidence_items",
+       "signed_paper",
+       "verbal",
+       "moved_into_commit",
+       "confirmed",
+       "partial",
+       "missing",
+       "contradicted_n",
+       "flags"
+      ]
+     },
+     "deal_inspection_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "as_of",
+       "asks",
+       "criteria",
+       "currency",
+       "deals",
+       "evidence_coverage",
+       "findings",
+       "metrics",
+       "notes",
+       "open_deals",
+       "period",
+       "readings",
+       "reconciliation",
+       "rejected_readings",
+       "skill"
+      ]
+     }
+    }
+   }
   }
  }
 }

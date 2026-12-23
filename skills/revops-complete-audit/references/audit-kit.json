@@ -1732,7 +1732,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-siebel-unsigned-contracts.md",
+     "title": "Public case: Siebel misses its quarter on contracts left unsigned in the final days (2005)"
+    }
+   ],
    "caused_by": [
     "/failure-modes/comp-pays-wrong-behaviour.md",
     "/failure-modes/forecast-call-on-stale-data.md",
@@ -1835,6 +1840,10 @@
    ],
    "severity": "medium",
    "signalled_by": [
+    {
+     "path": "/metrics/commit-bridge.md",
+     "title": "Commit bridge"
+    },
     {
      "path": "/metrics/commit-slip-rate.md",
      "title": "Commit slip rate"
@@ -1998,7 +2007,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-uipath-late-procurement-error.md",
+     "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)"
+    }
+   ],
    "caused_by": [],
    "causes": [
     "/failure-modes/forecast-bias.md"
@@ -2106,6 +2120,10 @@
     {
      "path": "/metrics/close-date-push-rate.md",
      "title": "Close-date push rate"
+    },
+    {
+     "path": "/metrics/commit-evidence-coverage.md",
+     "title": "Commit evidence coverage"
     },
     {
      "path": "/metrics/commit-slip-rate.md",
@@ -6157,6 +6175,10 @@
     {
      "path": "/metrics/commit-slip-rate.md",
      "title": "Commit slip rate"
+    },
+    {
+     "path": "/metrics/days-since-buyer-evidence.md",
+     "title": "Days since buyer evidence"
     }
    ],
    "slug": "stale-pipeline",
@@ -7343,6 +7365,10 @@
     {
      "path": "/cases/operator-crm-governance-and-automation-release.md",
      "title": "Operator case: CRM governance with stage gates and canary-tested automations"
+    },
+    {
+     "path": "/cases/public-uipath-late-procurement-error.md",
+     "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)"
     }
    ],
    "caused_by": [
@@ -7453,6 +7479,10 @@
    ],
    "severity": "medium",
    "signalled_by": [
+    {
+     "path": "/metrics/stage-exit-criteria-met.md",
+     "title": "Stage exit criteria met"
+    },
     {
      "path": "/metrics/stage-field-completeness.md",
      "title": "Stage field completeness"
@@ -15020,10 +15050,12 @@
   "/cases/public-retool-payment-recovery.md": "Retool: Failed payment recovery",
   "/cases/public-salesforce-ai-agents-first-year.md": "Public case: Salesforce's first year running AI agents in its own support and sales development",
   "/cases/public-shopify-inbox-buyer-signals.md": "Shopify Inbox: Buyer signals and response guardrails",
+  "/cases/public-siebel-unsigned-contracts.md": "Public case: Siebel misses its quarter on contracts left unsigned in the final days (2005)",
   "/cases/public-snowflake-consumption-model.md": "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay",
   "/cases/public-snyder-wholesale-fulfillment.md": "Snyder Performance Engineering: Wholesale order handoff",
   "/cases/public-street-onboarding-capacity.md": "Street Group: Concurrent onboarding capacity",
   "/cases/public-toast-finance-lift.md": "Toast: Finance and Marketing test demand generation",
+  "/cases/public-uipath-late-procurement-error.md": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
   "/cases/public-yoursurprise-currency.md": "YourSurprise: Currency flows and treasury consolidation",
   "/failure-modes/account-hierarchy-missing.md": "Account hierarchy missing",
   "/failure-modes/agent-workflows-without-an-owner.md": "AI workflows without an owner",
@@ -17350,7 +17382,9 @@
     "/cases/public-datadog-land-and-expand.md",
     "/cases/public-m4-forecast-benchmarks.md",
     "/cases/public-mongodb-usage-comp.md",
-    "/cases/public-snowflake-consumption-model.md"
+    "/cases/public-siebel-unsigned-contracts.md",
+    "/cases/public-snowflake-consumption-model.md",
+    "/cases/public-uipath-late-procurement-error.md"
    ],
    "code": "FCS",
    "failure_modes": [

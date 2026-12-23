@@ -33,6 +33,7 @@ cite the primary source when available, and separate public findings from client
 | "Update the CRM from today's calls", "what changed on these deals?", "fill the blanks from the call notes" | this skill |
 | A Gong, Zoom or Teams transcript, or a rep's own note, and a CRM record to compare it with | this skill |
 | Is the pipeline healthy, which deals are at risk, what will close? | `revops-pipeline-health-forecast` |
+| Does the evidence across all of a deal's calls and emails support its forecast category before the forecast call? | `revops-deal-inspection` |
 | How clean is the CRM overall (duplicates, blanks, stale deals)? | `revops-crm-data-audit` |
 | What does the signed contract say? | `revops-contract-extract` |
 | Writing the call summary or follow-up email itself | not this skill |

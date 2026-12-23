@@ -607,6 +607,16 @@
     "connective/data-model.md"
    ]
   },
+  "cases/public-siebel-unsigned-contracts.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/revenue-forecasting.md",
+    "failure-modes/forecast-bias.md",
+    "metrics/commit-slip-rate.md",
+    "metrics/signed-paper-coverage.md"
+   ]
+  },
   "cases/public-snowflake-consumption-model.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
@@ -644,6 +654,16 @@
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
    "lessons": [
     "areas/marketing.md"
+   ]
+  },
+  "cases/public-uipath-late-procurement-error.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/revenue-forecasting.md",
+    "failure-modes/forecast-without-category-rules.md",
+    "failure-modes/unenforced-stage-requirements.md",
+    "metrics/commit-evidence-coverage.md"
    ]
   },
   "cases/public-yoursurprise-currency.md": {
@@ -2584,6 +2604,16 @@
    ],
    "gap": "the skill reports how many deals moved out of the quarter, not the rate over deals open at the start"
   },
+  "metrics/commit-bridge.md": {
+   "status": "not_testable",
+   "reason": "Computed by the deal inspection skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
+   "skill_gap": true
+  },
+  "metrics/commit-evidence-coverage.md": {
+   "status": "not_testable",
+   "reason": "Computed by the deal inspection skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
+   "skill_gap": true
+  },
   "metrics/commit-slip-rate.md": {
    "status": "tested",
    "grades": "value",
@@ -2703,6 +2733,11 @@
      "cited": true
     }
    ]
+  },
+  "metrics/days-since-buyer-evidence.md": {
+   "status": "not_testable",
+   "reason": "Computed by the deal inspection skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
+   "skill_gap": true
   },
   "metrics/deal-desk-turnaround-time.md": {
    "status": "tested",
@@ -3326,6 +3361,11 @@
     }
    ]
   },
+  "metrics/signed-paper-coverage.md": {
+   "status": "not_testable",
+   "reason": "Computed by the deal inspection skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
+   "skill_gap": true
+  },
   "metrics/signed-plan-acknowledgement-rate.md": {
    "status": "not_testable",
    "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. revops-quota-capacity computes it from a per-seller acknowledgements file at the plan's effective date and 30 days later, and its own tests grade planted unsigned sellers and decoys on an in-year sample. The bench will grade it when the companies are next generated."
@@ -3359,6 +3399,11 @@
      "cited": true
     }
    ]
+  },
+  "metrics/stage-exit-criteria-met.md": {
+   "status": "not_testable",
+   "reason": "Computed by the deal inspection skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
+   "skill_gap": true
   },
   "metrics/stage-field-completeness.md": {
    "status": "tested",

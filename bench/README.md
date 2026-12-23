@@ -1,7 +1,8 @@
-# bench: a synthetic GTM benchmark for all 19 revops skills
+# bench: a synthetic GTM benchmark for the revops skills
 
 `bench/` tests every skill in this pack against simulated companies: 100 in all, 50 in the first two rounds and 50
-more in cohort 3. The original 50 test the first twelve skills; cohort 3 tests all 19. Each company is simulated
+more in cohort 3. The original 50 test the first twelve skills; cohort 3 tests the first 19. Skills added after cohort 3 are graded on open scenarios
+(below), not yet in the simulated worlds. Each company is simulated
 from `max(founding, 2022-01-01)` to the fixed as-of date 2026-11-30: org chart, reps who are hired, ramp and leave, accounts, contacts, deals with stage and close-date history, weekly pipeline snapshots, quotes,
 contracts, invoices, an ARR bridge, health signals, contract documents, call notes, email threads and a
 QBR draft. Known findings ("plants"), look-alikes that must stay quiet ("decoys"), hard cases and messy
@@ -124,7 +125,7 @@ key checks into gradia datasets; `python3 bench/report.py --cases bench/out/<id>
 writes `bench/reports/<id>/REPORT.md` and `scorecard.json`; `python3 bench/gate.py --report
 bench/reports/<id>` passes or fails the run. Don't run the skills or the gate on data whose audit failed.
 
-### Open scenarios for seven more skills
+### Open scenarios for the newer skills
 
 Generate the small public cohort in a fresh directory. Each scenario changes a documented business fact
 and fixes the snapshot date. The generator validates the keys and writes them separately from the inputs.
@@ -133,7 +134,7 @@ and fixes the snapshot date. The generator validates the keys and writes them se
 scratch=$(mktemp -d)
 python3 -m bench.gen.open_cases --out "$scratch/fixtures"
 python3 bench/run_skills.py --run-id open --data "$scratch/fixtures/data" --keys "$scratch/fixtures/keys" \
-  --out "$scratch/runs" --skills lead-lifecycle,quota-capacity,billing-collections,onboarding-support,marketing-performance,win-loss,complete-audit
+  --out "$scratch/runs" --skills lead-lifecycle,quota-capacity,billing-collections,onboarding-support,marketing-performance,win-loss,complete-audit,deal-inspection
 python3 bench/make_cases.py --run-dir "$scratch/runs/open"
 python3 bench/report.py --cases "$scratch/runs/open/cases" --slot candidate \
   --baselines "$scratch/baselines" --out "$scratch/report"
@@ -148,6 +149,7 @@ python3 bench/report.py --cases "$scratch/runs/open/cases" --slot candidate \
 | Partner-led education sale | Attribution corrected on creation day versus reassigned ten days later, with localized CRM timestamps |
 | Regional public procurement | Price versus budget at Discovery, alongside uncertainty for five closed deals |
 | Implementation services audit | Early concessions versus sharing a rate card, plus a five-finding ranking, action owner and proof metric |
+| Commit deals and wins (deal inspection) | A commit deal whose signer is confirmed in the buyer's own words versus one resting on the rep's note; a win on a verbal yes versus a countersigned order form; a reading whose quote isn't in the evidence |
 
 The audit scenarios supply interview judgments and maturity levels. They verify routing to cited findings,
 ranking, scoring coverage and action packaging. [Recommendation review](AUDIT-EVAL.md) describes an independent

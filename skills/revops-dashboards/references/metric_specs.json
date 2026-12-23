@@ -114,6 +114,28 @@
    "window": "point_in_time"
   },
   {
+   "id": "revops.sales-deal-execution.commit_bridge",
+   "slug": "commit-bridge",
+   "title": "Commit bridge",
+   "synonyms": [
+    "commit waterfall"
+   ],
+   "additivity": "additive",
+   "unit": "currency",
+   "window": "period"
+  },
+  {
+   "id": "revops.sales-deal-execution.commit_evidence_coverage",
+   "slug": "commit-evidence-coverage",
+   "title": "Commit evidence coverage",
+   "synonyms": [
+    "evidenced commit share"
+   ],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "point_in_time"
+  },
+  {
    "id": "revops.sales-deal-execution.commit_slip_rate",
    "slug": "commit-slip-rate",
    "title": "Commit slip rate",
@@ -214,6 +236,17 @@
    "additivity": "non_additive",
    "unit": "days",
    "window": "month"
+  },
+  {
+   "id": "revops.sales-deal-execution.days_since_buyer_evidence",
+   "slug": "days-since-buyer-evidence",
+   "title": "Days since buyer evidence",
+   "synonyms": [
+    "buyer silence"
+   ],
+   "additivity": "non_additive",
+   "unit": "days",
+   "window": "point_in_time"
   },
   {
    "id": "revops.sales-deal-execution.deal_desk_turnaround_time",
@@ -746,6 +779,15 @@
    "window": "trailing_12m"
   },
   {
+   "id": "revops.sales-deal-execution.signed_paper_coverage",
+   "slug": "signed-paper-coverage",
+   "title": "Signed paper coverage",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "period"
+  },
+  {
    "id": "revops.revops-operating-system.signed_plan_acknowledgement_rate",
    "slug": "signed-plan-acknowledgement-rate",
    "title": "Signed plan acknowledgement rate",
@@ -777,6 +819,15 @@
    "additivity": "non_additive",
    "unit": "percent",
    "window": "period"
+  },
+  {
+   "id": "revops.sales-deal-execution.stage_exit_criteria_met",
+   "slug": "stage-exit-criteria-met",
+   "title": "Stage exit criteria met",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "point_in_time"
   },
   {
    "id": "revops.sales-deal-execution.stage_field_completeness",

@@ -305,6 +305,61 @@
    "computed_by": []
   },
   {
+   "id": "revops.sales-deal-execution.commit_bridge",
+   "slug": "commit-bridge",
+   "path": "/metrics/commit-bridge.md",
+   "title": "Commit bridge",
+   "synonyms": [
+    "commit waterfall"
+   ],
+   "description": "The movement of the commit forecast from one call to the next, broken into named moves per deal that add up exactly.",
+   "hint": "Commit at the previous call plus new and moved-up deals and amount increases, less moved-down, closed, pushed, removed deals and decreases, must equal commit now; every move names its deal.",
+   "spec": {
+    "kind": "amount",
+    "unit": "currency",
+    "aggregation": "sum",
+    "window": "period",
+    "cohort": "snapshot_in_period",
+    "grain": "forecast",
+    "splits": [
+     "owner"
+    ],
+    "direction": "context"
+   },
+   "additivity": "additive",
+   "computed_by": [
+    "revops-deal-inspection"
+   ]
+  },
+  {
+   "id": "revops.sales-deal-execution.commit_evidence_coverage",
+   "slug": "commit-evidence-coverage",
+   "path": "/metrics/commit-evidence-coverage.md",
+   "title": "Commit evidence coverage",
+   "synonyms": [
+    "evidenced commit share"
+   ],
+   "description": "Share of open commit deals, by count and value, whose written evidence meets the commit rule: signer, decision process and paper process confirmed in the buyer's own words.",
+   "hint": "Open commit deals whose evidence meets every commit requirement / open commit deals; confirmed means the buyer's own quoted words, never a rep note; report value-weighted beside the count.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "point_in_time",
+    "cohort": "active_at_date",
+    "grain": "opportunity",
+    "splits": [
+     "owner",
+     "segment"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-deal-inspection"
+   ]
+  },
+  {
    "id": "revops.sales-deal-execution.commit_slip_rate",
    "slug": "commit-slip-rate",
    "path": "/metrics/commit-slip-rate.md",
@@ -576,6 +631,39 @@
    },
    "additivity": "non_additive",
    "computed_by": []
+  },
+  {
+   "id": "revops.sales-deal-execution.days_since_buyer_evidence",
+   "slug": "days-since-buyer-evidence",
+   "path": "/metrics/days-since-buyer-evidence.md",
+   "title": "Days since buyer evidence",
+   "synonyms": [
+    "buyer silence"
+   ],
+   "description": "Days from the last buyer-side email, call line or document on an opportunity to the as-of date.",
+   "hint": "Calendar days from the latest dated item written or spoken by the buyer's side to the as-of date; seller emails and rep notes don't reset it.",
+   "spec": {
+    "kind": "duration",
+    "unit": "days",
+    "aggregation": "median",
+    "stats": [
+     "median",
+     "share_over_target"
+    ],
+    "clock": "calendar",
+    "window": "point_in_time",
+    "cohort": "active_at_date",
+    "grain": "opportunity",
+    "splits": [
+     "forecast_category",
+     "owner"
+    ],
+    "direction": "lower_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-deal-inspection"
+   ]
   },
   {
    "id": "revops.sales-deal-execution.deal_desk_turnaround_time",
@@ -2013,6 +2101,32 @@
    "computed_by": []
   },
   {
+   "id": "revops.sales-deal-execution.signed_paper_coverage",
+   "slug": "signed-paper-coverage",
+   "path": "/metrics/signed-paper-coverage.md",
+   "title": "Signed paper coverage",
+   "synonyms": [],
+   "description": "Share of deals marked closed won whose evidence holds a signed order form or contract.",
+   "hint": "Closed won deals with a signed or countersigned order form or contract in their evidence / closed won deals in the period; a draft, an unsigned copy or a verbal yes doesn't count.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "period",
+    "cohort": "closed_in_period",
+    "grain": "opportunity",
+    "splits": [
+     "owner",
+     "segment"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-deal-inspection"
+   ]
+  },
+  {
    "id": "revops.revops-operating-system.signed_plan_acknowledgement_rate",
    "slug": "signed-plan-acknowledgement-rate",
    "path": "/metrics/signed-plan-acknowledgement-rate.md",
@@ -2096,6 +2210,32 @@
    },
    "additivity": "non_additive",
    "computed_by": []
+  },
+  {
+   "id": "revops.sales-deal-execution.stage_exit_criteria_met",
+   "slug": "stage-exit-criteria-met",
+   "path": "/metrics/stage-exit-criteria-met.md",
+   "title": "Stage exit criteria met",
+   "synonyms": [],
+   "description": "Share of open opportunities whose written evidence meets the exit criteria of the stage the CRM shows them in.",
+   "hint": "Open deals whose evidence meets every exit criterion of their CRM stage and all earlier stages / open deals with a recognised stage; filled-in fields alone don't count as evidence.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "point_in_time",
+    "cohort": "active_at_date",
+    "grain": "opportunity",
+    "splits": [
+     "stage",
+     "owner"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-deal-inspection"
+   ]
   },
   {
    "id": "revops.sales-deal-execution.stage_field_completeness",
