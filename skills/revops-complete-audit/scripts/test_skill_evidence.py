@@ -445,6 +445,72 @@ class EndToEnd(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+NEW_MODES = {"outbound-without-consent-check": {"MKT-Q12", "SDR-Q12"}, "opt-outs-not-honoured": {"MKT-Q13"},
+             "bulk-sender-rules-unmet": {"MKT-Q14"}, "partner-registration-rules-not-enforced": {"DDK-Q12"}}
+NEW_SKILLS = {"revops-outbound-compliance": "outbound_compliance_summary.json",
+              "revops-partner-deals": "partner_deals_summary.json"}
+
+
+class OutboundAndPartnerModes(unittest.TestCase):
+    """The outbound-compliance and partner-deals findings reach their wiki failure modes through the registry.
+
+    Uses each skill's committed example output, so it needs no skills root."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.ev = os.path.join(self.tmp, "ev")
+        for name in NEW_SKILLS:
+            shutil.copytree(os.path.join(ROOT, "..", name, "examples"), os.path.join(self.ev, name))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def _report(self):
+        out = os.path.join(self.tmp, "out")
+        code, _ = run(["--profile", os.path.join(EX, "profile.json"), "--evidence", self.ev, "--out", out,
+                       "--as-of", "2026-12-11"])
+        self.assertEqual(code, 0)
+        return json.loads(read(os.path.join(out, "report.json"))), read(os.path.join(out, "report.md"))
+
+    def test_example_outputs_raise_each_mode_at_its_questions(self):
+        rep, md = self._report()
+        found = {os.path.basename(f["path"])[:-3]: f for f in rep["findings"]}
+        for mode, questions in NEW_MODES.items():
+            self.assertIn(mode, found)
+            self.assertEqual({h["id"] for h in found[mode]["heard_in"]}, questions, mode)
+            self.assertTrue(found[mode]["skill_evidence"], mode)
+            self.assertIn("references/wiki/failure-modes/%s.md" % mode, md)
+        self.assertLessEqual(set().union(*NEW_MODES.values()), set(rep["skill_evidence"]["answered_from_data"]))
+        # sending without consent or past an opt-out ranks above sender setup and partner rules
+        sev = {m: found[m]["severity"] for m in NEW_MODES}
+        self.assertEqual((sev["outbound-without-consent-check"], sev["opt-outs-not-honoured"]), ("high", "high"))
+
+    def test_each_mode_is_raised_only_by_its_own_checks(self):
+        reg = run_audit.load_json(se.DEFAULT_REGISTRY, "registry")
+        hits = se.hits_by_failure_mode(se.collect(reg, self.ev))
+        prefixes = {"outbound-without-consent-check": ("OC-CON", "OC-PRV", "OC-JUR", "OC-SMS", "OC-CAL"),
+                    "opt-outs-not-honoured": ("OC-SUP",), "bulk-sender-rules-unmet": ("OC-BLK", "OC-TPL"),
+                    "partner-registration-rules-not-enforced": ("PD-EXP", "PD-TND", "PD-INC", "PD-REL", "PD-CRD", "PD-REC")}
+        for mode, pre in prefixes.items():
+            self.assertTrue(hits.get(mode), mode)
+            self.assertTrue(all(h["check"].startswith(pre) for h in hits[mode]), mode)
+
+    def test_clean_outputs_settle_the_questions_with_nothing_heard(self):
+        for name, summary in NEW_SKILLS.items():
+            path = os.path.join(self.ev, name, summary)
+            data = json.loads(read(path))
+            data["findings"] = []
+            write(path, json.dumps(data))
+        rep, _ = self._report()
+        found = {os.path.basename(f["path"])[:-3] for f in rep["findings"]}
+        self.assertFalse(found & set(NEW_MODES))
+        reg = run_audit.load_json(se.DEFAULT_REGISTRY, "registry")
+        ans, _ = se.answers_from_evidence(KIT.q, se.collect(reg, self.ev))
+        for q in set().union(*NEW_MODES.values()):
+            self.assertIn(q, ans)
+            self.assertEqual(ans[q]["heard"], [], q)
+
+
 def _snapshot(root):
     out = []
     for name in ("revops-billing-collections", "revops-onboarding-support"):
