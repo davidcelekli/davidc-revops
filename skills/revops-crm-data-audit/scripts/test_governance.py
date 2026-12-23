@@ -76,7 +76,9 @@ PINNED = {
     # re-pinned 2026-12-11: won_cycle_multiple / won_stage_percentile config and the won_deal_age basis; again
     # for consistency check D3 (the basis now says "over every won deal in the file, no window"; wording only:
     # with the old basis string the new output hashes to the previous pin 16a20660...)
-    "audit_summary.json": "17a979727a86744f0beef7b8f1933a65fd5bd6969e6aa422f6120eb54c5a9398",
+    # re-pinned 2026-12-22: the placeholder_date check runs on deals, so the summary lists it and its
+    # settings, and "Checks run" reads 12 of 14 (81%) for deals; no finding or figure changed.
+    "audit_summary.json": "23fef10f6160e0e3839cc95196f38ed8cfe4c099ad465359cb2d270a89927535",
     "data_dictionary_draft.csv": "e5f7fbaaa8aa58bdf3de6a44756b5c43444fa24622a20db4268fe3b9ac046753",
     "fix_plan.csv": "0ec269363591696f18d73edcdbdd0c3ac65be561d9f8486f8844f80058ed3d9b",
     "issues.csv": "2ef5443ba77470e2ba9f3c4c7e4fbabf48811f9f52a20a5cbd5d10589384129c",
@@ -87,7 +89,9 @@ PINNED = {
     # changed; the report before it hashes to 959a26eb...). Again the same day, with the summary above: no dollar sign
     # when no currency is stated, one sentence and a "currency" key saying so, and a stale reason that names only what
     # was found (every figure is the same).
-    "report.md": "cc066f12eba17bcaa6602cc50f34871aeb189ddc903acd532768f6cab7e3ef07",
+    # re-pinned 2026-12-22: the placeholder_date check runs on deals, so the summary lists it and its
+    # settings, and "Checks run" reads 12 of 14 (81%) for deals; no finding or figure changed.
+    "report.md": "66ea1ee6ccd4084115c479d80733dded845252e3dd79d3e343388ed4ee6c2ea7",
 }
 
 

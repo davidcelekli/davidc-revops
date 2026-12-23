@@ -115,6 +115,16 @@ click or Enter narrows the section to it, with a "Showing: X ×" chip to clear i
 Validation is strict and collects every error at once: unknown keys, missing files or columns,
 bad formats and impossible positions all come back as one JSON error, exit 1.
 
+Name the metric: a widget may take `metric`, the wiki metric it shows (slug, ID, title or a synonym
+such as `"NRR"`; the list is `references/metric_specs.json`, written by the wiki build). The widget is
+then held to that metric's definition. A rate, average or multiple is refused when the chart would add
+it: `agg: sum`, a stacked chart, or several rows per bar or tile, including rows that differ only by a
+filter column, which the page adds when the filter is cleared. A balance (a level at a date, such as
+RPO) is refused on a tile or bar whose data carries a date filter, since the range would add its
+dates. The card names the definition, and stdout lists `metrics` (widget id to metric) so a change to
+a definition shows which panels it touches. A widget without `metric` is checked as before. Data that
+doesn't suit its chart (a line over categories, one point, one bar) gets a note, never a refusal.
+
 ## Pick the chart by the question
 
 | Question | Type | Fields |

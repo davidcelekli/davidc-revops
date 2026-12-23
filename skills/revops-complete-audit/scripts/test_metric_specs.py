@@ -166,5 +166,61 @@ class ShippedWiki(unittest.TestCase):
             self.assertEqual(recs[slug]["computed_by"], sorted(skills))
 
 
+class Additivity(unittest.TestCase):
+    """Whether a metric's values can be summed comes from its spec, so a dashboard never adds a rate."""
+
+    def test_totals_over_a_period_add(self):
+        self.assertEqual(wg.additivity({"kind": "amount", "unit": "currency", "aggregation": "sum",
+                                        "window": "period"}), "additive")
+        self.assertEqual(wg.additivity({"kind": "amount", "unit": "currency", "aggregation": "formula",
+                                        "window": "period"}), "additive")
+
+    def test_a_level_at_a_date_is_a_balance(self):
+        self.assertEqual(wg.additivity({"kind": "amount", "unit": "currency", "aggregation": "sum",
+                                        "window": "point_in_time"}), "balance")
+        self.assertEqual(wg.additivity({"kind": "count", "unit": "count", "aggregation": "latest",
+                                        "window": "month"}), "balance")
+
+    def test_rates_averages_and_per_person_figures_never_add(self):
+        for spec in ({"kind": "ratio", "unit": "percent", "aggregation": "ratio_of_counts", "window": "period"},
+                     {"kind": "count", "unit": "count", "aggregation": "mean", "window": "period"},
+                     {"kind": "amount", "unit": "currency", "aggregation": "ratio_of_sums", "window": "period"},
+                     {"kind": "amount", "unit": "currency_per_person", "aggregation": "formula",
+                      "window": "trailing_12m"},
+                     {"kind": "duration", "unit": "days", "aggregation": "median", "window": "period"},
+                     {}, None):
+            self.assertEqual(wg.additivity(spec), "non_additive", spec)
+
+    def test_the_catalogue_and_the_dashboard_extract_agree(self):
+        with open(os.path.join(wg.DEFAULT_ROOT, "metrics.json"), encoding="utf-8") as fh:
+            recs = {r["id"]: r for r in json.load(fh)["metrics"]}
+        extract = os.path.join(wg.DEFAULT_ROOT, wg.DASHBOARD_SPECS)
+        if not os.path.exists(extract):
+            self.skipTest("revops-dashboards is not installed beside this skill")
+        with open(extract, encoding="utf-8") as fh:
+            dash = json.load(fh)["metrics"]
+        self.assertEqual(len(dash), len(recs))
+        for d in dash:
+            self.assertEqual(d["additivity"], recs[d["id"]]["additivity"], d["slug"])
+            self.assertEqual(d["additivity"], wg.additivity(recs[d["id"]]["spec"]), d["slug"])
+
+    def test_a_stale_dashboard_extract_fails_the_check(self):
+        extract = os.path.join(wg.DEFAULT_ROOT, wg.DASHBOARD_SPECS)
+        if not os.path.exists(extract):
+            self.skipTest("revops-dashboards is not installed beside this skill")
+        pages, _ = wg.load(wg.DEFAULT_ROOT)
+        nodes, edges, _ = wg.build_graph(wg.DEFAULT_ROOT, pages)
+        self.assertNotIn(wg.DASHBOARD_SPECS, wg.check_generated(wg.DEFAULT_ROOT, pages, nodes, edges))
+        with open(extract, encoding="utf-8") as fh:
+            keep = fh.read()
+        try:
+            with open(extract, "w", encoding="utf-8") as fh:
+                fh.write(keep.replace('"non_additive"', '"additive"', 1))
+            self.assertIn(wg.DASHBOARD_SPECS, wg.check_generated(wg.DEFAULT_ROOT, pages, nodes, edges))
+        finally:
+            with open(extract, "w", encoding="utf-8") as fh:
+                fh.write(keep)
+
+
 if __name__ == "__main__":
     unittest.main()

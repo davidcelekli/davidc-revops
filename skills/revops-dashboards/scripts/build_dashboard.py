@@ -34,6 +34,7 @@ sys.path.insert(0, HERE)
 
 import alerts  # noqa: E402
 import fmt  # noqa: E402
+import metric_guard as mg  # noqa: E402
 import palette_check as pc  # noqa: E402
 import revenue_types as rt  # noqa: E402
 import story  # noqa: E402
@@ -75,7 +76,7 @@ TYPE_SIZE.update(rt.TYPE_SIZE)
 
 TOP_KEYS = {"title", "subtitle", "as_of", "source", "filters", "takeaways", "widgets", "notes", "targets",
             "fiscal_year_start_month", "sections", "alerts", "date_order"}
-COMMON = {"type", "title", "so_what", "data", "format", "position", "note", "id", "subtitle"}
+COMMON = {"type", "title", "so_what", "data", "format", "position", "note", "id", "subtitle", "metric"}
 TYPE_KEYS = {
     "line": {"x", "y", "series", "agg", "sort", "x_label", "y_label", "control"},
     "area": {"x", "y", "series", "agg", "sort", "x_label", "y_label"},
@@ -383,6 +384,14 @@ def validate_spec(spec, base):
                 errors.append(f"{name}: control limits work on a single-series line (no series, one y column)")
         if w.get("bins") is not None and (not isinstance(w["bins"], int) or not 2 <= w["bins"] <= 100):
             errors.append(f"{name}: bins must be 2-100")
+        metric_rec = None
+        if "metric" in w:
+            if t == "text":
+                errors.append(f"{name}: a text widget shows no metric")
+            else:
+                metric_rec, merr = mg.resolve(w["metric"])
+                if merr:
+                    errors.append(f"{name}: {merr}")
         if t in rt.TYPES:
             errors += rt.validate(w, name, base, cache, spec)
             continue
@@ -418,6 +427,8 @@ def validate_spec(spec, base):
             if tables.find_column(tbl["columns"], col) is None:
                 errors.append(f"{name}: column '{col}' ({role}) is not in {data} "
                               f"(columns: {', '.join(tbl['columns'][:30])})")
+        if metric_rec is not None:
+            errors += mg.check(w, name, metric_rec, tbl, tables.find_column, sorted(date_filters))
         for f in filter_hits:
             c = tables.find_column(tbl["columns"], f)
             if c is not None:
@@ -603,10 +614,34 @@ def _parse_num_col(rows, col, stats):
     return out
 
 
-def additive(how, pattern):
-    """Values that can be added into an "Other": counts and amounts, never rates, shares or multiples."""
+def additive(how, pattern, metric=None):
+    """Values that can be added into an "Other": counts and amounts, never rates, shares or multiples.
+    A widget that names a wiki metric is decided by the metric's definition; otherwise by the format."""
+    if metric is not None:
+        return mg.additive(how, metric)
     p = (pattern or "").strip()
     return how in ("sum", "count") and "%" not in p and not p.endswith("x")
+
+
+# labels that name a period, so a line over them is a trend: 2026, 2026-Q1, Q1 2026, FY26, 2026-H2, 2026-03, Mar 2026
+PERIOD_LABEL = re.compile(r"(?i)(fy\s?)?\d{2,4}|(\d{4}[-\s]?(q[1-4]|h[12]|\d{1,2}))|((q[1-4]|h[12])[-\s]?(fy\s?)?\d{2,4})"
+                          r"|((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[-\s]?\d{2,4})")
+
+
+def shape_notes(t, xtype, xs, totals, dates_noted=False):
+    """Say when the data doesn't fit the chart it was given. Notes only: the chart is still drawn as asked."""
+    notes = []
+    shown = [x for x in xs if totals.get(x) is not None]
+    if t in ("line", "area"):
+        periods = shown and all(PERIOD_LABEL.fullmatch(str(x).strip()) for x in shown)
+        if xtype != "time" and not periods and not dates_noted and len(shown) > 1:
+            notes.append("The x values aren't dates, so the line joins them in the order shown; "
+                         "a column chart compares categories better.")
+        if len(shown) == 1:
+            notes.append("There is only one point, so this can't show a trend: a tile or the table reads better.")
+    elif t in ("hbar", "column", "grouped_bar", "stacked_column") and len(shown) == 1:
+        notes.append("There is only one bar, so there is nothing to compare: a tile reads better.")
+    return notes
 
 
 def _detect_x(values):
@@ -630,6 +665,10 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
     if t == "text":
         model["text_html"] = mini_markdown(w["text"])
         return model
+    metric_rec = mg.resolve(w["metric"])[0] if "metric" in w else None
+    if metric_rec is not None:
+        # lineage: the page and stdout say which wiki definition the widget is held to
+        model["metric"] = {k: metric_rec[k] for k in ("id", "slug", "title", "additivity")}
     if t in rt.TYPES:
         return rt.prepare(w, model, base, cache, spec or {})
     path = os.path.normpath(os.path.join(base, w["data"]))
@@ -737,7 +776,7 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
         if len(ycols) > 1:
             series = [humanize(re.sub(r"_pct$", "", c)) for c in ycols]
             mapping = {s: s for s in series}
-        elif scol and len(totals) > series_cap and not additive(how0, fmt_):
+        elif scol and len(totals) > series_cap and not additive(how0, fmt_, metric_rec):
             # a rate, share or average can't be added into "Other": keep the largest series, say the rest are left out
             series = sorted(totals, key=lambda k: (-abs(totals[k]), str(k)))[:series_cap]
             keep_s = set(series)
@@ -786,7 +825,7 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
             # "Other" is a sum, so it is only honest when the values add up: sum or count over raw rows.
             # One row per bar (an already-computed rate, score or average) is cut to the top bars instead.
             per_x = Counter(r["x"] for r in long)
-            if additive(how, fmt_) and max(per_x.values()) > 1:
+            if additive(how, fmt_, metric_rec) and max(per_x.values()) > 1:
                 keep = set(xs[:limit - 1])
                 model["notes"].append(f"{len(xs) - limit + 1} smaller bars are folded into Other.")
                 for r in long:
@@ -803,6 +842,7 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
         data = _cap(data, keys, fkeys, model, measures, how)
         model["series"] = [s for s in series if s != ""] if scol or len(ycols) > 1 else []
         model["colors"] = {s: ("other" if s == "Other" else k + 1) for k, s in enumerate(model["series"])}
+        model["notes"] += shape_notes(t, xtype, xs, xt0, bool(dates["note"]))
         model["opts"].update({"xType": xtype, "xOrder": xs, "agg": how,
                               "x_label": w.get("x_label") or humanize(w["x"]),
                               "y_label": w.get("y_label") or unit_label(humanize(re.sub(r"_pct$", "", ycols[0])) if len(ycols) == 1 else "Value", fmt_)})
@@ -1032,7 +1072,8 @@ def _cap(data, keys, fkeys, model, measures, how):
     if len(data) <= ROW_CAP:
         return data
     dates = [k for k in fkeys if k in set(model.get("_date_keys", ()))]
-    if dates:
+    if (model.get("metric") or {}).get("additivity") == "balance":
+        dates = []      # a balance's dates never add, so a month can't stand for the dates inside it
         for r in data:
             for k in dates:
                 if isinstance(r.get(k), str):
@@ -1377,6 +1418,9 @@ def widget_html(w, row0, level):
         h.append(f'<div class="tablewrap">{static_table(w)}</div>')
         h.append('<div class="state" hidden role="status"></div>')
     notes = list(w.get("notes") or []) + ([w["note"]] if w.get("note") else [])
+    if w.get("metric"):
+        notes.append(f"Definition: {w['metric']['title']}, as defined in the RevOps wiki "
+                     f"(metric {w['metric']['slug']}).")
     if notes:
         h.append('<p class="note">' + " ".join(esc(n) for n in notes) + "</p>")
     h.append("</section>")
@@ -1568,6 +1612,9 @@ def build(spec_path, out_dir, theme_path=None, redash=False, write_spec=False, f
             json.dump(spec, fh, indent=2, ensure_ascii=False)
     result = {"html": "dashboard.html", "bytes": len(doc.encode("utf-8")), "widgets": len(page["widgets"]),
               "notes": {w["title"]: w["notes"] for w in page["widgets"] if w["notes"]}}
+    metrics = {w["id"]: w["metric"]["slug"] for w in page["widgets"] if w.get("metric")}
+    if metrics:
+        result["metrics"] = metrics     # which widget shows which wiki metric: what a definition change touches
     if page.get("alerts"):
         result["alerts"] = alerts.counts(page["alerts"])
     if redash:

@@ -244,6 +244,10 @@ DEFAULTS = {
     "stage_window_days": 365,         # [pack default]
     "min_deals_for_stage_share": 50,  # [pack default]
     "placeholder_share": 0.20,        # [pack default]
+    # dates a system or an import writes when the real one is missing; any date before the first or after the
+    # last year below is treated the same way [pack default]
+    "placeholder_dates": ["1900-01-01", "1970-01-01", "2099-12-31", "9999-12-31"],
+    "placeholder_date_years": [1901, 2098],
     "placeholder_values": ["other", "unknown", "n/a", "na", "none", "-", "tbd", "not specified"],
     "underused_fill": 0.05,           # [pack default]
     "new_field_days": 183,            # Salesforce cleanup module [company]
@@ -328,6 +332,7 @@ CHECKS = {
     "unused_field": ("Unused and underused fields", None, "M", "CRM admin"),
     "field_ownership": ("Fields with no owner or source system", None, "S", "RevOps lead"),
     "unreadable_value": ("Dates and amounts that can't be read", "validity", "S", "CRM admin"),
+    "placeholder_date": ("Placeholder dates standing in for a missing one", "validity", "S", "CRM admin"),
     "lost_without_reason": ("Closed-lost deals with no real loss reason", "completeness", "S",
                             "reps, chased by sales managers"),
     "invalid_email": ("Malformed contact emails", "validity", "S", "RevOps"),
@@ -396,11 +401,11 @@ SEV_RANK = {"high": 0, "medium": 1, "low": 2}
 OBJECT_CHECKS = {
     "opportunity": ["duplicate_id", "duplicate_deal", "required_field_blank", "no_next_step", "zero_amount",
                     "past_close_date", "stale_deal", "repeat_pushes", "picklist_sprawl", "single_threaded", "orphan",
-                    "unreadable_value", "lost_without_reason"],
+                    "unreadable_value", "placeholder_date", "lost_without_reason"],
     "account": ["duplicate_account", "duplicate_id", "required_field_blank", "picklist_sprawl", "orphan",
                 "account_hierarchy", "unreadable_value"],
     "contact": ["duplicate_contact", "duplicate_id", "required_field_blank", "picklist_sprawl", "orphan",
-                "unreadable_value", "invalid_email", "role_mailbox", "junk_record", "email_domain_mismatch",
+                "unreadable_value", "placeholder_date", "invalid_email", "role_mailbox", "junk_record", "email_domain_mismatch",
                 "bounced_email", "inactive_contact"],
 }
 KEY_COLUMNS = {n for kind in ALIASES.values() for canon, names in kind.items()
@@ -2719,6 +2724,24 @@ class Audit:
         used = sum(1 for r in rows if (num(r["_used"]) or 0) > 0 or truthy(r["_used"]))
         return {"score": round(used / len(rows), 3), "records": len(rows), "passed": used}
 
+    def check_placeholder_dates(self, kind, rows, cols):
+        """Dates that read cleanly but stand in for a missing one (1900-01-01, 9999-12-31): every age, staleness
+        and close-date figure built on them is wrong, and an open deal closing in 9999 never looks overdue."""
+        self.ran("placeholder_date", [kind])
+        listed = {str(d)[:10] for d in self.cfg.get("placeholder_dates") or []}
+        lo, hi = (list(self.cfg.get("placeholder_date_years") or [1901, 2098]) + [None, None])[:2]
+        for r in rows:
+            for col in cols:
+                v = r.get(col)
+                if isinstance(v, Unread) or not isinstance(v, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+                    continue
+                year = int(v[:4])
+                if v in listed or (lo and year < lo) or (hi and year > hi):
+                    amount = self.amt(r) if kind == "opportunity" else 0
+                    self.add(r.get("id"), kind, "placeholder_date", "medium", amount, r.get("owner"),
+                             f"{col} is {v}, a placeholder for a missing date: figures that use it are wrong "
+                             f"until the real date is entered", key=col)
+
     def check_dates(self):
         any_dates = False
         self.date_notes = []
@@ -2739,6 +2762,8 @@ class Audit:
             stats = self.date_stats.get(kind) or {}
             if not stats:
                 continue
+            if kind != "account":   # an account's only date is its created date, which no figure here uses
+                self.check_placeholder_dates(kind, rows, [c for c in stats if not c.startswith("_")])
             any_dates = True
             self.ran("unreadable_value", [kind])
             for r in rows:
@@ -3027,6 +3052,7 @@ FIX_TEXT = {
     "inactive_contact": "Review the archive list of contacts with no activity in a year, then archive (see archive_proposals.csv)",
     "field_ownership": "Name one owner and a source system for every field, important fields first",
     "unreadable_value": "Fix dates and amounts that can't be read, then restrict the fields to one format",
+    "placeholder_date": "Enter the real dates where a placeholder (1900-01-01, 9999-12-31) stands in, and stop the import or default that writes it",
     "undocumented_field": "Write a data dictionary entry (meaning, allowed values, owner, users) for each field, key fields first",
     "duplicate_meaning_field": "Keep one field per meaning: map the copy's values into it, then hide and retire the copy",
     "catch_all_picklist": "Replace catch-all picklist values (Other, Misc) with specific ones, or require a reason when picked",

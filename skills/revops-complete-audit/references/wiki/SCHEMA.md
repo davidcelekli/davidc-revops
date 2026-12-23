@@ -27,7 +27,7 @@ references/wiki/              the bundle root
   CONTEXT.md                  routing: which pages to load for which task
   SCHEMA.md                   this file
   graph.json                  generated nodes and edges (do not edit by hand)
-  metrics.json                generated metric catalogue: ID, names, hint, spec, skills (do not edit)
+  metrics.json                generated metric catalogue: ID, names, hint, spec, additivity, skills (do not edit)
   metric-vocabulary.json      the closed values a metric spec may use
   glossary.md                 one definition per term, each with an anchor
   overview.md                 layer 0: the whole revenue engine on one page (start here)
@@ -429,6 +429,13 @@ x-revops-spec: { kind: ratio, unit: percent, aggregation: ratio_of_sums, window:
 The build writes `metrics.json`: one record per metric with its ID, names, hint, spec and the skills
 that compute it (from `../skill-registry.json`). Skills' behaviour tests read it, so a spec that no
 longer matches what a skill computes fails that skill's tests.
+
+Each record also carries `additivity`, derived from the spec, never written on a page: `additive` (a money
+or count total over a period, which adds across rows and periods), `balance` (a money or count level at a
+date: rows at one date add, dates never do) or `non_additive` (rates, averages, medians, multiples and
+per-person figures). Anything the rule doesn't recognise is `non_additive`. The build also writes the
+extract `revops-dashboards/references/metric_specs.json` when that skill sits beside this one, so a
+dashboard widget can name a metric and be refused when it would add values that don't add.
 
 ### Connective Topic
 
