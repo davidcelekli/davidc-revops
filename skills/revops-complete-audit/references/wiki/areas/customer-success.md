@@ -446,6 +446,8 @@ usage and adoption warn earlier than renewal dates.[^a16zret]
 - Net and gross revenue retention before and after an AI rollout, and share of CSM time on
   customer-facing work.[^bain]
 
+Who may be asked to be a reference, and how often, is set in the [Reference programme policy](../templates/reference-programme-policy.md).
+
 ## Metrics
 
 - [Health score churn lift](../metrics/health-score-churn-lift.md): whether the score predicts churn.

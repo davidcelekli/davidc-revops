@@ -998,7 +998,12 @@
    "stages": [
     "/stages/revops-operating-system.md"
    ],
-   "templates": [],
+   "templates": [
+    {
+     "path": "/templates/customer-communication-rule.md",
+     "title": "Customer communication rule"
+    }
+   ],
    "title": "AI workflows without an owner"
   },
   {
@@ -1266,6 +1271,10 @@
     "/stages/revops-operating-system.md"
    ],
    "templates": [
+    {
+     "path": "/templates/booking-rules.md",
+     "title": "Booking rules: when a deal counts as booked"
+    },
     {
      "path": "/templates/closed-won-handoff-package.md",
      "title": "Closed-won handoff package"
@@ -2387,7 +2396,12 @@
     "/stages/delivery-customer-success.md",
     "/stages/sales-deal-execution.md"
    ],
-   "templates": [],
+   "templates": [
+    {
+     "path": "/templates/customer-communication-rule.md",
+     "title": "Customer communication rule"
+    }
+   ],
    "title": "Custom deal sold without a feasibility check"
   },
   {
@@ -6774,7 +6788,12 @@
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
-   "templates": [],
+   "templates": [
+    {
+     "path": "/templates/buyer-signing-authority-checklist.md",
+     "title": "Who signs at the buyer: signing authority checklist"
+    }
+   ],
    "title": "Security review found late"
   },
   {
@@ -7306,12 +7325,24 @@
    ],
    "templates": [
     {
+     "path": "/templates/booking-rules.md",
+     "title": "Booking rules: when a deal counts as booked"
+    },
+    {
+     "path": "/templates/customer-communication-rule.md",
+     "title": "Customer communication rule"
+    },
+    {
      "path": "/templates/deal-desk-intake-form.md",
      "title": "Deal desk intake form and SLA"
     },
     {
      "path": "/templates/discount-approval-matrix.md",
      "title": "Discount approval matrix"
+    },
+    {
+     "path": "/templates/mfn-clause-review.md",
+     "title": "MFN clause review"
     }
    ],
    "title": "Side terms agreed outside the deal desk"
@@ -7430,7 +7461,12 @@
    "stages": [
     "/stages/sales-deal-execution.md"
    ],
-   "templates": [],
+   "templates": [
+    {
+     "path": "/templates/buyer-signing-authority-checklist.md",
+     "title": "Who signs at the buyer: signing authority checklist"
+    }
+   ],
    "title": "Single-threaded deals"
   },
   {
@@ -8694,6 +8730,10 @@
     {
      "path": "/templates/discount-approval-matrix.md",
      "title": "Discount approval matrix"
+    },
+    {
+     "path": "/templates/mfn-clause-review.md",
+     "title": "MFN clause review"
     }
    ],
    "title": "Unclear discount authority"
@@ -17244,6 +17284,8 @@
   "/segments/usage-based.md": "Usage-based",
   "/templates/automation-change-control-checklist.md": "Automation change-control checklist",
   "/templates/board-and-all-hands-deck-outline.md": "Board deck outline and all-hands revenue slide set",
+  "/templates/booking-rules.md": "Booking rules: when a deal counts as booked",
+  "/templates/buyer-signing-authority-checklist.md": "Who signs at the buyer: signing authority checklist",
   "/templates/closed-won-handoff-package.md": "Closed-won handoff package",
   "/templates/comp-plan-change-checklist.md": "Comp plan change checklist by country",
   "/templates/customer-health-score-spec.md": "Customer health score spec",
@@ -17254,6 +17296,7 @@
   "/templates/gtm-data-dictionary.md": "GTM data dictionary",
   "/templates/lead-account-routing-spec.md": "Lead and account routing rules spec",
   "/templates/lost-deal-revisit-rules.md": "Lost-deal revisit rules",
+  "/templates/mfn-clause-review.md": "MFN clause review",
   "/templates/month-end-lookback-and-qbr-agenda.md": "Month-end lookback and QBR agenda",
   "/templates/opportunity-stage-definitions.md": "Opportunity stage definitions",
   "/templates/pipeline-hygiene-checklist.md": "Weekly pipeline hygiene checklist and report spec",
@@ -17649,6 +17692,7 @@
    ],
    "stage": "/stages/contract-to-cash.md",
    "templates": [
+    "/templates/booking-rules.md",
     "/templates/closed-won-handoff-package.md"
    ],
    "title": "Closed-won handoff"
@@ -18379,7 +18423,8 @@
    "stage": "/stages/sales-deal-execution.md",
    "templates": [
     "/templates/deal-desk-intake-form.md",
-    "/templates/discount-approval-matrix.md"
+    "/templates/discount-approval-matrix.md",
+    "/templates/mfn-clause-review.md"
    ],
    "title": "Deal desk"
   },
@@ -19127,7 +19172,9 @@
     }
    ],
    "stage": "/stages/sales-deal-execution.md",
-   "templates": [],
+   "templates": [
+    "/templates/buyer-signing-authority-checklist.md"
+   ],
    "title": "Procurement, security and compliance review"
   },
   {

@@ -172,6 +172,8 @@ The check compares what was booked in the CRM with what the customer signed, fie
 - [Booking accuracy](../metrics/booking-accuracy.md): first-time pass rate of the check.
 - Quote-to-opportunity mismatches, from the operator's list.[^operator]
 
+Templates for the checks at booking: [Booking rules](../templates/booking-rules.md) and [Who signs at the buyer](../templates/buyer-signing-authority-checklist.md).
+
 ### Provisioning and delivery
 
 Provisioning gives the customer what they bought: accounts, seats, features, keys, data feeds or credit balances. It is done by hand from the order form,[^operator] through a ticket to a delivery team, or automatically when the CRM passes the parameters to the product.[^operator] Manual set-up brings delay, typing errors and deals won but never provisioned;[^operator][^mgi] automatic set-up needs an error queue, because a wrong CRM field provisions the wrong thing silently.[^unsourced]

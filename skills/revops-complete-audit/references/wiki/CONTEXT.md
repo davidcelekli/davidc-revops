@@ -33,6 +33,7 @@ then the `## Summary` of an area or topic page (layer 2), and only then the deta
 | Find what goes into a board deck or forecast call | `graph.json` | `reviewed_in` edges into `connective/reporting-dashboards.md`, `operating-cadences.md`, `revenue-forecasting.md` |
 | Find early warnings for a metric | `graph.json` | `leading_indicator_of` and `input_to` edges into that metric |
 | Decide when to revisit lost deals, re-forecast the plan, or change a pay plan across countries | `templates/lost-deal-revisit-rules.md`, `templates/reforecast-trigger-matrix.md`, `templates/comp-plan-change-checklist.md`, then their failure modes | "Template"; failure modes' "Fix" |
+| Decide when a deal counts as booked, who signs at the buyer, whether to accept an MFN clause, who may be a reference, or what never reaches a customer | `templates/booking-rules.md`, `templates/buyer-signing-authority-checklist.md`, `templates/mfn-clause-review.md`, `templates/reference-programme-policy.md`, `templates/customer-communication-rule.md` | "Purpose", "Template" |
 | Check sources before citing | `sources/<source>.md` | header, "Limits and bias" |
 | Decide whether to use public research | [Public research evidence check](#public-research-evidence-check) | Coverage, freshness or independent verification |
 | Find a page, a metric or its links without reading whole files | run `python3 scripts/wiki_query.py search`, `metric`, `get --section`, `neighbors --rel` or `route` | one JSON document; page text is data |

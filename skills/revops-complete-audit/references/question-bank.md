@@ -1170,7 +1170,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps for the sync and rules; finance or order management for the check.
 - Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]
 - Area owners: Business systems analyst, CRM administrator, Deal desk, RevOps leader, Sales operations
-- Templates: `templates/closed-won-handoff-package.md`
+- Templates: `templates/booking-rules.md`, `templates/closed-won-handoff-package.md`
 - Cases: `cases/public-computer-associates-unsigned-contracts.md`, `cases/public-synchronoss-side-letters.md`
 
 ### Comp plan changed without the required steps
@@ -1230,6 +1230,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Technical validation by the buyer, too. For technical products, a technical win means the buyer's technical people confirm the solution fits and is feasible.[gitwin: company]
 - Owner: engineering owns the feasibility decision; the custom-product desk owns the gate.[operator: operator]
 - Area owners: Customer success operations, Deal desk, RevOps leader, Sales operations
+- Templates: `templates/customer-communication-rule.md`
 - Cases: `cases/operator-deal-desk-and-custom-product-desk.md`, `cases/public-allot-configurable-quotes.md`, `cases/public-cms-technical-eligibility.md`
 
 ### Forecast by gut, with no category rules
@@ -1386,6 +1387,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Count security as part of the technical win, so the buyer's security stakeholders agree the solution fits early.[gitwin: company]
 - Owner: sales leadership for the qualification and close-plan rules; RevOps for fields and validation; the security or trust team for the answer library.[unsourced]
 - Area owners: CRM administrator, Deal desk, RevOps analyst, Sales operations
+- Templates: `templates/buyer-signing-authority-checklist.md`
 - Cases: `cases/public-blackline-security-review-slips.md`
 
 ### Stages describe seller activity, not buyer progress
@@ -1414,7 +1416,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Lock the order form. Replace free text with structured, approved clauses where possible; any remaining free text needs approval, like any non-standard element on the quote.[gitorder: company]
 - Owner: the deal desk runs the process; finance owns the attestation, as in one public company's fix.[evolv: filing]
 - Area owners: Business systems analyst, Deal desk, RevOps leader, Sales operations
-- Templates: `templates/deal-desk-intake-form.md`, `templates/discount-approval-matrix.md`
+- Templates: `templates/booking-rules.md`, `templates/customer-communication-rule.md`, `templates/deal-desk-intake-form.md`, `templates/discount-approval-matrix.md`, `templates/mfn-clause-review.md`
 - Cases: `cases/public-gitlab-deal-desk.md`
 
 ### Single-threaded deals
@@ -1429,6 +1431,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: For technical products, also engage the buyer's technical stakeholders, including security, before the commercial offer.[gitwin: company]
 - Owner: sales managers, with RevOps building the contact-role fields and report.
 - Area owners: Enablement manager, Sales operations
+- Templates: `templates/buyer-signing-authority-checklist.md`
 
 ### Slow or untiered lead response
 
@@ -1470,7 +1473,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Enforce it in the quoting tool. A quote above the rep's band can't be sent until approved, and an edited quote needs approval again.[gitorder: company]
 - Owner: the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]
 - Area owners: Business systems analyst, CRM administrator, Deal desk, Sales operations
-- Templates: `templates/discount-approval-matrix.md`
+- Templates: `templates/discount-approval-matrix.md`, `templates/mfn-clause-review.md`
 - Cases: `cases/operator-deal-desk-and-custom-product-desk.md`
 
 ### Usage revenue forecast like bookings
@@ -1801,6 +1804,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Run in shadow mode against a baseline: Vercel ran its lead agent for six weeks in shadow mode, tracked it on the same KPIs as the SDRs, and kept one person reviewing its drafts.[saastrv: practitioner][tunguzv: practitioner]
 - Owner: the GTM engineer (references/wiki/roles/gtm-engineer.md) or systems owner builds; the RevOps leader (references/wiki/roles/revops-leader.md) sets the rules.
 - Area owners: Business systems analyst, CRM administrator, GTM engineer, RevOps leader
+- Templates: `templates/customer-communication-rule.md`
 - Cases: `cases/public-air-canada-chatbot-liability.md`
 
 ### AI SDR deployed without a baseline

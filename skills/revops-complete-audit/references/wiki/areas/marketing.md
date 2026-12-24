@@ -279,6 +279,8 @@ Examples:
 - [MQL acceptance rate](../metrics/mql-acceptance-rate.md).
 - Enrichment match rate: share of inbound records matched to an account.[^clayanth]
 
+Customer references, logos and quotes follow the [Reference programme policy](../templates/reference-programme-policy.md).
+
 ## Metrics
 
 - [Sourced pipeline share](../metrics/sourced-pipeline-share.md): how much new pipeline marketing, BDRs, AEs, partners and the product each create.
