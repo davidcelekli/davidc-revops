@@ -341,7 +341,16 @@
     "/segments/enterprise.md",
     "/segments/mid-market.md"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-computer-associates-unsigned-contracts.md",
+     "title": "Public case: Computer Associates charged over software contracts signed after quarter end (1998–2000, charged 2004)"
+    },
+    {
+     "path": "/cases/public-synchronoss-side-letters.md",
+     "title": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)"
+    }
+   ],
    "caused_by": [
     "/failure-modes/manual-provisioning-after-close.md"
    ],
@@ -734,6 +743,10 @@
     {
      "path": "/cases/public-snowflake-consumption-model.md",
      "title": "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay"
+    },
+    {
+     "path": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+     "title": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)"
     }
    ],
    "caused_by": [
@@ -1534,7 +1547,16 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-hp-quarter-end-discount-pattern.md",
+     "title": "Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)"
+    },
+    {
+     "path": "/cases/public-marvell-quarter-end-pull-ins.md",
+     "title": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)"
+    }
+   ],
    "caused_by": [],
    "causes": [],
    "description": "Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.",
@@ -1635,7 +1657,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-xl-fleet-stale-pipeline.md",
+     "title": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)"
+    }
+   ],
    "caused_by": [
     "/failure-modes/seller-activity-stages.md",
     "/failure-modes/stale-pipeline.md"
@@ -3613,7 +3640,12 @@
     "/segments/plg.md",
     "/segments/usage-based.md"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-unity-runtime-fee.md",
+     "title": "Public case: Unity announces a per-install fee, apologises and later cancels it (2023)"
+    }
+   ],
    "caused_by": [],
    "causes": [],
    "description": "A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn.",
@@ -3834,7 +3866,16 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-marvell-quarter-end-pull-ins.md",
+     "title": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)"
+    },
+    {
+     "path": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+     "title": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)"
+    }
+   ],
    "caused_by": [
     "/failure-modes/unplanned-ramp-and-attrition.md"
    ],
@@ -3956,7 +3997,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-synchronoss-side-letters.md",
+     "title": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)"
+    }
+   ],
    "caused_by": [
     "/failure-modes/quotes-outside-the-crm.md"
    ],
@@ -5021,7 +5067,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-blackline-security-review-slips.md",
+     "title": "Public case: BlackLine's deals slip as buyers' security, risk and compliance teams join longer reviews (2026)"
+    }
+   ],
    "caused_by": [],
    "causes": [
     "/failure-modes/stale-pipeline.md"
@@ -6076,7 +6127,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-xl-fleet-stale-pipeline.md",
+     "title": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)"
+    }
+   ],
    "caused_by": [
     "/failure-modes/reviews-without-actions.md",
     "/failure-modes/sdr-handoff-without-criteria.md",
@@ -6528,7 +6584,16 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-arca-territory-balance.md",
+     "title": "Public case: Embotelladoras ARCA replaces hand-drawn, unbalanced sales territories with a balancing model (2010)"
+    },
+    {
+     "path": "/cases/public-dynatrace-account-resegmentation.md",
+     "title": "Public case: Dynatrace re-segments toward its largest accounts and moves over 30% of accounts to new reps (2024)"
+    }
+   ],
    "caused_by": [
     "/failure-modes/segments-dont-predict-deals.md"
    ],
@@ -6628,7 +6693,12 @@
     "/segments/hybrid-pricing.md",
     "/segments/usage-based.md"
    ],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-jackson-water-unbilled.md",
+     "title": "Public case: Jackson, Mississippi residents report no water bills after a meter and billing rollout (2020)"
+    }
+   ],
    "caused_by": [],
    "causes": [],
    "description": "The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate.",
@@ -15054,10 +15124,14 @@
   "/cases/operator-support-tiering-and-health-score.md": "Operator case: tiering support by customer value, with a health score checked against churn",
   "/cases/operator-usage-credits-and-early-renewal.md": "Operator case: prepaid credits, burn-down and early renewal",
   "/cases/public-allot-configurable-quotes.md": "Allot: Product compatibility and margin at quote approval",
+  "/cases/public-arca-territory-balance.md": "Public case: Embotelladoras ARCA replaces hand-drawn, unbalanced sales territories with a balancing model (2010)",
   "/cases/public-bag-late-targets.md": "Public case: German Federal Labour Court awards damages for targets set too late (2025)",
+  "/cases/public-blackline-security-review-slips.md": "Public case: BlackLine's deals slip as buyers' security, risk and compliance teams join longer reviews (2026)",
   "/cases/public-cms-technical-eligibility.md": "CMS task order: Technical eligibility before price tradeoff",
+  "/cases/public-computer-associates-unsigned-contracts.md": "Public case: Computer Associates charged over software contracts signed after quarter end (1998–2000, charged 2004)",
   "/cases/public-daikin-quota-compensation.md": "Daikin: Integrated quota and compensation planning",
   "/cases/public-datadog-land-and-expand.md": "Public case: Datadog's land-and-expand model",
+  "/cases/public-dynatrace-account-resegmentation.md": "Public case: Dynatrace re-segments toward its largest accounts and moves over 30% of accounts to new reps (2024)",
   "/cases/public-ebay-paid-search.md": "eBay: Paid-search incrementality",
   "/cases/public-elastic-segmentation-reforecast.md": "Public case: Elastic re-forecasts after a sales territory redesign stalls deals (2024)",
   "/cases/public-fonio-first-revops-hire.md": "fonio.ai: Building RevOps before the first sales hire",
@@ -15066,13 +15140,16 @@
   "/cases/public-github-sponsors-disputes.md": "GitHub Sponsors: Dispute response and case expiry",
   "/cases/public-gitlab-deal-desk.md": "Public case: GitLab's published deal desk process and its service levels",
   "/cases/public-honeycomb-partner-registration.md": "Honeycomb: Co-sell registration and partner credit",
+  "/cases/public-hp-quarter-end-discount-pattern.md": "Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)",
   "/cases/public-ibm-ontarget-wallet.md": "Public case: IBM estimates each account's wallet and moves sellers to it (2010)",
   "/cases/public-ibm-uncapped-commissions.md": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)",
   "/cases/public-intercom-billing-cutover.md": "Intercom: Staged subscription billing cutover",
   "/cases/public-intercom-support-pilot.md": "Intercom: Narrow AI support pilot and escalation",
+  "/cases/public-jackson-water-unbilled.md": "Public case: Jackson, Mississippi residents report no water bills after a meter and billing rollout (2020)",
   "/cases/public-linkedin-account-prioritizer.md": "Public case: LinkedIn ranks every account in a rep's book, with the reasons (2023)",
   "/cases/public-lowes-incident-learning.md": "Lowe’s: Incident reviews with accountable follow-through",
   "/cases/public-m4-forecast-benchmarks.md": "M4 competition: Benchmarking time-series forecasts",
+  "/cases/public-marvell-quarter-end-pull-ins.md": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)",
   "/cases/public-meritage-field-coverage.md": "Meritage Homes: Field coverage and seller incentives",
   "/cases/public-mongodb-usage-comp.md": "Public case: MongoDB's three attempts at paying sellers on a usage product",
   "/cases/public-okta-capacity-reforecast.md": "Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)",
@@ -15085,8 +15162,12 @@
   "/cases/public-snowflake-consumption-model.md": "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay",
   "/cases/public-snyder-wholesale-fulfillment.md": "Snyder Performance Engineering: Wholesale order handoff",
   "/cases/public-street-onboarding-capacity.md": "Street Group: Concurrent onboarding capacity",
+  "/cases/public-synchronoss-side-letters.md": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)",
   "/cases/public-toast-finance-lift.md": "Toast: Finance and Marketing test demand generation",
   "/cases/public-uipath-late-procurement-error.md": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
+  "/cases/public-unity-runtime-fee.md": "Public case: Unity announces a per-install fee, apologises and later cancels it (2023)",
+  "/cases/public-wells-fargo-unattainable-sales-goals.md": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)",
+  "/cases/public-xl-fleet-stale-pipeline.md": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)",
   "/cases/public-yoursurprise-currency.md": "YourSurprise: Currency flows and treasury consolidation",
   "/failure-modes/account-hierarchy-missing.md": "Account hierarchy missing",
   "/failure-modes/agent-workflows-without-an-owner.md": "AI workflows without an owner",
@@ -15195,8 +15276,10 @@
    "cases": [
     "/cases/public-github-sponsors-disputes.md",
     "/cases/public-intercom-billing-cutover.md",
+    "/cases/public-jackson-water-unbilled.md",
     "/cases/public-output-pause-and-dunning.md",
     "/cases/public-retool-payment-recovery.md",
+    "/cases/public-unity-runtime-fee.md",
     "/cases/public-yoursurprise-currency.md"
    ],
    "code": "BIL",
@@ -15339,8 +15422,10 @@
    "cases": [
     "/cases/operator-deal-desk-and-custom-product-desk.md",
     "/cases/public-allot-configurable-quotes.md",
+    "/cases/public-computer-associates-unsigned-contracts.md",
     "/cases/public-intercom-billing-cutover.md",
-    "/cases/public-snyder-wholesale-fulfillment.md"
+    "/cases/public-snyder-wholesale-fulfillment.md",
+    "/cases/public-synchronoss-side-letters.md"
    ],
    "code": "CWH",
    "failure_modes": [
@@ -15476,7 +15561,8 @@
    "cases": [
     "/cases/operator-deal-desk-and-custom-product-desk.md",
     "/cases/operator-usage-credits-and-early-renewal.md",
-    "/cases/public-allot-configurable-quotes.md"
+    "/cases/public-allot-configurable-quotes.md",
+    "/cases/public-unity-runtime-fee.md"
    ],
    "code": "CPQ",
    "failure_modes": [
@@ -15985,8 +16071,10 @@
   },
   {
    "cases": [
+    "/cases/public-computer-associates-unsigned-contracts.md",
     "/cases/public-intercom-billing-cutover.md",
     "/cases/public-snowflake-consumption-model.md",
+    "/cases/public-synchronoss-side-letters.md",
     "/cases/public-yoursurprise-currency.md"
    ],
    "code": "FIN",
@@ -16379,6 +16467,7 @@
   },
   {
    "cases": [
+    "/cases/public-blackline-security-review-slips.md",
     "/cases/public-cms-technical-eligibility.md"
    ],
    "code": "PSC",
@@ -16652,6 +16741,7 @@
   {
    "cases": [
     "/cases/public-cms-technical-eligibility.md",
+    "/cases/public-hp-quarter-end-discount-pattern.md",
     "/cases/public-meritage-field-coverage.md"
    ],
    "code": "SAL",
@@ -17031,10 +17121,12 @@
     "/cases/public-elastic-segmentation-reforecast.md",
     "/cases/public-ibm-uncapped-commissions.md",
     "/cases/public-m4-forecast-benchmarks.md",
+    "/cases/public-marvell-quarter-end-pull-ins.md",
     "/cases/public-mongodb-usage-comp.md",
     "/cases/public-okta-capacity-reforecast.md",
     "/cases/public-snowflake-consumption-model.md",
-    "/cases/public-street-onboarding-capacity.md"
+    "/cases/public-street-onboarding-capacity.md",
+    "/cases/public-wells-fargo-unattainable-sales-goals.md"
    ],
    "code": "PLN",
    "failure_modes": [
@@ -17142,8 +17234,10 @@
   },
   {
    "cases": [
+    "/cases/public-arca-territory-balance.md",
     "/cases/public-daikin-quota-compensation.md",
     "/cases/public-datadog-land-and-expand.md",
+    "/cases/public-dynatrace-account-resegmentation.md",
     "/cases/public-elastic-segmentation-reforecast.md",
     "/cases/public-ibm-ontarget-wallet.md",
     "/cases/public-meritage-field-coverage.md"
@@ -17300,7 +17394,8 @@
   },
   {
    "cases": [
-    "/cases/operator-crm-governance-and-automation-release.md"
+    "/cases/operator-crm-governance-and-automation-release.md",
+    "/cases/public-xl-fleet-stale-pipeline.md"
    ],
    "code": "PIP",
    "failure_modes": [
@@ -17414,6 +17509,7 @@
    "cases": [
     "/cases/public-datadog-land-and-expand.md",
     "/cases/public-m4-forecast-benchmarks.md",
+    "/cases/public-marvell-quarter-end-pull-ins.md",
     "/cases/public-mongodb-usage-comp.md",
     "/cases/public-siebel-unsigned-contracts.md",
     "/cases/public-snowflake-consumption-model.md",
@@ -17502,6 +17598,7 @@
    "cases": [
     "/cases/operator-crm-governance-and-automation-release.md",
     "/cases/public-fonio-first-revops-hire.md",
+    "/cases/public-jackson-water-unbilled.md",
     "/cases/public-lowes-incident-learning.md",
     "/cases/public-salesforce-ai-agents-first-year.md"
    ],

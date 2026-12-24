@@ -1091,6 +1091,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps and sales managers.
 - Area owners: CRM administrator, RevOps analyst, Sales operations
 - Templates: `templates/pipeline-hygiene-checklist.md`, `templates/validation-rule-catalogue.md`
+- Cases: `cases/public-xl-fleet-stale-pipeline.md`
 
 ### Leads stuck unassigned
 
@@ -1148,6 +1149,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]
 - Area owners: Business systems analyst, CRM administrator, Deal desk, RevOps leader, Sales operations
 - Templates: `templates/closed-won-handoff-package.md`
+- Cases: `cases/public-computer-associates-unsigned-contracts.md`, `cases/public-synchronoss-side-letters.md`
 
 ### Comp plan changed without the required steps
 
@@ -1177,7 +1179,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: sales compensation (RevOps, finance, HR), approved by sales leadership.
 - Area owners: Compensation analyst, Customer success operations, Enablement manager, RevOps leader, Sales operations
 - Templates: `templates/sales-comp-plan-one-pager.md`
-- Cases: `cases/public-ibm-uncapped-commissions.md`, `cases/public-mongodb-usage-comp.md`, `cases/public-snowflake-consumption-model.md`
+- Cases: `cases/public-ibm-uncapped-commissions.md`, `cases/public-mongodb-usage-comp.md`, `cases/public-snowflake-consumption-model.md`, `cases/public-wells-fargo-unattainable-sales-goals.md`
 
 ### Customers contacted only at renewal
 
@@ -1305,6 +1307,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Combine top-down potential with sellers' own account knowledge when allocating.[agquota: practitioner]
 - Owner: RevOps and finance, with sales leadership.
 - Area owners: Compensation analyst, Enablement manager, RevOps leader, Sales operations
+- Cases: `cases/public-marvell-quarter-end-pull-ins.md`, `cases/public-wells-fargo-unattainable-sales-goals.md`
 
 ### Quote, order and invoice don't match
 
@@ -1319,6 +1322,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: not stated on the page
 - Area owners: Business systems analyst, CRM administrator, Customer success operations, RevOps leader, Sales operations
 - Templates: `templates/validation-rule-catalogue.md`
+- Cases: `cases/public-synchronoss-side-letters.md`
 
 ### Renewals worked late, through new-business stages
 
@@ -1347,6 +1351,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Count security as part of the technical win, so the buyer's security stakeholders agree the solution fits early.[gitwin: company]
 - Owner: sales leadership for the qualification and close-plan rules; RevOps for fields and validation; the security or trust team for the answer library.[unsourced]
 - Area owners: CRM administrator, Deal desk, RevOps analyst, Sales operations
+- Cases: `cases/public-blackline-security-review-slips.md`
 
 ### Stages describe seller activity, not buyer progress
 
@@ -1416,6 +1421,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Reconcile metered usage to invoice lines every month and report the gap.[mgi: research][unsourced]
 - Owner: billing operations, with RevOps owning the contract-rate data and engineering the meter.[unsourced]
 - Area owners: Business systems analyst, Deal desk, Sales operations
+- Cases: `cases/public-jackson-water-unbilled.md`
 
 ### Unclear discount authority
 
@@ -1485,6 +1491,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Split dense areas (for example by postal code) among several reps.[operator: operator]
 - Owner: RevOps with sales leadership.
 - Area owners: RevOps leader, Sales operations
+- Cases: `cases/public-arca-territory-balance.md`, `cases/public-dynatrace-account-resegmentation.md`
 
 ### Churn not classified
 
@@ -1514,6 +1521,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.
 - Area owners: Enablement manager, Sales operations
 - Templates: `templates/discount-approval-matrix.md`
+- Cases: `cases/public-hp-quarter-end-discount-pattern.md`, `cases/public-marvell-quarter-end-pull-ins.md`
 
 ### Fixed coverage rule
 
@@ -1527,6 +1535,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Count only accepted pipeline and remove stale deals first. A need for well above 3x usually points to unclean or low-quality pipeline; fix that rather than adding a buffer.[k3x: practitioner]
 - Owner: RevOps with finance.
 - Area owners: CRM administrator, RevOps analyst, Sales operations
+- Cases: `cases/public-xl-fleet-stale-pipeline.md`
 
 ### Forecast bias: sandbagging and happy ears
 
@@ -1857,6 +1866,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: When the meter itself changes, offer a choice window; Clay gave existing customers 30 days to choose to keep a legacy plan.[clay: company]
 - Owner: product and finance decide the change; RevOps and billing own the notice, the migration rule and the invoice.[unsourced]
 - Area owners: Business systems analyst, CRM administrator, Sales operations
+- Cases: `cases/public-unity-runtime-fee.md`
 
 ### Redlines on every deal
 

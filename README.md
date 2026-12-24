@@ -78,8 +78,8 @@ agents load.
 | [Renewal and expansion](https://davidcelekli.com/wiki/stages/renewal-expansion) | Renewal ownership and timing, churn classification, usage renewals and retention metrics |
 | [The RevOps operating system](https://davidcelekli.com/wiki/stages/revops-operating-system) | Planning and quotas, data model, systems, handoffs, reporting, cadences, enablement and RevOps team design |
 
-Beneath the stages are 100 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
-26 segments and 41 cases, with 619 source notes. Pages are linked by typed relations, so an agent can
+Beneath the stages are 113 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
+26 segments and 52 cases, with 685 source notes. Pages are linked by typed relations, so an agent can
 walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
 
 **Every metric has one machine-readable definition.** Each metric page's header carries:

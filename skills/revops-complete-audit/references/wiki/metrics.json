@@ -62,6 +62,40 @@
    ]
   },
   {
+   "id": "revops.revops-operating-system.arr_growth_rate",
+   "slug": "arr-growth-rate",
+   "path": "/metrics/arr-growth-rate.md",
+   "title": "ARR growth rate",
+   "synonyms": [
+    "ARR growth",
+    "year-over-year ARR growth",
+    "YoY ARR growth"
+   ],
+   "description": "How much annual recurring revenue grew over the last 12 months: ending ARR against ARR a year earlier, as a percentage.",
+   "hint": "(Ending ARR - ARR 12 months earlier) / ARR 12 months earlier, recurring revenue only; say whether acquired ARR and currency moves are in it, and never swap in revenue growth.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "formula",
+    "window": "trailing_12m",
+    "cohort": "none",
+    "grain": "company",
+    "excludes": [
+     "one_off_revenue",
+     "bookings_amounts"
+    ],
+    "splits": [
+     "segment"
+    ],
+    "inputs": [
+     "net-new-arr"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
    "id": "revops.revops-operating-system.arr_per_employee",
    "slug": "arr-per-employee",
    "path": "/metrics/arr-per-employee.md",
@@ -112,6 +146,44 @@
    "computed_by": []
   },
   {
+   "id": "revops.sales-deal-execution.average_contract_value",
+   "slug": "average-contract-value",
+   "path": "/metrics/average-contract-value.md",
+   "title": "Average contract value (ACV)",
+   "synonyms": [
+    "ACV",
+    "average deal size",
+    "average selling price",
+    "ASP"
+   ],
+   "description": "Average annualised recurring value of the deals won in a period, with the median and the deal count beside it.",
+   "hint": "Mean annualised recurring value (contract value / years) of new and expansion deals won in the period, shown with median and count; leave out renewals and one-off fees, and say how multi-year deals are annualised.",
+   "spec": {
+    "kind": "amount",
+    "unit": "currency",
+    "aggregation": "mean",
+    "stats": [
+     "mean",
+     "median",
+     "count"
+    ],
+    "window": "period",
+    "cohort": "closed_in_period",
+    "grain": "opportunity",
+    "excludes": [
+     "one_off_revenue",
+     "renewals"
+    ],
+    "splits": [
+     "segment",
+     "deal_type"
+    ],
+    "direction": "context"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
    "id": "revops.sales-deal-execution.average_discount_by_band",
    "slug": "average-discount-by-band",
    "path": "/metrics/average-discount-by-band.md",
@@ -138,6 +210,70 @@
      "segment",
      "approval_level",
      "week_of_period"
+    ],
+    "direction": "lower_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
+   "id": "revops.revops-operating-system.average_revenue_per_account",
+   "slug": "average-revenue-per-account",
+   "path": "/metrics/average-revenue-per-account.md",
+   "title": "Average revenue per account (ARPA)",
+   "synonyms": [
+    "ARPA",
+    "average revenue per customer",
+    "ARPC",
+    "ARR per customer"
+   ],
+   "description": "Recurring revenue per paying customer on a date: ARR or MRR divided by the customer count, with one-off fees and free users left out.",
+   "hint": "Recurring revenue on the as-of date / paying customers on the same date, using the customer-count definition; leave out one-off fees and free users, and say whether it is monthly (MRR) or annual (ARR).",
+   "spec": {
+    "kind": "amount",
+    "unit": "currency",
+    "aggregation": "ratio_of_sums",
+    "window": "point_in_time",
+    "cohort": "active_at_date",
+    "grain": "account",
+    "excludes": [
+     "one_off_revenue",
+     "free_or_promotional"
+    ],
+    "splits": [
+     "segment",
+     "pricing_model"
+    ],
+    "direction": "context"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
+   "id": "revops.contract-to-cash.bad_debt_rate",
+   "slug": "bad-debt-rate",
+   "path": "/metrics/bad-debt-rate.md",
+   "title": "Bad debt rate",
+   "synonyms": [
+    "bad debt ratio",
+    "write-off rate",
+    "bad debt expense ratio"
+   ],
+   "description": "Receivables written off as uncollectable over the trailing 12 months, as a share of invoiced revenue in the same window.",
+   "hint": "Trailing 12 months: write-offs (or, stated as such, the credit-loss provision) ÷ invoiced revenue; never divide by billings that include unbilled or not-yet-recognised amounts, and don't mix provision with write-offs.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_sums",
+    "window": "trailing_12m",
+    "cohort": "none",
+    "grain": "invoice",
+    "excludes": [
+     "unbilled_amounts"
+    ],
+    "splits": [
+     "segment",
+     "region"
     ],
     "direction": "lower_better"
    },
@@ -331,6 +467,32 @@
    "computed_by": []
   },
   {
+   "id": "revops.contract-to-cash.collection_effectiveness_index",
+   "slug": "collection-effectiveness-index",
+   "path": "/metrics/collection-effectiveness-index.md",
+   "title": "Collection effectiveness index (CEI)",
+   "synonyms": [
+    "CEI"
+   ],
+   "description": "Of the receivables that could have been collected in a month, the share that was: a measure of collection quality to read beside DSO.",
+   "hint": "Monthly: (beginning receivables + credit sales − ending total receivables) ÷ (beginning receivables + credit sales − ending current receivables) × 100; the denominator subtracts current (not yet due) receivables, not total.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "formula",
+    "window": "month",
+    "cohort": "none",
+    "grain": "invoice",
+    "excludes": [
+     "unbilled_amounts"
+    ],
+    "inputs": [],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
    "id": "revops.sales-deal-execution.commit_bridge",
    "slug": "commit-bridge",
    "path": "/metrics/commit-bridge.md",
@@ -507,6 +669,69 @@
    ]
   },
   {
+   "id": "revops.marketing-demand.cost_per_lead",
+   "slug": "cost-per-lead",
+   "path": "/metrics/cost-per-lead.md",
+   "title": "Cost per lead (CPL)",
+   "synonyms": [
+    "CPL"
+   ],
+   "description": "Marketing spend in a period divided by the new, de-duplicated leads it produced, reported by channel and source.",
+   "hint": "Lead-generation spend in the period ÷ new leads created in the same period, after removing duplicates and test records; say whether people costs are in, and never rank channels on CPL without their conversion to opportunities.",
+   "spec": {
+    "kind": "amount",
+    "unit": "currency",
+    "aggregation": "ratio_of_sums",
+    "window": "period",
+    "cohort": "created_in_period",
+    "grain": "lead",
+    "excludes": [
+     "duplicates",
+     "test_accounts"
+    ],
+    "splits": [
+     "channel",
+     "source"
+    ],
+    "direction": "lower_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
+   "id": "revops.marketing-demand.cost_per_opportunity",
+   "slug": "cost-per-opportunity",
+   "path": "/metrics/cost-per-opportunity.md",
+   "title": "Cost per opportunity",
+   "synonyms": [
+    "cost per SQO",
+    "cost per qualified opportunity",
+    "cost per pipeline opportunity"
+   ],
+   "description": "Marketing spend in a period divided by the qualified new-business opportunities created from it, with cost per dollar of pipeline as a variant.",
+   "hint": "Marketing spend in the period ÷ qualified new-business opportunities created in the period; leave out unqualified, duplicate and renewal opportunities, and state the qualification stage used.",
+   "spec": {
+    "kind": "amount",
+    "unit": "currency",
+    "aggregation": "ratio_of_sums",
+    "window": "period",
+    "cohort": "created_in_period",
+    "grain": "opportunity",
+    "excludes": [
+     "unqualified_opportunities",
+     "duplicates",
+     "renewals"
+    ],
+    "splits": [
+     "channel",
+     "source"
+    ],
+    "direction": "lower_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
    "id": "revops.revops-operating-system.crm_update_cutoff_compliance",
    "slug": "crm-update-cutoff-compliance",
    "path": "/metrics/crm-update-cutoff-compliance.md",
@@ -561,6 +786,40 @@
    "computed_by": [
     "revops-marketing-performance"
    ]
+  },
+  {
+   "id": "revops.revops-operating-system.customer_count",
+   "slug": "customer-count",
+   "path": "/metrics/customer-count.md",
+   "title": "Customer count",
+   "synonyms": [
+    "paying customers",
+    "logo count",
+    "number of customers"
+   ],
+   "description": "Number of paying customers on a date, counted once per customer company, with free users, trials and test accounts left out.",
+   "hint": "Paying accounts on the as-of date, rolled up to the parent company; leave out free tiers, unconverted trials and test accounts, and write down the parent rule, because filers count subsidiaries differently.",
+   "spec": {
+    "kind": "count",
+    "unit": "count",
+    "aggregation": "count",
+    "window": "point_in_time",
+    "cohort": "active_at_date",
+    "grain": "account",
+    "excludes": [
+     "free_or_promotional",
+     "test_accounts",
+     "unconverted_trials",
+     "hierarchy_children"
+    ],
+    "splits": [
+     "segment",
+     "deal_size_band"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "balance",
+   "computed_by": []
   },
   {
    "id": "revops.revops-operating-system.customer_lifetime_value",
@@ -869,6 +1128,37 @@
    ]
   },
   {
+   "id": "revops.renewal-expansion.expansion_rate",
+   "slug": "expansion-rate",
+   "path": "/metrics/expansion-rate.md",
+   "title": "Expansion rate",
+   "synonyms": [
+    "gross expansion rate",
+    "expansion ARR rate"
+   ],
+   "description": "Expansion ARR (upsell, cross-sell and price rises) from customers paying at the start of a 12-month window, as a share of their starting ARR.",
+   "hint": "Trailing 12 months, cohort of customers paying at the start: their expansion ARR ÷ their starting ARR; leave out new customers' ARR and one-off fees, and don't net off churn or downgrades (that is NRR).",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_sums",
+    "window": "trailing_12m",
+    "cohort": "start_of_window",
+    "grain": "account",
+    "excludes": [
+     "new_customers_in_period",
+     "one_off_revenue"
+    ],
+    "splits": [
+     "segment",
+     "revenue_type"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
    "id": "revops.delivery-customer-success.first_response_time",
    "slug": "first-response-time",
    "path": "/metrics/first-response-time.md",
@@ -984,6 +1274,39 @@
    "computed_by": [
     "revops-marketing-performance"
    ]
+  },
+  {
+   "id": "revops.renewal-expansion.gross_renewal_rate",
+   "slug": "gross-renewal-rate",
+   "path": "/metrics/gross-renewal-rate.md",
+   "title": "Gross renewal rate",
+   "synonyms": [
+    "renewal rate",
+    "dollar renewal rate",
+    "available-to-renew rate"
+   ],
+   "description": "Of the contract value that came up for renewal in a period, the share renewed, capped at its prior value so upsell is left out.",
+   "hint": "Base is contract value due for renewal in the period (ATR), not all ARR; renewed value is capped at each contract's prior value, downgrades count, upsell and price rises don't; multi-year contracts not due are left out.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_sums",
+    "window": "period",
+    "cohort": "due_in_period",
+    "grain": "contract",
+    "excludes": [
+     "expansions",
+     "new_customers_in_period",
+     "one_off_revenue"
+    ],
+    "splits": [
+     "segment",
+     "deal_size_band"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
   },
   {
    "id": "revops.renewal-expansion.gross_revenue_retention",
@@ -1368,6 +1691,37 @@
    ]
   },
   {
+   "id": "revops.marketing-demand.marketing_roi",
+   "slug": "marketing-roi",
+   "path": "/metrics/marketing-roi.md",
+   "title": "Marketing ROI",
+   "synonyms": [
+    "return on marketing investment",
+    "ROMI",
+    "marketing return on investment"
+   ],
+   "description": "Margin attributable to marketing, net of marketing spend, divided by that spend; not the same as revenue-based return on ad spend.",
+   "hint": "(Incremental revenue from marketing × margin − marketing spend) ÷ marketing spend; use margin not revenue (that is ROAS), an attribution window longer than the sales cycle, and a holdout test where you can.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "formula",
+    "window": "period",
+    "cohort": "none",
+    "grain": "company",
+    "excludes": [
+     "unattributed_customers"
+    ],
+    "splits": [
+     "channel"
+    ],
+    "inputs": [],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
    "id": "revops.marketing-demand.marketing_spend_ratio",
    "slug": "marketing-spend-ratio",
    "path": "/metrics/marketing-spend-ratio.md",
@@ -1469,6 +1823,38 @@
     "direction": "higher_better"
    },
    "additivity": "additive",
+   "computed_by": []
+  },
+  {
+   "id": "revops.delivery-customer-success.net_promoter_score",
+   "slug": "net-promoter-score",
+   "path": "/metrics/net-promoter-score.md",
+   "title": "Net Promoter Score (NPS)",
+   "synonyms": [
+    "NPS",
+    "net promoter"
+   ],
+   "description": "Share of respondents who would recommend the company (9–10 on a 0–10 scale) minus the share who would not (0–6), from −100 to +100.",
+   "hint": "% of responses scoring 9–10 minus % scoring 0–6, on a 0–10 recommend question, as a whole number from −100 to +100; keep relationship and transactional surveys apart and report the response rate and who answered.",
+   "spec": {
+    "kind": "score",
+    "unit": "points",
+    "aggregation": "formula",
+    "window": "period",
+    "cohort": "completed_in_period",
+    "grain": "survey_response",
+    "excludes": [
+     "duplicates"
+    ],
+    "splits": [
+     "segment",
+     "tier",
+     "role"
+    ],
+    "inputs": [],
+    "direction": "higher_better"
+   },
+   "additivity": "non_additive",
    "computed_by": []
   },
   {
@@ -1705,6 +2091,40 @@
     "direction": "context"
    },
    "additivity": "non_additive",
+   "computed_by": []
+  },
+  {
+   "id": "revops.marketing-demand.pipeline_created",
+   "slug": "pipeline-created",
+   "path": "/metrics/pipeline-created.md",
+   "title": "Pipeline created",
+   "synonyms": [
+    "pipeline generated",
+    "new pipeline",
+    "pipeline generation"
+   ],
+   "description": "Value and number of qualified new and expansion opportunities created in a period, dated by when they were created.",
+   "hint": "Sum and count of qualified new and expansion opportunities, dated by created date, in the period; leave out renewals, duplicates and never-qualified deals, and freeze each period's figure at close.",
+   "spec": {
+    "kind": "amount",
+    "unit": "currency",
+    "aggregation": "sum",
+    "window": "period",
+    "cohort": "created_in_period",
+    "grain": "opportunity",
+    "excludes": [
+     "renewals",
+     "unqualified_opportunities",
+     "duplicates"
+    ],
+    "splits": [
+     "source",
+     "segment",
+     "deal_type"
+    ],
+    "direction": "higher_better"
+   },
+   "additivity": "additive",
    "computed_by": []
   },
   {
