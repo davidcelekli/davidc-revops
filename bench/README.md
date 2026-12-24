@@ -125,6 +125,21 @@ key checks into gradia datasets; `python3 bench/report.py --cases bench/out/<id>
 writes `bench/reports/<id>/REPORT.md` and `scorecard.json`; `python3 bench/gate.py --report
 bench/reports/<id>` passes or fails the run. Don't run the skills or the gate on data whose audit failed.
 
+### The regression ratchet in CI
+
+Every pull request runs all skills on five worlds (ashgrove, voltumi, tradozzle, shiftaloe, scaffoldine), one CI job
+each. The jobs grade with `bench/adapter.py` alone, so they don't need Gradia. Together the five worlds cover 1,024 of
+the 1,042 skill and finding pairs. `bench/ratchet.json` records, for each of the 100 worlds, the number of gated checks
+per skill and the ids of the checks that fail in the frozen baseline. `python3 bench/ratchet.py check --run-dir
+bench/out/<id>` exits 1 when any of these happen:
+
+- a check that passed in the baseline fails;
+- a listed failure now passes but the list wasn't updated;
+- a skill has fewer checks than recorded.
+
+When a change fixes a listed failure, run `python3 bench/ratchet.py record --run-dir bench/out/<id>` and commit the
+smaller file. The list only shrinks. The ratchet is a sample: the full gate above still decides a change.
+
 ### Outlier companies: a separate, ungraded run
 
 `bench/outliers/` holds 25 more invented companies chosen for awkward shapes: five deals, one rep, nothing won,

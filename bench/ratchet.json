@@ -1,0 +1,2234 @@
+{
+ "baseline": "1dd14e746286a1af9c96297171960a08a939ba3e",
+ "schema": "revops-bench.ratchet.v1",
+ "worlds": {
+  "agrisolvy": {
+   "checks": {
+    "billing-collections": 268,
+    "call-notes": 40,
+    "claim-check": 57,
+    "complete-audit": 214,
+    "cpq": 320,
+    "dashboards": 81,
+    "data-audit": 68,
+    "deal-desk": 322,
+    "deal-journeys": 157,
+    "doc-extract": 469,
+    "icp-scoring": 58,
+    "lead-lifecycle": 216,
+    "marketing-performance": 213,
+    "onboarding-support": 150,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 145,
+    "quota-capacity": 112,
+    "renewals": 641,
+    "territories": 53,
+    "win-loss": 166
+   },
+   "known_fails": [
+    "agrisolvy-Xrev-LL-main-average_value_by_currency-2",
+    "agrisolvy-Xrev-LL-main-pipeline_per_sdr-4",
+    "agrisolvy-Xrev-MP-main-mql_acceptance-10"
+   ]
+  },
+  "amalgora": {
+   "checks": {
+    "billing-collections": 288,
+    "call-notes": 32,
+    "claim-check": 63,
+    "complete-audit": 215,
+    "cpq": 325,
+    "dashboards": 86,
+    "data-audit": 79,
+    "deal-desk": 308,
+    "deal-journeys": 144,
+    "doc-extract": 488,
+    "icp-scoring": 72,
+    "lead-lifecycle": 233,
+    "marketing-performance": 212,
+    "onboarding-support": 149,
+    "pipeline-forecast": 137,
+    "quota-capacity": 103,
+    "renewals": 612,
+    "territories": 56,
+    "win-loss": 158
+   },
+   "known_fails": [
+    "amalgora-Xrev-LL-main-average_value_by_currency-1",
+    "amalgora-Xrev-LL-main-pipeline_per_sdr-3",
+    "amalgora-Xrev-MP-main-mql_acceptance-10"
+   ]
+  },
+  "ambershale": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 45,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 8,
+    "deal-desk": 14,
+    "deal-journeys": 92,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 13,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "ashgrove": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 31,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 13,
+    "deal-journeys": 91,
+    "doc-extract": 52,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 8,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "betonrix": {
+   "checks": {
+    "billing-collections": 220,
+    "call-notes": 34,
+    "claim-check": 65,
+    "complete-audit": 196,
+    "cpq": 324,
+    "dashboards": 83,
+    "data-audit": 79,
+    "deal-desk": 299,
+    "deal-journeys": 161,
+    "doc-extract": 503,
+    "icp-scoring": 72,
+    "lead-lifecycle": 226,
+    "marketing-performance": 172,
+    "onboarding-support": 149,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 139,
+    "quota-capacity": 66,
+    "renewals": 547,
+    "territories": 57,
+    "win-loss": 155
+   },
+   "known_fails": [
+    "betonrix-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "brackenvoe": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 47,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 13,
+    "deal-journeys": 68,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 30,
+    "renewals": 12,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "brindlemoor": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 46,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 9,
+    "deal-desk": 13,
+    "deal-journeys": 86,
+    "doc-extract": 55,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 14,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "brushkettle": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 45,
+    "cpq": 12,
+    "dashboards": 8,
+    "data-audit": 10,
+    "deal-desk": 14,
+    "deal-journeys": 68,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 13,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "byrovand": {
+   "checks": {
+    "billing-collections": 220,
+    "call-notes": 34,
+    "claim-check": 65,
+    "complete-audit": 202,
+    "cpq": 323,
+    "dashboards": 81,
+    "data-audit": 78,
+    "deal-desk": 293,
+    "deal-journeys": 167,
+    "doc-extract": 537,
+    "icp-scoring": 72,
+    "lead-lifecycle": 217,
+    "marketing-performance": 191,
+    "onboarding-support": 149,
+    "pipeline-forecast": 144,
+    "quota-capacity": 110,
+    "renewals": 562,
+    "territories": 57,
+    "win-loss": 152
+   },
+   "known_fails": [
+    "byrovand-Xrev-LL-main-pipeline_per_sdr-3",
+    "byrovand-Xrev-LL-main-pipeline_per_sdr-4",
+    "byrovand-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "caskwell": {
+   "checks": {
+    "call-notes": 14,
+    "claim-check": 34,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 12,
+    "deal-desk": 12,
+    "deal-journeys": 64,
+    "doc-extract": 46,
+    "icp-scoring": 5,
+    "pipeline-forecast": 27,
+    "renewals": 9,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "cindermoss": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 47,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 14,
+    "deal-journeys": 85,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 25,
+    "renewals": 12,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "civarno": {
+   "checks": {
+    "billing-collections": 217,
+    "call-notes": 30,
+    "claim-check": 70,
+    "complete-audit": 195,
+    "cpq": 338,
+    "dashboards": 87,
+    "data-audit": 76,
+    "deal-desk": 299,
+    "deal-journeys": 194,
+    "doc-extract": 552,
+    "icp-scoring": 73,
+    "lead-lifecycle": 210,
+    "marketing-performance": 203,
+    "onboarding-support": 149,
+    "pipeline-forecast": 141,
+    "quota-capacity": 103,
+    "renewals": 543,
+    "territories": 54,
+    "win-loss": 148
+   },
+   "known_fails": [
+    "civarno-Xrev-LL-main-pipeline_per_sdr-4",
+    "civarno-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "clausarium": {
+   "checks": {
+    "billing-collections": 281,
+    "call-notes": 30,
+    "claim-check": 63,
+    "complete-audit": 198,
+    "cpq": 329,
+    "dashboards": 85,
+    "data-audit": 73,
+    "deal-desk": 311,
+    "deal-journeys": 149,
+    "doc-extract": 455,
+    "icp-scoring": 62,
+    "lead-lifecycle": 215,
+    "marketing-performance": 235,
+    "onboarding-support": 149,
+    "pipeline-forecast": 134,
+    "quota-capacity": 76,
+    "renewals": 637,
+    "territories": 69,
+    "win-loss": 159
+   },
+   "known_fails": [
+    "clausarium-Xrev-LL-main-average_value_by_currency-1",
+    "clausarium-Xrev-LL-main-pipeline_per_sdr-3",
+    "clausarium-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "corbelite": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 39,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 8,
+    "deal-desk": 13,
+    "deal-journeys": 90,
+    "doc-extract": 47,
+    "icp-scoring": 5,
+    "pipeline-forecast": 28,
+    "renewals": 12,
+    "territories": 7
+   },
+   "known_fails": []
+  },
+  "crewmundo": {
+   "checks": {
+    "billing-collections": 233,
+    "call-notes": 32,
+    "claim-check": 61,
+    "complete-audit": 207,
+    "cpq": 317,
+    "dashboards": 86,
+    "data-audit": 72,
+    "deal-desk": 297,
+    "deal-journeys": 151,
+    "doc-extract": 493,
+    "icp-scoring": 60,
+    "lead-lifecycle": 217,
+    "marketing-performance": 173,
+    "onboarding-support": 149,
+    "pipeline-forecast": 137,
+    "quota-capacity": 114,
+    "renewals": 601,
+    "territories": 68,
+    "win-loss": 153
+   },
+   "known_fails": [
+    "crewmundo-Xrev-MP-main-mql_acceptance-10"
+   ]
+  },
+  "drosswick": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 42,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 12,
+    "deal-journeys": 106,
+    "doc-extract": 55,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 11,
+    "territories": 7
+   },
+   "known_fails": []
+  },
+  "dunmarrow": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 43,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 13,
+    "deal-journeys": 91,
+    "doc-extract": 45,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 12,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "elmbriar": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 8,
+    "data-audit": 8,
+    "deal-desk": 14,
+    "deal-journeys": 86,
+    "doc-extract": 55,
+    "icp-scoring": 6,
+    "pipeline-forecast": 25,
+    "renewals": 14,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "feldspire": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 29,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 8,
+    "deal-desk": 14,
+    "deal-journeys": 91,
+    "doc-extract": 55,
+    "icp-scoring": 5,
+    "pipeline-forecast": 22,
+    "renewals": 14,
+    "territories": 8
+   },
+   "known_fails": []
+  },
+  "fernhollow": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 28,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 13,
+    "deal-journeys": 84,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 22,
+    "renewals": 11,
+    "territories": 7
+   },
+   "known_fails": []
+  },
+  "firmadello": {
+   "checks": {
+    "billing-collections": 246,
+    "call-notes": 32,
+    "claim-check": 70,
+    "complete-audit": 214,
+    "cpq": 345,
+    "dashboards": 87,
+    "data-audit": 73,
+    "deal-desk": 303,
+    "deal-journeys": 146,
+    "doc-extract": 577,
+    "icp-scoring": 60,
+    "lead-lifecycle": 216,
+    "marketing-performance": 184,
+    "onboarding-support": 149,
+    "outbound-compliance": 15,
+    "partner-deals": 2,
+    "pipeline-forecast": 132,
+    "quota-capacity": 104,
+    "renewals": 598,
+    "territories": 67,
+    "win-loss": 161
+   },
+   "known_fails": [
+    "firmadello-Xrev-LL-main-pipeline_per_sdr-3",
+    "firmadello-Xrev-LL-main-pipeline_per_sdr-4",
+    "firmadello-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "fraxolog": {
+   "checks": {
+    "billing-collections": 277,
+    "call-notes": 30,
+    "claim-check": 60,
+    "complete-audit": 204,
+    "cpq": 290,
+    "dashboards": 81,
+    "data-audit": 72,
+    "deal-desk": 312,
+    "deal-journeys": 146,
+    "doc-extract": 568,
+    "icp-scoring": 61,
+    "lead-lifecycle": 202,
+    "marketing-performance": 190,
+    "onboarding-support": 150,
+    "pipeline-forecast": 131,
+    "quota-capacity": 101,
+    "renewals": 592,
+    "territories": 66,
+    "win-loss": 158
+   },
+   "known_fails": [
+    "fraxolog-Xrev-LL-main-average_value_by_currency-2",
+    "fraxolog-Xrev-LL-main-pipeline_per_sdr-4",
+    "fraxolog-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "glasswen": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 30,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 9,
+    "deal-desk": 13,
+    "deal-journeys": 68,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 13,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "grantolio": {
+   "checks": {
+    "billing-collections": 228,
+    "call-notes": 40,
+    "claim-check": 60,
+    "complete-audit": 195,
+    "cpq": 322,
+    "dashboards": 96,
+    "data-audit": 69,
+    "deal-desk": 304,
+    "deal-journeys": 149,
+    "doc-extract": 474,
+    "icp-scoring": 56,
+    "lead-lifecycle": 205,
+    "marketing-performance": 218,
+    "onboarding-support": 148,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 147,
+    "quota-capacity": 91,
+    "renewals": 561,
+    "territories": 51,
+    "win-loss": 170
+   },
+   "known_fails": [
+    "grantolio-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "gridovar": {
+   "checks": {
+    "billing-collections": 269,
+    "call-notes": 32,
+    "claim-check": 73,
+    "complete-audit": 195,
+    "cpq": 337,
+    "dashboards": 81,
+    "data-audit": 78,
+    "deal-desk": 321,
+    "deal-journeys": 164,
+    "doc-extract": 551,
+    "icp-scoring": 74,
+    "lead-lifecycle": 239,
+    "marketing-performance": 218,
+    "onboarding-support": 149,
+    "pipeline-forecast": 143,
+    "quota-capacity": 109,
+    "renewals": 488,
+    "territories": 55,
+    "win-loss": 155
+   },
+   "known_fails": [
+    "gridovar-TR-small_peer_group-01",
+    "gridovar-Xrev-LL-main-pipeline_per_sdr-4"
+   ]
+  },
+  "grisholt": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 7,
+    "data-audit": 9,
+    "deal-desk": 15,
+    "deal-journeys": 86,
+    "doc-extract": 54,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 14,
+    "territories": 8
+   },
+   "known_fails": []
+  },
+  "halverine": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 32,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 8,
+    "deal-desk": 12,
+    "deal-journeys": 64,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 8,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "harrowgate": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 43,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 13,
+    "deal-journeys": 68,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 25,
+    "renewals": 13,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "haulbrix": {
+   "checks": {
+    "billing-collections": 257,
+    "call-notes": 32,
+    "claim-check": 66,
+    "complete-audit": 201,
+    "cpq": 326,
+    "dashboards": 81,
+    "data-audit": 77,
+    "deal-desk": 323,
+    "deal-journeys": 161,
+    "doc-extract": 599,
+    "icp-scoring": 74,
+    "lead-lifecycle": 227,
+    "marketing-performance": 229,
+    "onboarding-support": 150,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 136,
+    "quota-capacity": 114,
+    "renewals": 596,
+    "territories": 55,
+    "win-loss": 155
+   },
+   "known_fails": [
+    "haulbrix-Xrev-LL-main-average_value_by_currency-1",
+    "haulbrix-Xrev-LL-main-pipeline_per_sdr-3",
+    "haulbrix-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "helpdrona": {
+   "checks": {
+    "billing-collections": 283,
+    "call-notes": 28,
+    "claim-check": 74,
+    "complete-audit": 184,
+    "cpq": 346,
+    "dashboards": 94,
+    "data-audit": 70,
+    "deal-desk": 295,
+    "deal-journeys": 145,
+    "doc-extract": 476,
+    "icp-scoring": 61,
+    "lead-lifecycle": 195,
+    "marketing-performance": 229,
+    "onboarding-support": 149,
+    "pipeline-forecast": 138,
+    "quota-capacity": 110,
+    "renewals": 624,
+    "territories": 67,
+    "win-loss": 160
+   },
+   "known_fails": [
+    "helpdrona-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "hotelvyn": {
+   "checks": {
+    "billing-collections": 271,
+    "call-notes": 30,
+    "claim-check": 62,
+    "complete-audit": 200,
+    "cpq": 316,
+    "dashboards": 82,
+    "data-audit": 76,
+    "deal-desk": 319,
+    "deal-journeys": 158,
+    "doc-extract": 532,
+    "icp-scoring": 74,
+    "lead-lifecycle": 207,
+    "marketing-performance": 223,
+    "onboarding-support": 150,
+    "pipeline-forecast": 137,
+    "quota-capacity": 94,
+    "renewals": 644,
+    "territories": 55,
+    "win-loss": 156
+   },
+   "known_fails": [
+    "hotelvyn-Xrev-LL-main-average_value_by_currency-2",
+    "hotelvyn-Xrev-LL-main-pipeline_per_sdr-4",
+    "hotelvyn-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "ivorypike": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 34,
+    "cpq": 12,
+    "dashboards": 8,
+    "data-audit": 9,
+    "deal-desk": 13,
+    "deal-journeys": 85,
+    "doc-extract": 45,
+    "icp-scoring": 6,
+    "pipeline-forecast": 26,
+    "renewals": 11,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "kafferino": {
+   "checks": {
+    "billing-collections": 275,
+    "call-notes": 32,
+    "claim-check": 67,
+    "complete-audit": 196,
+    "cpq": 323,
+    "dashboards": 80,
+    "data-audit": 75,
+    "deal-desk": 314,
+    "deal-journeys": 148,
+    "doc-extract": 504,
+    "icp-scoring": 60,
+    "lead-lifecycle": 214,
+    "marketing-performance": 194,
+    "onboarding-support": 150,
+    "pipeline-forecast": 133,
+    "quota-capacity": 98,
+    "renewals": 541,
+    "territories": 69,
+    "win-loss": 156
+   },
+   "known_fails": [
+    "kafferino-Xrev-LL-main-average_value_by_currency-2",
+    "kafferino-Xrev-LL-main-pipeline_per_sdr-4",
+    "kafferino-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "kestrelane": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 46,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 9,
+    "deal-desk": 11,
+    "deal-journeys": 91,
+    "doc-extract": 55,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 11,
+    "territories": 8
+   },
+   "known_fails": []
+  },
+  "ketterow": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 13,
+    "deal-desk": 13,
+    "deal-journeys": 85,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 22,
+    "renewals": 13,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "kioskara": {
+   "checks": {
+    "billing-collections": 281,
+    "call-notes": 32,
+    "claim-check": 66,
+    "complete-audit": 210,
+    "cpq": 319,
+    "dashboards": 85,
+    "data-audit": 76,
+    "deal-desk": 319,
+    "deal-journeys": 167,
+    "doc-extract": 476,
+    "icp-scoring": 72,
+    "lead-lifecycle": 204,
+    "marketing-performance": 215,
+    "onboarding-support": 149,
+    "pipeline-forecast": 139,
+    "quota-capacity": 106,
+    "renewals": 596,
+    "territories": 54,
+    "win-loss": 159
+   },
+   "known_fails": [
+    "kioskara-Xrev-LL-main-average_value_by_currency-1",
+    "kioskara-Xrev-LL-main-pipeline_per_sdr-3",
+    "kioskara-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "korvanta": {
+   "checks": {
+    "billing-collections": 231,
+    "call-notes": 34,
+    "claim-check": 75,
+    "complete-audit": 194,
+    "cpq": 347,
+    "dashboards": 95,
+    "data-audit": 73,
+    "deal-desk": 310,
+    "deal-journeys": 144,
+    "doc-extract": 529,
+    "icp-scoring": 60,
+    "lead-lifecycle": 229,
+    "marketing-performance": 216,
+    "onboarding-support": 149,
+    "pipeline-forecast": 133,
+    "quota-capacity": 110,
+    "renewals": 582,
+    "territories": 69,
+    "win-loss": 158
+   },
+   "known_fails": [
+    "korvanta-Xrev-LL-main-pipeline_per_sdr-3",
+    "korvanta-Xrev-LL-main-pipeline_per_sdr-4",
+    "korvanta-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "lexumbra": {
+   "checks": {
+    "billing-collections": 266,
+    "call-notes": 38,
+    "claim-check": 57,
+    "complete-audit": 205,
+    "cpq": 333,
+    "dashboards": 85,
+    "data-audit": 67,
+    "deal-desk": 322,
+    "deal-journeys": 147,
+    "doc-extract": 539,
+    "icp-scoring": 58,
+    "lead-lifecycle": 215,
+    "marketing-performance": 219,
+    "onboarding-support": 150,
+    "pipeline-forecast": 147,
+    "quota-capacity": 109,
+    "renewals": 608,
+    "territories": 56,
+    "win-loss": 158
+   },
+   "known_fails": [
+    "lexumbra-Xcon-FAM05-sow-T01",
+    "lexumbra-Xrev-LL-main-average_value_by_currency-1",
+    "lexumbra-Xrev-LL-main-pipeline_per_sdr-3",
+    "lexumbra-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "lindqvarr": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 31,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 13,
+    "deal-desk": 15,
+    "deal-journeys": 70,
+    "doc-extract": 53,
+    "icp-scoring": 6,
+    "pipeline-forecast": 36,
+    "renewals": 14,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "locksmara": {
+   "checks": {
+    "billing-collections": 305,
+    "call-notes": 30,
+    "claim-check": 68,
+    "complete-audit": 196,
+    "cpq": 321,
+    "dashboards": 87,
+    "data-audit": 71,
+    "deal-desk": 322,
+    "deal-journeys": 152,
+    "doc-extract": 522,
+    "icp-scoring": 61,
+    "lead-lifecycle": 226,
+    "marketing-performance": 174,
+    "onboarding-support": 150,
+    "pipeline-forecast": 131,
+    "quota-capacity": 108,
+    "renewals": 556,
+    "territories": 65,
+    "win-loss": 152
+   },
+   "known_fails": [
+    "locksmara-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "lumenquay": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 48,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 13,
+    "deal-desk": 15,
+    "deal-journeys": 86,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 25,
+    "renewals": 13,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "mainfrost": {
+   "checks": {
+    "billing-collections": 285,
+    "call-notes": 30,
+    "claim-check": 64,
+    "complete-audit": 210,
+    "cpq": 327,
+    "dashboards": 86,
+    "data-audit": 76,
+    "deal-desk": 309,
+    "deal-journeys": 162,
+    "doc-extract": 509,
+    "icp-scoring": 74,
+    "lead-lifecycle": 207,
+    "marketing-performance": 211,
+    "onboarding-support": 150,
+    "pipeline-forecast": 140,
+    "quota-capacity": 113,
+    "renewals": 560,
+    "territories": 55,
+    "win-loss": 154
+   },
+   "known_fails": [
+    "mainfrost-Xrev-LL-main-average_value_by_currency-3",
+    "mainfrost-Xrev-LL-main-pipeline_per_sdr-5",
+    "mainfrost-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "marrowstack": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 46,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 14,
+    "deal-journeys": 68,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 34,
+    "renewals": 12,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "medrovik": {
+   "checks": {
+    "billing-collections": 267,
+    "call-notes": 30,
+    "claim-check": 71,
+    "complete-audit": 201,
+    "cpq": 324,
+    "dashboards": 85,
+    "data-audit": 69,
+    "deal-desk": 306,
+    "deal-journeys": 152,
+    "doc-extract": 518,
+    "icp-scoring": 61,
+    "lead-lifecycle": 199,
+    "marketing-performance": 227,
+    "onboarding-support": 149,
+    "pipeline-forecast": 132,
+    "quota-capacity": 112,
+    "renewals": 549,
+    "territories": 65,
+    "win-loss": 158
+   },
+   "known_fails": [
+    "medrovik-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "mopsworth": {
+   "checks": {
+    "billing-collections": 253,
+    "call-notes": 34,
+    "claim-check": 65,
+    "complete-audit": 198,
+    "cpq": 298,
+    "dashboards": 81,
+    "data-audit": 77,
+    "deal-desk": 308,
+    "deal-journeys": 143,
+    "doc-extract": 503,
+    "icp-scoring": 74,
+    "lead-lifecycle": 214,
+    "marketing-performance": 185,
+    "onboarding-support": 149,
+    "pipeline-forecast": 140,
+    "quota-capacity": 113,
+    "renewals": 537,
+    "territories": 55,
+    "win-loss": 162
+   },
+   "known_fails": [
+    "mopsworth-Xrev-MP-main-mql_acceptance-10"
+   ]
+  },
+  "nebuvia": {
+   "checks": {
+    "billing-collections": 253,
+    "call-notes": 32,
+    "claim-check": 62,
+    "complete-audit": 198,
+    "cpq": 353,
+    "dashboards": 95,
+    "data-audit": 75,
+    "deal-desk": 308,
+    "deal-journeys": 128,
+    "doc-extract": 573,
+    "icp-scoring": 60,
+    "lead-lifecycle": 223,
+    "marketing-performance": 211,
+    "onboarding-support": 150,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 137,
+    "quota-capacity": 111,
+    "renewals": 649,
+    "territories": 68,
+    "win-loss": 162
+   },
+   "known_fails": [
+    "nebuvia-Xrev-LL-main-pipeline_per_sdr-3",
+    "nebuvia-Xrev-LL-main-pipeline_per_sdr-4"
+   ]
+  },
+  "nettlebank": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 34,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 13,
+    "deal-journeys": 86,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 26,
+    "renewals": 11,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "nimbrook": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 47,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 12,
+    "deal-desk": 15,
+    "deal-journeys": 84,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 25,
+    "renewals": 12,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "notarille": {
+   "checks": {
+    "billing-collections": 230,
+    "call-notes": 34,
+    "claim-check": 72,
+    "complete-audit": 185,
+    "cpq": 346,
+    "dashboards": 95,
+    "data-audit": 65,
+    "deal-desk": 314,
+    "deal-journeys": 146,
+    "doc-extract": 487,
+    "icp-scoring": 54,
+    "lead-lifecycle": 180,
+    "marketing-performance": 197,
+    "onboarding-support": 149,
+    "pipeline-forecast": 145,
+    "quota-capacity": 103,
+    "renewals": 554,
+    "territories": 53,
+    "win-loss": 170
+   },
+   "known_fails": [
+    "notarille-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "oddfathom": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 41,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 14,
+    "deal-journeys": 66,
+    "doc-extract": 46,
+    "icp-scoring": 5,
+    "pipeline-forecast": 22,
+    "renewals": 11,
+    "territories": 8
+   },
+   "known_fails": []
+  },
+  "ombrefield": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 32,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 13,
+    "deal-desk": 13,
+    "deal-journeys": 93,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 31,
+    "renewals": 11,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "orbisuite": {
+   "checks": {
+    "billing-collections": 296,
+    "call-notes": 32,
+    "claim-check": 80,
+    "complete-audit": 200,
+    "cpq": 336,
+    "dashboards": 87,
+    "data-audit": 77,
+    "deal-desk": 331,
+    "deal-journeys": 166,
+    "doc-extract": 587,
+    "icp-scoring": 72,
+    "lead-lifecycle": 226,
+    "marketing-performance": 202,
+    "onboarding-support": 150,
+    "pipeline-forecast": 142,
+    "quota-capacity": 119,
+    "renewals": 637,
+    "territories": 55,
+    "win-loss": 159
+   },
+   "known_fails": [
+    "orbisuite-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "orrinvale": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 46,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 12,
+    "deal-journeys": 67,
+    "doc-extract": 54,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 11,
+    "territories": 6
+   },
+   "known_fails": []
+  },
+  "ostravane": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 42,
+    "cpq": 12,
+    "dashboards": 7,
+    "data-audit": 14,
+    "deal-desk": 15,
+    "deal-journeys": 69,
+    "doc-extract": 54,
+    "icp-scoring": 6,
+    "pipeline-forecast": 36,
+    "renewals": 13,
+    "territories": 11
+   },
+   "known_fails": []
+  },
+  "otavelle": {
+   "checks": {
+    "billing-collections": 308,
+    "call-notes": 32,
+    "claim-check": 61,
+    "complete-audit": 221,
+    "cpq": 352,
+    "dashboards": 86,
+    "data-audit": 72,
+    "deal-desk": 317,
+    "deal-journeys": 154,
+    "doc-extract": 544,
+    "icp-scoring": 60,
+    "lead-lifecycle": 234,
+    "marketing-performance": 234,
+    "onboarding-support": 150,
+    "pipeline-forecast": 136,
+    "quota-capacity": 99,
+    "renewals": 645,
+    "territories": 67,
+    "win-loss": 153
+   },
+   "known_fails": [
+    "otavelle-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "pallisade": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 33,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 9,
+    "deal-desk": 9,
+    "deal-journeys": 73,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 11,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "parrowind": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 28,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 13,
+    "deal-journeys": 85,
+    "doc-extract": 46,
+    "icp-scoring": 5,
+    "pipeline-forecast": 24,
+    "renewals": 12,
+    "territories": 8
+   },
+   "known_fails": []
+  },
+  "pawmetrik": {
+   "checks": {
+    "billing-collections": 221,
+    "call-notes": 38,
+    "claim-check": 72,
+    "complete-audit": 215,
+    "cpq": 300,
+    "dashboards": 83,
+    "data-audit": 69,
+    "deal-desk": 317,
+    "deal-journeys": 172,
+    "doc-extract": 530,
+    "icp-scoring": 56,
+    "lead-lifecycle": 220,
+    "marketing-performance": 234,
+    "onboarding-support": 148,
+    "pipeline-forecast": 147,
+    "quota-capacity": 89,
+    "renewals": 599,
+    "territories": 57,
+    "win-loss": 170
+   },
+   "known_fails": [
+    "pawmetrik-Xrev-LL-main-pipeline_per_sdr-3",
+    "pawmetrik-Xrev-LL-main-pipeline_per_sdr-4",
+    "pawmetrik-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "pellmora": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 30,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 13,
+    "deal-journeys": 82,
+    "doc-extract": 45,
+    "icp-scoring": 6,
+    "pipeline-forecast": 25,
+    "renewals": 10,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "pixelorne": {
+   "checks": {
+    "billing-collections": 279,
+    "call-notes": 32,
+    "claim-check": 60,
+    "complete-audit": 216,
+    "cpq": 316,
+    "dashboards": 82,
+    "data-audit": 75,
+    "deal-desk": 308,
+    "deal-journeys": 149,
+    "doc-extract": 453,
+    "icp-scoring": 61,
+    "lead-lifecycle": 219,
+    "marketing-performance": 237,
+    "onboarding-support": 149,
+    "pipeline-forecast": 133,
+    "quota-capacity": 110,
+    "renewals": 568,
+    "territories": 66,
+    "win-loss": 165
+   },
+   "known_fails": [
+    "pixelorne-Xrev-LL-main-average_value_by_currency-3",
+    "pixelorne-Xrev-LL-main-pipeline_per_sdr-5",
+    "pixelorne-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "plumeroot": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 41,
+    "cpq": 12,
+    "dashboards": 8,
+    "data-audit": 8,
+    "deal-desk": 13,
+    "deal-journeys": 115,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 22,
+    "renewals": 11,
+    "territories": 7
+   },
+   "known_fails": []
+  },
+  "podrelle": {
+   "checks": {
+    "billing-collections": 215,
+    "call-notes": 34,
+    "claim-check": 80,
+    "complete-audit": 209,
+    "cpq": 334,
+    "dashboards": 83,
+    "data-audit": 77,
+    "deal-desk": 291,
+    "deal-journeys": 156,
+    "doc-extract": 471,
+    "icp-scoring": 74,
+    "lead-lifecycle": 208,
+    "marketing-performance": 235,
+    "onboarding-support": 149,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 138,
+    "quota-capacity": 103,
+    "renewals": 594,
+    "territories": 56,
+    "win-loss": 163
+   },
+   "known_fails": [
+    "podrelle-Xrev-LL-main-pipeline_per_sdr-4",
+    "podrelle-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "portalune": {
+   "checks": {
+    "billing-collections": 269,
+    "call-notes": 40,
+    "claim-check": 75,
+    "complete-audit": 200,
+    "cpq": 344,
+    "dashboards": 81,
+    "data-audit": 66,
+    "deal-desk": 316,
+    "deal-journeys": 150,
+    "doc-extract": 452,
+    "icp-scoring": 58,
+    "lead-lifecycle": 203,
+    "marketing-performance": 235,
+    "onboarding-support": 150,
+    "pipeline-forecast": 145,
+    "quota-capacity": 108,
+    "renewals": 641,
+    "territories": 53,
+    "win-loss": 166
+   },
+   "known_fails": [
+    "portalune-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "quenby": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 45,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 13,
+    "deal-journeys": 85,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 12,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "quessling": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 42,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 9,
+    "deal-desk": 12,
+    "deal-journeys": 85,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 11,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "quillfen": {
+   "checks": {
+    "billing-collections": 232,
+    "call-notes": 34,
+    "claim-check": 73,
+    "complete-audit": 214,
+    "cpq": 342,
+    "dashboards": 87,
+    "data-audit": 74,
+    "deal-desk": 307,
+    "deal-journeys": 140,
+    "doc-extract": 544,
+    "icp-scoring": 62,
+    "lead-lifecycle": 216,
+    "marketing-performance": 197,
+    "onboarding-support": 149,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 133,
+    "quota-capacity": 83,
+    "renewals": 549,
+    "territories": 69,
+    "win-loss": 153
+   },
+   "known_fails": [
+    "quillfen-Xrev-LL-main-pipeline_per_sdr-3",
+    "quillfen-Xrev-LL-main-pipeline_per_sdr-4",
+    "quillfen-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "rimehollow": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 31,
+    "cpq": 12,
+    "dashboards": 7,
+    "data-audit": 13,
+    "deal-desk": 14,
+    "deal-journeys": 69,
+    "doc-extract": 55,
+    "icp-scoring": 6,
+    "pipeline-forecast": 31,
+    "renewals": 13,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "sablecourt": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 46,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 13,
+    "deal-journeys": 84,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 26,
+    "renewals": 12,
+    "territories": 8
+   },
+   "known_fails": []
+  },
+  "sallowmere": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 8,
+    "data-audit": 10,
+    "deal-desk": 15,
+    "deal-journeys": 68,
+    "doc-extract": 55,
+    "icp-scoring": 6,
+    "pipeline-forecast": 25,
+    "renewals": 13,
+    "territories": 8
+   },
+   "known_fails": []
+  },
+  "satellune": {
+   "checks": {
+    "billing-collections": 288,
+    "call-notes": 33,
+    "claim-check": 76,
+    "complete-audit": 196,
+    "cpq": 346,
+    "dashboards": 87,
+    "data-audit": 73,
+    "deal-desk": 312,
+    "deal-journeys": 168,
+    "doc-extract": 490,
+    "icp-scoring": 71,
+    "lead-lifecycle": 211,
+    "marketing-performance": 198,
+    "onboarding-support": 149,
+    "pipeline-forecast": 138,
+    "quota-capacity": 93,
+    "renewals": 517,
+    "territories": 52,
+    "win-loss": 144
+   },
+   "known_fails": [
+    "satellune-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "scaffoldine": {
+   "checks": {
+    "billing-collections": 256,
+    "call-notes": 38,
+    "claim-check": 71,
+    "complete-audit": 206,
+    "cpq": 315,
+    "dashboards": 94,
+    "data-audit": 69,
+    "deal-desk": 329,
+    "deal-journeys": 149,
+    "doc-extract": 549,
+    "icp-scoring": 58,
+    "lead-lifecycle": 215,
+    "marketing-performance": 208,
+    "onboarding-support": 149,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 149,
+    "quota-capacity": 78,
+    "renewals": 569,
+    "territories": 55,
+    "win-loss": 163
+   },
+   "known_fails": [
+    "scaffoldine-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "semvektra": {
+   "checks": {
+    "billing-collections": 234,
+    "call-notes": 30,
+    "claim-check": 74,
+    "complete-audit": 205,
+    "cpq": 353,
+    "dashboards": 86,
+    "data-audit": 76,
+    "deal-desk": 298,
+    "deal-journeys": 160,
+    "doc-extract": 456,
+    "icp-scoring": 72,
+    "lead-lifecycle": 208,
+    "marketing-performance": 169,
+    "onboarding-support": 150,
+    "pipeline-forecast": 134,
+    "quota-capacity": 105,
+    "renewals": 610,
+    "territories": 55,
+    "win-loss": 157
+   },
+   "known_fails": [
+    "semvektra-Xrev-LL-main-pipeline_per_sdr-3",
+    "semvektra-Xrev-LL-main-pipeline_per_sdr-4",
+    "semvektra-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "shiftaloe": {
+   "checks": {
+    "billing-collections": 227,
+    "call-notes": 32,
+    "claim-check": 79,
+    "complete-audit": 190,
+    "cpq": 335,
+    "dashboards": 96,
+    "data-audit": 77,
+    "deal-desk": 314,
+    "deal-journeys": 159,
+    "doc-extract": 539,
+    "icp-scoring": 72,
+    "lead-lifecycle": 216,
+    "marketing-performance": 253,
+    "onboarding-support": 149,
+    "pipeline-forecast": 138,
+    "quota-capacity": 114,
+    "renewals": 637,
+    "territories": 56,
+    "win-loss": 165
+   },
+   "known_fails": [
+    "shiftaloe-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "skolvente": {
+   "checks": {
+    "billing-collections": 223,
+    "call-notes": 28,
+    "claim-check": 63,
+    "complete-audit": 212,
+    "cpq": 310,
+    "dashboards": 82,
+    "data-audit": 76,
+    "deal-desk": 303,
+    "deal-journeys": 155,
+    "doc-extract": 454,
+    "icp-scoring": 71,
+    "lead-lifecycle": 200,
+    "marketing-performance": 222,
+    "onboarding-support": 149,
+    "pipeline-forecast": 136,
+    "quota-capacity": 109,
+    "renewals": 623,
+    "territories": 55,
+    "win-loss": 161
+   },
+   "known_fails": [
+    "skolvente-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "slotmeadow": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 13,
+    "deal-desk": 12,
+    "deal-journeys": 84,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 11,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "solanque": {
+   "checks": {
+    "billing-collections": 225,
+    "call-notes": 32,
+    "claim-check": 80,
+    "complete-audit": 207,
+    "cpq": 324,
+    "dashboards": 86,
+    "data-audit": 78,
+    "deal-desk": 300,
+    "deal-journeys": 142,
+    "doc-extract": 526,
+    "icp-scoring": 72,
+    "lead-lifecycle": 216,
+    "marketing-performance": 220,
+    "onboarding-support": 149,
+    "pipeline-forecast": 135,
+    "quota-capacity": 112,
+    "renewals": 599,
+    "territories": 58,
+    "win-loss": 163
+   },
+   "known_fails": [
+    "solanque-Xrev-LL-main-pipeline_per_sdr-3",
+    "solanque-Xrev-LL-main-pipeline_per_sdr-4",
+    "solanque-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "spotvelde": {
+   "checks": {
+    "billing-collections": 231,
+    "call-notes": 34,
+    "claim-check": 62,
+    "complete-audit": 220,
+    "cpq": 305,
+    "dashboards": 87,
+    "data-audit": 76,
+    "deal-desk": 306,
+    "deal-journeys": 128,
+    "doc-extract": 541,
+    "icp-scoring": 62,
+    "lead-lifecycle": 241,
+    "marketing-performance": 237,
+    "onboarding-support": 150,
+    "pipeline-forecast": 137,
+    "quota-capacity": 123,
+    "renewals": 601,
+    "territories": 70,
+    "win-loss": 162
+   },
+   "known_fails": [
+    "spotvelde-Xrev-LL-main-pipeline_per_sdr-4",
+    "spotvelde-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "stroudline": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 46,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 11,
+    "deal-desk": 13,
+    "deal-journeys": 68,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 11,
+    "territories": 8
+   },
+   "known_fails": []
+  },
+  "sundrelle": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 43,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 8,
+    "deal-desk": 14,
+    "deal-journeys": 86,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 13,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "synthellor": {
+   "checks": {
+    "billing-collections": 221,
+    "call-notes": 32,
+    "claim-check": 65,
+    "complete-audit": 205,
+    "cpq": 316,
+    "dashboards": 83,
+    "data-audit": 78,
+    "deal-desk": 299,
+    "deal-journeys": 162,
+    "doc-extract": 443,
+    "icp-scoring": 72,
+    "lead-lifecycle": 201,
+    "marketing-performance": 207,
+    "onboarding-support": 149,
+    "pipeline-forecast": 137,
+    "quota-capacity": 108,
+    "renewals": 656,
+    "territories": 56,
+    "win-loss": 158
+   },
+   "known_fails": [
+    "synthellor-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "tarnwick": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 34,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 12,
+    "deal-desk": 14,
+    "deal-journeys": 85,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 12,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "tavishmere": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 34,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 12,
+    "deal-desk": 14,
+    "deal-journeys": 85,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 13,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "tavolzi": {
+   "checks": {
+    "billing-collections": 295,
+    "call-notes": 30,
+    "claim-check": 70,
+    "complete-audit": 213,
+    "cpq": 319,
+    "dashboards": 85,
+    "data-audit": 73,
+    "deal-desk": 317,
+    "deal-journeys": 146,
+    "doc-extract": 574,
+    "icp-scoring": 60,
+    "lead-lifecycle": 214,
+    "marketing-performance": 216,
+    "onboarding-support": 149,
+    "outbound-compliance": 12,
+    "partner-deals": 5,
+    "pipeline-forecast": 131,
+    "quota-capacity": 88,
+    "renewals": 577,
+    "territories": 67,
+    "win-loss": 158
+   },
+   "known_fails": [
+    "tavolzi-Xhea-renewals-fitted-lift-gift-cards-sold-signal-lift",
+    "tavolzi-Xrev-LL-main-average_value_by_currency-2",
+    "tavolzi-Xrev-LL-main-pipeline_per_sdr-4",
+    "tavolzi-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "tellwater": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 8,
+    "data-audit": 11,
+    "deal-desk": 13,
+    "deal-journeys": 67,
+    "doc-extract": 54,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 11,
+    "territories": 11
+   },
+   "known_fails": []
+  },
+  "telquora": {
+   "checks": {
+    "billing-collections": 322,
+    "call-notes": 30,
+    "claim-check": 62,
+    "complete-audit": 211,
+    "cpq": 356,
+    "dashboards": 87,
+    "data-audit": 73,
+    "deal-desk": 324,
+    "deal-journeys": 153,
+    "doc-extract": 605,
+    "icp-scoring": 59,
+    "lead-lifecycle": 243,
+    "marketing-performance": 214,
+    "onboarding-support": 149,
+    "outbound-compliance": 15,
+    "partner-deals": 2,
+    "pipeline-forecast": 134,
+    "quota-capacity": 108,
+    "renewals": 660,
+    "territories": 66,
+    "win-loss": 163
+   },
+   "known_fails": [
+    "telquora-Xrev-LL-main-average_value_by_currency-2",
+    "telquora-Xrev-LL-main-pipeline_per_sdr-4",
+    "telquora-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "tenderlox": {
+   "checks": {
+    "billing-collections": 223,
+    "call-notes": 40,
+    "claim-check": 73,
+    "complete-audit": 184,
+    "cpq": 341,
+    "dashboards": 96,
+    "data-audit": 69,
+    "deal-desk": 315,
+    "deal-journeys": 151,
+    "doc-extract": 506,
+    "icp-scoring": 56,
+    "lead-lifecycle": 214,
+    "marketing-performance": 192,
+    "onboarding-support": 150,
+    "pipeline-forecast": 146,
+    "quota-capacity": 103,
+    "renewals": 557,
+    "territories": 56,
+    "win-loss": 144
+   },
+   "known_fails": [
+    "tenderlox-Xrev-LL-main-pipeline_per_sdr-3",
+    "tenderlox-Xrev-MP-main-mql_acceptance-10"
+   ]
+  },
+  "thistlegrid": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 12,
+    "deal-journeys": 90,
+    "doc-extract": 54,
+    "icp-scoring": 6,
+    "pipeline-forecast": 29,
+    "renewals": 12,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "thornquay": {
+   "checks": {
+    "call-notes": 16,
+    "claim-check": 47,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 13,
+    "deal-journeys": 68,
+    "doc-extract": 47,
+    "icp-scoring": 6,
+    "pipeline-forecast": 25,
+    "renewals": 13,
+    "territories": 11
+   },
+   "known_fails": []
+  },
+  "tokenwharf": {
+   "checks": {
+    "billing-collections": 297,
+    "call-notes": 38,
+    "claim-check": 74,
+    "complete-audit": 197,
+    "cpq": 349,
+    "dashboards": 85,
+    "data-audit": 68,
+    "deal-desk": 319,
+    "deal-journeys": 147,
+    "doc-extract": 474,
+    "icp-scoring": 56,
+    "lead-lifecycle": 204,
+    "marketing-performance": 188,
+    "onboarding-support": 150,
+    "pipeline-forecast": 147,
+    "quota-capacity": 117,
+    "renewals": 640,
+    "territories": 55,
+    "win-loss": 166
+   },
+   "known_fails": [
+    "tokenwharf-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "tradozzle": {
+   "checks": {
+    "billing-collections": 223,
+    "call-notes": 40,
+    "claim-check": 60,
+    "complete-audit": 203,
+    "cpq": 345,
+    "dashboards": 87,
+    "data-audit": 70,
+    "deal-desk": 311,
+    "deal-journeys": 128,
+    "doc-extract": 482,
+    "icp-scoring": 56,
+    "lead-lifecycle": 214,
+    "marketing-performance": 228,
+    "onboarding-support": 149,
+    "pipeline-forecast": 152,
+    "quota-capacity": 91,
+    "renewals": 593,
+    "territories": 57,
+    "win-loss": 174
+   },
+   "known_fails": [
+    "tradozzle-Xrev-LL-main-pipeline_per_sdr-3",
+    "tradozzle-Xrev-LL-main-pipeline_per_sdr-4",
+    "tradozzle-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "trialvane": {
+   "checks": {
+    "billing-collections": 261,
+    "call-notes": 36,
+    "claim-check": 60,
+    "complete-audit": 217,
+    "cpq": 298,
+    "dashboards": 81,
+    "data-audit": 67,
+    "deal-desk": 332,
+    "deal-journeys": 146,
+    "doc-extract": 520,
+    "icp-scoring": 57,
+    "lead-lifecycle": 213,
+    "marketing-performance": 226,
+    "onboarding-support": 150,
+    "pipeline-forecast": 141,
+    "quota-capacity": 80,
+    "renewals": 547,
+    "territories": 53,
+    "win-loss": 163
+   },
+   "known_fails": [
+    "trialvane-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "tutoriqa": {
+   "checks": {
+    "billing-collections": 284,
+    "call-notes": 38,
+    "claim-check": 75,
+    "complete-audit": 201,
+    "cpq": 354,
+    "dashboards": 85,
+    "data-audit": 70,
+    "deal-desk": 330,
+    "deal-journeys": 143,
+    "doc-extract": 487,
+    "icp-scoring": 56,
+    "lead-lifecycle": 198,
+    "marketing-performance": 236,
+    "onboarding-support": 149,
+    "pipeline-forecast": 141,
+    "quota-capacity": 111,
+    "renewals": 637,
+    "territories": 55,
+    "win-loss": 165
+   },
+   "known_fails": [
+    "tutoriqa-Xrev-LL-main-average_value_by_currency-1",
+    "tutoriqa-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "underwrixa": {
+   "checks": {
+    "billing-collections": 283,
+    "call-notes": 36,
+    "claim-check": 59,
+    "complete-audit": 196,
+    "cpq": 320,
+    "dashboards": 95,
+    "data-audit": 66,
+    "deal-desk": 324,
+    "deal-journeys": 154,
+    "doc-extract": 454,
+    "icp-scoring": 57,
+    "lead-lifecycle": 209,
+    "marketing-performance": 180,
+    "onboarding-support": 150,
+    "pipeline-forecast": 148,
+    "quota-capacity": 101,
+    "renewals": 567,
+    "territories": 54,
+    "win-loss": 163
+   },
+   "known_fails": [
+    "underwrixa-Xrev-LL-main-average_value_by_currency-3",
+    "underwrixa-Xrev-LL-main-pipeline_per_sdr-5",
+    "underwrixa-Xrev-MP-main-mql_acceptance-11"
+   ]
+  },
+  "vantorel": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 45,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 14,
+    "deal-journeys": 91,
+    "doc-extract": 46,
+    "icp-scoring": 6,
+    "pipeline-forecast": 28,
+    "renewals": 12,
+    "territories": 9
+   },
+   "known_fails": []
+  },
+  "vexarbor": {
+   "checks": {
+    "call-notes": 20,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 14,
+    "deal-desk": 14,
+    "deal-journeys": 69,
+    "doc-extract": 54,
+    "icp-scoring": 6,
+    "pipeline-forecast": 23,
+    "renewals": 14,
+    "territories": 12
+   },
+   "known_fails": []
+  },
+  "vialtrop": {
+   "checks": {
+    "billing-collections": 270,
+    "call-notes": 40,
+    "claim-check": 73,
+    "complete-audit": 214,
+    "cpq": 334,
+    "dashboards": 85,
+    "data-audit": 65,
+    "deal-desk": 322,
+    "deal-journeys": 133,
+    "doc-extract": 517,
+    "icp-scoring": 56,
+    "lead-lifecycle": 209,
+    "marketing-performance": 197,
+    "onboarding-support": 149,
+    "pipeline-forecast": 148,
+    "quota-capacity": 100,
+    "renewals": 563,
+    "territories": 53,
+    "win-loss": 162
+   },
+   "known_fails": [
+    "vialtrop-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "voltumi": {
+   "checks": {
+    "billing-collections": 240,
+    "call-notes": 31,
+    "claim-check": 61,
+    "complete-audit": 205,
+    "cpq": 317,
+    "dashboards": 83,
+    "data-audit": 72,
+    "deal-desk": 295,
+    "deal-journeys": 149,
+    "doc-extract": 476,
+    "icp-scoring": 62,
+    "lead-lifecycle": 209,
+    "marketing-performance": 217,
+    "onboarding-support": 149,
+    "outbound-compliance": 15,
+    "partner-deals": 2,
+    "pipeline-forecast": 138,
+    "quota-capacity": 124,
+    "renewals": 613,
+    "territories": 69,
+    "win-loss": 161
+   },
+   "known_fails": [
+    "voltumi-Xrev-LL-main-pipeline_per_sdr-4",
+    "voltumi-Xrev-MP-main-mql_acceptance-12"
+   ]
+  },
+  "voxumi": {
+   "checks": {
+    "billing-collections": 278,
+    "call-notes": 34,
+    "claim-check": 57,
+    "complete-audit": 191,
+    "cpq": 326,
+    "dashboards": 85,
+    "data-audit": 75,
+    "deal-desk": 312,
+    "deal-journeys": 149,
+    "doc-extract": 489,
+    "icp-scoring": 62,
+    "lead-lifecycle": 215,
+    "marketing-performance": 227,
+    "onboarding-support": 149,
+    "pipeline-forecast": 132,
+    "quota-capacity": 103,
+    "renewals": 604,
+    "territories": 67,
+    "win-loss": 160
+   },
+   "known_fails": [
+    "voxumi-Xrev-MP-main-mql_acceptance-13"
+   ]
+  },
+  "wistmoor": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 46,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 9,
+    "deal-desk": 12,
+    "deal-journeys": 91,
+    "doc-extract": 55,
+    "icp-scoring": 5,
+    "pipeline-forecast": 24,
+    "renewals": 13,
+    "territories": 10
+   },
+   "known_fails": []
+  },
+  "wrenhalt": {
+   "checks": {
+    "call-notes": 18,
+    "claim-check": 35,
+    "cpq": 12,
+    "dashboards": 9,
+    "data-audit": 10,
+    "deal-desk": 13,
+    "deal-journeys": 68,
+    "doc-extract": 56,
+    "icp-scoring": 6,
+    "pipeline-forecast": 24,
+    "renewals": 13,
+    "territories": 10
+   },
+   "known_fails": []
+  }
+ }
+}
