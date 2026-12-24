@@ -54,7 +54,9 @@ Header-only templates for every input are in `templates/`. Column names are matc
 (`opp_id`, `deal_id`, `Opportunity ID` all work); unmatched headers are listed in the report. If a required
 column can't be found the script stops and names it; ask the user for it. Statuses like
 "Closed Won", "closed-won" and "closed_won" are normalised; anything unrecognised is treated as open
-and counted in the report, which also lists every stage value it read as open.
+and counted in the report, which also lists every stage value it read as open. An export from Close is read
+as Close means it: `value` is in cents, lost deals close on `date_lost`. If the script stops because the file
+doesn't show the unit, ask for the `value_formatted` column.
 
 **Exclusions, not losses.** Duplicate, junk, spam and invalid records, and Unqualified or Disqualified ones,
 are left out of win rates, conversion and open pipeline: they were never deals. The status, the stage or the

@@ -69,7 +69,7 @@ cite the primary source when available, and separate public findings from client
 | Config (JSON) | Recommended | `stage_order` at least; `reason_map` for your picklist; thresholds in `references/method.md`. `templates/config.json`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`lost_reason`, `closed_lost_reason`
-and `loss_reason` all work); the opportunity aliases are revops-pipeline-health-forecast's.
+and `loss_reason` all work); the opportunity aliases are revops-pipeline-health-forecast's. A Close export is read as Close means it: `value` is in cents, lost deals close on `date_lost`.
 
 ## Your names: the prep run
 

@@ -34,6 +34,7 @@ from collections import Counter, defaultdict
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import close_export
 import revops_labels as rl  # noqa: E402
 
 # ---------------------------------------------------------------- config
@@ -189,15 +190,15 @@ ALIASES = {
     "opportunities": {
         # the first group is revops-pipeline-health-forecast's own alias list, so a file reads the same in both skills
         "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id", "hs_object_id"],
-        "account": ["account", "account_name", "company"],
-        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "hubspot_owner_id"],
+        "account": ["account", "account_name", "company", "lead_name"],
+        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "hubspot_owner_id", "user_name"],
         "amount": ["amount", "arr", "acv", "deal_value", "value"],
         "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
-                     "deal_currency", "amount_currency"],
-        "stage": ["stage", "stage_name", "deal_stage", "dealstage"],
-        "created": ["created_date", "created", "create_date", "created_at", "createdate"],
-        "close_date": ["close_date", "closed_date", "expected_close_date", "close", "closedate"],
-        "status": ["status", "outcome", "state"],
+                     "deal_currency", "amount_currency", "value_currency"],
+        "stage": ["stage", "stage_name", "deal_stage", "dealstage", "status_label"],
+        "created": ["created_date", "created", "create_date", "created_at", "createdate", "date_created"],
+        "close_date": ["close_date", "closed_date", "expected_close_date", "close", "closedate", "date_won"],
+        "status": ["status", "outcome", "state", "status_type"],
         "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason"],
         "segment": ["segment", "market_segment"],
         "type": ["type", "opportunity_type", "opp_type", "deal_type", "record_type", "dealtype"],
@@ -297,6 +298,9 @@ def natural_key(text):
             for p in re.findall(r"[0-9]+|[^0-9]+", (text or "").lower())]
 
 
+CLOSE_NOTES = {}   # file name -> what was converted in an export from Close
+
+
 def read_table(path, kind):
     """(rows as {field: text}, fields present, headers not matched, encoding). One column per field, chosen once
     per file, so a blank cell never falls back to another column."""
@@ -335,6 +339,10 @@ def read_table(path, kind):
     except OSError as e:
         raise InputError(f"could not read {name}: {e.strerror or e}")
     chosen = rl.pick_columns(head, ALIASES[kind], LABELS)
+    try:
+        data, CLOSE_NOTES[name] = close_export.convert(head, data, chosen, rl.column_map(LABELS))
+    except close_export.CloseExportError as e:
+        raise InputError(f"{name}: {e}")
     used = set(chosen.values())
     rows = []
     for i, r in enumerate(data):
@@ -1074,6 +1082,7 @@ def analyse(a, cfg, as_of_arg):
                                "columns": sorted(ocols), "not_matched": ounmatched}
     if oenc == "cp1252":
         notes.append("opportunities: read as Windows-1252 text.")
+    notes += CLOSE_NOTES[os.path.basename(a.opportunities)]
     if not ({"status", "stage"} & ocols):
         raise InputError(f"{os.path.basename(a.opportunities)}: no status or stage column, so won and lost can't "
                          "be told apart")

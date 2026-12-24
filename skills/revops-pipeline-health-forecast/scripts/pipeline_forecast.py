@@ -56,18 +56,19 @@ def _beside(name):
 
 fdisc = _beside("forecast_discipline")
 dates_rule = _beside("date_order")
+close_crm = _beside("close_export")
 
 ALIASES = {
     "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id", "hs_object_id"],
-    "account": ["account", "account_name", "company"],
-    "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "hubspot_owner_id"],
+    "account": ["account", "account_name", "company", "lead_name"],
+    "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "hubspot_owner_id", "user_name"],
     "amount": ["amount", "arr", "acv", "deal_value", "value"],
     "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
-                 "deal_currency", "amount_currency"],
-    "stage": ["stage", "stage_name", "deal_stage", "dealstage"],
-    "created": ["created_date", "created", "create_date", "created_at", "createdate"],
-    "close_date": ["close_date", "closed_date", "expected_close_date", "close", "closedate"],
-    "status": ["status", "outcome", "state"],
+                 "deal_currency", "amount_currency", "value_currency"],
+    "stage": ["stage", "stage_name", "deal_stage", "dealstage", "status_label"],
+    "created": ["created_date", "created", "create_date", "created_at", "createdate", "date_created"],
+    "close_date": ["close_date", "closed_date", "expected_close_date", "close", "closedate", "date_won"],
+    "status": ["status", "outcome", "state", "status_type"],
     "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason"],
     "forecast_category": ["forecast_category", "forecast_category_name", "category"],
     "next_step": ["next_step", "next_steps"],
@@ -352,7 +353,12 @@ def read_table(path, label=None, stats=None):
         hit = next((n for n in names if n in head), None)
         if hit:
             chosen[canon] = hit
+    try:
+        data, notes = close_crm.convert(head, data, chosen, LABELS["columns"])
+    except close_crm.CloseExportError as e:
+        raise InputError(f"{os.path.basename(path)}: {e}")
     if stats is not None:
+        stats["notes"].extend(notes)
         used = set(chosen.values())
         unmatched = [h for h in head if h not in used]
         if unmatched:
