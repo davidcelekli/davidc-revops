@@ -5,8 +5,8 @@
    "evidence": "interview",
    "heard": []
   },
-  "CSM-Q03": {
-   "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
+  "CSM-Q01": {
+   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
    "evidence": "interview",
    "heard": []
   },
@@ -31,11 +31,6 @@
     "manual-provisioning-after-close"
    ]
   },
-  "DDK-Q04": {
-   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
-   "evidence": "interview",
-   "heard": []
-  },
   "ENB-Q02": {
    "answer": "In a shared drive, with no owner. The main battlecard is about a product they stopped selling in 2023.",
    "evidence": "interview, and the export it named",
@@ -43,15 +38,15 @@
     "stale-playbooks-and-battlecards"
    ]
   },
-  "LLC-Q11": {
-   "answer": "Somewhere in three tools. The person who built it left, and nobody dares touch it.",
+  "LLC-Q04": {
+   "answer": "There is one field. It says MQL, Called twice, Qualified or On holiday.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "opaque-routing-rules"
+    "stage-and-status-mixed"
    ]
   },
-  "ONB-Q01": {
-   "answer": "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
+  "LLC-Q11": {
+   "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
    "evidence": "interview",
    "heard": []
   },
@@ -60,26 +55,10 @@
    "evidence": "interview",
    "heard": []
   },
-  "PIP-Q01": {
-   "answer": "Called, Demo done, Proposal sent, Chasing. It is a list of what the rep did.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "seller-activity-stages"
-   ]
-  },
-  "PIP-Q05": {
-   "answer": "Three times quota, for every team, because that is the rule everyone uses.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "fixed-coverage-rule"
-   ]
-  },
-  "PSC-Q06": {
-   "answer": "Everyone negotiates, even at two thousand a year. Legal sees every contract.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "redlines-on-every-deal"
-   ]
+  "PLN-Q16": {
+   "answer": "Four, written in the plan: pace, seats, leavers and projected coverage. Two fired in May; we re-forecast as a named version and left quotas alone.",
+   "evidence": "interview",
+   "heard": []
   },
   "REN-Q01": {
    "answer": "About two weeks before, when the invoice is due. The same for every account.",
@@ -93,8 +72,8 @@
    "evidence": "interview",
    "heard": []
   },
-  "REN-Q10": {
-   "answer": "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+  "REN-Q05": {
+   "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
    "evidence": "interview",
    "heard": []
   },
@@ -103,6 +82,13 @@
    "evidence": "interview",
    "heard": []
   },
+  "RPT-Q03": {
+   "answer": "Every quarter. Finance and sales each bring their own ARR.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "conflicting-metric-definitions"
+   ]
+  },
   "RTD-Q01": {
    "answer": "Whatever comes in. The list is the ticket queue, first come, first served.",
    "evidence": "interview, and the export it named",
@@ -110,10 +96,24 @@
     "revops-as-ticket-queue"
    ]
   },
+  "SAL-Q01": {
+   "answer": "One contact each, in all six. We met the person who signs on the last call, if at all.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "single-threaded-deals"
+   ]
+  },
   "SAL-Q13": {
    "answer": "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
    "evidence": "interview",
    "heard": []
+  },
+  "SDR-Q10": {
+   "answer": "An agent has written to every lead since May. Nobody noted what people converted before that.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "ai-sdr-without-baseline"
+   ]
   }
  },
  "maturity": {

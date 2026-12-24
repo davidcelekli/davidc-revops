@@ -1398,6 +1398,17 @@
       ]
     },
     {
+      "path": "/failure-modes/bulk-sender-rules-unmet.md",
+      "type": "Failure Mode",
+      "title": "Bulk email sent without meeting mailbox provider rules",
+      "description": "High-volume email to Gmail, Yahoo and Outlook addresses goes out without SPF, DKIM, a DMARC policy or one-click unsubscribe, or from templates missing identity and an opt-out, so it lands in spam or is rejected.",
+      "status": "draft",
+      "tags": [
+        "marketing",
+        "compliance"
+      ]
+    },
+    {
       "path": "/failure-modes/churn-not-classified.md",
       "type": "Failure Mode",
       "title": "Churn not classified",
@@ -1649,6 +1660,30 @@
       ]
     },
     {
+      "path": "/failure-modes/opt-outs-not-honoured.md",
+      "type": "Failure Mode",
+      "title": "Opt-outs not honoured in time",
+      "description": "People who unsubscribed keep getting email past the legal deadline, because each sending tool keeps its own suppression list.",
+      "status": "draft",
+      "tags": [
+        "marketing",
+        "sdr",
+        "compliance"
+      ]
+    },
+    {
+      "path": "/failure-modes/outbound-without-consent-check.md",
+      "type": "Failure Mode",
+      "title": "Outbound sent without a consent check",
+      "description": "Sequences go out to bought or scraped lists with no check that each contact's country and recipient type allow it, so touches that need consent are sent without one.",
+      "status": "draft",
+      "tags": [
+        "sdr",
+        "marketing",
+        "compliance"
+      ]
+    },
+    {
       "path": "/failure-modes/overdue-invoices-not-chased.md",
       "type": "Failure Mode",
       "title": "Overdue invoices not chased",
@@ -1667,6 +1702,18 @@
       "status": "stable",
       "tags": [
         "lead-lifecycle"
+      ]
+    },
+    {
+      "path": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "type": "Failure Mode",
+      "title": "Partner registration rules not enforced",
+      "description": "Partner credit and discounts are paid on registrations that expired, came second, were filed after the deal was already in the pipeline, or don't exist, because nobody checks the programme's own rules at booking.",
+      "status": "draft",
+      "tags": [
+        "partners",
+        "deal-desk",
+        "sales"
       ]
     },
     {
@@ -15315,6 +15362,12 @@
     },
     {
       "from": "/areas/deal-desk.md",
+      "to": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/deal-desk.md",
       "to": "/failure-modes/side-terms-outside-deal-desk.md",
       "rel": "link",
       "note": ""
@@ -16281,7 +16334,25 @@
     },
     {
       "from": "/areas/marketing.md",
+      "to": "/failure-modes/bulk-sender-rules-unmet.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/marketing.md",
       "to": "/failure-modes/marketing-measured-on-lead-volume.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/marketing.md",
+      "to": "/failure-modes/opt-outs-not-honoured.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/marketing.md",
+      "to": "/failure-modes/outbound-without-consent-check.md",
       "rel": "link",
       "note": ""
     },
@@ -19306,6 +19377,12 @@
     {
       "from": "/areas/sdr-bdr.md",
       "to": "/failure-modes/no-recycle-path.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/sdr-bdr.md",
+      "to": "/failure-modes/outbound-without-consent-check.md",
       "rel": "link",
       "note": ""
     },
@@ -29528,6 +29605,54 @@
       "note": ""
     },
     {
+      "from": "/failure-modes/bulk-sender-rules-unmet.md",
+      "to": "/sources/ftc-can-spam-compliance-guide.md",
+      "rel": "cites",
+      "note": "ftc"
+    },
+    {
+      "from": "/failure-modes/bulk-sender-rules-unmet.md",
+      "to": "/sources/google-email-sender-guidelines.md",
+      "rel": "cites",
+      "note": "goog"
+    },
+    {
+      "from": "/failure-modes/bulk-sender-rules-unmet.md",
+      "to": "/sources/microsoft-outlook-high-volume-senders.md",
+      "rel": "cites",
+      "note": "ms"
+    },
+    {
+      "from": "/failure-modes/bulk-sender-rules-unmet.md",
+      "to": "/sources/yahoo-sender-best-practices.md",
+      "rel": "cites",
+      "note": "yahoo"
+    },
+    {
+      "from": "/failure-modes/bulk-sender-rules-unmet.md",
+      "to": "/metrics/sender-authentication-coverage.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/bulk-sender-rules-unmet.md",
+      "to": "/areas/marketing.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/bulk-sender-rules-unmet.md",
+      "to": "/metrics/sender-authentication-coverage.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/bulk-sender-rules-unmet.md",
+      "to": "/metrics/template-compliance-rate.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
       "from": "/failure-modes/churn-not-classified.md",
       "to": "/sources/ascarza-retention-futility-2018.md",
       "rel": "cites",
@@ -31802,6 +31927,108 @@
       "note": ""
     },
     {
+      "from": "/failure-modes/opt-outs-not-honoured.md",
+      "to": "/sources/acma-avoid-sending-spam.md",
+      "rel": "cites",
+      "note": "acma"
+    },
+    {
+      "from": "/failure-modes/opt-outs-not-honoured.md",
+      "to": "/sources/crtc-casl-faq.md",
+      "rel": "cites",
+      "note": "crtc"
+    },
+    {
+      "from": "/failure-modes/opt-outs-not-honoured.md",
+      "to": "/sources/ftc-can-spam-compliance-guide.md",
+      "rel": "cites",
+      "note": "ftc"
+    },
+    {
+      "from": "/failure-modes/opt-outs-not-honoured.md",
+      "to": "/sources/google-email-sender-guidelines.md",
+      "rel": "cites",
+      "note": "goog"
+    },
+    {
+      "from": "/failure-modes/opt-outs-not-honoured.md",
+      "to": "/metrics/suppression-compliance-rate.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/opt-outs-not-honoured.md",
+      "to": "/areas/marketing.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/opt-outs-not-honoured.md",
+      "to": "/areas/sdr-bdr.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/opt-outs-not-honoured.md",
+      "to": "/metrics/suppression-compliance-rate.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/sources/acma-avoid-sending-spam.md",
+      "rel": "cites",
+      "note": "acma"
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/sources/crtc-casl-faq.md",
+      "rel": "cites",
+      "note": "crtc"
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/sources/edpb-guidelines-1-2024-legitimate-interest.md",
+      "rel": "cites",
+      "note": "edpb"
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/sources/ftc-can-spam-compliance-guide.md",
+      "rel": "cites",
+      "note": "ftc"
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/sources/ico-b2b-marketing.md",
+      "rel": "cites",
+      "note": "ico"
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/metrics/send-consent-coverage.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/areas/marketing.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/areas/sdr-bdr.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/outbound-without-consent-check.md",
+      "to": "/metrics/send-consent-coverage.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
       "from": "/failure-modes/overdue-invoices-not-chased.md",
       "to": "/sources/forrester-salesforce-revops-maturity-2021.md",
       "rel": "cites",
@@ -31932,6 +32159,72 @@
       "to": "/metrics/owned-account-touch-rate.md",
       "rel": "signalled_by",
       "note": "outbound lists that land on accounts someone already works"
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/failure-modes/pipeline-credit-disputed.md",
+      "rel": "causes",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/sources/gitlab-channel-operations.md",
+      "rel": "cites",
+      "note": "gitops"
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/sources/gitlab-channel-working-with-gitlab.md",
+      "rel": "cites",
+      "note": "gitw"
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/sources/microsoft-partner-center-register-deals.md",
+      "rel": "cites",
+      "note": "msft"
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/sources/nightfall-deal-registration-terms.md",
+      "rel": "cites",
+      "note": "nf"
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/sources/semgrep-deal-registration-rules.md",
+      "rel": "cites",
+      "note": "sem"
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/metrics/partner-credit-coverage.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/areas/deal-desk.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/areas/sales.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/metrics/partner-credit-coverage.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/partner-registration-rules-not-enforced.md",
+      "to": "/metrics/registration-conflict-rate.md",
+      "rel": "signalled_by",
+      "note": ""
     },
     {
       "from": "/failure-modes/pipeline-credit-disputed.md",

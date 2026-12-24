@@ -6,6 +6,28 @@
    "title": "Operator case: a deal desk with a separate custom-product desk",
    "transfer": {}
   },
+  "cases/public-allot-configurable-quotes.md": {
+   "profile": {},
+   "title": "Allot: Product compatibility and margin at quote approval",
+   "transfer": {
+    "adapt": "Replace CPQ rules, in a company with a short price list and no configurable bundles, with a written list of products that can't be sold together and a margin floor checked in the quote template; replay one invalid and one low-margin quote each quarter.",
+    "carries": "Product compatibility and margin checks sit inside the quote approval flow as rules, so an incompatible configuration or a low-margin quote is stopped before approval instead of being corrected downstream.[vendor]",
+    "specific": "The company sold configurable combinations of parts, and its business applications team maintained the CPQ rules; the account comes from the CPQ vendor and does not separate the effect of each rule.[vendor]"
+   }
+  },
+  "cases/public-cms-technical-eligibility.md": {
+   "profile": {
+    "complexity": "complex-deal",
+    "era": "2018",
+    "industry": "US federal procurement"
+   },
+   "title": "CMS task order: Technical eligibility before price tradeoff",
+   "transfer": {
+    "adapt": "Run the same check for private-sector RFPs with a one-page matrix of mandatory requirements, an owner and the evidence for each line, reviewed by someone outside the bid team two days before the deadline.",
+    "carries": "Check the technical approach and work breakdown against each published requirement before the bid goes in, because the buyer judges technical eligibility before weighing price.[standard]",
+    "specific": "This was a US federal task order, evaluated against a published solicitation and reviewed by GAO after two bidders protested; the decision applies to that solicitation only.[standard]"
+   }
+  },
   "cases/public-computer-associates-unsigned-contracts.md": {
    "profile": {
     "era": "2004",
@@ -48,6 +70,22 @@
     "specific": "This was an observability vendor co-selling through a cloud marketplace, and the reported gain (submissions doubled in 11 days) concerns registration, not incremental wins; the write-up is AWS's account.[vendor]"
    }
   },
+  "cases/public-hp-quarter-end-discount-pattern.md": {
+   "profile": {
+    "era": "2016",
+    "industry": "printing supplies",
+    "motion": "partner-channel",
+    "offering": "physical-product",
+    "ownership": "public",
+    "size": "enterprise"
+   },
+   "title": "Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)",
+   "transfer": {
+    "adapt": "Run the same plot, for a direct-selling or subscription company, on new bookings and renewals by week of quarter, and flag reps or segments whose final-two-week discount is more than five points above their first-month average.",
+    "carries": "Track discount depth by week of the quarter: quarter-end discounts used to pull orders forward taught HP's channel to wait for larger third-month discounts, at lower margins.[standard]",
+    "specific": "HP sold ink and toner through distributors and resellers as a listed company whose filings omitted the effect of the pull-ins; unwinding them cut about $450 million of supplies revenue.[standard]"
+   }
+  },
   "cases/public-intercom-support-pilot.md": {
    "profile": {},
    "title": "Intercom: Narrow AI support pilot and escalation",
@@ -55,6 +93,30 @@
     "adapt": "For a small support team, limit the pilot to one request type and one customer tier, and compare repeat contacts and escalations each week with the month before; keep the scope fixed until there are enough tickets in the pilot to see a change.",
     "carries": "Start automated support on a subset of customers and on high-volume informational requests, then widen the knowledge and human routing step by step.[company]",
     "specific": "Intercom reported the results of its own rollout, including a share of volume resolved and an estimated staffing counterfactual that is not independently verified.[company]"
+   }
+  },
+  "cases/public-meritage-field-coverage.md": {
+   "profile": {
+    "industry": "homebuilding",
+    "motion": "partner-channel"
+   },
+   "title": "Meritage Homes: Field coverage and seller incentives",
+   "transfer": {
+    "adapt": "Compare two similar regions at a smaller company with referral partners, one with the change and one without, on partner meetings and qualified conversions, and check each partner commission against the approved rate.",
+    "carries": "The company combined account mapping, workflow-based coaching and property-level visibility into commission amounts.[vendor] The check is to measure coverage changes in matched geographies, and audit commission eligibility and rate changes separately from territory results.",
+    "specific": "This was a homebuilder whose sellers worked with local realtors, and the vendor-authored account bundles several changes (mapping, coaching and commission visibility) and reports results only qualitatively.[vendor]"
+   }
+  },
+  "cases/public-rbs-natwest-unowned-sales-guide.md": {
+   "profile": {
+    "era": "2014",
+    "industry": "retail banking (mortgages)"
+   },
+   "title": "Public case: RBS and NatWest fined after their mortgage sales process and adviser guide had no owner (2014)",
+   "transfer": {
+    "adapt": "Find the owner and last review date of each playbook and list the changes made since; in a smaller company where one person owns sales, check that pricing or process changes reach the written guide and the reps within a set number of days.",
+    "carries": "A sales process and the guide sellers use need a named owner who updates them when rules or process change, and a process change is not live until sellers are trained on it.[standard]",
+    "specific": "Two UK banks selling regulated mortgage advice, where one unit designed products and another sold them, which left the sales process without an owner for over a year; the regulator imposed a penalty of £14,474,600.[standard]"
    }
   },
   "cases/public-synchronoss-side-letters.md": {
@@ -751,6 +813,151 @@
    "page": "failure-modes/quote-order-mismatch.md",
    "slug": "quote-order-mismatch",
    "title": "Quote, order and invoice don't match"
+  },
+  {
+   "areas": [
+    {
+     "by_segment": [
+      {
+       "segments": [
+        "early-stage"
+       ],
+       "text": "Early-stage: What changes: Before product-market fit, pricing is the founder's job.[practitioner]; What good looks like: Price from what the problem costs the buyer; treat each pricing conversation as an experiment;[practitioner] discount only for something back, such as a two-year reference.[practitioner]; Warning sign: Selling a few self-serve seats at SMB prices, which anchors the later enterprise price.[practitioner]"
+      },
+      {
+       "segments": [
+        "plg",
+        "smb"
+       ],
+       "text": "SMB, PLG: What changes: High volume, standard paper; sales leads come from product and billing thresholds.[company]; What good looks like: A published ladder tied to spend and upfront payment, with no approval inside it and no discount on monthly plans.[company]; Warning sign: Sales discounts below the self-serve price.[unsourced]"
+      },
+      {
+       "segments": [
+        "mid-market"
+       ],
+       "text": "Mid-market: What changes: Discounts, custom terms and term combinations, but no redlines.[operator]; What good looks like: One operator's desk reviewed these the same business day.[operator]; Warning sign: Special terms added to order forms without review.[unsourced]"
+      },
+      {
+       "segments": [
+        "enterprise"
+       ],
+       "text": "Enterprise: What changes: Larger discounts, redlines, longer terms.[operator] Many enterprise buyers expect 10–20% off.[practitioner]; What good looks like: Redlines only above a deal-size floor, at one operator's company and one product-led company;[operator][company] legal in the chain, as in one vendor's training example.[vendor]; Warning sign: Discounts deepen at quarter end.[research]"
+      },
+      {
+       "segments": [
+        "api-product",
+        "usage-based"
+       ],
+       "text": "Usage-based, API product: What changes: Commitments, credits and overage instead of seats;[filing] large users may have no commitment.[filing]; What good looks like: Commitment sized to expected use;[practitioner] overage priced by rule against the credit price, as at one operator's company.[operator]; Warning sign: Commitments sold far above usage to hit a bookings target.[practitioner]"
+      },
+      {
+       "segments": [
+        "data-product"
+       ],
+       "text": "Data product: What changes: Custom slices, field bundles, delivery frequency and method.[operator]; What good looks like: A separate custom-product desk with engineering approval before signature.[operator]; Warning sign: Custom data deals signed before anyone checks delivery.[unsourced]"
+      },
+      {
+       "segments": [
+        "software-platform"
+       ],
+       "text": "Software platform: What changes: Roadmap and feature requests in negotiations.[company]; What good looks like: Roadmap-dependent deals need executive approval before contract language.[company]; Warning sign: Features promised in emails.[unsourced]"
+      },
+      {
+       "segments": [
+        "marketplace",
+        "partner-channel"
+       ],
+       "text": "Partner channel, Marketplace: What changes: Marketplace private offers can carry custom prices, instalments and renewal uplifts;[company] eligible purchases can draw down a customer's cloud commitment.[company]; What good looks like: Partner, marketplace and direct discounts follow one matrix, so total margin is visible.[unsourced]; Warning sign: Private offers created outside the deal desk.[unsourced]"
+      },
+      {
+       "segments": [
+        "physical-product"
+       ],
+       "text": "Physical product: What changes: Sales agreements can carry extra-contractual terms.[filing]; What good looks like: All financially significant terms reach finance before signature, as one hardware company now requires.[filing]; Warning sign: Revenue recognised without considering extra-contractual terms.[filing]"
+      }
+     ],
+     "page": "areas/deal-desk.md",
+     "title": "Deal desk"
+    }
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "marketplace"
+     ],
+     "text": "Matters most in channel-heavy and marketplace motions, and where cloud co-sell programmes add their own registration rules.[company]"
+    }
+   ],
+   "cases": [
+    "cases/operator-deal-desk-and-custom-product-desk.md",
+    "cases/public-allot-configurable-quotes.md",
+    "cases/public-gitlab-deal-desk.md",
+    "cases/public-cms-technical-eligibility.md",
+    "cases/public-hp-quarter-end-discount-pattern.md",
+    "cases/public-meritage-field-coverage.md",
+    "cases/public-rbs-natwest-unowned-sales-guide.md"
+   ],
+   "checks": [
+    {
+     "file": "partner_deals_summary.json",
+     "kind": "json_list",
+     "match": {
+      "id": "PD-EXP-2"
+     },
+     "path": "findings"
+    },
+    {
+     "file": "partner_deals_summary.json",
+     "kind": "json_list",
+     "match": {
+      "id": "PD-EXP-3"
+     },
+     "path": "findings"
+    },
+    {
+     "file": "partner_deals_summary.json",
+     "kind": "json_list",
+     "match": {
+      "id": "PD-TND-1"
+     },
+     "path": "findings"
+    },
+    {
+     "file": "partner_deals_summary.json",
+     "kind": "json_list",
+     "match": {
+      "id": "PD-INC-1"
+     },
+     "path": "findings"
+    },
+    {
+     "file": "partner_deals_summary.json",
+     "kind": "json_list",
+     "match": {
+      "id": "PD-REL-1"
+     },
+     "path": "findings"
+    },
+    {
+     "file": "partner_deals_summary.json",
+     "kind": "json_list",
+     "match": {
+      "id": "PD-CRD-3"
+     },
+     "path": "findings"
+    },
+    {
+     "file": "partner_deals_summary.json",
+     "kind": "json_list",
+     "match": {
+      "id": "PD-REC-1"
+     },
+     "path": "findings"
+    }
+   ],
+   "page": "failure-modes/partner-registration-rules-not-enforced.md",
+   "slug": "partner-registration-rules-not-enforced",
+   "title": "Partner registration rules not enforced"
   }
  ],
  "guidance_version": 1,

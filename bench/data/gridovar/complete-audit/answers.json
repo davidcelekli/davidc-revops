@@ -1,17 +1,10 @@
 {
  "answers": {
-  "BIL-Q08": {
-   "answer": "Nobody owns it. We notice when cash is short.",
+  "CAD-Q02": {
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "overdue-invoices-not-chased"
-   ]
-  },
-  "CAD-Q01": {
-   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "reviews-without-actions"
+    "forecast-call-on-stale-data"
    ]
   },
   "CSM-Q01": {
@@ -36,6 +29,11 @@
    "evidence": "interview",
    "heard": []
   },
+  "DDK-Q12": {
+   "answer": "Deal desk, at booking: approved, unexpired and first for that account, or no partner discount. Two were refused last quarter.",
+   "evidence": "interview",
+   "heard": []
+  },
   "FCS-Q01": {
    "answer": "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
    "evidence": "interview",
@@ -55,6 +53,18 @@
     "no-recycle-path"
    ]
   },
+  "MKT-Q01": {
+   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "marketing-measured-on-lead-volume"
+   ]
+  },
+  "MKT-Q05": {
+   "answer": "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
+   "evidence": "interview",
+   "heard": []
+  },
   "ONB-Q04": {
    "answer": "We show the product and ask for questions. There is no written plan.",
    "evidence": "interview, and the export it named",
@@ -69,13 +79,13 @@
     "seller-activity-stages"
    ]
   },
-  "PIP-Q05": {
-   "answer": "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+  "PLN-Q07": {
+   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
    "evidence": "interview",
    "heard": []
   },
-  "PLN-Q07": {
-   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+  "PLN-Q16": {
+   "answer": "Four, written in the plan: pace, seats, leavers and projected coverage. Two fired in May; we re-forecast as a named version and left quotas alone.",
    "evidence": "interview",
    "heard": []
   },
@@ -91,11 +101,6 @@
    "evidence": "interview",
    "heard": []
   },
-  "REN-Q03": {
-   "answer": "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
-   "evidence": "interview",
-   "heard": []
-  },
   "REN-Q10": {
    "answer": "We know the total. The reason is blank on most of them.",
    "evidence": "interview, and the export it named",
@@ -103,11 +108,11 @@
     "churn-not-classified"
    ]
   },
-  "RTD-Q01": {
-   "answer": "Whatever comes in. The list is the ticket queue, first come, first served.",
+  "SAL-Q01": {
+   "answer": "One contact each, in all six. We met the person who signs on the last call, if at all.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "revops-as-ticket-queue"
+    "single-threaded-deals"
    ]
   },
   "SUP-Q02": {

@@ -300,6 +300,9 @@ Examples:
 - [Stale scoring model](../failure-modes/stale-scoring-model.md): the MQL threshold no longer predicts wins.
 - [Self-serve and sales run as separate funnels](../failure-modes/self-serve-and-sales-split.md): product sign-ups and marketing leads never meet.
 - [Slow or untiered lead response](../failure-modes/slow-untiered-lead-response.md): demand marketing paid for goes cold.
+- [Outbound sent without a consent check](../failure-modes/outbound-without-consent-check.md): sends that need consent go without one.
+- [Opt-outs not honoured in time](../failure-modes/opt-outs-not-honoured.md): unsubscribed people keep getting email.
+- [Bulk email sent without meeting mailbox provider rules](../failure-modes/bulk-sender-rules-unmet.md): campaigns land in spam.
 
 ## Auditor questions
 
@@ -331,6 +334,12 @@ Examples:
 - **MKT-Q11** How much of the plan covers existing customers, and how do partner-sourced leads reach the CRM?
   - Ask if: [Partner channel](../segments/partner-channel.md), [Software platform](../segments/software-platform.md), [Marketplace](../segments/marketplace.md)
   - Listen for: [Pipeline credit disputed between teams](../failure-modes/pipeline-credit-disputed.md)
+- **MKT-Q12** Which countries do you email, and what consent basis do you record for each contact, with its date and source?
+  - Listen for: [Outbound sent without a consent check](../failure-modes/outbound-without-consent-check.md)
+- **MKT-Q13** When someone unsubscribes in one tool, how fast does every other sending tool stop emailing them?
+  - Listen for: [Opt-outs not honoured in time](../failure-modes/opt-outs-not-honoured.md)
+- **MKT-Q14** Which domains send in bulk, and are they authenticated with SPF, DKIM and DMARC? Do marketing emails carry one-click unsubscribe?
+  - Listen for: [Bulk email sent without meeting mailbox provider rules](../failure-modes/bulk-sender-rules-unmet.md)
 
 ## Maturity rubric
 
