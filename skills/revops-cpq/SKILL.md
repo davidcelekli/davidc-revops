@@ -86,8 +86,12 @@ node scripts/price.ts --catalogue examples-input/products.csv --rules examples-i
   --quote examples-input/quote_annual.json [--changes changes.json] [--lint lint.json] [--policy policy.json] --out out/quote
 
 # 2. Catalogue and rule hygiene: catalogue_report.md, catalogue_check.json
+#    With --profile (the audit's profile.json), catalogue_report.md opens with "For a company like this":
+#    the wiki's lines for the company's segments on what this run found, the closest worked case with why
+#    it applies and what differs, and what was adapted (also in profile_tailoring.json). It picks and orders
+#    wiki text: adapt the wording to the company yourself and never call it an exact fit.
 node scripts/catalogue_check.ts --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
-  [--as-of YYYY-MM-DD] --out out/catalogue
+  [--as-of YYYY-MM-DD] [--profile profile.json] --out out/catalogue
 
 # 3. Document: document.md/.html/.pdf, document.json (manifest), document.sha256, audit.json (the created event).
 #    Refused (exit 1, listed) unless the quote's status is ready. The quote's own sections (with its section

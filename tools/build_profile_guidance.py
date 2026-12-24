@@ -34,6 +34,7 @@ TAILORED = (
     "revops-onboarding-support", "revops-partner-deals", "revops-pipeline-health-forecast",
     "revops-quota-capacity", "revops-renewals", "revops-stage-conversion", "revops-territories",
     "revops-win-loss",
+    "revops-cpq",   # TypeScript: scripts/lib/profile.ts is its port of revops_profile.py, checked against it by a test
 )
 # Skills left as they are, and why (the PR and SKILL.md say the same).
 SKIPPED = {
@@ -42,8 +43,6 @@ SKIPPED = {
                                "same for every company",
     "revops-call-notes-to-crm": "extracts fields from what was said on a call; the profile changes no field",
     "revops-contract-extract": "extracts what a contract says, with page citations; TypeScript, no advice to tailor",
-    "revops-cpq": "prices quotes from the company's own catalogue and rules; TypeScript, so it cannot load the "
-                  "shared Python helper (a TypeScript port is a follow-up)",
     "revops-dashboards": "renders the data it is given; it gives no advice and maps to no wiki failure mode",
     "revops-outbound-compliance": "the consent rules depend on the recipient's country and type, not on the "
                                   "sender's segment",
