@@ -17,6 +17,7 @@ for d in skills/*/; do
 done
 python3 -m unittest -q tools/test_check_shared_copies.py || failed+=("tools")
 python3 tools/check_shared_copies.py || failed+=("shared-copies")
+python3 tools/build_profile_guidance.py --check || failed+=("profile-guidance")
 if [ ${#failed[@]} -gt 0 ]; then
   echo "FAILED: ${failed[*]}" >&2
   exit 1

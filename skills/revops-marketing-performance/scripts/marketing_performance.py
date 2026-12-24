@@ -27,6 +27,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 WIKI = "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/"
 
@@ -2600,7 +2601,7 @@ def for_reader(text, cfg=None):
 
 
 
-def main(argv=None):
+def _main(argv=None):
     global LABELS, NAMES
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--opportunities", required=True)
@@ -2614,6 +2615,8 @@ def main(argv=None):
     ap.add_argument("--as-of")
     ap.add_argument("--config")
     ap.add_argument("--prep", action="store_true")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     try:
@@ -2648,6 +2651,16 @@ def main(argv=None):
     except (InputError, rl.PrepError) as e:
         print(json.dumps({"ok": False, "error": str(e)}))
         return 1
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"ok": False, "error": msg}))
+    return 1
 
 
 if __name__ == "__main__":

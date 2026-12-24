@@ -40,6 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import date_order as do  # noqa: E402
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 try:
     import zoneinfo
@@ -1480,7 +1481,7 @@ def run(args):
             "findings": len(findings), "proposals": len(proposals)}
 
 
-def main(argv=None):
+def _main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--registrations", required=True, help="deal registration export (CSV or XLSX)")
     p.add_argument("--opportunities", required=True, help="opportunity export (CSV or XLSX)")
@@ -1488,6 +1489,8 @@ def main(argv=None):
     p.add_argument("--config", help="config JSON")
     p.add_argument("--as-of", help="YYYY-MM-DD in the programme's zone (default: the latest submission date)")
     p.add_argument("--prep", action="store_true", help="profile the files and propose a config; analyses nothing")
+    p.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                "guidance for its segments and the closest worked case")
     p.add_argument("--out", required=True, help="output folder")
     args = p.parse_args(argv)
     try:
@@ -1497,6 +1500,16 @@ def main(argv=None):
         return 1
     print(json.dumps(res, indent=2))
     return 0
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"ok": False, "error": msg}))
+    return 1
 
 
 if __name__ == "__main__":

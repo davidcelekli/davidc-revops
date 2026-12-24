@@ -29,7 +29,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Files that are meant to be byte-identical wherever they appear. A group is
 # every file under the search roots with this basename.
-SHARED_NAMES = ("revops_labels.py", "test_revops_labels.py", "push_to_redash.py", "date_order.py")
+SHARED_NAMES = ("revops_labels.py", "test_revops_labels.py", "push_to_redash.py", "date_order.py",
+                "revops_profile.py", "test_revops_profile.py", "case_match.py")
 SEARCH_ROOTS = ("skills", "examples")
 
 

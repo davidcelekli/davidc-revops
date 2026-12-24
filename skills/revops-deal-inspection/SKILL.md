@@ -52,6 +52,7 @@ cite the primary source when available, and separate public findings from client
 | Readings (`--readings`, JSON) | Advised | Your readings of the evidence: `{"readings": [{"deal", "criterion", "status", "quote", "evidence"}]}`. See "The reader's pass". |
 | Previous export (`--previous`, `--previous-date`) | Optional | The opportunity export from the last forecast call. Enables the commit bridge and "moved into commit with no new buyer evidence". |
 | Config (`--config`, JSON) | Optional | Your stage names and exit criteria, category words, thresholds, seller email domains (`own_domains`). Without it the defaults in `references/method.md` apply and the report says so. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 | `--as-of` | Optional | The date of the export (default: the latest evidence date). Pass it: "gone quiet", "close date past" and "no dated next step" are measured from it. |
 
 Header-only templates: `templates/opportunities.csv`, `templates/evidence.csv`,

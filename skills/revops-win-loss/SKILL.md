@@ -67,6 +67,7 @@ cite the primary source when available, and separate public findings from client
 | Reps | Optional | `--reps`: person, role, start_date, end_date. For rep reach by tenure, and to flag lost deals to revisit whose owner has left. |
 | Job changes | Optional | `--job-changes`: person, from_account, to_account, moved_date, role (champion, economic buyer, user, other), verified (yes/no), opportunity_id. Former contacts who moved, from your enrichment tool or a person's check. |
 | Config (JSON) | Recommended | `stage_order` at least; `reason_map` for your picklist; thresholds in `references/method.md`. `templates/config.json`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`lost_reason`, `closed_lost_reason`
 and `loss_reason` all work); the opportunity aliases are revops-pipeline-health-forecast's.

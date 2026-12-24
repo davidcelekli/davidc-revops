@@ -35,6 +35,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 import deal_process as dp  # noqa: E402
 import date_order as dates_rule  # noqa: E402
 
@@ -2755,7 +2756,7 @@ def prep(a):
     return rl.write_prep(a.out, "revops-deal-desk", prof, proposal, confirm, sections)
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--deals", required=True)
     ap.add_argument("--price-book", required=True)
@@ -2779,6 +2780,8 @@ def main(argv=None):
     ap.add_argument("--approval-requests", help="CSV/XLSX with request_id, deal_id, level, requested_at, decided_at")
     ap.add_argument("--discount-bands", action="store_true",
                     help="also write average discount by deal size, segment, approval level and week of quarter")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:
@@ -2788,6 +2791,16 @@ def main(argv=None):
         return 1
     print(json.dumps(result, indent=1, default=str))
     return 0
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"error": msg}))
+    return 1
 
 
 if __name__ == "__main__":
