@@ -58,7 +58,7 @@ jobs:
     # only; the full bench gate still applies. The five worlds cover 1,024 of the 1,042 skill and finding pairs.
     name: bench ratchet (${{ matrix.world }})
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
