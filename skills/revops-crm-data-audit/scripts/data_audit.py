@@ -45,6 +45,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
 import date_order as dates_rule  # noqa: E402
+import close_export  # noqa: E402
 import revops_labels as rl  # noqa: E402
 import revops_profile  # noqa: E402
 
@@ -55,24 +56,25 @@ ALIASES = {
         "id": ["opportunity_id", "opp_id", "deal_id", "id", "record_id", "opportunityid", "hs_object_id"],
         "name": ["opportunity_name", "deal_name", "name", "dealname"],
         "account_id": ["account_id", "accountid", "company_id", "associated_company_id", "associated_company_ids",
-                       "associated_company"],
+                       "associated_company", "lead_id"],
         "owner": ["owner", "owner_id", "ownerid", "opportunity_owner", "owner_name", "deal_owner", "hubspot_owner",
-                  "hubspot_owner_id", "rep"],
-        "stage": ["stage", "stage_name", "deal_stage", "stagename", "dealstage"],
+                  "hubspot_owner_id", "rep", "user_name"],
+        "stage": ["stage", "stage_name", "deal_stage", "stagename", "dealstage", "status_label"],
         "amount": ["amount", "opportunity_amount", "deal_amount", "value"],
-        "close_date": ["close_date", "closedate", "expected_close_date"],
-        "created_date": ["created_date", "createddate", "created_at", "create_date", "createdate"],
+        "close_date": ["close_date", "closedate", "expected_close_date", "date_won"],
+        "created_date": ["created_date", "createddate", "created_at", "create_date", "createdate",
+                         "date_created"],
         "last_activity": ["last_activity_date", "last_activity", "lastactivitydate", "last_contacted",
                           "notes_last_updated"],
         "last_modified": ["last_modified_date", "last_modified", "lastmodifieddate", "updated_at",
-                          "systemmodstamp"],
+                          "systemmodstamp", "date_updated"],
         "stage_entered": ["stage_entered_date", "last_stage_change_date", "stage_change_date",
                           "laststagechangedate"],
         "next_step": ["next_step", "nextstep", "next_steps", "hs_next_step"],
         "next_step_date": ["next_step_date", "next_step_due"],
         "is_closed": ["is_closed", "closed", "isclosed", "is_closed_won_or_lost"],
         "is_won": ["is_won", "won", "iswon", "is_closed_won"],
-        "status": ["status", "outcome", "deal_status"],
+        "status": ["status", "outcome", "deal_status", "status_type"],
         "probability": ["probability", "probability_pct", "win_probability", "deal_probability"],
         "push_count": ["push_count", "close_date_push_count", "push_counter", "pushes", "pushcount"],
         "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason_lost", "loss_reason_c",
@@ -468,12 +470,24 @@ def read_table(path, kind):
         data = read_csv_rows(path, HEADERS.setdefault(kind, {}))
     written = {norm_header(h): h for h in (LABELS.get("columns") or {})}
     ren = {h: ALIASES[kind][f][0] for h, f in rl.column_map(LABELS).items() if f in ALIASES[kind]}
+    read = data
+    if kind == "opportunity" and data:
+        head = list(data[0])
+        try:
+            read, notes = close_export.convert(head, data, rl.pick_columns(head, ALIASES[kind], LABELS),
+                                               rl.column_map(LABELS))
+        except close_export.CloseExportError as e:
+            raise InputError(f"{os.path.basename(path)}: {e}")
+        READ_NOTES.extend(notes)
     if ren and data:   # the team's header is read as the standard one everywhere, in its own position
         head = set(data[0])
         ren = {h: std for h, std in ren.items() if h in head and std not in head}
-        data = [{ren.get(k, k): v for k, v in r.items()} for r in data]
+        data, read = ([{ren.get(k, k): v for k, v in r.items()} for r in rows] for rows in (data, read))
         RENAMED.update({(kind, std): written.get(h, h) for h, std in ren.items()})
-    return [map_row(r, kind) for r in data]
+    recs = [map_row(r, kind) for r in read]
+    for rec, r in zip(recs, data):
+        rec["_raw"] = r   # the export's own cells: a rollback restores what the CRM held, cents included
+    return recs
 
 
 class InputError(Exception):
@@ -783,7 +797,7 @@ SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
 SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "₩": "KRW", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
                  "C$": "CAD", "NZ$": "NZD", "HK$": "HKD", "SG$": "SGD", "S$": "SGD", "MX$": "MXN", "R$": "BRL"}
 CURRENCY_COLUMNS = ("currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
-                    "deal_currency", "amount_currency", "account_currency")
+                    "deal_currency", "amount_currency", "account_currency", "value_currency")
 
 
 def norm_currency(v):

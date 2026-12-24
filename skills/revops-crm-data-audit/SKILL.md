@@ -63,8 +63,9 @@ Each governance input is optional and switches on only its own checks. Without t
 byte-for-byte what it was before (a test pins this). Config `field_governance: true` runs the label and
 picklist checks on a plain field list; `stage_governance: true` checks stage names without a requirements file.
 
-Column names are matched loosely per object, including Salesforce and HubSpot export names
-(`StageName`, `OwnerId`, `IsActive`, `Deal Stage`, `Deal owner` all work). `templates/` has a
+Column names are matched loosely per object, including Salesforce, HubSpot and Close export names
+(`StageName`, `OwnerId`, `IsActive`, `Deal Stage`, `Deal owner`, `status_label` all work). A Close export is read as Close means it: `value` is in cents, lost deals close on `date_lost`.
+If it stops because a Close file doesn't show the unit, ask for the `value_formatted` column. `templates/` has a
 header-only CSV for every input; the readiness table lists columns that weren't recognised. Dates
 can be ISO, US, day-first or text ("Mar 10, 2026"); the day/month order and the decimal separator
 for amounts are detected once per file (config `date_order`: `dmy` or `mdy` settles the order when the

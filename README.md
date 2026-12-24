@@ -262,7 +262,8 @@ audit, `--config` for every skill) are listed in each SKILL.md.
 
 Each skill has a `templates/` folder with a header-only CSV per input file. Export from your CRM,
 quoting tool or billing system, match the columns (common Salesforce and HubSpot names are
-recognised), and run the same command. A missing optional file or column makes the related
+recognised, and Close's in the four skills that read an opportunity export: forecast, win-loss, stage
+conversion and data audit), and run the same command. A missing optional file or column makes the related
 check "not assessed"; it never becomes a finding.
 
 ## Use with an agent

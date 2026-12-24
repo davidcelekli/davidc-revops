@@ -70,7 +70,7 @@ cite the primary source when available, and separate public findings from client
 | Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`lost_reason`, `closed_lost_reason`
-and `loss_reason` all work); the opportunity aliases are revops-pipeline-health-forecast's.
+and `loss_reason` all work); the opportunity aliases are revops-pipeline-health-forecast's. A Close export is read as Close means it: `value` is in cents, lost deals close on `date_lost`.
 
 ## Your names: the prep run
 

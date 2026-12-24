@@ -125,6 +125,22 @@ key checks into gradia datasets; `python3 bench/report.py --cases bench/out/<id>
 writes `bench/reports/<id>/REPORT.md` and `scorecard.json`; `python3 bench/gate.py --report
 bench/reports/<id>` passes or fails the run. Don't run the skills or the gate on data whose audit failed.
 
+### Outlier companies: a separate, ungraded run
+
+`bench/outliers/` holds 25 more invented companies chosen for awkward shapes: five deals, one rep, nothing won,
+nothing lost, 6,000 deals in six currencies, and exports in the Salesforce, HubSpot, Dynamics and Close layouts.
+It writes their files and runs nine skill commands on each:
+
+```sh
+python3 bench/outliers/run_outliers.py --work /tmp/revops-outliers                   # all 25, a few minutes
+python3 bench/outliers/run_outliers.py --work /tmp/revops-outliers --slugs drywell   # one company
+```
+
+It fails on a crash, on NaN or Infinity in a JSON file, and where the forecast, win-loss or stage-conversion skill
+counts deals, or adds up the quarter's open pipeline, differently from the file. It does not grade findings and is
+not part of the results in `RESULTS.md`. Some `quirks` in its `roster.json`, such as
+`hipaa_baa_gate`, only describe the company; the generator acts on the ones about size, dates, columns and encoding. `bench/tests/test_c_outliers.py` runs eight of the companies on every change.
+
 ### Open scenarios for the newer skills
 
 Generate the small public cohort in a fresh directory. Each scenario changes a documented business fact

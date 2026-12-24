@@ -52,7 +52,9 @@ Header-only templates are in `templates/`. Column names are matched loosely (`op
 `Opportunity ID` all work; `timestamp`, `channel` and `person` work for activities, so the pack's
 `journey_touchpoints.csv` reads as-is). A required column that can't be found stops the run and is
 named; ask the user for it. Without a type column, conversion by type is "not assessed"; without
-stage history or activities, those sections are "not assessed".
+stage history or activities, those sections are "not assessed". An export from Close is read as Close means
+it: `value` is in cents, lost deals close on `date_lost`. If the script stops because the file doesn't show the
+unit, ask for the `value_formatted` column.
 
 ## Your names: the prep run
 

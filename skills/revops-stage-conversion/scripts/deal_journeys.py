@@ -40,6 +40,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import close_export
 import date_order as dates_rule
 import revops_labels as rl
 import revops_profile
@@ -49,15 +50,16 @@ ID = ["opportunity_id", "opp_id", "deal_id", "opportunity", "deal", "id", "hs_ob
 ALIASES = {
     "opportunities": {
         "id": ID,
-        "account": ["account_id", "account", "account_name", "company", "company_id"],
+        "account": ["account_id", "account", "account_name", "company", "company_id", "lead_id", "lead_name"],
         "type": ["type", "deal_type", "opportunity_type", "business_type", "motion", "dealtype"],
         "segment": ["segment", "market_segment", "customer_segment"],
-        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "owner_id", "hubspot_owner_id"],
+        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "owner_id", "hubspot_owner_id", "user_name"],
         "amount": ["amount", "acv", "arr", "deal_value", "value", "deal_amount"],
-        "created": ["created_date", "created", "create_date", "created_at", "open_date", "createdate"],
-        "close": ["close_date", "closed_date", "close", "closed_at", "closedate"],
-        "stage": ["stage", "deal_stage", "opportunity_stage", "stage_name", "dealstage"],
-        "status": ["status", "outcome", "result", "deal_status"],
+        "created": ["created_date", "created", "create_date", "created_at", "open_date", "createdate",
+                    "date_created"],
+        "close": ["close_date", "closed_date", "close", "closed_at", "closedate", "date_won"],
+        "stage": ["stage", "deal_stage", "opportunity_stage", "stage_name", "dealstage", "status_label"],
+        "status": ["status", "outcome", "result", "deal_status", "status_type"],
         "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason"],
     },
     "stage_history": {
@@ -356,6 +358,12 @@ def read_table(path, kind, labels, checks, strict=True):
     elif missing:
         raise BadInput(f"{kind}: no column for {', '.join(missing)} (headers: {', '.join(heads)}); "
                        f"map yours with config \"columns\"")
+    try:
+        raw, notes = close_export.convert(head, raw, chosen, rl.column_map(labels))
+    except close_export.CloseExportError as e:
+        raise BadInput(f"{kind}: {e}")
+    if notes:
+        checks.setdefault("close_notes", []).extend(notes)
     used = set(chosen.values())
     checks["columns"][kind] = {f: h for f, h in sorted(chosen.items())}
     checks["not_matched"][kind] = [h for h in head if h not in used]
@@ -1920,7 +1928,7 @@ def run(args, cfg, labels):
         "timelines": timelines,
         "not_assessed": not_assessed,
         "data_checks": {"rows": checks["rows"], "columns": checks["columns"], "not_matched": checks["not_matched"],
-                        **{k: checks[k] for k in ("date_check", "date_notes") if checks.get(k)},
+                        **{k: checks[k] for k in ("date_check", "date_notes", "close_notes") if checks.get(k)},
                         "dropped": dict(sorted(checks["dropped"].items())),
                         "unrecognised_status": dict(sorted(checks["unrecognised_status"].items())),
                         "date_order": checks["date_order"], "instruction_like": checks["instruction_like"]},
@@ -2090,6 +2098,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     L += ["## Data", ""]
     ch = S["data_checks"]
     L += [f"- **Dates:** {x}" for x in ch.get("date_notes", [])]
+    L += [f"- {x}" for x in ch.get("close_notes", [])]
     for k, n in ch["rows"].items():
         cols = ", ".join(f"{h} as {f}" for f, h in ch["columns"].get(k, {}).items())
         L.append(f"- {k}: {n} rows; reads {cols}." + (f" Not used: {', '.join(ch['not_matched'][k])}."
