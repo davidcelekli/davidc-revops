@@ -52,7 +52,7 @@ SKILL_ORDER = ["pipeline-forecast", "data-audit", "icp-scoring", "deal-desk", "t
                "deal-journeys", "cpq", "doc-extract", "call-notes", "claim-check", "dashboards",
                "lead-lifecycle", "quota-capacity", "billing-collections", "onboarding-support",
                "marketing-performance", "win-loss", "complete-audit",
-               "deal-inspection"]
+               "deal-inspection", "partner-deals"]
 
 # Single-run Python skills: (flag, [accepted file names in <data>/<slug>/<skill>/]) in argv order.
 INPUTS = {
@@ -119,6 +119,10 @@ INPUTS = {
         "script": "revops-deal-inspection/scripts/deal_inspection.py", "as_of": True,
         "files": [("--opportunities", ["opportunities.csv"]), ("--evidence", ["evidence.csv", "evidence"]),
                   ("--readings", ["readings.json"]), ("--config", ["config.json"])]},
+    "partner-deals": {
+        "script": "revops-partner-deals/scripts/partner_deals.py", "as_of": True,
+        "files": [("--registrations", ["registrations.csv"]), ("--opportunities", ["opportunities.csv"]),
+                  ("--bookings", ["bookings.csv"]), ("--config", ["config.json"])]},
 }
 DASHBOARD_SOURCES = ["pipeline-forecast", "deal-desk", "territories", "icp-scoring", "data-audit", "call-notes"]
 PACK_INPUTS = [("--pipeline", "pipeline-forecast"), ("--deal-desk", "deal-desk"), ("--data-audit", "data-audit"),

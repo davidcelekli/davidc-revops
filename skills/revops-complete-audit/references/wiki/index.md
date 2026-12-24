@@ -177,6 +177,7 @@ license: MIT
 * [Onboarding duration](metrics/onboarding-duration.md) - Days from the start of onboarding (the later of contract start and provisioning complete) to the onboarding exit, reported by product type and tier. Also called: time to onboard.
 * [Opportunity stage conversion](metrics/opportunity-stage-conversion.md) - Share of opportunities entering a stage that reach the next stage, and eventually close won, tracked by cohort. Also called: stage-to-stage conversion.
 * [Opportunity win rate](metrics/opportunity-win-rate.md) - Closed-won opportunities as a share of closed opportunities, with the definition stated: count or value, and how no-decision is treated. Also called: win rate.
+* [Partner credit coverage](metrics/partner-credit-coverage.md) *(draft)* - Share of won partner-credited deals whose credit and any partner discount rest on an approved registration that was active on the booking date.
 * [Pipeline coverage](metrics/pipeline-coverage.md) - Open pipeline for a period divided by the target still to be closed in it. Also called: coverage ratio, to-go coverage.
 * [Pipeline per SDR](metrics/pipeline-per-sdr.md) - Value of qualified pipeline created per ramped SDR per year: the output measure for a business development team.
 * [PQA conversion to opportunity](metrics/pqa-to-opportunity-rate.md) - Share of product qualified accounts that a rep works and turns into an opportunity within an agreed time. Also called: PQA conversion rate.
@@ -186,6 +187,7 @@ license: MIT
 * [Quote data integrity](metrics/quote-data-integrity.md) - A set of four exception counts: quotes with no opportunity, advanced or won opportunities with no quote, quotes with blank product or price, and quote–opportunity mismatches. Also called: quote exception report.
 * [Quote turnaround time](metrics/quote-turnaround-time.md) - Time from a rep starting a quote to the quote being ready to send, including any approval wait. Also called: quote cycle time.
 * [Recycled lead reactivation rate](metrics/recycled-lead-reactivation-rate.md) - Share of leads sent to nurture or recycled that reach MQL again within a set period.
+* [Registration conflict rate](metrics/registration-conflict-rate.md) *(draft)* - Share of approved deal registrations that conflict: a later registration for an account and product another partner already holds, a second sourced registration on one opportunity, or one filed after the account was already in the direct pipeline.
 * [Remaining performance obligations (RPO and cRPO)](metrics/remaining-performance-obligations.md) - Contracted revenue not yet recognised; cRPO is the part expected within 12 months. Also called: RPO, cRPO, contracted backlog.
 * [Renewal opportunity lead time](metrics/renewal-opportunity-lead-time.md) - Days between a renewal opportunity being created (or first worked) and the end of the contract term it renews.
 * [Rep ramp time](metrics/rep-ramp-time.md) - How long a new seller takes to reach full, steady-state productivity, and the ramp curve on the way. Also called: ramp time, time to productivity.
@@ -366,6 +368,7 @@ license: MIT
 * [Atlassian F-1 registration statement (2015)](sources/atlassian-f1-2015.md)
 * [Notice of FY26 Cloud Pricing Changes from Atlassian](sources/atlassian-fy26-cloud-pricing-notice.md)
 * [Preparing a private offer for your AWS Marketplace product](sources/aws-marketplace-private-offers-docs.md)
+* [AWS Partner Central: opportunity rules](sources/aws-partner-central-opportunities.md)
 * [Germany: Federal Labour Court, 13 March 1984, 1 ABR 57/82 (commission scheme)](sources/bag-1-abr-57-82-commission.md)
 * [Germany: Federal Labour Court, 19 February 2025, 10 AZR 57/24 (targets set late)](sources/bag-10-azr-57-24-late-targets.md)
 * [Germany: Federal Labour Court, 17 December 2020, 8 AZR 149/20 (no target agreed)](sources/bag-8-azr-149-20-target-agreement.md)
@@ -530,6 +533,8 @@ license: MIT
 * [Gina Tricot: Sales and inventory reporting definitions source](sources/gina-tricot-reporting.md)
 * [GitHub Sponsors: Dispute response and case expiry source](sources/github-sponsors-disputes.md)
 * [GitLab All-Company Meetings](sources/gitlab-all-company-meetings.md)
+* [GitLab Handbook: channel operations](sources/gitlab-channel-operations.md)
+* [GitLab Handbook: channel partners, working with GitLab](sources/gitlab-channel-working-with-gitlab.md)
 * [GitLab Handbook: commercial sales enablement (customer journey)](sources/gitlab-commercial-enablement.md)
 * [Commercial Sales Manager Operating Rhythm](sources/gitlab-commercial-manager-operating-rhythm.md)
 * [GitLab Handbook: company KPIs](sources/gitlab-company-kpis.md)
@@ -678,6 +683,7 @@ license: MIT
 * [State of Usage-Based Pricing 2025](sources/metronome-state-ubp-2025.md)
 * [MGI Research: revenue leakage](sources/mgi-revenue-leakage-2025.md)
 * [Azure Consumption Commitment Benefit (Microsoft Learn)](sources/microsoft-macc-marketplace.md)
+* [Microsoft Partner Center: register deals](sources/microsoft-partner-center-register-deals.md)
 * [Stanford GSB: eliminating sales quotas may stimulate profits (Misra and Nair)](sources/misra-nair-quota-removal-2011.md)
 * [Misra and Nair: a structural model of sales-force compensation dynamics](sources/misra-nair-ratchet-2011.md)
 * [MongoDB 10-K (fiscal 2026)](sources/mongodb-10k-fy2026.md)
@@ -687,6 +693,7 @@ license: MIT
 * [Gupta et al.: AUTOSUMM, automatic call summaries at a bank (ACL 2025)](sources/natwest-autosumm-2025.md)
 * [Defection Detection: Measuring and Understanding the Predictive Accuracy of Customer Churn Models](sources/neslin-et-al-defection-detection-2006.md)
 * [Oracle NetSuite: Viewing recurring revenue bridge charts](sources/netsuite-recurring-revenue-bridge.md)
+* [Nightfall AI: deal registration terms](sources/nightfall-deal-registration-terms.md)
 * [Nintex: DocuSign Connect for Salesforce](sources/nintex-docusign-connect.md)
 * [NIST AI Risk Management Framework](sources/nist-ai-rmf-1.md)
 * [New York: Labor Law section 191(1)(c) (commission salespersons)](sources/ny-labor-law-191-commission.md)
@@ -823,6 +830,7 @@ license: MIT
 * [US Small Business Administration: table of size standards](sources/sba-size-standards.md)
 * [SaaS Metrics: A History of the Magic Number](sources/scale-magic-number-history-2020.md)
 * [Territorial dominance: perfect balance](sources/sellingpower-zs-territory-balance.md)
+* [Semgrep: deal registration program rules](sources/semgrep-deal-registration-rules.md)
 * [Sequoia: preparing a board deck](sources/sequoia-board-deck.md)
 * [ServiceNow: 10-K for fiscal 2025](sources/servicenow-10k-fy2025.md)
 * [ShareCRM help: account pool reclaim rules](sources/sharecrm-pool-reclaim.md)

@@ -1605,7 +1605,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 `failure-modes/pipeline-credit-disputed.md` · severity medium · effort S · areas: Marketing, Lead lifecycle
 
 - Heard in: LLC-Q10, MKT-Q05, MKT-Q06, MKT-Q07, MKT-Q11
-- Signal: Sourced pipeline share
+- Signal: Partner credit coverage, Registration conflict rate, Sourced pipeline share
 - Proof: Metric definition coverage
 - Fix: Split the field in two: sourced-by (marketing, business development, account executive, partner, product, customer) and channel, both fixed lists, with sourced-by locked at creation (no source states the two-field rule).[unsourced] *(unsourced: a hypothesis, not established)*
 - Fix: Require a lead source on import with a validation rule, and put changes to the automation that sets it through change management, as one public company does.[gitmops: company]

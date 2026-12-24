@@ -31,6 +31,7 @@ cite the primary source when available, and separate public findings from client
 | Setting list prices or packaging from scratch | a pricing skill |
 | Forecast, coverage, deal risk | `revops-pipeline-health-forecast` |
 | Is a deal marked closed won without signed paper, or in commit without a confirmed signer? | `revops-deal-inspection` |
+| Is a partner discount or partner credit backed by an approved, unexpired deal registration? | `revops-partner-deals` |
 | Messy CRM data in general | `revops-crm-data-audit` |
 | "Do security reviews or legal slow our deals?", "how long do contracts take to sign?" | this skill, with `--deal-events` |
 | "Do reps discount too early?", "are quotes built outside the CRM?", "does the signed order match the quote?" | this skill, with `--quotes` (and `--orders` from `revops-contract-extract`) |

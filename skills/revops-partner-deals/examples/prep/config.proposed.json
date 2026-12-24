@@ -1,0 +1,34 @@
+{
+  "credit_types": {
+    "Partner Sourced": "sourced",
+    "Marketplace": "marketplace",
+    "Co-Sell": "co-sell",
+    "Visibility Only": "visibility-only"
+  },
+  "status_values": {
+    "Approved": "approved",
+    "Submitted": "submitted",
+    "Expired": "expired",
+    "Rejected": "rejected"
+  },
+  "source_values": {
+    "Partner Sourced": "sourced",
+    "Co-Sell": "co-sell",
+    "AE Generated": "direct",
+    "Marketplace": "marketplace",
+    "SDR Generated": "direct"
+  },
+  "deal_types": {
+    "New Business": "new",
+    "Upsell": "upsell",
+    "Renewal": "renewal",
+    "Flat Renewal": "flat renewal"
+  },
+  "stage_values": {
+    "Closed Won": "won",
+    "Propose": "open",
+    "Negotiate": "open",
+    "Qualify": "open",
+    "Closed Lost": "lost"
+  }
+}

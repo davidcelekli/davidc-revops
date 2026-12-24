@@ -17,6 +17,8 @@ sources:
   - { id: fw2018, resource: /sources/forrester-demand-waterfall-2018.md }
   - { id: iconiq, resource: /sources/iconiq-gtm-2026.md }
 x-revops-relations:
+  - { rel: signalled_by, to: /metrics/registration-conflict-rate.md, note: "two partners, or a partner and a rep, claim the same deal" }
+  - { rel: signalled_by, to: /metrics/partner-credit-coverage.md, note: "partner credit with no active registration behind it" }
   - { rel: occurs_in, to: /areas/marketing.md }
   - { rel: occurs_in, to: /connective/lead-lifecycle.md }
   - { rel: signalled_by, to: /metrics/sourced-pipeline-share.md }

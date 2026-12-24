@@ -992,5 +992,15 @@
    "metrics/days-since-buyer-evidence.md"
   ],
   "review": "Separate what the buyer said or signed from the rep's notes, deal by deal. Count commit deals backed by buyer evidence, show how recent it is, and challenge the rest with a named gap rather than a gut call."
+ },
+ {
+  "id": "partner-credit-expired",
+  "question": "Finance paid partner credit on a deal whose registration had lapsed before we closed. How do we check this across last quarter?",
+  "skill": "revops-partner-deals",
+  "pages": [
+   "metrics/partner-credit-coverage.md",
+   "metrics/registration-conflict-rate.md"
+  ],
+  "review": "Join won partner-credited deals to their registrations and check status, term and conflicts on the booking date in the programme's time zone. Report the share backed by an active, first registration and list exceptions for approval."
  }
 ]
