@@ -57,7 +57,7 @@ test("without --profile the report and files are as before", () => {
   assert.doesNotMatch(readFileSync(join(dir, "out", "catalogue_report.md"), "utf8"), /For a company like this/);
 });
 
-test("a bad profile stops the run before anything is written; a null axis is left out, as the audit does", () => {
+test("a bad profile stops the run before anything is written; null axes, titles and paths read as the audit reads them", () => {
   for (const bad of [{ segments: { size: "plg" } }, { segments: { colour: "red" } }, { company: "x" }, []]) {
     const { out, result } = runWith(bad);
     assert.equal(result.code, 1, result.stdout);
@@ -67,6 +67,13 @@ test("a bad profile stops the run before anything is written; a null axis is lef
   const nullAxis = readProfile({ segments: { size: "smb", motion: null } });
   assert.deepEqual([nullAxis.shape, nullAxis.client], ["audit", { size: ["smb"] }]);
   assert.ok(nullAxis.not_given.includes("motion"));
+  const titles = readProfile({ segments: { size: "Mid-market", motion: ["plg", null], pricing_model: "/segments/usage-based.md", offering: "segments/api-product.md" } });
+  assert.deepEqual(titles.client, { size: ["mid-market"], motion: ["plg"], model: ["usage-based"], offering: ["api-product"] });
+  const unknown = runWith({ company: "Acme", segments: { size: null, motion: [null, ""] } });
+  assert.equal(unknown.result.code, 0, unknown.result.stdout);
+  assert.deepEqual(unknown.result.json["files"], ["catalogue_report.md", "catalogue_check.json"]);
+  assert.ok(!existsSync(join(unknown.out, "profile_tailoring.json")));
+  assert.doesNotMatch(readFileSync(join(unknown.out, "catalogue_report.md"), "utf8"), /For a company like this/);
   const renewals = readProfile(RENEWALS);
   assert.deepEqual(renewals.client, { size: ["mid-market"], model: ["usage-based"] });
   assert.equal(renewals.dropped.length, 1);
@@ -76,7 +83,7 @@ test("matches the shared Python helper on the same run, for several profiles", {
   const run = runWith(BIG);
   assert.equal(run.result.code, 0, run.result.stdout);
   const guidance = JSON.parse(readFileSync(GUIDANCE_PATH, "utf8"));
-  const profiles = [BIG, SMALL, RENEWALS, { segments: { size: "mid-market", motion: null, pricing: ["hybrid-pricing"] } }, { segments: { offering: "professional-services" } }];
+  const profiles = [BIG, SMALL, RENEWALS, { segments: { size: "mid-market", motion: null, pricing: ["hybrid-pricing"] } }, { segments: { offering: "professional-services" } }, { segments: { size: "Enterprise", motion: ["field-sales", null], pricing_model: "segments/seat-subscription.md" } }];
   const script = [
     "import json, sys",
     "sys.path.insert(0, sys.argv[1])",

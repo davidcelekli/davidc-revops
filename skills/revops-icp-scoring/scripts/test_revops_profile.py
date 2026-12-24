@@ -75,8 +75,18 @@ class Read(unittest.TestCase):
         self.assertEqual(p["shape"], "audit")
         self.assertEqual(p["client"], {"size": ["smb"]})
         self.assertIn("motion", p["not_given"])
-        with self.assertRaises(rp.ProfileError):
-            rp.read({"segments": {"size": None}})
+        none = rp.read({"company": "Acme", "segments": {"size": None, "motion": [None, ""]}})
+        self.assertEqual((none["shape"], none["client"]), ("audit", {}))
+
+    def test_titles_paths_and_null_list_items_read_as_the_audit_reads_them(self):
+        p = rp.read({"segments": {"size": "Mid-market", "motion": ["plg", None],
+                                  "pricing_model": "/segments/usage-based.md", "offering": "segments/api-product.md",
+                                  "deal_complexity": " Simple deals "}})
+        self.assertEqual(p["client"], {"size": ["mid-market"], "motion": ["plg"], "model": ["usage-based"],
+                                       "offering": ["api-product"], "complexity": ["simple-deal"]})
+        with self.assertRaises(rp.ProfileError) as e:
+            rp.read({"segments": {"size": "segments/huge.md"}})
+        self.assertIn("segments/huge.md", str(e.exception))
 
     def test_nothing_readable_is_an_error(self):
         for raw in ([], {}, {"motion": "sales-led"}, {"company": "x"}):
@@ -128,6 +138,16 @@ class Tailor(unittest.TestCase):
         self.assertEqual(r["cases"], [])
         self.assertEqual(r["lines"], [])
         self.assertIn("no line for this company's segments", " ".join(r["adapted"]))
+
+    def test_apply_leaves_the_run_alone_when_no_segment_is_known(self):
+        out = os.path.join(self.tmp, "out")
+        os.makedirs(out)
+        with open(os.path.join(out, "report.md"), "w") as fh:
+            fh.write("# Example report\n\nBody.\n")
+        self.assertIsNone(rp.apply(rp.read({"segments": {"size": None}}), out, os.path.join(self.tmp, "x.py")))
+        with open(os.path.join(out, "report.md")) as fh:
+            self.assertEqual(fh.read(), "# Example report\n\nBody.\n")
+        self.assertEqual(os.listdir(out), ["report.md"])
 
     def test_apply_puts_the_section_under_the_title_and_writes_json(self):
         os.makedirs(os.path.join(self.tmp, "skill", "scripts"))

@@ -44,6 +44,7 @@ SEGMENTS = {
 }
 SEG_AXIS = {s: a for s, (a, _) in SEGMENTS.items()}
 TITLES = {s: t for s, (_, t) in SEGMENTS.items()}
+BY_TITLE = {t.lower(): s for s, t in TITLES.items()}
 
 # Keys the audit's profile.json may carry (run_audit.py PROFILE_KEYS); only company and segments are read here.
 AUDIT_KEYS = {"company", "segments", "skip_questions", "notes", "fiscal_year_start_month", "revenue_unit"}
@@ -78,13 +79,29 @@ def is_audit_shape(raw):
     revops-complete-audit allows it: read() leaves it out like an axis that is not given."""
     segs = raw.get("segments") if isinstance(raw, dict) else None
     return isinstance(segs, dict) and bool(segs) and all(
-        v is None or isinstance(v, str) or (isinstance(v, list) and all(isinstance(x, str) for x in v))
+        v is None or isinstance(v, str) or (isinstance(v, list) and all(x is None or isinstance(x, str) for x in v))
         for v in segs.values())
+
+
+def segment_slug(value):
+    """The slug for a segment named the ways the audit accepts it: its slug, its title or its page path
+    ("segments/mid-market.md"). Anything else comes back as given, for the error to name."""
+    text = str(value).strip()
+    low = text.lower()
+    if low in SEG_AXIS:
+        return low
+    if low in BY_TITLE:
+        return BY_TITLE[low]
+    path = text.lstrip("/")
+    if path.startswith("segments/") and path.endswith(".md") and path[len("segments/"):-3] in SEG_AXIS:
+        return path[len("segments/"):-3]
+    return value
 
 
 def read(raw):
     """{company, shape, client: {axis: [slugs]}, dropped: [text], not_given: [axes]} from a profile object.
-    Raises ProfileError with every problem found."""
+    Raises ProfileError with every problem found. An audit profile whose segments are all unknown (null) is
+    valid, as the audit takes it: its client is empty and apply() then leaves the run untailored."""
     if not isinstance(raw, dict):
         raise ProfileError(["profile: must be a JSON object"])
     dropped = []
@@ -92,8 +109,13 @@ def read(raw):
         shape = "audit"
         errors = ["profile: unknown key %r (allowed: %s)" % (k, ", ".join(sorted(AUDIT_KEYS)))
                   for k in sorted(set(raw) - AUDIT_KEYS)]
-        client, seg_errors = case_match.client_from_segments(
-            {k: v for k, v in raw["segments"].items() if v not in (None, "", [])}, SEG_AXIS)
+        # as the audit reads it: a null or empty value (or list item) is an axis not given
+        segs = {}
+        for k, v in raw["segments"].items():
+            vals = [segment_slug(x) for x in case_match.as_list(v) if x not in (None, "")]
+            if vals:
+                segs[k] = vals
+        client, seg_errors = case_match.client_from_segments(segs, SEG_AXIS) if segs else ({}, [])
         errors += seg_errors
         if raw.get("company") is not None and not isinstance(raw.get("company"), str):
             errors.append("profile: 'company' must be text")
@@ -115,7 +137,7 @@ def read(raw):
     else:
         raise ProfileError(["profile: give \"segments\" as {axis: segment}, such as {\"size\": \"mid-market\"} "
                             "(axes: %s)" % ", ".join(case_match.AXES)])
-    if not client:
+    if not client and shape == "renewals":
         raise ProfileError(["profile: no segment could be read from it" + (" (%s)" % "; ".join(dropped) if dropped
                                                                            else "")])
     company = raw.get("company") if shape == "audit" else None
@@ -310,7 +332,10 @@ def guidance_path(script_file):
 
 def apply(profile, out_dir, script_file, report="report.md"):
     """Tailor the run in out_dir: the section goes under report.md's title, and profile_tailoring.json beside it.
-    script_file is the calling skill's script (its references/ folder holds the guidance)."""
+    script_file is the calling skill's script (its references/ folder holds the guidance). A profile that
+    names no segment changes nothing: the run stays as it is without --profile, and None is returned."""
+    if not profile["client"]:
+        return None
     with open(guidance_path(script_file), encoding="utf-8") as fh:
         guidance = json.load(fh)
     result = tailor(profile, guidance, out_dir)
