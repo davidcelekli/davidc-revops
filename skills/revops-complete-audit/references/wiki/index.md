@@ -287,6 +287,7 @@ license: MIT
 * [Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable](cases/operator-renewal-at-close-and-churn-coding.md) - A renewal practice in which every won deal creates its renewal, work starts 120 days out, and every loss gets a coded reason.
 * [Operator case: tiering support by customer value, with a health score checked against churn](cases/operator-support-tiering-and-health-score.md) - How a B2B software company found its smallest customers filed most tickets, moved them to self-serve, and spent the freed time on its largest customers.
 * [Operator case: prepaid credits, burn-down and early renewal](cases/operator-usage-credits-and-early-renewal.md) - How a B2B software company quoted prepaid usage credits, watched burn-down to time early renewals, and credited sellers only for new money.
+* [Public case: Air Canada held liable for its website chatbot's wrong fare advice (2024)](cases/public-air-canada-chatbot-liability.md) *(draft)* - A Canadian tribunal found in February 2024 that Air Canada had not taken reasonable care over its support chatbot's accuracy and rejected its argument that it was not liable for what the chatbot said.
 * [Allot: Product compatibility and margin at quote approval](cases/public-allot-configurable-quotes.md) - The vendor sold configurations involving part combinations and commercial approval.
 * [Public case: Embotelladoras ARCA replaces hand-drawn, unbalanced sales territories with a balancing model (2010)](cases/public-arca-territory-balance.md) *(draft)* - A Mexican Coca-Cola bottler's hand-drawn Monterrey territories were up to 25 percent off target on customers and demand; a model held all 50 within 5 percent and cut workload spread by 24 percent.
 * [Public case: German Federal Labour Court awards damages for targets set too late (2025)](cases/public-bag-late-targets.md) *(draft)* - An employer told a manager his company targets for 2019 only in October and set no individual targets; Germany's Federal Labour Court upheld damages of about EUR 16,000 for the variable pay he lost.
@@ -304,10 +305,13 @@ license: MIT
 * [Gina Tricot: Sales and inventory reporting definitions](cases/public-gina-tricot-reporting.md) - A fashion retailer needed coordinated decisions across retail and ecommerce.
 * [GitHub Sponsors: Dispute response and case expiry](cases/public-github-sponsors-disputes.md) - GitHub Sponsors receives one-time and recurring payments in support of open-source work.
 * [Public case: GitLab's published deal desk process and its service levels](cases/public-gitlab-deal-desk.md) - How GitLab runs its deal desk in the open: case-based intake, written service levels, approval rules and quarterly results against target, including a missed quarter.
+* [Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)](cases/public-gitlab-lead-ownership-rules.md) *(draft)* - GitLab's public handbook sets where every lead goes when its owner leaves, and how much of the lead flow a new SDR gets each month of ramp; a published practice, not a reported failure.
+* [Public case: GitLab narrows and qualifies its win rate in its public handbook (2019–2021)](cases/public-gitlab-win-rate-definition.md) *(draft)* - GitLab's public handbook narrowed its win rate to sales-assisted deals, added a separate close rate, and warned that recent win rates read high; a services team later wrote down its own win rate.
 * [Honeycomb: Co-sell registration and partner credit](cases/public-honeycomb-partner-registration.md) - An observability vendor co-sold through a cloud marketplace.
 * [Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)](cases/public-hp-quarter-end-discount-pattern.md) *(draft)* - The SEC found that HP managers used ever larger quarter-end discounts to pull printing-supplies sales forward, until the channel expected them and HP took a $450 million inventory reduction.
 * [Public case: IBM estimates each account's wallet and moves sellers to it (2010)](cases/public-ibm-ontarget-wallet.md) *(draft)* - IBM's OnTARGET and MAP tools found sales opportunities at existing accounts and non-customers, estimated each account's wallet, and moved part of the sales force to accounts with higher expected revenue.
 * [Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)](cases/public-ibm-uncapped-commissions.md) *(draft)* - Three US appeals decisions on IBM's sales incentive plans: discretion clauses defeated contract and wage claims, but plan presentations promising uncapped earnings let fraud claims go ahead.
+* [Public case: Inspire Medical cuts its outlook after launching a device centres could not yet buy (2025)](cases/public-inspire-launch-before-contracting.md) *(draft)* - Inspire Medical Systems fully launched Inspire V in May 2025 while centres still had to complete training, contracting and onboarding before buying it; in August it cut its 2025 revenue outlook, saying the launch was slower than expected.
 * [Intercom: Staged subscription billing cutover](cases/public-intercom-billing-cutover.md) - Intercom redesigned billing to support multiple purchase paths and more flexible pricing.
 * [Intercom: Narrow AI support pilot and escalation](cases/public-intercom-support-pilot.md) - Intercom wanted to meet growing support demand while improving coverage.
 * [Public case: Jackson, Mississippi residents report no water bills after a meter and billing rollout (2020)](cases/public-jackson-water-unbilled.md) *(draft)* - Jackson's contract with Siemens, signed at the end of 2012, for new meters and a billing system was followed by residents reporting months or years without bills; the city sued and announced an $89.8 million settlement in 2020.
@@ -316,10 +320,13 @@ license: MIT
 * [M4 competition: Benchmarking time-series forecasts](cases/public-m4-forecast-benchmarks.md) - The M4 researchers wanted comparable empirical evidence on forecasting approaches.
 * [Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)](cases/public-marvell-quarter-end-pull-ins.md) *(draft)* - The SEC found that Marvell replaced bottom-up targets with top-down ones its sales staff called unrealistic, then used rebates, discounts and free product to pull future sales into the quarter.
 * [Meritage Homes: Field coverage and seller incentives](cases/public-meritage-field-coverage.md) - A homebuilder wanted sellers to work more deliberately with local realtors.
+* [Public case: Merrill Lynch account distributions that rewarded past success (2012)](cases/public-merrill-lynch-account-distribution.md) *(draft)* - A US appeals court let black brokers challenge, as a class, Merrill Lynch's rule of handing departing brokers' accounts to the brokers with the best records; the case settled for $160 million with changes to account distribution.
 * [Public case: MongoDB's three attempts at paying sellers on a usage product](cases/public-mongodb-usage-comp.md) - How MongoDB's sales pay moved from contract value to commitments, then run rate, then the greater of the two, and what each version made sellers do.
 * [Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)](cases/public-okta-capacity-reforecast.md) *(draft)* - Okta lowered its full-year billings outlook by about $140 million in August 2022, citing the integration of two sales teams and attrition that left capacity lower than planned.
 * [Output: Subscription pause and failed-payment dunning](cases/public-output-pause-and-dunning.md) - A music software subscription company wanted to retain customers facing different reasons for leaving.
+* [Public case: Peninsula gives its best leads to last quarter's top sellers (2017 judgment)](cases/public-peninsula-performance-lead-allocation.md) *(draft)* - A UK employment tribunal found Peninsula allocated premier leads and seminars by recent performance, so a salesman returning from sick leave got none, and he read it as being undermined.
 * [PRECISION: Lead scoring and nurture at an industrial supplier](cases/public-precision-lead-scoring.md) - The industrial supplier wanted Marketing and Sales to work from better prospect information.
+* [Public case: RBS and NatWest fined after their mortgage sales process and adviser guide had no owner (2014)](cases/public-rbs-natwest-unowned-sales-guide.md) *(draft)* - The UK regulator found that for over a year no one at RBS and NatWest owned or updated the advised mortgage sales process, adviser guidance was out of date and process changes reached advisers without training.
 * [Retool: Failed payment recovery](cases/public-retool-payment-recovery.md) - A software provider expanded self-service monetization and sought to collect cash more efficiently.
 * [Public case: Salesforce's first year running AI agents in its own support and sales development](cases/public-salesforce-ai-agents-first-year.md) - Salesforce's own account of running AI agents on its help site and on dormant leads: what failed, what fixed it, and the results it reported.
 * [Shopify Inbox: Buyer signals and response guardrails](cases/public-shopify-inbox-buyer-signals.md) - Shopify wanted merchants to have more buyer context when answering conversations.
@@ -331,6 +338,7 @@ license: MIT
 * [Toast: Finance and Marketing test demand generation](cases/public-toast-finance-lift.md) - The restaurant software seller wanted to reach prospective buyers earlier in a relatively short purchasing cycle.
 * [Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)](cases/public-uipath-late-procurement-error.md) *(draft)* - UiPath's first quarter fiscal 2025 call: large expansion deals closed smaller or slipped out of the quarter, one deal hit a procurement error late in the quarter, and management promised more deal scrutiny.
 * [Public case: Unity announces a per-install fee, apologises and later cancels it (2023)](cases/public-unity-runtime-fee.md) *(draft)* - Unity announced a per-install Runtime Fee in September 2023, revised it ten days later with an apology for not consulting customers, and cancelled it in September 2024 in favour of seat price rises.
+* [Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005)](cases/public-veritas-manual-order-entry.md) *(draft)* - VERITAS Software reported a material weakness for 2004 because information on manual customer orders was keyed into its order system without validation, causing revenue recognition errors.
 * [Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)](cases/public-wells-fargo-unattainable-sales-goals.md) *(draft)* - Wells Fargo admitted that its Community Bank set sales plans seen internally as far above market opportunity, raised them through 2013 despite objections, and cut them mid-year without fixing them, until goals were scrapped in 2016.
 * [Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)](cases/public-xl-fleet-stale-pipeline.md) *(draft)* - The SEC found in 2023 that over 90% of the $220 million sales pipeline XL Fleet promoted in its 2020 SPAC merger was speculative, including stale CRM entries, and that it never used the conversion rate it claimed.
 * [YourSurprise: Currency flows and treasury consolidation](cases/public-yoursurprise-currency.md) - An international retailer received and spent money in several currencies.
@@ -427,6 +435,7 @@ license: MIT
 * [Battery Ventures: the five must-have board slides](sources/battery-board-slides-2021.md)
 * [Battery Ventures: must-have dashboards and board slides for Series B companies](sources/battery-dashboards-board-2023.md)
 * [Battery Ventures: Building your first sales compensation plan](sources/battery-first-comp-plan-2025.md)
+* [Moffatt v. Air Canada, 2024 BCCRT 149 (British Columbia Civil Resolution Tribunal)](sources/bccrt-moffatt-v-air-canada-2024.md)
 * [BDO: CECL for non-financial institutions](sources/bdo-cecl-non-financial-2022.md)
 * [2025 B2B SaaS Benchmarks (web report)](sources/benchmarkit-2025-site.md)
 * [Benchmarkit: 2025 B2B SaaS performance metrics benchmarks](sources/benchmarkit-2025.md)
@@ -478,6 +487,7 @@ license: MIT
 * [GTM engineering](sources/clay-gtm-engineering-2026.md)
 * [Clay: How we built our GTM engineering function](sources/clay-gtm-engineering-function-2026.md)
 * [Clay pricing memo (internal, published)](sources/clay-pricing-memo-2026.md)
+* [Civil Rights Litigation Clearinghouse: McReynolds v. Merrill Lynch & Co. case summary](sources/clearinghouse-mcreynolds-merrill-settlement.md)
 * [An experiment in graphical perception](sources/cleveland-mcgill-1986-graphical-perception.md)
 * [Clouded Judgement 12.26.25 - Exuberance Returning](sources/clouded-judgement-2025-12-26.md)
 * [Clouded Judgement: A look back at Q1 '25 public cloud software earnings](sources/clouded-judgement-q1-2025.md)
@@ -546,6 +556,7 @@ license: MIT
 * [Evolv Technologies: 10-K for fiscal 2025](sources/evolv-10k-fy2025.md)
 * [Federal Acquisition Regulation 16.504 on indefinite-quantity contracts](sources/far-indefinite-quantity.md)
 * [FASB Transition Resource Group memo 57: capitalisation and amortisation of incremental costs of obtaining a contract](sources/fasb-trg-57-commissions-2016.md)
+* [FCA Final Notice: The Royal Bank of Scotland plc and National Westminster Bank Plc (2014)](sources/fca-rbs-natwest-mortgage-final-notice-2014.md)
 * [FCC: stop unwanted robocalls and texts; TCPA revocation order (2026)](sources/fcc-tcpa-robocalls-texts.md)
 * [FDIC OIG (reposting DOJ): Wells Fargo agrees to pay $3 billion (2020)](sources/fdic-oig-wells-fargo-3b-2020.md)
 * [The Rule of 40% For a Healthy SaaS Company](sources/feld-rule-of-40-2015.md)
@@ -622,9 +633,15 @@ license: MIT
 * [Enterprise Area Sales Manager Handbook](sources/gitlab-enterprise-manager-operating-rhythm.md)
 * [GitLab handbook: financial planning and analysis](sources/gitlab-handbook-fpa.md)
 * [GitLab Handbook: go-to-market resources (opportunity types and stages)](sources/gitlab-handbook-gtm-stages.md)
+* [GitLab Handbook: lead lifecycle management](sources/gitlab-handbook-lead-lifecycle.md)
 * [GitLab handbook: tracking past champions who change jobs](sources/gitlab-handbook-usergems-champions.md)
 * [GitLab Handbook: marketing operations (automation change management)](sources/gitlab-marketing-ops-change.md)
 * [GitLab Handbook: MEDDPPICC](sources/gitlab-meddppicc.md)
+* [GitLab handbook merge request 33634: close rate added beside win rate](sources/gitlab-mr-close-rate-2019.md)
+* [GitLab handbook merge request 93503: professional services win rate tracked outside the CRM](sources/gitlab-mr-ps-win-rate-2021.md)
+* [GitLab handbook merge request 120463: SDR lead routing levels update](sources/gitlab-mr-sdr-routing-levels-2023.md)
+* [GitLab handbook merge request 49711: why the recent win rate looks high](sources/gitlab-mr-win-rate-explanation-2020.md)
+* [GitLab handbook merge request 25811: win rate limited to sales-assisted deals](sources/gitlab-mr-win-rate-sales-assisted-2019.md)
 * [GitLab Handbook: sales order processing](sources/gitlab-order-processing.md)
 * [GitLab Handbook: transitioning accounts from pre-sales to post-sales](sources/gitlab-presales-postsales-transition.md)
 * [GitLab Handbook: procurement](sources/gitlab-procurement.md)
@@ -696,6 +713,10 @@ license: MIT
 * [INFORMS: setting prices centrally yields higher profits than local pricing](sources/informs-central-pricing-2015.md)
 * [INFORMS: IBM's OnTARGET and MAP sales tools (Edelman Prize finalist)](sources/informs-ibm-ontarget-edelman.md)
 * [The InsideSales.com/MIT Lead Response Management Study (summary)](sources/insidesales-mit-lead-response-2007.md)
+* [Inspire Medical Systems: 10-K for fiscal 2025](sources/inspire-fy2025-10k.md)
+* [Inspire Medical Systems: 10-Q for the quarter ended 30 June 2025](sources/inspire-q2-2025-10q.md)
+* [Inspire Medical Systems: second quarter 2025 results release](sources/inspire-q2-2025-results-release.md)
+* [Inspire Medical Systems: 10-Q for the quarter ended 30 September 2025](sources/inspire-q3-2025-10q.md)
 * [Intempt: Your GTM team has seven jobs and three people (citing ICONIQ 2026)](sources/intempt-iconiq-gtm-2026-costs.md)
 * [Intercom: Staged subscription billing cutover source](sources/intercom-billing-cutover.md)
 * [Customer Service Transformation Report 2026](sources/intercom-cs-transformation-2026.md)
@@ -767,6 +788,7 @@ license: MIT
 * [Martignetti v. IBM (US Court of Appeals, Fourth Circuit, 2021)](sources/martignetti-v-ibm-2021.md)
 * [MASB Universal Marketing Dictionary: Marketing return on investment](sources/masb-dictionary-mroi.md)
 * [MASB Universal Marketing Dictionary: Return on ad spend](sources/masb-dictionary-roas.md)
+* [McReynolds v. Merrill Lynch (US Court of Appeals, Seventh Circuit, 2012)](sources/mcreynolds-v-merrill-lynch-2012.md)
 * [MEDDICC: increase net revenue retention](sources/meddicc-nrr-use-case.md)
 * [MEDDICC: who created MEDDIC, and the MEDDPICC elements](sources/meddicc-origin-and-elements.md)
 * [Meritage Homes: Field coverage and seller incentives source](sources/meritage-field-coverage.md)
@@ -785,6 +807,7 @@ license: MIT
 * [Lincoln Murphy: the handoff is where CS goes to die](sources/murphy-handoff-2026.md)
 * [NAASE: Sales Engineering Signals 2025](sources/naase-se-signals-2025.md)
 * [Gupta et al.: AUTOSUMM, automatic call summaries at a bank (ACL 2025)](sources/natwest-autosumm-2025.md)
+* [NBC News: Merrill Lynch agrees to settle racial bias suit for $160 million](sources/nbc-merrill-160m-settlement-2013.md)
 * [Defection Detection: Measuring and Understanding the Predictive Accuracy of Customer Churn Models](sources/neslin-et-al-defection-detection-2006.md)
 * [Oracle NetSuite: Viewing recurring revenue bridge charts](sources/netsuite-recurring-revenue-bridge.md)
 * [Nielsen: 2024 Annual Marketing Report (press release)](sources/nielsen-annual-marketing-report-2024.md)
@@ -972,6 +995,7 @@ license: MIT
 * [Customer Success Coverage Data - The Retention Reckoning](sources/successcoaching-kbcm-coverage.md)
 * [Survicate: NPS benchmarks 2026](sources/survicate-nps-benchmarks-2026.md)
 * [2025 State of Cloud GTM Report](sources/tackle-state-cloud-gtm-2025.md)
+* [Tarbuck v Peninsula Business Services Ltd (Employment Tribunal, Manchester, 2017)](sources/tarbuck-v-peninsula-2017.md)
 * [a16z- and Benchmark-backed 11x has been claiming customers it doesn't have](sources/techcrunch-11x-2025.md)
 * [How to combine PLG and enterprise sales to improve your funnel](sources/techcrunch-calendly-plg-2022.md)
 * [Glean's top line crosses $300M as AI budget-cutting becomes its major selling point](sources/techcrunch-glean-300m-2026.md)
@@ -1019,6 +1043,7 @@ license: MIT
 * [Validity Releases State of CRM Data Management in 2025 Report](sources/validity-crm-data-2025.md)
 * [Veeva Systems Form 10-K for year ended 31 Jan 2026](sources/veeva-10k-fy26.md)
 * [Vercel careers: job postings](sources/vercel-postings-2026.md)
+* [VERITAS Software: 10-K for fiscal 2004](sources/veritas-fy2004-10k.md)
 * [Elena Verna: B2B product-led sales guide](sources/verna-pls-guide-2023.md)
 * [Versapay: Collection effectiveness index (CEI)](sources/versapay-cei-2023.md)
 * [Average discount from list price (Vertice)](sources/vertice-avg-discount-q3-2026.md)

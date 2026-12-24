@@ -122,7 +122,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-air-canada-chatbot-liability.md",
+     "title": "Public case: Air Canada held liable for its website chatbot's wrong fare advice (2024)"
+    }
+   ],
    "caused_by": [],
    "causes": [],
    "description": "AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.",
@@ -3754,7 +3759,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-inspire-launch-before-contracting.md",
+     "title": "Public case: Inspire Medical cuts its outlook after launching a device centres could not yet buy (2025)"
+    }
+   ],
    "caused_by": [],
    "causes": [
     "/failure-modes/quotes-outside-the-crm.md"
@@ -4001,6 +4011,10 @@
     {
      "path": "/cases/public-synchronoss-side-letters.md",
      "title": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)"
+    },
+    {
+     "path": "/cases/public-veritas-manual-order-entry.md",
+     "title": "Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005)"
     }
    ],
    "caused_by": [
@@ -6277,7 +6291,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+     "title": "Public case: RBS and NatWest fined after their mortgage sales process and adviser guide had no owner (2014)"
+    }
+   ],
    "caused_by": [],
    "causes": [],
    "description": "Rules of engagement, SOPs, playbooks and battlecards were never written, or have no owner, review date or refresh trigger, so they drift from current processes, prices and competitors, and reps stop using them.",
@@ -6471,7 +6490,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-gitlab-lead-ownership-rules.md",
+     "title": "Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)"
+    }
+   ],
    "caused_by": [
     "/failure-modes/idle-owned-accounts.md",
     "/failure-modes/opaque-routing-rules.md"
@@ -7225,7 +7249,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-gitlab-win-rate-definition.md",
+     "title": "Public case: GitLab narrows and qualifies its win rate in its public handbook (2019–2021)"
+    }
+   ],
    "caused_by": [],
    "causes": [],
    "description": "Win rate is reported without saying whether it counts deals or value, where counting starts, or how no-decision deals are treated, so it can't be compared or trusted.",
@@ -7606,7 +7635,20 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-gitlab-lead-ownership-rules.md",
+     "title": "Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)"
+    },
+    {
+     "path": "/cases/public-merrill-lynch-account-distribution.md",
+     "title": "Public case: Merrill Lynch account distributions that rewarded past success (2012)"
+    },
+    {
+     "path": "/cases/public-peninsula-performance-lead-allocation.md",
+     "title": "Public case: Peninsula gives its best leads to last quarter's top sellers (2017 judgment)"
+    }
+   ],
    "caused_by": [],
    "causes": [],
    "description": "Round robin ignores capacity, time off and ramping, so some reps are flooded while others wait.",
@@ -15123,6 +15165,7 @@
   "/cases/operator-renewal-at-close-and-churn-coding.md": "Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable",
   "/cases/operator-support-tiering-and-health-score.md": "Operator case: tiering support by customer value, with a health score checked against churn",
   "/cases/operator-usage-credits-and-early-renewal.md": "Operator case: prepaid credits, burn-down and early renewal",
+  "/cases/public-air-canada-chatbot-liability.md": "Public case: Air Canada held liable for its website chatbot's wrong fare advice (2024)",
   "/cases/public-allot-configurable-quotes.md": "Allot: Product compatibility and margin at quote approval",
   "/cases/public-arca-territory-balance.md": "Public case: Embotelladoras ARCA replaces hand-drawn, unbalanced sales territories with a balancing model (2010)",
   "/cases/public-bag-late-targets.md": "Public case: German Federal Labour Court awards damages for targets set too late (2025)",
@@ -15139,10 +15182,13 @@
   "/cases/public-gina-tricot-reporting.md": "Gina Tricot: Sales and inventory reporting definitions",
   "/cases/public-github-sponsors-disputes.md": "GitHub Sponsors: Dispute response and case expiry",
   "/cases/public-gitlab-deal-desk.md": "Public case: GitLab's published deal desk process and its service levels",
+  "/cases/public-gitlab-lead-ownership-rules.md": "Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)",
+  "/cases/public-gitlab-win-rate-definition.md": "Public case: GitLab narrows and qualifies its win rate in its public handbook (2019–2021)",
   "/cases/public-honeycomb-partner-registration.md": "Honeycomb: Co-sell registration and partner credit",
   "/cases/public-hp-quarter-end-discount-pattern.md": "Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)",
   "/cases/public-ibm-ontarget-wallet.md": "Public case: IBM estimates each account's wallet and moves sellers to it (2010)",
   "/cases/public-ibm-uncapped-commissions.md": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)",
+  "/cases/public-inspire-launch-before-contracting.md": "Public case: Inspire Medical cuts its outlook after launching a device centres could not yet buy (2025)",
   "/cases/public-intercom-billing-cutover.md": "Intercom: Staged subscription billing cutover",
   "/cases/public-intercom-support-pilot.md": "Intercom: Narrow AI support pilot and escalation",
   "/cases/public-jackson-water-unbilled.md": "Public case: Jackson, Mississippi residents report no water bills after a meter and billing rollout (2020)",
@@ -15151,10 +15197,13 @@
   "/cases/public-m4-forecast-benchmarks.md": "M4 competition: Benchmarking time-series forecasts",
   "/cases/public-marvell-quarter-end-pull-ins.md": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)",
   "/cases/public-meritage-field-coverage.md": "Meritage Homes: Field coverage and seller incentives",
+  "/cases/public-merrill-lynch-account-distribution.md": "Public case: Merrill Lynch account distributions that rewarded past success (2012)",
   "/cases/public-mongodb-usage-comp.md": "Public case: MongoDB's three attempts at paying sellers on a usage product",
   "/cases/public-okta-capacity-reforecast.md": "Public case: Okta cuts its outlook mid-year after sales capacity falls behind plan (2022)",
   "/cases/public-output-pause-and-dunning.md": "Output: Subscription pause and failed-payment dunning",
+  "/cases/public-peninsula-performance-lead-allocation.md": "Public case: Peninsula gives its best leads to last quarter's top sellers (2017 judgment)",
   "/cases/public-precision-lead-scoring.md": "PRECISION: Lead scoring and nurture at an industrial supplier",
+  "/cases/public-rbs-natwest-unowned-sales-guide.md": "Public case: RBS and NatWest fined after their mortgage sales process and adviser guide had no owner (2014)",
   "/cases/public-retool-payment-recovery.md": "Retool: Failed payment recovery",
   "/cases/public-salesforce-ai-agents-first-year.md": "Public case: Salesforce's first year running AI agents in its own support and sales development",
   "/cases/public-shopify-inbox-buyer-signals.md": "Shopify Inbox: Buyer signals and response guardrails",
@@ -15166,6 +15215,7 @@
   "/cases/public-toast-finance-lift.md": "Toast: Finance and Marketing test demand generation",
   "/cases/public-uipath-late-procurement-error.md": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
   "/cases/public-unity-runtime-fee.md": "Public case: Unity announces a per-install fee, apologises and later cancels it (2023)",
+  "/cases/public-veritas-manual-order-entry.md": "Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005)",
   "/cases/public-wells-fargo-unattainable-sales-goals.md": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)",
   "/cases/public-xl-fleet-stale-pipeline.md": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)",
   "/cases/public-yoursurprise-currency.md": "YourSurprise: Currency flows and treasury consolidation",
@@ -15425,7 +15475,8 @@
     "/cases/public-computer-associates-unsigned-contracts.md",
     "/cases/public-intercom-billing-cutover.md",
     "/cases/public-snyder-wholesale-fulfillment.md",
-    "/cases/public-synchronoss-side-letters.md"
+    "/cases/public-synchronoss-side-letters.md",
+    "/cases/public-veritas-manual-order-entry.md"
    ],
    "code": "CWH",
    "failure_modes": [
@@ -15562,6 +15613,7 @@
     "/cases/operator-deal-desk-and-custom-product-desk.md",
     "/cases/operator-usage-credits-and-early-renewal.md",
     "/cases/public-allot-configurable-quotes.md",
+    "/cases/public-inspire-launch-before-contracting.md",
     "/cases/public-unity-runtime-fee.md"
    ],
    "code": "CPQ",
@@ -15808,6 +15860,7 @@
   {
    "cases": [
     "/cases/operator-support-tiering-and-health-score.md",
+    "/cases/public-air-canada-chatbot-liability.md",
     "/cases/public-intercom-support-pilot.md",
     "/cases/public-salesforce-ai-agents-first-year.md"
    ],
@@ -16075,6 +16128,7 @@
     "/cases/public-intercom-billing-cutover.md",
     "/cases/public-snowflake-consumption-model.md",
     "/cases/public-synchronoss-side-letters.md",
+    "/cases/public-veritas-manual-order-entry.md",
     "/cases/public-yoursurprise-currency.md"
    ],
    "code": "FIN",
@@ -16742,7 +16796,8 @@
    "cases": [
     "/cases/public-cms-technical-eligibility.md",
     "/cases/public-hp-quarter-end-discount-pattern.md",
-    "/cases/public-meritage-field-coverage.md"
+    "/cases/public-meritage-field-coverage.md",
+    "/cases/public-rbs-natwest-unowned-sales-guide.md"
    ],
    "code": "SAL",
    "failure_modes": [
@@ -17078,7 +17133,8 @@
   },
   {
    "cases": [
-    "/cases/public-meritage-field-coverage.md"
+    "/cases/public-meritage-field-coverage.md",
+    "/cases/public-rbs-natwest-unowned-sales-guide.md"
    ],
    "code": "ENB",
    "failure_modes": [
@@ -17284,7 +17340,10 @@
   },
   {
    "cases": [
+    "/cases/public-gitlab-lead-ownership-rules.md",
     "/cases/public-honeycomb-partner-registration.md",
+    "/cases/public-merrill-lynch-account-distribution.md",
+    "/cases/public-peninsula-performance-lead-allocation.md",
     "/cases/public-precision-lead-scoring.md"
    ],
    "code": "LLC",
@@ -17458,7 +17517,8 @@
   },
   {
    "cases": [
-    "/cases/public-gina-tricot-reporting.md"
+    "/cases/public-gina-tricot-reporting.md",
+    "/cases/public-gitlab-win-rate-definition.md"
    ],
    "code": "RPT",
    "failure_modes": [
@@ -17597,6 +17657,7 @@
   {
    "cases": [
     "/cases/operator-crm-governance-and-automation-release.md",
+    "/cases/public-air-canada-chatbot-liability.md",
     "/cases/public-fonio-first-revops-hire.md",
     "/cases/public-jackson-water-unbilled.md",
     "/cases/public-lowes-incident-learning.md",

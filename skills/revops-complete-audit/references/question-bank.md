@@ -1107,6 +1107,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Common snag: the fallback owner is a person who has since changed role.[unsourced]
 - Area owners: CRM administrator, Marketing operations, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
+- Cases: `cases/public-gitlab-lead-ownership-rules.md`
 
 ### Undefined lifecycle stages
 
@@ -1294,6 +1295,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Get RevOps in when the date is set, not the week before.[unsourced] *(unsourced: a hypothesis, not established)*
 - Owner: the product owner runs the launch; RevOps owns the quoting readiness items, as in the operator's company.[operator: operator]
 - Area owners: Business systems analyst, CRM administrator, Sales operations
+- Cases: `cases/public-inspire-launch-before-contracting.md`
 
 ### Quotas set top-down without a capacity check
 
@@ -1322,7 +1324,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: not stated on the page
 - Area owners: Business systems analyst, CRM administrator, Customer success operations, RevOps leader, Sales operations
 - Templates: `templates/validation-rule-catalogue.md`
-- Cases: `cases/public-synchronoss-side-letters.md`
+- Cases: `cases/public-synchronoss-side-letters.md`, `cases/public-veritas-manual-order-entry.md`
 
 ### Renewals worked late, through new-business stages
 
@@ -1695,6 +1697,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps.
 - Area owners: CRM administrator, RevOps analyst, Sales operations
 - Templates: `templates/revenue-metrics-sql.md`
+- Cases: `cases/public-gitlab-win-rate-definition.md`
 
 ### Stage requirements that aren't enforced
 
@@ -1725,6 +1728,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Common snag: nobody updates availability, so the pauses don't happen.[unsourced]
 - Area owners: CRM administrator, Marketing operations, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
+- Cases: `cases/public-gitlab-lead-ownership-rules.md`, `cases/public-merrill-lynch-account-distribution.md`, `cases/public-peninsula-performance-lead-allocation.md`
 
 ### Account hierarchy missing
 
@@ -1753,6 +1757,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Run in shadow mode against a baseline: Vercel ran its lead agent for six weeks in shadow mode, tracked it on the same KPIs as the SDRs, and kept one person reviewing its drafts.[saastrv: practitioner][tunguzv: practitioner]
 - Owner: the GTM engineer (references/wiki/roles/gtm-engineer.md) or systems owner builds; the RevOps leader (references/wiki/roles/revops-leader.md) sets the rules.
 - Area owners: Business systems analyst, CRM administrator, GTM engineer, RevOps leader
+- Cases: `cases/public-air-canada-chatbot-liability.md`
 
 ### AI SDR deployed without a baseline
 
@@ -1949,6 +1954,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Route system and pricing changes through a change record, as one public company must;[glmops: company] adding an "affected content" line to that record is the wiki's own suggestion.[unsourced]
 - Owner: not stated on the page
 - Area owners: Enablement manager, RevOps leader
+- Cases: `cases/public-rbs-natwest-unowned-sales-guide.md`
 
 ### Stale scoring model
 
