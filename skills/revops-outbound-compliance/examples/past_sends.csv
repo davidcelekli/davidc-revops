@@ -1,0 +1,5 @@
+contact,email,jurisdiction,opt_out_date,sent,deadline,rule,status,template_id,note
+A05,abe.kerr@kerr-eng.example,AU,2026-12-01,2026-12-09,2026-12-08,AU-SPAM-UNSUB,after legal deadline,T-MKT-1,
+C04,dara.holt@pinecrest-mfg.example,US,2026-12-01,2026-12-14,2026-12-15,US-CANSPAM-OPTOUT,within window,T-MKT-1,
+C05,eli.santos@kestrel-labs.example,US,2026-11-30,2026-12-15,2026-12-14,US-CANSPAM-OPTOUT,after legal deadline,T-MKT-1,
+C24,wes.morrow@mailbox.example,US,2026-12-01,2026-12-04,2026-12-03,GOOGLE-UNSUB-48H,past provider window,T-MKT-1,

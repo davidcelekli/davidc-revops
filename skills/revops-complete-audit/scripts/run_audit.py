@@ -1045,7 +1045,7 @@ REPORT_NAMES = {
     "revops-deal-desk": "deal desk", "revops-cpq": "quoting", "revops-contract-extract": "contracts",
     "revops-billing-collections": "billing and collections", "revops-onboarding-support": "onboarding and support",
     "revops-renewals": "renewals", "revops-territories": "territories", "revops-quota-capacity": "quota and capacity",
-    "revops-crm-data-audit": "CRM data audit", "revops-call-notes-to-crm": "call notes", "revops-deal-inspection": "deal evidence review", "revops-partner-deals": "partner deals", "revops-board-deck-check": "board deck check",
+    "revops-crm-data-audit": "CRM data audit", "revops-call-notes-to-crm": "call notes", "revops-deal-inspection": "deal evidence review", "revops-partner-deals": "partner deals", "revops-outbound-compliance": "outbound send check", "revops-board-deck-check": "board deck check",
     "revops-dashboards": "dashboards"}
 RE_REPORT = re.compile(r"(?:skill-runs/)?(?<![\w-])(%s)(?![\w-])(/(?=[\w.-]+\.(?:csv|json|md)\b))?" % "|".join(
     sorted(map(re.escape, REPORT_NAMES), key=len, reverse=True)))

@@ -1,0 +1,32 @@
+{
+  "consumer_domains": {
+    "google": [
+      "gmail.com",
+      "googlemail.com"
+    ],
+    "yahoo": [
+      "yahoo.com"
+    ],
+    "microsoft": [
+      "outlook.com",
+      "hotmail.com",
+      "live.com"
+    ]
+  },
+  "holidays": [],
+  "rule_overrides": {},
+  "rules_of_engagement": {
+    "block_customer": true,
+    "block_open_opportunity": true,
+    "block_open_renewal": true,
+    "block_partner_registration": true,
+    "check_active_owner": true,
+    "check_duplicates": true
+  },
+  "touch_caps": {
+    "per_contact_per_week": null,
+    "per_account_per_week": null
+  },
+  "value_map": {},
+  "date_order": "auto"
+}

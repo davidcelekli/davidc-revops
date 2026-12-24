@@ -15,6 +15,7 @@ sources:
   - { id: clay, resource: /sources/clay-anthropic-case-study.md }
   - { id: leandata, resource: /sources/leandata-inactive-owner-reassignment.md }
 x-revops-relations:
+  - { rel: signalled_by, to: /metrics/owned-account-touch-rate.md, note: "outbound lists that land on accounts someone already works" }
   - { rel: occurs_in, to: /connective/lead-lifecycle.md }
   - { rel: signalled_by, to: /metrics/lead-reassignment-rate.md }
   - { rel: fix_verified_by, to: /metrics/lead-reassignment-rate.md }

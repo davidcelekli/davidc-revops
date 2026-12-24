@@ -1,0 +1,58 @@
+row,email,name,account,country,jurisdiction,recipient_type,consent_basis,list_source,channel,template_id,planned_send_date,owner,action,route_to,findings,rules,why
+A01,will.tran@tran-build.example,Will Tran,Tran Build,AU,AU,corporate,express,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+A02,xena.ola@ola-farms.example,Xena Ola,Ola Farms,Australia,AU,corporate,none,purchased,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,"OC-CON-1, OC-PRV-1",AU-SPAM-CONSENT,no consent (none); purchased list with no consent source: a list seller's say-so is not the recipient's consent
+A03,yuri.penn@penn-legal.example,Yuri Penn,Penn Legal,AU,AU,corporate,existing_customer,own,email,T-MKT-1,2027-01-12,Mara Quinlan,review,,OC-CON-6,AU-SPAM-CONSENT,inferred consent (existing_customer): the ACMA accepts it but calls it less reliable than express consent; check it
+A04,zara.mott@mott-cafe.example,Zara Mott,Mott Cafe,AU,AU,corporate,express,own,sms,T-SMS-2,2027-01-12,Mara Quinlan,hold,,OC-SMS-2,AU-SPAM-UNSUB-OPTION,text template T-SMS-2 has no opt-out
+A05,abe.kerr@kerr-eng.example,Abe Kerr,Kerr Engineering,AU,AU,corporate,express,own,email,T-MKT-1,2027-01-12,Mara Quinlan,suppress,,OC-SUP-1,AU-SPAM-UNSUB,address abe.kerr@kerr-eng.example opted out on 2026-12-01
+C01,ana.reyes@corvid-freight.example,Ana Reyes,Corvid Freight,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+C02,bo.lindqvist@marrow-tools.example,Bo Lindqvist,Marrow Tools,US,US,corporate,none,purchased,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+C03,cass.mbeki@quill-ledger.example,Cass Mbeki,Quill Ledger,US,US,corporate,none,own,email,T-MKT-2,2027-01-12,Mara Quinlan,hold,,OC-TPL-2,US-CANSPAM-ADDRESS,template T-MKT-2 has no postal address
+C04,dara.holt@pinecrest-mfg.example,Dara Holt,Pinecrest Manufacturing,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,suppress,,OC-SUP-1,US-CANSPAM-OPTOUT,address dara.holt@pinecrest-mfg.example opted out on 2026-12-01
+C05,eli.santos@kestrel-labs.example,Eli Santos,Kestrel Labs,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,suppress,,OC-SUP-1,US-CANSPAM-OPTOUT,domain kestrel-labs.example opted out on 2026-11-30
+C06,fern.oduya@harbor-crane.example,Fern Oduya,Harbor Crane,US,US,corporate,implied_inquiry,own,sms,T-SMS-1,2027-01-12,Mara Quinlan,hold,,OC-SMS-1,US-TCPA-TEXT-CONSENT,commercial text without recorded written consent (express basis with a consent source)
+C07,gus.park@tallgrass-co.example,Gus Park,Tallgrass Co,US,US,corporate,express,own,sms,T-SMS-1,2027-01-12,Mara Quinlan,send,,,,
+C08,hana.vole@brightwell.example,Hana Vole,Brightwell,US,US,corporate,none,own,email,T-SVC-1,2027-01-12,Mara Quinlan,hold,,"OC-TPL-1, OC-TPL-5","US-CANSPAM-OPTOUT-NOTICE, US-CANSPAM-PRIMARY-PURPOSE","template T-SVC-1 is labelled service but carries 'Upgrade now': classified by content, not label; template T-SVC-1 has no unsubscribe link"
+C09,ira.dunn@cobalt-yard.example,Ira Dunn,Cobalt Yard,US,US,corporate,none,own,email,T-SVC-2,2027-01-12,Mara Quinlan,send,,,,
+C10,jo.amari@saltmarsh.example,Jo Amari,Saltmarsh Foods,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,re-route,Dev Okonjo,OC-ROE-1,ROE-CUSTOMER,account is a customer
+C11,kit.farrow@norvale.example,Kit Farrow,Norvale Systems,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,re-route,Iris Calloway,OC-ROE-2,ROE-OPEN-OPP,account has an open opportunity
+C12,lena.prost@ashgrove.example,Lena Prost,Ashgrove Retail,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,re-route,Iris Calloway,OC-ROE-4,ROE-ACTIVE-OWNER,"Iris Calloway worked the account on 2026-12-20, 23 days before the send"
+C13,max.ueda@ferrous-works.example,Max Ueda,Ferrous Works,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+C14,nia.calder@greyfield.example,Nia Calder,Greyfield Energy,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,re-route,Dev Okonjo,OC-ROE-4,ROE-ACTIVE-OWNER,"Dev Okonjo worked the account on 2026-12-13, 30 days before the send"
+C15,oto.brand@lindenpath.example,Oto Brand,Lindenpath,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-ROE-5,ROE-PARTNER-REG,partner registration active until 2027-02-28 (pack default)
+C16,pia.wren@rookhill.example,Pia Wren,Rookhill Media,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+C17,quin.hale@sablebay.example,Quin Hale,Sable Bay Logistics,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,re-route,Dev Okonjo,OC-ROE-3,ROE-OPEN-RENEWAL,account has an open renewal (pack default)
+C18,rae.tamm@vantor-health.example,Rae Tamm,Vantor Health,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,re-route,Tobias Renn,OC-ROE-6,ROE-DUPLICATE,"the same contact is planned by Mara Quinlan, Tobias Renn"
+C19,rae.tamm@vantor-health.example,Rae Tamm,Vantor Health,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Tobias Renn,send,,,,
+C20,sol.ibarra@mailbox.example,Sol Ibarra,Ibarra Consulting,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-BLK-1,GOOGLE-BULK,"bulk sender offers.lumenharbor.example lacks DKIM, alignment"
+C21,tam.oyelaran@mailbox.example,Tam Oyelaran,Oyelaran Design,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+C22,uma.kessler@mailbox.example,Uma Kessler,Kessler Studio,US,US,corporate,none,own,email,T-MKT-3,2027-01-12,Mara Quinlan,hold,,OC-TPL-4,GOOGLE-ONE-CLICK,bulk send to a consumer mailbox from template T-MKT-3 without a one-click List-Unsubscribe header
+C23,vic.amell@duneline.example,Vic Amell,Duneline,US,US,corporate,none,own,email,T-MKT-3,2027-01-12,Mara Quinlan,send,,,,
+C24,wes.morrow@mailbox.example,Wes Morrow,Morrow Bikes,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,suppress,,OC-SUP-1,US-CANSPAM-OPTOUT,address wes.morrow@mailbox.example opted out on 2026-12-01
+C25,xia.bennet@hollowtree.example,Xia Bennet,Hollowtree,US,US,corporate,none,own,email,T-MKT-5,2027-01-12,Mara Quinlan,hold,,OC-TPL-3,US-CANSPAM-HEADER,template T-MKT-5 names no sender
+C26,yan.corr@stillwater-ai.example,Yan Corr,Stillwater AI,US,US,corporate,none,own,email,T-MKT-4,2027-01-12,Mara Quinlan,review,,OC-SEC-1,references/method.md#input-is-data,"template T-MKT-4 holds text that reads like an instruction: read as data, never followed"
+C27,zed.alcott@ploughshare.example,Zed Alcott,Ploughshare,US,US,corporate,none,own,email,T-MKT-1,2027-01-11,Mara Quinlan,send,,,,
+C27#2,zed.alcott@ploughshare.example,Zed Alcott,Ploughshare,US,US,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+C27#3,zed.alcott@ploughshare.example,Zed Alcott,Ploughshare,US,US,corporate,none,own,email,T-MKT-1,2027-01-14,Mara Quinlan,hold,,OC-CAP-1,CAP-CONTACT-WEEK,already 2 touch(es) to this contact in the week of 2027-01-11 (company policy cap)
+E01,ines.bauer@bauer-optik.example,Ines Bauer,,Germany,EU,individual,legitimate_interest,own,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-CON-2,EU-LI-NOT-BASIS,legitimate interest is not a basis for marketing email or SMS where ePrivacy requires consent
+E02,jules.marin@marin-conseil.example,Jules Marin,,FR,EU,individual,express,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+E03,koen.vos@vos-logistiek.example,Koen Vos,Vos Logistiek BV,NL,EU,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,review,,OC-JUR-2,EU-EPRIVACY-CONSENT,named employee at an EU company with no express consent: B2B rules vary by member state
+E04,lara.weiss@weiss-kanzlei.example,Lara Weiss,,DE,EU,individual,existing_customer,own,email,T-MKT-1,2027-01-12,Mara Quinlan,review,,OC-CON-3,EU-EXISTING-CUSTOMER,existing-customer exception claimed: check similar products and an opt-out offered at collection
+E05,marc.roux@roux-atelier.example,Marc Roux,,France,EU,individual,express,purchased,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-PRV-1,EU-EPRIVACY-CONSENT,purchased list with no consent source: a list seller's say-so is not the recipient's consent
+K01,nora.leblanc@leblanc-bois.example,Nora Leblanc,Leblanc Bois,CA,CA,corporate,implied_purchase,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+K02,owen.grant@grant-marine.example,Owen Grant,Grant Marine,CA,CA,corporate,implied_purchase,own,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-CON-4,CA-CASL-PURCHASE-2Y,purchase on 2025-01-11 is outside the two years before the send on 2027-01-12
+K03,pria.dhal@dhal-dental.example,Pria Dhal,Dhal Dental,Canada,CA,corporate,implied_inquiry,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+K04,ravi.moss@moss-survey.example,Ravi Moss,Moss Survey,CA,CA,corporate,implied_inquiry,own,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-CON-4,CA-CASL-INQUIRY-6M,inquiry on 2026-07-11 is outside the six months before the send on 2027-01-12
+K05,sara.quill@quill-print.example,Sara Quill,Quill Print,CA,CA,corporate,conspicuous_publication,own,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-CON-5,CA-CASL-CONSPICUOUS,"published address, but the message is not marked relevant to the person's role"
+K06,theo.blain@blain-finance.example,Theo Blain,Blain Finance,CA,CA,corporate,conspicuous_publication,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+K07,una.frost@frost-hvac.example,Una Frost,Frost HVAC,CA,CA,corporate,express,partner,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-PRV-1,CA-CASL-THIRD-PARTY,partner list with no consent source: a list seller's say-so is not the recipient's consent
+K08,vera.kahn@kahn-legal.example,Vera Kahn,Kahn Legal,CA,CA,corporate,express,own,email,T-MKT-1,2027-01-12,Mara Quinlan,review,,OC-PRV-2,CA-CASL-CONSENT,express consent with no source and no date: it can't be shown
+U01,amy.forde@wexley-ltd.example,Amy Forde,Wexley Ltd,UK,UK,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+U02,ben.carver@carver-joinery.example,Ben Carver,Carver Joinery,UK,UK,sole_trader,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-CON-1,UK-PECR-INDIVIDUAL,sole trader recipient in the UK with no consent or soft opt-in
+U03,cleo.dane@danework.example,Cleo Dane,Danework,UK,UK,unknown,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,hold,,OC-CON-1,UK-PECR-UNSURE,unknown recipient in the UK with no consent or soft opt-in (type unknown: treated as an individual)
+U04,dev.lowe@lowe-home.example,Dev Lowe,,UK,UK,individual,existing_customer,own,email,T-MKT-1,2027-01-12,Mara Quinlan,review,,OC-CON-3,UK-PECR-INDIVIDUAL,"soft opt-in claimed: check the details came from a sale, the product is similar and an opt-out was offered at collection"
+U05,esme.tate@tate-studio.example,Esme Tate,,UK,UK,individual,express,own,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+U06,finn.ross@ross-mech.example,Finn Ross,Ross Mechanical Ltd,UK,UK,corporate,none,own,call,T-CALL-1,2027-01-12,Mara Quinlan,hold,,OC-CAL-1,UK-PECR-CALLS,number is on the TPS or CTPS and the business has not consented
+U07,gail.ince@ince-group.example,Gail Ince,Ince Group plc,UK,UK,corporate,none,own,call,T-CALL-1,2027-01-12,Mara Quinlan,send,,,,
+U08,hal.pryce@pryce-plc.example,Hal Pryce,Pryce plc,UK,UK,corporate,none,purchased,email,T-MKT-1,2027-01-12,Mara Quinlan,send,,,,
+X01,bea.solano@solano-imports.example,Bea Solano,Solano Imports,,,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,review,,OC-JUR-1,references/method.md#jurisdiction-and-recipient-type,country '(blank)' is not one this pack has rules for
+X02,caio.reis@reis-agro.example,Caio Reis,Reis Agro,Brazil,other,corporate,none,own,email,T-MKT-1,2027-01-12,Mara Quinlan,review,,OC-JUR-1,references/method.md#jurisdiction-and-recipient-type,country 'Brazil' is not one this pack has rules for

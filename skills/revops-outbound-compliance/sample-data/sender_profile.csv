@@ -1,0 +1,3 @@
+sender_domain,daily_volume_to_consumer_mailboxes,daily_volume_google,daily_volume_yahoo,daily_volume_microsoft,spf,dkim,dmarc_policy,aligned,spam_rate
+lumenharbor.example,8500,6200,800,1500,pass,pass,quarantine,yes,0.12
+offers.lumenharbor.example,5900,5400,300,200,pass,fail,none,no,0.05

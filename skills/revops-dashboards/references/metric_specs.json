@@ -559,6 +559,15 @@
    "window": "period"
   },
   {
+   "id": "revops.marketing-demand.owned_account_touch_rate",
+   "slug": "owned-account-touch-rate",
+   "title": "Owned account touch rate",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "point_in_time"
+  },
+  {
    "id": "revops.sales-deal-execution.partner_credit_coverage",
    "slug": "partner-credit-coverage",
    "title": "Partner credit coverage",
@@ -797,6 +806,24 @@
    "window": "trailing_12m"
   },
   {
+   "id": "revops.marketing-demand.send_consent_coverage",
+   "slug": "send-consent-coverage",
+   "title": "Send consent coverage",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "point_in_time"
+  },
+  {
+   "id": "revops.marketing-demand.sender_authentication_coverage",
+   "slug": "sender-authentication-coverage",
+   "title": "Sender authentication coverage",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "point_in_time"
+  },
+  {
    "id": "revops.sales-deal-execution.signed_paper_coverage",
    "slug": "signed-paper-coverage",
    "title": "Signed paper coverage",
@@ -865,6 +892,24 @@
    ],
    "additivity": "non_additive",
    "unit": "count",
+   "window": "point_in_time"
+  },
+  {
+   "id": "revops.marketing-demand.suppression_compliance_rate",
+   "slug": "suppression-compliance-rate",
+   "title": "Suppression compliance rate",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "period"
+  },
+  {
+   "id": "revops.marketing-demand.template_compliance_rate",
+   "slug": "template-compliance-rate",
+   "title": "Template compliance rate",
+   "synonyms": [],
+   "additivity": "non_additive",
+   "unit": "percent",
    "window": "point_in_time"
   },
   {

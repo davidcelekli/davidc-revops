@@ -8044,6 +8044,301 @@
      "path": "metrics.registration_conflict_rate.share"
     }
    ]
+  },
+  {
+   "name": "revops-outbound-compliance",
+   "entrypoint": "scripts/outbound_compliance.py",
+   "runtime": "python3",
+   "stages": [
+    1
+   ],
+   "questions": [
+    "Does every planned touch that needs consent have a basis the recipient's country accepts?",
+    "Are opt-outs honoured before the legal deadline, across every sending tool?",
+    "Do marketing templates carry identity, an unsubscribe and a postal address where required?",
+    "Are bulk sending domains authenticated to the mailbox providers' rules?",
+    "Does outbound avoid accounts that are customers, have an open deal, or are worked by another owner?"
+   ],
+   "inputs": [
+    {
+     "key": "contacts",
+     "flag": "--contacts",
+     "required": true,
+     "files": [
+      "contacts.csv",
+      "send_list.csv"
+     ],
+     "what": "Send list, one row per planned touch: email, country, recipient type, consent basis and date, list source, channel, planned date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "suppression",
+     "flag": "--suppression",
+     "required": false,
+     "files": [
+      "suppression.csv"
+     ],
+     "what": "Suppression list: email or domain, opt-out date, channel",
+     "skill_folder_only": true
+    },
+    {
+     "key": "send_log",
+     "flag": "--send-log",
+     "required": false,
+     "files": [
+      "send_log.csv"
+     ],
+     "what": "Past sends: email, sent at, template, channel, sending domain",
+     "skill_folder_only": true
+    },
+    {
+     "key": "templates",
+     "flag": "--templates",
+     "required": false,
+     "files": [
+      "templates.csv"
+     ],
+     "what": "Templates: channel, subject, body, label, sender name, postal address, unsubscribe link",
+     "skill_folder_only": true
+    },
+    {
+     "key": "accounts",
+     "flag": "--accounts",
+     "required": false,
+     "files": [
+      "accounts.csv"
+     ],
+     "what": "Accounts and ownership: customer flag, open opportunity or renewal, last activity owner and date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "sender_profile",
+     "flag": "--sender-profile",
+     "required": false,
+     "files": [
+      "sender_profile.csv"
+     ],
+     "what": "Sending domains: daily volume to consumer mailboxes, SPF, DKIM, DMARC policy, alignment (values you provide)",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config: thresholds, touch caps, consumer mailbox domains",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/outbound_compliance.py --contacts {contacts} [--suppression {suppression}] [--send-log {send_log}] [--templates {templates}] [--accounts {accounts}] [--sender-profile {sender_profile}] [--config {config}] --out {out}",
+   "auto_run": true,
+   "auto_run_reason": "deterministic on exports and its dated rules file; no network, never sends",
+   "outputs": [
+    "report.md",
+    "sends.csv",
+    "past_sends.csv",
+    "templates.csv",
+    "proposals.csv",
+    "outbound_compliance_summary.json"
+   ],
+   "sample_data": "sample-data/contacts.csv",
+   "notes": "Not legal advice. Read-only, no network, never sends mail or queries DNS. Rules are dated data in references/rules.json; the report prints the read date. Not mapped to a wiki failure mode yet: OC-CON-1, OC-CON-2, OC-CON-3, OC-CON-4, OC-CON-5, OC-CON-6, OC-PRV-1, OC-PRV-2, OC-JUR-1, OC-JUR-2, OC-SMS-1, OC-CAL-1, OC-SUP-1, OC-SUP-2, OC-SUP-3, OC-SUP-4, OC-BLK-1, OC-BLK-2, OC-TPL-1, OC-TPL-2, OC-TPL-3, OC-TPL-4, OC-TPL-5.",
+   "crosswalk": [
+    {
+     "check": "OC-ROE-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "SDR-Q05",
+      "CSM-Q09"
+     ]
+    },
+    {
+     "check": "OC-ROE-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "SDR-Q05"
+     ]
+    },
+    {
+     "check": "OC-ROE-3",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-3"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "CSM-Q09"
+     ]
+    },
+    {
+     "check": "OC-ROE-4",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-4"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "SDR-Q05",
+      "LLC-Q06"
+     ]
+    },
+    {
+     "check": "OC-ROE-5",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-5"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "ICP-Q09"
+     ]
+    },
+    {
+     "check": "OC-ROE-6",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-6"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted",
+      "opaque-routing-rules"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "LLC-Q06",
+      "LLC-Q11"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "send-consent-coverage",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.send_consent_coverage"
+    },
+    {
+     "metric": "suppression-compliance-rate",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.suppression_compliance_rate"
+    },
+    {
+     "metric": "template-compliance-rate",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.template_compliance_rate"
+    },
+    {
+     "metric": "sender-authentication-coverage",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.sender_authentication_coverage"
+    },
+    {
+     "metric": "owned-account-touch-rate",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.owned_account_touch_rate"
+    }
+   ]
   }
  ],
  "interview_only": [

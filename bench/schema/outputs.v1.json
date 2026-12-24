@@ -1841,6 +1841,56 @@
      }
     }
    }
+  },
+  "outbound-compliance": {
+   "main": {
+    "example_dir": "skills/revops-outbound-compliance/examples",
+    "note": "",
+    "files": {
+     "sends.csv": {
+      "format": "csv",
+      "id_columns": [
+       "row"
+      ],
+      "columns": [
+       "row",
+       "email",
+       "name",
+       "account",
+       "country",
+       "jurisdiction",
+       "recipient_type",
+       "consent_basis",
+       "list_source",
+       "channel",
+       "template_id",
+       "planned_send_date",
+       "owner",
+       "action",
+       "route_to",
+       "findings",
+       "rules",
+       "why"
+      ]
+     },
+     "outbound_compliance_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "disclaimer",
+       "findings",
+       "metrics",
+       "notes",
+       "open_gaps",
+       "planned_touches",
+       "rules_overridden",
+       "rules_read_date",
+       "rules_used",
+       "skill"
+      ]
+     }
+    }
+   }
   }
  }
 }

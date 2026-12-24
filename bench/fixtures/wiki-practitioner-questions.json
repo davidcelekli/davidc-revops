@@ -1002,5 +1002,15 @@
    "metrics/registration-conflict-rate.md"
   ],
   "review": "Join won partner-credited deals to their registrations and check status, term and conflicts on the booking date in the programme's time zone. Report the share backed by an active, first registration and list exceptions for approval."
+ },
+ {
+  "id": "canada-sequence-consent",
+  "question": "Our SDRs want to load a bought list of Canadian and UK contacts into next week's sequence. What should we check first?",
+  "skill": "revops-outbound-compliance",
+  "pages": [
+   "metrics/send-consent-coverage.md",
+   "metrics/suppression-compliance-rate.md"
+  ],
+  "review": "Check each contact's country, recipient type, consent basis and date against dated rules, hold what needs consent and has none, and suppress opt-outs before anything sends. Say it is not legal advice."
  }
 ]

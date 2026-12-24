@@ -1,0 +1,309 @@
+{
+  "note": "The action each planned touch should get. Written by tools/make_outbound_compliance_data.py.",
+  "rows": {
+    "C01": {
+      "action": "send",
+      "findings": []
+    },
+    "C02": {
+      "action": "send",
+      "findings": []
+    },
+    "C03": {
+      "action": "hold",
+      "findings": [
+        "OC-TPL-2"
+      ]
+    },
+    "C04": {
+      "action": "suppress",
+      "findings": [
+        "OC-SUP-1"
+      ]
+    },
+    "C05": {
+      "action": "suppress",
+      "findings": [
+        "OC-SUP-1"
+      ]
+    },
+    "C06": {
+      "action": "hold",
+      "findings": [
+        "OC-SMS-1"
+      ]
+    },
+    "C07": {
+      "action": "send",
+      "findings": []
+    },
+    "C08": {
+      "action": "hold",
+      "findings": [
+        "OC-TPL-1",
+        "OC-TPL-5"
+      ]
+    },
+    "C09": {
+      "action": "send",
+      "findings": []
+    },
+    "C10": {
+      "action": "re-route",
+      "findings": [
+        "OC-ROE-1"
+      ]
+    },
+    "C11": {
+      "action": "re-route",
+      "findings": [
+        "OC-ROE-2"
+      ]
+    },
+    "C12": {
+      "action": "re-route",
+      "findings": [
+        "OC-ROE-4"
+      ]
+    },
+    "C13": {
+      "action": "send",
+      "findings": []
+    },
+    "C14": {
+      "action": "re-route",
+      "findings": [
+        "OC-ROE-4"
+      ]
+    },
+    "C15": {
+      "action": "hold",
+      "findings": [
+        "OC-ROE-5"
+      ]
+    },
+    "C16": {
+      "action": "send",
+      "findings": []
+    },
+    "C17": {
+      "action": "re-route",
+      "findings": [
+        "OC-ROE-3"
+      ]
+    },
+    "C18": {
+      "action": "re-route",
+      "findings": [
+        "OC-ROE-6"
+      ]
+    },
+    "C19": {
+      "action": "send",
+      "findings": []
+    },
+    "C20": {
+      "action": "hold",
+      "findings": [
+        "OC-BLK-1"
+      ]
+    },
+    "C21": {
+      "action": "send",
+      "findings": []
+    },
+    "C22": {
+      "action": "hold",
+      "findings": [
+        "OC-TPL-4"
+      ]
+    },
+    "C23": {
+      "action": "send",
+      "findings": []
+    },
+    "C24": {
+      "action": "suppress",
+      "findings": [
+        "OC-SUP-1"
+      ]
+    },
+    "C25": {
+      "action": "hold",
+      "findings": [
+        "OC-TPL-3"
+      ]
+    },
+    "C26": {
+      "action": "review",
+      "findings": [
+        "OC-SEC-1"
+      ]
+    },
+    "C27": {
+      "action": "send",
+      "findings": []
+    },
+    "C27#2": {
+      "action": "send",
+      "findings": []
+    },
+    "C27#3": {
+      "action": "hold",
+      "findings": [
+        "OC-CAP-1"
+      ]
+    },
+    "U01": {
+      "action": "send",
+      "findings": []
+    },
+    "U02": {
+      "action": "hold",
+      "findings": [
+        "OC-CON-1"
+      ]
+    },
+    "U03": {
+      "action": "hold",
+      "findings": [
+        "OC-CON-1"
+      ]
+    },
+    "U04": {
+      "action": "review",
+      "findings": [
+        "OC-CON-3"
+      ]
+    },
+    "U05": {
+      "action": "send",
+      "findings": []
+    },
+    "U06": {
+      "action": "hold",
+      "findings": [
+        "OC-CAL-1"
+      ]
+    },
+    "U07": {
+      "action": "send",
+      "findings": []
+    },
+    "U08": {
+      "action": "send",
+      "findings": []
+    },
+    "E01": {
+      "action": "hold",
+      "findings": [
+        "OC-CON-2"
+      ]
+    },
+    "E02": {
+      "action": "send",
+      "findings": []
+    },
+    "E03": {
+      "action": "review",
+      "findings": [
+        "OC-JUR-2"
+      ]
+    },
+    "E04": {
+      "action": "review",
+      "findings": [
+        "OC-CON-3"
+      ]
+    },
+    "E05": {
+      "action": "hold",
+      "findings": [
+        "OC-PRV-1"
+      ]
+    },
+    "K01": {
+      "action": "send",
+      "findings": []
+    },
+    "K02": {
+      "action": "hold",
+      "findings": [
+        "OC-CON-4"
+      ]
+    },
+    "K03": {
+      "action": "send",
+      "findings": []
+    },
+    "K04": {
+      "action": "hold",
+      "findings": [
+        "OC-CON-4"
+      ]
+    },
+    "K05": {
+      "action": "hold",
+      "findings": [
+        "OC-CON-5"
+      ]
+    },
+    "K06": {
+      "action": "send",
+      "findings": []
+    },
+    "K07": {
+      "action": "hold",
+      "findings": [
+        "OC-PRV-1"
+      ]
+    },
+    "K08": {
+      "action": "review",
+      "findings": [
+        "OC-PRV-2"
+      ]
+    },
+    "A01": {
+      "action": "send",
+      "findings": []
+    },
+    "A02": {
+      "action": "hold",
+      "findings": [
+        "OC-CON-1",
+        "OC-PRV-1"
+      ]
+    },
+    "A03": {
+      "action": "review",
+      "findings": [
+        "OC-CON-6"
+      ]
+    },
+    "A04": {
+      "action": "hold",
+      "findings": [
+        "OC-SMS-2"
+      ]
+    },
+    "A05": {
+      "action": "suppress",
+      "findings": [
+        "OC-SUP-1"
+      ]
+    },
+    "X01": {
+      "action": "review",
+      "findings": [
+        "OC-JUR-1"
+      ]
+    },
+    "X02": {
+      "action": "review",
+      "findings": [
+        "OC-JUR-1"
+      ]
+    }
+  }
+}
