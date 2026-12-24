@@ -134,7 +134,7 @@ and fixes the snapshot date. The generator validates the keys and writes them se
 scratch=$(mktemp -d)
 python3 -m bench.gen.open_cases --out "$scratch/fixtures"
 python3 bench/run_skills.py --run-id open --data "$scratch/fixtures/data" --keys "$scratch/fixtures/keys" \
-  --out "$scratch/runs" --skills lead-lifecycle,quota-capacity,billing-collections,onboarding-support,marketing-performance,win-loss,complete-audit,deal-inspection,partner-deals,outbound-compliance
+  --out "$scratch/runs" --skills lead-lifecycle,quota-capacity,billing-collections,onboarding-support,marketing-performance,win-loss,complete-audit,deal-inspection,partner-deals,outbound-compliance,account-plays
 python3 bench/make_cases.py --run-dir "$scratch/runs/open"
 python3 bench/report.py --cases "$scratch/runs/open/cases" --slot candidate \
   --baselines "$scratch/baselines" --out "$scratch/report"
@@ -152,6 +152,7 @@ python3 bench/report.py --cases "$scratch/runs/open/cases" --slot candidate \
 | Commit deals and wins (deal inspection) | A commit deal whose signer is confirmed in the buyer's own words versus one resting on the rep's note; a win on a verbal yes versus a countersigned order form; a reading whose quote isn't in the evidence |
 | Partner channel (partner deals) | Credit and discount on a registration that expired before close; a second partner registering the same account later versus the first; partner-sourced credit with no registration versus credit fully backed |
 | Outbound send (outbound compliance) | Canadian implied consent from an inquiry outside six months versus inside; a UK sole trader on a bought list versus a UK corporate address; an address on the suppression list |
+| Account book (account plays) | A red-health account with low seat use takes protect, not expand; a hand-raise and usage over the threshold start expand plays; intent alone and a renewal hold start none |
 
 The audit scenarios supply interview judgments and maturity levels. They verify routing to cited findings,
 ranking, scoring coverage and action packaging. [Recommendation review](AUDIT-EVAL.md) describes an independent

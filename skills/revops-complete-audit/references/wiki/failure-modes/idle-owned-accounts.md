@@ -14,6 +14,7 @@ sources:
   - { id: leandata, resource: /sources/leandata-inactive-owner-reassignment.md }
   - { id: sfetm, resource: /sources/salesforce-territory-management-tips.md }
 x-revops-relations:
+  - { rel: signalled_by, to: /metrics/accounts-per-rep.md, note: "books larger than the deal size allows leave accounts idle" }
   - { rel: occurs_in, to: /connective/icp-segmentation-territories.md }
   - { rel: signalled_by, to: /metrics/idle-owned-account-rate.md }
   - { rel: fix_verified_by, to: /metrics/idle-owned-account-rate.md }

@@ -7560,6 +7560,371 @@
    ]
   },
   {
+   "name": "revops-account-plays",
+   "entrypoint": "scripts/account_plays.py",
+   "runtime": "python3",
+   "stages": [
+    5
+   ],
+   "questions": [
+    "Which accounts should each rep work this week, with which play, and why?",
+    "Which customers are at risk and take a protect play before any expansion?",
+    "Where is the headroom (products, seats, edition), and is anyone working it?",
+    "Which accounts are idle: owned, no play, no hold and nobody engaged in 90 days?",
+    "Is each rep's book and weekly play list within what their capacity allows?"
+   ],
+   "inputs": [
+    {
+     "key": "accounts",
+     "flag": "--accounts",
+     "required": true,
+     "files": [
+      "accounts.csv",
+      "accounts.xlsx"
+     ],
+     "what": "Account list: ID, owner, ARR, customer flag, products owned, seats licensed and used, edition, renewal date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "catalog",
+     "flag": "--catalog",
+     "required": false,
+     "files": [
+      "catalog.csv"
+     ],
+     "what": "Product catalogue: product, edition, list price, seat price",
+     "skill_folder_only": true
+    },
+    {
+     "key": "signals",
+     "flag": "--signals",
+     "required": false,
+     "files": [
+      "signals.csv"
+     ],
+     "what": "Signals: usage, hand-raise, intent, job change, hiring, churn risk, with dates",
+     "skill_folder_only": true
+    },
+    {
+     "key": "contacts",
+     "flag": "--contacts",
+     "required": false,
+     "files": [
+      "contacts.csv"
+     ],
+     "what": "Contacts with role (economic buyer, champion, user) and last-engaged date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "holds",
+     "flag": "--holds",
+     "required": false,
+     "files": [
+      "holds.csv"
+     ],
+     "what": "Holds that block a play: open opportunity, renewal negotiation, other owner, do-not-contact, partner registration",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config from the prep run: PQA threshold, windows, weekly cap",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/account_plays.py --accounts {accounts} [--catalog {catalog}] [--signals {signals}] [--contacts {contacts}] [--holds {holds}] [--config {config}] --out {out}",
+   "auto_run": true,
+   "auto_run_reason": "deterministic on exports alone; without signals or a catalogue it reports fewer plays and says why",
+   "outputs": [
+    "report.md",
+    "plays.csv",
+    "headroom.csv",
+    "held.csv",
+    "capacity.csv",
+    "holdout.csv",
+    "proposals.csv",
+    "account_plays_summary.json"
+   ],
+   "sample_data": "sample-data/accounts.csv",
+   "notes": "Read-only: never writes to a CRM or contacts anyone. Intent never starts a play alone. Usage plays stay off until a PQA threshold is set in the config (AP-PQA-1). Not mapped: AP-INT-1, AP-INT-2, AP-JOB-1 and AP-SEC-1 (signal-quality and input-safety notes), AP-PQA-1 (a config gap).",
+   "crosswalk": [
+    {
+     "check": "AP-PRO-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-PRO-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "contact-only-at-renewal"
+     ],
+     "metrics": [
+      "product-adoption-depth"
+     ],
+     "questions": [
+      "CSM-Q03",
+      "CSM-Q10"
+     ]
+    },
+    {
+     "check": "AP-HLD-2",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-HLD-2"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "renewals-worked-late"
+     ],
+     "metrics": [],
+     "questions": [
+      "REN-Q01",
+      "CSM-Q11"
+     ]
+    },
+    {
+     "check": "AP-HLD-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-HLD-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "unclear-expansion-ownership"
+     ],
+     "metrics": [],
+     "questions": [
+      "REN-Q03",
+      "CSM-Q08"
+     ]
+    },
+    {
+     "check": "AP-CON-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-CON-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "single-threaded-deals"
+     ],
+     "metrics": [
+      "economic-buyer-coverage"
+     ],
+     "questions": [
+      "SAL-Q01"
+     ]
+    },
+    {
+     "check": "AP-CON-2",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-CON-2"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "single-threaded-deals"
+     ],
+     "metrics": [
+      "economic-buyer-coverage"
+     ],
+     "questions": [
+      "SAL-Q01"
+     ]
+    },
+    {
+     "check": "AP-IDL-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-IDL-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "idle-owned-accounts"
+     ],
+     "metrics": [
+      "idle-owned-account-rate"
+     ],
+     "questions": [
+      "SAL-Q07",
+      "ICP-Q05"
+     ]
+    },
+    {
+     "check": "AP-HDR-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-HDR-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "unclear-expansion-ownership"
+     ],
+     "metrics": [
+      "expansion-headroom"
+     ],
+     "questions": [
+      "CSM-Q06",
+      "REN-Q08"
+     ]
+    },
+    {
+     "check": "AP-CAP-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-CAP-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "quota-without-capacity"
+     ],
+     "metrics": [
+      "plays-per-rep-week"
+     ],
+     "questions": [
+      "SAL-Q06",
+      "PLN-Q01"
+     ]
+    },
+    {
+     "check": "AP-CAP-2",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-CAP-2"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "idle-owned-accounts",
+      "quota-without-capacity"
+     ],
+     "metrics": [
+      "accounts-per-rep"
+     ],
+     "questions": [
+      "ICP-Q06",
+      "PLN-Q03"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "product-adoption-depth",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.product_adoption_depth.median_seat_use"
+    },
+    {
+     "metric": "expansion-headroom",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.expansion_headroom.total"
+    },
+    {
+     "metric": "idle-owned-account-rate",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.idle_owned_account_rate"
+    },
+    {
+     "metric": "economic-buyer-coverage",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.economic_buyer_coverage"
+    },
+    {
+     "metric": "intent-only-account-rate",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.intent_only_account_rate"
+    }
+   ]
+  },
+  {
    "name": "revops-partner-deals",
    "entrypoint": "scripts/partner_deals.py",
    "runtime": "python3",

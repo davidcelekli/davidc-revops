@@ -1548,7 +1548,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 `failure-modes/idle-owned-accounts.md` · severity medium · effort S · areas: ICP, segmentation and territories
 
 - Heard in: HND-Q05, ICP-Q05, ICP-Q06, SAL-Q07, SDR-Q05
-- Signal: Idle owned account rate
+- Signal: Accounts per rep, Idle owned account rate
 - Proof: Idle owned account rate
 - Fix: Cap how many accounts one rep can hold; set the cap from rep capacity, not a round number.[sharecrm: vendor][operator: operator]
 - Fix: Return accounts to a pool after a period with no follow-up or win, with a warning first and a cooling-off period before the same rep can reclaim.[sharecrm: vendor]
@@ -1556,6 +1556,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps.
 - Area owners: RevOps leader, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
+- Cases: `cases/public-linkedin-account-prioritizer.md`
 
 ### Lost deals never reopened
 
@@ -1662,7 +1663,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 `failure-modes/unclear-expansion-ownership.md` · severity medium · effort S · areas: Customer success, Renewals and expansion
 
 - Heard in: CSM-Q06, CSM-Q08, CSM-Q09, HND-Q04, HND-Q06, REN-Q03, REN-Q04, REN-Q08, REN-Q12, SAL-Q07
-- Signal: Lead reassignment rate
+- Signal: Expansion headroom, Lead reassignment rate
 - Proof: Net revenue retention (NRR), Opportunity win rate
 - Fix: Write the lanes down. Common models: CS owns renewal, upsell and expansion; sales owns only net-new logos. The operator ran this, with CSM check-ins uncovering new needs.[operator: operator] A customer success team owns renewals, upsell and cross-sell next to separate sales teams for new customers, as one public company described.[datadog: filing] CS owns renewal and adoption; account managers or sales own expansion.[cz25: vendor][gsindex: vendor] Renewal specialists own renewals; expansion goes to sales or account management.[tsia: research]
 - Fix: Pay for the lane. Compensation follows the real owner. One practitioner pays CS on renewal %, expansion % and adoption rather than explicit renewal quotas, unless CS actually runs renewals.[berner: practitioner] Another measures CS on retention and revenue from managed customers, bonus on retention first and expansion second, with gross retention of 80–90% as the floor.[lemkin13: practitioner][lemkinvp: practitioner] Practice disagrees: one company's CSM bonus put about 80% on non-revenue items such as adoption and value delivered.[tunguzcomp: practitioner] Under usage pricing, pay at the stages where people change the outcome.[a16zcomp: practitioner]
@@ -1670,7 +1671,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: the CRO or CEO decides; RevOps writes the rule into routing and opportunity types.[unsourced]
 - Area owners: Compensation analyst, Customer success operations, Data scientist, RevOps leader
 - Templates: `templates/sales-comp-plan-one-pager.md`
-- Cases: `cases/operator-usage-credits-and-early-renewal.md`, `cases/public-datadog-land-and-expand.md`
+- Cases: `cases/operator-usage-credits-and-early-renewal.md`, `cases/public-datadog-land-and-expand.md`, `cases/public-ibm-ontarget-wallet.md`
 
 ### Win rate without a definition
 

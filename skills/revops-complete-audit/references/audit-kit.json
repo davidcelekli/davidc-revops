@@ -2354,7 +2354,12 @@
   },
   {
    "applies_to": [],
-   "cases": [],
+   "cases": [
+    {
+     "path": "/cases/public-linkedin-account-prioritizer.md",
+     "title": "Public case: LinkedIn ranks every account in a rep's book, with the reasons (2023)"
+    }
+   ],
    "caused_by": [],
    "causes": [
     "/failure-modes/unassigned-leads.md"
@@ -2439,6 +2444,10 @@
    ],
    "severity": "medium",
    "signalled_by": [
+    {
+     "path": "/metrics/accounts-per-rep.md",
+     "title": "Accounts per rep"
+    },
     {
      "path": "/metrics/idle-owned-account-rate.md",
      "title": "Idle owned account rate"
@@ -6880,6 +6889,10 @@
     {
      "path": "/cases/public-datadog-land-and-expand.md",
      "title": "Public case: Datadog's land-and-expand model"
+    },
+    {
+     "path": "/cases/public-ibm-ontarget-wallet.md",
+     "title": "Public case: IBM estimates each account's wallet and moves sellers to it (2010)"
     }
    ],
    "caused_by": [],
@@ -7016,6 +7029,10 @@
    ],
    "severity": "medium",
    "signalled_by": [
+    {
+     "path": "/metrics/expansion-headroom.md",
+     "title": "Expansion headroom"
+    },
     {
      "path": "/metrics/lead-reassignment-rate.md",
      "title": "Lead reassignment rate"
@@ -15049,9 +15066,11 @@
   "/cases/public-github-sponsors-disputes.md": "GitHub Sponsors: Dispute response and case expiry",
   "/cases/public-gitlab-deal-desk.md": "Public case: GitLab's published deal desk process and its service levels",
   "/cases/public-honeycomb-partner-registration.md": "Honeycomb: Co-sell registration and partner credit",
+  "/cases/public-ibm-ontarget-wallet.md": "Public case: IBM estimates each account's wallet and moves sellers to it (2010)",
   "/cases/public-ibm-uncapped-commissions.md": "Public case: IBM sellers sue over commissions the plan slides called uncapped (2006–2021)",
   "/cases/public-intercom-billing-cutover.md": "Intercom: Staged subscription billing cutover",
   "/cases/public-intercom-support-pilot.md": "Intercom: Narrow AI support pilot and escalation",
+  "/cases/public-linkedin-account-prioritizer.md": "Public case: LinkedIn ranks every account in a rep's book, with the reasons (2023)",
   "/cases/public-lowes-incident-learning.md": "Lowe’s: Incident reviews with accountable follow-through",
   "/cases/public-m4-forecast-benchmarks.md": "M4 competition: Benchmarking time-series forecasts",
   "/cases/public-meritage-field-coverage.md": "Meritage Homes: Field coverage and seller incentives",
@@ -16488,6 +16507,7 @@
     "/cases/operator-usage-credits-and-early-renewal.md",
     "/cases/public-datadog-land-and-expand.md",
     "/cases/public-gainsight-renewal-signals.md",
+    "/cases/public-linkedin-account-prioritizer.md",
     "/cases/public-output-pause-and-dunning.md",
     "/cases/public-snowflake-consumption-model.md"
    ],
@@ -17125,6 +17145,7 @@
     "/cases/public-daikin-quota-compensation.md",
     "/cases/public-datadog-land-and-expand.md",
     "/cases/public-elastic-segmentation-reforecast.md",
+    "/cases/public-ibm-ontarget-wallet.md",
     "/cases/public-meritage-field-coverage.md"
    ],
    "code": "ICP",

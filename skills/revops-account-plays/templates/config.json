@@ -1,0 +1,73 @@
+{
+  "signal_days": 90,
+  "intent_days": 30,
+  "pqa_usage_threshold": null,
+  "seat_overuse_ratio": 1.0,
+  "low_seat_use": 0.5,
+  "eb_engaged_days": 90,
+  "idle_days": 90,
+  "renewal_days": 120,
+  "plays_per_rep_week": 10,
+  "contact_order": [
+    "economic_buyer",
+    "champion",
+    "recent"
+  ],
+  "weights": {
+    "churn_risk": 50,
+    "health_red": 40,
+    "hand_raise": 40,
+    "usage_pqa": 35,
+    "seat_overuse": 30,
+    "support_escalation": 30,
+    "low_seat_use": 30,
+    "job_change": 20,
+    "renewal_soon": 15,
+    "intent": 10,
+    "hiring": 5
+  },
+  "headroom_point": 10000,
+  "headroom_points_max": 20,
+  "priority_bands": {
+    "high": 50,
+    "medium": 30
+  },
+  "drivers_shown": 3,
+  "seat_price": null,
+  "book_bands": [
+    {
+      "name": "named, global",
+      "min_acv": 1000000,
+      "max_acv": null,
+      "min_accounts": 2,
+      "max_accounts": 6
+    },
+    {
+      "name": "named, large",
+      "min_acv": 500000,
+      "max_acv": 1000000,
+      "min_accounts": 6,
+      "max_accounts": 20
+    },
+    {
+      "name": "field sales",
+      "min_acv": 50000,
+      "max_acv": 500000,
+      "min_accounts": 20,
+      "max_accounts": 50
+    },
+    {
+      "name": "two-stage",
+      "min_acv": 10000,
+      "max_acv": 50000,
+      "min_accounts": 50,
+      "max_accounts": 150
+    }
+  ],
+  "holdout_share": 0.5,
+  "holdout_seed": "account-plays",
+  "signal_types": {},
+  "contact_roles": {},
+  "hold_reasons": {},
+  "date_order": "auto"
+}

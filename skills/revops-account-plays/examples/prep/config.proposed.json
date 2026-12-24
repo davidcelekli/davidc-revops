@@ -1,0 +1,26 @@
+{
+  "signal_types": {
+    "hand_raise": "hand_raise",
+    "intent": "intent",
+    "job_change": "job_change",
+    "usage": "usage",
+    "churn_risk": "churn_risk",
+    "hiring": "hiring",
+    "other": "other",
+    "support_escalation": "support_escalation"
+  },
+  "contact_roles": {
+    "economic_buyer": "economic_buyer",
+    "champion": "champion",
+    "user": "user"
+  },
+  "hold_reasons": {
+    "open_opportunity": "open_opportunity",
+    "do_not_contact": "do_not_contact",
+    "legal": "legal",
+    "other_owner": "other_owner",
+    "partner_registration": "partner_registration",
+    "renewal_negotiation": "renewal_negotiation"
+  },
+  "pqa_usage_threshold": null
+}
