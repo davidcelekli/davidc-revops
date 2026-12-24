@@ -215,6 +215,59 @@ def audit_ranking_cases():
     return inputs, checks
 
 
+def deal_inputs():
+    B="ridgeway.example"; S="lanternsoft.example"
+    opps=table("opportunity_id,opportunity_name,account,owner,amount,currency,stage,forecast_category,close_date,next_step_date,push_count,status",
+      ["D-1","Ridgeway Freight - platform","Ridgeway Freight","AE-1",90000,"USD","Negotiation","Commit","2026-12-20","2026-12-12",0,""],
+      ["D-2","Corran Labs - platform","Corran Labs","AE-1",60000,"USD","Negotiation","Commit","2026-12-20","2026-12-12",0,""],
+      ["D-3","Hollis Print - platform","Hollis Print","AE-2",40000,"USD","Closed Won","Closed","2026-11-28","",0,"won"],
+      ["D-4","Mardale Foods - platform","Mardale Foods","AE-2",45000,"USD","Closed Won","Closed","2026-11-28","",0,"won"])
+    ev=table("evidence_id,opportunity_id,date,kind,side,author,people,buyer_speakers,text",
+      ["D-1-E1","D-1","2026-11-20","email","buyer",f"tomas@{B}","","","Reconciling renewals by hand costs us two days every month-end. We need to cut month-end close from two days to half a day. Our must-haves are SSO and audit logs."],
+      ["D-1-E2","D-1","2026-12-02","email","buyer",f"tomas@{B}","","","I own the budget for this and I will sign the order form. Our decision process is a security review on 10 December and then my sign-off. Procurement will send your order form to our legal team for redlines this week."],
+      ["D-1-E3","D-1","2026-12-03","email","buyer",f"nadia@{B}","","","I am pushing for this internally and I have briefed our CFO."],
+      ["D-2-E1","D-2","2026-12-01","note","us",f"ae1@{S}","","","Spoke with their CFO, budget approved and they will sign before Christmas."],
+      ["D-2-E2","D-2","2026-12-02","email","buyer","jo@corran.example","","","Thanks, looks good, talk next week."],
+      ["D-2-E3","D-2","2026-12-03","email","buyer","li@corran.example","","","Our team liked the demo."],
+      ["D-3-E1","D-3","2026-11-27","email","buyer","ops@hollis.example","","","Verbal yes from us, paperwork to follow in January."],
+      ["D-4-E1","D-4","2026-11-28","order_form","buyer","legal@mardale.example","","","Order form for Mardale Foods, countersigned by both parties on 28 November 2026."])
+    rd={"readings":[
+      {"deal":"D-1","criterion":"identify_pain","status":"confirmed","quote":"Reconciling renewals by hand costs us two days every month-end.","evidence":"D-1-E1"},
+      {"deal":"D-1","criterion":"metrics","status":"confirmed","quote":"We need to cut month-end close from two days to half a day.","evidence":"D-1-E1"},
+      {"deal":"D-1","criterion":"decision_criteria","status":"confirmed","quote":"Our must-haves are SSO and audit logs.","evidence":"D-1-E1"},
+      {"deal":"D-1","criterion":"economic_buyer","status":"confirmed","quote":"I own the budget for this and I will sign the order form.","evidence":"D-1-E2"},
+      {"deal":"D-1","criterion":"decision_process","status":"confirmed","quote":"Our decision process is a security review on 10 December and then my sign-off.","evidence":"D-1-E2"},
+      {"deal":"D-1","criterion":"paper_process","status":"confirmed","quote":"Procurement will send your order form to our legal team for redlines this week.","evidence":"D-1-E2"},
+      {"deal":"D-1","criterion":"champion","status":"confirmed","quote":"I am pushing for this internally and I have briefed our CFO.","evidence":"D-1-E3"},
+      {"deal":"D-2","criterion":"economic_buyer","status":"confirmed","quote":"Spoke with their CFO, budget approved and they will sign before Christmas.","evidence":"D-2-E1"},
+      {"deal":"D-2","criterion":"economic_buyer","status":"confirmed","quote":"Our CFO signed off on the budget last week.","evidence":"D-2-E2"}]}
+    cfg={"own_domains":[S],"period_start":"2026-10-01","period_end":"2026-12-31",
+         "stage_values":{"Closed Won":"won","Closed Lost":"lost"},
+         "forecast_categories":{"Commit":"commit","Best Case":"best case","Pipeline":"pipeline","Closed":"closed"}}
+    return {"opportunities.csv":opps,"evidence.csv":ev,"readings.json":rd,"config.json":cfg}
+
+
+def flagged(output, key, value, column, pattern):
+    return {"kind": "csv_row", "match": {key: value}, "regex": {column: pattern}}
+
+
+def deal_inspection_cases():
+    trusted = row(deal="D-1", evidenced_category="commit")
+    countersigned = row(deal="D-4")
+    return deal_inputs(), [
+        check("rep-note-commit-challenged", "deals.csv", flagged("deals.csv", "deal", "D-2", "flags", "signer_not_confirmed")),
+        check("buyer-words-commit-trusted", "deals.csv", trusted),
+        check("buyer-words-commit-decoy", "deals.csv", flagged("deals.csv", "deal", "D-1", "flags", "signer_not_confirmed|stage_ahead"),
+              absent=True, requires=trusted),
+        check("verbal-win-without-paper", "deals.csv", flagged("deals.csv", "deal", "D-3", "flags", "won_without_signed_paper")),
+        check("countersigned-win-decoy", "deals.csv", flagged("deals.csv", "deal", "D-4", "flags", "won_without_signed_paper"),
+              absent=True, requires=countersigned),
+        check("invented-quote-rejected", "deal_inspection_summary.json", ranked(id="DI-RDG-1")),
+    ]
+
+
+
+
 def scenarios():
     return [
         ("marketpilot", "lead-lifecycle", "transactional", "2026-12-08", lead_cases()),
@@ -227,6 +280,7 @@ def scenarios():
         ("cairnearly", "complete-audit", "services", "2026-12-11", audit_cases(True)),
         ("cairnpriced", "complete-audit", "services", "2026-12-11", audit_cases(False)),
         ("cairnranked", "complete-audit", "services", "2026-12-11", audit_ranking_cases()),
+        ("ridgecommit", "deal-inspection", "subscription", "2026-12-08", deal_inspection_cases()),
     ]
 
 

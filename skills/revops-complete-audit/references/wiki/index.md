@@ -136,6 +136,8 @@ license: MIT
 * [CAC payback period](metrics/cac-payback-period.md) - Months of gross profit from new customers needed to recover the sales and marketing cost of winning them. Also called: CAC payback, payback period.
 * [Capacity coverage](metrics/capacity-coverage.md) - Planned productive sales capacity (ramped rep equivalents times steady-state productivity) divided by the bookings target.
 * [Close-date push rate](metrics/close-date-push-rate.md) - Share of open opportunities whose close date has moved out of its original month or quarter, or into the past.
+* [Commit bridge](metrics/commit-bridge.md) *(draft)* - The movement of the commit forecast from one call to the next, broken into named moves per deal that add up exactly. Also called: commit waterfall.
+* [Commit evidence coverage](metrics/commit-evidence-coverage.md) *(draft)* - Share of open commit deals, by count and value, whose written evidence meets the commit rule: signer, decision process and paper process confirmed in the buyer's own words. Also called: evidenced commit share.
 * [Commit slip rate](metrics/commit-slip-rate.md) - Share of the value or deals in the commit forecast category at a fixed point in the period that didn't close won in that period. Also called: slip rate, commit slippage.
 * [Commitment burn rate](metrics/commitment-burn-rate.md) - How fast a customer is using up a prepaid credit balance or dollar commitment, against how much of the term has passed, with the projected date it runs out. Also called: burn ratio.
 * [Competitive win rate](metrics/competitive-win-rate.md) - Win rate on closed opportunities where a named competitor was present, reported by competitor, using the same definition as opportunity win rate. Also called: win rate by competitor.
@@ -145,6 +147,7 @@ license: MIT
 * [Customer lifetime value (LTV)](metrics/customer-lifetime-value.md) - Gross profit (or contribution) a customer generates over its whole relationship with the company. Also called: LTV, CLV, CLTV.
 * [Customer satisfaction score (CSAT)](metrics/customer-satisfaction-score.md) - Share of surveyed customers who rate a resolved support ticket as satisfactory, reported by tier and ticket type. Also called: CSAT.
 * [Days sales outstanding (DSO)](metrics/days-sales-outstanding.md) - How many days of sales are sitting unpaid in accounts receivable: the average time invoices take to turn into cash. Also called: DSO, debtor days.
+* [Days since buyer evidence](metrics/days-since-buyer-evidence.md) *(draft)* - Days from the last buyer-side email, call line or document on an opportunity to the as-of date. Also called: buyer silence.
 * [Deal desk turnaround time](metrics/deal-desk-turnaround-time.md) - Time from a complete deal desk request to its decision, with first-time approval accuracy tracked alongside.
 * [Deal profile by segment](metrics/deal-profile-by-segment.md) - Average deal size, sales cycle and win rate in each segment: the check that segments really differ.
 * [Duplicate record rate](metrics/duplicate-record-rate.md) - Share of account, contact and lead records that duplicate another record of the same object, by a written matching key. Also called: duplicate rate.
@@ -194,9 +197,11 @@ license: MIT
 * [SDR meeting conversion rate](metrics/sdr-meeting-conversion-rate.md) - Share of meetings held by SDRs that the account executive accepts as a qualified opportunity. Also called: meeting-to-opportunity conversion.
 * [Security review cycle time](metrics/security-review-cycle-time.md) - Days from the buyer's security or vendor-risk request to the buyer's approval, and how early in the deal the request arrived. Also called: infosec review cycle time.
 * [Seller attrition rate](metrics/seller-attrition-rate.md) - The share of sellers in a role who leave in a year, voluntarily or not. Also called: rep attrition, sales turnover.
+* [Signed paper coverage](metrics/signed-paper-coverage.md) *(draft)* - Share of deals marked closed won whose evidence holds a signed order form or contract.
 * [Signed plan acknowledgement rate](metrics/signed-plan-acknowledgement-rate.md) *(draft)* - Share of sellers on a commission plan who have signed (and, where required, receipted) the current version before it takes effect.
 * [SLA compliance rate](metrics/sla-compliance-rate.md) - Share of handoffs between teams that the receiving team acted on within its written service level, by handoff, team and period. Also called: service level compliance, SLA attainment.
 * [Sourced pipeline share](metrics/sourced-pipeline-share.md) - Share of new pipeline created by each source (marketing, business development, account executives, partners, the product, existing customers), with the channel recorded separately. Also called: pipeline source mix, sourced pipeline.
+* [Stage exit criteria met](metrics/stage-exit-criteria-met.md) *(draft)* - Share of open opportunities whose written evidence meets the exit criteria of the stage the CRM shows them in.
 * [Stage field completeness](metrics/stage-field-completeness.md) - Share of opportunities in each stage with that stage's required fields filled in.
 * [Stakeholders per opportunity](metrics/stakeholders-per-opportunity.md) - How many buyer-side contacts are engaged on an open opportunity, and whether a decision-maker is among them by an early stage. Also called: buying group size.
 * [Territory potential balance](metrics/territory-potential-balance.md) - How far each territory's opportunity and workload differ from the team average.
@@ -284,10 +289,12 @@ license: MIT
 * [Retool: Failed payment recovery](cases/public-retool-payment-recovery.md) - A software provider expanded self-service monetization and sought to collect cash more efficiently.
 * [Public case: Salesforce's first year running AI agents in its own support and sales development](cases/public-salesforce-ai-agents-first-year.md) - Salesforce's own account of running AI agents on its help site and on dormant leads: what failed, what fixed it, and the results it reported.
 * [Shopify Inbox: Buyer signals and response guardrails](cases/public-shopify-inbox-buyer-signals.md) - Shopify wanted merchants to have more buyer context when answering conversations.
+* [Public case: Siebel misses its quarter on contracts left unsigned in the final days (2005)](cases/public-siebel-unsigned-contracts.md) *(draft)* - Siebel Systems warned in April 2005 that first quarter revenue would fall well short, because deals slipped in the quarter's last days and some contracts couldn't be finalised.
 * [Public case: Snowflake's consumption model, and what it did to forecasting and sales pay](cases/public-snowflake-consumption-model.md) - Snowflake sells capacity commitments but earns revenue as customers consume; its filings and a former sales leader describe the effects on forecasting, retention and new-logo selling.
 * [Snyder Performance Engineering: Wholesale order handoff](cases/public-snyder-wholesale-fulfillment.md) - A vehicle performance products company served wholesale buyers alongside retail customers.
 * [Street Group: Concurrent onboarding capacity](cases/public-street-onboarding-capacity.md) - A property technology provider needed to scale customer implementations.
 * [Toast: Finance and Marketing test demand generation](cases/public-toast-finance-lift.md) - The restaurant software seller wanted to reach prospective buyers earlier in a relatively short purchasing cycle.
+* [Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)](cases/public-uipath-late-procurement-error.md) *(draft)* - UiPath's first quarter fiscal 2025 call: large expansion deals closed smaller or slipped out of the quarter, one deal hit a procurement error late in the quarter, and management promised more deal scrutiny.
 * [YourSurprise: Currency flows and treasury consolidation](cases/public-yoursurprise-currency.md) - An international retailer received and spent money in several currencies.
 
 # Segments
@@ -378,6 +385,7 @@ license: MIT
 * [Germany: Works Constitution Act section 87 (co-determination)](sources/betrvg-87-codetermination.md)
 * [An OpenAI exec explains how his growing team helps companies move from AI hype to adoption](sources/bi-openai-fde-team-2025.md)
 * [I analyzed 1000 GTM Engineering jobs](sources/bloomberry-gtm-engineering-jobs.md)
+* [Bonney et al.: salesperson and manager assessments of future sales (2020)](sources/bonney-2020-sales-forecast-assessments.md)
 * [The Bridge Group: 2026 AE models, motions and metrics report](sources/bridge-group-ae-2026.md)
 * [The Bridge Group: 2025 SDR models and metrics report](sources/bridge-group-sdr-2025.md)
 * [Generative AI at Work](sources/brynjolfsson-li-raymond-genai-at-work-2023.md)
@@ -506,6 +514,7 @@ license: MIT
 * [Freshworks: customer service benchmark report 2026](sources/freshworks-cx-benchmark-2026.md)
 * [Freshworks Form 10-K FY2025](sources/frsh-10k-2025.md)
 * [Financial Times: Visual Vocabulary](sources/ft-visual-vocabulary.md)
+* [Fullcast: pipeline change report](sources/fullcast-pipeline-change.md)
 * [Gainsight: customer success team planning and cost benchmarks](sources/gainsight-cs-cost-2016.md)
 * [Gainsight: highlights from the Customer Success Index 2023](sources/gainsight-cs-index-2023.md)
 * [Gainsight: what is the right CSM to customer ratio?](sources/gainsight-csm-ratio-2022.md)
@@ -538,6 +547,7 @@ license: MIT
 * [GitLab Handbook: go-to-market resources (opportunity types and stages)](sources/gitlab-handbook-gtm-stages.md)
 * [GitLab handbook: tracking past champions who change jobs](sources/gitlab-handbook-usergems-champions.md)
 * [GitLab Handbook: marketing operations (automation change management)](sources/gitlab-marketing-ops-change.md)
+* [GitLab Handbook: MEDDPPICC](sources/gitlab-meddppicc.md)
 * [GitLab Handbook: sales order processing](sources/gitlab-order-processing.md)
 * [GitLab Handbook: transitioning accounts from pre-sales to post-sales](sources/gitlab-presales-postsales-transition.md)
 * [GitLab Handbook: procurement](sources/gitlab-procurement.md)
@@ -554,6 +564,7 @@ license: MIT
 * [GitLab Handbook: VP, Field Operations](sources/gitlab-vp-field-operations-job.md)
 * [Glean Surpasses $300M ARR](sources/glean-300m-press.md)
 * [Proper scoring rules and the Brier score](sources/gneiting-raftery-proper-scores.md)
+* [Gong Labs: an army of champions is a must](sources/gong-army-of-champions.md)
 * [Gong: BANT](sources/gong-bant.md)
 * [Gong Labs: your CRM close date isn't giving you the full picture](sources/gong-close-date-pushes.md)
 * [Gong customer story: MEDDPICC adoption and win rates](sources/gong-perk-meddpicc-2026.md)
@@ -720,6 +731,7 @@ license: MIT
 * [PRECISION: Lead scoring and nurture at an industrial supplier source](sources/precision-lead-scoring.md)
 * [Procore Technologies Form 10-K for year ended 31 Dec 2025](sources/procore-10k-fy25.md)
 * [ProductLed: how to define PQLs](sources/productled-pql.md)
+* [Progress Software: preliminary fourth quarter fiscal 2026 results](sources/progress-q4-fy2026-preliminary.md)
 * [QuotaPath: clawback policy playbook](sources/quotapath-clawbacks.md)
 * [Rackham: SPIN Selling, and Huthwaite on the research behind it](sources/rackham-spin-selling.md)
 * [Ramp at $60B: The End of the Beginning](sources/ramp-60b-2026.md)
@@ -816,6 +828,7 @@ license: MIT
 * [ShareCRM help: account pool reclaim rules](sources/sharecrm-pool-reclaim.md)
 * [Shopify Inbox: Buyer signals and response guardrails source](sources/shopify-inbox-buyer-signals.md)
 * [ShoutEx: marketing and sales SLA](sources/shoutex-marketing-sales-sla.md)
+* [Computerworld: Siebel quarterly results come up short (2005)](sources/siebel-q1-2005-computerworld.md)
 * [Shared Assessments: what's new in the 2025 SIG](sources/sig-2025.md)
 * [For Entrepreneurs: 2017 SaaS AE metrics report](sources/skok-bridge-ae-2017.md)
 * [David Skok: top two reasons for churn](sources/skok-churn-reasons.md)
@@ -869,6 +882,7 @@ license: MIT
 * [Vercel's AI sales agents (Jeanne Grosser)](sources/tunguz-vercel-lead-agent-2025.md)
 * [Twilio Inc. Form 10-K (year ended Dec 31, 2025)](sources/twilio-10k-2025.md)
 * [Twilio S-1 (October 2016)](sources/twilio-s1-2016.md)
+* [UiPath: first quarter fiscal 2025 earnings call transcript](sources/uipath-q1-fy2025-call.md)
 * [UK: Employment Rights Act 1996 sections 1 and 4 (written particulars)](sources/uk-era-1996-written-particulars.md)
 * [UK: Employment Rights Act 2025 section 28 (restricted variations)](sources/uk-era-2025-s28-restricted-variations.md)
 * [UK: Information and Consultation of Employees Regulations 2004](sources/uk-ice-regulations-2004.md)

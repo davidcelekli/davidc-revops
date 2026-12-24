@@ -1083,7 +1083,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 `failure-modes/stale-pipeline.md` · severity high · effort S · areas: Pipeline: stages, hygiene, coverage and win/loss
 
 - Heard in: CAD-Q03, CAD-Q04, CAD-Q11, PIP-Q04, PIP-Q12, PIP-Q14, PSC-Q01, SAL-Q04, SYS-Q09
-- Signal: Close-date push rate, Commit slip rate
+- Signal: Close-date push rate, Commit slip rate, Days since buyer evidence
 - Proof: Close-date push rate
 - Fix: Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor]
 - Fix: Count pushes. A scheduled flow can move overdue dates out 30 days and add one to a counter.[rcoop: practitioner] Reconfirm a twice-pushed date with the champion and lower its category; no deal is pushed a third time without a manager review.[revspire: vendor] One operator also required a reason and next step with every push and kept deals pushed more than twice out of commit.[operator: operator]
@@ -1213,7 +1213,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 `failure-modes/forecast-without-category-rules.md` · severity high · effort M · areas: Sales, Revenue forecasting
 
 - Heard in: CAD-Q05, CAD-Q11, FCS-Q01, FCS-Q02, FCS-Q03, FCS-Q08, FCS-Q10, FCS-Q11
-- Signal: Close-date push rate, Commit slip rate, Forecast category conversion
+- Signal: Close-date push rate, Commit evidence coverage, Commit slip rate, Forecast category conversion
 - Proof: Forecast accuracy
 - Fix: Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator]
 - Fix: Name the numbers. One CRO asked each leader for a commit (worst case), a most likely and a stretch number every week.[frdegnan: practitioner]
@@ -1221,6 +1221,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps with sales leadership.
 - Area owners: Customer success operations, Enablement manager, RevOps leader, Sales operations
 - Templates: `templates/forecast-call-agenda.md`
+- Cases: `cases/public-uipath-late-procurement-error.md`
 
 ### ICP not usable in data
 
@@ -1532,7 +1533,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 `failure-modes/forecast-bias.md` · severity medium · effort S · areas: Sales, Revenue forecasting
 
 - Heard in: CAD-Q05, FCS-Q04, FCS-Q05, FCS-Q09, FCS-Q11, RPT-Q07, SAL-Q04
-- Signal: Commit slip rate, Forecast accuracy, Forecast category conversion
+- Signal: Commit bridge, Commit slip rate, Forecast accuracy, Forecast category conversion
 - Proof: Forecast accuracy
 - Fix: Measure each forecaster's signed error and show it in forecast reviews.[fpp3: research][einstein: vendor]
 - Fix: Put the call next to weighted and statistical forecasts, and ask about the gaps.[ktri: practitioner]
@@ -1540,6 +1541,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: sales leadership, with RevOps producing the measures.
 - Area owners: Customer success operations, Enablement manager, RevOps leader, Sales operations
 - Templates: `templates/forecast-call-agenda.md`
+- Cases: `cases/public-siebel-unsigned-contracts.md`
 
 ### Accounts held but not worked
 
@@ -1689,7 +1691,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 `failure-modes/unenforced-stage-requirements.md` · severity medium · effort S · areas: Pipeline: stages, hygiene, coverage and win/loss
 
 - Heard in: CWH-Q01, DMO-Q09, PIP-Q03, PSC-Q02, RPT-Q10, SAL-Q02, SAL-Q05, SYS-Q07
-- Signal: Stage field completeness
+- Signal: Stage exit criteria met, Stage field completeness
 - Proof: Stage field completeness
 - Fix: Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor]
 - Fix: Examples from public documentation: products before passing an early stage, no close dates in the past (on new or changed records only), a reason and competitor on loss, and written detail on large losses.[sfval: vendor][trailheadval: vendor][gitlab: company]
@@ -1697,7 +1699,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps, with the CRM administrator.
 - Area owners: CRM administrator, RevOps analyst, Sales operations
 - Templates: `templates/opportunity-stage-definitions.md`, `templates/validation-rule-catalogue.md`
-- Cases: `cases/operator-crm-governance-and-automation-release.md`
+- Cases: `cases/operator-crm-governance-and-automation-release.md`, `cases/public-uipath-late-procurement-error.md`
 
 ### Uneven lead distribution
 

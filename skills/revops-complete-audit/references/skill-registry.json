@@ -7142,6 +7142,422 @@
    "sample_data": null,
    "notes": "Renderer, not an analysis: it draws other skills' outputs or a hand-written spec and writes no machine-readable findings, so it gives no evidence for wiki failure modes and command is null. Its real input is another skill's output folder, which the placeholder scheme cannot express. To render one after an audit run: python3 {skill_dir}/scripts/build_dashboard.py --from-skill <skill output folder> --out <dir> [--source-data <that skill's input folder>]. It detects pipeline_summary.json, deal_desk_summary.json, territories_summary.json, icp_model.json, audit_summary.json, changes.proposed.json and deal_journeys_summary.json; there is no preset for the quota-capacity skill's output. Writes dashboard.html, plus dashboard.json and data/ with --from-skill; stdout is one JSON line (html, bytes, widgets, notes, alerts or preset). Never pass --redash to an audit run and never run the generated push_to_redash.py (with --execute it writes to a BI tool over the network). Spec alerts report Triggered, OK or Unknown in stdout; these are user-set thresholds, not wiki checks. Verified: --spec templates/dashboard.json (a complete example spec on simulated data) builds 19 widgets; --from-skill on a territories run builds the territories preset.",
    "crosswalk": []
+  },
+  {
+   "name": "revops-deal-inspection",
+   "entrypoint": "scripts/deal_inspection.py",
+   "runtime": "python3",
+   "stages": [
+    2
+   ],
+   "questions": [
+    "Which commit deals lack the buyer's own words confirming the signer, the decision process and the paper process?",
+    "Which deals sit in a later stage than their evidence supports, and which criterion blocks each one?",
+    "Which commit or best case deals are single-threaded, or has the buyer gone quiet on?",
+    "Which deals were marked closed won without a signed order form or contract?",
+    "How did commit move since the last forecast call, deal by deal, and which deals moved up with no new buyer evidence?"
+   ],
+   "inputs": [
+    {
+     "key": "opportunities",
+     "flag": "--opportunities",
+     "required": true,
+     "files": [
+      "opportunities.csv",
+      "opportunities.xlsx"
+     ],
+     "what": "CRM opportunity export: ID, stage, forecast category, amount, owner, close date, next step date, push count",
+     "skill_folder_only": true
+    },
+    {
+     "key": "evidence",
+     "flag": "--evidence",
+     "required": false,
+     "files": [
+      "evidence.csv",
+      "evidence.json",
+      "evidence/"
+     ],
+     "what": "The deals' emails, call notes, transcripts and order forms: a CSV/JSON file or a folder of .txt/.md/.eml files, each naming its opportunity",
+     "skill_folder_only": true
+    },
+    {
+     "key": "readings",
+     "flag": "--readings",
+     "required": false,
+     "files": [
+      "readings.json"
+     ],
+     "what": "An agent's readings of the evidence, each with an exact quote the script verifies",
+     "skill_folder_only": true
+    },
+    {
+     "key": "previous",
+     "flag": "--previous",
+     "required": false,
+     "files": [
+      "previous.csv"
+     ],
+     "what": "The opportunity export from the previous forecast call (needs --previous-date in the command)",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config from the prep run: stage names and exit criteria, category words, seller email domains, thresholds",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/deal_inspection.py --opportunities {opportunities} [--evidence {evidence}] [--readings {readings}] [--config {config}] --out {out}",
+   "auto_run": false,
+   "auto_run_reason": "the evidence must be exported per deal and read by an agent (readings.json) before the result means much; without evidence every deal reads as unevidenced",
+   "outputs": [
+    "report.md",
+    "deals.csv",
+    "criteria.csv",
+    "rollup.csv",
+    "proposals.csv",
+    "asks.json",
+    "reconciliation.csv",
+    "deal_inspection_summary.json"
+   ],
+   "sample_data": "sample-data/opportunities.csv",
+   "notes": "Read-only: proposals.csv is never written to a CRM. Without --evidence every open deal reads as unevidenced (DI-EVD-1), which is a gap in the export, not a finding about the deals: map nothing in that case. A criterion is confirmed only by a verified quote of the buyer's own words; keyword matches are partial. The commit bridge (DI-REC-1, DI-REC-2) needs --previous with --previous-date; the command above leaves it out because the audit runner has no previous-date input, so run it by hand for the bridge. Not mapped: DI-CAT-2 (more evidence than the category, a review item), DI-RDG-1 (rejected readings, a reader error), DI-SEC-1 (instruction-like evidence text), DI-NXT-1 and DI-EVD-1.",
+   "crosswalk": [
+    {
+     "check": "DI-CAT-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-CAT-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-without-category-rules"
+     ],
+     "metrics": [
+      "commit-evidence-coverage"
+     ],
+     "questions": [
+      "FCS-Q02",
+      "FCS-Q11",
+      "CAD-Q05"
+     ]
+    },
+    {
+     "check": "DI-SGN-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-SGN-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-without-category-rules"
+     ],
+     "metrics": [
+      "commit-evidence-coverage"
+     ],
+     "questions": [
+      "FCS-Q02"
+     ]
+    },
+    {
+     "check": "DI-VRB-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-VRB-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-without-category-rules"
+     ],
+     "metrics": [
+      "commit-evidence-coverage"
+     ],
+     "questions": [
+      "FCS-Q02",
+      "FCS-Q11"
+     ]
+    },
+    {
+     "check": "DI-CON-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-CON-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-without-category-rules"
+     ],
+     "metrics": [
+      "commit-evidence-coverage"
+     ],
+     "questions": [
+      "FCS-Q02"
+     ]
+    },
+    {
+     "check": "DI-STG-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-STG-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "unenforced-stage-requirements"
+     ],
+     "metrics": [
+      "stage-exit-criteria-met"
+     ],
+     "questions": [
+      "SAL-Q02",
+      "PIP-Q03",
+      "PSC-Q02"
+     ]
+    },
+    {
+     "check": "DI-THR-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-THR-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "single-threaded-deals"
+     ],
+     "metrics": [
+      "stakeholders-per-opportunity"
+     ],
+     "questions": [
+      "SAL-Q01"
+     ]
+    },
+    {
+     "check": "DI-STL-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-STL-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "stale-pipeline"
+     ],
+     "metrics": [
+      "days-since-buyer-evidence"
+     ],
+     "questions": [
+      "PIP-Q04",
+      "CAD-Q03"
+     ]
+    },
+    {
+     "check": "DI-PSH-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-PSH-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "stale-pipeline"
+     ],
+     "metrics": [
+      "close-date-push-rate"
+     ],
+     "questions": [
+      "SAL-Q04",
+      "PIP-Q14"
+     ]
+    },
+    {
+     "check": "DI-PSH-2",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-PSH-2"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "stale-pipeline"
+     ],
+     "metrics": [
+      "close-date-push-rate"
+     ],
+     "questions": [
+      "SAL-Q04",
+      "PIP-Q04"
+     ]
+    },
+    {
+     "check": "DI-WON-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-WON-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "unenforced-stage-requirements",
+      "booked-deal-differs-from-contract"
+     ],
+     "metrics": [
+      "signed-paper-coverage"
+     ],
+     "questions": [
+      "CWH-Q01",
+      "SYS-Q03"
+     ]
+    },
+    {
+     "check": "DI-REC-2",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-REC-2"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-bias"
+     ],
+     "metrics": [
+      "commit-bridge"
+     ],
+     "questions": [
+      "FCS-Q11",
+      "CAD-Q05"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "commit-evidence-coverage",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.commit_evidence_coverage"
+    },
+    {
+     "metric": "stage-exit-criteria-met",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.stage_exit_criteria_met"
+    },
+    {
+     "metric": "days-since-buyer-evidence",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.days_since_buyer_evidence.median"
+    },
+    {
+     "metric": "signed-paper-coverage",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.signed_paper_coverage"
+    },
+    {
+     "metric": "commit-bridge",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.commit_bridge.change"
+    }
+   ]
   }
  ],
  "interview_only": [

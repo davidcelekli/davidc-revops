@@ -74,6 +74,8 @@ SPEC = {
     "win-loss": {"main": ("../skills/revops-win-loss/examples", {
         "lost_deals.csv": ["id"], "win_rates.csv": ["grain", "group"]}, "")},
     "complete-audit": {"main": ("../skills/revops-complete-audit/examples", {"report.json": []}, "")},
+    "deal-inspection": {"main": ("../skills/revops-deal-inspection/examples", {
+        "deals.csv": ["deal"], "deal_inspection_summary.json": []}, "")},
 }
 
 

@@ -567,6 +567,19 @@
       ]
     },
     {
+      "path": "/cases/public-siebel-unsigned-contracts.md",
+      "type": "Case Study",
+      "title": "Public case: Siebel misses its quarter on contracts left unsigned in the final days (2005)",
+      "description": "Siebel Systems warned in April 2005 that first quarter revenue would fall well short, because deals slipped in the quarter's last days and some contracts couldn't be finalised.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "forecasting",
+        "sales"
+      ]
+    },
+    {
       "path": "/cases/public-snowflake-consumption-model.md",
       "type": "Case Study",
       "title": "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay",
@@ -611,6 +624,19 @@
       "tags": [
         "case",
         "public"
+      ]
+    },
+    {
+      "path": "/cases/public-uipath-late-procurement-error.md",
+      "type": "Case Study",
+      "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
+      "description": "UiPath's first quarter fiscal 2025 call: large expansion deals closed smaller or slipped out of the quarter, one deal hit a procurement error late in the quarter, and management promised more deal scrutiny.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "forecasting",
+        "sales"
       ]
     },
     {
@@ -1724,6 +1750,38 @@
       "id": "revops.sales-deal-execution.close_date_push_rate"
     },
     {
+      "path": "/metrics/commit-bridge.md",
+      "type": "Metric",
+      "title": "Commit bridge",
+      "description": "The movement of the commit forecast from one call to the next, broken into named moves per deal that add up exactly.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "forecasting",
+        "sales"
+      ],
+      "id": "revops.sales-deal-execution.commit_bridge",
+      "synonyms": [
+        "commit waterfall"
+      ]
+    },
+    {
+      "path": "/metrics/commit-evidence-coverage.md",
+      "type": "Metric",
+      "title": "Commit evidence coverage",
+      "description": "Share of open commit deals, by count and value, whose written evidence meets the commit rule: signer, decision process and paper process confirmed in the buyer's own words.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "forecasting",
+        "sales"
+      ],
+      "id": "revops.sales-deal-execution.commit_evidence_coverage",
+      "synonyms": [
+        "evidenced commit share"
+      ]
+    },
+    {
       "path": "/metrics/commit-slip-rate.md",
       "type": "Metric",
       "title": "Commit slip rate",
@@ -1866,6 +1924,22 @@
       "synonyms": [
         "DSO",
         "debtor days"
+      ]
+    },
+    {
+      "path": "/metrics/days-since-buyer-evidence.md",
+      "type": "Metric",
+      "title": "Days since buyer evidence",
+      "description": "Days from the last buyer-side email, call line or document on an opportunity to the as-of date.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "forecasting",
+        "sales"
+      ],
+      "id": "revops.sales-deal-execution.days_since_buyer_evidence",
+      "synonyms": [
+        "buyer silence"
       ]
     },
     {
@@ -2594,6 +2668,19 @@
       ]
     },
     {
+      "path": "/metrics/signed-paper-coverage.md",
+      "type": "Metric",
+      "title": "Signed paper coverage",
+      "description": "Share of deals marked closed won whose evidence holds a signed order form or contract.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "forecasting",
+        "sales"
+      ],
+      "id": "revops.sales-deal-execution.signed_paper_coverage"
+    },
+    {
       "path": "/metrics/signed-plan-acknowledgement-rate.md",
       "type": "Metric",
       "title": "Signed plan acknowledgement rate",
@@ -2639,6 +2726,19 @@
         "pipeline source mix",
         "sourced pipeline"
       ]
+    },
+    {
+      "path": "/metrics/stage-exit-criteria-met.md",
+      "type": "Metric",
+      "title": "Stage exit criteria met",
+      "description": "Share of open opportunities whose written evidence meets the exit criteria of the stage the CRM shows them in.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "forecasting",
+        "sales"
+      ],
+      "id": "revops.sales-deal-execution.stage_exit_criteria_met"
     },
     {
       "path": "/metrics/stage-field-completeness.md",
@@ -3870,6 +3970,17 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/bonney-2020-sales-forecast-assessments.md",
+      "type": "Source",
+      "title": "Bonney et al.: salesperson and manager assessments of future sales (2020)",
+      "description": "Peer-reviewed study in Industrial Marketing Management on how frontline assessments of opportunities become sales forecasts and where they go wrong.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "forecasting"
       ]
     },
     {
@@ -5286,6 +5397,17 @@
       ]
     },
     {
+      "path": "/sources/fullcast-pipeline-change.md",
+      "type": "Source",
+      "title": "Fullcast: pipeline change report",
+      "description": "A revenue-planning vendor's documentation of a pipeline change report that bridges starting to ending pipeline through named movements.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline"
+      ]
+    },
+    {
       "path": "/sources/gainsight-cs-cost-2016.md",
       "type": "Source",
       "title": "Gainsight: customer success team planning and cost benchmarks",
@@ -5638,6 +5760,17 @@
       ]
     },
     {
+      "path": "/sources/gitlab-meddppicc.md",
+      "type": "Source",
+      "title": "GitLab Handbook: MEDDPPICC",
+      "description": "GitLab's public sales handbook page on its MEDDPPICC qualification framework and the questions behind each element.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline"
+      ]
+    },
+    {
       "path": "/sources/gitlab-order-processing.md",
       "type": "Source",
       "title": "GitLab Handbook: sales order processing",
@@ -5811,6 +5944,17 @@
       "tags": [
         "source",
         "framework"
+      ]
+    },
+    {
+      "path": "/sources/gong-army-of-champions.md",
+      "type": "Source",
+      "title": "Gong Labs: an army of champions is a must",
+      "description": "A sales-software vendor's analysis of how many buyer-side people attend meetings in won and lost deals (October 2019).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline"
       ]
     },
     {
@@ -7648,6 +7792,17 @@
       ]
     },
     {
+      "path": "/sources/progress-q4-fy2026-preliminary.md",
+      "type": "Source",
+      "title": "Progress Software: preliminary fourth quarter fiscal 2026 results",
+      "description": "Progress Software's December 2026 release putting revenue below guidance down to late-quarter slippage and a lower close rate.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline"
+      ]
+    },
+    {
       "path": "/sources/quotapath-clawbacks.md",
       "type": "Source",
       "title": "QuotaPath: clawback policy playbook",
@@ -8709,6 +8864,17 @@
       ]
     },
     {
+      "path": "/sources/siebel-q1-2005-computerworld.md",
+      "type": "Source",
+      "title": "Computerworld: Siebel quarterly results come up short (2005)",
+      "description": "Trade-press report on Siebel Systems' first quarter 2005 revenue warning, put down to deals slipping in the quarter's final days.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline"
+      ]
+    },
+    {
       "path": "/sources/sig-2025.md",
       "type": "Source",
       "title": "Shared Assessments: what's new in the 2025 SIG",
@@ -9290,6 +9456,17 @@
       "tags": [
         "source",
         "territories"
+      ]
+    },
+    {
+      "path": "/sources/uipath-q1-fy2025-call.md",
+      "type": "Source",
+      "title": "UiPath: first quarter fiscal 2025 earnings call transcript",
+      "description": "UiPath's own transcript of its 29 May 2024 earnings call, where it cut guidance after large deals shrank or slipped.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline"
       ]
     },
     {
@@ -18457,6 +18634,48 @@
       "note": ""
     },
     {
+      "from": "/cases/public-siebel-unsigned-contracts.md",
+      "to": "/sources/gitlab-handbook-gtm-stages.md",
+      "rel": "cites",
+      "note": "gitstages"
+    },
+    {
+      "from": "/cases/public-siebel-unsigned-contracts.md",
+      "to": "/sources/progress-q4-fy2026-preliminary.md",
+      "rel": "cites",
+      "note": "progress"
+    },
+    {
+      "from": "/cases/public-siebel-unsigned-contracts.md",
+      "to": "/sources/siebel-q1-2005-computerworld.md",
+      "rel": "cites",
+      "note": "siebel"
+    },
+    {
+      "from": "/cases/public-siebel-unsigned-contracts.md",
+      "to": "/connective/revenue-forecasting.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-siebel-unsigned-contracts.md",
+      "to": "/failure-modes/forecast-bias.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-siebel-unsigned-contracts.md",
+      "to": "/metrics/commit-slip-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-siebel-unsigned-contracts.md",
+      "to": "/metrics/signed-paper-coverage.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-snowflake-consumption-model.md",
       "to": "/sources/captivateiq-degnan-snowflake-comp-2026.md",
       "rel": "cites",
@@ -18634,6 +18853,42 @@
       "from": "/cases/public-toast-finance-lift.md",
       "to": "/sources/toast-finance-lift.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-uipath-late-procurement-error.md",
+      "to": "/sources/gitlab-meddppicc.md",
+      "rel": "cites",
+      "note": "gitmedd"
+    },
+    {
+      "from": "/cases/public-uipath-late-procurement-error.md",
+      "to": "/sources/uipath-q1-fy2025-call.md",
+      "rel": "cites",
+      "note": "uipath"
+    },
+    {
+      "from": "/cases/public-uipath-late-procurement-error.md",
+      "to": "/connective/revenue-forecasting.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-uipath-late-procurement-error.md",
+      "to": "/failure-modes/forecast-without-category-rules.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-uipath-late-procurement-error.md",
+      "to": "/failure-modes/unenforced-stage-requirements.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-uipath-late-procurement-error.md",
+      "to": "/metrics/commit-evidence-coverage.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -27500,6 +27755,12 @@
     },
     {
       "from": "/failure-modes/forecast-bias.md",
+      "to": "/metrics/commit-bridge.md",
+      "rel": "signalled_by",
+      "note": "deals moved into commit with no new buyer evidence"
+    },
+    {
+      "from": "/failure-modes/forecast-bias.md",
       "to": "/metrics/commit-slip-rate.md",
       "rel": "signalled_by",
       "note": ""
@@ -27749,6 +28010,12 @@
       "to": "/metrics/close-date-push-rate.md",
       "rel": "signalled_by",
       "note": ""
+    },
+    {
+      "from": "/failure-modes/forecast-without-category-rules.md",
+      "to": "/metrics/commit-evidence-coverage.md",
+      "rel": "signalled_by",
+      "note": "commit deals whose evidence does not meet the category rule"
     },
     {
       "from": "/failure-modes/forecast-without-category-rules.md",
@@ -30805,6 +31072,12 @@
       "note": ""
     },
     {
+      "from": "/failure-modes/stale-pipeline.md",
+      "to": "/metrics/days-since-buyer-evidence.md",
+      "rel": "signalled_by",
+      "note": "the buyer has gone quiet while the deal stays open"
+    },
+    {
       "from": "/failure-modes/stale-playbooks-and-battlecards.md",
       "to": "/sources/alexander-group-revops-2024.md",
       "rel": "cites",
@@ -31823,6 +32096,12 @@
       "to": "/connective/pipeline-management.md",
       "rel": "occurs_in",
       "note": ""
+    },
+    {
+      "from": "/failure-modes/unenforced-stage-requirements.md",
+      "to": "/metrics/stage-exit-criteria-met.md",
+      "rel": "signalled_by",
+      "note": "deals in a stage their evidence has not earned"
     },
     {
       "from": "/failure-modes/unenforced-stage-requirements.md",
@@ -34069,6 +34348,78 @@
       "note": "weekly pipeline hygiene review"
     },
     {
+      "from": "/metrics/commit-bridge.md",
+      "to": "/sources/fullcast-pipeline-change.md",
+      "rel": "cites",
+      "note": "fullcast"
+    },
+    {
+      "from": "/metrics/commit-bridge.md",
+      "to": "/sources/gitlab-commercial-manager-operating-rhythm.md",
+      "rel": "cites",
+      "note": "gitcmr"
+    },
+    {
+      "from": "/metrics/commit-bridge.md",
+      "to": "/connective/revenue-forecasting.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/commit-bridge.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
+      "from": "/metrics/commit-bridge.md",
+      "to": "/connective/operating-cadences.md",
+      "rel": "reviewed_in",
+      "note": "weekly forecast call"
+    },
+    {
+      "from": "/metrics/commit-evidence-coverage.md",
+      "to": "/sources/bonney-2020-sales-forecast-assessments.md",
+      "rel": "cites",
+      "note": "bonney"
+    },
+    {
+      "from": "/metrics/commit-evidence-coverage.md",
+      "to": "/sources/gitlab-meddppicc.md",
+      "rel": "cites",
+      "note": "gitmedd"
+    },
+    {
+      "from": "/metrics/commit-evidence-coverage.md",
+      "to": "/sources/salesloft-forecast-categories.md",
+      "rel": "cites",
+      "note": "sloftcat"
+    },
+    {
+      "from": "/metrics/commit-evidence-coverage.md",
+      "to": "/metrics/commit-slip-rate.md",
+      "rel": "leading_indicator_of",
+      "note": "commit without evidence is what slips"
+    },
+    {
+      "from": "/metrics/commit-evidence-coverage.md",
+      "to": "/connective/revenue-forecasting.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/commit-evidence-coverage.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
+      "from": "/metrics/commit-evidence-coverage.md",
+      "to": "/connective/operating-cadences.md",
+      "rel": "reviewed_in",
+      "note": "weekly forecast call"
+    },
+    {
       "from": "/metrics/commit-slip-rate.md",
       "to": "/sources/ebsta-benchmarks-2024.md",
       "rel": "cites",
@@ -34745,6 +35096,30 @@
       "to": "/roles/revops-analyst.md",
       "rel": "owned_by",
       "note": "finance owns collections and the figure; RevOps reports it next to billing and deal data"
+    },
+    {
+      "from": "/metrics/days-since-buyer-evidence.md",
+      "to": "/sources/gitlab-commercial-manager-operating-rhythm.md",
+      "rel": "cites",
+      "note": "gitcmr"
+    },
+    {
+      "from": "/metrics/days-since-buyer-evidence.md",
+      "to": "/metrics/close-date-push-rate.md",
+      "rel": "leading_indicator_of",
+      "note": ""
+    },
+    {
+      "from": "/metrics/days-since-buyer-evidence.md",
+      "to": "/connective/pipeline-management.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/days-since-buyer-evidence.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
+      "note": ""
     },
     {
       "from": "/metrics/deal-desk-turnaround-time.md",
@@ -38455,6 +38830,24 @@
       "note": "with HR, which owns the leaver records"
     },
     {
+      "from": "/metrics/signed-paper-coverage.md",
+      "to": "/sources/gitlab-handbook-gtm-stages.md",
+      "rel": "cites",
+      "note": "gitstages"
+    },
+    {
+      "from": "/metrics/signed-paper-coverage.md",
+      "to": "/areas/closed-won-handoff.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/signed-paper-coverage.md",
+      "to": "/roles/deal-desk.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
       "from": "/metrics/signed-plan-acknowledgement-rate.md",
       "to": "/sources/ca-labor-code-2751.md",
       "rel": "cites",
@@ -38656,6 +39049,30 @@
       "from": "/metrics/sourced-pipeline-share.md",
       "to": "/connective/reporting-dashboards.md",
       "rel": "reviewed_in",
+      "note": ""
+    },
+    {
+      "from": "/metrics/stage-exit-criteria-met.md",
+      "to": "/sources/gitlab-handbook-gtm-stages.md",
+      "rel": "cites",
+      "note": "gitstages"
+    },
+    {
+      "from": "/metrics/stage-exit-criteria-met.md",
+      "to": "/metrics/commit-evidence-coverage.md",
+      "rel": "input_to",
+      "note": "commit also needs the late-stage criteria"
+    },
+    {
+      "from": "/metrics/stage-exit-criteria-met.md",
+      "to": "/connective/pipeline-management.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/stage-exit-criteria-met.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
       "note": ""
     },
     {

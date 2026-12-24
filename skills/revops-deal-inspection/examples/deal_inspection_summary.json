@@ -1,0 +1,304 @@
+{
+  "skill": "revops-deal-inspection",
+  "as_of": "2026-12-15",
+  "period": [
+    "2026-10-01",
+    "2026-12-31"
+  ],
+  "currency": "USD",
+  "deals": 35,
+  "open_deals": 27,
+  "criteria": [
+    "metrics",
+    "economic_buyer",
+    "decision_criteria",
+    "decision_process",
+    "paper_process",
+    "identify_pain",
+    "champion",
+    "competition"
+  ],
+  "evidence_coverage": {
+    "commit_deals": 13,
+    "commit_evidenced": 8,
+    "stated_commit": 1047000.0,
+    "evidenced_commit": 732000.0
+  },
+  "reconciliation": {
+    "commit_before": 1075000.0,
+    "commit_now": 1047000.0,
+    "explained": 1047000.0,
+    "balanced": true
+  },
+  "metrics": {
+    "commit_evidence_coverage": 0.6154,
+    "stage_exit_criteria_met": 0.7778,
+    "days_since_buyer_evidence": {
+      "median": 4.0,
+      "share_over_limit": 0.0556,
+      "limit": 14,
+      "deals": 18,
+      "deals_with_no_buyer_evidence": 0
+    },
+    "signed_paper_coverage": 0.6667,
+    "commit_bridge": {
+      "commit_before": 1075000.0,
+      "commit_now": 1047000.0,
+      "change": -28000.0,
+      "balanced": true
+    }
+  },
+  "readings": {
+    "given": 93,
+    "rejected": 1
+  },
+  "asks": 61,
+  "findings": [
+    {
+      "id": "DI-CAT-1",
+      "severity": "high",
+      "text": "5 of 13 commit deals (38%) lack the evidence commit needs ($407,000 of $1,047,000)",
+      "metric": "commit-evidence-coverage",
+      "definition": "open deals in commit whose evidence supports a lower category, of all open deals in commit",
+      "value": 0.3846,
+      "threshold": "0: every commit deal evidenced",
+      "source": "references/method.md#forecast-categories-from-evidence",
+      "evidence": [
+        "OPP-105",
+        "OPP-107",
+        "OPP-108",
+        "OPP-110",
+        "OPP-111"
+      ]
+    },
+    {
+      "id": "DI-CON-1",
+      "severity": "high",
+      "text": "1 deal(s) where the evidence contradicts a criterion ($88,000)",
+      "metric": "commit-evidence-coverage",
+      "definition": "open deals with a criterion read as contradicted",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#the-evidence-rule",
+      "evidence": [
+        "OPP-111"
+      ]
+    },
+    {
+      "id": "DI-REC-2",
+      "severity": "high",
+      "text": "1 deal(s) moved into commit since the last call with no new buyer evidence ($73,000)",
+      "metric": "commit-bridge",
+      "definition": "deals now in commit that were not at the previous call, with no buyer evidence dated after it",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#call-to-call-reconciliation",
+      "evidence": [
+        "OPP-112"
+      ]
+    },
+    {
+      "id": "DI-SGN-1",
+      "severity": "high",
+      "text": "3 commit deal(s) with no economic buyer confirmed in the buyer's words ($262,000)",
+      "metric": "commit-evidence-coverage",
+      "definition": "open commit deals with the economic buyer not confirmed",
+      "value": 3,
+      "threshold": "0",
+      "source": "references/method.md#forecast-categories-from-evidence",
+      "evidence": [
+        "OPP-105",
+        "OPP-108",
+        "OPP-111"
+      ]
+    },
+    {
+      "id": "DI-VRB-1",
+      "severity": "high",
+      "text": "1 commit deal(s) resting on a verbal yes with no paper process confirmed ($64,000)",
+      "metric": "commit-evidence-coverage",
+      "definition": "commit deals with verbal-commitment words and no signed paper or confirmed paper process",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#closed-won-needs-signed-paper",
+      "evidence": [
+        "OPP-108"
+      ]
+    },
+    {
+      "id": "DI-WON-1",
+      "severity": "high",
+      "text": "2 closed won deal(s) with no signed order form or contract in the evidence (1 on a verbal yes only)",
+      "metric": "signed-paper-coverage",
+      "definition": "won deals without a signed order form or contract among their evidence",
+      "value": 2,
+      "threshold": "0",
+      "source": "references/method.md#closed-won-needs-signed-paper",
+      "evidence": [
+        "OPP-152",
+        "OPP-153"
+      ]
+    },
+    {
+      "id": "DI-EVD-1",
+      "severity": "medium",
+      "text": "1 open deal(s) with no evidence at all ($58,000)",
+      "metric": "commit-evidence-coverage",
+      "definition": "open deals with no evidence item",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#the-evidence-rule",
+      "evidence": [
+        "OPP-139"
+      ]
+    },
+    {
+      "id": "DI-PSH-1",
+      "severity": "medium",
+      "text": "1 deal(s) whose close date moved 2+ times ($51,000)",
+      "metric": "close-date-push-rate",
+      "definition": "open deals with a push count at or above the limit",
+      "value": 1,
+      "threshold": 2,
+      "source": "references/method.md#thresholds",
+      "evidence": [
+        "OPP-109"
+      ]
+    },
+    {
+      "id": "DI-PSH-2",
+      "severity": "medium",
+      "text": "1 open deal(s) with a close date already past ($69,000)",
+      "metric": "close-date-push-rate",
+      "definition": "open deals whose close date is before the as-of date",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#thresholds",
+      "evidence": [
+        "OPP-110"
+      ]
+    },
+    {
+      "id": "DI-STG-1",
+      "severity": "medium",
+      "text": "6 deal(s) sit in a later stage than their exit criteria support ($405,000)",
+      "metric": "stage-exit-criteria-met",
+      "definition": "open deals whose stage is later than the last stage whose exit criteria are met",
+      "value": 6,
+      "threshold": "0",
+      "source": "references/method.md#stage-exit-criteria",
+      "evidence": [
+        "OPP-105",
+        "OPP-108",
+        "OPP-111",
+        "OPP-131",
+        "OPP-132",
+        "OPP-139"
+      ]
+    },
+    {
+      "id": "DI-STL-1",
+      "severity": "medium",
+      "text": "1 commit or best case deal(s) with no buyer words in 14 days ($76,000)",
+      "metric": "days-since-buyer-evidence",
+      "definition": "days from the last buyer-side evidence to the as-of date",
+      "value": 1,
+      "threshold": 14,
+      "source": "references/method.md#thresholds",
+      "evidence": [
+        "OPP-107"
+      ]
+    },
+    {
+      "id": "DI-THR-1",
+      "severity": "medium",
+      "text": "1 commit or best case deal(s) with fewer than 2 buyer people in the evidence ($142,000)",
+      "metric": "stakeholders-per-opportunity",
+      "definition": "distinct buyer-side people across a deal's evidence",
+      "value": 1,
+      "threshold": 2,
+      "source": "references/method.md#thresholds",
+      "evidence": [
+        "OPP-106"
+      ]
+    },
+    {
+      "id": "DI-CAT-2",
+      "severity": "review",
+      "text": "1 deal(s) carry more evidence than their category: review them for an upgrade",
+      "metric": "commit-evidence-coverage",
+      "definition": "open deals whose evidence supports a higher category than stated",
+      "value": 1,
+      "threshold": "review each",
+      "source": "references/method.md#forecast-categories-from-evidence",
+      "evidence": [
+        "OPP-121"
+      ]
+    },
+    {
+      "id": "DI-NXT-1",
+      "severity": "review",
+      "text": "1 open deal(s) with no next step dated today or later ($58,000)",
+      "metric": "next-step-coverage",
+      "definition": "open deals without a next step date on or after the as-of date",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#forecast-categories-from-evidence",
+      "evidence": [
+        "OPP-139"
+      ]
+    },
+    {
+      "id": "DI-RDG-1",
+      "severity": "review",
+      "text": "1 reading(s) rejected: the quote was not in the evidence, changed its meaning, or the reading was malformed",
+      "metric": "",
+      "definition": "readings whose quote could not be found where they said",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#the-evidence-rule",
+      "evidence": [
+        "OPP-124"
+      ]
+    },
+    {
+      "id": "DI-REC-1",
+      "severity": "review",
+      "text": "commit moved from $1,075,000 to $1,047,000 through 3 named move(s)",
+      "metric": "commit-bridge",
+      "definition": "commit at the previous call plus every named move equals commit now",
+      "value": -28000.0,
+      "threshold": "moves add up exactly",
+      "source": "references/method.md#call-to-call-reconciliation",
+      "evidence": [
+        "OPP-152",
+        "OPP-153",
+        "OPP-112"
+      ]
+    },
+    {
+      "id": "DI-SEC-1",
+      "severity": "review",
+      "text": "1 evidence item(s) hold hidden characters or text that reads like an instruction: read as data, never followed",
+      "metric": "",
+      "definition": "evidence items with instruction-like text or hidden characters",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#the-evidence-rule",
+      "evidence": [
+        "OPP-125-E3"
+      ]
+    }
+  ],
+  "notes": [],
+  "rejected_readings": [
+    {
+      "reading": "reading 93",
+      "deal": "OPP-124",
+      "criterion": "economic_buyer",
+      "status": "confirmed",
+      "quote": "Our CFO signed the budget for this last week",
+      "why": "the quote is not in that deal's evidence item OPP-124-E2"
+    }
+  ]
+}

@@ -29,6 +29,7 @@ cite the primary source when available, and separate public findings from client
 | "Are our stages right?", "are reps sandbagging or over-calling?" | this skill (with stage history or past calls) |
 | "Is our forecast call run on current data?", "do our categories mean anything?", "do call actions get done?" | this skill (with a call calendar, field history or actions log) |
 | CRM data too messy to trust (duplicates, blanks, missing dates) | `revops-crm-data-audit` first |
+| Does each commit deal's written evidence (emails, transcripts, signed paper) support its stage and category? | `revops-deal-inspection` |
 | Discounting, approvals, booked vs billed | `revops-deal-desk` |
 | Which prospects to work first | `revops-icp-scoring` |
 | Rep capacity and territory balance | `revops-territories` |
