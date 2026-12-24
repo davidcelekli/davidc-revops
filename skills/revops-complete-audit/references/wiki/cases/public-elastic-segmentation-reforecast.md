@@ -4,7 +4,8 @@ title: "Public case: Elastic re-forecasts after a sales territory redesign stall
 description: "Elastic redrew its sales segments at the start of fiscal 2025, saw deals slow as accounts changed hands, cut its revenue outlook in August 2024, then raised it twice and finished above the original plan."
 status: draft
 tags: [case, public, planning, forecasting, territories]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
+x-revops-case-profile: { size: enterprise, offering: software-platform, industry: "search and observability software", ownership: public, era: 2024 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: elastic, resource: /sources/elastic-fy2025-guidance.md }
 x-revops-relations:
@@ -47,5 +48,11 @@ The outlook was raised in November 2024, with the CEO crediting solid sales exec
 - In businesses where bookings land late in the quarter, a pace trigger needs leading measures (deals advancing, accounts touched by their new owner) or it fires too late.[^elastic]
 - Re-forecast the number and the spend together, and keep investing where the evidence is good.[^elastic]
 - A cautious re-forecast can end up too low; keep the plan of record and each re-forecast as separate versions so the gap is visible.[^elastic]
+
+## How it transfers
+
+- **What carries over:** A territory or segment redesign should be treated as a plan assumption, with deal progression on moved accounts tracked from the first month and a re-forecast that changes the number and the spend together.[^elastic]
+- **What was specific to this case:** Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in Europe.[^elastic]
+- **For a smaller or differently priced company:** Run the same check by hand when a smaller company reassigns accounts after hiring its second or third rep: list every moved account with its open deals, and in the first four weeks confirm each one has had a touch from its new owner and that its stage has not stalled.
 
 [^elastic]: Elastic, 8-K results releases 2024-05-30, 2024-08-29, 2024-11-21, 2025-02-27 and 2025-05-29, with the 2024-08-29 earnings call (third-party transcript).

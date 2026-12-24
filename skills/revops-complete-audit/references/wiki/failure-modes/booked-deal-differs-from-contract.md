@@ -6,7 +6,7 @@ status: stable
 tags: [closed-won, order-management, billing, revenue-recognition]
 x-revops-severity: high
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -18,6 +18,9 @@ sources:
   - { id: worldcc, resource: /sources/worldcc-contract-mgmt-2025.md }
   - { id: worldccterms, resource: /sources/worldcc-negotiated-terms-2024.md }
   - { id: ifrs15, resource: /sources/ifrs15-standard-page.md }
+  - { id: calitrel, resource: /sources/sec-computer-associates-litrel-2004.md }
+  - { id: synorder, resource: /sources/sec-synchronoss-bandini-order-2022.md }
+  - { id: synpr, resource: /sources/sec-synchronoss-2022.md }
 x-revops-relations:
   - { rel: occurs_in, to: /areas/closed-won-handoff.md }
   - { rel: occurs_in, to: /connective/data-model.md }
@@ -36,11 +39,14 @@ The opportunity is edited apart from the quote, a quote changes after it was app
 
 The public cautionary case is Evolv. It reported material weaknesses that included recognising revenue without considering terms outside its sales agreements, and poor information flow from sales to finance.[^evolv] Identifying the contract is the first of the five revenue-recognition steps, so a wrong contract record carries into every later step.[^ifrs15]
 
+Two enforcement cases show the gap when it is exploited on purpose. At [Synchronoss](../cases/public-synchronoss-side-letters.md), an SEC order found that a customer's licence was signed on 30 June 2016 while the hosting and support agreements negotiated with it were signed in January 2017; on another deal an emailed side letter was not given to the accounting department when the revenue was recognised.[^synorder] The SEC's order says every material term counts, including terms in a side letter.[^synorder] In 2018 Synchronoss restated about $190 million of revenue across fiscal 2015 and 2016 and selected earlier data, and it settled without admitting or denying the SEC's findings.[^synpr] At [Computer Associates](../cases/public-computer-associates-unsigned-contracts.md), the SEC alleged that from 1998 to 2000 over $3.3 billion was recognised early from at least 363 contracts not yet signed by the company, the customer or both, and that its former head of sales did not alert Finance or Sales Accounting to backdated signature dates.[^calitrel]
+
 ## Signal
 
 - Quote and opportunity amounts or products don't match.[^operator]
 - Bookings reversed after month end, or [Booking accuracy](../metrics/booking-accuracy.md) below target.[^glkpi]
 - Invoices disputed on price, scope or delivery, the most disputed contract terms in one survey.[^worldccterms]
+- Hosting or support agreements with the same customer signed in a later quarter than the licence they belong to, as in Synchronoss's 2016 licence deal.[^synorder]
 
 ## How to check
 
@@ -83,3 +89,6 @@ Common where reps add terms by hand to order forms, as in some mid-market teams,
 [^worldcc]: World Commerce & Contracting, contract management whitepaper, August 2025.
 [^worldccterms]: World Commerce & Contracting, "Most negotiated terms", 2024.
 [^ifrs15]: IFRS Foundation, "IFRS 15 Revenue from Contracts with Customers", issued 2014-05 (standard).
+[^calitrel]: US Securities and Exchange Commission, Litigation Release No. 18891, Computer Associates International, Sanjay Kumar, Stephen Richards and Steven Woghin, 2004-09-22 (allegations).
+[^synorder]: US Securities and Exchange Commission, "In the Matter of Marc Bandini" (Exchange Act Release No. 95051), 2022-06-07 (settled findings).
+[^synpr]: US Securities and Exchange Commission, "SEC Charges Synchronoss Technologies and Senior Employees" (press release 2022-101), 2022-06-07.

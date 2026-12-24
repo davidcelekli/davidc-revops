@@ -1,0 +1,87 @@
+{
+  "adapted": [
+    "Led with the wiki failure modes this run found (Renewals worked late, through new-business stages, Renewal not created when the deal closes, Unclear ownership of expansion, Usage revenue forecast like bookings and 1 more).",
+    "Kept 4 of 13 wiki lines that name this company's segments; left out lines that name only other segments.",
+    "No worked case shares an axis with this profile, so none is called closest.",
+    "Not matched on motion, deal complexity, data sensitivity, market focus: the profile does not give them.",
+    "From the renewals profile: motion 'sales-led' has no single matching segment, so it is left out."
+  ],
+  "cases": [],
+  "found": [
+    "Renewals worked late, through new-business stages",
+    "Renewal not created when the deal closes",
+    "Unclear ownership of expansion",
+    "Usage revenue forecast like bookings",
+    "Health score never tested against churn"
+  ],
+  "lines": [
+    {
+      "failure_mode": "Renewals worked late, through new-business stages",
+      "found": true,
+      "page": "failure-modes/renewals-worked-late.md",
+      "page_title": "Renewals worked late, through new-business stages",
+      "segments": [
+        "usage-based"
+      ],
+      "text": "Usage-priced renewals hinge on committed against actual consumption, and small self-serve accounts often renew without an opportunity.[unsourced]"
+    },
+    {
+      "failure_mode": "Unclear ownership of expansion",
+      "found": true,
+      "page": "failure-modes/unclear-expansion-ownership.md",
+      "page_title": "Unclear ownership of expansion",
+      "segments": [
+        "usage-based"
+      ],
+      "text": "Usage-based and hybrid pricing: expansion is often consumption growth, not an opportunity; lanes cover who acts on a commitment upgrade.[practitioner]"
+    },
+    {
+      "failure_mode": "Usage revenue forecast like bookings",
+      "found": true,
+      "page": "failure-modes/usage-forecast-as-bookings.md",
+      "page_title": "Usage revenue forecast like bookings",
+      "segments": [
+        "usage-based"
+      ],
+      "text": "Applies to usage-based and hybrid pricing; hybrid companies forecast the fixed part like bookings and the overage like usage.[practitioner]"
+    },
+    {
+      "failure_mode": "Renewals worked late, through new-business stages",
+      "found": true,
+      "page": "areas/renewals-expansion.md",
+      "page_title": "Renewals and expansion",
+      "segments": [
+        "api-product",
+        "usage-based"
+      ],
+      "text": "Usage-based, Hybrid pricing, API product: What changes: Customers control when they consume.[filing]; What good looks like: Commitment burn is tracked; fast burn opens an early renewal.[operator]; Warning sign: Rollover terms make renewal quotas unreachable, as at early Snowflake.[practitioner]"
+    }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+    "client": {
+      "model": [
+        "usage-based"
+      ],
+      "offering": [
+        "api-product"
+      ],
+      "size": [
+        "mid-market"
+      ]
+    },
+    "company": null,
+    "dropped": [
+      "motion 'sales-led' has no single matching segment, so it is left out"
+    ],
+    "not_given": [
+      "motion",
+      "complexity",
+      "data-sensitivity",
+      "market-focus"
+    ],
+    "shape": "renewals"
+  },
+  "profile_line": "size Mid-market; pricing model Usage-based; offering API product",
+  "skill": "revops-renewals"
+}

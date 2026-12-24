@@ -50,6 +50,7 @@ cite the primary source when available, and separate public findings from client
 | Field history | Optional | Opportunity ID, field, changed at (`--field-history`; Salesforce's opportunity field history works as exported). Only close date, amount, stage, forecast category, next step and a "last reviewed" field count as updates. |
 | Actions log | Optional | Call date, action, owner, due, done (a date, or yes) per action agreed in a forecast call (`--actions-log`). |
 | Config (JSON) | Optional | Thresholds, stage order, win-rate basis, `acceptance_stage`, `pricing_model`, `date_order` (`"dmy"` or `"mdy"`, when the report says the order was assumed or can't be decided). See `references/method.md`. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 
 Header-only templates for every input are in `templates/`. Column names are matched loosely
 (`opp_id`, `deal_id`, `Opportunity ID` all work); unmatched headers are listed in the report. If a required

@@ -4,7 +4,8 @@ title: "Public case: Salesforce's first year running AI agents in its own suppor
 description: "Salesforce's own account of running AI agents on its help site and on dormant leads: what failed, what fixed it, and the results it reported."
 status: stable
 tags: [case, public, ai-agents, customer-support, sdr-bdr]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-case-profile: { offering: software-platform, industry: "AI agent software", era: 2025 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: sf1, resource: /sources/salesforce-agentforce-first-year-2025.md }
   - { id: sfsup, resource: /sources/salesforce-agentforce-support-lessons-2025.md }
@@ -57,6 +58,12 @@ Salesforce reported several problems in the first year:
 - Keep a human handoff, and mine the handed-off conversations for missing knowledge.[^sfsup]
 - Measure an AI SDR against a baseline and on pipeline quality, not only on volume. These sources give neither.[^sf1] See [AI SDR without a baseline](../failure-modes/ai-sdr-without-baseline.md).
 - Dormant leads are a source of pipeline only if there is a path to recycle them. See [No recycle path](../failure-modes/no-recycle-path.md).
+
+## How it transfers
+
+- **What carries over:** Clean the lead data and help content before judging an AI agent, steer it with goals instead of block lists, and review handed-off conversations for missing knowledge.[^sf1][^sfsup]
+- **What was specific to this case:** Salesforce ran its own AI agent product at large volume, over 1.5 million support requests and 43,000 leads, and reported the results itself without pipeline-quality denominators.[^sf1]
+- **For a smaller or differently priced company:** Measure an AI agent, in a company with a few hundred dormant leads, against a human-worked control group on meetings booked and pipeline created, and audit a sample of its "I don't know" answers for missing fields.
 
 [^sf1]: Salesforce, "From pilot to playbook: what we learned from our first year using Agentforce", 2025.
 [^sfsup]: Salesforce, Agentforce customer support lessons learned, 2025.

@@ -25,11 +25,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wiki_graph as wg  # noqa: E402
+import case_match  # noqa: E402
 
 SKILL_ROOT = os.path.normpath(os.path.join(HERE, ".."))
 DEFAULT_OUT = os.path.join(SKILL_ROOT, "references")
 KIT_NAME, BANK_NAME = "audit-kit.json", "question-bank.md"
-KIT_VERSION = 1
+KIT_VERSION = 2
 
 ID_RE = re.compile(r"\b([A-Z]{3}-Q\d{2})\b")
 QLINE_RE = re.compile(r"^[-*]\s+\*\*([A-Z]{3}-Q\d{2})\*\*\s*(.*)$")
@@ -296,6 +297,12 @@ def build_kit(root):
     def ref(paths):
         return [{"path": p, "title": title.get(p, p)} for p in paths]
 
+    def by_segment(p, heading):
+        """What the page says for particular segments (bullets or table rows that link segment pages)."""
+        sec = section(pages[p]["body"], heading)
+        items = case_match.segment_items(sec) or case_match.prose_items(sec)
+        return [{"segments": slugs, "text": render(text, pages[p], pages)[0]} for slugs, text in items]
+
     # segments and their axis (from the tags list)
     segments = {}
     for p in sorted(pages):
@@ -333,6 +340,7 @@ def build_kit(root):
             "failure_modes": ins(p, "occurs_in"),
             "templates": ins(p, "implements"),
             "cases": ins(p, "illustrates"),
+            "by_segment": by_segment(p, "What good looks like by segment"),
             "questions": [q["id"] for q in qs],
         })
         for q in qs:
@@ -386,6 +394,7 @@ def build_kit(root):
             "owner_roles_from_areas": ref(area_roles),
             "templates": ref(ins(p, "implements")),
             "cases": ref(ins(p, "illustrates")),
+            "by_segment": by_segment(p, "Varies by segment"),
             "questions": sorted(heard_by.get(p, [])),
         }
         fm["gaps"] = [k for k, v in (("severity", fm["severity"]), ("effort", fm["effort"]),
@@ -394,6 +403,17 @@ def build_kit(root):
                                      ("fix", fix), ("owner", owner or area_roles),
                                      ("question", fm["questions"])) if not v]
         failure_modes.append(fm)
+
+    # every case's profile and "How it transfers" lines, so run_audit.py can rank cases for a company
+    cases = {}
+    for p in sorted(pages):
+        if ntype.get(p) != wg.CASE:
+            continue
+        prof = pages[p]["header"].get("x-revops-case-profile")
+        raw, _ = case_match.parse_transfer(section(pages[p]["body"], case_match.TRANSFER_HEADING))
+        cases[p] = {"title": title[p],
+                    "profile": prof if isinstance(prof, dict) else {},
+                    "transfer": {k: render(v, pages[p], pages)[0] for k, v in (raw or {}).items()}}
 
     # titles for every page the kit points at, so run_audit.py never opens the wiki
     referenced = set()
@@ -416,6 +436,7 @@ def build_kit(root):
         "topics": topics,
         "questions": questions,
         "failure_modes": failure_modes,
+        "cases": cases,
         "titles": {p: title[p] for p in sorted(referenced) if p in title},
     }
 

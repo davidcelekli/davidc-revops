@@ -50,6 +50,7 @@ cite the primary source when available, and separate public findings from client
 | Chases | Optional | invoice_id, date, action, owner: the collections log (emails, calls, dunning steps). |
 | Finance | Optional | month, revenue, deferred_revenue, deferred_revenue_12m (the part due as revenue within 12 months, for cRPO), unbilled_receivables, currency: finance's own monthly figures, used only to check billings against them. |
 | Config (JSON) | Optional | thresholds, `timezone`, `fiscal_year_start_month`, `bookings_basis`, `columns`, `names`. Defaults in `templates/config.json`; every key in `references/method.md`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 
 Header-only templates for every file are in `templates/`. Column names are matched loosely
 (`issue_date`, `invoice_date` and `date` all work). Dates may be ISO, US, day-first, text, or

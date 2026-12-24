@@ -39,6 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import audit_rules as rules  # noqa: E402
 import skill_evidence as se  # noqa: E402
+import case_match  # noqa: E402
 
 SKILL_ROOT = os.path.normpath(os.path.join(HERE, ".."))
 DEFAULT_KIT = os.path.join(SKILL_ROOT, "references", "audit-kit.json")
@@ -53,16 +54,8 @@ EFF_W = {"S": 3, "M": 2, "L": 1}
 BUCKET_BY_EFFORT = {"S": 30, "M": 60, "L": 90}
 WINDOW_LABEL = {30: "Days 1-30", 60: "Days 31-60", 90: "Days 61-90"}
 MAX_30 = 3
-AXIS_ALIASES = {
-    "size": "size", "stage": "size", "company-size": "size", "size-stage": "size",
-    "company-stage": "size",
-    "motion": "motion", "sales-motion": "motion", "go-to-market": "motion",
-    "model": "model", "pricing": "model", "pricing-model": "model", "business-model": "model",
-    "offering": "offering", "product": "offering",
-    "complexity": "complexity", "deal-complexity": "complexity",
-    "data-sensitivity": "data-sensitivity", "sensitivity": "data-sensitivity",
-    "market-focus": "market-focus", "market": "market-focus",
-}
+MAX_FOR_PROFILE = 4   # pack default: lines per finding on what the wiki says for this company's segments
+AXIS_ALIASES = case_match.AXIS_ALIASES   # one table, so the audit and wiki_query.py read a profile the same way
 PROFILE_KEYS = {"company", "segments", "skip_questions", "notes", "fiscal_year_start_month", "revenue_unit"}
 SIZING_DUE, CHECK_AFTER = 7, 30      # pack defaults: the sizing step is due on day 7; a fix is checked 30 days after it is due
 ANSWERS_KEYS = {"company", "answers", "maturity", "notes"}
@@ -571,6 +564,27 @@ def answer_conflicts(kit, answers, findings):
     return out
 
 
+def tailor_cases(kit, client, cases):
+    """Order a finding's cases for this company: the closest one or two by profile first, each with why it
+    applies and what differs (from the case's "How it transfers"), then the rest as further reading. With
+    no profile, or no case sharing an axis with it, the wiki's order stays and nothing is called closest."""
+    info = kit.data.get("cases", {})
+    titles = {s["slug"]: s["title"] for s in kit.data["segments"]}
+    key = lambda c: c["path"][len(WIKI_PREFIX):]                       # references/wiki/cases/x.md -> /cases/x.md
+    pool = [dict(c, profile=info.get(key(c), {}).get("profile", {}),
+                 transfer=info.get(key(c), {}).get("transfer", {})) for c in cases]
+    closest, rest = case_match.split(client, pool)
+    out = []
+    for c in closest:
+        out.append({"path": c["path"], "title": c["title"], "scope": c["scope"], "closest": True,
+                    "match": c["score"], "case_profile": case_match.describe(c["profile"], titles),
+                    "why": case_match.why_line(c, titles), "differs": case_match.differs_line(c, titles)})
+    for c in rest:
+        out.append({"path": c["path"], "title": c["title"], "scope": c["scope"], "closest": False,
+                    "case_profile": case_match.describe(c["profile"], titles)})
+    return out
+
+
 def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=None):
     plan = plan_questions(kit, segs, axes, profile, answers, scope)
     slugs = {slug(x) for x in segs}
@@ -595,6 +609,9 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         for p in answers[qid]["heard"]:
             heard.setdefault(p, []).append(qid)
 
+    client = {}
+    for p in segs:
+        client.setdefault(kit.seg[p]["axis"], set()).add(kit.seg[p]["slug"])
     found = sorted(heard, key=lambda p: rank_key(kit.fm[p], len(heard[p])))
     findings = []
     for rank, p in enumerate(found, 1):
@@ -619,6 +636,16 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         if rules.firm_kind(slugs) != "other":                           # a case about prepaid usage credits says nothing to them
             cases = [c for c in cases if not re.search(r"\bcredits\b", c["title"])]
         dedupe = lambda xs: [x for i, x in enumerate(xs) if x["path"] not in [y["path"] for y in xs[:i]]]
+        cases = tailor_cases(kit, client, dedupe(cases))
+        for_this = [dict(x, page=wiki_ref(p)) for x in case_match.for_profile(client, f.get("by_segment", []))]
+        for a in area_paths:
+            for_this += [dict(x, page=wiki_ref(a)) for x in
+                         case_match.for_profile(client, kit.topic.get(a, {}).get("by_segment", []))]
+        # the failure mode's own lines first, then its areas', most segments shared first, at most MAX_FOR_PROFILE
+        for_this = [x for i, x in enumerate(for_this) if x["text"] not in [y["text"] for y in for_this[:i]]]
+        own = [x for x in for_this if x["page"] == wiki_ref(p)]
+        rest = sorted((x for x in for_this if x["page"] != wiki_ref(p)), key=lambda x: -len(x["segments"]))
+        for_this = (own + rest)[:MAX_FOR_PROFILE]
         owner = re.sub(r"^\s*Owners?(?: and snags?)?:\s*", "", f["owner"]["text"]) if f["owner"] else None
         if owner and rules.firm_kind(slugs) != "other":
             owner = re.sub(r"\busage\b", "delivery", owner).replace("engineering the meter", "the delivery team the record of work done")
@@ -641,7 +668,7 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
             "owner_roles": dedupe(owner_roles),
             "watch_metrics": [{"path": wiki_ref(m["path"]), "title": m["title"]} for m in f["signalled_by"]],
             "proof_metrics": [{"path": wiki_ref(m["path"]), "title": m["title"]} for m in f["fix_verified_by"]],
-            "templates": dedupe(templates), "cases": dedupe(cases),
+            "templates": dedupe(templates), "cases": cases, "for_this_profile": for_this,
             "leads_to": [{"path": wiki_ref(c), "title": kit.title(c), "found": c in heard} for c in f["causes"]],
             "caused_by_found": [{"path": wiki_ref(c), "title": kit.title(c)} for c in f["caused_by"] if c in heard],
             "notes": notes,
@@ -842,6 +869,7 @@ def build_report(kit, segs, axes, profile, answers, maturity, as_of=None, scope=
         "as_of": as_of,
         "scope": sorted(scope) if scope else "all stages",
         "profile": sorted(kit.title(s) for s in segs),
+        "segment_titles": {kit.seg[s]["slug"]: kit.title(s) for s in sorted(segs)},
         "kit_counts": kit.data["counts"],
         "coverage": {"planned": len(asked), "skipped": len(plan) - len(asked),
                      "answered": len(answers), "planned_unanswered": unanswered},
@@ -1242,10 +1270,20 @@ def render_report_md(r):
             out.append("- Templates: %s\n" % ", ".join(
                 "%s (`%s`%s)" % (t["title"], t["path"], "" if t["scope"] == "fix" else ", for the area")
                 for t in fd["templates"]))
-        if fd["cases"]:
-            out.append("- Cases: %s\n" % ", ".join(
+        for x in fd.get("for_this_profile", []):
+            out.append("- For a company like this (%s; `%s`): %s\n" % (
+                ", ".join(r["segment_titles"].get(sg, sg) for sg in x["segments"]), x["page"], x["text"]))
+        lead = [t for t in fd["cases"] if t.get("closest")]
+        for t in lead:
+            out.append("- Closest case for this company: %s (`%s`%s; %s). Why it applies: %s What differs: %s\n" % (
+                t["title"], t["path"], "" if t["scope"] == "failure mode" else ", for the area",
+                t["case_profile"] or "no profile on the page", t["why"] or "the page gives no transfer notes.",
+                t["differs"] or "no known difference on the profile's axes."))
+        others = [t for t in fd["cases"] if not t.get("closest")]
+        if others:
+            out.append("- %s: %s\n" % ("Further reading" if lead else "Cases", ", ".join(
                 "%s (`%s`%s)" % (t["title"], t["path"], "" if t["scope"] == "failure mode" else ", for the area")
-                for t in fd["cases"]))
+                for t in others)))
         if fd["leads_to"]:
             out.append("- Left alone, leads to: %s\n" % ", ".join(
                 "%s%s" % (x["title"], " (also found)" if x["found"] else "") for x in fd["leads_to"]))

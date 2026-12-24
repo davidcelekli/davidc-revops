@@ -6,7 +6,7 @@ status: stable
 tags: [procurement, security, pipeline]
 x-revops-severity: high
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -22,6 +22,7 @@ sources:
   - { id: forr24, resource: /sources/forrester-state-business-buying-2024.md }
   - { id: forr26, resource: /sources/forrester-state-business-buying-2026.md }
   - { id: abel, resource: /sources/lenny-abel-founder-led-2024.md }
+  - { id: blq2, resource: /sources/fool-blackline-q2-2026-call.md }
 x-revops-relations:
   - { rel: occurs_in, to: /areas/procurement-security-review.md }
   - { rel: occurs_in, to: /connective/pipeline-management.md }
@@ -40,12 +41,13 @@ The rep agrees price and terms with the business buyer. Then the buyer's procure
 
 **Root causes.** The rep plans only to the business buyer's yes, but buying groups are large: about 13 people on average, and procurement is a decision-maker 53% of the time (public summaries of Forrester surveys).[^forr24][^forr26] 91% of purchases stall at some point, and the buyer's own purchasing process is the third most common reason.[^forr24] Qualification has no question about security review, so the security team learns of the deal when the questionnaire lands.[^operator]
 
-**The delay is not small.** At one public company's own buying process, security review starts only after the supplier completes the questionnaire, which often takes one to two weeks; the security, compliance and privacy reviews then take 4–14 days each.[^gitproc] Standard questionnaires are long: the full SIG has 1,936 questions and SIG Lite 128; CAIQ v4 has 261.[^sig][^caiq] One consultant says, from her client work, that procurement can add three to four months to an enterprise deal.[^abel]
+**The delay is not small.** At one public company's own buying process, security review starts only after the supplier completes the questionnaire, which often takes one to two weeks; the security, compliance and privacy reviews then take 4–14 days each.[^gitproc] Standard questionnaires are long: the full SIG has 1,936 questions and SIG Lite 128; CAIQ v4 has 261.[^sig][^caiq] One consultant says, from her client work, that procurement can add three to four months to an enterprise deal.[^abel] On its Q2 2026 call, [BlackLine](../cases/public-blackline-security-review-slips.md)'s management said about $8 million of deals expected to close in the quarter slipped as buyers ran longer evaluations that brought in security, risk, compliance and IT staff, alongside spending reviews and build-versus-buy assessments; it did not split the figure by cause or say when in each deal the reviews began.[^blq2] Its CEO put the lengthening of enterprise cycles from these combined causes at about 40–45 days, as an approximate figure.[^blq2]
 
 ## Signal
 
 - Questionnaires arrive after the deal is in commit, and late-quarter pushes give "security review" or "legal" as the reason.[^unsourced]
 - The security or trust team hears about a deal for the first time when a questionnaire lands, with a deadline of days.[^unsourced]
+- Deals expected to close slipping, with buyers' security, risk or compliance review among the reasons, while enterprise cycles lengthen; BlackLine reported both in Q2 2026.[^blq2]
 
 ## How to check
 
@@ -58,7 +60,7 @@ The rep agrees price and terms with the business buyer. Then the buyer's procure
 - **Put the review in the close plan** (or mutual action plan, a dated plan agreed with the buyer), with security, privacy, legal, vendor onboarding and signature steps. One vendor says a deal should not be in commit until the buyer understands the purchase process and a mutual action plan is under way;[^sfcat] one public company requires a written close plan at its proposal stage.[^gitstages]
 - **Count security as part of the technical win,** so the buyer's security stakeholders agree the solution fits early.[^gitwin]
 - **Send the trust pack first.** A trust centre with the SOC 2 report and a penetration-test summary, and sellers pointed to self-service material before they ask the security team.[^gitassure] One buyer says uploading a SOC 2 report and an ISO 27001 certificate speeds approval.[^gitproc]
-- **Keep a library of answers** to SIG, CAIQ and past custom questionnaires, so most answers are reused.[^unsourced]
+- **Keep a library of answers** to SIG, CAIQ and past custom questionnaires, so most answers are reused.[^unsourced] BlackLine's response to its slipped deals included prepared answers for sales teams to the new security and governance questions.[^blq2]
 - Owner: sales leadership for the qualification and close-plan rules; RevOps for fields and validation; the security or trust team for the answer library.[^unsourced]
 - Common snag: the qualification question is answered "unknown" and never revisited. Make review status a required field before the late stages.[^unsourced] See [stage requirements that aren't enforced](unenforced-stage-requirements.md).
 
@@ -92,3 +94,4 @@ The rep agrees price and terms with the business buyer. Then the buyer's procure
 [^forr24]: Forrester, "The State Of Business Buying, 2024", blog summary, 2024-12-04 (survey).
 [^forr26]: Forrester, "The State Of Business Buying" 2026, blog summary, 2026-01-21 (survey).
 [^abel]: Jen Abel on Lenny's Podcast, "The ultimate guide to founder-led sales", 2024-11-24 (practitioner, self-reported).
+[^blq2]: The Motley Fool, "BlackLine (BL) Q2 2026 Earnings Call Transcript", 2026-08-11 (management commentary).

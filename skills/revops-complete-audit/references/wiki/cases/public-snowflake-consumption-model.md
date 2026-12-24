@@ -4,7 +4,8 @@ title: "Public case: Snowflake's consumption model, and what it did to forecasti
 description: "Snowflake sells capacity commitments but earns revenue as customers consume; its filings and a former sales leader describe the effects on forecasting, retention and new-logo selling."
 status: stable
 tags: [case, public, usage-based, forecasting, compensation]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-case-profile: { size: enterprise, motion: [plg, partner-channel, hybrid-motion], model: usage-based, ownership: public, era: 2025 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: snows1, resource: /sources/snowflake-s1-2020.md }
   - { id: snow10k, resource: /sources/snowflake-10k-fy2026.md }
@@ -60,6 +61,12 @@ Two problems are on the public record.
 - Don't read the backlog of contracted value as a forecast of timing. See [Remaining performance obligations](../metrics/remaining-performance-obligations.md).[^snow10k]
 - A plan that pays mostly on the installed base can starve new-logo pipeline years later.[^degnan] See [Comp pays the wrong behaviour](../failure-modes/comp-pays-wrong-behaviour.md).
 - Template to reuse: the consumption-seller variant in the [Sales comp plan one-pager](../templates/sales-comp-plan-one-pager.md).
+
+## How it transfers
+
+- **What carries over:** In a consumption model, forecast revenue from observed usage and revise it often, keep contracted backlog apart from timing, and check that the pay plan still rewards new-logo selling.[^snowcall][^snow10k][^degnan]
+- **What was specific to this case:** Snowflake is a listed company where about 97% of revenue came from capacity contracts recognised as customers consume, with 4,159 sales and marketing staff.[^snow10k] The new-logo pipeline problem is the former sales leader's account, not a company filing.[^degnan]
+- **For a smaller or differently priced company:** Run the same checks monthly from billing data at a smaller usage-priced company: compare each account's committed amount with its actual usage run-rate, forecast from the run-rate, and check what share of each rep's pay last year came from new logos versus existing accounts.
 
 [^snows1]: Snowflake, Form S-1, 2020.
 [^snow10k]: Snowflake, Form 10-K, fiscal 2026.

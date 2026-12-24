@@ -88,5 +88,32 @@ class Commands(unittest.TestCase):
         self.assertIn("did_you_mean", doc)
 
 
+class Tailored(unittest.TestCase):
+    SMALL = ["--segment", "size=smb", "--segment", "model=usage-based", "--segment", "motion=plg"]
+    LARGE = ["--segment", "size=enterprise", "--segment", "model=seat-subscription", "--segment", "motion=field-sales"]
+    PAGE = ["--for", "failure-modes/comp-pays-wrong-behaviour.md"]
+
+    def test_cases_lead_differs_by_profile(self):
+        _, small = run("cases", *(self.SMALL + self.PAGE))
+        _, large = run("cases", *(self.LARGE + self.PAGE))
+        self.assertNotEqual(small["closest"][0]["path"], large["closest"][0]["path"])
+        self.assertTrue(small["closest"][0]["why"] and small["closest"][0]["differs"])
+
+    def test_tailor_gathers_lines_for_the_profiles_segments(self):
+        code, doc = run("tailor", *(self.SMALL + self.PAGE))
+        self.assertEqual(code, 0)
+        self.assertTrue(doc["for_this_profile"])
+        self.assertTrue(all(set(x["segments"]) <= {"smb", "usage-based", "plg"} for x in doc["for_this_profile"]))
+        self.assertEqual(doc["for_this_profile"][0]["page"], "failure-modes/comp-pays-wrong-behaviour.md")
+        self.assertIn("segments/usage-based.md", [s["path"] for s in doc["segments"]])
+        self.assertTrue(doc["cases"]["closest"])
+        self.assertTrue(doc["templates"])
+
+    def test_a_wrong_axis_is_an_error(self):
+        code, doc = run("cases", "--segment", "size=plg")
+        self.assertEqual(code, 1)
+        self.assertIn("not a size segment", doc["error"])
+
+
 if __name__ == "__main__":
     unittest.main()

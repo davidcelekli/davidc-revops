@@ -22,7 +22,7 @@ VC-published annual benchmark survey of private SaaS companies.
 
 - Median GRR/NRR by ARR band: <$1M 92%/100%; $1-5M 92%/104%; $5-20M 88%/103%; $20-50M 90%/103%; >$50M 88%/101%
 - Upper-quartile NRR by band: 116%, 110%, 115%, 110%, 108%
-- Expansion share of net new ARR: 15% (<$1M), 23% ($1-5M), 34% ($5-20M), 40% ($20-50M), 60% (>$50M)
+- Expansion share of net new ARR (High Alpha's 2026-02-06 blog calls the same figures a share of total revenue, so the base is unconfirmed): 15% (<$1M), 23% ($1-5M), 34% ($5-20M), 40% ($20-50M), 60% (>$50M)
 - Median GRR/NRR by ACV ranges from 83%/98% (<$1k) to 94%/104% ($50-100k); ACVs under $10k are most challenged
 - Median GRR by GTM channel: direct 90%, sales-assist 88%, partners 90%, self-service 87%, marketplace 88%
 - Hybrid pricing (subscription plus variable) shows the strongest NRR

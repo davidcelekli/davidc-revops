@@ -4,7 +4,8 @@ title: "Public case: IBM sellers sue over commissions the plan slides called unc
 description: "Three US appeals decisions on IBM's sales incentive plans: discretion clauses defeated contract and wage claims, but plan presentations promising uncapped earnings let fraud claims go ahead."
 status: draft
 tags: [case, public, compensation, legal]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
+x-revops-case-profile: { era: 2006 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: jensen, resource: /sources/jensen-v-ibm-2006.md }
   - { id: fessler, resource: /sources/fessler-v-ibm-2020.md }
@@ -44,6 +45,12 @@ Discretion language protected IBM against contract and wage-law claims; it didn'
 - The plan document, the plan presentation and what managers say must match: if the plan has a cap, a large-deal review or a discretion clause, the slides say so.[^fessler]
 - Publish large-deal and windfall rules before the period starts, and apply rule changes only to deals not yet closed.[^fessler][^martignetti]
 - A broad right to change the plan is not a licence to change it after the fact; it moves the dispute from contract to fraud.[^jensen][^fessler]
+
+## How it transfers
+
+- **What carries over:** The plan document, the plan presentation and what managers say must match; discretion clauses protected IBM against contract and wage-law claims but not against fraud claims built on slides that called earnings uncapped.[^jensen][^fessler][^martignetti]
+- **What was specific to this case:** The disputes ran in a US federal appeals court under Virginia and Maryland law, over single large deals, a 1% rate above 200% of quota and an alleged cap at 300% of quota applied after the sale.[^jensen][^fessler][^martignetti]
+- **For a smaller or differently priced company:** Put the plan letter and the kickoff slides side by side and list every cap, decelerator, large-deal review and discretion clause that appears in one but not the other; a smaller company with a one-page plan still needs any windfall rule written down before the period starts.
 
 [^jensen]: Jensen v. International Business Machines Corp., 454 F.3d 382 (4th Cir. 2006).
 [^fessler]: Fessler v. International Business Machines Corp., 959 F.3d 146 (4th Cir. 2020).

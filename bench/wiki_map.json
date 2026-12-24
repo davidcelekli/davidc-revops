@@ -356,6 +356,15 @@
     "metrics/net-revenue-retention.md"
    ]
   },
+  "cases/public-air-canada-chatbot-liability.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/customer-support.md",
+    "connective/systems.md",
+    "failure-modes/agent-workflows-without-an-owner.md"
+   ]
+  },
   "cases/public-allot-configurable-quotes.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
@@ -375,11 +384,29 @@
     "product_rule_named": "a quoting rule the story tells; graded as arithmetic, not as the story"
    }
   },
+  "cases/public-arca-territory-balance.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/icp-segmentation-territories.md",
+    "failure-modes/unbalanced-territories.md",
+    "metrics/territory-potential-balance.md"
+   ]
+  },
   "cases/public-bag-late-targets.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
    "lessons": [
     "connective/gtm-planning-quotas.md"
+   ]
+  },
+  "cases/public-blackline-security-review-slips.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/procurement-security-review.md",
+    "failure-modes/security-review-found-late.md",
+    "metrics/sales-cycle-length.md"
    ]
   },
   "cases/public-cms-technical-eligibility.md": {
@@ -389,6 +416,17 @@
     "areas/procurement-security-review.md",
     "areas/sales.md",
     "failure-modes/custom-deal-without-feasibility-check.md"
+   ]
+  },
+  "cases/public-computer-associates-unsigned-contracts.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/closed-won-handoff.md",
+    "areas/finance-revenue-recognition.md",
+    "failure-modes/booked-deal-differs-from-contract.md",
+    "metrics/booking-accuracy.md",
+    "metrics/signed-paper-coverage.md"
    ]
   },
   "cases/public-daikin-quota-compensation.md": {
@@ -417,6 +455,15 @@
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
    "lessons": [
     "connective/pipeline-management.md"
+   ]
+  },
+  "cases/public-dynatrace-account-resegmentation.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/icp-segmentation-territories.md",
+    "failure-modes/unbalanced-territories.md",
+    "metrics/accounts-per-rep.md"
    ]
   },
   "cases/public-ebay-paid-search.md": {
@@ -480,6 +527,26 @@
     "metrics/deal-desk-turnaround-time.md"
    ]
   },
+  "cases/public-gitlab-lead-ownership-rules.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/lead-lifecycle.md",
+    "failure-modes/unassigned-leads.md",
+    "failure-modes/uneven-lead-distribution.md",
+    "metrics/unassigned-lead-rate.md"
+   ]
+  },
+  "cases/public-gitlab-win-rate-definition.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/reporting-dashboards.md",
+    "failure-modes/undefined-win-rate.md",
+    "metrics/metric-definition-coverage.md",
+    "metrics/opportunity-win-rate.md"
+   ]
+  },
   "cases/public-honeycomb-partner-registration.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
@@ -488,6 +555,15 @@
     "areas/sdr-bdr.md",
     "connective/lead-lifecycle.md",
     "failure-modes/pipeline-credit-disputed.md"
+   ]
+  },
+  "cases/public-hp-quarter-end-discount-pattern.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/sales.md",
+    "failure-modes/early-discounting.md",
+    "metrics/gross-margin.md"
    ]
   },
   "cases/public-ibm-ontarget-wallet.md": {
@@ -507,6 +583,14 @@
     "failure-modes/comp-pays-wrong-behaviour.md"
    ]
   },
+  "cases/public-inspire-launch-before-contracting.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/cpq-quoting.md",
+    "failure-modes/product-launched-before-quoting-ready.md"
+   ]
+  },
   "cases/public-intercom-billing-cutover.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
@@ -524,6 +608,16 @@
     "areas/customer-support.md",
     "failure-modes/sla-breaches-not-tracked.md",
     "failure-modes/untiered-support-load.md"
+   ]
+  },
+  "cases/public-jackson-water-unbilled.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/billing-collections.md",
+    "connective/systems.md",
+    "failure-modes/unbilled-usage.md",
+    "metrics/unbilled-usage-rate.md"
    ]
   },
   "cases/public-linkedin-account-prioritizer.md": {
@@ -552,6 +646,16 @@
     "connective/revenue-forecasting.md"
    ]
   },
+  "cases/public-marvell-quarter-end-pull-ins.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md",
+    "connective/revenue-forecasting.md",
+    "failure-modes/early-discounting.md",
+    "failure-modes/quota-without-capacity.md"
+   ]
+  },
   "cases/public-meritage-field-coverage.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
@@ -559,6 +663,15 @@
     "areas/sales.md",
     "connective/enablement-playbooks.md",
     "connective/icp-segmentation-territories.md"
+   ]
+  },
+  "cases/public-merrill-lynch-account-distribution.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/lead-lifecycle.md",
+    "failure-modes/uneven-lead-distribution.md",
+    "metrics/lead-distribution-balance.md"
    ]
   },
   "cases/public-mongodb-usage-comp.md": {
@@ -589,12 +702,30 @@
     "areas/renewals-expansion.md"
    ]
   },
+  "cases/public-peninsula-performance-lead-allocation.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/lead-lifecycle.md",
+    "failure-modes/uneven-lead-distribution.md",
+    "metrics/lead-distribution-balance.md"
+   ]
+  },
   "cases/public-precision-lead-scoring.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
    "lessons": [
     "areas/sdr-bdr.md",
     "connective/lead-lifecycle.md"
+   ]
+  },
+  "cases/public-rbs-natwest-unowned-sales-guide.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/sales.md",
+    "connective/enablement-playbooks.md",
+    "failure-modes/stale-playbooks-and-battlecards.md"
    ]
   },
   "cases/public-retool-payment-recovery.md": {
@@ -667,6 +798,17 @@
     "connective/gtm-planning-quotas.md"
    ]
   },
+  "cases/public-synchronoss-side-letters.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/closed-won-handoff.md",
+    "areas/finance-revenue-recognition.md",
+    "failure-modes/booked-deal-differs-from-contract.md",
+    "failure-modes/quote-order-mismatch.md",
+    "metrics/booking-accuracy.md"
+   ]
+  },
   "cases/public-toast-finance-lift.md": {
    "status": "not_testable",
    "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
@@ -682,6 +824,45 @@
     "failure-modes/forecast-without-category-rules.md",
     "failure-modes/unenforced-stage-requirements.md",
     "metrics/commit-evidence-coverage.md"
+   ]
+  },
+  "cases/public-unity-runtime-fee.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/billing-collections.md",
+    "areas/cpq-quoting.md",
+    "failure-modes/pricing-change-surprises-customers.md"
+   ]
+  },
+  "cases/public-veritas-manual-order-entry.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "areas/closed-won-handoff.md",
+    "areas/finance-revenue-recognition.md",
+    "failure-modes/quote-order-mismatch.md",
+    "metrics/booking-accuracy.md"
+   ]
+  },
+  "cases/public-wells-fargo-unattainable-sales-goals.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/gtm-planning-quotas.md",
+    "failure-modes/comp-pays-wrong-behaviour.md",
+    "failure-modes/quota-without-capacity.md",
+    "metrics/quota-attainment.md"
+   ]
+  },
+  "cases/public-xl-fleet-stale-pipeline.md": {
+   "status": "not_testable",
+   "reason": "One company's published or first-hand story: evidence, with no rule a skill could apply. What it teaches is tested on the pages it illustrates.",
+   "lessons": [
+    "connective/pipeline-management.md",
+    "failure-modes/fixed-coverage-rule.md",
+    "failure-modes/stale-pipeline.md",
+    "metrics/pipeline-coverage.md"
    ]
   },
   "cases/public-yoursurprise-currency.md": {
@@ -2646,6 +2827,10 @@
     }
    ]
   },
+  "metrics/arr-growth-rate.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
+  },
   "metrics/arr-per-employee.md": {
    "status": "tested",
    "grades": "value",
@@ -2670,6 +2855,10 @@
     }
    ]
   },
+  "metrics/average-contract-value.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
+  },
   "metrics/average-discount-by-band.md": {
    "status": "tested",
    "grades": "value",
@@ -2681,6 +2870,14 @@
      ]
     }
    ]
+  },
+  "metrics/average-revenue-per-account.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
+  },
+  "metrics/bad-debt-rate.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet; revops-billing-collections recognises written-off invoices but does not compute this rate."
   },
   "metrics/booking-accuracy.md": {
    "status": "tested",
@@ -2772,6 +2969,10 @@
    ],
    "gap": "the skill reports how many deals moved out of the quarter, not the rate over deals open at the start"
   },
+  "metrics/collection-effectiveness-index.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
+  },
   "metrics/commit-bridge.md": {
    "status": "not_testable",
    "reason": "Computed by the deal inspection skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
@@ -2835,6 +3036,14 @@
     }
    ]
   },
+  "metrics/cost-per-lead.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
+  },
+  "metrics/cost-per-opportunity.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
+  },
   "metrics/crm-update-cutoff-compliance.md": {
    "status": "tested",
    "grades": "value",
@@ -2861,6 +3070,10 @@
      "cited": true
     }
    ]
+  },
+  "metrics/customer-count.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
   },
   "metrics/customer-lifetime-value.md": {
    "status": "tested",
@@ -2965,6 +3178,10 @@
    "reason": "Computed by the account plays skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
    "skill_gap": true
   },
+  "metrics/expansion-rate.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
+  },
   "metrics/first-response-time.md": {
    "status": "tested",
    "grades": "value",
@@ -3014,6 +3231,10 @@
      ]
     }
    ]
+  },
+  "metrics/gross-renewal-rate.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
   },
   "metrics/gross-revenue-retention.md": {
    "status": "tested",
@@ -3168,6 +3389,10 @@
     }
    ]
   },
+  "metrics/marketing-roi.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
+  },
   "metrics/marketing-spend-ratio.md": {
    "status": "tested",
    "grades": "value",
@@ -3226,6 +3451,10 @@
      ]
     }
    ]
+  },
+  "metrics/net-promoter-score.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet; revops-renewals reads an NPS answer per account as one health-score input, which is not this metric."
   },
   "metrics/net-revenue-retention.md": {
    "status": "tested",
@@ -3312,6 +3541,10 @@
      ]
     }
    ]
+  },
+  "metrics/pipeline-created.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet; revops-marketing-performance reports the total of new pipeline created as the denominator of sourced pipeline share, but no world key grades that total."
   },
   "metrics/pipeline-per-sdr.md": {
    "status": "tested",

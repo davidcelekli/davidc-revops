@@ -288,6 +288,9 @@ Examples:
 - [MQL acceptance rate](../metrics/mql-acceptance-rate.md): whether sales accepts what marketing sends.
 - [PQA conversion to opportunity](../metrics/pqa-to-opportunity-rate.md): whether product signals reach sales.
 - [Time to first touch](../metrics/time-to-first-touch.md): whether demand marketing paid for is followed up while it is warm.
+- [Pipeline created](../metrics/pipeline-created.md): how much qualified pipeline each period adds, by source, before any share is computed.
+- [Cost per lead](../metrics/cost-per-lead.md) and [Cost per opportunity](../metrics/cost-per-opportunity.md): what demand costs at each step; judge leads by what they turn into.
+- [Marketing ROI](../metrics/marketing-roi.md): return on spend by channel, on gross profit and with an attribution window longer than the sales cycle.
 
 ## Failure modes
 

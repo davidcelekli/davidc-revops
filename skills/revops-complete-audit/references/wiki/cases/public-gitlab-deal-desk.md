@@ -4,7 +4,8 @@ title: "Public case: GitLab's published deal desk process and its service levels
 description: "How GitLab runs its deal desk in the open: case-based intake, written service levels, approval rules and quarterly results against target, including a missed quarter."
 status: stable
 tags: [case, public, deal-desk]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-case-profile: { size: enterprise, offering: software-platform, complexity: complex-deal, ownership: public, era: 2023 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: gitdd, resource: /sources/gitlab-deal-desk.md }
   - { id: gitkpi, resource: /sources/gitlab-deal-desk-kpis.md }
@@ -63,6 +64,12 @@ The handbook sets out the rules that the desk runs on:
 - Use deal-size floors to decide where legal effort goes, rather than negotiating every contract.[^gitstages]
 - Measure accuracy as well as speed. A fast desk that sends deals back to be fixed is not fast.[^gitkpi]
 - Templates to reuse: [Deal desk intake form and SLA](../templates/deal-desk-intake-form.md) and [Discount approval matrix](../templates/discount-approval-matrix.md).
+
+## How it transfers
+
+- **What carries over:** Every deal-desk request goes through a case on the opportunity, with written response and resolution targets, and results against those targets are published each quarter, including misses.[^gitdd][^gitkpi]
+- **What was specific to this case:** GitLab is a large, sales-led company selling to enterprises, handling over 12,000 deal-desk cases in a quarter, with legal thresholds of $25,000 and $100,000 set for its own deal sizes.[^gitdd][^gitkpi][^gitstages]
+- **For a smaller or differently priced company:** Keep, for a company with a few hundred deals a quarter, the case-on-the-opportunity rule and one response target, set the legal-review floor near its own median deal size, and count finance rejections as well as turnaround.
 
 [^gitdd]: GitLab Handbook, Deal Desk.
 [^gitkpi]: GitLab Handbook, deal desk and order management KPI results.

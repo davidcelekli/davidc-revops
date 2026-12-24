@@ -251,6 +251,23 @@
       ]
     },
     {
+      "path": "/cases/public-air-canada-chatbot-liability.md",
+      "type": "Case Study",
+      "title": "Public case: Air Canada held liable for its website chatbot's wrong fare advice (2024)",
+      "description": "A Canadian tribunal found in February 2024 that Air Canada had not taken reasonable care over its support chatbot's accuracy and rejected its argument that it was not liable for what the chatbot said.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "ai",
+        "customer-support"
+      ],
+      "case_profile": {
+        "industry": "airline",
+        "era": "2024"
+      }
+    },
+    {
       "path": "/cases/public-allot-configurable-quotes.md",
       "type": "Case Study",
       "title": "Allot: Product compatibility and margin at quote approval",
@@ -259,7 +276,25 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {}
+    },
+    {
+      "path": "/cases/public-arca-territory-balance.md",
+      "type": "Case Study",
+      "title": "Public case: Embotelladoras ARCA replaces hand-drawn, unbalanced sales territories with a balancing model (2010)",
+      "description": "A Mexican Coca-Cola bottler's hand-drawn Monterrey territories were up to 25 percent off target on customers and demand; a model held all 50 within 5 percent and cut workload spread by 24 percent.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "territories"
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "soft drink bottling and distribution",
+        "era": "2010"
+      }
     },
     {
       "path": "/cases/public-bag-late-targets.md",
@@ -272,7 +307,32 @@
         "public",
         "compensation",
         "legal"
-      ]
+      ],
+      "case_profile": {
+        "era": "2025"
+      }
+    },
+    {
+      "path": "/cases/public-blackline-security-review-slips.md",
+      "type": "Case Study",
+      "title": "Public case: BlackLine's deals slip as buyers' security, risk and compliance teams join longer reviews (2026)",
+      "description": "On its Q2 2026 call BlackLine said about $8 million of expected deals slipped as buyers ran longer evaluations that pulled in security, risk, compliance and IT reviewers, adding about 40–45 days to enterprise cycles.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "procurement",
+        "security",
+        "pipeline"
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "complexity": "complex-deal",
+        "data-sensitivity": "sensitive-data",
+        "industry": "financial close and accounting software",
+        "ownership": "public",
+        "era": "2026"
+      }
     },
     {
       "path": "/cases/public-cms-technical-eligibility.md",
@@ -283,7 +343,33 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "complexity": "complex-deal",
+        "industry": "US federal procurement",
+        "era": "2018"
+      }
+    },
+    {
+      "path": "/cases/public-computer-associates-unsigned-contracts.md",
+      "type": "Case Study",
+      "title": "Public case: Computer Associates charged over software contracts signed after quarter end (1998–2000, charged 2004)",
+      "description": "The SEC alleged Computer Associates kept its books open after quarter end and recognised over $3.3 billion from at least 363 software contracts not yet executed; the company settled and accepted responsibility.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "closed-won",
+        "revenue-recognition",
+        "enforcement"
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "industry": "software",
+        "ownership": "public",
+        "era": "2004"
+      }
     },
     {
       "path": "/cases/public-daikin-quota-compensation.md",
@@ -294,7 +380,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "manufacturing"
+      }
     },
     {
       "path": "/cases/public-datadog-land-and-expand.md",
@@ -308,7 +398,21 @@
         "usage-based",
         "plg",
         "expansion"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "motion": [
+          "plg",
+          "inside-sales",
+          "partner-channel",
+          "hybrid-motion"
+        ],
+        "model": "usage-based",
+        "offering": "software-platform",
+        "industry": "observability software",
+        "ownership": "public",
+        "era": "2026"
+      }
     },
     {
       "path": "/cases/public-duolingo-streak-revival.md",
@@ -320,7 +424,32 @@
         "case",
         "public",
         "win-back"
-      ]
+      ],
+      "case_profile": {
+        "industry": "consumer learning app",
+        "ownership": "public",
+        "era": "2026"
+      }
+    },
+    {
+      "path": "/cases/public-dynatrace-account-resegmentation.md",
+      "type": "Case Study",
+      "title": "Public case: Dynatrace re-segments toward its largest accounts and moves over 30% of accounts to new reps (2024)",
+      "description": "Dynatrace said in May 2024 that its Global 500 sellers each covered too many accounts while investment sat in the mid-commercial segment, and re-cut coverage so that more than 30% of accounts changed rep.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "territories",
+        "segmentation"
+      ],
+      "case_profile": {
+        "motion": "partner-channel",
+        "offering": "software-platform",
+        "industry": "observability software",
+        "ownership": "public",
+        "era": "2024"
+      }
     },
     {
       "path": "/cases/public-ebay-paid-search.md",
@@ -331,7 +460,10 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "era": "2014"
+      }
     },
     {
       "path": "/cases/public-elastic-segmentation-reforecast.md",
@@ -345,7 +477,14 @@
         "planning",
         "forecasting",
         "territories"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "industry": "search and observability software",
+        "ownership": "public",
+        "era": "2024"
+      }
     },
     {
       "path": "/cases/public-fonio-first-revops-hire.md",
@@ -356,7 +495,10 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "size": "early-stage"
+      }
     },
     {
       "path": "/cases/public-gainsight-renewal-signals.md",
@@ -367,7 +509,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "era": "2017"
+      }
     },
     {
       "path": "/cases/public-gina-tricot-reporting.md",
@@ -378,7 +524,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "fashion retail"
+      }
     },
     {
       "path": "/cases/public-github-sponsors-disputes.md",
@@ -389,7 +539,10 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "industry": "open-source sponsorship payments"
+      }
     },
     {
       "path": "/cases/public-gitlab-deal-desk.md",
@@ -401,7 +554,47 @@
         "case",
         "public",
         "deal-desk"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "complexity": "complex-deal",
+        "ownership": "public",
+        "era": "2023"
+      }
+    },
+    {
+      "path": "/cases/public-gitlab-lead-ownership-rules.md",
+      "type": "Case Study",
+      "title": "Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)",
+      "description": "GitLab's public handbook sets where every lead goes when its owner leaves, and how much of the lead flow a new SDR gets each month of ramp; a published practice, not a reported failure.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "routing",
+        "lead-lifecycle"
+      ],
+      "case_profile": {
+        "ownership": "public",
+        "era": "2023"
+      }
+    },
+    {
+      "path": "/cases/public-gitlab-win-rate-definition.md",
+      "type": "Case Study",
+      "title": "Public case: GitLab narrows and qualifies its win rate in its public handbook (2019–2021)",
+      "description": "GitLab's public handbook narrowed its win rate to sales-assisted deals, added a separate close rate, and warned that recent win rates read high; a services team later wrote down its own win rate.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "pipeline",
+        "reporting"
+      ],
+      "case_profile": {
+        "era": "2019"
+      }
     },
     {
       "path": "/cases/public-honeycomb-partner-registration.md",
@@ -412,7 +605,32 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "motion": "partner-channel",
+        "industry": "observability"
+      }
+    },
+    {
+      "path": "/cases/public-hp-quarter-end-discount-pattern.md",
+      "type": "Case Study",
+      "title": "Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)",
+      "description": "The SEC found that HP managers used ever larger quarter-end discounts to pull printing-supplies sales forward, until the channel expected them and HP took a $450 million inventory reduction.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "deal-desk",
+        "sales"
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "motion": "partner-channel",
+        "offering": "physical-product",
+        "industry": "printing supplies",
+        "ownership": "public",
+        "era": "2016"
+      }
     },
     {
       "path": "/cases/public-ibm-ontarget-wallet.md",
@@ -424,7 +642,10 @@
         "case",
         "public",
         "expansion"
-      ]
+      ],
+      "case_profile": {
+        "era": "2010"
+      }
     },
     {
       "path": "/cases/public-ibm-uncapped-commissions.md",
@@ -437,7 +658,30 @@
         "public",
         "compensation",
         "legal"
-      ]
+      ],
+      "case_profile": {
+        "era": "2006"
+      }
+    },
+    {
+      "path": "/cases/public-inspire-launch-before-contracting.md",
+      "type": "Case Study",
+      "title": "Public case: Inspire Medical cuts its outlook after launching a device centres could not yet buy (2025)",
+      "description": "Inspire Medical Systems fully launched Inspire V in May 2025 while centres still had to complete training, contracting and onboarding before buying it; in August it cut its 2025 revenue outlook, saying the launch was slower than expected.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "cpq",
+        "planning"
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "complexity": "complex-deal",
+        "industry": "medical devices",
+        "ownership": "public",
+        "era": "2025"
+      }
     },
     {
       "path": "/cases/public-intercom-billing-cutover.md",
@@ -448,7 +692,10 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "motion": "hybrid-motion"
+      }
     },
     {
       "path": "/cases/public-intercom-support-pilot.md",
@@ -459,7 +706,28 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {}
+    },
+    {
+      "path": "/cases/public-jackson-water-unbilled.md",
+      "type": "Case Study",
+      "title": "Public case: Jackson, Mississippi residents report no water bills after a meter and billing rollout (2020)",
+      "description": "Jackson's contract with Siemens, signed at the end of 2012, for new meters and a billing system was followed by residents reporting months or years without bills; the city sued and announced an $89.8 million settlement in 2020.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "billing",
+        "usage-based",
+        "revenue-leakage"
+      ],
+      "case_profile": {
+        "model": "usage-based",
+        "industry": "municipal water utility",
+        "ownership": "public-sector",
+        "era": "2020"
+      }
     },
     {
       "path": "/cases/public-linkedin-account-prioritizer.md",
@@ -471,7 +739,10 @@
         "case",
         "public",
         "expansion"
-      ]
+      ],
+      "case_profile": {
+        "era": "2023"
+      }
     },
     {
       "path": "/cases/public-lowes-incident-learning.md",
@@ -482,7 +753,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "industry": "retail ecommerce",
+        "era": "2021"
+      }
     },
     {
       "path": "/cases/public-m4-forecast-benchmarks.md",
@@ -493,7 +768,32 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "industry": "forecasting research",
+        "era": "2020"
+      }
+    },
+    {
+      "path": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "type": "Case Study",
+      "title": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)",
+      "description": "The SEC found that Marvell replaced bottom-up targets with top-down ones its sales staff called unrealistic, then used rebates, discounts and free product to pull future sales into the quarter.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "planning",
+        "deal-desk",
+        "forecasting"
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "physical-product",
+        "industry": "semiconductors",
+        "ownership": "public",
+        "era": "2015"
+      }
     },
     {
       "path": "/cases/public-meritage-field-coverage.md",
@@ -504,7 +804,29 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "motion": "partner-channel",
+        "industry": "homebuilding"
+      }
+    },
+    {
+      "path": "/cases/public-merrill-lynch-account-distribution.md",
+      "type": "Case Study",
+      "title": "Public case: Merrill Lynch account distributions that rewarded past success (2012)",
+      "description": "A US appeals court let black brokers challenge, as a class, Merrill Lynch's rule of handing departing brokers' accounts to the brokers with the best records; the case settled for $160 million with changes to account distribution.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "routing",
+        "lead-lifecycle"
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "industry": "securities brokerage",
+        "era": "2012"
+      }
     },
     {
       "path": "/cases/public-mongodb-usage-comp.md",
@@ -517,7 +839,19 @@
         "public",
         "usage-based",
         "compensation"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "motion": "hybrid-motion",
+        "model": [
+          "usage-based",
+          "hybrid-pricing"
+        ],
+        "offering": "software-platform",
+        "industry": "cloud database software",
+        "ownership": "public",
+        "era": "2024"
+      }
     },
     {
       "path": "/cases/public-okta-capacity-reforecast.md",
@@ -530,7 +864,14 @@
         "public",
         "planning",
         "forecasting"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "industry": "identity software",
+        "ownership": "public",
+        "era": "2022"
+      }
     },
     {
       "path": "/cases/public-output-pause-and-dunning.md",
@@ -541,7 +882,28 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "music software"
+      }
+    },
+    {
+      "path": "/cases/public-peninsula-performance-lead-allocation.md",
+      "type": "Case Study",
+      "title": "Public case: Peninsula gives its best leads to last quarter's top sellers (2017 judgment)",
+      "description": "A UK employment tribunal found Peninsula allocated premier leads and seminars by recent performance, so a salesman returning from sick leave got none, and he read it as being undermined.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "routing",
+        "lead-lifecycle"
+      ],
+      "case_profile": {
+        "motion": "field-sales",
+        "era": "2017"
+      }
     },
     {
       "path": "/cases/public-precision-lead-scoring.md",
@@ -552,7 +914,28 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "industrial supply"
+      }
+    },
+    {
+      "path": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "type": "Case Study",
+      "title": "Public case: RBS and NatWest fined after their mortgage sales process and adviser guide had no owner (2014)",
+      "description": "The UK regulator found that for over a year no one at RBS and NatWest owned or updated the advised mortgage sales process, adviser guidance was out of date and process changes reached advisers without training.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "sales",
+        "enablement"
+      ],
+      "case_profile": {
+        "industry": "retail banking (mortgages)",
+        "era": "2014"
+      }
     },
     {
       "path": "/cases/public-retool-payment-recovery.md",
@@ -563,7 +946,12 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "motion": "plg",
+        "offering": "software-platform",
+        "industry": "software"
+      }
     },
     {
       "path": "/cases/public-salesforce-ai-agents-first-year.md",
@@ -577,7 +965,12 @@
         "ai-agents",
         "customer-support",
         "sdr-bdr"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "AI agent software",
+        "era": "2025"
+      }
     },
     {
       "path": "/cases/public-shopify-inbox-buyer-signals.md",
@@ -588,7 +981,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "merchant software"
+      }
     },
     {
       "path": "/cases/public-siebel-unsigned-contracts.md",
@@ -601,7 +998,14 @@
         "public",
         "forecasting",
         "sales"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "offering": "software-platform",
+        "industry": "CRM software",
+        "ownership": "public",
+        "era": "2005"
+      }
     },
     {
       "path": "/cases/public-snowflake-consumption-model.md",
@@ -615,7 +1019,18 @@
         "usage-based",
         "forecasting",
         "compensation"
-      ]
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "motion": [
+          "plg",
+          "partner-channel",
+          "hybrid-motion"
+        ],
+        "model": "usage-based",
+        "ownership": "public",
+        "era": "2025"
+      }
     },
     {
       "path": "/cases/public-snyder-wholesale-fulfillment.md",
@@ -626,7 +1041,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "vehicle performance products"
+      }
     },
     {
       "path": "/cases/public-street-onboarding-capacity.md",
@@ -637,7 +1056,31 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "property technology"
+      }
+    },
+    {
+      "path": "/cases/public-synchronoss-side-letters.md",
+      "type": "Case Study",
+      "title": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)",
+      "description": "An SEC order and press release describe Synchronoss deals in 2016 where side letters and separately dated agreements meant the booked licence differed from what the customer had actually agreed, leading to a restatement of about $190 million.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "closed-won",
+        "revenue-recognition",
+        "enforcement"
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "software and services for telecommunications companies",
+        "ownership": "public",
+        "era": "2016"
+      }
     },
     {
       "path": "/cases/public-toast-finance-lift.md",
@@ -648,7 +1091,12 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "market-focus": "vertical-saas",
+        "industry": "restaurant software"
+      }
     },
     {
       "path": "/cases/public-uipath-late-procurement-error.md",
@@ -661,7 +1109,90 @@
         "public",
         "forecasting",
         "sales"
-      ]
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "complexity": "complex-deal",
+        "industry": "automation software",
+        "ownership": "public",
+        "era": "2024"
+      }
+    },
+    {
+      "path": "/cases/public-unity-runtime-fee.md",
+      "type": "Case Study",
+      "title": "Public case: Unity announces a per-install fee, apologises and later cancels it (2023)",
+      "description": "Unity announced a per-install Runtime Fee in September 2023, revised it ten days later with an apology for not consulting customers, and cancelled it in September 2024 in favour of seat price rises.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "pricing",
+        "billing",
+        "usage-based"
+      ],
+      "case_profile": {
+        "model": "seat-subscription",
+        "offering": "software-platform",
+        "industry": "game engine software",
+        "era": "2023"
+      }
+    },
+    {
+      "path": "/cases/public-veritas-manual-order-entry.md",
+      "type": "Case Study",
+      "title": "Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005)",
+      "description": "VERITAS Software reported a material weakness for 2004 because information on manual customer orders was keyed into its order system without validation, causing revenue recognition errors.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "cpq",
+        "revenue-recognition"
+      ],
+      "case_profile": {
+        "offering": "software-platform",
+        "industry": "software",
+        "ownership": "public",
+        "era": "2005"
+      }
+    },
+    {
+      "path": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "type": "Case Study",
+      "title": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)",
+      "description": "Wells Fargo admitted that its Community Bank set sales plans seen internally as far above market opportunity, raised them through 2013 despite objections, and cut them mid-year without fixing them, until goals were scrapped in 2016.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "planning",
+        "quotas"
+      ],
+      "case_profile": {
+        "size": "enterprise",
+        "industry": "retail banking",
+        "era": "2010"
+      }
+    },
+    {
+      "path": "/cases/public-xl-fleet-stale-pipeline.md",
+      "type": "Case Study",
+      "title": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)",
+      "description": "The SEC found in 2023 that over 90% of the $220 million sales pipeline XL Fleet promoted in its 2020 SPAC merger was speculative, including stale CRM entries, and that it never used the conversion rate it claimed.",
+      "status": "draft",
+      "tags": [
+        "case",
+        "public",
+        "pipeline",
+        "forecasting"
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "hybrid systems for commercial fleet vehicles",
+        "ownership": "public",
+        "era": "2023"
+      }
     },
     {
       "path": "/cases/public-yoursurprise-currency.md",
@@ -672,7 +1203,11 @@
       "tags": [
         "case",
         "public"
-      ]
+      ],
+      "case_profile": {
+        "offering": "physical-product",
+        "industry": "retail"
+      }
     },
     {
       "path": "/connective/data-model.md",
@@ -1698,6 +2233,24 @@
       ]
     },
     {
+      "path": "/metrics/arr-growth-rate.md",
+      "type": "Metric",
+      "title": "ARR growth rate",
+      "description": "How much annual recurring revenue grew over the last 12 months: ending ARR against ARR a year earlier, as a percentage.",
+      "status": "draft",
+      "tags": [
+        "reporting",
+        "finance",
+        "board"
+      ],
+      "id": "revops.revops-operating-system.arr_growth_rate",
+      "synonyms": [
+        "ARR growth",
+        "year-over-year ARR growth",
+        "YoY ARR growth"
+      ]
+    },
+    {
       "path": "/metrics/arr-per-employee.md",
       "type": "Metric",
       "title": "ARR per employee (ARR per FTE)",
@@ -1730,6 +2283,25 @@
       ]
     },
     {
+      "path": "/metrics/average-contract-value.md",
+      "type": "Metric",
+      "title": "Average contract value (ACV)",
+      "description": "Average annualised recurring value of the deals won in a period, with the median and the deal count beside it.",
+      "status": "draft",
+      "tags": [
+        "sales",
+        "pricing",
+        "deal-desk"
+      ],
+      "id": "revops.sales-deal-execution.average_contract_value",
+      "synonyms": [
+        "ACV",
+        "average deal size",
+        "average selling price",
+        "ASP"
+      ]
+    },
+    {
       "path": "/metrics/average-discount-by-band.md",
       "type": "Metric",
       "title": "Average discount by band",
@@ -1740,6 +2312,43 @@
         "pricing"
       ],
       "id": "revops.sales-deal-execution.average_discount_by_band"
+    },
+    {
+      "path": "/metrics/average-revenue-per-account.md",
+      "type": "Metric",
+      "title": "Average revenue per account (ARPA)",
+      "description": "Recurring revenue per paying customer on a date: ARR or MRR divided by the customer count, with one-off fees and free users left out.",
+      "status": "draft",
+      "tags": [
+        "reporting",
+        "pricing",
+        "board"
+      ],
+      "id": "revops.revops-operating-system.average_revenue_per_account",
+      "synonyms": [
+        "ARPA",
+        "average revenue per customer",
+        "ARPC",
+        "ARR per customer"
+      ]
+    },
+    {
+      "path": "/metrics/bad-debt-rate.md",
+      "type": "Metric",
+      "title": "Bad debt rate",
+      "description": "Receivables written off as uncollectable over the trailing 12 months, as a share of invoiced revenue in the same window.",
+      "status": "draft",
+      "tags": [
+        "billing",
+        "collections",
+        "finance"
+      ],
+      "id": "revops.contract-to-cash.bad_debt_rate",
+      "synonyms": [
+        "bad debt ratio",
+        "write-off rate",
+        "bad debt expense ratio"
+      ]
     },
     {
       "path": "/metrics/booking-accuracy.md",
@@ -1834,6 +2443,22 @@
         "sales"
       ],
       "id": "revops.sales-deal-execution.close_date_push_rate"
+    },
+    {
+      "path": "/metrics/collection-effectiveness-index.md",
+      "type": "Metric",
+      "title": "Collection effectiveness index (CEI)",
+      "description": "Of the receivables that could have been collected in a month, the share that was: a measure of collection quality to read beside DSO.",
+      "status": "draft",
+      "tags": [
+        "billing",
+        "collections",
+        "finance"
+      ],
+      "id": "revops.contract-to-cash.collection_effectiveness_index",
+      "synonyms": [
+        "CEI"
+      ]
     },
     {
       "path": "/metrics/commit-bridge.md",
@@ -1932,6 +2557,40 @@
       ]
     },
     {
+      "path": "/metrics/cost-per-lead.md",
+      "type": "Metric",
+      "title": "Cost per lead (CPL)",
+      "description": "Marketing spend in a period divided by the new, de-duplicated leads it produced, reported by channel and source.",
+      "status": "draft",
+      "tags": [
+        "marketing",
+        "lead-lifecycle",
+        "efficiency"
+      ],
+      "id": "revops.marketing-demand.cost_per_lead",
+      "synonyms": [
+        "CPL"
+      ]
+    },
+    {
+      "path": "/metrics/cost-per-opportunity.md",
+      "type": "Metric",
+      "title": "Cost per opportunity",
+      "description": "Marketing spend in a period divided by the qualified new-business opportunities created from it, with cost per dollar of pipeline as a variant.",
+      "status": "draft",
+      "tags": [
+        "marketing",
+        "pipeline",
+        "efficiency"
+      ],
+      "id": "revops.marketing-demand.cost_per_opportunity",
+      "synonyms": [
+        "cost per SQO",
+        "cost per qualified opportunity",
+        "cost per pipeline opportunity"
+      ]
+    },
+    {
       "path": "/metrics/crm-update-cutoff-compliance.md",
       "type": "Metric",
       "title": "CRM update cutoff compliance",
@@ -1960,6 +2619,24 @@
       "synonyms": [
         "CAC",
         "blended CAC"
+      ]
+    },
+    {
+      "path": "/metrics/customer-count.md",
+      "type": "Metric",
+      "title": "Customer count",
+      "description": "Number of paying customers on a date, counted once per customer company, with free users, trials and test accounts left out.",
+      "status": "draft",
+      "tags": [
+        "reporting",
+        "board",
+        "data-quality"
+      ],
+      "id": "revops.revops-operating-system.customer_count",
+      "synonyms": [
+        "paying customers",
+        "logo count",
+        "number of customers"
       ]
     },
     {
@@ -2111,6 +2788,23 @@
       ]
     },
     {
+      "path": "/metrics/expansion-rate.md",
+      "type": "Metric",
+      "title": "Expansion rate",
+      "description": "Expansion ARR (upsell, cross-sell and price rises) from customers paying at the start of a 12-month window, as a share of their starting ARR.",
+      "status": "draft",
+      "tags": [
+        "expansion",
+        "renewals",
+        "customer-success"
+      ],
+      "id": "revops.renewal-expansion.expansion_rate",
+      "synonyms": [
+        "gross expansion rate",
+        "expansion ARR rate"
+      ]
+    },
+    {
       "path": "/metrics/first-response-time.md",
       "type": "Metric",
       "title": "First response time",
@@ -2167,6 +2861,24 @@
       "synonyms": [
         "GM",
         "subscription gross margin"
+      ]
+    },
+    {
+      "path": "/metrics/gross-renewal-rate.md",
+      "type": "Metric",
+      "title": "Gross renewal rate",
+      "description": "Of the contract value that came up for renewal in a period, the share renewed, capped at its prior value so upsell is left out.",
+      "status": "draft",
+      "tags": [
+        "renewals",
+        "retention",
+        "customer-success"
+      ],
+      "id": "revops.renewal-expansion.gross_renewal_rate",
+      "synonyms": [
+        "renewal rate",
+        "dollar renewal rate",
+        "available-to-renew rate"
       ]
     },
     {
@@ -2355,6 +3067,24 @@
       ]
     },
     {
+      "path": "/metrics/marketing-roi.md",
+      "type": "Metric",
+      "title": "Marketing ROI",
+      "description": "Margin attributable to marketing, net of marketing spend, divided by that spend; not the same as revenue-based return on ad spend.",
+      "status": "draft",
+      "tags": [
+        "marketing",
+        "efficiency",
+        "attribution"
+      ],
+      "id": "revops.marketing-demand.marketing_roi",
+      "synonyms": [
+        "return on marketing investment",
+        "ROMI",
+        "marketing return on investment"
+      ]
+    },
+    {
       "path": "/metrics/marketing-spend-ratio.md",
       "type": "Metric",
       "title": "Marketing spend ratio",
@@ -2409,6 +3139,23 @@
       "synonyms": [
         "net ARR",
         "NNARR"
+      ]
+    },
+    {
+      "path": "/metrics/net-promoter-score.md",
+      "type": "Metric",
+      "title": "Net Promoter Score (NPS)",
+      "description": "Share of respondents who would recommend the company (9–10 on a 0–10 scale) minus the share who would not (0–6), from −100 to +100.",
+      "status": "draft",
+      "tags": [
+        "customer-success",
+        "retention",
+        "survey"
+      ],
+      "id": "revops.delivery-customer-success.net_promoter_score",
+      "synonyms": [
+        "NPS",
+        "net promoter"
       ]
     },
     {
@@ -2525,6 +3272,24 @@
       "synonyms": [
         "coverage ratio",
         "to-go coverage"
+      ]
+    },
+    {
+      "path": "/metrics/pipeline-created.md",
+      "type": "Metric",
+      "title": "Pipeline created",
+      "description": "Value and number of qualified new and expansion opportunities created in a period, dated by when they were created.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "marketing",
+        "sales"
+      ],
+      "id": "revops.marketing-demand.pipeline_created",
+      "synonyms": [
+        "pipeline generated",
+        "new pipeline",
+        "pipeline generation"
       ]
     },
     {
@@ -3777,6 +4542,18 @@
       ]
     },
     {
+      "path": "/sources/accountingtools-cei-2026.md",
+      "type": "Source",
+      "title": "AccountingTools: Collection effectiveness index",
+      "description": "An accounting author's explanation of the collection effectiveness index, its formula and its limits (July 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing",
+        "collections"
+      ]
+    },
+    {
       "path": "/sources/acma-avoid-sending-spam.md",
       "type": "Source",
       "title": "ACMA: avoid sending spam",
@@ -3863,6 +4640,18 @@
       "tags": [
         "source",
         "planning"
+      ]
+    },
+    {
+      "path": "/sources/allianz-trade-cei.md",
+      "type": "Source",
+      "title": "Allianz Trade: Collection effectiveness index",
+      "description": "A trade-credit insurer's explainer on CEI, using a denominator without ending current receivables (undated).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing",
+        "collections"
       ]
     },
     {
@@ -3998,6 +4787,30 @@
       ]
     },
     {
+      "path": "/sources/atradius-us-payment-practices-2024.md",
+      "type": "Source",
+      "title": "Atradius: B2B payment practices trends, United States 2024",
+      "description": "A trade-credit insurer's survey of US companies' late payments and bad debts (fieldwork mid-2024).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing",
+        "collections"
+      ]
+    },
+    {
+      "path": "/sources/avepoint-10k-2025.md",
+      "type": "Source",
+      "title": "AvePoint: 10-K for 2025",
+      "description": "A public B2B SaaS company's annual report, including an NPS claim against a vendor benchmark.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
+      ]
+    },
+    {
       "path": "/sources/aws-marketplace-private-offers-docs.md",
       "type": "Source",
       "title": "Preparing a private offer for your AWS Marketplace product",
@@ -4017,6 +4830,18 @@
       "tags": [
         "source",
         "partners"
+      ]
+    },
+    {
+      "path": "/sources/baehre-2022-jams-nps-sales-growth.md",
+      "type": "Source",
+      "title": "Baehre et al.: The use of Net Promoter Score to predict sales growth (2022)",
+      "description": "Peer-reviewed test of NPS as a predictor of future sales growth, Journal of the Academy of Marketing Science.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "research",
+        "nps"
       ]
     },
     {
@@ -4083,6 +4908,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/bain-net-promoter-3-0-2021.md",
+      "type": "Source",
+      "title": "Reichheld, Darnell and Burns: Net Promoter 3.0 (Bain, 2021)",
+      "description": "Bain & Company reprint of the 2021 HBR article revising the Net Promoter System and adding Earned Growth.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
       ]
     },
     {
@@ -4174,6 +5011,31 @@
       ]
     },
     {
+      "path": "/sources/bccrt-moffatt-v-air-canada-2024.md",
+      "type": "Source",
+      "title": "Moffatt v. Air Canada, 2024 BCCRT 149 (British Columbia Civil Resolution Tribunal)",
+      "description": "Small claims decision holding Air Canada liable for wrong bereavement-fare advice given by the support chatbot on its website.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai",
+        "customer-support",
+        "court"
+      ]
+    },
+    {
+      "path": "/sources/bdo-cecl-non-financial-2022.md",
+      "type": "Source",
+      "title": "BDO: CECL for non-financial institutions",
+      "description": "An audit firm's practice aid on applying the current expected credit loss model (ASC 326) to trade receivables (August 2022).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "finance",
+        "billing"
+      ]
+    },
+    {
       "path": "/sources/benchmarkit-2025-site.md",
       "type": "Source",
       "title": "2025 B2B SaaS Benchmarks (web report)",
@@ -4196,6 +5058,17 @@
       ]
     },
     {
+      "path": "/sources/bentley-10k-2025.md",
+      "type": "Source",
+      "title": "Bentley Systems: 10-K for 2025",
+      "description": "An infrastructure engineering software company's annual report, with ARR at spot rates and ARR growth at constant currency.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting"
+      ]
+    },
+    {
       "path": "/sources/betrvg-87-codetermination.md",
       "type": "Source",
       "title": "Germany: Works Constitution Act section 87 (co-determination)",
@@ -4215,6 +5088,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/blake-nosko-tadelis-2015-ecta-paid-search.md",
+      "type": "Source",
+      "title": "Blake, Nosko and Tadelis: Consumer heterogeneity and paid search effectiveness (2015)",
+      "description": "Peer-reviewed field experiments on paid search returns at eBay, Econometrica.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "research",
+        "marketing"
       ]
     },
     {
@@ -4449,6 +5334,17 @@
       ]
     },
     {
+      "path": "/sources/chartmogul-acv-guide-2020.md",
+      "type": "Source",
+      "title": "ChartMogul: the leader's guide to annual contract value (ACV)",
+      "description": "A subscription analytics vendor's guide to ACV, TCV and ARR (November 2020).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "sales"
+      ]
+    },
+    {
       "path": "/sources/chartmogul-ai-churn-wave.md",
       "type": "Source",
       "title": "SaaS retention: the AI churn wave",
@@ -4460,6 +5356,28 @@
       ]
     },
     {
+      "path": "/sources/chartmogul-arpa-help.md",
+      "type": "Source",
+      "title": "ChartMogul help centre: average revenue per account (ARPA) chart",
+      "description": "A subscription analytics vendor's definition of ARPA and which customers it counts.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting"
+      ]
+    },
+    {
+      "path": "/sources/chartmogul-billing-report-2025.md",
+      "type": "Source",
+      "title": "ChartMogul: SaaS billing report 2025",
+      "description": "A subscription analytics vendor's benchmark of billing terms and retention by ARPA band, 2,500+ companies, 2024 data.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting"
+      ]
+    },
+    {
       "path": "/sources/chartmogul-conversion-2026.md",
       "type": "Source",
       "title": "ChartMogul: SaaS conversion report",
@@ -4468,6 +5386,17 @@
       "tags": [
         "source",
         "pipeline"
+      ]
+    },
+    {
+      "path": "/sources/chartmogul-expansion-refresher-2018.md",
+      "type": "Source",
+      "title": "ChartMogul: SaaS metrics refresher, expansion",
+      "description": "A subscription-analytics vendor's note on expansion MRR, citing a 2017 private SaaS survey (September 2018).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "expansion"
       ]
     },
     {
@@ -4604,6 +5533,17 @@
       ]
     },
     {
+      "path": "/sources/clarivate-10k-fy2025.md",
+      "type": "Source",
+      "title": "Clarivate: 10-K for 2025",
+      "description": "An information-services company's annual report, with an annual renewal rate on the value up for renewal.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals"
+      ]
+    },
+    {
       "path": "/sources/clay-anthropic-case-study.md",
       "type": "Source",
       "title": "How Anthropic 3x'd enrichment coverage with Clay",
@@ -4645,6 +5585,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/clearinghouse-mcreynolds-merrill-settlement.md",
+      "type": "Source",
+      "title": "Civil Rights Litigation Clearinghouse: McReynolds v. Merrill Lynch & Co. case summary",
+      "description": "A university case database's summary of the Merrill Lynch broker discrimination case, including the 2013 settlement and its programmatic relief.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
       ]
     },
     {
@@ -4745,6 +5697,18 @@
       "tags": [
         "source",
         "deal-desk"
+      ]
+    },
+    {
+      "path": "/sources/computer-associates-8k-2004-dpa.md",
+      "type": "Source",
+      "title": "Computer Associates Form 8-K on the deferred prosecution agreement and SEC consent judgment (2004)",
+      "description": "Company filing describing its 2004 deferred prosecution agreement, SEC final consent judgment, $225 million restitution fund and Independent Examiner.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "filing",
+        "revenue-recognition"
       ]
     },
     {
@@ -4859,6 +5823,41 @@
       ]
     },
     {
+      "path": "/sources/crf-nsdtr-definitions.md",
+      "type": "Source",
+      "title": "Credit Research Foundation: directions, formulas and definitions for the NSDTR",
+      "description": "The formulas a US credit-management research body uses for its quarterly receivables survey, including CEI, DSO and best possible DSO.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing",
+        "collections"
+      ]
+    },
+    {
+      "path": "/sources/crf-nsdtr-results-q3-2026.md",
+      "type": "Source",
+      "title": "Credit Research Foundation: National Summary of Domestic Trade Receivables, results summary (Q3 2026)",
+      "description": "Quarterly median receivables measures, including the collection effectiveness index, from a US credit-management research body (third quarter 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing",
+        "collections"
+      ]
+    },
+    {
+      "path": "/sources/crowdstrike-10k-fy2026.md",
+      "type": "Source",
+      "title": "CrowdStrike: 10-K for fiscal 2026",
+      "description": "A public security software company's annual report for the year to 31 January 2026, with its ARR definition and growth.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting"
+      ]
+    },
+    {
       "path": "/sources/crowdstrike-q4-fy2025-8k.md",
       "type": "Source",
       "title": "CrowdStrike: fourth quarter fiscal 2025 results (Form 8-K exhibit)",
@@ -4937,6 +5936,18 @@
       ]
     },
     {
+      "path": "/sources/customergauge-b2b-nps-benchmarks-2026.md",
+      "type": "Source",
+      "title": "CustomerGauge: B2B NPS benchmarks by industry (2026)",
+      "description": "Vendor benchmark of self-reported NPS from B2B customer experience programmes.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
+      ]
+    },
+    {
       "path": "/sources/customerthink-diorio-revops-review-2024.md",
       "type": "Source",
       "title": "Book review: a visionary system for managing revenue growth",
@@ -4945,6 +5956,18 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/cwan-10k-2025.md",
+      "type": "Source",
+      "title": "Clearwater Analytics: 10-K for 2025",
+      "description": "A public B2B SaaS company's annual report, including its definition of NPS.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
       ]
     },
     {
@@ -5036,6 +6059,18 @@
       ]
     },
     {
+      "path": "/sources/dehaan-verhoef-wiesel-2015-ijrm-feedback-metrics.md",
+      "type": "Source",
+      "title": "de Haan, Verhoef and Wiesel: The predictive ability of different customer feedback metrics for retention (2015)",
+      "description": "Peer-reviewed comparison of satisfaction, NPS and Customer Effort Score as predictors of retention.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "research",
+        "nps"
+      ]
+    },
+    {
       "path": "/sources/deloitte-asc606-2025.md",
       "type": "Source",
       "title": "Deloitte: revenue recognition, the five steps",
@@ -5091,6 +6126,18 @@
       ]
     },
     {
+      "path": "/sources/doj-wells-fargo-statement-of-facts-2020.md",
+      "type": "Source",
+      "title": "US Department of Justice: Wells Fargo statement of facts (2020)",
+      "description": "Exhibit A to Wells Fargo's 2020 deferred prosecution agreement: facts the bank admitted about Community Bank sales goals set far above market opportunity, 2002–2016.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "planning",
+        "quotas"
+      ]
+    },
+    {
       "path": "/sources/dreamdata-win-rate.md",
       "type": "Source",
       "title": "Dreamdata: how to calculate and improve your B2B win rate",
@@ -5121,6 +6168,30 @@
       "tags": [
         "source",
         "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/dynatrace-q1-fy2025-call.md",
+      "type": "Source",
+      "title": "Dynatrace: Q1 fiscal 2025 earnings call",
+      "description": "Dynatrace's earnings call of 7 August 2024, reporting that territory and account coverage changes were completed in April 2024 and describing the result.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "territories",
+        "segmentation"
+      ]
+    },
+    {
+      "path": "/sources/dynatrace-q4-fy2024-call.md",
+      "type": "Source",
+      "title": "Dynatrace: Q4 fiscal 2024 earnings call",
+      "description": "Dynatrace's earnings call of 15 May 2024, announcing a re-segmentation toward the Global 500 that moved more than 30% of accounts to new reps.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "territories",
+        "segmentation"
       ]
     },
     {
@@ -5292,6 +6363,19 @@
       ]
     },
     {
+      "path": "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md",
+      "type": "Source",
+      "title": "FCA Final Notice: The Royal Bank of Scotland plc and National Westminster Bank Plc (2014)",
+      "description": "UK Financial Conduct Authority penalty notice on advised mortgage sales from June 2011 to March 2013, including a sales process with no owner and out-of-date adviser guidance.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "enforcement",
+        "sales",
+        "enablement"
+      ]
+    },
+    {
       "path": "/sources/fcc-tcpa-robocalls-texts.md",
       "type": "Source",
       "title": "FCC: stop unwanted robocalls and texts; TCPA revocation order (2026)",
@@ -5301,6 +6385,18 @@
         "source",
         "compliance",
         "outbound"
+      ]
+    },
+    {
+      "path": "/sources/fdic-oig-wells-fargo-3b-2020.md",
+      "type": "Source",
+      "title": "FDIC OIG (reposting DOJ): Wells Fargo agrees to pay $3 billion (2020)",
+      "description": "The Justice Department's announcement of Wells Fargo's $3 billion resolution over sales practices, as reposted by the FDIC Office of Inspector General.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "planning",
+        "quotas"
       ]
     },
     {
@@ -5403,6 +6499,17 @@
       ]
     },
     {
+      "path": "/sources/firstpagesage-cost-per-lead-2026.md",
+      "type": "Source",
+      "title": "First Page Sage: Average cost per lead by industry",
+      "description": "Marketing agency's CPL table by industry and channel type, updated December 2026.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing"
+      ]
+    },
+    {
       "path": "/sources/firstround-berner-cs-2024.md",
       "type": "Source",
       "title": "A customer success masterclass | Stephanie Berner (LinkedIn)",
@@ -5499,6 +6606,18 @@
       "tags": [
         "source",
         "public-case"
+      ]
+    },
+    {
+      "path": "/sources/fool-blackline-q2-2026-call.md",
+      "type": "Source",
+      "title": "BlackLine (BL) Q2 2026 earnings call transcript",
+      "description": "Motley Fool transcript of BlackLine's second quarter 2026 call, where management put about $8 million of slipped deals down to longer buyer evaluations involving security, risk and compliance teams.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "procurement",
+        "security"
       ]
     },
     {
@@ -5786,6 +6905,17 @@
       "tags": [
         "source",
         "public-case"
+      ]
+    },
+    {
+      "path": "/sources/gameworldobserver-unity-runtime-fee-2023.md",
+      "type": "Source",
+      "title": "Game World Observer: Unity pricing update explained (2023)",
+      "description": "Trade-press report setting out the terms of Unity's per-install Runtime Fee on the day it was announced.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pricing"
       ]
     },
     {
@@ -6086,6 +7216,17 @@
       ]
     },
     {
+      "path": "/sources/gitlab-handbook-lead-lifecycle.md",
+      "type": "Source",
+      "title": "GitLab Handbook: lead lifecycle management",
+      "description": "A public company's lead and contact statuses, lifecycle classification fields and offboarding reassignment rules (live page).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle"
+      ]
+    },
+    {
       "path": "/sources/gitlab-handbook-usergems-champions.md",
       "type": "Source",
       "title": "GitLab handbook: tracking past champions who change jobs",
@@ -6116,6 +7257,66 @@
       "tags": [
         "source",
         "pipeline"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-close-rate-2019.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 33634: close rate added beside win rate",
+      "description": "A merged change to GitLab's public sales handbook, October 2019, adding a close rate measured against created opportunities to tell it apart from win rate.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "reporting"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-ps-win-rate-2021.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 93503: professional services win rate tracked outside the CRM",
+      "description": "A merged change to GitLab's public handbook, November 2021, defining a professional services win rate tracked in scoping issues rather than the CRM.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "reporting"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-sdr-routing-levels-2023.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 120463: SDR lead routing levels update",
+      "description": "A merged change to GitLab's public sales development handbook tying each new SDR's lead share and quota to a monthly ramp schedule, February 2023.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-win-rate-explanation-2020.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 49711: why the recent win rate looks high",
+      "description": "A merged change to GitLab's public sales handbook, May 2020, warning that recent win rates read high because wins close faster than losses.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "reporting"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-mr-win-rate-sales-assisted-2019.md",
+      "type": "Source",
+      "title": "GitLab handbook merge request 25811: win rate limited to sales-assisted deals",
+      "description": "A merged change to GitLab's public sales handbook, July 2019, narrowing the win rate definition to sales-assisted opportunities.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "reporting"
       ]
     },
     {
@@ -6399,6 +7600,18 @@
       ]
     },
     {
+      "path": "/sources/gordon-et-al-2019-mksc-ad-measurement.md",
+      "type": "Source",
+      "title": "Gordon et al.: A comparison of approaches to advertising measurement (2019)",
+      "description": "Peer-reviewed comparison of randomised and observational ad measurement at Facebook, Marketing Science.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "research",
+        "marketing"
+      ]
+    },
+    {
       "path": "/sources/growth-unhinged-free-to-paid-2026.md",
       "type": "Source",
       "title": "A new look at free-to-paid conversion",
@@ -6531,6 +7744,18 @@
       ]
     },
     {
+      "path": "/sources/high-alpha-expansion-revenue-2026.md",
+      "type": "Source",
+      "title": "High Alpha: how expansion revenue drives sustainable SaaS growth (2026)",
+      "description": "High Alpha blog summary of its 2025 SaaS benchmarks on expansion revenue by ARR band.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "retention",
+        "expansion"
+      ]
+    },
+    {
       "path": "/sources/hightouch-dear-crm-2022.md",
       "type": "Source",
       "title": "Dear CRM",
@@ -6550,6 +7775,29 @@
       "tags": [
         "source",
         "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/hockeystack-acv-2025.md",
+      "type": "Source",
+      "title": "HockeyStack Labs: ACV, sales cycles and sales reps",
+      "description": "A marketing analytics vendor's analysis of deal size, cycle length and pipeline per rep across 54 B2B SaaS companies (December 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "sales",
+        "pipeline"
+      ]
+    },
+    {
+      "path": "/sources/hockeystack-labs-2024-benchmark.md",
+      "type": "Source",
+      "title": "HockeyStack Labs: 2024 benchmark report",
+      "description": "Attribution vendor's analysis of 2024 B2B marketing spend and opportunities across its customers.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing"
       ]
     },
     {
@@ -6866,6 +8114,62 @@
       ]
     },
     {
+      "path": "/sources/inspire-fy2025-10k.md",
+      "type": "Source",
+      "title": "Inspire Medical Systems: 10-K for fiscal 2025",
+      "description": "A medical device company's annual report for 2025, giving full-year revenue and describing confusion over the billing code for its new device.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing"
+      ]
+    },
+    {
+      "path": "/sources/inspire-q2-2025-10q.md",
+      "type": "Source",
+      "title": "Inspire Medical Systems: 10-Q for the quarter ended 30 June 2025",
+      "description": "A medical device company's quarterly report, saying centres had to meet training, contracting and onboarding criteria before they could buy its newly launched device.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq"
+      ]
+    },
+    {
+      "path": "/sources/inspire-q2-2025-results-release.md",
+      "type": "Source",
+      "title": "Inspire Medical Systems: second quarter 2025 results release",
+      "description": "A medical device company's SEC-filed results release of 4 August 2025, cutting its 2025 revenue outlook after a slower than expected launch of its new device.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "planning",
+        "cpq"
+      ]
+    },
+    {
+      "path": "/sources/inspire-q3-2025-10q.md",
+      "type": "Source",
+      "title": "Inspire Medical Systems: 10-Q for the quarter ended 30 September 2025",
+      "description": "A medical device company's quarterly report, extending the expected period of delays while centres completed training, contracting and onboarding for its new device.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq"
+      ]
+    },
+    {
+      "path": "/sources/intempt-iconiq-gtm-2026-costs.md",
+      "type": "Source",
+      "title": "Intempt: Your GTM team has seven jobs and three people (citing ICONIQ 2026)",
+      "description": "Vendor blog post quoting cost per lead and cost per opportunity from ICONIQ's 2026 State of GTM survey.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing"
+      ]
+    },
+    {
       "path": "/sources/intercom-billing-cutover.md",
       "type": "Source",
       "title": "Intercom: Staged subscription billing cutover source",
@@ -6973,6 +8277,18 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/keiningham-2007-jm-nps-growth.md",
+      "type": "Source",
+      "title": "Keiningham et al.: A longitudinal examination of Net Promoter and firm revenue growth (2007)",
+      "description": "Peer-reviewed replication of the Net Promoter growth claim in the Journal of Marketing.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "research",
+        "nps"
       ]
     },
     {
@@ -7097,6 +8413,18 @@
       ]
     },
     {
+      "path": "/sources/kellblog-four-sources-pipeline-2021.md",
+      "type": "Source",
+      "title": "Kellblog: the four sources of pipeline and the balance across them",
+      "description": "A former software chief executive on setting pipeline targets by source (October 2021).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "marketing"
+      ]
+    },
+    {
       "path": "/sources/kellblog-gtm-troubleshooting-2024.md",
       "type": "Source",
       "title": "Kellogg: Go-to-market troubleshooting",
@@ -7211,6 +8539,17 @@
       "type": "Source",
       "title": "Kellblog: win rates, close rates and milestone vs. cohort analysis",
       "description": "A former software chief executive on narrow and broad win rates and treating no decision as its own outcome (November 2017).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline"
+      ]
+    },
+    {
+      "path": "/sources/kellblog-zero-dollar-opportunities-2022.md",
+      "type": "Source",
+      "title": "Kellblog: why you should always create sales opportunities at zero dollar value",
+      "description": "A former software chief executive on placeholder opportunity values and how they inflate pipeline (February 2022).",
       "status": "stable",
       "tags": [
         "source",
@@ -7461,6 +8800,18 @@
       ]
     },
     {
+      "path": "/sources/lewis-rao-2015-qje-ad-returns.md",
+      "type": "Source",
+      "title": "Lewis and Rao: The unfavorable economics of measuring the returns to advertising (2015)",
+      "description": "Peer-reviewed analysis of 25 advertising field experiments, Quarterly Journal of Economics.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "research",
+        "marketing"
+      ]
+    },
+    {
       "path": "/sources/libby-lindsay-2010-budgeting-survey.md",
       "type": "Source",
       "title": "Libby and Lindsay: a survey of North American budgeting practice (2010)",
@@ -7503,6 +8854,17 @@
       "tags": [
         "source",
         "framework"
+      ]
+    },
+    {
+      "path": "/sources/lopez-perez-rios-mercado-arca-territory-2013.md",
+      "type": "Source",
+      "title": "Embotelladoras ARCA Uses Operations Research to Improve Territory Design Plans",
+      "description": "López-Pérez and Ríos-Mercado, Interfaces 43(3), 2013: a Mexican Coca-Cola bottler replaces hand-drawn, unbalanced sales and delivery territories with an optimisation model.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "territories"
       ]
     },
     {
@@ -7561,6 +8923,42 @@
       ]
     },
     {
+      "path": "/sources/masb-dictionary-mroi.md",
+      "type": "Source",
+      "title": "MASB Universal Marketing Dictionary: Marketing return on investment",
+      "description": "Standards body's dictionary entry defining marketing ROI on contribution margin, citing Farris et al.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing",
+        "standard"
+      ]
+    },
+    {
+      "path": "/sources/masb-dictionary-roas.md",
+      "type": "Source",
+      "title": "MASB Universal Marketing Dictionary: Return on ad spend",
+      "description": "Standards body's dictionary entry defining ROAS on sales, not profit.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing",
+        "standard"
+      ]
+    },
+    {
+      "path": "/sources/mcreynolds-v-merrill-lynch-2012.md",
+      "type": "Source",
+      "title": "McReynolds v. Merrill Lynch (US Court of Appeals, Seventh Circuit, 2012)",
+      "description": "An appeals ruling that let black brokers challenge, as a class, Merrill Lynch's company-wide teaming and account distribution policies.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
+      ]
+    },
+    {
       "path": "/sources/meddicc-nrr-use-case.md",
       "type": "Source",
       "title": "MEDDICC: increase net revenue retention",
@@ -7596,6 +8994,17 @@
       ]
     },
     {
+      "path": "/sources/metadata-b2b-benchmark-2026.md",
+      "type": "Source",
+      "title": "Metadata: 2026 B2B paid media benchmark",
+      "description": "Ad platform vendor's benchmark of 2025 paid media run through its platform by 153 B2B advertisers.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing"
+      ]
+    },
+    {
       "path": "/sources/metronome-state-ubp-2025.md",
       "type": "Source",
       "title": "State of Usage-Based Pricing 2025",
@@ -7604,6 +9013,17 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/mfp-jackson-siemens-settlement-2020.md",
+      "type": "Source",
+      "title": "Mississippi Free Press / Jackson Free Press: The Siemens settlement, explained (2020)",
+      "description": "Local news explainer on Jackson, Mississippi's water meter and billing contract with Siemens, residents left unbilled, the city's lawsuit and the 2020 settlement.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing"
       ]
     },
     {
@@ -7696,6 +9116,18 @@
       ]
     },
     {
+      "path": "/sources/morgan-rego-2006-mksc-loyalty-metrics.md",
+      "type": "Source",
+      "title": "Morgan and Rego: The value of different customer satisfaction and loyalty metrics in predicting business performance (2006)",
+      "description": "Peer-reviewed comparison of six satisfaction and loyalty metrics against firm performance, Marketing Science.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "research",
+        "nps"
+      ]
+    },
+    {
       "path": "/sources/murphy-handoff-2026.md",
       "type": "Source",
       "title": "Lincoln Murphy: the handoff is where CS goes to die",
@@ -7729,6 +9161,18 @@
       ]
     },
     {
+      "path": "/sources/nbc-merrill-160m-settlement-2013.md",
+      "type": "Source",
+      "title": "NBC News: Merrill Lynch agrees to settle racial bias suit for $160 million",
+      "description": "A news report of the preliminary settlement of the Merrill Lynch broker discrimination suit.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
+      ]
+    },
+    {
       "path": "/sources/neslin-et-al-defection-detection-2006.md",
       "type": "Source",
       "title": "Defection Detection: Measuring and Understanding the Predictive Accuracy of Customer Churn Models",
@@ -7748,6 +9192,17 @@
       "tags": [
         "source",
         "operations"
+      ]
+    },
+    {
+      "path": "/sources/nielsen-annual-marketing-report-2024.md",
+      "type": "Source",
+      "title": "Nielsen: 2024 Annual Marketing Report (press release)",
+      "description": "Measurement vendor's survey of about 2,000 marketers on ROI measurement.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing"
       ]
     },
     {
@@ -7825,6 +9280,17 @@
       "tags": [
         "source",
         "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/onlycfo-state-of-gtm-2026.md",
+      "type": "Source",
+      "title": "OnlyCFO: 2026 State of GTM benchmarks",
+      "description": "Finance newsletter's read of ICONIQ's 2026 State of GTM report.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing"
       ]
     },
     {
@@ -8257,6 +9723,42 @@
       ]
     },
     {
+      "path": "/sources/progyny-10k-2025.md",
+      "type": "Source",
+      "title": "Progyny: 10-K for 2025",
+      "description": "A public fertility benefits company's annual report, including member NPS.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
+      ]
+    },
+    {
+      "path": "/sources/pstg-10k-fy2026.md",
+      "type": "Source",
+      "title": "Everpure (PSTG): 10-K for fiscal 2026",
+      "description": "Annual report of Everpure (formerly Pure Storage), a storage and data management platform company, including a certified customer NPS.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
+      ]
+    },
+    {
+      "path": "/sources/qualtrics-relational-transactional-nps-2021.md",
+      "type": "Source",
+      "title": "Qualtrics: Transactional vs relational NPS",
+      "description": "Survey software vendor's guide to relationship and transactional NPS surveys.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
+      ]
+    },
+    {
       "path": "/sources/quotapath-clawbacks.md",
       "type": "Source",
       "title": "QuotaPath: clawback policy playbook",
@@ -8310,6 +9812,18 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/reichheld-hbr-2003-one-number.md",
+      "type": "Source",
+      "title": "Reichheld: The one number you need to grow (HBR, 2003)",
+      "description": "Harvard Business Review article that introduced the likelihood-to-recommend question later called Net Promoter.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
       ]
     },
     {
@@ -8520,6 +10034,18 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/rsm-asu-2025-05.md",
+      "type": "Source",
+      "title": "RSM: amended guidance for measuring credit losses on short-term receivables",
+      "description": "An audit firm's summary of ASU 2025-05, a practical expedient for credit losses on current receivables and contract assets (August 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "finance",
+        "billing"
       ]
     },
     {
@@ -9252,6 +10778,94 @@
       ]
     },
     {
+      "path": "/sources/sec-computer-associates-2004.md",
+      "type": "Source",
+      "title": "SEC press release 2004-134: Computer Associates charged (2004)",
+      "description": "SEC press release on charges against Computer Associates and former executives for recognising revenue from software contracts executed after the quarter ended.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "enforcement",
+        "revenue-recognition",
+        "closed-won"
+      ]
+    },
+    {
+      "path": "/sources/sec-computer-associates-litrel-2004.md",
+      "type": "Source",
+      "title": "SEC Litigation Release 18891: Computer Associates, Kumar, Richards and Woghin (2004)",
+      "description": "SEC litigation release detailing allegations that Computer Associates recognised revenue from contracts not executed by quarter end, and the head of sales' part in it.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "enforcement",
+        "revenue-recognition",
+        "closed-won"
+      ]
+    },
+    {
+      "path": "/sources/sec-hp-pull-ins-order-2020.md",
+      "type": "Source",
+      "title": "SEC order: In the Matter of HP Inc. (2020)",
+      "description": "SEC settled cease-and-desist order finding that HP regional managers used growing quarter-end discounts to pull printing-supplies sales forward in 2015–2016.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "deal-desk",
+        "sales"
+      ]
+    },
+    {
+      "path": "/sources/sec-marvell-pull-ins-order-2019.md",
+      "type": "Source",
+      "title": "SEC order: In the Matter of Marvell Technology Group (2019)",
+      "description": "SEC settled cease-and-desist order finding that Marvell pulled sales forward from future quarters, with price concessions, to meet revenue guidance in 2015.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "deal-desk",
+        "planning"
+      ]
+    },
+    {
+      "path": "/sources/sec-spruce-power-xl-fleet-order-2023.md",
+      "type": "Source",
+      "title": "SEC order: In the Matter of Spruce Power Holding Corporation (formerly XL Fleet), 2023",
+      "description": "SEC settled cease-and-desist order finding that XL Fleet's publicised $220 million sales pipeline was mostly speculative and stale CRM entries.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pipeline",
+        "enforcement"
+      ]
+    },
+    {
+      "path": "/sources/sec-synchronoss-2022.md",
+      "type": "Source",
+      "title": "SEC press release 2022-101: Synchronoss Technologies and senior employees charged (2022)",
+      "description": "SEC release announcing settled charges against Synchronoss over a revenue restatement that included side letters hiding that upfront revenue depended on future events.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "enforcement",
+        "revenue-recognition",
+        "closed-won"
+      ]
+    },
+    {
+      "path": "/sources/sec-synchronoss-bandini-order-2022.md",
+      "type": "Source",
+      "title": "SEC order: In the Matter of Marc Bandini (Synchronoss side letters), 2022",
+      "description": "Settled SEC cease-and-desist order describing three Synchronoss deals in 2016 where side letters and separately dated agreements changed what the signed contract appeared to say.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "enforcement",
+        "revenue-recognition",
+        "closed-won"
+      ]
+    },
+    {
       "path": "/sources/sellingpower-zs-territory-balance.md",
       "type": "Source",
       "title": "Territorial dominance: perfect balance",
@@ -9462,6 +11076,17 @@
       ]
     },
     {
+      "path": "/sources/sopro-b2b-cpl-benchmarks-2026.md",
+      "type": "Source",
+      "title": "Sopro: B2B cost per lead benchmarks",
+      "description": "Outsourced prospecting vendor's CPL compilation, with its own client figure for multi-channel prospecting.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "marketing"
+      ]
+    },
+    {
       "path": "/sources/sourcegraph-handbook-ops.md",
       "type": "Source",
       "title": "Sourcegraph Handbook: deal desk and forecasting",
@@ -9517,6 +11142,17 @@
       ]
     },
     {
+      "path": "/sources/stripe-acv-guide-2026.md",
+      "type": "Source",
+      "title": "Stripe: annual contract value (ACV) in SaaS",
+      "description": "A payments vendor's guide to calculating ACV and how it differs from ARR and TCV (updated January 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "sales"
+      ]
+    },
+    {
       "path": "/sources/stripe-annual-letter-2025.md",
       "type": "Source",
       "title": "Stripe 2025 annual letter (annual updates page)",
@@ -9547,6 +11183,17 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/stripe-saas-renewal-rate.md",
+      "type": "Source",
+      "title": "Stripe: SaaS renewal rate",
+      "description": "A payments vendor's guide to customer and revenue renewal rate formulas (updated December 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals"
       ]
     },
     {
@@ -9583,6 +11230,18 @@
       ]
     },
     {
+      "path": "/sources/survicate-nps-benchmarks-2026.md",
+      "type": "Source",
+      "title": "Survicate: NPS benchmarks 2026",
+      "description": "Survey software vendor's company-level NPS medians from surveys run on its platform.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "nps"
+      ]
+    },
+    {
       "path": "/sources/tackle-state-cloud-gtm-2025.md",
       "type": "Source",
       "title": "2025 State of Cloud GTM Report",
@@ -9591,6 +11250,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/tarbuck-v-peninsula-2017.md",
+      "type": "Source",
+      "title": "Tarbuck v Peninsula Business Services Ltd (Employment Tribunal, Manchester, 2017)",
+      "description": "A tribunal judgment in which a field salesman's best leads and seminars went to recent top performers, and he read the allocation as being undermined.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "lead-lifecycle",
+        "routing"
       ]
     },
     {
@@ -9690,6 +11361,17 @@
       "tags": [
         "source",
         "reporting"
+      ]
+    },
+    {
+      "path": "/sources/techcrunch-unity-u-turn-2023.md",
+      "type": "Source",
+      "title": "TechCrunch: Unity U-turns on controversial runtime fee (2023)",
+      "description": "News report on Unity's revision of its per-install Runtime Fee, describing the developer reaction to the original announcement.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pricing"
       ]
     },
     {
@@ -9968,6 +11650,30 @@
       ]
     },
     {
+      "path": "/sources/unity-cancels-runtime-fee-2024.md",
+      "type": "Source",
+      "title": "Unity: Unity is canceling the Runtime Fee (2024)",
+      "description": "Unity CEO's post cancelling the per-install Runtime Fee for games and replacing it with seat price rises from 1 January 2025.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pricing",
+        "billing"
+      ]
+    },
+    {
+      "path": "/sources/unity-open-letter-2023.md",
+      "type": "Source",
+      "title": "Unity: An open letter to our community (2023)",
+      "description": "Unity's apology ten days after announcing a per-install Runtime Fee, with the revised terms.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "pricing",
+        "billing"
+      ]
+    },
+    {
       "path": "/sources/upflow-b2b-payments-2024.md",
       "type": "Source",
       "title": "State of B2B Payments 2024",
@@ -10078,6 +11784,18 @@
       ]
     },
     {
+      "path": "/sources/veritas-fy2004-10k.md",
+      "type": "Source",
+      "title": "VERITAS Software: 10-K for fiscal 2004",
+      "description": "A software company's annual report for 2004, reporting a material weakness from manual customer orders keyed into its order system without validation.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq",
+        "revenue-recognition"
+      ]
+    },
+    {
       "path": "/sources/verna-pls-guide-2023.md",
       "type": "Source",
       "title": "Elena Verna: B2B product-led sales guide",
@@ -10086,6 +11804,18 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/versapay-cei-2023.md",
+      "type": "Source",
+      "title": "Versapay: Collection effectiveness index (CEI)",
+      "description": "A receivables-software vendor's explainer on CEI, with a target of 80% or more (February 2023).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "billing",
+        "collections"
       ]
     },
     {
@@ -10407,6 +12137,18 @@
       "tags": [
         "source",
         "hybrid-motion"
+      ]
+    },
+    {
+      "path": "/sources/zylo-saas-pricing-trends-2026.md",
+      "type": "Source",
+      "title": "Zylo: SaaS pricing trends",
+      "description": "A SaaS-management vendor on price increases buyers met at renewal, from its 2026 SaaS Management Index (June 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals",
+        "pricing"
       ]
     },
     {
@@ -11088,6 +12830,12 @@
     },
     {
       "from": "/areas/billing-collections.md",
+      "to": "/metrics/bad-debt-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/billing-collections.md",
       "to": "/metrics/booking-accuracy.md",
       "rel": "link",
       "note": ""
@@ -11095,6 +12843,12 @@
     {
       "from": "/areas/billing-collections.md",
       "to": "/metrics/bookings-billings-revenue.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/billing-collections.md",
+      "to": "/metrics/collection-effectiveness-index.md",
       "rel": "link",
       "note": ""
     },
@@ -12661,6 +14415,12 @@
     {
       "from": "/areas/customer-success.md",
       "to": "/metrics/logo-churn-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/customer-success.md",
+      "to": "/metrics/net-promoter-score.md",
       "rel": "link",
       "note": ""
     },
@@ -14640,7 +16400,25 @@
     },
     {
       "from": "/areas/marketing.md",
+      "to": "/metrics/cost-per-lead.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/marketing.md",
+      "to": "/metrics/cost-per-opportunity.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/marketing.md",
       "to": "/metrics/lead-stage-conversion-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/marketing.md",
+      "to": "/metrics/marketing-roi.md",
       "rel": "link",
       "note": ""
     },
@@ -14653,6 +16431,12 @@
     {
       "from": "/areas/marketing.md",
       "to": "/metrics/mql-acceptance-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/marketing.md",
+      "to": "/metrics/pipeline-created.md",
       "rel": "link",
       "note": ""
     },
@@ -16224,6 +18008,18 @@
     },
     {
       "from": "/areas/renewals-expansion.md",
+      "to": "/metrics/expansion-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/renewals-expansion.md",
+      "to": "/metrics/gross-renewal-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/renewals-expansion.md",
       "to": "/metrics/gross-revenue-retention.md",
       "rel": "link",
       "note": ""
@@ -16963,6 +18759,12 @@
     {
       "from": "/areas/sales.md",
       "to": "/failure-modes/usage-forecast-as-bookings.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/sales.md",
+      "to": "/metrics/average-contract-value.md",
       "rel": "link",
       "note": ""
     },
@@ -18221,6 +20023,36 @@
       "note": ""
     },
     {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/sources/bccrt-moffatt-v-air-canada-2024.md",
+      "rel": "cites",
+      "note": "crt"
+    },
+    {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/sources/forrester-revops-challenges-2026.md",
+      "rel": "cites",
+      "note": "forr26"
+    },
+    {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/areas/customer-support.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/connective/systems.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-air-canada-chatbot-liability.md",
+      "to": "/failure-modes/agent-workflows-without-an-owner.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-allot-configurable-quotes.md",
       "to": "/sources/allot-configurable-quotes.md",
       "rel": "cites",
@@ -18257,6 +20089,36 @@
       "note": ""
     },
     {
+      "from": "/cases/public-arca-territory-balance.md",
+      "to": "/sources/lopez-perez-rios-mercado-arca-territory-2013.md",
+      "rel": "cites",
+      "note": "arca"
+    },
+    {
+      "from": "/cases/public-arca-territory-balance.md",
+      "to": "/sources/sellingpower-zs-territory-balance.md",
+      "rel": "cites",
+      "note": "zs"
+    },
+    {
+      "from": "/cases/public-arca-territory-balance.md",
+      "to": "/connective/icp-segmentation-territories.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-arca-territory-balance.md",
+      "to": "/failure-modes/unbalanced-territories.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-arca-territory-balance.md",
+      "to": "/metrics/territory-potential-balance.md",
+      "rel": "illustrates",
+      "note": "balanced on workload (customers, demand), not potential"
+    },
+    {
       "from": "/cases/public-bag-late-targets.md",
       "to": "/sources/bag-10-azr-57-24-late-targets.md",
       "rel": "cites",
@@ -18283,6 +20145,30 @@
     {
       "from": "/cases/public-bag-late-targets.md",
       "to": "/failure-modes/comp-change-without-required-steps.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-blackline-security-review-slips.md",
+      "to": "/sources/fool-blackline-q2-2026-call.md",
+      "rel": "cites",
+      "note": "blq2"
+    },
+    {
+      "from": "/cases/public-blackline-security-review-slips.md",
+      "to": "/areas/procurement-security-review.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-blackline-security-review-slips.md",
+      "to": "/failure-modes/security-review-found-late.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-blackline-security-review-slips.md",
+      "to": "/metrics/sales-cycle-length.md",
       "rel": "illustrates",
       "note": ""
     },
@@ -18314,6 +20200,60 @@
       "from": "/cases/public-cms-technical-eligibility.md",
       "to": "/sources/cms-technical-eligibility.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/sources/computer-associates-8k-2004-dpa.md",
+      "rel": "cites",
+      "note": "ca8k"
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/sources/sec-computer-associates-2004.md",
+      "rel": "cites",
+      "note": "sec"
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/sources/sec-computer-associates-litrel-2004.md",
+      "rel": "cites",
+      "note": "litrel"
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/sources/siebel-q1-2005-computerworld.md",
+      "rel": "cites",
+      "note": "siebel"
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/areas/closed-won-handoff.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/areas/finance-revenue-recognition.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/failure-modes/booked-deal-differs-from-contract.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/metrics/booking-accuracy.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-computer-associates-unsigned-contracts.md",
+      "to": "/metrics/signed-paper-coverage.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -18445,6 +20385,36 @@
     {
       "from": "/cases/public-duolingo-streak-revival.md",
       "to": "/metrics/lost-deal-return-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-dynatrace-account-resegmentation.md",
+      "to": "/sources/dynatrace-q1-fy2025-call.md",
+      "rel": "cites",
+      "note": "dt25"
+    },
+    {
+      "from": "/cases/public-dynatrace-account-resegmentation.md",
+      "to": "/sources/dynatrace-q4-fy2024-call.md",
+      "rel": "cites",
+      "note": "dt24"
+    },
+    {
+      "from": "/cases/public-dynatrace-account-resegmentation.md",
+      "to": "/connective/icp-segmentation-territories.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-dynatrace-account-resegmentation.md",
+      "to": "/failure-modes/unbalanced-territories.md",
+      "rel": "illustrates",
+      "note": "too many top-tier accounts per rep"
+    },
+    {
+      "from": "/cases/public-dynatrace-account-resegmentation.md",
+      "to": "/metrics/accounts-per-rep.md",
       "rel": "illustrates",
       "note": ""
     },
@@ -18683,6 +20653,90 @@
       "note": ""
     },
     {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/sources/gitlab-handbook-lead-lifecycle.md",
+      "rel": "cites",
+      "note": "gitllc"
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/sources/gitlab-mr-sdr-routing-levels-2023.md",
+      "rel": "cites",
+      "note": "mr120463"
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/connective/lead-lifecycle.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/failure-modes/unassigned-leads.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/failure-modes/uneven-lead-distribution.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-lead-ownership-rules.md",
+      "to": "/metrics/unassigned-lead-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/sources/gitlab-mr-close-rate-2019.md",
+      "rel": "cites",
+      "note": "gl33634"
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/sources/gitlab-mr-ps-win-rate-2021.md",
+      "rel": "cites",
+      "note": "gl93503"
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/sources/gitlab-mr-win-rate-explanation-2020.md",
+      "rel": "cites",
+      "note": "gl49711"
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/sources/gitlab-mr-win-rate-sales-assisted-2019.md",
+      "rel": "cites",
+      "note": "gl25811"
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/failure-modes/undefined-win-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/metrics/metric-definition-coverage.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-gitlab-win-rate-definition.md",
+      "to": "/metrics/opportunity-win-rate.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-honeycomb-partner-registration.md",
       "to": "/sources/honeycomb-partner-registration.md",
       "rel": "cites",
@@ -18716,6 +20770,30 @@
       "from": "/cases/public-honeycomb-partner-registration.md",
       "to": "/sources/honeycomb-partner-registration.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-hp-quarter-end-discount-pattern.md",
+      "to": "/sources/sec-hp-pull-ins-order-2020.md",
+      "rel": "cites",
+      "note": "hp"
+    },
+    {
+      "from": "/cases/public-hp-quarter-end-discount-pattern.md",
+      "to": "/areas/sales.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-hp-quarter-end-discount-pattern.md",
+      "to": "/failure-modes/early-discounting.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-hp-quarter-end-discount-pattern.md",
+      "to": "/metrics/gross-margin.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -18785,6 +20863,42 @@
       "note": ""
     },
     {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/sources/inspire-fy2025-10k.md",
+      "rel": "cites",
+      "note": "ins10k"
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/sources/inspire-q2-2025-10q.md",
+      "rel": "cites",
+      "note": "insq2"
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/sources/inspire-q2-2025-results-release.md",
+      "rel": "cites",
+      "note": "insprel"
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/sources/inspire-q3-2025-10q.md",
+      "rel": "cites",
+      "note": "insq3"
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/areas/cpq-quoting.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-inspire-launch-before-contracting.md",
+      "to": "/failure-modes/product-launched-before-quoting-ready.md",
+      "rel": "illustrates",
+      "note": "launch ran ahead of customer contracting and of settled billing codes; no evidence on quoting tools"
+    },
+    {
       "from": "/cases/public-intercom-billing-cutover.md",
       "to": "/sources/intercom-billing-cutover.md",
       "rel": "cites",
@@ -18848,6 +20962,36 @@
       "from": "/cases/public-intercom-support-pilot.md",
       "to": "/sources/intercom-support-pilot.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-jackson-water-unbilled.md",
+      "to": "/sources/mfp-jackson-siemens-settlement-2020.md",
+      "rel": "cites",
+      "note": "mfp"
+    },
+    {
+      "from": "/cases/public-jackson-water-unbilled.md",
+      "to": "/areas/billing-collections.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-jackson-water-unbilled.md",
+      "to": "/connective/systems.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-jackson-water-unbilled.md",
+      "to": "/failure-modes/unbilled-usage.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-jackson-water-unbilled.md",
+      "to": "/metrics/unbilled-usage-rate.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -18929,6 +21073,42 @@
       "note": ""
     },
     {
+      "from": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "to": "/sources/larkin-hbs-wp-2013.md",
+      "rel": "cites",
+      "note": "larkinwp"
+    },
+    {
+      "from": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "to": "/sources/sec-marvell-pull-ins-order-2019.md",
+      "rel": "cites",
+      "note": "marvell"
+    },
+    {
+      "from": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "to": "/connective/revenue-forecasting.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "to": "/failure-modes/early-discounting.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "to": "/failure-modes/quota-without-capacity.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-meritage-field-coverage.md",
       "to": "/sources/meritage-field-coverage.md",
       "rel": "cites",
@@ -18956,6 +21136,42 @@
       "from": "/cases/public-meritage-field-coverage.md",
       "to": "/sources/meritage-field-coverage.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/sources/clearinghouse-mcreynolds-merrill-settlement.md",
+      "rel": "cites",
+      "note": "chc"
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/sources/mcreynolds-v-merrill-lynch-2012.md",
+      "rel": "cites",
+      "note": "mcr"
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/sources/nbc-merrill-160m-settlement-2013.md",
+      "rel": "cites",
+      "note": "nbc"
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/connective/lead-lifecycle.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/failure-modes/uneven-lead-distribution.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-merrill-lynch-account-distribution.md",
+      "to": "/metrics/lead-distribution-balance.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -19085,6 +21301,30 @@
       "note": ""
     },
     {
+      "from": "/cases/public-peninsula-performance-lead-allocation.md",
+      "to": "/sources/tarbuck-v-peninsula-2017.md",
+      "rel": "cites",
+      "note": "tarbuck"
+    },
+    {
+      "from": "/cases/public-peninsula-performance-lead-allocation.md",
+      "to": "/connective/lead-lifecycle.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-peninsula-performance-lead-allocation.md",
+      "to": "/failure-modes/uneven-lead-distribution.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-peninsula-performance-lead-allocation.md",
+      "to": "/metrics/lead-distribution-balance.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-precision-lead-scoring.md",
       "to": "/sources/precision-lead-scoring.md",
       "rel": "cites",
@@ -19106,6 +21346,30 @@
       "from": "/cases/public-precision-lead-scoring.md",
       "to": "/sources/precision-lead-scoring.md",
       "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "to": "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md",
+      "rel": "cites",
+      "note": "fca"
+    },
+    {
+      "from": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "to": "/areas/sales.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "to": "/connective/enablement-playbooks.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "to": "/failure-modes/stale-playbooks-and-battlecards.md",
+      "rel": "illustrates",
       "note": ""
     },
     {
@@ -19421,6 +21685,48 @@
       "note": ""
     },
     {
+      "from": "/cases/public-synchronoss-side-letters.md",
+      "to": "/sources/sec-synchronoss-2022.md",
+      "rel": "cites",
+      "note": "secpr"
+    },
+    {
+      "from": "/cases/public-synchronoss-side-letters.md",
+      "to": "/sources/sec-synchronoss-bandini-order-2022.md",
+      "rel": "cites",
+      "note": "order"
+    },
+    {
+      "from": "/cases/public-synchronoss-side-letters.md",
+      "to": "/areas/closed-won-handoff.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-synchronoss-side-letters.md",
+      "to": "/areas/finance-revenue-recognition.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-synchronoss-side-letters.md",
+      "to": "/failure-modes/booked-deal-differs-from-contract.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-synchronoss-side-letters.md",
+      "to": "/failure-modes/quote-order-mismatch.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-synchronoss-side-letters.md",
+      "to": "/metrics/booking-accuracy.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
       "from": "/cases/public-toast-finance-lift.md",
       "to": "/sources/toast-finance-lift.md",
       "rel": "cites",
@@ -19471,6 +21777,144 @@
     {
       "from": "/cases/public-uipath-late-procurement-error.md",
       "to": "/metrics/commit-evidence-coverage.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-unity-runtime-fee.md",
+      "to": "/sources/gameworldobserver-unity-runtime-fee-2023.md",
+      "rel": "cites",
+      "note": "gwo"
+    },
+    {
+      "from": "/cases/public-unity-runtime-fee.md",
+      "to": "/sources/techcrunch-unity-u-turn-2023.md",
+      "rel": "cites",
+      "note": "tc"
+    },
+    {
+      "from": "/cases/public-unity-runtime-fee.md",
+      "to": "/sources/unity-cancels-runtime-fee-2024.md",
+      "rel": "cites",
+      "note": "cancel"
+    },
+    {
+      "from": "/cases/public-unity-runtime-fee.md",
+      "to": "/sources/unity-open-letter-2023.md",
+      "rel": "cites",
+      "note": "letter"
+    },
+    {
+      "from": "/cases/public-unity-runtime-fee.md",
+      "to": "/areas/billing-collections.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-unity-runtime-fee.md",
+      "to": "/areas/cpq-quoting.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-unity-runtime-fee.md",
+      "to": "/failure-modes/pricing-change-surprises-customers.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/sources/veritas-fy2004-10k.md",
+      "rel": "cites",
+      "note": "veritas"
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/areas/closed-won-handoff.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/areas/finance-revenue-recognition.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/failure-modes/quote-order-mismatch.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-veritas-manual-order-entry.md",
+      "to": "/metrics/booking-accuracy.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "to": "/sources/doj-wells-fargo-statement-of-facts-2020.md",
+      "rel": "cites",
+      "note": "wfsof"
+    },
+    {
+      "from": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "to": "/sources/fdic-oig-wells-fargo-3b-2020.md",
+      "rel": "cites",
+      "note": "wfdoj"
+    },
+    {
+      "from": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "to": "/failure-modes/comp-pays-wrong-behaviour.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "to": "/failure-modes/quota-without-capacity.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "to": "/metrics/quota-attainment.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-xl-fleet-stale-pipeline.md",
+      "to": "/sources/sec-spruce-power-xl-fleet-order-2023.md",
+      "rel": "cites",
+      "note": "sec"
+    },
+    {
+      "from": "/cases/public-xl-fleet-stale-pipeline.md",
+      "to": "/connective/pipeline-management.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-xl-fleet-stale-pipeline.md",
+      "to": "/failure-modes/fixed-coverage-rule.md",
+      "rel": "illustrates",
+      "note": "claimed a one-third conversion rate it never measured; reps told to build 3-5x the target"
+    },
+    {
+      "from": "/cases/public-xl-fleet-stale-pipeline.md",
+      "to": "/failure-modes/stale-pipeline.md",
+      "rel": "illustrates",
+      "note": ""
+    },
+    {
+      "from": "/cases/public-xl-fleet-stale-pipeline.md",
+      "to": "/metrics/pipeline-coverage.md",
       "rel": "illustrates",
       "note": ""
     },
@@ -24756,6 +27200,12 @@
     },
     {
       "from": "/connective/reporting-dashboards.md",
+      "to": "/metrics/arr-growth-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/reporting-dashboards.md",
       "to": "/metrics/arr-per-employee.md",
       "rel": "link",
       "note": ""
@@ -24763,6 +27213,12 @@
     {
       "from": "/connective/reporting-dashboards.md",
       "to": "/metrics/automation-failure-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/reporting-dashboards.md",
+      "to": "/metrics/average-revenue-per-account.md",
       "rel": "link",
       "note": ""
     },
@@ -24805,6 +27261,12 @@
     {
       "from": "/connective/reporting-dashboards.md",
       "to": "/metrics/customer-acquisition-cost.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/reporting-dashboards.md",
+      "to": "/metrics/customer-count.md",
       "rel": "link",
       "note": ""
     },
@@ -26820,6 +29282,12 @@
     },
     {
       "from": "/failure-modes/agent-workflows-without-an-owner.md",
+      "to": "/sources/bccrt-moffatt-v-air-canada-2024.md",
+      "rel": "cites",
+      "note": "crt"
+    },
+    {
+      "from": "/failure-modes/agent-workflows-without-an-owner.md",
       "to": "/sources/forrester-revops-challenges-2026.md",
       "rel": "cites",
       "note": "forr26"
@@ -26864,6 +29332,12 @@
       "from": "/failure-modes/agent-workflows-without-an-owner.md",
       "to": "/metrics/automation-failure-rate.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/agent-workflows-without-an-owner.md",
+      "to": "/cases/public-air-canada-chatbot-liability.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -27054,6 +29528,24 @@
     },
     {
       "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/sources/sec-computer-associates-litrel-2004.md",
+      "rel": "cites",
+      "note": "calitrel"
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/sources/sec-synchronoss-2022.md",
+      "rel": "cites",
+      "note": "synpr"
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/sources/sec-synchronoss-bandini-order-2022.md",
+      "rel": "cites",
+      "note": "synorder"
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
       "to": "/sources/worldcc-contract-mgmt-2025.md",
       "rel": "cites",
       "note": "worldcc"
@@ -27068,6 +29560,18 @@
       "from": "/failure-modes/booked-deal-differs-from-contract.md",
       "to": "/metrics/booking-accuracy.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/cases/public-computer-associates-unsigned-contracts.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/cases/public-synchronoss-side-letters.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -27468,6 +29972,12 @@
     },
     {
       "from": "/failure-modes/comp-pays-wrong-behaviour.md",
+      "to": "/sources/doj-wells-fargo-statement-of-facts-2020.md",
+      "rel": "cites",
+      "note": "wfsof"
+    },
+    {
+      "from": "/failure-modes/comp-pays-wrong-behaviour.md",
       "to": "/sources/echai-hybrid-comp.md",
       "rel": "cites",
       "note": "echai"
@@ -27530,6 +30040,12 @@
       "from": "/failure-modes/comp-pays-wrong-behaviour.md",
       "to": "/metrics/quota-attainment.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/comp-pays-wrong-behaviour.md",
+      "to": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -28170,6 +30686,18 @@
     },
     {
       "from": "/failure-modes/early-discounting.md",
+      "to": "/sources/sec-hp-pull-ins-order-2020.md",
+      "rel": "cites",
+      "note": "hp"
+    },
+    {
+      "from": "/failure-modes/early-discounting.md",
+      "to": "/sources/sec-marvell-pull-ins-order-2019.md",
+      "rel": "cites",
+      "note": "marvell"
+    },
+    {
+      "from": "/failure-modes/early-discounting.md",
       "to": "/sources/yc-koomen-enterprise-sales-2024.md",
       "rel": "cites",
       "note": "koomen"
@@ -28183,6 +30711,18 @@
     {
       "from": "/failure-modes/early-discounting.md",
       "to": "/areas/deal-desk.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/early-discounting.md",
+      "to": "/cases/public-hp-quarter-end-discount-pattern.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/early-discounting.md",
+      "to": "/cases/public-marvell-quarter-end-pull-ins.md",
       "rel": "link",
       "note": ""
     },
@@ -28278,8 +30818,20 @@
     },
     {
       "from": "/failure-modes/fixed-coverage-rule.md",
+      "to": "/sources/sec-spruce-power-xl-fleet-order-2023.md",
+      "rel": "cites",
+      "note": "xlsec"
+    },
+    {
+      "from": "/failure-modes/fixed-coverage-rule.md",
       "to": "/metrics/pipeline-coverage.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/fixed-coverage-rule.md",
+      "to": "/cases/public-xl-fleet-stale-pipeline.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -29928,9 +32480,33 @@
     },
     {
       "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/sources/gameworldobserver-unity-runtime-fee-2023.md",
+      "rel": "cites",
+      "note": "gwo"
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
       "to": "/sources/salesforce-pricing-update-2025.md",
       "rel": "cites",
       "note": "sfprice"
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/sources/techcrunch-unity-u-turn-2023.md",
+      "rel": "cites",
+      "note": "tc"
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/sources/unity-cancels-runtime-fee-2024.md",
+      "rel": "cites",
+      "note": "unitycancel"
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/sources/unity-open-letter-2023.md",
+      "rel": "cites",
+      "note": "unityletter"
     },
     {
       "from": "/failure-modes/pricing-change-surprises-customers.md",
@@ -29942,6 +32518,12 @@
       "from": "/failure-modes/pricing-change-surprises-customers.md",
       "to": "/metrics/gross-revenue-retention.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/cases/public-unity-runtime-fee.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -30030,6 +32612,18 @@
     },
     {
       "from": "/failure-modes/product-launched-before-quoting-ready.md",
+      "to": "/sources/inspire-q2-2025-10q.md",
+      "rel": "cites",
+      "note": "insq2"
+    },
+    {
+      "from": "/failure-modes/product-launched-before-quoting-ready.md",
+      "to": "/sources/inspire-q2-2025-results-release.md",
+      "rel": "cites",
+      "note": "insprel"
+    },
+    {
+      "from": "/failure-modes/product-launched-before-quoting-ready.md",
       "to": "/sources/mgi-revenue-leakage-2025.md",
       "rel": "cites",
       "note": "mgi"
@@ -30090,6 +32684,12 @@
     },
     {
       "from": "/failure-modes/quota-without-capacity.md",
+      "to": "/sources/doj-wells-fargo-statement-of-facts-2020.md",
+      "rel": "cites",
+      "note": "wfsof"
+    },
+    {
+      "from": "/failure-modes/quota-without-capacity.md",
       "to": "/sources/echai-hybrid-comp.md",
       "rel": "cites",
       "note": "echai"
@@ -30114,6 +32714,12 @@
     },
     {
       "from": "/failure-modes/quota-without-capacity.md",
+      "to": "/sources/sec-marvell-pull-ins-order-2019.md",
+      "rel": "cites",
+      "note": "marvell"
+    },
+    {
+      "from": "/failure-modes/quota-without-capacity.md",
       "to": "/sources/tunguz-median-attainment-2021.md",
       "rel": "cites",
       "note": "tunmed"
@@ -30134,6 +32740,18 @@
       "from": "/failure-modes/quota-without-capacity.md",
       "to": "/metrics/quota-attainment.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/quota-without-capacity.md",
+      "to": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/quota-without-capacity.md",
+      "to": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -30216,9 +32834,21 @@
     },
     {
       "from": "/failure-modes/quote-order-mismatch.md",
+      "to": "/sources/sec-synchronoss-bandini-order-2022.md",
+      "rel": "cites",
+      "note": "synorder"
+    },
+    {
+      "from": "/failure-modes/quote-order-mismatch.md",
       "to": "/sources/snowflake-10k-fy2026.md",
       "rel": "cites",
       "note": "snowflake"
+    },
+    {
+      "from": "/failure-modes/quote-order-mismatch.md",
+      "to": "/sources/veritas-fy2004-10k.md",
+      "rel": "cites",
+      "note": "veritas"
     },
     {
       "from": "/failure-modes/quote-order-mismatch.md",
@@ -30230,6 +32860,18 @@
       "from": "/failure-modes/quote-order-mismatch.md",
       "to": "/metrics/quote-data-integrity.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/quote-order-mismatch.md",
+      "to": "/cases/public-synchronoss-side-letters.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/quote-order-mismatch.md",
+      "to": "/cases/public-veritas-manual-order-entry.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -30984,6 +33626,12 @@
     },
     {
       "from": "/failure-modes/security-review-found-late.md",
+      "to": "/sources/fool-blackline-q2-2026-call.md",
+      "rel": "cites",
+      "note": "blq2"
+    },
+    {
+      "from": "/failure-modes/security-review-found-late.md",
       "to": "/sources/forrester-state-business-buying-2024.md",
       "rel": "cites",
       "note": "forr24"
@@ -31063,6 +33711,12 @@
     {
       "from": "/failure-modes/security-review-found-late.md",
       "to": "/areas/procurement-security-review.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/security-review-found-late.md",
+      "to": "/cases/public-blackline-security-review-slips.md",
       "rel": "link",
       "note": ""
     },
@@ -31866,6 +34520,12 @@
     },
     {
       "from": "/failure-modes/stale-pipeline.md",
+      "to": "/sources/sec-spruce-power-xl-fleet-order-2023.md",
+      "rel": "cites",
+      "note": "xlsec"
+    },
+    {
+      "from": "/failure-modes/stale-pipeline.md",
       "to": "/sources/weflow-pipeline-health.md",
       "rel": "cites",
       "note": "weflow"
@@ -31874,6 +34534,12 @@
       "from": "/failure-modes/stale-pipeline.md",
       "to": "/metrics/close-date-push-rate.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/stale-pipeline.md",
+      "to": "/cases/public-xl-fleet-stale-pipeline.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -31929,6 +34595,12 @@
       "to": "/sources/crayon-state-of-ci-2025.md",
       "rel": "cites",
       "note": "crayon25"
+    },
+    {
+      "from": "/failure-modes/stale-playbooks-and-battlecards.md",
+      "to": "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md",
+      "rel": "cites",
+      "note": "fca"
     },
     {
       "from": "/failure-modes/stale-playbooks-and-battlecards.md",
@@ -31988,6 +34660,12 @@
       "from": "/failure-modes/stale-playbooks-and-battlecards.md",
       "to": "/metrics/enablement-content-usage.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/stale-playbooks-and-battlecards.md",
+      "to": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -32082,6 +34760,12 @@
     },
     {
       "from": "/failure-modes/unassigned-leads.md",
+      "to": "/sources/gitlab-handbook-lead-lifecycle.md",
+      "rel": "cites",
+      "note": "gitllc"
+    },
+    {
+      "from": "/failure-modes/unassigned-leads.md",
       "to": "/sources/hbr-2011-short-life-online-leads.md",
       "rel": "cites",
       "note": "hbr"
@@ -32118,6 +34802,12 @@
     },
     {
       "from": "/failure-modes/unassigned-leads.md",
+      "to": "/cases/public-gitlab-lead-ownership-rules.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/unassigned-leads.md",
       "to": "/metrics/time-to-assignment.md",
       "rel": "link",
       "note": ""
@@ -32139,6 +34829,24 @@
       "to": "/metrics/unassigned-lead-rate.md",
       "rel": "signalled_by",
       "note": ""
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/sources/dynatrace-q1-fy2025-call.md",
+      "rel": "cites",
+      "note": "dt25"
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/sources/dynatrace-q4-fy2024-call.md",
+      "rel": "cites",
+      "note": "dt24"
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/sources/lopez-perez-rios-mercado-arca-territory-2013.md",
+      "rel": "cites",
+      "note": "arca"
     },
     {
       "from": "/failure-modes/unbalanced-territories.md",
@@ -32168,6 +34876,18 @@
       "from": "/failure-modes/unbalanced-territories.md",
       "to": "/metrics/territory-potential-balance.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/cases/public-arca-territory-balance.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/cases/public-dynatrace-account-resegmentation.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -32232,6 +34952,12 @@
     },
     {
       "from": "/failure-modes/unbilled-usage.md",
+      "to": "/sources/mfp-jackson-siemens-settlement-2020.md",
+      "rel": "cites",
+      "note": "mfp"
+    },
+    {
+      "from": "/failure-modes/unbilled-usage.md",
       "to": "/sources/mgi-revenue-leakage-2025.md",
       "rel": "cites",
       "note": "mgi"
@@ -32246,6 +34972,12 @@
       "from": "/failure-modes/unbilled-usage.md",
       "to": "/metrics/unbilled-usage-rate.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/unbilled-usage.md",
+      "to": "/cases/public-jackson-water-unbilled.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -32682,6 +35414,24 @@
     },
     {
       "from": "/failure-modes/undefined-win-rate.md",
+      "to": "/sources/gitlab-mr-close-rate-2019.md",
+      "rel": "cites",
+      "note": "gl33634"
+    },
+    {
+      "from": "/failure-modes/undefined-win-rate.md",
+      "to": "/sources/gitlab-mr-win-rate-explanation-2020.md",
+      "rel": "cites",
+      "note": "gl49711"
+    },
+    {
+      "from": "/failure-modes/undefined-win-rate.md",
+      "to": "/sources/gitlab-mr-win-rate-sales-assisted-2019.md",
+      "rel": "cites",
+      "note": "gl25811"
+    },
+    {
+      "from": "/failure-modes/undefined-win-rate.md",
       "to": "/sources/gong-win-rate-definition.md",
       "rel": "cites",
       "note": "gongwr"
@@ -32714,6 +35464,12 @@
       "from": "/failure-modes/undefined-win-rate.md",
       "to": "/metrics/opportunity-win-rate.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/undefined-win-rate.md",
+      "to": "/cases/public-gitlab-win-rate-definition.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -32946,6 +35702,12 @@
     },
     {
       "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/sources/gitlab-mr-sdr-routing-levels-2023.md",
+      "rel": "cites",
+      "note": "mr120463"
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
       "to": "/sources/hubspot-rotate-owners.md",
       "rel": "cites",
       "note": "hsrotate"
@@ -32958,8 +35720,38 @@
     },
     {
       "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/sources/mcreynolds-v-merrill-lynch-2012.md",
+      "rel": "cites",
+      "note": "mcr"
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/sources/tarbuck-v-peninsula-2017.md",
+      "rel": "cites",
+      "note": "tarbuck"
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
       "to": "/metrics/time-to-first-touch.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/cases/public-gitlab-lead-ownership-rules.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/cases/public-merrill-lynch-account-distribution.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/cases/public-peninsula-performance-lead-allocation.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -34499,6 +37291,192 @@
       "note": "board deck"
     },
     {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/a16z-ai-app-revenue-2025.md",
+      "rel": "cites",
+      "note": "a16zapps"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/benchmarkit-2025-site.md",
+      "rel": "cites",
+      "note": "bmk"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/benchmarkit-2025.md",
+      "rel": "cites",
+      "note": "bmkr"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/bentley-10k-2025.md",
+      "rel": "cites",
+      "note": "bentley"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/bvp-10-laws-of-cloud-2019.md",
+      "rel": "cites",
+      "note": "bvp"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/bvp-state-of-ai-2025.md",
+      "rel": "cites",
+      "note": "bvpai"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/chartmogul-acv-guide-2020.md",
+      "rel": "cites",
+      "note": "cmacv"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/cj-public-comps-2026-10.md",
+      "rel": "cites",
+      "note": "cjcomps"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/clouded-judgement-2025-12-26.md",
+      "rel": "cites",
+      "note": "cj25"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/crowdstrike-10k-fy2026.md",
+      "rel": "cites",
+      "note": "crwd"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/datadog-10k-2025.md",
+      "rel": "cites",
+      "note": "datadog"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/iconiq-gtm-2026.md",
+      "rel": "cites",
+      "note": "iconiq"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/kellblog-board-deck-2020.md",
+      "rel": "cites",
+      "note": "kboard"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/mongodb-10q-q3-fy27.md",
+      "rel": "cites",
+      "note": "mongodb"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/openview-product-benchmarks-2023.md",
+      "rel": "cites",
+      "note": "openview"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/poyar-saas-benchmarks-2025.md",
+      "rel": "cites",
+      "note": "poyar"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/saas-capital-growth-2025.md",
+      "rel": "cites",
+      "note": "scg25"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/saas-capital-growth-2026.md",
+      "rel": "cites",
+      "note": "scg26"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/saastr-iconiq-pacesetter-2026.md",
+      "rel": "cites",
+      "note": "pacesetter"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/saastr-keybanc-2026.md",
+      "rel": "cites",
+      "note": "keybanc"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/sacks-saas-metrics-2021.md",
+      "rel": "cites",
+      "note": "sacksm"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/salesforce-10k-fy2026.md",
+      "rel": "cites",
+      "note": "salesforce"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/sapphire-keybanc-saas-survey-2025.md",
+      "rel": "cites",
+      "note": "sapphire"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/stripe-acv-guide-2026.md",
+      "rel": "cites",
+      "note": "stripeacv"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/metrics/rule-of-40.md",
+      "rel": "input_to",
+      "note": "the growth term when the company scores on ARR growth"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/metrics/arr-bridge.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/metrics/net-new-arr.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/metrics/rule-of-40.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/roles/revops-leader.md",
+      "rel": "owned_by",
+      "note": "headline board figure; finance usually co-owns the ARR definition"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "reviewed_in",
+      "note": "board and all-hands deck metric"
+    },
+    {
       "from": "/metrics/arr-per-employee.md",
       "to": "/sources/benchmarkit-2025-site.md",
       "rel": "cites",
@@ -34625,6 +37603,144 @@
       "note": "RevOps or sales systems; a GTM engineer where workflows are coded"
     },
     {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/bridge-group-ae-2026.md",
+      "rel": "cites",
+      "note": "bridgeae"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/bridge-group-sdr-2025.md",
+      "rel": "cites",
+      "note": "bridgesdr"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/chartmogul-acv-guide-2020.md",
+      "rel": "cites",
+      "note": "cmacv"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/ebsta-benchmarks-2024.md",
+      "rel": "cites",
+      "note": "ebsta24"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/elastic-10q-q2-fy27.md",
+      "rel": "cites",
+      "note": "elastic"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/gitlab-handbook-gtm-stages.md",
+      "rel": "cites",
+      "note": "gitlabstages"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/gitlab-sales-operations-job-family.md",
+      "rel": "cites",
+      "note": "gitlabops"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/hockeystack-acv-2025.md",
+      "rel": "cites",
+      "note": "hockey"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/saas-capital-growth-2026.md",
+      "rel": "cites",
+      "note": "scg26"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/saastr-first-comp-plan.md",
+      "rel": "cites",
+      "note": "saastrcomp"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/sacks-saas-metrics-2021.md",
+      "rel": "cites",
+      "note": "sacksm"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/servicenow-10k-fy2025.md",
+      "rel": "cites",
+      "note": "servicenow"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/skok-sales-comp.md",
+      "rel": "cites",
+      "note": "skok"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/sources/stripe-acv-guide-2026.md",
+      "rel": "cites",
+      "note": "stripeacv"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/metrics/deal-profile-by-segment.md",
+      "rel": "input_to",
+      "note": "the profile uses this page's median, per segment"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/metrics/sales-velocity.md",
+      "rel": "input_to",
+      "note": "the average deal size term"
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/metrics/average-revenue-per-account.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/metrics/customer-count.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/metrics/deal-profile-by-segment.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/metrics/pipeline-per-sdr.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/metrics/sales-velocity.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/areas/sales.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-contract-value.md",
+      "to": "/roles/sales-operations.md",
+      "rel": "owned_by",
+      "note": "keeps the annualisation rule and the amount fields on the opportunity"
+    },
+    {
       "from": "/metrics/average-discount-by-band.md",
       "to": "/sources/baker-marn-zawada-pricing-2010.md",
       "rel": "cites",
@@ -34689,6 +37805,180 @@
       "to": "/roles/deal-desk.md",
       "rel": "owned_by",
       "note": "with finance"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/sources/chartmogul-arpa-help.md",
+      "rel": "cites",
+      "note": "cmarpa"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/sources/chartmogul-billing-report-2025.md",
+      "rel": "cites",
+      "note": "cmbill"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/sources/datadog-10k-2025.md",
+      "rel": "cites",
+      "note": "datadog"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/sources/hubs-10k-2025.md",
+      "rel": "cites",
+      "note": "hubspot"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/sources/janz-five-ways-100m-2014.md",
+      "rel": "cites",
+      "note": "janz"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/sources/sacks-saas-metrics-2021.md",
+      "rel": "cites",
+      "note": "sacksm"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/sources/sacra-cursor-100m-2025.md",
+      "rel": "cites",
+      "note": "cursor"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/metrics/customer-lifetime-value.md",
+      "rel": "input_to",
+      "note": "revenue per customer is one of LTV's inputs"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/metrics/customer-count.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/metrics/customer-lifetime-value.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/roles/revops-analyst.md",
+      "rel": "owned_by",
+      "note": "computes it from the same ARR and customer count the board sees"
+    },
+    {
+      "from": "/metrics/average-revenue-per-account.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "reviewed_in",
+      "note": "board and all-hands deck metric"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/accountingtools-cei-2026.md",
+      "rel": "cites",
+      "note": "accttools"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/atradius-us-payment-practices-2024.md",
+      "rel": "cites",
+      "note": "atradius"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/bdo-cecl-non-financial-2022.md",
+      "rel": "cites",
+      "note": "bdo"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/hubs-10k-2025.md",
+      "rel": "cites",
+      "note": "hubspot"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/kellblog-churn-rates-2016.md",
+      "rel": "cites",
+      "note": "kellogg"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/rsm-asu-2025-05.md",
+      "rel": "cites",
+      "note": "rsm"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/salesforce-10k-fy2026.md",
+      "rel": "cites",
+      "note": "salesforce"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/twilio-10k-2025.md",
+      "rel": "cites",
+      "note": "twilio10k"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/upflow-b2b-payments-2024.md",
+      "rel": "cites",
+      "note": "upflow"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/sources/zm-10k-fy2026.md",
+      "rel": "cites",
+      "note": "zoom10k"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/metrics/collection-effectiveness-index.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/metrics/days-sales-outstanding.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/metrics/logo-churn-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/areas/billing-collections.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/areas/finance-revenue-recognition.md",
+      "rel": "measures",
+      "note": "the allowance and the provision are accounting estimates"
+    },
+    {
+      "from": "/metrics/bad-debt-rate.md",
+      "to": "/roles/revops-analyst.md",
+      "rel": "owned_by",
+      "note": "finance owns the allowance and write-offs; RevOps reports the rate next to collections and churn data"
     },
     {
       "from": "/metrics/booking-accuracy.md",
@@ -35207,6 +38497,66 @@
       "note": "weekly pipeline hygiene review"
     },
     {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/sources/accountingtools-cei-2026.md",
+      "rel": "cites",
+      "note": "accttools"
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/sources/allianz-trade-cei.md",
+      "rel": "cites",
+      "note": "allianz"
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/sources/crf-nsdtr-definitions.md",
+      "rel": "cites",
+      "note": "crfdef"
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/sources/crf-nsdtr-results-q3-2026.md",
+      "rel": "cites",
+      "note": "crfq3"
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/sources/stripe-billing-analytics.md",
+      "rel": "cites",
+      "note": "stripe"
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/sources/versapay-cei-2023.md",
+      "rel": "cites",
+      "note": "versapay"
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/metrics/bad-debt-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/metrics/days-sales-outstanding.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/areas/billing-collections.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/collection-effectiveness-index.md",
+      "to": "/roles/revops-analyst.md",
+      "rel": "owned_by",
+      "note": "finance or the credit team owns collections and the figure; RevOps reports it next to DSO and billing data"
+    },
+    {
       "from": "/metrics/commit-bridge.md",
       "to": "/sources/fullcast-pipeline-change.md",
       "rel": "cites",
@@ -35609,6 +38959,198 @@
       "note": "with legal, which owns the negotiation itself"
     },
     {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/sources/ebsta-pavilion-2025.md",
+      "rel": "cites",
+      "note": "ebsta"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/sources/firstpagesage-cost-per-lead-2026.md",
+      "rel": "cites",
+      "note": "fps"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/sources/hubspot-attribution-reports.md",
+      "rel": "cites",
+      "note": "hubattr"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/sources/intempt-iconiq-gtm-2026-costs.md",
+      "rel": "cites",
+      "note": "intempt"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/sources/metadata-b2b-benchmark-2026.md",
+      "rel": "cites",
+      "note": "metadata"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/sources/onlycfo-state-of-gtm-2026.md",
+      "rel": "cites",
+      "note": "onlycfo"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/sources/skok-saas-metrics-2.md",
+      "rel": "cites",
+      "note": "skok"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/sources/sopro-b2b-cpl-benchmarks-2026.md",
+      "rel": "cites",
+      "note": "sopro"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/metrics/cost-per-opportunity.md",
+      "rel": "input_to",
+      "note": "CPL ÷ lead-to-opportunity rate gives cost per opportunity"
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/connective/lead-lifecycle.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/failure-modes/marketing-measured-on-lead-volume.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/metrics/cost-per-opportunity.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/metrics/lead-stage-conversion-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-lead.md",
+      "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": "spend and lead data; finance owns the cost ledger"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/forrester-revenue-waterfall-2021.md",
+      "rel": "cites",
+      "note": "fw2021"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/hockeystack-labs-2024-benchmark.md",
+      "rel": "cites",
+      "note": "hockey"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/iconiq-gtm-2026.md",
+      "rel": "cites",
+      "note": "iconiq26"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/intempt-iconiq-gtm-2026-costs.md",
+      "rel": "cites",
+      "note": "intempt"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/metadata-b2b-benchmark-2026.md",
+      "rel": "cites",
+      "note": "metadata"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/onlycfo-state-of-gtm-2026.md",
+      "rel": "cites",
+      "note": "onlycfo"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/saastr-iconiq-2025-top10.md",
+      "rel": "cites",
+      "note": "iconiq25"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/sacks-saas-metrics-2021.md",
+      "rel": "cites",
+      "note": "sacksm"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/sources/skok-saas-metrics-2.md",
+      "rel": "cites",
+      "note": "skok"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/metrics/customer-acquisition-cost.md",
+      "rel": "input_to",
+      "note": "one link in the funnel cost chain: cost per lead, cost per opportunity, then CAC once win rate is applied"
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/metrics/cost-per-lead.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/metrics/customer-acquisition-cost.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/metrics/lead-stage-conversion-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/metrics/opportunity-win-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/metrics/sales-cycle-length.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/cost-per-opportunity.md",
+      "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": "spend and opportunity source data; sales operations owns the qualification stage"
+    },
+    {
       "from": "/metrics/crm-update-cutoff-compliance.md",
       "to": "/sources/ebsta-benchmarks-2024.md",
       "rel": "cites",
@@ -35753,6 +39295,126 @@
       "note": "board deck"
     },
     {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/atlassian-10k-fy2026.md",
+      "rel": "cites",
+      "note": "atlassian"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/cflt-10k-2025.md",
+      "rel": "cites",
+      "note": "confluent"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/chartmogul-arpa-help.md",
+      "rel": "cites",
+      "note": "cmarpa"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/datadog-10k-2025.md",
+      "rel": "cites",
+      "note": "datadog"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/datadog-10q-q3-2026.md",
+      "rel": "cites",
+      "note": "datadogq"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/datadog-s1-2019.md",
+      "rel": "cites",
+      "note": "datadogs1"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/elastic-10q-q2-fy27.md",
+      "rel": "cites",
+      "note": "elastic"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/hubs-10k-2025.md",
+      "rel": "cites",
+      "note": "hubspot"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/janz-five-ways-100m-2014.md",
+      "rel": "cites",
+      "note": "janz"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/kellblog-board-deck-2020.md",
+      "rel": "cites",
+      "note": "kboard"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/mongodb-10q-q3-fy27.md",
+      "rel": "cites",
+      "note": "mongodb"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/servicenow-10k-fy2025.md",
+      "rel": "cites",
+      "note": "servicenow"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/snowflake-10k-fy2026.md",
+      "rel": "cites",
+      "note": "snowflake"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/sources/zoom-s1-2019.md",
+      "rel": "cites",
+      "note": "zooms1"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/metrics/average-revenue-per-account.md",
+      "rel": "input_to",
+      "note": "the denominator of ARPA"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/metrics/average-revenue-per-account.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/metrics/logo-churn-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/roles/revops-analyst.md",
+      "rel": "owned_by",
+      "note": "keeps the customer definition and the parent-child rules in the CRM and billing data"
+    },
+    {
+      "from": "/metrics/customer-count.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "reviewed_in",
+      "note": "board and all-hands deck metric"
+    },
+    {
       "from": "/metrics/customer-lifetime-value.md",
       "to": "/sources/a16z-16-metrics-2015.md",
       "rel": "cites",
@@ -35883,6 +39545,12 @@
       "to": "/sources/saastr-csm-hire-early-2013.md",
       "rel": "cites",
       "note": "lemkin13"
+    },
+    {
+      "from": "/metrics/customer-satisfaction-score.md",
+      "to": "/metrics/net-promoter-score.md",
+      "rel": "link",
+      "note": ""
     },
     {
       "from": "/metrics/customer-satisfaction-score.md",
@@ -36275,6 +39943,132 @@
       "note": ""
     },
     {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/chartmogul-expansion-refresher-2018.md",
+      "rel": "cites",
+      "note": "chartmogulexp"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/churnzero-renewal-forecast.md",
+      "rel": "cites",
+      "note": "czforecast"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/clarivate-10k-fy2025.md",
+      "rel": "cites",
+      "note": "clarivate"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/elastic-10k-fy2026.md",
+      "rel": "cites",
+      "note": "elastic"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/high-alpha-2025.md",
+      "rel": "cites",
+      "note": "highalpha"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/high-alpha-expansion-revenue-2026.md",
+      "rel": "cites",
+      "note": "highalphablog"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/kellblog-churn-rates-2016.md",
+      "rel": "cites",
+      "note": "kellogg"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/mongodb-10k-fy2026.md",
+      "rel": "cites",
+      "note": "mongodb"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/saas-capital-retention-2025.md",
+      "rel": "cites",
+      "note": "saascap"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/servicenow-10k-fy2025.md",
+      "rel": "cites",
+      "note": "servicenow"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/stripe-billing-analytics.md",
+      "rel": "cites",
+      "note": "stripebill"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/twilio-10k-2025.md",
+      "rel": "cites",
+      "note": "twilio10k"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/zm-10k-fy2026.md",
+      "rel": "cites",
+      "note": "zoom10k"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/sources/zylo-saas-pricing-trends-2026.md",
+      "rel": "cites",
+      "note": "zylo"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/metrics/net-revenue-retention.md",
+      "rel": "input_to",
+      "note": "on the same cohort and window, NRR = GRR + expansion rate"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/metrics/arr-bridge.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/metrics/gross-revenue-retention.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/metrics/net-revenue-retention.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/areas/renewals-expansion.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/roles/revops-analyst.md",
+      "rel": "owned_by",
+      "note": "definition and reporting; customer success operations tracks the pipeline behind it"
+    },
+    {
+      "from": "/metrics/expansion-rate.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "reviewed_in",
+      "note": "board and all-hands deck metric, next to GRR and NRR"
+    },
+    {
       "from": "/metrics/first-response-time.md",
       "to": "/sources/brynjolfsson-li-raymond-genai-at-work-2023.md",
       "rel": "cites",
@@ -36645,6 +40439,90 @@
       "to": "/connective/reporting-dashboards.md",
       "rel": "reviewed_in",
       "note": "board deck"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/sources/churnzero-renewal-forecast.md",
+      "rel": "cites",
+      "note": "czforecast"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/sources/clarivate-10k-fy2025.md",
+      "rel": "cites",
+      "note": "clarivate"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/sources/gainsight-renewal-center.md",
+      "rel": "cites",
+      "note": "gainsight"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/sources/gitlab-cs-monthly-metrics-dashboard.md",
+      "rel": "cites",
+      "note": "gitlabcs"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/sources/kellblog-churn-rates-2016.md",
+      "rel": "cites",
+      "note": "kellogg"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/sources/saas-capital-retention-2025.md",
+      "rel": "cites",
+      "note": "saascap"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/sources/servicenow-10k-fy2025.md",
+      "rel": "cites",
+      "note": "servicenow"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/sources/stripe-saas-renewal-rate.md",
+      "rel": "cites",
+      "note": "stripe"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/metrics/gross-revenue-retention.md",
+      "rel": "leading_indicator_of",
+      "note": "renewals lost or downgraded this quarter show up in trailing-12-month GRR over the following year"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/metrics/gross-revenue-retention.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/areas/renewals-expansion.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/roles/customer-success-operations.md",
+      "rel": "owned_by",
+      "note": "renewal tracking and reporting; finance agrees the definition"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "reviewed_in",
+      "note": "customer success monthly business review"
+    },
+    {
+      "from": "/metrics/gross-renewal-rate.md",
+      "to": "/connective/revenue-forecasting.md",
+      "rel": "reviewed_in",
+      "note": "renewal forecast: forecast against amount up for renewal"
     },
     {
       "from": "/metrics/gross-revenue-retention.md",
@@ -37517,6 +41395,114 @@
       "note": "board deck"
     },
     {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/blake-nosko-tadelis-2015-ecta-paid-search.md",
+      "rel": "cites",
+      "note": "bnt"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/gordon-et-al-2019-mksc-ad-measurement.md",
+      "rel": "cites",
+      "note": "gordon"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/hubspot-attribution-reports.md",
+      "rel": "cites",
+      "note": "hubattr"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/iconiq-gtm-2026.md",
+      "rel": "cites",
+      "note": "iconiq26"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/lewis-rao-2015-qje-ad-returns.md",
+      "rel": "cites",
+      "note": "lewisrao"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/linkedin-b2b-institute-95-5.md",
+      "rel": "cites",
+      "note": "b2bi"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/masb-dictionary-mroi.md",
+      "rel": "cites",
+      "note": "masb"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/masb-dictionary-roas.md",
+      "rel": "cites",
+      "note": "roas"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/nielsen-annual-marketing-report-2024.md",
+      "rel": "cites",
+      "note": "nielsen"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/sources/sacks-saas-metrics-2021.md",
+      "rel": "cites",
+      "note": "sacksm"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/metrics/cost-per-opportunity.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/metrics/customer-acquisition-cost.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/metrics/gross-margin.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/metrics/opportunity-win-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/metrics/sales-cycle-length.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/roles/marketing-operations.md",
+      "rel": "owned_by",
+      "note": "attribution and spend data; finance signs off the margin used"
+    },
+    {
+      "from": "/metrics/marketing-roi.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "reviewed_in",
+      "note": "board and all-hands deck metric"
+    },
+    {
       "from": "/metrics/marketing-spend-ratio.md",
       "to": "/sources/atlassian-10k-fy2026.md",
       "rel": "cites",
@@ -37710,39 +41696,15 @@
     },
     {
       "from": "/metrics/net-new-arr.md",
-      "to": "/sources/a16z-ai-app-revenue-2025.md",
-      "rel": "cites",
-      "note": "a16zapps"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
       "to": "/sources/benchmarkit-2025-site.md",
       "rel": "cites",
       "note": "bmk"
     },
     {
       "from": "/metrics/net-new-arr.md",
-      "to": "/sources/benchmarkit-2025.md",
-      "rel": "cites",
-      "note": "bmkr"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
-      "to": "/sources/bvp-state-of-ai-2025.md",
-      "rel": "cites",
-      "note": "bvpai"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
       "to": "/sources/cj-public-comps-2026-10.md",
       "rel": "cites",
       "note": "cjcomps"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
-      "to": "/sources/clouded-judgement-2025-12-26.md",
-      "rel": "cites",
-      "note": "cj25"
     },
     {
       "from": "/metrics/net-new-arr.md",
@@ -37782,18 +41744,6 @@
     },
     {
       "from": "/metrics/net-new-arr.md",
-      "to": "/sources/saas-capital-growth-2026.md",
-      "rel": "cites",
-      "note": "scgrowth"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
-      "to": "/sources/saastr-iconiq-pacesetter-2026.md",
-      "rel": "cites",
-      "note": "pacesetter"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
       "to": "/sources/sacks-burn-multiple-2020.md",
       "rel": "cites",
       "note": "sacksbm"
@@ -37825,6 +41775,12 @@
     {
       "from": "/metrics/net-new-arr.md",
       "to": "/metrics/arr-bridge.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/net-new-arr.md",
+      "to": "/metrics/arr-growth-rate.md",
       "rel": "link",
       "note": ""
     },
@@ -37863,6 +41819,120 @@
       "to": "/connective/reporting-dashboards.md",
       "rel": "reviewed_in",
       "note": "board deck"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/avepoint-10k-2025.md",
+      "rel": "cites",
+      "note": "avepoint"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/baehre-2022-jams-nps-sales-growth.md",
+      "rel": "cites",
+      "note": "baehre"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/bain-net-promoter-3-0-2021.md",
+      "rel": "cites",
+      "note": "bain3"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/customergauge-b2b-nps-benchmarks-2026.md",
+      "rel": "cites",
+      "note": "cgauge"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/cwan-10k-2025.md",
+      "rel": "cites",
+      "note": "cwan"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/dehaan-verhoef-wiesel-2015-ijrm-feedback-metrics.md",
+      "rel": "cites",
+      "note": "dehaan"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/dixon-freeman-toman-hbr-2010-effort.md",
+      "rel": "cites",
+      "note": "dixon"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/keiningham-2007-jm-nps-growth.md",
+      "rel": "cites",
+      "note": "keiningham"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/morgan-rego-2006-mksc-loyalty-metrics.md",
+      "rel": "cites",
+      "note": "morganrego"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/progyny-10k-2025.md",
+      "rel": "cites",
+      "note": "progyny"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/pstg-10k-fy2026.md",
+      "rel": "cites",
+      "note": "pstg"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/qualtrics-relational-transactional-nps-2021.md",
+      "rel": "cites",
+      "note": "qualtrics"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/reichheld-hbr-2003-one-number.md",
+      "rel": "cites",
+      "note": "reichheld03"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/saastr-csm-hire-early-2013.md",
+      "rel": "cites",
+      "note": "lemkin13"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/sources/survicate-nps-benchmarks-2026.md",
+      "rel": "cites",
+      "note": "survicate"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/metrics/customer-satisfaction-score.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/areas/customer-success.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/roles/customer-success-operations.md",
+      "rel": "owned_by",
+      "note": "survey programme, sampling and reporting"
+    },
+    {
+      "from": "/metrics/net-promoter-score.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "reviewed_in",
+      "note": "board and all-hands deck metric"
     },
     {
       "from": "/metrics/net-revenue-retention.md",
@@ -38649,6 +42719,138 @@
       "to": "/connective/revenue-forecasting.md",
       "rel": "reviewed_in",
       "note": "weekly forecast call"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/gitlab-handbook-gtm-stages.md",
+      "rel": "cites",
+      "note": "gitlabstages"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/gitlab-sales-development-handbook.md",
+      "rel": "cites",
+      "note": "gitlabsdr"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/hockeystack-acv-2025.md",
+      "rel": "cites",
+      "note": "hockey"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/iconiq-gtm-2026.md",
+      "rel": "cites",
+      "note": "iconiq"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/kellblog-conversion-triangulation-2017.md",
+      "rel": "cites",
+      "note": "ktri17"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/kellblog-four-sources-pipeline-2021.md",
+      "rel": "cites",
+      "note": "kfour"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/kellblog-pipeline-progression-2022.md",
+      "rel": "cites",
+      "note": "kprog"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/kellblog-to-go-coverage-2021.md",
+      "rel": "cites",
+      "note": "ktogo"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/kellblog-zero-dollar-opportunities-2022.md",
+      "rel": "cites",
+      "note": "kzero"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/revopsfm-workato-guymon-2024.md",
+      "rel": "cites",
+      "note": "workato"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/sources/sacks-pipeline-metrics-2024.md",
+      "rel": "cites",
+      "note": "sacks"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/metrics/sourced-pipeline-share.md",
+      "rel": "input_to",
+      "note": "its denominator: all pipeline created in the period"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/metrics/net-new-arr.md",
+      "rel": "leading_indicator_of",
+      "note": "lags by about one sales cycle; in one practitioner's data stage-2 ARR kept converting into the following quarter"
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/metrics/net-new-arr.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/metrics/opportunity-win-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/metrics/pipeline-coverage.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/metrics/pipeline-per-sdr.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/metrics/sales-cycle-length.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/metrics/sourced-pipeline-share.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/areas/marketing.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/connective/pipeline-management.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/pipeline-created.md",
+      "to": "/roles/revops-analyst.md",
+      "rel": "owned_by",
+      "note": "owns the definition and the frozen period figures; marketing operations maintains the source fields"
     },
     {
       "from": "/metrics/pipeline-per-sdr.md",

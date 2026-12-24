@@ -26,6 +26,19 @@
    "window": "period"
   },
   {
+   "id": "revops.revops-operating-system.arr_growth_rate",
+   "slug": "arr-growth-rate",
+   "title": "ARR growth rate",
+   "synonyms": [
+    "ARR growth",
+    "year-over-year ARR growth",
+    "YoY ARR growth"
+   ],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "trailing_12m"
+  },
+  {
    "id": "revops.revops-operating-system.arr_per_employee",
    "slug": "arr-per-employee",
    "title": "ARR per employee (ARR per FTE)",
@@ -48,6 +61,20 @@
    "window": "period"
   },
   {
+   "id": "revops.sales-deal-execution.average_contract_value",
+   "slug": "average-contract-value",
+   "title": "Average contract value (ACV)",
+   "synonyms": [
+    "ACV",
+    "average deal size",
+    "average selling price",
+    "ASP"
+   ],
+   "additivity": "non_additive",
+   "unit": "currency",
+   "window": "period"
+  },
+  {
    "id": "revops.sales-deal-execution.average_discount_by_band",
    "slug": "average-discount-by-band",
    "title": "Average discount by band",
@@ -55,6 +82,33 @@
    "additivity": "non_additive",
    "unit": "percent",
    "window": "quarter"
+  },
+  {
+   "id": "revops.revops-operating-system.average_revenue_per_account",
+   "slug": "average-revenue-per-account",
+   "title": "Average revenue per account (ARPA)",
+   "synonyms": [
+    "ARPA",
+    "average revenue per customer",
+    "ARPC",
+    "ARR per customer"
+   ],
+   "additivity": "non_additive",
+   "unit": "currency",
+   "window": "point_in_time"
+  },
+  {
+   "id": "revops.contract-to-cash.bad_debt_rate",
+   "slug": "bad-debt-rate",
+   "title": "Bad debt rate",
+   "synonyms": [
+    "bad debt ratio",
+    "write-off rate",
+    "bad debt expense ratio"
+   ],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "trailing_12m"
   },
   {
    "id": "revops.contract-to-cash.booking_accuracy",
@@ -125,6 +179,17 @@
    "window": "point_in_time"
   },
   {
+   "id": "revops.contract-to-cash.collection_effectiveness_index",
+   "slug": "collection-effectiveness-index",
+   "title": "Collection effectiveness index (CEI)",
+   "synonyms": [
+    "CEI"
+   ],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "month"
+  },
+  {
    "id": "revops.sales-deal-execution.commit_bridge",
    "slug": "commit-bridge",
    "title": "Commit bridge",
@@ -192,6 +257,30 @@
    "window": "period"
   },
   {
+   "id": "revops.marketing-demand.cost_per_lead",
+   "slug": "cost-per-lead",
+   "title": "Cost per lead (CPL)",
+   "synonyms": [
+    "CPL"
+   ],
+   "additivity": "non_additive",
+   "unit": "currency",
+   "window": "period"
+  },
+  {
+   "id": "revops.marketing-demand.cost_per_opportunity",
+   "slug": "cost-per-opportunity",
+   "title": "Cost per opportunity",
+   "synonyms": [
+    "cost per SQO",
+    "cost per qualified opportunity",
+    "cost per pipeline opportunity"
+   ],
+   "additivity": "non_additive",
+   "unit": "currency",
+   "window": "period"
+  },
+  {
    "id": "revops.revops-operating-system.crm_update_cutoff_compliance",
    "slug": "crm-update-cutoff-compliance",
    "title": "CRM update cutoff compliance",
@@ -211,6 +300,19 @@
    "additivity": "non_additive",
    "unit": "currency",
    "window": "period"
+  },
+  {
+   "id": "revops.revops-operating-system.customer_count",
+   "slug": "customer-count",
+   "title": "Customer count",
+   "synonyms": [
+    "paying customers",
+    "logo count",
+    "number of customers"
+   ],
+   "additivity": "balance",
+   "unit": "count",
+   "window": "point_in_time"
   },
   {
    "id": "revops.revops-operating-system.customer_lifetime_value",
@@ -321,6 +423,18 @@
    "window": "point_in_time"
   },
   {
+   "id": "revops.renewal-expansion.expansion_rate",
+   "slug": "expansion-rate",
+   "title": "Expansion rate",
+   "synonyms": [
+    "gross expansion rate",
+    "expansion ARR rate"
+   ],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "trailing_12m"
+  },
+  {
    "id": "revops.delivery-customer-success.first_response_time",
    "slug": "first-response-time",
    "title": "First response time",
@@ -363,6 +477,19 @@
    "additivity": "non_additive",
    "unit": "percent",
    "window": "stated"
+  },
+  {
+   "id": "revops.renewal-expansion.gross_renewal_rate",
+   "slug": "gross-renewal-rate",
+   "title": "Gross renewal rate",
+   "synonyms": [
+    "renewal rate",
+    "dollar renewal rate",
+    "available-to-renew rate"
+   ],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "period"
   },
   {
    "id": "revops.renewal-expansion.gross_revenue_retention",
@@ -502,6 +629,19 @@
    "window": "quarter"
   },
   {
+   "id": "revops.marketing-demand.marketing_roi",
+   "slug": "marketing-roi",
+   "title": "Marketing ROI",
+   "synonyms": [
+    "return on marketing investment",
+    "ROMI",
+    "marketing return on investment"
+   ],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "period"
+  },
+  {
    "id": "revops.marketing-demand.marketing_spend_ratio",
    "slug": "marketing-spend-ratio",
    "title": "Marketing spend ratio",
@@ -541,6 +681,18 @@
    ],
    "additivity": "additive",
    "unit": "currency",
+   "window": "period"
+  },
+  {
+   "id": "revops.delivery-customer-success.net_promoter_score",
+   "slug": "net-promoter-score",
+   "title": "Net Promoter Score (NPS)",
+   "synonyms": [
+    "NPS",
+    "net promoter"
+   ],
+   "additivity": "non_additive",
+   "unit": "points",
    "window": "period"
   },
   {
@@ -627,6 +779,19 @@
    ],
    "additivity": "non_additive",
    "unit": "multiple",
+   "window": "period"
+  },
+  {
+   "id": "revops.marketing-demand.pipeline_created",
+   "slug": "pipeline-created",
+   "title": "Pipeline created",
+   "synonyms": [
+    "pipeline generated",
+    "new pipeline",
+    "pipeline generation"
+   ],
+   "additivity": "additive",
+   "unit": "currency",
    "window": "period"
   },
   {

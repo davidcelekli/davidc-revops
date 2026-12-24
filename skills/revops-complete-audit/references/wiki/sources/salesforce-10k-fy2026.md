@@ -29,6 +29,7 @@ Annual report of a large seat-subscription SaaS company.
 - Risk factor: limited experience pricing consumption contracts; consumption may be lower than expected, resulting in suboptimal pricing
 - Salesforce says its customer success programmes and Trailhead aim to reduce attrition and secure renewals
 - Attrition rate excluding Slack self-service and current-year acquisitions approximately 8% as of 31 Jan 2026, consistent with prior year
+- Bad debt expense is recorded only up to revenue recognised, with any excess against unearned revenue; receivables are written off when collection efforts are exhausted
 
 ## Limits and bias
 

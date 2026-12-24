@@ -44,6 +44,7 @@ Snowflake's annual report filed with the US SEC.
 - Customers with over $1M in trailing 12-month product revenue rose from 576 to 733
 - 13,328 total customers, up from 10,996
 - NRR uses product revenue over a trailing two-year window: year-two divided by year-one product revenue for capacity-contract customers active in year one's first month; non-users count as zero
+- Total customers are accounts with at least one capacity contract, including end customers through resellers; one organisation may count as several; on-demand-only users are excluded; 13,328 customers (10,996 a year earlier)
 
 ## Limits and bias
 

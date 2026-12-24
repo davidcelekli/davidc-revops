@@ -1112,6 +1112,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps and sales managers.
 - Area owners: CRM administrator, RevOps analyst, Sales operations
 - Templates: `templates/pipeline-hygiene-checklist.md`, `templates/validation-rule-catalogue.md`
+- Cases: `cases/public-xl-fleet-stale-pipeline.md`
 
 ### Leads stuck unassigned
 
@@ -1122,11 +1123,12 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Proof: Time to assignment
 - Fix: Give every route a named fallback owner and a watched queue with its own SLA, and set the CRM's default owner on purpose.[sfassign: vendor]
 - Fix: Set out-of-hours cover.
-- Fix: Reassign leads when an owner leaves; routing tools can find records owned by deactivated users and reroute them on a schedule.[leandata: vendor] Built-in round robin assigns only to active users, which covers new leads but not leads already owned.[hsrotate: vendor]
+- Fix: Reassign leads when an owner leaves; routing tools can find records owned by deactivated users and reroute them on a schedule.[leandata: vendor] Built-in round robin assigns only to active users, which covers new leads but not leads already owned.[hsrotate: vendor] GitLab's published rule treats a lead owner leaving or changing role as a routing event: each lead is reassigned by its status, and qualifying or qualified leads go to an inactive-user queue (case (references/wiki/cases/public-gitlab-lead-ownership-rules.md)).[gitllc: company]
 - Owner: RevOps.
 - Common snag: the fallback owner is a person who has since changed role.[unsourced]
 - Area owners: CRM administrator, Marketing operations, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
+- Cases: `cases/public-gitlab-lead-ownership-rules.md`
 
 ### Undefined lifecycle stages
 
@@ -1169,6 +1171,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]
 - Area owners: Business systems analyst, CRM administrator, Deal desk, RevOps leader, Sales operations
 - Templates: `templates/closed-won-handoff-package.md`
+- Cases: `cases/public-computer-associates-unsigned-contracts.md`, `cases/public-synchronoss-side-letters.md`
 
 ### Comp plan changed without the required steps
 
@@ -1198,7 +1201,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: sales compensation (RevOps, finance, HR), approved by sales leadership.
 - Area owners: Compensation analyst, Customer success operations, Enablement manager, RevOps leader, Sales operations
 - Templates: `templates/sales-comp-plan-one-pager.md`
-- Cases: `cases/public-ibm-uncapped-commissions.md`, `cases/public-mongodb-usage-comp.md`, `cases/public-snowflake-consumption-model.md`
+- Cases: `cases/public-ibm-uncapped-commissions.md`, `cases/public-mongodb-usage-comp.md`, `cases/public-snowflake-consumption-model.md`, `cases/public-wells-fargo-unattainable-sales-goals.md`
 
 ### Customers contacted only at renewal
 
@@ -1325,6 +1328,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Get RevOps in when the date is set, not the week before.[unsourced] *(unsourced: a hypothesis, not established)*
 - Owner: the product owner runs the launch; RevOps owns the quoting readiness items, as in the operator's company.[operator: operator]
 - Area owners: Business systems analyst, CRM administrator, Sales operations
+- Cases: `cases/public-inspire-launch-before-contracting.md`
 
 ### Quotas set top-down without a capacity check
 
@@ -1338,6 +1342,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Combine top-down potential with sellers' own account knowledge when allocating.[agquota: practitioner]
 - Owner: RevOps and finance, with sales leadership.
 - Area owners: Compensation analyst, Enablement manager, RevOps leader, Sales operations
+- Cases: `cases/public-marvell-quarter-end-pull-ins.md`, `cases/public-wells-fargo-unattainable-sales-goals.md`
 
 ### Quote, order and invoice don't match
 
@@ -1352,6 +1357,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: not stated on the page
 - Area owners: Business systems analyst, CRM administrator, Customer success operations, RevOps leader, Sales operations
 - Templates: `templates/validation-rule-catalogue.md`
+- Cases: `cases/public-synchronoss-side-letters.md`, `cases/public-veritas-manual-order-entry.md`
 
 ### Renewals worked late, through new-business stages
 
@@ -1380,6 +1386,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Count security as part of the technical win, so the buyer's security stakeholders agree the solution fits early.[gitwin: company]
 - Owner: sales leadership for the qualification and close-plan rules; RevOps for fields and validation; the security or trust team for the answer library.[unsourced]
 - Area owners: CRM administrator, Deal desk, RevOps analyst, Sales operations
+- Cases: `cases/public-blackline-security-review-slips.md`
 
 ### Stages describe seller activity, not buyer progress
 
@@ -1449,6 +1456,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Reconcile metered usage to invoice lines every month and report the gap.[mgi: research][unsourced]
 - Owner: billing operations, with RevOps owning the contract-rate data and engineering the meter.[unsourced]
 - Area owners: Business systems analyst, Deal desk, Sales operations
+- Cases: `cases/public-jackson-water-unbilled.md`
 
 ### Unclear discount authority
 
@@ -1518,6 +1526,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Split dense areas (for example by postal code) among several reps.[operator: operator]
 - Owner: RevOps with sales leadership.
 - Area owners: RevOps leader, Sales operations
+- Cases: `cases/public-arca-territory-balance.md`, `cases/public-dynatrace-account-resegmentation.md`
 
 ### Bulk email sent without meeting mailbox provider rules
 
@@ -1558,6 +1567,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.
 - Area owners: Enablement manager, Sales operations
 - Templates: `templates/discount-approval-matrix.md`
+- Cases: `cases/public-hp-quarter-end-discount-pattern.md`, `cases/public-marvell-quarter-end-pull-ins.md`
 
 ### Fixed coverage rule
 
@@ -1571,6 +1581,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Count only accepted pipeline and remove stale deals first. A need for well above 3x usually points to unclean or low-quality pipeline; fix that rather than adding a buffer.[k3x: practitioner]
 - Owner: RevOps with finance.
 - Area owners: CRM administrator, RevOps analyst, Sales operations
+- Cases: `cases/public-xl-fleet-stale-pipeline.md`
 
 ### Forecast bias: sandbagging and happy ears
 
@@ -1730,6 +1741,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Owner: RevOps.
 - Area owners: CRM administrator, RevOps analyst, Sales operations
 - Templates: `templates/revenue-metrics-sql.md`
+- Cases: `cases/public-gitlab-win-rate-definition.md`
 
 ### Stage requirements that aren't enforced
 
@@ -1754,12 +1766,13 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Signal: Lead distribution balance
 - Proof: Time to first touch
 - Fix: Weight the rotation by capacity, and pause reps who are on leave or over a cap.
-- Fix: Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)). (The figure comes from: Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025).) [bridge: survey]
+- Fix: Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)). (The figure comes from: Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025).) [bridge: survey] GitLab's published schedule gives a new SDR no leads in month 0, half the lead share in month 1 and the full share from month 2, on a quarter and then half of full quota (case (references/wiki/cases/public-gitlab-lead-ownership-rules.md)).[mr120463: company]
 - Fix: Balance by lead tier as well as by count.
 - Owner: RevOps, with sales managers.
 - Common snag: nobody updates availability, so the pauses don't happen.[unsourced]
 - Area owners: CRM administrator, Marketing operations, Sales operations
 - Templates: `templates/lead-account-routing-spec.md`
+- Cases: `cases/public-gitlab-lead-ownership-rules.md`, `cases/public-merrill-lynch-account-distribution.md`, `cases/public-peninsula-performance-lead-allocation.md`
 
 ### Account hierarchy missing
 
@@ -1788,6 +1801,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: Run in shadow mode against a baseline: Vercel ran its lead agent for six weeks in shadow mode, tracked it on the same KPIs as the SDRs, and kept one person reviewing its drafts.[saastrv: practitioner][tunguzv: practitioner]
 - Owner: the GTM engineer (references/wiki/roles/gtm-engineer.md) or systems owner builds; the RevOps leader (references/wiki/roles/revops-leader.md) sets the rules.
 - Area owners: Business systems analyst, CRM administrator, GTM engineer, RevOps leader
+- Cases: `cases/public-air-canada-chatbot-liability.md`
 
 ### AI SDR deployed without a baseline
 
@@ -1912,6 +1926,7 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Fix: When the meter itself changes, offer a choice window; Clay gave existing customers 30 days to choose to keep a legacy plan.[clay: company]
 - Owner: product and finance decide the change; RevOps and billing own the notice, the migration rule and the invoice.[unsourced]
 - Area owners: Business systems analyst, CRM administrator, Sales operations
+- Cases: `cases/public-unity-runtime-fee.md`
 
 ### Redlines on every deal
 
@@ -1989,11 +2004,12 @@ Sorted by severity, then effort. Signal = the metric that reveals it; Proof = th
 - Heard in: ENB-Q01, ENB-Q02, ENB-Q03, ENB-Q05, ENB-Q07, ENB-Q08, ENB-Q09, ENB-Q10
 - Signal: Enablement content usage
 - Proof: Competitive win rate, Enablement content usage
-- Fix: Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[operator: operator] Give each page a review date and report overdue pages to owners.[unsourced]
+- Fix: Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[operator: operator] Give each page a review date and report overdue pages to owners.[unsourced] At RBS and NatWest, compliance recommended a new adviser guide with a clear owner responsible for maintaining and updating it and annual testing of advisers on it; it was introduced in late December 2012.[fca: standard]
 - Fix: Keep one home per rule or definition and link to it, as GitLab requires for KPI definitions;[glkpi: company] delete duplicates and outdated copies.[sfagent: company]
 - Fix: Route system and pricing changes through a change record, as one public company must;[glmops: company] adding an "affected content" line to that record is the wiki's own suggestion.[unsourced]
 - Owner: not stated on the page
 - Area owners: Enablement manager, RevOps leader
+- Cases: `cases/public-rbs-natwest-unowned-sales-guide.md`
 
 ### Stale scoring model
 

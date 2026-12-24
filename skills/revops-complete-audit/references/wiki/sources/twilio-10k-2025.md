@@ -26,6 +26,7 @@ Annual SEC filing of a usage-priced communications API company.
 - Dollar-Based Net Expansion Rate was 108% (2025), 104% (2024) and 103% (2023)
 - 402,000 Active Customer Accounts at end of 2025; revenue growth 14%
 - The metric compares total revenue from active accounts in a quarter with the same quarter a year earlier
+- Receivables are written off against the allowance for credit losses when judged uncollectable
 
 ## Limits and bias
 

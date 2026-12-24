@@ -6,7 +6,7 @@ status: stable
 tags: [compensation, sales, renewals]
 x-revops-severity: high
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: larkin, resource: /sources/larkin-gaming-enterprise-software-2014.md }
   - { id: misra, resource: /sources/misra-nair-quota-removal-2011.md }
@@ -26,6 +26,7 @@ sources:
   - { id: degnan, resource: /sources/captivateiq-degnan-snowflake-comp-2026.md }
   - { id: a16zcomp, resource: /sources/a16z-sales-comp-2015.md }
   - { id: degnanfr, resource: /sources/firstround-degnan-snowflake-2026.md }
+  - { id: wfsof, resource: /sources/doj-wells-fargo-statement-of-facts-2020.md }
 x-revops-relations:
   - { rel: occurs_in, to: /connective/gtm-planning-quotas.md }
   - { rel: occurs_in, to: /areas/sales.md }
@@ -55,6 +56,8 @@ Some effects arrive later:
 
 In recurring and usage-priced businesses the plan can also pay for revenue the seller didn't influence (automatic renewals, self-serve growth), or not pay for the revenue the company most needs (expansion, consumption).[^a16z][^echai][^operator]
 
+In a 2020 statement of facts, [Wells Fargo](../cases/public-wells-fargo-unattainable-sales-goals.md) admitted that certain executives' pay was affected by cross-sell growth, and that employees in its retail Community Bank "gamed" sales to meet goals, receive incentive pay or avoid reprimand.[^wfsof] In about 2012 a senior staff member suggested ending incentive payments tied to accounts never funded and debit cards never used; the sales model was not fundamentally changed.[^wfsof] The statement names sales goals and management pressure as the root cause.[^wfsof]
+
 ## Signal
 
 - Bookings bunch in the last weeks of the quarter and year, with deeper discounts there.[^larkin][^guidewire]
@@ -62,6 +65,7 @@ In recurring and usage-priced businesses the plan can also pay for revenue the s
 - Commission is paid on renewals that renew automatically, or on self-serve revenue with no seller involvement.[^operator][^echai]
 - Sellers avoid small first deals in usage-priced products because they pay little.[^a16z]
 - Frequent disputes about credit, and many manual exceptions, as in one usage-priced company's third crediting design.[^gill] One consultancy suggests keeping double crediting to 10% or less.[^agquota]
+- Incentive payments are tied to accounts or products the customer never funds or uses, as at Wells Fargo.[^wfsof]
 
 ## How to check
 
@@ -115,3 +119,4 @@ Bookings and discounts spread more evenly across the quarter, credit disputes fa
 [^degnan]: CaptivateIQ, "Chris Degnan on the comp mistakes fast-growing companies make", 2026-07-23 (one former CRO's account).
 [^a16zcomp]: Andreessen Horowitz, "Sales compensation: beware you get what you ask for", 2015-07-23 (practitioner).
 [^degnanfr]: First Round, "Snowflake's first sales hire on scaling from $0 to $3.5B", Chris Degnan, 2026-02-26 (one former CRO's account).
+[^wfsof]: US Department of Justice, "Exhibit A: Statement of Facts" (Wells Fargo deferred prosecution agreement), 2020-02-21.

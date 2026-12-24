@@ -6,7 +6,7 @@ status: stable
 tags: [pipeline, sales]
 x-revops-severity: high
 x-revops-effort: S
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: gitlab, resource: /sources/gitlab-handbook-gtm-stages.md }
   - { id: gongpush, resource: /sources/gong-close-date-pushes.md }
@@ -26,6 +26,7 @@ sources:
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: ebsta24, resource: /sources/ebsta-benchmarks-2024.md }
   - { id: gitcmr, resource: /sources/gitlab-commercial-manager-operating-rhythm.md }
+  - { id: xlsec, resource: /sources/sec-spruce-power-xl-fleet-order-2023.md }
 x-revops-relations:
   - { rel: signalled_by, to: /metrics/days-since-buyer-evidence.md, note: "the buyer has gone quiet while the deal stays open" }
   - { rel: occurs_in, to: /connective/pipeline-management.md }
@@ -41,12 +42,15 @@ x-revops-relations:
 
 Reps keep dead deals open, because closing them lowers their pipeline. Close dates slide from quarter to quarter, and coverage looks healthy while the real pipeline is thin.[^unsourced] Kellogg calls the large deals that slip every quarter a "rolling hairball", and notes that rolling four-quarter views let them hide.[^khair][^kthisnext] Win rates fall once close dates move by 30 days or more.[^gongpush] In one vendor's data, 31% of open opportunities were past their close date.[^ebsta24]
 
+At [XL Fleet](../cases/public-xl-fleet-stale-pipeline.md), the SEC found over 90% of a pipeline of over $220 million cited to investors from September 2020 was speculative, including stale opportunities that had not been updated and entries created by salespeople terminated in the first half of 2020.[^xlsec] The CRM it came from was used to organise and motivate the sales team, not to project revenue.[^xlsec]
+
 ## Signal
 
 - Open deals with past close dates, or pushed several times.[^ebsta24]
 - Deals older than twice the usual sales cycle.[^sloft]
 - No next step or recent activity.[^pointnine]
 - More all-quarters opportunities per rep than one person can work, about 15–20 in one practitioner's view.[^kthisnext]
+- Open opportunities created by salespeople who have since left, as at XL Fleet.[^xlsec]
 
 ## How to check
 
@@ -97,3 +101,4 @@ Worse in long enterprise cycles, where age thresholds scale with the cycle and l
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
 [^ebsta24]: Ebsta and Pavilion, "B2B sales benchmarks 2024", 4.2 million opportunities, 2024-02 (vendor).
 [^gitcmr]: GitLab Handbook, "Commercial sales manager operating rhythm", undated (CC BY-SA 4.0; ideas summarised, no text reused).
+[^xlsec]: US Securities and Exchange Commission, order in the matter of Spruce Power Holding Corporation (formerly XL Fleet), Release No. 33-11247, 2023-09-28.

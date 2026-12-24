@@ -25,6 +25,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 # ---------------------------------------------------------------- config
 
@@ -2786,7 +2787,7 @@ def for_reader(text, cfg=None):
 
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--invoices", required=True, help="invoices and credit notes CSV/XLSX")
     ap.add_argument("--payments", help="payments applied to invoices")
@@ -2798,6 +2799,8 @@ def main(argv=None):
     ap.add_argument("--as-of")
     ap.add_argument("--config")
     ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:
@@ -3021,6 +3024,16 @@ def run(a):
         json.dump(summary, fh, indent=2, default=str)
     print(json.dumps({"ok": True, "out": a.out, "findings": len(F), "finding_counts": dict(counts)}))
     return 0
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"error": msg}))
+    return 1
 
 
 if __name__ == "__main__":
