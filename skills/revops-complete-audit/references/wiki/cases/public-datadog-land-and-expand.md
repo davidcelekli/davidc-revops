@@ -4,7 +4,8 @@ title: "Public case: Datadog's land-and-expand model"
 description: "How Datadog splits selling into self-service, inside sales, enterprise and customer success, and how its filings show revenue concentrating in large, multi-product customers."
 status: stable
 tags: [case, public, usage-based, plg, expansion]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-case-profile: { size: enterprise, motion: [plg, inside-sales, partner-channel, hybrid-motion], model: usage-based, offering: software-platform, industry: "observability software", ownership: public, era: 2026 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: ddogs1, resource: /sources/datadog-s1-2019.md }
   - { id: ddog10k, resource: /sources/datadog-10k-2025.md }
@@ -59,6 +60,12 @@ The filings show how the model is set up rather than a single change:
 - Track product breadth as well as revenue. See [Product adoption depth](../metrics/product-adoption-depth.md).[^ddog10q]
 - Watch concentration: one large customer reducing usage moves the numbers.[^ddog10q]
 - Templates to reuse: [Customer health score spec](../templates/customer-health-score-spec.md) and [Lead and account routing rules spec](../templates/lead-account-routing-spec.md).
+
+## How it transfers
+
+- **What carries over:** Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[^ddogs1][^ddog10q]
+- **What was specific to this case:** Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[^ddog10k][^ddogs1]
+- **For a smaller or differently priced company:** Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year), show each band's share of recurring revenue and products per customer, and name who owns renewals and upsell for each band.
 
 [^ddogs1]: Datadog, Form S-1, 2019.
 [^ddog10k]: Datadog, Form 10-K, year ended 31 December 2025.

@@ -1689,6 +1689,263 @@
      }
     }
    }
+  },
+  "deal-inspection": {
+   "main": {
+    "example_dir": "skills/revops-deal-inspection/examples",
+    "note": "",
+    "files": {
+     "deals.csv": {
+      "format": "csv",
+      "id_columns": [
+       "deal"
+      ],
+      "columns": [
+       "deal",
+       "name",
+       "account",
+       "owner",
+       "amount",
+       "currency",
+       "status",
+       "stage",
+       "evidenced_stage",
+       "next_stage_blocked_by",
+       "category",
+       "category_meaning",
+       "evidenced_category",
+       "gap",
+       "why_not_commit",
+       "close_date",
+       "push_count",
+       "next_step_date",
+       "last_buyer_evidence",
+       "buyer_people",
+       "evidence_items",
+       "signed_paper",
+       "verbal",
+       "moved_into_commit",
+       "confirmed",
+       "partial",
+       "missing",
+       "contradicted_n",
+       "flags"
+      ]
+     },
+     "deal_inspection_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "as_of",
+       "asks",
+       "criteria",
+       "currency",
+       "deals",
+       "evidence_coverage",
+       "findings",
+       "metrics",
+       "notes",
+       "open_deals",
+       "period",
+       "readings",
+       "reconciliation",
+       "rejected_readings",
+       "skill"
+      ]
+     }
+    }
+   }
+  },
+  "partner-deals": {
+   "main": {
+    "example_dir": "skills/revops-partner-deals/examples",
+    "note": "",
+    "files": {
+     "registrations.csv": {
+      "format": "csv",
+      "id_columns": [
+       "registration_id"
+      ],
+      "columns": [
+       "registration_id",
+       "partner",
+       "account",
+       "account_key",
+       "product",
+       "credit_type",
+       "credit_class",
+       "status",
+       "submitted",
+       "approved",
+       "expires",
+       "expiry_basis",
+       "extensions",
+       "opportunity_id",
+       "opportunity_state",
+       "reference_date",
+       "active_at_reference",
+       "why_not_active",
+       "business_days_to_decision",
+       "private_offer_id",
+       "cloud_cosell_id",
+       "verdict",
+       "flags",
+       "why"
+      ]
+     },
+     "credit_checks.csv": {
+      "format": "csv",
+      "id_columns": [
+       "opportunity_id"
+      ],
+      "columns": [
+       "opportunity_id",
+       "account",
+       "account_key",
+       "state",
+       "committed",
+       "deal_type",
+       "source",
+       "source_class",
+       "partner",
+       "amount",
+       "reference_date",
+       "reference_basis",
+       "registrations",
+       "active_registrations",
+       "sourced_registration_active",
+       "partner_discount_applied",
+       "private_offers",
+       "bookings",
+       "flags",
+       "why"
+      ]
+     },
+     "partner_deals_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "as_of",
+       "bookings",
+       "defaults_used",
+       "findings",
+       "metrics",
+       "notes",
+       "opportunities",
+       "proposals",
+       "registrations",
+       "rules",
+       "skill",
+       "timezone"
+      ]
+     }
+    }
+   }
+  },
+  "outbound-compliance": {
+   "main": {
+    "example_dir": "skills/revops-outbound-compliance/examples",
+    "note": "",
+    "files": {
+     "sends.csv": {
+      "format": "csv",
+      "id_columns": [
+       "row"
+      ],
+      "columns": [
+       "row",
+       "email",
+       "name",
+       "account",
+       "country",
+       "jurisdiction",
+       "recipient_type",
+       "consent_basis",
+       "list_source",
+       "channel",
+       "template_id",
+       "planned_send_date",
+       "owner",
+       "action",
+       "route_to",
+       "findings",
+       "rules",
+       "why"
+      ]
+     },
+     "outbound_compliance_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "disclaimer",
+       "findings",
+       "metrics",
+       "notes",
+       "open_gaps",
+       "planned_touches",
+       "rules_overridden",
+       "rules_read_date",
+       "rules_used",
+       "skill"
+      ]
+     }
+    }
+   }
+  },
+  "account-plays": {
+   "main": {
+    "example_dir": "skills/revops-account-plays/examples",
+    "note": "",
+    "files": {
+     "plays.csv": {
+      "format": "csv",
+      "id_columns": [
+       "account_id"
+      ],
+      "columns": [
+       "rank",
+       "account_id",
+       "account",
+       "owner",
+       "segment",
+       "is_customer",
+       "arr",
+       "play",
+       "priority",
+       "points",
+       "drivers",
+       "contact",
+       "contact_title",
+       "contact_role",
+       "contact_why",
+       "contact_flags",
+       "status",
+       "holdout_group",
+       "total_headroom",
+       "reason_no_play"
+      ]
+     },
+     "account_plays_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "accounts",
+       "as_of",
+       "config_used",
+       "customers",
+       "deferred",
+       "findings",
+       "held",
+       "metrics",
+       "notes",
+       "plays",
+       "signals",
+       "skill",
+       "this_week"
+      ]
+     }
+    }
+   }
   }
  }
 }

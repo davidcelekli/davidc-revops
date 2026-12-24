@@ -1,5 +1,18 @@
 # Renewals
 
+## For a company like this
+
+Profile: size Mid-market; pricing model Usage-based; offering API product.
+
+What the RevOps wiki says for companies like this, for what this run found first:
+
+- Renewals worked late, through new-business stages (Usage-based; found in this run): Usage-priced renewals hinge on committed against actual consumption, and small self-serve accounts often renew without an opportunity.[unsourced]
+- Unclear ownership of expansion (Usage-based; found in this run): Usage-based and hybrid pricing: expansion is often consumption growth, not an opportunity; lanes cover who acts on a commitment upgrade.[practitioner]
+- Usage revenue forecast like bookings (Usage-based; found in this run): Applies to usage-based and hybrid pricing; hybrid companies forecast the fixed part like bookings and the overage like usage.[practitioner]
+- Renewals worked late, through new-business stages (API product, Usage-based; found in this run; wiki page Renewals and expansion): Usage-based, Hybrid pricing, API product: What changes: Customers control when they consume.[filing]; What good looks like: Commitment burn is tracked; fast burn opens an early renewal.[operator]; Warning sign: Rollover terms make renewal quotas unreachable, as at early Snowflake.[practitioner]
+
+What was adapted: Led with the wiki failure modes this run found (Renewals worked late, through new-business stages, Renewal not created when the deal closes, Unclear ownership of expansion, Usage revenue forecast like bookings and 1 more). Kept 4 of 13 wiki lines that name this company's segments; left out lines that name only other segments. No worked case shares an axis with this profile, so none is called closest. Not matched on motion, deal complexity, data sensitivity, market focus: the profile does not give them. From the renewals profile: motion 'sales-led' has no single matching segment, so it is left out. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.
+
 As of 2026-12-01. Read-only: nothing was changed in any system and no one was contacted.
 
 Inputs: contracts (contracts.csv, 40 rows), signals (health_signals.csv, 654 rows), signals_long (signals_long.csv, 1962 rows), arr_movements (arr_movements.csv, 52 rows), usage (usage.csv, 654 rows), opportunities (opportunities.csv, 9 rows).

@@ -13,9 +13,11 @@
    ]
   },
   "CAD-Q01": {
-   "answer": "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
-   "evidence": "interview",
-   "heard": []
+   "answer": "Five meetings a week. We look at the dashboard and agree it's bad; nothing is written down.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "reviews-without-actions"
+   ]
   },
   "CPQ-Q07": {
    "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
@@ -24,17 +26,15 @@
     "product-launched-before-quoting-ready"
    ]
   },
-  "DDK-Q04": {
-   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "CWH-Q04": {
+   "answer": "The closed deal creates the workspace. Only custom data feeds are set up by hand, with a ten-day promise.",
    "evidence": "interview",
    "heard": []
   },
-  "DMO-Q08": {
-   "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "undocumented-crm-fields"
-   ]
+  "FCS-Q01": {
+   "answer": "Managers do call a number, against written rules for commit, and the two are compared on Monday.",
+   "evidence": "interview",
+   "heard": []
   },
   "ICP-Q02": {
    "answer": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups.",
@@ -48,12 +48,10 @@
    "evidence": "interview",
    "heard": []
   },
-  "LLC-Q13": {
-   "answer": "It sits with no owner. We found ninety of them last month.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unassigned-leads"
-   ]
+  "LLC-Q14": {
+   "answer": "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+   "evidence": "interview",
+   "heard": []
   },
   "MKT-Q05": {
    "answer": "Two fields, sourced and influenced; the first is locked at creation. We argued about it in 2023 and settled it.",
@@ -84,8 +82,8 @@
    "evidence": "interview",
    "heard": []
   },
-  "PLN-Q07": {
-   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
+  "PLN-Q16": {
+   "answer": "Four, written in the plan: pace, seats, leavers and projected coverage. Two fired in May; we re-forecast as a named version and left quotas alone.",
    "evidence": "interview",
    "heard": []
   },
@@ -96,10 +94,12 @@
     "churn-not-classified"
    ]
   },
-  "RTD-Q01": {
-   "answer": "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
-   "evidence": "interview",
-   "heard": []
+  "RTD-Q07": {
+   "answer": "One agent that books meetings. Support owns it and fixes it; we have no figure from before it started.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "ai-sdr-without-baseline"
+   ]
   },
   "SAL-Q01": {
    "answer": "One contact each, in all six. We met the person who signs on the last call, if at all.",
@@ -113,6 +113,13 @@
    "evidence": "interview, and the export it named",
    "heard": [
     "sdr-handoff-without-criteria"
+   ]
+  },
+  "SDR-Q12": {
+   "answer": "Nobody checks; the sequence takes the whole list. The bought list came with a line saying it was compliant, and that is all we have.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "outbound-without-consent-check"
    ]
   }
  },

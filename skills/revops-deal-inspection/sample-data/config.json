@@ -1,0 +1,17 @@
+{
+  "own_domains": [
+    "northwind-sw.com"
+  ],
+  "single_thread_min_amount": 20000,
+  "stage_values": {
+    "Closed Won": "won",
+    "Closed Lost": "lost"
+  },
+  "forecast_categories": {
+    "Commit": "commit",
+    "Best Case": "best case",
+    "Pipeline": "pipeline",
+    "Omitted": "omitted",
+    "Closed": "closed"
+  }
+}

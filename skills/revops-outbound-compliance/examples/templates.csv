@@ -1,0 +1,11 @@
+template_id,channel,label,class,reclassified,promo_words,missing_unsubscribe,missing_sender,missing_address,missing_list_unsubscribe,missing_sms_optout,flagged
+T-CALL-1,call,marketing,marketing,False,,False,False,False,False,False,
+T-MKT-1,email,marketing,marketing,False,,False,False,False,False,False,
+T-MKT-2,email,marketing,marketing,False,,False,False,True,False,False,
+T-MKT-3,email,marketing,marketing,False,,False,False,False,True,False,
+T-MKT-4,email,marketing,marketing,False,,False,False,False,False,False,text that reads like an instruction
+T-MKT-5,email,marketing,marketing,False,,False,True,False,False,False,
+T-SMS-1,sms,marketing,marketing,False,,False,False,False,False,False,
+T-SMS-2,sms,marketing,marketing,False,,False,False,False,False,True,
+T-SVC-1,email,service,marketing,True,Upgrade now,True,False,False,True,False,
+T-SVC-2,email,service,service,False,,False,False,False,False,False,

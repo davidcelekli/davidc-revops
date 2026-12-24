@@ -26,6 +26,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 # ---------------------------------------------------------------- config
 
@@ -3113,7 +3114,7 @@ def for_reader(text, cfg=None):
 
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--roster", required=True, help="reps: role, segment, start and end dates, quota, OTE")
     ap.add_argument("--bookings", help="dated bookings per rep, with type")
@@ -3124,6 +3125,8 @@ def main(argv=None):
     ap.add_argument("--config")
     ap.add_argument("--as-of")
     ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:
@@ -3173,6 +3176,16 @@ def run(a):
                       "capacity_coverage": s["plan"]["capacity_coverage"],
                       "share_at_quota": s["attainment"]["share_at_quota"]}))
     return 0
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"error": msg}))
+    return 1
 
 
 if __name__ == "__main__":

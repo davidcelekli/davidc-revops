@@ -1,10 +1,5 @@
 {
  "answers": {
-  "CSM-Q01": {
-   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
-   "evidence": "interview",
-   "heard": []
-  },
   "CSM-Q03": {
    "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
    "evidence": "interview",
@@ -17,8 +12,8 @@
     "context-lost-at-cs-handoff"
    ]
   },
-  "DDK-Q04": {
-   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+  "FCS-Q04": {
+   "answer": "Within 6% for four quarters, misses on both sides. We keep every call and show each manager their own record.",
    "evidence": "interview",
    "heard": []
   },
@@ -39,6 +34,13 @@
    "evidence": "interview",
    "heard": []
   },
+  "MKT-Q14": {
+   "answer": "Two domains send about twenty thousand a day. DMARC isn't set up on the second one, and the newsletter has no one-click unsubscribe.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "bulk-sender-rules-unmet"
+   ]
+  },
   "ONB-Q04": {
    "answer": "We show the product and ask for questions. There is no written plan.",
    "evidence": "interview, and the export it named",
@@ -52,6 +54,11 @@
    "heard": [
     "unenforced-stage-requirements"
    ]
+  },
+  "PIP-Q05": {
+   "answer": "It works out near three times for enterprise and two for renewals, from each team's own win rates.",
+   "evidence": "interview",
+   "heard": []
   },
   "PIP-Q06": {
    "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",

@@ -982,5 +982,45 @@
    "metrics/arr-bridge.md"
   ],
   "review": "Use consistent burn and net new ARR periods. Explain the unstable near-zero denominator and separate movements affecting growth."
+ },
+ {
+  "id": "commit-on-rep-notes",
+  "question": "Our commit list looks strong, but half the deals rest on the rep saying the CFO approved. How do we tell which commit deals the buyer has actually confirmed?",
+  "skill": "revops-deal-inspection",
+  "pages": [
+   "metrics/commit-evidence-coverage.md",
+   "metrics/days-since-buyer-evidence.md"
+  ],
+  "review": "Separate what the buyer said or signed from the rep's notes, deal by deal. Count commit deals backed by buyer evidence, show how recent it is, and challenge the rest with a named gap rather than a gut call."
+ },
+ {
+  "id": "partner-credit-expired",
+  "question": "Finance paid partner credit on a deal whose registration had lapsed before we closed. How do we check this across last quarter?",
+  "skill": "revops-partner-deals",
+  "pages": [
+   "metrics/partner-credit-coverage.md",
+   "metrics/registration-conflict-rate.md"
+  ],
+  "review": "Join won partner-credited deals to their registrations and check status, term and conflicts on the booking date in the programme's time zone. Report the share backed by an active, first registration and list exceptions for approval."
+ },
+ {
+  "id": "canada-sequence-consent",
+  "question": "Our SDRs want to load a bought list of Canadian and UK contacts into next week's sequence. What should we check first?",
+  "skill": "revops-outbound-compliance",
+  "pages": [
+   "metrics/send-consent-coverage.md",
+   "metrics/suppression-compliance-rate.md"
+  ],
+  "review": "Check each contact's country, recipient type, consent basis and date against dated rules, hold what needs consent and has none, and suppress opt-outs before anything sends. Say it is not legal advice."
+ },
+ {
+  "id": "which-accounts-this-week",
+  "question": "Each rep has eighty customer accounts. Which ones should they work this week, and with whom?",
+  "skill": "revops-account-plays",
+  "pages": [
+   "metrics/expansion-headroom.md",
+   "metrics/economic-buyer-coverage.md"
+  ],
+  "review": "Rank plays from first-party signals and headroom, protect at-risk accounts before expanding them, skip accounts on hold, keep intent alone from starting a play, and name a contact with a reason."
  }
 ]

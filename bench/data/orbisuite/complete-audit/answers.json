@@ -1,5 +1,12 @@
 {
  "answers": {
+  "CPQ-Q01": {
+   "answer": "In a spreadsheet on the rep's laptop; most are never linked to a deal.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quotes-outside-the-crm"
+   ]
+  },
   "CSM-Q01": {
    "answer": "Logins and a gut feel. We never checked it against who left.",
    "evidence": "interview, and the export it named",
@@ -7,34 +14,27 @@
     "health-score-not-validated"
    ]
   },
-  "CSM-Q03": {
-   "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
+  "DDK-Q04": {
+   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
    "evidence": "interview",
    "heard": []
   },
-  "DDK-Q09": {
-   "answer": "The rep says yes and tells engineering after the signature. Two of those are still not built.",
+  "FIN-Q01": {
+   "answer": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "custom-deal-without-feasibility-check"
+    "conflicting-metric-definitions"
    ]
   },
-  "ENB-Q02": {
-   "answer": "In a shared drive, with no owner. The main battlecard is about a product they stopped selling in 2023.",
+  "HND-Q11": {
+   "answer": "Same queue as everything else, about a day and a half. We never chose a target.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "stale-playbooks-and-battlecards"
+    "slow-untiered-lead-response"
    ]
   },
-  "FIN-Q07": {
-   "answer": "Finance sees one total a year. It turned out we paid full commission on renewals nobody worked.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "comp-pays-wrong-behaviour"
-   ]
-  },
-  "ICP-Q04": {
-   "answer": "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
+  "ICP-Q02": {
+   "answer": "By locations. Deal size and cycle differ fourfold between groups; headcount looked the same everywhere, so we dropped it.",
    "evidence": "interview",
    "heard": []
   },
@@ -55,10 +55,12 @@
    "evidence": "interview",
    "heard": []
   },
-  "LLC-Q06": {
-   "answer": "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week.",
-   "evidence": "interview",
-   "heard": []
+  "LLC-Q13": {
+   "answer": "It sits with no owner. We found ninety of them last month.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unassigned-leads"
+   ]
   },
   "LLC-Q18": {
    "answer": "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
@@ -70,19 +72,17 @@
    "evidence": "interview",
    "heard": []
   },
-  "MKT-Q05": {
-   "answer": "Sales and marketing each claim the same deals; the last campaign import overwrote the source.",
+  "PLN-Q05": {
+   "answer": "Equal heads per region. One region has four times the accounts of another.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "pipeline-credit-disputed"
+    "unbalanced-territories"
    ]
   },
-  "PSC-Q06": {
-   "answer": "Everyone negotiates, even at two thousand a year. Legal sees every contract.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "redlines-on-every-deal"
-   ]
+  "REN-Q03": {
+   "answer": "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
+   "evidence": "interview",
+   "heard": []
   },
   "REN-Q11": {
    "answer": "We put the commitment in the month it was signed, like any booking, and call that the revenue.",
@@ -91,8 +91,8 @@
     "usage-forecast-as-bookings"
    ]
   },
-  "SAL-Q04": {
-   "answer": "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
+  "RTD-Q07": {
+   "answer": "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
    "evidence": "interview",
    "heard": []
   },

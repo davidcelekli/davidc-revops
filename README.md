@@ -16,16 +16,20 @@ or a CSV import file with `--execute` after writing a rollback file. The other s
 |---|---|---|
 | [`revops-icp-scoring`](skills/revops-icp-scoring/SKILL.md) | Who are our best customers, and which prospects look like them? | ready |
 | [`revops-deal-desk`](skills/revops-deal-desk/SKILL.md) | Are deals priced and approved by the rules, where is margin leaking, does billing match bookings? | ready |
+| [`revops-partner-deals`](skills/revops-partner-deals/SKILL.md) | Is every partner-credited deal and partner discount backed by an approved, active registration, which registrations conflict, and do marketplace offers and bookings reconcile? | ready |
 | [`revops-territories`](skills/revops-territories/SKILL.md) | Which segmentation fits, are territories balanced, what's the smallest fair set of moves? | ready |
 | [`revops-pipeline-health-forecast`](skills/revops-pipeline-health-forecast/SKILL.md) | Is there enough real pipeline, which deals are at risk, and what will close? | ready |
+| [`revops-deal-inspection`](skills/revops-deal-inspection/SKILL.md) | Does each open deal's written evidence, in the buyer's own words, support its stage and forecast category, and how did commit move since the last call? | ready |
 | [`revops-crm-data-audit`](skills/revops-crm-data-audit/SKILL.md) | How trustworthy is the CRM, and what fixes come first? | ready |
 | [`revops-dashboards`](skills/revops-dashboards/SKILL.md) | How do we show it: KPIs against target and the charts that explain them, as one readable page? | ready |
 | [`revops-cpq`](skills/revops-cpq/SKILL.md) | What does this quote cost, does any discount need approval, and can we produce and sign the order form? | ready |
 | [`revops-contract-extract`](skills/revops-contract-extract/SKILL.md) | What does the signed paper actually say: prices, term, renewal, notice and payment terms, with page citations? | ready |
 | [`revops-call-notes-to-crm`](skills/revops-call-notes-to-crm/SKILL.md) | What did the call change: which CRM fields are missing or out of date, each with the sentence it came from? | ready |
+| [`revops-account-plays`](skills/revops-account-plays/SKILL.md) | Which play should each account in a book get this week (protect, expand or new-logo), why, with whom, and what blocks it? | ready |
 | [`revops-renewals`](skills/revops-renewals/SKILL.md) | Which renewals and notice deadlines are coming, where is uplift owed or capped, which accounts are at risk, how is retention trending? | ready |
 | [`revops-stage-conversion`](skills/revops-stage-conversion/SKILL.md) | How do deals really move: where they stall or die, conversion by deal type, and how contacts, touchpoints and gaps between them relate to winning? | ready |
 | [`revops-board-deck-check`](skills/revops-board-deck-check/SKILL.md) | Is every number in this QBR or board deck true, and can we build one where every number traces to the data? | ready |
+| [`revops-outbound-compliance`](skills/revops-outbound-compliance/SKILL.md) | Before an outbound send: does each contact have a consent basis their country accepts, are opt-outs honoured in time, do templates and sending domains meet the rules, and does it avoid accounts someone else owns? Not legal advice. | ready |
 | [`revops-lead-lifecycle`](skills/revops-lead-lifecycle/SKILL.md) | How fast are leads answered in business hours, which are unassigned or misrouted, and do MQLs get accepted and handed off? | ready |
 | [`revops-quota-capacity`](skills/revops-quota-capacity/SKILL.md) | Can the team we have (and plan to hire) deliver the target, are quotas fair, and does the comp plan pay for the right things? Mid-year: has an assumption broken enough to re-forecast, and did a plan change follow each country's rules? | ready |
 | [`revops-billing-collections`](skills/revops-billing-collections/SKILL.md) | Is everything we sold invoiced and collected: AR ageing, DSO, unchased overdue invoices, unbilled usage, billed vs scheduled? | ready |
@@ -74,8 +78,8 @@ agents load.
 | [Renewal and expansion](https://davidcelekli.com/wiki/stages/renewal-expansion) | Renewal ownership and timing, churn classification, usage renewals and retention metrics |
 | [The RevOps operating system](https://davidcelekli.com/wiki/stages/revops-operating-system) | Planning and quotas, data model, systems, handoffs, reporting, cadences, enablement and RevOps team design |
 
-Beneath the stages are 83 metrics, 69 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
-26 segments and 37 cases, with 588 source notes. Pages are linked by typed relations, so an agent can
+Beneath the stages are 113 metrics, 73 failure modes, 13 areas, 12 connective topics, 14 roles, 21 templates,
+26 segments and 60 cases, with 702 source notes. Pages are linked by typed relations, so an agent can
 walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
 
 **Every metric has one machine-readable definition.** Each metric page's header carries:
@@ -324,6 +328,7 @@ Last updated 17 December 2026 (Python 3, Node 24):
 
 | Suite | Tests | Result |
 |---|---|---|
+| revops-account-plays | 84 | pass |
 | revops-billing-collections | 154 | pass |
 | revops-board-deck-check | 176 | pass |
 | revops-call-notes-to-crm | 249 | pass |
@@ -333,10 +338,13 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | revops-crm-data-audit | 333 | pass |
 | revops-dashboards | 461 | pass |
 | revops-deal-desk | 374 | pass |
+| revops-deal-inspection | 74 | pass |
 | revops-icp-scoring | 185 | pass |
 | revops-lead-lifecycle | 154 | pass |
 | revops-marketing-performance | 148 | pass |
 | revops-onboarding-support | 135 | pass |
+| revops-outbound-compliance | 95 | pass |
+| revops-partner-deals | 90 | pass |
 | revops-pipeline-health-forecast | 318 | pass |
 | revops-quota-capacity | 201 | pass |
 | revops-renewals | 310 | pass |
@@ -373,7 +381,7 @@ and none without the skills. A median plan with the skills took 33 seconds, agai
 The scenarios reuse the same library of notes and the judge is the same model as the writer, so practitioner ratings are still pending.
 Dataset checks and judge repeatability use [Gradia](https://www.gradiahq.com)'s evaluation harness.
 
-`bench/` tests all 19 skills against 100 simulated companies of different sizes, industries, eras and sales
+`bench/` tests the first 19 skills against 100 simulated companies of different sizes, industries, eras and sales
 motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and transactional; AI-native
 start-ups through legacy firms), from 12 people to large groups, in 17 currencies. Each company's CRM, GTM, billing,
 call and document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys and messy
@@ -418,12 +426,16 @@ Grading is done by [Gradia](https://www.gradiahq.com), an independent AI researc
 ```
 revops-crm-data-audit             clean data first
 revops-icp-scoring            fit score per account
+revops-outbound-compliance    check consent, opt-outs, templates and ownership before an outbound send
 revops-lead-lifecycle         route each lead to the right owner fast, and hand it off cleanly
 revops-territories            balanced books, built on fit and potential
+revops-account-plays          the next play for each account in a book, with its reasons and limits
 revops-quota-capacity         enough ramped reps for the target, fair quotas, a comp plan that pays for the right things
 revops-marketing-performance  which channels bring pipeline that wins, and what it costs to get it back
 revops-pipeline-health-forecast      coverage, deal risk, forecast
+revops-deal-inspection        whether each commit deal's evidence, in the buyer's words, earns its category
 revops-deal-desk              pricing discipline on the deals that close
+revops-partner-deals          partner registrations and credit that follow the programme's rules
 revops-billing-collections    invoice what was sold, collect it, and bill the usage
 revops-onboarding-support     provision, onboard to first value, and meet support targets
 revops-dashboards             any of the above, or your own exports, as one page

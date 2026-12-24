@@ -6,7 +6,7 @@ status: stable
 tags: [pipeline, sales]
 x-revops-severity: medium
 x-revops-effort: S
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: kcov, resource: /sources/kellblog-coverage-not-inverse-win-rate.md }
   - { id: revengine, resource: /sources/revengine-usage-forecasting.md }
@@ -19,6 +19,7 @@ sources:
   - { id: iconiq25, resource: /sources/saastr-iconiq-2025-top10.md }
   - { id: ebsta24, resource: /sources/ebsta-benchmarks-2024.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
+  - { id: xlsec, resource: /sources/sec-spruce-power-xl-fleet-order-2023.md }
 x-revops-relations:
   - { rel: occurs_in, to: /connective/pipeline-management.md }
   - { rel: signalled_by, to: /metrics/pipeline-coverage.md }
@@ -31,11 +32,14 @@ x-revops-relations:
 
 Leaders ask for 3 times coverage because it is the common rule, which has no independent evidence behind it.[^kcov][^sloft] A team that converts 20% of its pipeline needs far more, and one that converts 40% needs less, so plans end up short or padded.[^kcov] Kellogg lists "forcing 3x as a target" among the common pipeline mistakes, and warns that 3x to-go coverage is likely too high late in the quarter.[^ktogo] Raising the multiple also hides the real problem: in one vendor's data, pipeline generation rose 23% while revenue fell.[^ebsta24]
 
+At [XL Fleet](../cases/public-xl-fleet-stale-pipeline.md), officers directed salespeople to build pipeline of three to five times a given annual revenue target, as a sales tool.[^xlsec] Investors were told projections applied a historical conversion rate of one-third to the pipeline; the SEC found the company did not use any historical conversion rate.[^xlsec]
+
 ## Signal
 
 - One coverage target for every team, segment and opportunity type.[^k3x]
 - Coverage "met" while targets are missed.[^ebsta24]
 - Nobody can say where the target came from.[^kcov]
+- A conversion rate is quoted for the pipeline that nobody can trace to the company's own closed periods, as at XL Fleet.[^xlsec]
 
 ## How to check
 
@@ -75,3 +79,4 @@ Enterprise teams with low win rates carry higher multiples by value but fewer de
 [^iconiq25]: SaaStr, "Top 10 learnings from ICONIQ's 2025 B2B SaaS report", undated (secondary summary of an investor survey).
 [^ebsta24]: Ebsta and Pavilion, "B2B sales benchmarks 2024", 4.2 million opportunities, 2024-02 (vendor).
 [^operator]: Operator interviews, 2026-12-10 and 2026-12-11, generalised.
+[^xlsec]: US Securities and Exchange Commission, order in the matter of Spruce Power Holding Corporation (formerly XL Fleet), Release No. 33-11247, 2023-09-28.

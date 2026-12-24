@@ -36,6 +36,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
 import date_order as dates_rule  # noqa: E402
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 ALIASES = {
     "account_id": ["account_id", "id", "opportunity_id", "prospect_id", "record_id"],
@@ -2299,7 +2300,7 @@ def prep(a):
     return rl.write_prep(a.out, "revops-icp-scoring", prof, proposal, confirm, [("Tier names", lines)])
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--customers", required=True)
     ap.add_argument("--prospects", required=True)
@@ -2311,6 +2312,8 @@ def main(argv=None):
                     help="profile the files and propose a config in the user's own names, then stop")
     ap.add_argument("--compare-list", help="a rep's own ranked list (CSV/XLSX) to compare with the fit order")
     ap.add_argument("--currency", help="ISO code of the amounts (e.g. EUR) when the files state no currency")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:
@@ -2320,6 +2323,16 @@ def main(argv=None):
         return 1
     print(json.dumps(result, indent=1))
     return 0
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"error": msg}))
+    return 1
 
 
 if __name__ == "__main__":

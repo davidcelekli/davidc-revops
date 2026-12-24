@@ -5,13 +5,6 @@
    "evidence": "interview",
    "heard": []
   },
-  "CAD-Q04": {
-   "answer": "Nothing changed. The same forty deals with last quarter's dates are on the list again.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "stale-pipeline"
-   ]
-  },
   "CSM-Q01": {
    "answer": "Logins and a gut feel. We never checked it against who left.",
    "evidence": "interview, and the export it named",
@@ -23,13 +16,6 @@
    "answer": "Monthly for the top tier, twice a year for the rest, and the date is on the account. The small ones get email only, by design.",
    "evidence": "interview",
    "heard": []
-  },
-  "DDK-Q01": {
-   "answer": "It depends who you ask. Approvals are in chat.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "unclear-discount-authority"
-   ]
   },
   "ENB-Q02": {
    "answer": "One library, an owner per page, reviewed each quarter. The oldest page is from 2023 and was checked in October.",
@@ -43,22 +29,36 @@
     "rpo-read-as-forecast"
    ]
   },
+  "HND-Q09": {
+   "answer": "Nothing happens. The targets are on a slide, and nobody measures them.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sla-breaches-not-tracked"
+   ]
+  },
+  "ICP-Q02": {
+   "answer": "By headcount, because the CRM had it. Deal size and cycle look the same in all three groups.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "segments-dont-predict-deals"
+   ]
+  },
   "ICP-Q05": {
    "answer": "Sixty, and an account with no activity for 90 days goes back. Four are idle now, on a written exception for parental leave.",
    "evidence": "interview",
    "heard": []
   },
-  "LLC-Q06": {
-   "answer": "To the account's owner, by a match on domain. Personal addresses go to a person who checks; six did last week.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "LLC-Q11": {
-   "answer": "Somewhere in three tools. The person who built it left, and nobody dares touch it.",
+  "MKT-Q13": {
+   "answer": "When someone gets round to exporting the list. The sales tool kept emailing people for three weeks after they unsubscribed.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "opaque-routing-rules"
+    "opt-outs-not-honoured"
    ]
+  },
+  "ONB-Q04": {
+   "answer": "Each has a plan with a baseline and a date. One customer refused to share a baseline, and we wrote that down.",
+   "evidence": "interview",
+   "heard": []
   },
   "PIP-Q01": {
    "answer": "Each one names something the buyer did. The fourth is still called Proposal, but needs the buyer's written yes to the plan.",
@@ -70,6 +70,13 @@
    "evidence": "interview",
    "heard": []
   },
+  "PIP-Q18": {
+   "answer": "Nobody. Closed lost is the end of it; we've found old losses come back to a competitor's renewal without us.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "lost-deals-never-reopened"
+   ]
+  },
   "REN-Q01": {
    "answer": "About two weeks before, when the invoice is due. The same for every account.",
    "evidence": "interview, and the export it named",
@@ -77,29 +84,29 @@
     "renewals-worked-late"
    ]
   },
-  "RPT-Q06": {
-   "answer": "An analyst, from eight exports, for four days. The two decks had different churn last time.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "decks-built-by-hand"
-   ]
+  "REN-Q10": {
+   "answer": "All three, with a reason on every lost account. 'Other' is 4% and shrinking.",
+   "evidence": "interview",
+   "heard": []
   },
   "RTD-Q01": {
-   "answer": "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "SAL-Q01": {
-   "answer": "One contact each, in all six. We met the person who signs on the last call, if at all.",
+   "answer": "Whatever comes in. The list is the ticket queue, first come, first served.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "single-threaded-deals"
+    "revops-as-ticket-queue"
    ]
   },
-  "SDR-Q10": {
-   "answer": "One answers web chat. For six weeks half the leads went to people, and we kept it because the two rates matched.",
+  "SAL-Q01": {
+   "answer": "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
    "evidence": "interview",
    "heard": []
+  },
+  "SDR-Q02": {
+   "answer": "If they turned up, it counts. AEs say half of them were a waste of time.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sdr-handoff-without-criteria"
+   ]
   },
   "SYS-Q02": {
    "answer": "Nothing. Someone reads the email and sets the customer up by hand, and we hear about it when they can't log in.",

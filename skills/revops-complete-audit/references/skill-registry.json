@@ -7142,6 +7142,2360 @@
    "sample_data": null,
    "notes": "Renderer, not an analysis: it draws other skills' outputs or a hand-written spec and writes no machine-readable findings, so it gives no evidence for wiki failure modes and command is null. Its real input is another skill's output folder, which the placeholder scheme cannot express. To render one after an audit run: python3 {skill_dir}/scripts/build_dashboard.py --from-skill <skill output folder> --out <dir> [--source-data <that skill's input folder>]. It detects pipeline_summary.json, deal_desk_summary.json, territories_summary.json, icp_model.json, audit_summary.json, changes.proposed.json and deal_journeys_summary.json; there is no preset for the quota-capacity skill's output. Writes dashboard.html, plus dashboard.json and data/ with --from-skill; stdout is one JSON line (html, bytes, widgets, notes, alerts or preset). Never pass --redash to an audit run and never run the generated push_to_redash.py (with --execute it writes to a BI tool over the network). Spec alerts report Triggered, OK or Unknown in stdout; these are user-set thresholds, not wiki checks. Verified: --spec templates/dashboard.json (a complete example spec on simulated data) builds 19 widgets; --from-skill on a territories run builds the territories preset.",
    "crosswalk": []
+  },
+  {
+   "name": "revops-deal-inspection",
+   "entrypoint": "scripts/deal_inspection.py",
+   "runtime": "python3",
+   "stages": [
+    2
+   ],
+   "questions": [
+    "Which commit deals lack the buyer's own words confirming the signer, the decision process and the paper process?",
+    "Which deals sit in a later stage than their evidence supports, and which criterion blocks each one?",
+    "Which commit or best case deals are single-threaded, or has the buyer gone quiet on?",
+    "Which deals were marked closed won without a signed order form or contract?",
+    "How did commit move since the last forecast call, deal by deal, and which deals moved up with no new buyer evidence?"
+   ],
+   "inputs": [
+    {
+     "key": "opportunities",
+     "flag": "--opportunities",
+     "required": true,
+     "files": [
+      "opportunities.csv",
+      "opportunities.xlsx"
+     ],
+     "what": "CRM opportunity export: ID, stage, forecast category, amount, owner, close date, next step date, push count",
+     "skill_folder_only": true
+    },
+    {
+     "key": "evidence",
+     "flag": "--evidence",
+     "required": false,
+     "files": [
+      "evidence.csv",
+      "evidence.json",
+      "evidence/"
+     ],
+     "what": "The deals' emails, call notes, transcripts and order forms: a CSV/JSON file or a folder of .txt/.md/.eml files, each naming its opportunity",
+     "skill_folder_only": true
+    },
+    {
+     "key": "readings",
+     "flag": "--readings",
+     "required": false,
+     "files": [
+      "readings.json"
+     ],
+     "what": "An agent's readings of the evidence, each with an exact quote the script verifies",
+     "skill_folder_only": true
+    },
+    {
+     "key": "previous",
+     "flag": "--previous",
+     "required": false,
+     "files": [
+      "previous.csv"
+     ],
+     "what": "The opportunity export from the previous forecast call (needs --previous-date in the command)",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config from the prep run: stage names and exit criteria, category words, seller email domains, thresholds",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/deal_inspection.py --opportunities {opportunities} [--evidence {evidence}] [--readings {readings}] [--config {config}] --out {out}",
+   "auto_run": false,
+   "auto_run_reason": "the evidence must be exported per deal and read by an agent (readings.json) before the result means much; without evidence every deal reads as unevidenced",
+   "outputs": [
+    "report.md",
+    "deals.csv",
+    "criteria.csv",
+    "rollup.csv",
+    "proposals.csv",
+    "asks.json",
+    "reconciliation.csv",
+    "deal_inspection_summary.json"
+   ],
+   "sample_data": "sample-data/opportunities.csv",
+   "notes": "Read-only: proposals.csv is never written to a CRM. Without --evidence every open deal reads as unevidenced (DI-EVD-1), which is a gap in the export, not a finding about the deals: map nothing in that case. A criterion is confirmed only by a verified quote of the buyer's own words; keyword matches are partial. The commit bridge (DI-REC-1, DI-REC-2) needs --previous with --previous-date; the command above leaves it out because the audit runner has no previous-date input, so run it by hand for the bridge. Not mapped: DI-CAT-2 (more evidence than the category, a review item), DI-RDG-1 (rejected readings, a reader error), DI-SEC-1 (instruction-like evidence text), DI-NXT-1 and DI-EVD-1.",
+   "crosswalk": [
+    {
+     "check": "DI-CAT-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-CAT-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-without-category-rules"
+     ],
+     "metrics": [
+      "commit-evidence-coverage"
+     ],
+     "questions": [
+      "FCS-Q02",
+      "FCS-Q11",
+      "CAD-Q05"
+     ]
+    },
+    {
+     "check": "DI-SGN-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-SGN-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-without-category-rules"
+     ],
+     "metrics": [
+      "commit-evidence-coverage"
+     ],
+     "questions": [
+      "FCS-Q02"
+     ]
+    },
+    {
+     "check": "DI-VRB-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-VRB-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-without-category-rules"
+     ],
+     "metrics": [
+      "commit-evidence-coverage"
+     ],
+     "questions": [
+      "FCS-Q02",
+      "FCS-Q11"
+     ]
+    },
+    {
+     "check": "DI-CON-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-CON-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-without-category-rules"
+     ],
+     "metrics": [
+      "commit-evidence-coverage"
+     ],
+     "questions": [
+      "FCS-Q02"
+     ]
+    },
+    {
+     "check": "DI-STG-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-STG-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "unenforced-stage-requirements"
+     ],
+     "metrics": [
+      "stage-exit-criteria-met"
+     ],
+     "questions": [
+      "SAL-Q02",
+      "PIP-Q03",
+      "PSC-Q02"
+     ]
+    },
+    {
+     "check": "DI-THR-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-THR-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "single-threaded-deals"
+     ],
+     "metrics": [
+      "stakeholders-per-opportunity"
+     ],
+     "questions": [
+      "SAL-Q01"
+     ]
+    },
+    {
+     "check": "DI-STL-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-STL-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "stale-pipeline"
+     ],
+     "metrics": [
+      "days-since-buyer-evidence"
+     ],
+     "questions": [
+      "PIP-Q04",
+      "CAD-Q03"
+     ]
+    },
+    {
+     "check": "DI-PSH-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-PSH-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "stale-pipeline"
+     ],
+     "metrics": [
+      "close-date-push-rate"
+     ],
+     "questions": [
+      "SAL-Q04",
+      "PIP-Q14"
+     ]
+    },
+    {
+     "check": "DI-PSH-2",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-PSH-2"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "stale-pipeline"
+     ],
+     "metrics": [
+      "close-date-push-rate"
+     ],
+     "questions": [
+      "SAL-Q04",
+      "PIP-Q04"
+     ]
+    },
+    {
+     "check": "DI-WON-1",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-WON-1"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "unenforced-stage-requirements",
+      "booked-deal-differs-from-contract"
+     ],
+     "metrics": [
+      "signed-paper-coverage"
+     ],
+     "questions": [
+      "CWH-Q01",
+      "SYS-Q03"
+     ]
+    },
+    {
+     "check": "DI-REC-2",
+     "defined_at": "scripts/deal_inspection.py",
+     "locate": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "DI-REC-2"
+      }
+     },
+     "ran": {
+      "file": "deal_inspection_summary.json",
+      "kind": "json",
+      "path": "open_deals"
+     },
+     "failure_modes": [
+      "forecast-bias"
+     ],
+     "metrics": [
+      "commit-bridge"
+     ],
+     "questions": [
+      "FCS-Q11",
+      "CAD-Q05"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "commit-evidence-coverage",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.commit_evidence_coverage"
+    },
+    {
+     "metric": "stage-exit-criteria-met",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.stage_exit_criteria_met"
+    },
+    {
+     "metric": "days-since-buyer-evidence",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.days_since_buyer_evidence.median"
+    },
+    {
+     "metric": "signed-paper-coverage",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.signed_paper_coverage"
+    },
+    {
+     "metric": "commit-bridge",
+     "file": "deal_inspection_summary.json",
+     "kind": "json",
+     "path": "metrics.commit_bridge.change"
+    }
+   ]
+  },
+  {
+   "name": "revops-account-plays",
+   "entrypoint": "scripts/account_plays.py",
+   "runtime": "python3",
+   "stages": [
+    5
+   ],
+   "questions": [
+    "Which accounts should each rep work this week, with which play, and why?",
+    "Which customers are at risk and take a protect play before any expansion?",
+    "Where is the headroom (products, seats, edition), and is anyone working it?",
+    "Which accounts are idle: owned, no play, no hold and nobody engaged in 90 days?",
+    "Is each rep's book and weekly play list within what their capacity allows?"
+   ],
+   "inputs": [
+    {
+     "key": "accounts",
+     "flag": "--accounts",
+     "required": true,
+     "files": [
+      "accounts.csv",
+      "accounts.xlsx"
+     ],
+     "what": "Account list: ID, owner, ARR, customer flag, products owned, seats licensed and used, edition, renewal date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "catalog",
+     "flag": "--catalog",
+     "required": false,
+     "files": [
+      "catalog.csv"
+     ],
+     "what": "Product catalogue: product, edition, list price, seat price",
+     "skill_folder_only": true
+    },
+    {
+     "key": "signals",
+     "flag": "--signals",
+     "required": false,
+     "files": [
+      "signals.csv"
+     ],
+     "what": "Signals: usage, hand-raise, intent, job change, hiring, churn risk, with dates",
+     "skill_folder_only": true
+    },
+    {
+     "key": "contacts",
+     "flag": "--contacts",
+     "required": false,
+     "files": [
+      "contacts.csv"
+     ],
+     "what": "Contacts with role (economic buyer, champion, user) and last-engaged date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "holds",
+     "flag": "--holds",
+     "required": false,
+     "files": [
+      "holds.csv"
+     ],
+     "what": "Holds that block a play: open opportunity, renewal negotiation, other owner, do-not-contact, partner registration",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config from the prep run: PQA threshold, windows, weekly cap",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/account_plays.py --accounts {accounts} [--catalog {catalog}] [--signals {signals}] [--contacts {contacts}] [--holds {holds}] [--config {config}] --out {out}",
+   "auto_run": true,
+   "auto_run_reason": "deterministic on exports alone; without signals or a catalogue it reports fewer plays and says why",
+   "outputs": [
+    "report.md",
+    "plays.csv",
+    "headroom.csv",
+    "held.csv",
+    "capacity.csv",
+    "holdout.csv",
+    "proposals.csv",
+    "account_plays_summary.json"
+   ],
+   "sample_data": "sample-data/accounts.csv",
+   "notes": "Read-only: never writes to a CRM or contacts anyone. Intent never starts a play alone. Usage plays stay off until a PQA threshold is set in the config (AP-PQA-1). Not mapped: AP-INT-1, AP-INT-2, AP-JOB-1 and AP-SEC-1 (signal-quality and input-safety notes), AP-PQA-1 (a config gap).",
+   "crosswalk": [
+    {
+     "check": "AP-PRO-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-PRO-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "contact-only-at-renewal"
+     ],
+     "metrics": [
+      "product-adoption-depth"
+     ],
+     "questions": [
+      "CSM-Q03",
+      "CSM-Q10"
+     ]
+    },
+    {
+     "check": "AP-HLD-2",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-HLD-2"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "renewals-worked-late"
+     ],
+     "metrics": [],
+     "questions": [
+      "REN-Q01",
+      "CSM-Q11"
+     ]
+    },
+    {
+     "check": "AP-HLD-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-HLD-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "unclear-expansion-ownership"
+     ],
+     "metrics": [],
+     "questions": [
+      "REN-Q03",
+      "CSM-Q08"
+     ]
+    },
+    {
+     "check": "AP-CON-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-CON-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "single-threaded-deals"
+     ],
+     "metrics": [
+      "economic-buyer-coverage"
+     ],
+     "questions": [
+      "SAL-Q01"
+     ]
+    },
+    {
+     "check": "AP-CON-2",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-CON-2"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "single-threaded-deals"
+     ],
+     "metrics": [
+      "economic-buyer-coverage"
+     ],
+     "questions": [
+      "SAL-Q01"
+     ]
+    },
+    {
+     "check": "AP-IDL-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-IDL-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "idle-owned-accounts"
+     ],
+     "metrics": [
+      "idle-owned-account-rate"
+     ],
+     "questions": [
+      "SAL-Q07",
+      "ICP-Q05"
+     ]
+    },
+    {
+     "check": "AP-HDR-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-HDR-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "unclear-expansion-ownership"
+     ],
+     "metrics": [
+      "expansion-headroom"
+     ],
+     "questions": [
+      "CSM-Q06",
+      "REN-Q08"
+     ]
+    },
+    {
+     "check": "AP-CAP-1",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-CAP-1"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "quota-without-capacity"
+     ],
+     "metrics": [
+      "plays-per-rep-week"
+     ],
+     "questions": [
+      "SAL-Q06",
+      "PLN-Q01"
+     ]
+    },
+    {
+     "check": "AP-CAP-2",
+     "defined_at": "scripts/account_plays.py",
+     "locate": {
+      "file": "account_plays_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "AP-CAP-2"
+      }
+     },
+     "ran": {
+      "file": "account_plays_summary.json",
+      "kind": "json",
+      "path": "accounts"
+     },
+     "failure_modes": [
+      "idle-owned-accounts",
+      "quota-without-capacity"
+     ],
+     "metrics": [
+      "accounts-per-rep"
+     ],
+     "questions": [
+      "ICP-Q06",
+      "PLN-Q03"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "product-adoption-depth",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.product_adoption_depth.median_seat_use"
+    },
+    {
+     "metric": "expansion-headroom",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.expansion_headroom.total"
+    },
+    {
+     "metric": "idle-owned-account-rate",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.idle_owned_account_rate"
+    },
+    {
+     "metric": "economic-buyer-coverage",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.economic_buyer_coverage"
+    },
+    {
+     "metric": "intent-only-account-rate",
+     "file": "account_plays_summary.json",
+     "kind": "json",
+     "path": "metrics.intent_only_account_rate"
+    }
+   ]
+  },
+  {
+   "name": "revops-partner-deals",
+   "entrypoint": "scripts/partner_deals.py",
+   "runtime": "python3",
+   "stages": [
+    2
+   ],
+   "questions": [
+    "Is every partner-credited win and partner discount backed by an approved registration that was active on the booking date?",
+    "Which registrations conflict: two partners on one account, two sourced registrations on one deal, or a deal already in the direct pipeline?",
+    "Does the opportunity's source match the registrations behind it?",
+    "Are registrations approved within the programme's service level?",
+    "Do marketplace private offers and bookings reconcile to the opportunities?"
+   ],
+   "inputs": [
+    {
+     "key": "registrations",
+     "flag": "--registrations",
+     "required": true,
+     "files": [
+      "registrations.csv",
+      "registrations.xlsx"
+     ],
+     "what": "Deal registration export: partner, account domain, product, submitted, approved, status, expiry, credit type",
+     "skill_folder_only": true
+    },
+    {
+     "key": "opportunities",
+     "flag": "--opportunities",
+     "required": true,
+     "files": [
+      "opportunities.csv",
+      "opportunities.xlsx"
+     ],
+     "what": "Opportunity export: account domain, created, close date, stage, amount, deal type, source, partner, discount",
+     "skill_folder_only": true
+    },
+    {
+     "key": "bookings",
+     "flag": "--bookings",
+     "required": false,
+     "files": [
+      "bookings.csv"
+     ],
+     "what": "Bookings or marketplace export: opportunity or private offer ID, booked amount, booked date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config from the prep run: term length and start, extensions, programme time zone, approval service level",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/partner_deals.py --registrations {registrations} --opportunities {opportunities} [--bookings {bookings}] [--config {config}] --out {out}",
+   "auto_run": true,
+   "auto_run_reason": "deterministic on exports; without a configured time zone it compares in UTC and says so",
+   "outputs": [
+    "report.md",
+    "registrations.csv",
+    "conflicts.csv",
+    "credit_checks.csv",
+    "reconciliation.csv",
+    "proposals.csv",
+    "partner_deals_summary.json"
+   ],
+   "sample_data": "sample-data/registrations.csv",
+   "notes": "Read-only: proposals.csv is never written to a CRM or partner portal. Programme rules differ (term from approval or submission, first to register as the rule or one factor); set them in the config. Credit types the programme doesn't define, such as influenced, go to the notes and get no credit check. Not mapped: PD-SEC-1 (instruction-like text in a cell).",
+   "crosswalk": [
+    {
+     "check": "PD-CRD-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CRD-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "sourced-pipeline-share"
+     ],
+     "questions": [
+      "MKT-Q05",
+      "MKT-Q06"
+     ]
+    },
+    {
+     "check": "PD-CRD-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CRD-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "sourced-pipeline-share"
+     ],
+     "questions": [
+      "MKT-Q05",
+      "MKT-Q07"
+     ]
+    },
+    {
+     "check": "PD-CON-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CON-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "registration-conflict-rate"
+     ],
+     "questions": [
+      "MKT-Q06"
+     ]
+    },
+    {
+     "check": "PD-CON-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CON-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "registration-conflict-rate"
+     ],
+     "questions": [
+      "MKT-Q06"
+     ]
+    },
+    {
+     "check": "PD-CON-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CON-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "registration-conflict-rate"
+     ],
+     "questions": [
+      "MKT-Q07",
+      "LLC-Q10"
+     ]
+    },
+    {
+     "check": "PD-EXP-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-EXP-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "pipeline-credit-disputed"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "MKT-Q05"
+     ]
+    },
+    {
+     "check": "PD-DSC-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-DSC-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "unclear-discount-authority"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q01",
+      "DDK-Q02"
+     ]
+    },
+    {
+     "check": "PD-DSC-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-DSC-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "unclear-discount-authority"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q01"
+     ]
+    },
+    {
+     "check": "PD-DSC-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-DSC-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "unclear-discount-authority"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q03"
+     ]
+    },
+    {
+     "check": "PD-SLA-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-SLA-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "sla-breaches-not-tracked"
+     ],
+     "metrics": [
+      "sla-compliance-rate"
+     ],
+     "questions": [
+      "HND-Q01",
+      "HND-Q07"
+     ]
+    },
+    {
+     "check": "PD-SLA-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-SLA-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "sla-breaches-not-tracked"
+     ],
+     "metrics": [
+      "sla-compliance-rate"
+     ],
+     "questions": [
+      "HND-Q08"
+     ]
+    },
+    {
+     "check": "PD-REC-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-REC-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "booked-deal-differs-from-contract"
+     ],
+     "metrics": [
+      "booking-accuracy"
+     ],
+     "questions": [
+      "CWH-Q02",
+      "BIL-Q07"
+     ]
+    },
+    {
+     "check": "PD-REC-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-REC-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "quote-order-mismatch"
+     ],
+     "metrics": [
+      "booking-accuracy"
+     ],
+     "questions": [
+      "CPQ-Q02",
+      "BIL-Q01"
+     ]
+    },
+    {
+     "check": "PD-MKT-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-MKT-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "booked-deal-differs-from-contract"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "CWH-Q01"
+     ]
+    },
+    {
+     "check": "PD-MKT-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-MKT-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "booked-deal-differs-from-contract"
+     ],
+     "metrics": [
+      "booking-accuracy"
+     ],
+     "questions": [
+      "CWH-Q03"
+     ]
+    },
+    {
+     "check": "PD-EXP-2",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-EXP-2"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-EXP-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-EXP-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-TND-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-TND-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-INC-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-INC-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-REL-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-REL-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-CRD-3",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-CRD-3"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    },
+    {
+     "check": "PD-REC-1",
+     "defined_at": "scripts/partner_deals.py",
+     "locate": {
+      "file": "partner_deals_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "PD-REC-1"
+      }
+     },
+     "ran": {
+      "file": "partner_deals_summary.json",
+      "kind": "json",
+      "path": "registrations"
+     },
+     "failure_modes": [
+      "partner-registration-rules-not-enforced"
+     ],
+     "metrics": [
+      "partner-credit-coverage"
+     ],
+     "questions": [
+      "DDK-Q12"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "partner-credit-coverage",
+     "file": "partner_deals_summary.json",
+     "kind": "json",
+     "path": "metrics.partner_credit_coverage.share"
+    },
+    {
+     "metric": "registration-conflict-rate",
+     "file": "partner_deals_summary.json",
+     "kind": "json",
+     "path": "metrics.registration_conflict_rate.share"
+    }
+   ]
+  },
+  {
+   "name": "revops-outbound-compliance",
+   "entrypoint": "scripts/outbound_compliance.py",
+   "runtime": "python3",
+   "stages": [
+    1
+   ],
+   "questions": [
+    "Does every planned touch that needs consent have a basis the recipient's country accepts?",
+    "Are opt-outs honoured before the legal deadline, across every sending tool?",
+    "Do marketing templates carry identity, an unsubscribe and a postal address where required?",
+    "Are bulk sending domains authenticated to the mailbox providers' rules?",
+    "Does outbound avoid accounts that are customers, have an open deal, or are worked by another owner?"
+   ],
+   "inputs": [
+    {
+     "key": "contacts",
+     "flag": "--contacts",
+     "required": true,
+     "files": [
+      "contacts.csv",
+      "send_list.csv"
+     ],
+     "what": "Send list, one row per planned touch: email, country, recipient type, consent basis and date, list source, channel, planned date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "suppression",
+     "flag": "--suppression",
+     "required": false,
+     "files": [
+      "suppression.csv"
+     ],
+     "what": "Suppression list: email or domain, opt-out date, channel",
+     "skill_folder_only": true
+    },
+    {
+     "key": "send_log",
+     "flag": "--send-log",
+     "required": false,
+     "files": [
+      "send_log.csv"
+     ],
+     "what": "Past sends: email, sent at, template, channel, sending domain",
+     "skill_folder_only": true
+    },
+    {
+     "key": "templates",
+     "flag": "--templates",
+     "required": false,
+     "files": [
+      "templates.csv"
+     ],
+     "what": "Templates: channel, subject, body, label, sender name, postal address, unsubscribe link",
+     "skill_folder_only": true
+    },
+    {
+     "key": "accounts",
+     "flag": "--accounts",
+     "required": false,
+     "files": [
+      "accounts.csv"
+     ],
+     "what": "Accounts and ownership: customer flag, open opportunity or renewal, last activity owner and date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "sender_profile",
+     "flag": "--sender-profile",
+     "required": false,
+     "files": [
+      "sender_profile.csv"
+     ],
+     "what": "Sending domains: daily volume to consumer mailboxes, SPF, DKIM, DMARC policy, alignment (values you provide)",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config: thresholds, touch caps, consumer mailbox domains",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/outbound_compliance.py --contacts {contacts} [--suppression {suppression}] [--send-log {send_log}] [--templates {templates}] [--accounts {accounts}] [--sender-profile {sender_profile}] [--config {config}] --out {out}",
+   "auto_run": true,
+   "auto_run_reason": "deterministic on exports and its dated rules file; no network, never sends",
+   "outputs": [
+    "report.md",
+    "sends.csv",
+    "past_sends.csv",
+    "templates.csv",
+    "proposals.csv",
+    "outbound_compliance_summary.json"
+   ],
+   "sample_data": "sample-data/contacts.csv",
+   "notes": "Not legal advice. Read-only, no network, never sends mail or queries DNS. Rules are dated data in references/rules.json; the report prints the read date. Not mapped: OC-SMS-2 (SMS opt-out wording, a pack default), OC-CAP (company touch caps), OC-SEC-1 and OC-DAT-1 (input notes).",
+   "crosswalk": [
+    {
+     "check": "OC-ROE-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "SDR-Q05",
+      "CSM-Q09"
+     ]
+    },
+    {
+     "check": "OC-ROE-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "SDR-Q05"
+     ]
+    },
+    {
+     "check": "OC-ROE-3",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-3"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "CSM-Q09"
+     ]
+    },
+    {
+     "check": "OC-ROE-4",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-4"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "SDR-Q05",
+      "LLC-Q06"
+     ]
+    },
+    {
+     "check": "OC-ROE-5",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-5"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "ICP-Q09"
+     ]
+    },
+    {
+     "check": "OC-ROE-6",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-ROE-6"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "owned-account-leads-misrouted",
+      "opaque-routing-rules"
+     ],
+     "metrics": [
+      "owned-account-touch-rate"
+     ],
+     "questions": [
+      "LLC-Q06",
+      "LLC-Q11"
+     ]
+    },
+    {
+     "check": "OC-CON-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-3",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-3"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-4",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-4"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-5",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-5"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CON-6",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CON-6"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-PRV-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-PRV-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-PRV-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-PRV-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-JUR-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-JUR-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-JUR-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-JUR-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-SMS-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SMS-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-CAL-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-CAL-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "outbound-without-consent-check"
+     ],
+     "metrics": [
+      "send-consent-coverage"
+     ],
+     "questions": [
+      "SDR-Q12",
+      "MKT-Q12"
+     ]
+    },
+    {
+     "check": "OC-SUP-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SUP-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "opt-outs-not-honoured"
+     ],
+     "metrics": [
+      "suppression-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q13"
+     ]
+    },
+    {
+     "check": "OC-SUP-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SUP-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "opt-outs-not-honoured"
+     ],
+     "metrics": [
+      "suppression-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q13"
+     ]
+    },
+    {
+     "check": "OC-SUP-3",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SUP-3"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "opt-outs-not-honoured"
+     ],
+     "metrics": [
+      "suppression-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q13"
+     ]
+    },
+    {
+     "check": "OC-SUP-4",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-SUP-4"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "opt-outs-not-honoured"
+     ],
+     "metrics": [
+      "suppression-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q13"
+     ]
+    },
+    {
+     "check": "OC-BLK-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-BLK-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "sender-authentication-coverage"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-BLK-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-BLK-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "sender-authentication-coverage"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-1",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-1"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-2",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-2"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-3",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-3"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-4",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-4"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    },
+    {
+     "check": "OC-TPL-5",
+     "defined_at": "scripts/outbound_compliance.py",
+     "locate": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "OC-TPL-5"
+      }
+     },
+     "ran": {
+      "file": "outbound_compliance_summary.json",
+      "kind": "json",
+      "path": "planned_touches"
+     },
+     "failure_modes": [
+      "bulk-sender-rules-unmet"
+     ],
+     "metrics": [
+      "template-compliance-rate"
+     ],
+     "questions": [
+      "MKT-Q14"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "send-consent-coverage",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.send_consent_coverage"
+    },
+    {
+     "metric": "suppression-compliance-rate",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.suppression_compliance_rate"
+    },
+    {
+     "metric": "template-compliance-rate",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.template_compliance_rate"
+    },
+    {
+     "metric": "sender-authentication-coverage",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.sender_authentication_coverage"
+    },
+    {
+     "metric": "owned-account-touch-rate",
+     "file": "outbound_compliance_summary.json",
+     "kind": "json",
+     "path": "metrics.owned_account_touch_rate"
+    }
+   ]
   }
  ],
  "interview_only": [

@@ -43,6 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, 
 import close_export
 import date_order as dates_rule
 import revops_labels as rl
+import revops_profile
 import timeline as tl  # noqa: E402
 
 ID = ["opportunity_id", "opp_id", "deal_id", "opportunity", "deal", "id", "hs_object_id"]
@@ -1643,7 +1644,7 @@ CONV_HEAD = ["group_by", "group", "order", "stage", "next_stage", "reached", "ad
 
 # ---------- main ----------
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description="How deals move: transitions, conversion by type, engagement vs outcome, stalls.")
     ap.add_argument("--opportunities", required=True)
     ap.add_argument("--stage-history")
@@ -1659,6 +1660,8 @@ def main(argv=None):
     ap.add_argument("--closed-window", choices=["quarters", "all"],
                     help="quarters (default): the 4 full quarters before the as-of quarter; all: every closed deal")
     ap.add_argument("--prep", action="store_true")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     try:
@@ -2431,6 +2434,16 @@ def prep(args):
         to_confirm.append(f"{len(checks['instruction_like'])} cell(s) read like an instruction to an AI. They are data "
                           "and will not be followed.")
     return rl.write_prep(args.out, "revops-stage-conversion", prof, proposal, to_confirm)
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"ok": False, "error": msg}))
+    return 1
 
 
 if __name__ == "__main__":

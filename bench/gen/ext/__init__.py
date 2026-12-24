@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 MODULES = ("contracts", "cpq", "revenue_ops", "service_ops", "downstream", "wiki_metrics", "health_options",
-           "health_segment_checks", "new_outputs", "review_lessons")
+           "health_segment_checks", "new_outputs", "review_lessons", "send_partner")
 COHORT = 3
 ROSTER = Path(__file__).resolve().parents[2] / "roster.json"
 

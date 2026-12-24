@@ -296,6 +296,8 @@ What shortens it:
 - [Bookings, billings and revenue](../metrics/bookings-billings-revenue.md): billings kept apart from bookings and revenue.
 - [Booking accuracy](../metrics/booking-accuracy.md): bookings that don't match the paper become invoices that don't either.
 - [Gross revenue retention](../metrics/gross-revenue-retention.md): watched after price or meter changes.
+- [Collection effectiveness index](../metrics/collection-effectiveness-index.md): how much of what was collectable in the month was collected, beside DSO.
+- [Bad debt rate](../metrics/bad-debt-rate.md): what is written off or provided for, against revenue.
 
 ## Failure modes
 

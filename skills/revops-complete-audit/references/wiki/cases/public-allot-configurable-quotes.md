@@ -4,7 +4,8 @@ title: "Allot: Product compatibility and margin at quote approval"
 description: "The vendor sold configurations involving part combinations and commercial approval."
 status: stable
 tags: [case, public]
-generated: { by: "agent/codex", at: "2026-12-15T00:00:00Z" }
+x-revops-case-profile: {}
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: public-record, resource: /sources/allot-configurable-quotes.md }
 x-revops-relations:
@@ -37,5 +38,11 @@ The vendor reports faster approvals and improved quote accuracy. Its customer st
 **Check to apply.** Replay an invalid bill of materials, stale component cost and low-margin override. Confirm incompatible products are blocked and changed pricing receives appropriate reapproval.
 
 **Evidence boundary.** The vendor took part in or sells into this workflow. Its customer account is evidence of the reported process. Outcomes and counterfactuals need independent verification.[^public-record]
+
+## How it transfers
+
+- **What carries over:** Product compatibility and margin checks sit inside the quote approval flow as rules, so an incompatible configuration or a low-margin quote is stopped before approval instead of being corrected downstream.[^public-record]
+- **What was specific to this case:** The company sold configurable combinations of parts, and its business applications team maintained the CPQ rules; the account comes from the CPQ vendor and does not separate the effect of each rule.[^public-record]
+- **For a smaller or differently priced company:** Replace CPQ rules, in a company with a short price list and no configurable bundles, with a written list of products that can't be sold together and a margin floor checked in the quote template; replay one invalid and one low-margin quote each quarter.
 
 [^public-record]: [Source notes and original publication](../sources/allot-configurable-quotes.md).

@@ -457,6 +457,7 @@ usage and adoption warn earlier than renewal dates.[^a16zret]
 - [Customer satisfaction score](../metrics/customer-satisfaction-score.md): a health input where responses allow.
 - [Commitment burn rate](../metrics/commitment-burn-rate.md): the expansion and risk signal under usage pricing.
 - [Idle owned account rate](../metrics/idle-owned-account-rate.md): customer accounts with no recent contact.
+- [Net Promoter Score](../metrics/net-promoter-score.md): relationship sentiment, read by who answered and never in place of usage and renewal evidence.
 
 ## Failure modes
 

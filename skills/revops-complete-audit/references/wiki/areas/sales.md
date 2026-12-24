@@ -288,6 +288,7 @@ Before product-market fit, selling is a founder's job, a different job from sale
 - [Rep ramp time](../metrics/rep-ramp-time.md), [Seller attrition rate](../metrics/seller-attrition-rate.md) and [Capacity coverage](../metrics/capacity-coverage.md)
 - [PQA to opportunity rate](../metrics/pqa-to-opportunity-rate.md)
 - [Deal profile by segment](../metrics/deal-profile-by-segment.md), [Territory potential balance](../metrics/territory-potential-balance.md) and [Idle owned account rate](../metrics/idle-owned-account-rate.md)
+- [Average contract value](../metrics/average-contract-value.md): the deal-size input to sales velocity and capacity plans; state the annualisation rule.
 
 ## Failure modes
 

@@ -74,6 +74,15 @@ SPEC = {
     "win-loss": {"main": ("../skills/revops-win-loss/examples", {
         "lost_deals.csv": ["id"], "win_rates.csv": ["grain", "group"]}, "")},
     "complete-audit": {"main": ("../skills/revops-complete-audit/examples", {"report.json": []}, "")},
+    "deal-inspection": {"main": ("../skills/revops-deal-inspection/examples", {
+        "deals.csv": ["deal"], "deal_inspection_summary.json": []}, "")},
+    "partner-deals": {"main": ("../skills/revops-partner-deals/examples", {
+        "registrations.csv": ["registration_id"], "credit_checks.csv": ["opportunity_id"],
+        "partner_deals_summary.json": []}, "")},
+    "outbound-compliance": {"main": ("../skills/revops-outbound-compliance/examples", {
+        "sends.csv": ["row"], "outbound_compliance_summary.json": []}, "")},
+    "account-plays": {"main": ("../skills/revops-account-plays/examples", {
+        "plays.csv": ["account_id"], "account_plays_summary.json": []}, "")},
 }
 
 

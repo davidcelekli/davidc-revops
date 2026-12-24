@@ -1,0 +1,5 @@
+template_id,channel,subject,body,classification,sender_name,postal_address,unsubscribe_link,list_unsubscribe_header
+T-1,email,A shorter month-end,"Hi {first_name}, worth a short call next week?",marketing,Telquora,"1 Example Street, Springfield",https://telquora.example/unsubscribe,yes
+T-9,email,Your invoice,Your invoice for November is attached.,transactional,Telquora,,,
+T-2,email,Offer T-2,"Hi {first_name}, worth a short call next week?",marketing,Telquora,"1 Example Street, Springfield",https://telquora.example/unsubscribe,
+T-3,email,Offer T-3,"Hi {first_name}, worth a short call next week?",marketing,Telquora,,https://telquora.example/unsubscribe,yes

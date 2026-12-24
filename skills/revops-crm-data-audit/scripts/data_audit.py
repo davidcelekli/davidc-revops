@@ -47,6 +47,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, 
 import date_order as dates_rule  # noqa: E402
 import close_export  # noqa: E402
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 ALIASES = {
     # names are matched after normalising headers (lowercase, non-alphanumerics to "_"), so "OwnerId" is
@@ -4089,7 +4090,7 @@ def prep(a, kinds):
     return 0
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--opportunities", required=True)
     for f in ("accounts", "contacts", "fields", "users", "stages", "contact-roles", "field-owners", "trusted",
@@ -4098,6 +4099,8 @@ def main(argv=None):
         ap.add_argument("--" + f)
     ap.add_argument("--prep", action="store_true",
                     help="profile the files and propose a config in the team's own words, then stop")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     prev = None
@@ -4262,6 +4265,16 @@ def main(argv=None):
                       "pipeline_weighted": sc["pipeline_weighted"]["score"],
                       "issues": len(audit.issues), "not_assessed": sorted(audit.not_assessed)}, indent=1))
     return 0
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"error": msg}))
+    return 1
 
 
 if __name__ == "__main__":

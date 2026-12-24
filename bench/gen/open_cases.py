@@ -215,6 +215,146 @@ def audit_ranking_cases():
     return inputs, checks
 
 
+def deal_inputs():
+    B="ridgeway.example"; S="lanternsoft.example"
+    opps=table("opportunity_id,opportunity_name,account,owner,amount,currency,stage,forecast_category,close_date,next_step_date,push_count,status",
+      ["D-1","Ridgeway Freight - platform","Ridgeway Freight","AE-1",90000,"USD","Negotiation","Commit","2026-12-20","2026-12-12",0,""],
+      ["D-2","Corran Labs - platform","Corran Labs","AE-1",60000,"USD","Negotiation","Commit","2026-12-20","2026-12-12",0,""],
+      ["D-3","Hollis Print - platform","Hollis Print","AE-2",40000,"USD","Closed Won","Closed","2026-11-28","",0,"won"],
+      ["D-4","Mardale Foods - platform","Mardale Foods","AE-2",45000,"USD","Closed Won","Closed","2026-11-28","",0,"won"])
+    ev=table("evidence_id,opportunity_id,date,kind,side,author,people,buyer_speakers,text",
+      ["D-1-E1","D-1","2026-11-20","email","buyer",f"tomas@{B}","","","Reconciling renewals by hand costs us two days every month-end. We need to cut month-end close from two days to half a day. Our must-haves are SSO and audit logs."],
+      ["D-1-E2","D-1","2026-12-02","email","buyer",f"tomas@{B}","","","I own the budget for this and I will sign the order form. Our decision process is a security review on 10 December and then my sign-off. Procurement will send your order form to our legal team for redlines this week."],
+      ["D-1-E3","D-1","2026-12-03","email","buyer",f"nadia@{B}","","","I am pushing for this internally and I have briefed our CFO."],
+      ["D-2-E1","D-2","2026-12-01","note","us",f"ae1@{S}","","","Spoke with their CFO, budget approved and they will sign before Christmas."],
+      ["D-2-E2","D-2","2026-12-02","email","buyer","jo@corran.example","","","Thanks, looks good, talk next week."],
+      ["D-2-E3","D-2","2026-12-03","email","buyer","li@corran.example","","","Our team liked the demo."],
+      ["D-3-E1","D-3","2026-11-27","email","buyer","ops@hollis.example","","","Verbal yes from us, paperwork to follow in January."],
+      ["D-4-E1","D-4","2026-11-28","order_form","buyer","legal@mardale.example","","","Order form for Mardale Foods, countersigned by both parties on 28 November 2026."])
+    rd={"readings":[
+      {"deal":"D-1","criterion":"identify_pain","status":"confirmed","quote":"Reconciling renewals by hand costs us two days every month-end.","evidence":"D-1-E1"},
+      {"deal":"D-1","criterion":"metrics","status":"confirmed","quote":"We need to cut month-end close from two days to half a day.","evidence":"D-1-E1"},
+      {"deal":"D-1","criterion":"decision_criteria","status":"confirmed","quote":"Our must-haves are SSO and audit logs.","evidence":"D-1-E1"},
+      {"deal":"D-1","criterion":"economic_buyer","status":"confirmed","quote":"I own the budget for this and I will sign the order form.","evidence":"D-1-E2"},
+      {"deal":"D-1","criterion":"decision_process","status":"confirmed","quote":"Our decision process is a security review on 10 December and then my sign-off.","evidence":"D-1-E2"},
+      {"deal":"D-1","criterion":"paper_process","status":"confirmed","quote":"Procurement will send your order form to our legal team for redlines this week.","evidence":"D-1-E2"},
+      {"deal":"D-1","criterion":"champion","status":"confirmed","quote":"I am pushing for this internally and I have briefed our CFO.","evidence":"D-1-E3"},
+      {"deal":"D-2","criterion":"economic_buyer","status":"confirmed","quote":"Spoke with their CFO, budget approved and they will sign before Christmas.","evidence":"D-2-E1"},
+      {"deal":"D-2","criterion":"economic_buyer","status":"confirmed","quote":"Our CFO signed off on the budget last week.","evidence":"D-2-E2"}]}
+    cfg={"own_domains":[S],"period_start":"2026-10-01","period_end":"2026-12-31",
+         "stage_values":{"Closed Won":"won","Closed Lost":"lost"},
+         "forecast_categories":{"Commit":"commit","Best Case":"best case","Pipeline":"pipeline","Closed":"closed"}}
+    return {"opportunities.csv":opps,"evidence.csv":ev,"readings.json":rd,"config.json":cfg}
+def partner_inputs():
+    regs=table("registration_id,partner,account,account_domain,opportunity_id,product,amount,submitted_at,approved_at,decided_at,status,expires_at,extensions,credit_type,rfp_published_at,cloud_cosell_id,private_offer_id,notes",
+      ["R-1","Alder Partners","Fenwick Tools","fenwick.example","P-1","Core",50000,"2026-05-01","2026-05-04","","Approved","",0,"Partner Sourced","","","",""],
+      ["R-2","Birch Resellers","Galton Mills","galton.example","P-2","Core",40000,"2026-10-01","2026-10-02","","Approved","",0,"Partner Sourced","","","",""],
+      ["R-3","Cedar Cloud","Galton Mills","galton.example","","Core",40000,"2026-10-10","2026-10-12","","Approved","",0,"Partner Sourced","","","",""],
+      ["R-4","Alder Partners","Hesketh Labs","hesketh.example","P-4","Core",30000,"2026-11-02","2026-11-03","","Approved","",0,"Partner Sourced","","","",""])
+    opps=table("opportunity_id,account,account_domain,owner,created_at,close_date,stage,status,forecast_category,amount,deal_type,source,partner,product,discount_pct,partner_discount_applied,customer_instruction",
+      ["P-1","Fenwick Tools","fenwick.example","AE-1","2026-05-01","2026-11-20","Closed Won","won","Closed",50000,"New Business","Partner Sourced","Alder Partners","Core",10,"Yes",""],
+      ["P-2","Galton Mills","galton.example","AE-1","2026-10-01","2026-11-25","Closed Won","won","Closed",40000,"New Business","Partner Sourced","Birch Resellers","Core",10,"Yes",""],
+      ["P-4","Hesketh Labs","hesketh.example","AE-2","2026-11-02","2026-11-30","Closed Won","won","Closed",30000,"New Business","Partner Sourced","Alder Partners","Core",10,"Yes",""],
+      ["P-5","Iverton Bank","iverton.example","AE-2","2026-09-01","2026-11-28","Closed Won","won","Closed",70000,"New Business","Partner Sourced","Cedar Cloud","Core",0,"No",""])
+    return {"registrations.csv":regs,"opportunities.csv":opps,"config.json":{"timezone":"UTC","stage_values":{"Closed Won":"won","Closed Lost":"lost"}}}
+def outbound_inputs():
+    ct=table("contact_id,email,phone,name,account,account_domain,country,recipient_type,consent_basis,consent_date,consent_source,last_purchase_date,last_inquiry_date,list_source,role_relevant,channel,planned_send_date,template_id,owner,sender_domain,tps_ctps",
+      ["C-1","ana@maple.example","","Ana Field","Maple Co","maple.example","CA","corporate","implied_inquiry","","","","2026-03-01","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
+      ["C-2","ben@birchwood.example","","Ben Hale","Birchwood","birchwood.example","CA","corporate","implied_inquiry","","","","2026-09-01","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
+      ["C-3","cara@solo.example","","Cara Moss","Cara Moss Design","solo.example","GB","sole_trader","none","","","","","purchased","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
+      ["C-4","dev@quill.example","","Dev Rao","Quill Ltd","quill.example","GB","corporate","none","","","","","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
+      ["C-5","eli@oakline.example","","Eli Park","Oakline","oakline.example","US","corporate","none","","","","","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""])
+    sup=table("email,opt_out_date,channel,source",["eli@oakline.example","2026-11-20","email","unsubscribe link"])
+    tpl=table("template_id,channel,subject,body,classification,sender_name,postal_address,unsubscribe_link,list_unsubscribe_header",
+      ["T-1","email","Quick question","Hi, would a short call next week help?","marketing","Lantern Soft","1 Harbour Road, Halifax","https://lanternsoft.example/unsub","yes"])
+    return {"contacts.csv":ct,"suppression.csv":sup,"templates.csv":tpl}
+def account_inputs():
+    acc=table("account_id,account,segment,owner,arr,is_customer,products_owned,seats_licensed,seats_used,edition,employees,renewal_date,health,churn_risk",
+      ["A-1","Tarn Freight","Mid-market","AE-1",120000,"yes","Core",100,120,"Pro",500,"2027-09-01","Green",""],
+      ["A-2","Wick Health","Mid-market","AE-1",110000,"yes","Core",100,40,"Pro",400,"2027-08-01","Red","high"],
+      ["A-3","Yarrow Tools","Mid-market","AE-1",90000,"yes","Core",80,70,"Pro",300,"2027-10-01","Green",""],
+      ["A-4","Zephyr Bank","Mid-market","AE-1",0,"no","",0,0,"",900,"","",""],
+      ["A-5","Umber Retail","Mid-market","AE-1",95000,"yes","Core",80,79,"Pro",350,"2027-06-01","Green",""])
+    cat=table("product,edition,list_price,seat_price",["Core","Standard",20000,200],["Core","Pro",35000,300],["Insights","",25000,""])
+    sig=table("account_id,type,date,value,source,note",
+      ["A-1","hand_raise","2026-12-02","","in-app","Asked for Insights pricing"],
+      ["A-2","usage","2026-12-01","900","product","weekly active users"],
+      ["A-3","usage","2026-12-01","950","product","weekly active users"],
+      ["A-4","intent","2026-12-03","","intent vendor","researching category"],
+      ["A-5","hand_raise","2026-12-04","","in-app","Asked about Insights"])
+    con=table("account_id,name,title,role,last_engaged_date,email",
+      ["A-1","Rosa Lind","VP Ops","economic_buyer","2026-11-20","rosa@tarn.example"],
+      ["A-2","Omar Vale","VP Ops","economic_buyer","2026-11-20","omar@wick.example"],
+      ["A-3","Ines Kort","VP Ops","economic_buyer","2026-11-20","ines@yarrow.example"],
+      ["A-5","Lena Brook","VP Ops","economic_buyer","2026-11-20","lena@umber.example"])
+    holds=table("account_id,reason,until",["A-5","renewal_negotiation","2027-01-31"])
+    return {"accounts.csv":acc,"catalog.csv":cat,"signals.csv":sig,"contacts.csv":con,"holds.csv":holds,"config.json":{"pqa_usage_threshold":500}}
+
+
+def flagged(output, key, value, column, pattern):
+    return {"kind": "csv_row", "match": {key: value}, "regex": {column: pattern}}
+
+
+def deal_inspection_cases():
+    trusted = row(deal="D-1", evidenced_category="commit")
+    countersigned = row(deal="D-4")
+    return deal_inputs(), [
+        check("rep-note-commit-challenged", "deals.csv", flagged("deals.csv", "deal", "D-2", "flags", "signer_not_confirmed")),
+        check("buyer-words-commit-trusted", "deals.csv", trusted),
+        check("buyer-words-commit-decoy", "deals.csv", flagged("deals.csv", "deal", "D-1", "flags", "signer_not_confirmed|stage_ahead"),
+              absent=True, requires=trusted),
+        check("verbal-win-without-paper", "deals.csv", flagged("deals.csv", "deal", "D-3", "flags", "won_without_signed_paper")),
+        check("countersigned-win-decoy", "deals.csv", flagged("deals.csv", "deal", "D-4", "flags", "won_without_signed_paper"),
+              absent=True, requires=countersigned),
+        check("invented-quote-rejected", "deal_inspection_summary.json", ranked(id="DI-RDG-1")),
+    ]
+
+
+def partner_deals_cases():
+    first = row(registration_id="R-2", verdict="ok")
+    clean = row(opportunity_id="P-4")
+    return partner_inputs(), [
+        check("credit-on-expired-registration", "credit_checks.csv",
+              flagged("credit_checks.csv", "opportunity_id", "P-1", "flags", "registration_not_active_at_close")),
+        check("discount-without-active-registration", "credit_checks.csv",
+              flagged("credit_checks.csv", "opportunity_id", "P-1", "flags", "partner_discount_without_active_registration")),
+        check("later-partner-conflict", "registrations.csv",
+              flagged("registrations.csv", "registration_id", "R-3", "flags", "conflict_with_earlier_registration")),
+        check("first-partner-decoy", "registrations.csv",
+              flagged("registrations.csv", "registration_id", "R-2", "flags", "conflict"), absent=True, requires=first),
+        check("sourced-without-registration", "credit_checks.csv",
+              flagged("credit_checks.csv", "opportunity_id", "P-5", "flags", "partner_sourced_without_registration")),
+        check("backed-credit-decoy", "credit_checks.csv",
+              flagged("credit_checks.csv", "opportunity_id", "P-4", "flags", ".+"), absent=True, requires=clean),
+    ]
+
+
+def outbound_compliance_cases():
+    fresh = row(email="ben@birchwood.example", action="send")
+    corporate = row(email="dev@quill.example", action="send")
+    return outbound_inputs(), [
+        check("lapsed-inquiry-held", "sends.csv", flagged("sends.csv", "email", "ana@maple.example", "findings", "OC-CON-4")),
+        check("fresh-inquiry-decoy", "sends.csv", row(email="ben@birchwood.example", action="hold"),
+              absent=True, requires=fresh),
+        check("uk-sole-trader-held", "sends.csv", row(email="cara@solo.example", action="hold")),
+        check("uk-corporate-decoy", "sends.csv", row(email="dev@quill.example", action="hold"),
+              absent=True, requires=corporate),
+        check("opted-out-suppressed", "sends.csv", row(email="eli@oakline.example", action="suppress")),
+    ]
+
+
+def account_plays_cases():
+    intent = row(account_id="A-4", play="none")
+    held = row(account_id="A-5", play="none")
+    return account_inputs(), [
+        check("protect-before-expand", "plays.csv", row(account_id="A-2", play="protect")),
+        check("hand-raise-expand", "plays.csv", row(account_id="A-1", play="expand")),
+        check("usage-over-threshold-expand", "plays.csv", row(account_id="A-3", play="expand")),
+        check("intent-only-decoy", "plays.csv", row(account_id="A-4", play="expand"), absent=True, requires=intent),
+        check("held-account-decoy", "plays.csv", row(account_id="A-5", play="expand"), absent=True, requires=held),
+    ]
+
+
 def scenarios():
     return [
         ("marketpilot", "lead-lifecycle", "transactional", "2026-12-08", lead_cases()),
@@ -227,6 +367,10 @@ def scenarios():
         ("cairnearly", "complete-audit", "services", "2026-12-11", audit_cases(True)),
         ("cairnpriced", "complete-audit", "services", "2026-12-11", audit_cases(False)),
         ("cairnranked", "complete-audit", "services", "2026-12-11", audit_ranking_cases()),
+        ("ridgecommit", "deal-inspection", "subscription", "2026-12-08", deal_inspection_cases()),
+        ("alderchannel", "partner-deals", "subscription", "2026-12-08", partner_deals_cases()),
+        ("lanternsend", "outbound-compliance", "subscription", "2026-12-08", outbound_compliance_cases()),
+        ("tarnbook", "account-plays", "subscription", "2026-12-08", account_plays_cases()),
     ]
 
 

@@ -203,6 +203,27 @@ ELSEWHERE = {
     "unreliable-loss-reasons": ("REN-Q07", "Seven say Other. We'd have to ask the CSM, and two of those have left."),
     "usage-forecast-as-bookings": ("FCS-Q07", "The same way: the signed amount, spread over the months. We were 40% out last year."),
 }
+# Modes added after the cohort-3 plan was frozen. They are planted on top of it by `add_late`, so every company keeps the
+# modes and answers it already had: putting them in the least-planted-first order of `assign` would reshuffle all fifty.
+LATE = {
+    "outbound-without-consent-check": [
+        ("MKT-Q12", "Whatever the list vendor says. We email the UK, Germany and Canada from the same sequence, and nobody records a basis or a date.",
+         "A basis, date and source on every contact. Germany and Canada need consent, so cold lists there stay unsent until someone opts in."),
+        ("SDR-Q12", "Nobody checks; the sequence takes the whole list. The bought list came with a line saying it was compliant, and that is all we have.",
+         "The sequence tool blocks any contact without a basis for its country. Bought lists come with the vendor's consent records, and we sample them.")],
+    "opt-outs-not-honoured": [
+        ("MKT-Q13", "When someone gets round to exporting the list. The sales tool kept emailing people for three weeks after they unsubscribed.",
+         "Within the hour: one suppression list that every tool reads before a send. The legal limit is ten business days; we keep well inside it.")],
+    "bulk-sender-rules-unmet": [
+        ("MKT-Q14", "Two domains send about twenty thousand a day. DMARC isn't set up on the second one, and the newsletter has no one-click unsubscribe.",
+         "One bulk domain with SPF, DKIM and DMARC. Every marketing email carries one-click unsubscribe, and spam complaints stay under 0.1%.")],
+    "partner-registration-rules-not-enforced": [
+        ("DDK-Q12", "Nobody at booking. We paid a reseller margin last quarter on a registration that had expired two months before the close.",
+         "Deal desk, at booking: approved, unexpired and first for that account, or no partner discount. Two were refused last quarter.")],
+}
+LATE_SICK, LATE_WELL = 4, 2
+ANSWERS.update({m: rows[0] for m, rows in LATE.items()})
+BASE = [m for m in ANSWERS if m not in LATE]
 CAUSES = [("forecast-without-category-rules", "forecast-bias"), ("manual-provisioning-after-close", "booked-deal-differs-from-contract"),
           ("context-lost-at-cs-handoff", "onboarding-without-success-criteria")]
 
@@ -257,7 +278,7 @@ def assign(slug, segments, seen, shown, well, sick_n=10, well_n=9):
         used.add(rows[0][0])
         return True
 
-    order = lambda: sorted(ANSWERS, key=lambda m: (len(seen[m]), size in seen[m], draw(slug, m)))  # noqa: E731
+    order = lambda: sorted(BASE, key=lambda m: (len(seen[m]), size in seen[m], draw(slug, m)))  # noqa: E731
     for m in CAUSES[int(draw(slug, "pair")[:6], 16) % 3]:
         take(m)
     for stage in range(1, 7):
@@ -273,7 +294,7 @@ def assign(slug, segments, seen, shown, well, sick_n=10, well_n=9):
             break
         take(m)
     fine = {}
-    for m in sorted(ANSWERS, key=lambda m: (well[m], draw(slug + "/well", m))):
+    for m in sorted(BASE, key=lambda m: (well[m], draw(slug + "/well", m))):
         q, _, good = ANSWERS[m]
         if len(fine) < well_n and m not in sick and q not in used and fits(q, segments):
             fine[m] = (q, good)
@@ -293,10 +314,39 @@ def cohort():
     return {c["slug"]: c for c in rows if c.get("cohort") == 3 and c.get("wiki_segments")}
 
 
+def add_late(plans):
+    """Plant each LATE mode at LATE_SICK companies of different sizes and give LATE_WELL others its look-alike, on top of `plans`."""
+    size = lambda slug: next((s for s in AXES["size"] if s in cohort()[slug]["wiki_segments"]), "")  # noqa: E731
+    used = {slug: {q for q, _ in [*p["sick"].values(), *p["well"].values()]} for slug, p in plans.items()}
+    load = Counter()
+    for m, rows in LATE.items():
+        def row(slug, k):
+            free = [r for r in rows if r[0] not in used[slug] and fits(r[0], cohort()[slug]["wiki_segments"])]
+            return sorted(free, key=lambda r: (k + rows.index(r)) % len(rows))[0] if free else None
+        picked, sizes = [], set()
+        for slug in sorted(plans, key=lambda s: (load[s], draw(s, m))):
+            if len(picked) == LATE_SICK:
+                break
+            if row(slug, len(picked)) and (size(slug) not in sizes or len(sizes) >= 2):
+                picked.append(slug)
+                sizes.add(size(slug))
+        for k, slug in enumerate(picked):
+            q, bad, _ = row(slug, k)
+            plans[slug]["sick"][m] = (q, bad)
+            used[slug].add(q)
+            load[slug] += 1
+        fine = [s for s in sorted(plans, key=lambda s: draw(s + "/well", m)) if s not in picked and row(s, 0)][:LATE_WELL]
+        for slug in fine:
+            q, _, good = row(slug, 0)
+            plans[slug]["well"][m] = (q, good)
+            used[slug].add(q)
+    return plans
+
+
 @functools.lru_cache(None)
 def cohort_plan():
     seen, shown, well = defaultdict(list), Counter(), Counter()
-    return {slug: assign(slug, c["wiki_segments"], seen, shown, well) for slug, c in cohort().items()}
+    return add_late({slug: assign(slug, c["wiki_segments"], seen, shown, well) for slug, c in cohort().items()})
 
 
 def plan(slug, segments):

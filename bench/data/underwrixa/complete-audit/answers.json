@@ -1,7 +1,14 @@
 {
  "answers": {
-  "BIL-Q08": {
-   "answer": "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+  "BIL-Q01": {
+   "answer": "Typed from the order form. One in ten has a different quantity from the quote.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "quote-order-mismatch"
+   ]
+  },
+  "CAD-Q02": {
+   "answer": "Thursday 17:00. Later changes count for next week, and we list who was late.",
    "evidence": "interview",
    "heard": []
   },
@@ -12,17 +19,24 @@
     "forecast-without-category-rules"
    ]
   },
-  "CPQ-Q09": {
-   "answer": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
-   "evidence": "interview",
-   "heard": []
-  },
   "CSM-Q08": {
    "answer": "It isn't written. Whoever hears about it first works it, and twice both did.",
    "evidence": "interview, and the export it named",
    "heard": [
     "unclear-expansion-ownership"
    ]
+  },
+  "DDK-Q01": {
+   "answer": "It depends who you ask. Approvals are in chat.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-discount-authority"
+   ]
+  },
+  "DMO-Q03": {
+   "answer": "From the parent. A small team at a large company is marked enterprise, and its rep can ask for an exception.",
+   "evidence": "interview",
+   "heard": []
   },
   "FCS-Q04": {
    "answer": "Two managers are always 30% high. We take it off in our heads.",
@@ -31,24 +45,15 @@
     "forecast-bias"
    ]
   },
-  "FIN-Q01": {
-   "answer": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "conflicting-metric-definitions"
-   ]
-  },
-  "HND-Q09": {
-   "answer": "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+  "ICP-Q04": {
+   "answer": "On potential and workload. Past sales differ a lot between reps, and we expected that: two patches are new.",
    "evidence": "interview",
    "heard": []
   },
-  "ICP-Q01": {
-   "answer": "We know them when we see them; none of it is a field.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "icp-not-in-data"
-   ]
+  "LLC-Q03": {
+   "answer": "In September, against a year of wins. The threshold stayed where it was, because the test said it should.",
+   "evidence": "interview",
+   "heard": []
   },
   "LLC-Q14": {
    "answer": "It doesn't. Leads kept going to someone who was away for three weeks, and new hires get a full share.",
@@ -64,20 +69,12 @@
     "marketing-measured-on-lead-volume"
    ]
   },
-  "PIP-Q03": {
-   "answer": "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "PIP-Q07": {
-   "answer": "A list of nine with a note, checked by the manager. Price is the top reason, and buyer interviews say the same.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "PSC-Q06": {
-   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
-   "evidence": "interview",
-   "heard": []
+  "PLN-Q16": {
+   "answer": "None written. We're 20% behind with three seats still empty, and the board deck still shows the January plan.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "plan-not-reforecast"
+   ]
   },
   "REN-Q01": {
    "answer": "About two weeks before, when the invoice is due. The same for every account.",
@@ -86,18 +83,28 @@
     "renewals-worked-late"
    ]
   },
-  "RPT-Q06": {
-   "answer": "Both come from the same dashboard in an hour. The comments are typed by hand, and that takes most of it.",
+  "REN-Q05": {
+   "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
    "evidence": "interview",
    "heard": []
   },
-  "RTD-Q07": {
-   "answer": "Seven, each with a named owner and a switch. One made a mistake in August; its owner had it off within the hour.",
+  "RPT-Q03": {
+   "answer": "Once, in March. Now each metric has one owner and one formula, on the first page.",
    "evidence": "interview",
    "heard": []
   },
-  "SAL-Q13": {
-   "answer": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one.",
+  "SAL-Q04": {
+   "answer": "Four, all from this week. Past dates are blocked on save, and a third push needs the manager.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q02": {
+   "answer": "Four conditions on one page, signed by both teams. AEs turned down 12% last quarter and gave the reason each time.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "SDR-Q07": {
+   "answer": "We took last year's number plus two. Promotions and leavers aren't in it, and we were six short by June.",
    "evidence": "interview, and the export it named",
    "heard": [
     "unplanned-ramp-and-attrition"
@@ -107,13 +114,6 @@
    "answer": "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
    "evidence": "interview",
    "heard": []
-  },
-  "SYS-Q06": {
-   "answer": "Maybe forty, in three tools. Two of them assign the owner, and we don't know which runs last.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "opaque-routing-rules"
-   ]
   }
  },
  "maturity": {

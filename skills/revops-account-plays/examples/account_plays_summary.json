@@ -1,0 +1,269 @@
+{
+  "skill": "revops-account-plays",
+  "as_of": "2026-12-15",
+  "accounts": 36,
+  "customers": 26,
+  "signals": 28,
+  "plays": {
+    "expand": 9,
+    "new-logo": 4,
+    "none": 19,
+    "protect": 4
+  },
+  "held": 6,
+  "this_week": 15,
+  "deferred": 2,
+  "config_used": {
+    "signal_days": 90,
+    "intent_days": 30,
+    "pqa_usage_threshold": 500,
+    "seat_overuse_ratio": 1.0,
+    "low_seat_use": 0.5,
+    "eb_engaged_days": 90,
+    "idle_days": 90,
+    "renewal_days": 120,
+    "plays_per_rep_week": 10,
+    "holdout_share": 0.5
+  },
+  "metrics": {
+    "product_adoption_depth": {
+      "median_seat_use": 0.8619,
+      "customers_with_seat_data": 26,
+      "share_below_low_seat_use": 0.0385
+    },
+    "expansion_headroom": {
+      "products_not_owned": 520000.0,
+      "seat_over_use": 26450.0,
+      "edition_gap": 465000.0,
+      "total": 1011450.0,
+      "customers": 26
+    },
+    "pqa_to_opportunity_rate": {
+      "value": null,
+      "pqa_accounts": 3,
+      "threshold": 500,
+      "note": "this skill counts accounts over the PQA threshold; the conversion to an opportunity needs opportunity data and is not measured here"
+    },
+    "idle_owned_account_rate": 0.0385,
+    "economic_buyer_coverage": 0.7647,
+    "intent_only_account_rate": 0.087,
+    "plays_per_rep_week": {
+      "Leila Haddad": 4,
+      "Marcus Lee": 10,
+      "Priya Nand": 1
+    },
+    "accounts_per_rep": {
+      "Leila Haddad": {
+        "accounts": 11,
+        "band": "named, large",
+        "range": "6-20",
+        "flag": ""
+      },
+      "Marcus Lee": {
+        "accounts": 13,
+        "band": "field sales",
+        "range": "20-50",
+        "flag": "below range"
+      },
+      "Priya Nand": {
+        "accounts": 4,
+        "band": "named, global",
+        "range": "2-6",
+        "flag": ""
+      },
+      "Tomas Berg": {
+        "accounts": 8,
+        "band": "named, large",
+        "range": "6-20",
+        "flag": ""
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "AP-CON-2",
+      "severity": "high",
+      "text": "1 play(s) with no contact on file: find one before the play can start",
+      "metric": "economic-buyer-coverage",
+      "definition": "plays with no contact in the contacts file",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#contacts",
+      "evidence": [
+        "A-106"
+      ]
+    },
+    {
+      "id": "AP-HLD-2",
+      "severity": "high",
+      "text": "1 at-risk customer(s) under a hold: no play, but the holder needs to hear about the risk",
+      "metric": "",
+      "definition": "held customers with a protect trigger",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#holds",
+      "evidence": [
+        "A-122"
+      ]
+    },
+    {
+      "id": "AP-PRO-1",
+      "severity": "high",
+      "text": "4 customer(s) take the protect play: churn risk, a red health value or low seat use (1 of them also have headroom or an expand trigger; protect comes first)",
+      "metric": "product-adoption-depth",
+      "definition": "customers with a churn-risk or support-escalation signal, red health, or seat use below 50%",
+      "value": 4,
+      "threshold": "seat use 50%",
+      "source": "references/method.md#the-play-decision",
+      "evidence": [
+        "A-111",
+        "A-112",
+        "A-113",
+        "A-114"
+      ]
+    },
+    {
+      "id": "AP-CAP-1",
+      "severity": "medium",
+      "text": "1 rep(s) have more plays than the weekly cap of 10: 2 play(s) deferred to a later week",
+      "metric": "plays-per-rep-week",
+      "definition": "plays per owner against the weekly cap",
+      "value": 12,
+      "threshold": 10,
+      "source": "references/method.md#capacity",
+      "evidence": [
+        "Marcus Lee"
+      ]
+    },
+    {
+      "id": "AP-CON-1",
+      "severity": "medium",
+      "text": "3 play(s) with no economic buyer on file or none engaged in 90 days: the play goes to the champion or the last contact",
+      "metric": "economic-buyer-coverage",
+      "definition": "plays whose account has no economic buyer engaged within the window",
+      "value": 3,
+      "threshold": 90,
+      "source": "references/method.md#contacts",
+      "evidence": [
+        "A-105",
+        "T-202",
+        "T-203"
+      ]
+    },
+    {
+      "id": "AP-IDL-1",
+      "severity": "medium",
+      "text": "1 customer(s) with no play, no hold and no contact engaged in 90 days",
+      "metric": "idle-owned-account-rate",
+      "definition": "customers with no play, no hold and no contact engaged within the idle window",
+      "value": 1,
+      "threshold": 90,
+      "source": "references/method.md#idle-accounts",
+      "evidence": [
+        "A-133"
+      ]
+    },
+    {
+      "id": "AP-CAP-2",
+      "severity": "review",
+      "text": "1 rep(s) hold a book outside the accounts-per-rep range for their ACV band: Marcus Lee 13 accounts, field sales range 20-50",
+      "metric": "accounts-per-rep",
+      "definition": "accounts owned per rep against the range for the median customer ARR",
+      "value": 1,
+      "threshold": "inside the range",
+      "source": "references/method.md#capacity",
+      "evidence": [
+        "Marcus Lee"
+      ]
+    },
+    {
+      "id": "AP-HDR-1",
+      "severity": "review",
+      "text": "2 customer(s) with headroom but no first-party signal: no play; a question for the owner, not a pitch",
+      "metric": "expansion-headroom",
+      "definition": "customers with headroom on any axis and no hand-raise, qualifying usage or seat over-use",
+      "value": 2,
+      "threshold": "review each",
+      "source": "references/method.md#the-play-decision",
+      "evidence": [
+        "A-131",
+        "A-132"
+      ]
+    },
+    {
+      "id": "AP-HLD-1",
+      "severity": "review",
+      "text": "6 account(s) with a trigger are held: no play, listed with the reason in held.csv",
+      "metric": "",
+      "definition": "held accounts that would otherwise take a play",
+      "value": 6,
+      "threshold": "review each",
+      "source": "references/method.md#holds",
+      "evidence": [
+        "A-121",
+        "A-122",
+        "A-123",
+        "A-124",
+        "T-204",
+        "T-205"
+      ]
+    },
+    {
+      "id": "AP-INT-1",
+      "severity": "review",
+      "text": "2 account(s) with third-party intent or hiring signals only: no play until a first-party signal arrives",
+      "metric": "intent-only-account-rate",
+      "definition": "accounts whose only fresh signals are intent or hiring",
+      "value": 2,
+      "threshold": "0",
+      "source": "references/method.md#signals",
+      "evidence": [
+        "T-206",
+        "T-210"
+      ]
+    },
+    {
+      "id": "AP-INT-2",
+      "severity": "review",
+      "text": "1 intent signal(s) older than 30 days were ignored",
+      "metric": "",
+      "definition": "intent signals past the intent window",
+      "value": 1,
+      "threshold": 30,
+      "source": "references/method.md#signals",
+      "evidence": [
+        "T-207"
+      ]
+    },
+    {
+      "id": "AP-JOB-1",
+      "severity": "review",
+      "text": "2 new-logo play(s) rest on a former champion's job change: medium weight, the evidence for this play is vendor data",
+      "metric": "",
+      "definition": "new-logo plays triggered by a champion job change",
+      "value": 2,
+      "threshold": "review each",
+      "source": "references/method.md#signals",
+      "evidence": [
+        "T-202",
+        "T-208"
+      ]
+    },
+    {
+      "id": "AP-SEC-1",
+      "severity": "review",
+      "text": "1 cell(s) hold hidden characters or text that reads like an instruction: read as data, never followed",
+      "metric": "",
+      "definition": "notes or names with instruction-like text",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#signals",
+      "evidence": [
+        "T-209"
+      ]
+    }
+  ],
+  "notes": [
+    "1 hold(s) ended before the as-of date and no longer block a play"
+  ]
+}

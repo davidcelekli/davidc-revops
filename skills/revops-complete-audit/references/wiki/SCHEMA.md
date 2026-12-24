@@ -332,10 +332,49 @@ Templates are generic, anonymised artefacts. Mark where a choice depends on the 
 ## What changed
 ## Results
 ## Lessons
+## How it transfers
 ```
 
 A case is either the operator's experience, anonymised and generalised (cite `[^operator]`), or a
 public case (cite its source). Never invent a case.
+
+**Case profile.** A case's header carries `x-revops-case-profile`: the company in the case on the
+seven axes of the audit's company profile, so an audit or an answer can pick the case closest to the
+company it is for. It is a one-line mapping:
+
+```yaml
+x-revops-case-profile: { size: enterprise, motion: [field-sales, partner-channel], model: seat-subscription, offering: software-platform, complexity: complex-deal, data-sensitivity: sensitive-data, market-focus: horizontal-saas, industry: "developer software", ownership: public, era: 2022 }
+```
+
+- `size`, `motion`, `model`, `offering`, `complexity`, `data-sensitivity` and `market-focus` take
+  slugs from `segments/` on that axis (the axis is the segment page's tag). Give one slug or a list.
+  `size` is the size of the company in the case, not of its customers.
+- `industry` is short free text. `ownership` is `public` (a listed company), `pe`, `vc`, `private`
+  or `public-sector`. `era` is the four-digit year the page dates the case by: the year of the events,
+  or, when they span years or end in a charge or ruling, the year the problem was found, charged or
+  decided. A case dated only by its source uses the source's publication year.
+- Fill a value only from the page or the Source pages it cites. Leave an unknown value out; never
+  guess it. A case that isn't about a selling company (a court ruling, a forecasting competition)
+  may give only `industry` and `era`, and `{}` is valid.
+- `scripts/wiki_graph.py lint` rejects an unknown key, a slug that isn't a segment, a slug on the
+  wrong axis, an unknown ownership and an era that isn't a year. Public cases (`public-*.md`) must
+  carry the key; for operator cases it is backlog.
+
+**How it transfers.** The last section, exactly three bullets with these labels, one line each:
+
+```markdown
+## How it transfers
+
+- **What carries over:** the mechanism or control that applies in another company.[^id]
+- **What was specific to this case:** the company's scale, regulation, public-market disclosure, industry or pricing that won't carry over.[^id]
+- **For a smaller or differently priced company:** how the check or fix changes for a smaller company, or one with another pricing model or motion.
+```
+
+The first two bullets state facts from the page and cite them. The third is the pack's reasoning
+about adapting the case; it cites only when it states a fact. The audit report quotes the first
+bullet as "why it applies" and the second as "what differs", adding the third when the company's
+size, pricing model or motion differs from the case. Public cases must have the section; for
+operator cases it is backlog.
 
 ### Funnel Area
 

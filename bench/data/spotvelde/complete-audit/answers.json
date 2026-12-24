@@ -1,12 +1,5 @@
 {
  "answers": {
-  "BIL-Q06": {
-   "answer": "They found out from the invoice. We refunded about forty and stopped counting.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "pricing-change-surprises-customers"
-   ]
-  },
   "CAD-Q05": {
    "answer": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters.",
    "evidence": "interview, and the export it named",
@@ -15,11 +8,9 @@
    ]
   },
   "CPQ-Q07": {
-   "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "product-launched-before-quoting-ready"
-   ]
+   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
+   "evidence": "interview",
+   "heard": []
   },
   "CSM-Q09": {
    "answer": "To the web form, so it lands with a random new-business rep and takes a week to come back.",
@@ -29,14 +20,11 @@
    ]
   },
   "DDK-Q01": {
-   "answer": "The written matrix: ten points for the manager, twenty for the desk. Chat only carries the link to the approval.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "DDK-Q04": {
-   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
-   "evidence": "interview",
-   "heard": []
+   "answer": "It depends who you ask. Approvals are in chat.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unclear-discount-authority"
+   ]
   },
   "DDK-Q09": {
    "answer": "The rep says yes and tells engineering after the signature. Two of those are still not built.",
@@ -52,17 +40,19 @@
     "forecast-without-category-rules"
    ]
   },
+  "FIN-Q08": {
+   "answer": "Eleven. Most were promises in emails that never reached us.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "side-terms-outside-deal-desk"
+   ]
+  },
   "HND-Q09": {
    "answer": "Nothing happens. The targets are on a slide, and nobody measures them.",
    "evidence": "interview, and the export it named",
    "heard": [
     "sla-breaches-not-tracked"
    ]
-  },
-  "LLC-Q01": {
-   "answer": "One page, five stages, signed by both heads in January. Sales wanted a sixth and lost the argument.",
-   "evidence": "interview",
-   "heard": []
   },
   "LLC-Q04": {
    "answer": "Two fields: where the lead is, and what the rep is doing. They used to be one; the old field is read-only.",
@@ -74,29 +64,32 @@
    "evidence": "interview",
    "heard": []
   },
+  "LLC-Q14": {
+   "answer": "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
+   "evidence": "interview",
+   "heard": []
+  },
   "LLC-Q18": {
    "answer": "As its own stage, on the account. Most signups never reach sales, and that is the rule: only those past ten users do.",
    "evidence": "interview",
    "heard": []
   },
-  "MKT-Q01": {
-   "answer": "Marketing is paid on lead count. Sales says most of them never had a budget.",
+  "MKT-Q12": {
+   "answer": "Whatever the list vendor says. We email the UK, Germany and Canada from the same sequence, and nobody records a basis or a date.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "marketing-measured-on-lead-volume"
+    "outbound-without-consent-check"
    ]
+  },
+  "PIP-Q03": {
+   "answer": "Five fields, and the move is blocked without them. Managers can override, which happened three times, each with a reason.",
+   "evidence": "interview",
+   "heard": []
   },
   "PIP-Q06": {
    "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
    "evidence": "interview",
    "heard": []
-  },
-  "PSC-Q06": {
-   "answer": "Everyone negotiates, even at two thousand a year. Legal sees every contract.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "redlines-on-every-deal"
-   ]
   },
   "REN-Q01": {
    "answer": "120 days, or 180 for anything marked at risk. One started at two weeks last quarter: the customer had signed a 60-day pilot.",
@@ -108,6 +101,20 @@
    "evidence": "interview, and the export it named",
    "heard": [
     "unclear-expansion-ownership"
+   ]
+  },
+  "RTD-Q01": {
+   "answer": "Whatever comes in. The list is the ticket queue, first come, first served.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "revops-as-ticket-queue"
+   ]
+  },
+  "SDR-Q02": {
+   "answer": "If they turned up, it counts. AEs say half of them were a waste of time.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "sdr-handoff-without-criteria"
    ]
   },
   "SYS-Q04": {

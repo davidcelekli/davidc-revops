@@ -23,6 +23,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 try:
     from zoneinfo import ZoneInfo
@@ -2343,7 +2344,7 @@ def for_reader(text, cfg=None):
 
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--leads", required=True, help="leads or contacts CSV/XLSX")
     ap.add_argument("--owners", help="owners and queues: role, team, active, start/end, weight, away")
@@ -2354,6 +2355,8 @@ def main(argv=None):
     ap.add_argument("--as-of", help="YYYY-MM-DD or YYYY-MM-DDTHH:MM in the config zone (default: the latest time in the files)")
     ap.add_argument("--config")
     ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:
@@ -2581,6 +2584,16 @@ def write_outputs(out, res, cfg):
     with open(os.path.join(out, "lead_lifecycle_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary(res, cfg), fh, indent=2, default=str)
         fh.write("\n")
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"error": msg}))
+    return 1
 
 
 if __name__ == "__main__":

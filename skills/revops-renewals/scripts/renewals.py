@@ -26,6 +26,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 # ---------------------------------------------------------------- config
 
@@ -2642,6 +2643,24 @@ def load_profile(path):
     return p
 
 
+def company_profile(path):
+    """The profile as the company's segments, for the "For a company like this" section of report.md: the audit's
+    profile.json shape (checked here, and then not used for the health matrix), or this skill's own profile mapped
+    onto the same segments (pricing, motion, segment, product; a value with no single segment is left out). None
+    when this skill's own profile names no segment: load_profile still checks it."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            raw = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise InputError(f"profile: {e}")
+    try:
+        return revops_profile.read(raw)
+    except revops_profile.ProfileError as e:
+        if revops_profile.is_audit_shape(raw):
+            raise InputError(str(e))
+        return None
+
+
 def check_profile(p, keys, at):
     """The checks shared by the profile and each segment's block; `at` starts every message."""
     bad = sorted(set(p) - keys)
@@ -4643,7 +4662,8 @@ def main(argv=None):
     ap.add_argument("--contacts", help="champion and sponsor contacts with last activity and whether they left")
     ap.add_argument("--usage", help="metered usage per account (or contract) and month, for commitment burn")
     ap.add_argument("--signals-long", help="any signal in long format: account, date, signal, value")
-    ap.add_argument("--profile", help="the business profile JSON: pricing, motion, segment, product, specifics")
+    ap.add_argument("--profile", help="the business profile JSON: pricing, motion, segment, product, specifics; or the "
+                                      "audit's profile.json, which tailors report.md and leaves the health matrix as is")
     ap.add_argument("--opportunities", help="opportunities: renewal lead time and expansion ownership checks")
     ap.add_argument("--adoption", help="units bought and in active use per account (seats, products, use cases, keys)")
     ap.add_argument("--activity", help="logged customer meetings: account, date, type, status")
@@ -4739,7 +4759,10 @@ def run(a):
         inputs["contacts"] = {k: v for k, v in info.items() if k != "raw"}
         raw.append((info["file"], info["raw"]))
         champ = champion_flags(contacts, as_of, cfg)
-    profile = load_profile(a.profile) if getattr(a, "profile", None) else None
+    company = company_profile(a.profile) if getattr(a, "profile", None) else None
+    # the audit's profile shape names the company's segments only: it tailors report.md, not the health matrix
+    profile = load_profile(a.profile) if getattr(a, "profile", None) and not (
+        company and company["shape"] == "audit") else None
     sig, sig_info, long_rows, long_info = [], {}, [], {}
     long_path = getattr(a, "signals_long", None)
     if a.signals and is_long_file(a.signals):
@@ -4927,6 +4950,8 @@ def run(a):
                       "missed_notice_windows": len(summary["missed_notice_windows"]),
                       "at_risk": len(risk), "at_risk_action": len(summary["at_risk_action"]),
                       "conflicts": len(conf), "instruction_like": len(flagged)}))
+    if company:
+        revops_profile.apply(company, a.out, __file__)
     return 0
 
 

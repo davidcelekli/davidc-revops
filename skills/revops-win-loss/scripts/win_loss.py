@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import close_export
 import revops_labels as rl  # noqa: E402
+import revops_profile  # noqa: E402
 
 # ---------------------------------------------------------------- config
 
@@ -2905,7 +2906,7 @@ def for_reader(text, cfg=None):
 
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--opportunities", required=True, help="closed (and open) opportunities, one row per deal")
     ap.add_argument("--stage-history", help="opportunity_id, stage, entered_date: for the stage each loss happened at")
@@ -2920,6 +2921,8 @@ def main(argv=None):
     ap.add_argument("--fiscal-year-start", type=int)
     ap.add_argument("--currency", help="ISO code of the amounts when the export has no currency column")
     ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
+    ap.add_argument("--profile", help="company profile JSON (the audit's profile.json): report.md leads with the wiki's "
+                                 "guidance for its segments and the closest worked case")
     ap.add_argument("--out", required=True)
     try:
         a = ap.parse_args(argv)
@@ -2973,6 +2976,16 @@ def run(a):
     print(json.dumps({"ok": True, "out": a.out, "findings": len(s["findings"]), "closed": R["closed_n"],
                       "win_rate": s["win_rate"]["used_count"], "basis": s["win_rate"]["used"]}))
     return 0
+
+
+def main(argv=None):
+    """The run, with --profile: the profile is checked first and report.md tailored to it (revops_profile.py)."""
+    return revops_profile.run_main(_main, argv, __file__, _profile_error)
+
+
+def _profile_error(msg):
+    print(json.dumps({"error": msg}))
+    return 1
 
 
 if __name__ == "__main__":

@@ -55,6 +55,7 @@ cite the primary source when available, and separate public findings from client
 | Leads | Optional | `--leads`: lead_id, channel, created_at, mql_at, accepted_at, rejected_at, rejection_reason, score, opportunity_id. Lead counts by channel, MQL acceptance, the rejection trigger and the score check. |
 | Sign-ups | Optional | `--signups`: account, signup_date, paid_date, pqa_date, contacted_at. Free-to-paid, PQA to opportunity, new business at paying accounts. |
 | Config (JSON) | Optional | gross_margin (for payback, unless the revenue file has COGS), currency and fx, sourced_by_map, channel_map, entry_model and the thresholds in `references/method.md`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 
 Header-only templates for every file and a sample config are in `templates/`. Timestamps may carry a zone
 (`Z`, `+02:00`); they are read at `utc_offset_hours` (0 by default) before they are put in a day or month.

@@ -30,6 +30,7 @@ cite the primary source when available, and separate public findings from client
 | "What share of MQLs does sales accept?", "does every accepted lead get an outcome by day 10?" | this skill |
 | "Do AEs accept SDR meetings, and how fast?", "pipeline per SDR?", "does the AI SDR convert like people?" | this skill, with `--meetings` |
 | "Is our routing rule order right?" | this skill, with `--routing-rules` (or the draft it writes) |
+| Before an outbound sequence: consent, opt-outs, templates, and SDR touches on owned accounts | `revops-outbound-compliance` |
 | Who is in the ICP, fit tiers, which accounts to target | `revops-icp-scoring` (it stops at a suggested route; this skill checks where leads actually went) |
 | Opportunity stages after the AE accepts, pipeline coverage, forecast | `revops-pipeline-health-forecast` |
 | Territory design and AE capacity | `revops-territories` |
@@ -48,6 +49,7 @@ cite the primary source when available, and separate public findings from client
 | Owner history | Optional | lead_id, changed_at, from_owner, to_owner, reason. For the reassignment rate. |
 | Routing rules (JSON) | Optional | `{"rules": [{"id", "if": {field: value or [values]}, "assign": "account_owner" / "csm" / "opportunity_owner" / "team:X" / "owner:X" / "queue:X" / "nurture"}], "fallback": "queue:X"}`. Conditions can use any lead column plus `hand_raiser`, `customer`, `owned_account`, `open_opportunity`, `matched_account`, `personal_email`, `tier`. |
 | Config (JSON) | Optional | timezone, business hours, holidays, SLA minutes per tier, windows and thresholds. See `references/method.md`. `date_order` (`dmy` or `mdy`) when a data note says the day/month order is assumed or can't be decided. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`mql_at`, `routable_at` and
 `became_mql_at` all work). Timestamps may carry an offset or `Z`; those without one are read in the config's

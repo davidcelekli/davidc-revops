@@ -7,15 +7,19 @@
     "unbilled-usage"
    ]
   },
-  "BIL-Q06": {
-   "answer": "Two letters, 90 and 30 days ahead, then the invoice. Three customers complained all the same, and none was refunded.",
-   "evidence": "interview",
-   "heard": []
-  },
   "CAD-Q02": {
-   "answer": "Thursday 17:00. Later changes count for next week, and we list who was late.",
-   "evidence": "interview",
-   "heard": []
+   "answer": "There is no cutoff. Half the pipeline is updated during the call.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "forecast-call-on-stale-data"
+   ]
+  },
+  "CAD-Q04": {
+   "answer": "Nothing changed. The same forty deals with last quarter's dates are on the list again.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-pipeline"
+   ]
   },
   "CAD-Q05": {
    "answer": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters.",
@@ -48,12 +52,17 @@
     "forecast-without-category-rules"
    ]
   },
-  "HND-Q09": {
-   "answer": "Nothing happens. The targets are on a slide, and nobody measures them.",
+  "FIN-Q06": {
+   "answer": "It is everything signed, so the board uses it as next year's revenue.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "sla-breaches-not-tracked"
+    "rpo-read-as-forecast"
    ]
+  },
+  "HND-Q09": {
+   "answer": "The owner is alerted at 80% of the time, the manager at the breach. There were nine last month, all with a cause.",
+   "evidence": "interview",
+   "heard": []
   },
   "ICP-Q01": {
    "answer": "Five fields, filled by enrichment. The founders still like to describe it as a feeling.",
@@ -74,6 +83,16 @@
     "stage-and-status-mixed"
    ]
   },
+  "PIP-Q06": {
+   "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "PIP-Q18": {
+   "answer": "The rep sets a revisit date from the reason, the competitor's renewal for most. Ops sends the due list monthly; no-need losses aren't on it.",
+   "evidence": "interview",
+   "heard": []
+  },
   "REN-Q05": {
    "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
    "evidence": "interview",
@@ -86,32 +105,13 @@
     "unreliable-loss-reasons"
    ]
   },
-  "RPT-Q03": {
-   "answer": "Once, in March. Now each metric has one owner and one formula, on the first page.",
-   "evidence": "interview",
-   "heard": []
-  },
   "RTD-Q01": {
-   "answer": "Whatever comes in. The list is the ticket queue, first come, first served.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "revops-as-ticket-queue"
-   ]
-  },
-  "RTD-Q07": {
-   "answer": "About a dozen, set up by whoever had the idea. When one wrote to the wrong customers, nobody knew whose it was.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "agent-workflows-without-an-owner"
-   ]
-  },
-  "SAL-Q01": {
-   "answer": "Four or more people each, and the signer by the second meeting. One win had a single contact, a sole trader.",
+   "answer": "The charter says: process, data, tools, planning. Tickets get a fifth of the time, with a cap.",
    "evidence": "interview",
    "heard": []
   },
-  "SAL-Q13": {
-   "answer": "About seven months, and five of twenty left. The plan has both: a ramp curve and four leavers a year.",
+  "SYS-Q04": {
+   "answer": "In the sandbox, with six cases, signed by the team lead. One failed there, which is the point.",
    "evidence": "interview",
    "heard": []
   }

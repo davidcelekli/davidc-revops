@@ -21,6 +21,7 @@ sources:
   - { id: ebstagtm, resource: /sources/ebsta-pavilion-gtm-benchmarks-2025.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
 x-revops-relations:
+  - { rel: signalled_by, to: /metrics/commit-bridge.md, note: "deals moved into commit with no new buyer evidence" }
   - { rel: occurs_in, to: /connective/revenue-forecasting.md }
   - { rel: occurs_in, to: /areas/sales.md }
   - { rel: signalled_by, to: /metrics/forecast-category-conversion.md }

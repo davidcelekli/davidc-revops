@@ -1,5 +1,15 @@
 # Renewals
 
+## For a company like this
+
+Profile: pricing model Seat subscription.
+
+What the RevOps wiki says for companies like this, for what this run found first:
+
+- Renewals worked late, through new-business stages (Seat subscription; wiki page Renewals and expansion): Seat subscription: What changes: Renewal turns on seats and tier.[company]; What good looks like: Licence use reviewed at day 270, before the quote.[company]; Warning sign: Paid seats unused until cut at renewal.[unsourced]
+
+What was adapted: Led with the wiki failure modes this run found (Health score never tested against churn). Kept 1 of 1 wiki lines that name this company's segments; left out lines that name only other segments. No worked case shares an axis with this profile, so none is called closest. Not matched on size, motion, offering, deal complexity, data sensitivity, market focus: the profile does not give them. From the renewals profile: motion 'sales-led' has no single matching segment, so it is left out. From the renewals profile: product 'application' has no single matching segment, so it is left out. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.
+
 As of 2026-12-01. Read-only: nothing was changed in any system and no one was contacted.
 
 Inputs: contracts (contracts.csv, 94 rows), contacts (contacts.csv, 1 rows), signals (health_signals.csv, 1524 rows), signals_long (signals_long.csv, 1524 rows), arr_movements (arr_movements.csv, 123 rows).

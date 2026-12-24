@@ -1,10 +1,5 @@
 {
  "answers": {
-  "CAD-Q02": {
-   "answer": "Thursday 17:00. Later changes count for next week, and we list who was late.",
-   "evidence": "interview",
-   "heard": []
-  },
   "CAD-Q05": {
    "answer": "Recorded, yes. Week three has been a quarter above the result in each of the last four quarters.",
    "evidence": "interview, and the export it named",
@@ -12,15 +7,8 @@
     "forecast-bias"
    ]
   },
-  "CPQ-Q07": {
-   "answer": "No. It was on the website for a month before it had a price in the tool, so reps typed it in by hand.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "product-launched-before-quoting-ready"
-   ]
-  },
-  "CSM-Q01": {
-   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
+  "CPQ-Q09": {
+   "answer": "Two of 140, from a weekly comparison. Both were a changed start date, and both were fixed before billing.",
    "evidence": "interview",
    "heard": []
   },
@@ -36,17 +24,15 @@
    "evidence": "interview",
    "heard": []
   },
+  "DDK-Q04": {
+   "answer": "No; the form is locked. A rep tried in an email in June, the desk caught it, and it went through approval.",
+   "evidence": "interview",
+   "heard": []
+  },
   "DDK-Q09": {
    "answer": "Engineering answers in writing before the quote goes out. We said no to three last quarter and lost one of those deals.",
    "evidence": "interview",
    "heard": []
-  },
-  "DMO-Q08": {
-   "answer": "There isn't one. Anyone can add a field, and there are four for industry.",
-   "evidence": "interview, and the export it named",
-   "heard": [
-    "undocumented-crm-fields"
-   ]
   },
   "FCS-Q01": {
    "answer": "Each manager calls a number from experience; commit means whatever they need it to mean.",
@@ -55,11 +41,11 @@
     "forecast-without-category-rules"
    ]
   },
-  "FIN-Q08": {
-   "answer": "Eleven. Most were promises in emails that never reached us.",
+  "FIN-Q01": {
+   "answer": "Not written down. Sales counts ARR at signature and finance at go-live, so the two never match.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "side-terms-outside-deal-desk"
+    "conflicting-metric-definitions"
    ]
   },
   "ICP-Q01": {
@@ -67,8 +53,27 @@
    "evidence": "interview",
    "heard": []
   },
+  "LLC-Q03": {
+   "answer": "It was set up when we bought the tool, four years ago. Nobody has checked it against wins.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "stale-scoring-model"
+   ]
+  },
   "LLC-Q11": {
    "answer": "One table, read top to bottom, owned by RevOps. There are 22 rules; each has a reason beside it.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "LLC-Q13": {
+   "answer": "It sits with no owner. We found ninety of them last month.",
+   "evidence": "interview, and the export it named",
+   "heard": [
+    "unassigned-leads"
+   ]
+  },
+  "ONB-Q01": {
+   "answer": "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
    "evidence": "interview",
    "heard": []
   },
@@ -79,18 +84,13 @@
     "seller-activity-stages"
    ]
   },
-  "PIP-Q06": {
-   "answer": "Won over won plus lost, no-decision counted as lost, by close date. Marketing asked for another version; it has another name.",
+  "PLN-Q07": {
+   "answer": "More for new business, little for a renewal with more spend, nothing for an automatic one. Reps dislike the last part.",
    "evidence": "interview",
    "heard": []
   },
-  "PSC-Q06": {
-   "answer": "Click-through under 25 thousand, ours with a fallback list above it. The largest accounts do negotiate every clause.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "REN-Q03": {
-   "answer": "Renewals the CSM, upsell the account manager, page two of the rules. We rewrote it after a dispute.",
+  "PLN-Q16": {
+   "answer": "Four, written in the plan: pace, seats, leavers and projected coverage. Two fired in May; we re-forecast as a named version and left quotas alone.",
    "evidence": "interview",
    "heard": []
   },
@@ -108,11 +108,11 @@
     "early-discounting"
    ]
   },
-  "SDR-Q10": {
-   "answer": "An agent has written to every lead since May. Nobody noted what people converted before that.",
+  "SAL-Q13": {
+   "answer": "About seven months, and five of twenty left. The plan counts everyone at full quota from day one.",
    "evidence": "interview, and the export it named",
    "heard": [
-    "ai-sdr-without-baseline"
+    "unplanned-ramp-and-attrition"
    ]
   }
  },

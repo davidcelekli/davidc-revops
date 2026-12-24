@@ -1,0 +1,4 @@
+sender_domain,daily_volume_to_consumer_mailboxes,daily_volume_google,daily_volume_yahoo,daily_volume_microsoft,spf,dkim,dmarc_policy,aligned,spam_rate
+mail.scaffoldine.example,6400,5200,700,500,pass,pass,quarantine,yes,0.08
+notify.scaffoldine.example,300,200,50,50,pass,pass,,,0.02
+offers.scaffoldine.example,7800,6900,600,300,pass,fail,none,no,0.05

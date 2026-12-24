@@ -6795,6 +6795,58 @@
  },
  {
   "phase": 4,
+  "run": "x-sp-send",
+  "skill": "outbound-compliance",
+  "steps": [
+   {
+    "argv": [
+     "python3",
+     "{skills}/revops-outbound-compliance/scripts/outbound_compliance.py",
+     "--contacts",
+     "{data}/outbound-compliance-x/contacts.csv",
+     "--suppression",
+     "{data}/outbound-compliance-x/suppression.csv",
+     "--send-log",
+     "{data}/outbound-compliance-x/send_log.csv",
+     "--templates",
+     "{data}/outbound-compliance-x/templates.csv",
+     "--sender-profile",
+     "{data}/outbound-compliance-x/sender_profile.csv",
+     "--as-of",
+     "{as_of}",
+     "--out",
+     "{run}"
+    ],
+    "name": "check"
+   }
+  ]
+ },
+ {
+  "phase": 4,
+  "run": "x-sp-partner",
+  "skill": "partner-deals",
+  "steps": [
+   {
+    "argv": [
+     "python3",
+     "{skills}/revops-partner-deals/scripts/partner_deals.py",
+     "--registrations",
+     "{data}/partner-deals-x/registrations.csv",
+     "--opportunities",
+     "{data}/partner-deals-x/opportunities.csv",
+     "--config",
+     "{data}/partner-deals-x/config.json",
+     "--as-of",
+     "{as_of}",
+     "--out",
+     "{run}"
+    ],
+    "name": "check"
+   }
+  ]
+ },
+ {
+  "phase": 4,
   "run": "x-ho-currency",
   "skill": "pipeline-forecast",
   "steps": [
@@ -9225,6 +9277,42 @@
      "{run}"
     ],
     "name": "run"
+   }
+  ]
+ },
+ {
+  "phase": 5,
+  "run": "x-sp-audit",
+  "skill": "complete-audit",
+  "steps": [
+   {
+    "argv": [
+     "python3",
+     "{skills}/../bench/gen/ext/service_steps.py",
+     "gather",
+     "{out}",
+     "{run}/evidence",
+     "outbound-compliance:x-sp-send",
+     "partner-deals:x-sp-partner"
+    ],
+    "name": "gather"
+   },
+   {
+    "argv": [
+     "python3",
+     "{skills}/revops-complete-audit/scripts/run_audit.py",
+     "--profile",
+     "{data}/complete-audit/profile.json",
+     "--evidence",
+     "{run}/evidence",
+     "--skills-root",
+     "{skills}",
+     "--out",
+     "{run}",
+     "--as-of",
+     "{as_of}"
+    ],
+    "name": "audit"
    }
   ]
  },

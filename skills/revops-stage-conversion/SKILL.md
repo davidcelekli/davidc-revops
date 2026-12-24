@@ -46,6 +46,7 @@ cite the primary source when available, and separate public findings from client
 | Contact roles | Optional | Opportunity ID, contact ID, role. A role that reads as a decision-maker (CFO, VP, economic buyer ...) unlocks the decision-maker and single-threaded checks. |
 | Product usage | Optional | Account, date, plus event name and count. Summed per account and week onto the timelines (`--usage`). |
 | Config (JSON) | Optional | Window, bands, thresholds, stage order. See `references/method.md`. |
+| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with "For a company like this": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`opp_id`, `deal_id`,
 `Opportunity ID` all work; `timestamp`, `channel` and `person` work for activities, so the pack's

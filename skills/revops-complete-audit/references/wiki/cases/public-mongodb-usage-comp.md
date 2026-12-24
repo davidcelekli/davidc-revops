@@ -4,7 +4,8 @@ title: "Public case: MongoDB's three attempts at paying sellers on a usage produ
 description: "How MongoDB's sales pay moved from contract value to commitments, then run rate, then the greater of the two, and what each version made sellers do."
 status: stable
 tags: [case, public, usage-based, compensation]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+x-revops-case-profile: { size: enterprise, motion: hybrid-motion, model: [usage-based, hybrid-pricing], offering: software-platform, industry: "cloud database software", ownership: public, era: 2024 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: gill, resource: /sources/gill-mongodb-usage-comp-2026.md }
   - { id: mdb10k, resource: /sources/mongodb-10k-fy2026.md }
@@ -57,6 +58,12 @@ The same account notes that crediting on gross usage, the approach it cites at A
 - Decide what the seller actually changes (winning a new workload, or growing an existing one) and pay for that.[^mdbcall]
 - Write the ARR definition down for usage revenue, including the look-back window.[^mdb10k] The [Revenue metric definitions in SQL](../templates/revenue-metrics-sql.md) template has a place for it.
 - Template to reuse: the consumption-seller variant in the [Sales comp plan one-pager](../templates/sales-comp-plan-one-pager.md).
+
+## How it transfers
+
+- **What carries over:** Each crediting rule on a usage product had a side effect: crediting on commitments inflated them, and crediting on run rate led to renewals pulled forward and clawbacks.[^gill] The ARR definition for usage revenue, with its look-back window, needs to be written down.[^mdb10k]
+- **What was specific to this case:** MongoDB is a listed company whose Atlas cloud database, 73% of revenue in fiscal 2026, is recognised mainly on usage and sold both self-serve and through sales-led annual contracts.[^mdb10k]
+- **For a smaller or differently priced company:** A seat-priced company can credit on contract value and skip most of this. A smaller usage-priced company should pick one crediting rule, model what it would have paid on the last four quarters of real accounts, and list the behaviour it rewards before launching it.
 
 [^gill]: Insider account of MongoDB Atlas comp plan evolution, 2026.
 [^mdb10k]: MongoDB, Form 10-K, fiscal 2026.

@@ -21,6 +21,7 @@ sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
 x-revops-relations:
+  - { rel: signalled_by, to: /metrics/stage-exit-criteria-met.md, note: "deals in a stage their evidence has not earned" }
   - { rel: occurs_in, to: /connective/pipeline-management.md }
   - { rel: signalled_by, to: /metrics/stage-field-completeness.md }
   - { rel: fix_verified_by, to: /metrics/stage-field-completeness.md }

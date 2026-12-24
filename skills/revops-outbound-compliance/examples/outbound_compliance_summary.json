@@ -1,0 +1,765 @@
+{
+  "skill": "revops-outbound-compliance",
+  "rules_read_date": "2026-12-22",
+  "rules_used": {
+    "AU-SPAM-CONSENT": {
+      "jurisdiction": "AU",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.acma.gov.au/avoid-sending-spam",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "29 November 2024",
+      "overridden": null
+    },
+    "AU-SPAM-UNSUB": {
+      "jurisdiction": "AU",
+      "threshold": 5,
+      "unit": "business_days",
+      "source_url": "https://www.acma.gov.au/avoid-sending-spam",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "29 November 2024",
+      "overridden": null
+    },
+    "AU-SPAM-UNSUB-OPTION": {
+      "jurisdiction": "AU",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.acma.gov.au/avoid-sending-spam",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "29 November 2024",
+      "overridden": null
+    },
+    "CA-CASL-CONSENT": {
+      "jurisdiction": "CA",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://crtc.gc.ca/eng/com500/faq500.htm",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "2026-02-26 (date modified)",
+      "overridden": null
+    },
+    "CA-CASL-CONSPICUOUS": {
+      "jurisdiction": "CA",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html",
+      "source_label": "primary",
+      "retrieval": "wayback",
+      "last_updated": "current to 2026-11-12; last amended 2026-01-01",
+      "overridden": null
+    },
+    "CA-CASL-INQUIRY-6M": {
+      "jurisdiction": "CA",
+      "threshold": 6,
+      "unit": "months",
+      "source_url": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html",
+      "source_label": "primary",
+      "retrieval": "wayback",
+      "last_updated": "current to 2026-11-12; last amended 2026-01-01",
+      "overridden": null
+    },
+    "CA-CASL-PURCHASE-2Y": {
+      "jurisdiction": "CA",
+      "threshold": 2,
+      "unit": "years",
+      "source_url": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html",
+      "source_label": "primary",
+      "retrieval": "wayback",
+      "last_updated": "current to 2026-11-12; last amended 2026-01-01",
+      "overridden": null
+    },
+    "CA-CASL-THIRD-PARTY": {
+      "jurisdiction": "CA",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://crtc.gc.ca/eng/com500/faq500.htm",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "2026-02-26 (date modified)",
+      "overridden": null
+    },
+    "CAP-CONTACT-WEEK": {
+      "jurisdiction": "company policy",
+      "threshold": null,
+      "unit": "touches_per_week",
+      "source_url": null,
+      "source_label": "pack default",
+      "retrieval": null,
+      "last_updated": null,
+      "overridden": null
+    },
+    "EU-EPRIVACY-CONSENT": {
+      "jurisdiction": "EU",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines_202401_legitimateinterest_v2_en.pdf",
+      "source_label": "regulator",
+      "retrieval": "live",
+      "last_updated": "version 2.0 adopted 10 November 2026",
+      "overridden": null
+    },
+    "EU-EXISTING-CUSTOMER": {
+      "jurisdiction": "EU",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines_202401_legitimateinterest_v2_en.pdf",
+      "source_label": "regulator",
+      "retrieval": "live",
+      "last_updated": "version 2.0 adopted 10 November 2026",
+      "overridden": null
+    },
+    "EU-LI-NOT-BASIS": {
+      "jurisdiction": "EU",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines_202401_legitimateinterest_v2_en.pdf",
+      "source_label": "regulator",
+      "retrieval": "live",
+      "last_updated": "version 2.0 adopted 10 November 2026",
+      "overridden": null
+    },
+    "GOOGLE-BULK": {
+      "jurisdiction": "provider",
+      "threshold": 5000,
+      "unit": "messages_per_day",
+      "source_url": "https://support.google.com/a/answer/81126",
+      "source_label": "provider",
+      "retrieval": "live",
+      "last_updated": "not stated",
+      "overridden": null
+    },
+    "GOOGLE-ONE-CLICK": {
+      "jurisdiction": "provider",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://support.google.com/a/answer/81126",
+      "source_label": "provider",
+      "retrieval": "live",
+      "last_updated": "not stated",
+      "overridden": null
+    },
+    "GOOGLE-UNSUB-48H": {
+      "jurisdiction": "provider",
+      "threshold": 2,
+      "unit": "calendar_days",
+      "source_url": "https://support.google.com/a/answer/14229414",
+      "source_label": "provider",
+      "retrieval": "live",
+      "last_updated": "not stated (the FAQ says it is updated periodically)",
+      "overridden": null
+    },
+    "ROE-ACTIVE-OWNER": {
+      "jurisdiction": "company policy",
+      "threshold": 30,
+      "unit": "calendar_days",
+      "source_url": "https://handbook.gitlab.com/handbook/sales/sales-development/",
+      "source_label": "company handbook",
+      "retrieval": "live",
+      "last_updated": "not stated",
+      "overridden": null
+    },
+    "ROE-CUSTOMER": {
+      "jurisdiction": "company policy",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://handbook.gitlab.com/handbook/sales/sales-development/",
+      "source_label": "company handbook",
+      "retrieval": "live (the marketing/sales-development address redirects here)",
+      "last_updated": "not stated",
+      "overridden": null
+    },
+    "ROE-DUPLICATE": {
+      "jurisdiction": "company policy",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://handbook.gitlab.com/handbook/sales/sales-development/",
+      "source_label": "company handbook",
+      "retrieval": "live",
+      "last_updated": "not stated",
+      "overridden": null
+    },
+    "ROE-OPEN-OPP": {
+      "jurisdiction": "company policy",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://handbook.gitlab.com/handbook/sales/sales-development/",
+      "source_label": "company handbook",
+      "retrieval": "live",
+      "last_updated": "not stated",
+      "overridden": null
+    },
+    "ROE-OPEN-RENEWAL": {
+      "jurisdiction": "company policy",
+      "threshold": null,
+      "unit": null,
+      "source_url": null,
+      "source_label": "pack default",
+      "retrieval": null,
+      "last_updated": null,
+      "overridden": null
+    },
+    "ROE-PARTNER-REG": {
+      "jurisdiction": "company policy",
+      "threshold": null,
+      "unit": null,
+      "source_url": null,
+      "source_label": "pack default",
+      "retrieval": null,
+      "last_updated": null,
+      "overridden": null
+    },
+    "UK-PECR-CALLS": {
+      "jurisdiction": "UK",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "not stated; under review",
+      "overridden": null
+    },
+    "UK-PECR-INDIVIDUAL": {
+      "jurisdiction": "UK",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "not stated; under review",
+      "overridden": null
+    },
+    "UK-PECR-UNSURE": {
+      "jurisdiction": "UK",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "not stated; under review",
+      "overridden": null
+    },
+    "US-CANSPAM-ADDRESS": {
+      "jurisdiction": "US",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "January 2024",
+      "overridden": null
+    },
+    "US-CANSPAM-HEADER": {
+      "jurisdiction": "US",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "January 2024 (page note: updated for inflation-adjusted penalties)",
+      "overridden": null
+    },
+    "US-CANSPAM-OPTOUT": {
+      "jurisdiction": "US",
+      "threshold": 10,
+      "unit": "business_days",
+      "source_url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "January 2024",
+      "overridden": null
+    },
+    "US-CANSPAM-OPTOUT-NOTICE": {
+      "jurisdiction": "US",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "January 2024",
+      "overridden": null
+    },
+    "US-CANSPAM-PRIMARY-PURPOSE": {
+      "jurisdiction": "US",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "January 2024 (page note: updated for inflation-adjusted penalties)",
+      "overridden": null
+    },
+    "US-TCPA-TEXT-CONSENT": {
+      "jurisdiction": "US",
+      "threshold": null,
+      "unit": null,
+      "source_url": "https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts",
+      "source_label": "regulator",
+      "retrieval": "wayback",
+      "last_updated": "9 December 2026",
+      "overridden": null
+    }
+  },
+  "planned_touches": 57,
+  "metrics": {
+    "send_consent_coverage": 0.5,
+    "suppression_compliance_rate": 0.5,
+    "template_compliance_rate": 0.375,
+    "list_provenance_coverage": 0.0,
+    "owned_account_touch_rate": 0.6364,
+    "sender_authentication_coverage": 0.5,
+    "spam_complaint_rate": 0.12,
+    "planned_touches": 57,
+    "actions": {
+      "send": 20,
+      "review": 8,
+      "re-route": 6,
+      "hold": 19,
+      "suppress": 4
+    }
+  },
+  "rules_overridden": [],
+  "findings": [
+    {
+      "id": "OC-BLK-1",
+      "severity": "high",
+      "text": "1 bulk sending domain(s) without SPF, DKIM, DMARC or alignment (domains: offers.lumenharbor.example)",
+      "metric": "sender-authentication-coverage",
+      "definition": "bulk sending domains with SPF, DKIM, a DMARC policy and alignment, of bulk sending domains",
+      "value": 1,
+      "threshold": "0",
+      "source": "GOOGLE-BULK",
+      "evidence": [
+        "C20"
+      ]
+    },
+    {
+      "id": "OC-CAL-1",
+      "severity": "high",
+      "text": "1 UK call(s) to a TPS/CTPS number without consent, or not screened",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 1,
+      "threshold": "0",
+      "source": "UK-PECR-CALLS",
+      "evidence": [
+        "U06"
+      ]
+    },
+    {
+      "id": "OC-CON-1",
+      "severity": "high",
+      "text": "3 touch(es) where consent is required and none is recorded",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 3,
+      "threshold": "0",
+      "source": "AU-SPAM-CONSENT, UK-PECR-INDIVIDUAL, UK-PECR-UNSURE",
+      "evidence": [
+        "A02",
+        "U02",
+        "U03"
+      ]
+    },
+    {
+      "id": "OC-CON-2",
+      "severity": "high",
+      "text": "1 EU marketing email or text resting on legitimate interest",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 1,
+      "threshold": "0",
+      "source": "EU-LI-NOT-BASIS",
+      "evidence": [
+        "E01"
+      ]
+    },
+    {
+      "id": "OC-CON-4",
+      "severity": "high",
+      "text": "2 CASL implied consent outside its window or undated",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 2,
+      "threshold": "0",
+      "source": "CA-CASL-INQUIRY-6M, CA-CASL-PURCHASE-2Y",
+      "evidence": [
+        "K02",
+        "K04"
+      ]
+    },
+    {
+      "id": "OC-CON-5",
+      "severity": "high",
+      "text": "1 CASL conspicuous publication without role relevance",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 1,
+      "threshold": "0",
+      "source": "CA-CASL-CONSPICUOUS",
+      "evidence": [
+        "K05"
+      ]
+    },
+    {
+      "id": "OC-PRV-1",
+      "severity": "high",
+      "text": "3 bought or partner list with no consent source, where consent is required",
+      "metric": "list-provenance-coverage",
+      "definition": "third-party-sourced touches with a recorded consent source, of third-party-sourced touches that need consent",
+      "value": 3,
+      "threshold": "0",
+      "source": "AU-SPAM-CONSENT, CA-CASL-THIRD-PARTY, EU-EPRIVACY-CONSENT",
+      "evidence": [
+        "A02",
+        "E05",
+        "K07"
+      ]
+    },
+    {
+      "id": "OC-SMS-1",
+      "severity": "high",
+      "text": "1 US commercial text(s) without recorded written consent",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 1,
+      "threshold": "0",
+      "source": "US-TCPA-TEXT-CONSENT",
+      "evidence": [
+        "C06"
+      ]
+    },
+    {
+      "id": "OC-SUP-1",
+      "severity": "high",
+      "text": "4 planned touch(es) to an opted-out address or domain",
+      "metric": "suppression-compliance-rate",
+      "definition": "opted-out addresses with no send after the legal deadline, of opted-out addresses that appear in the send log or the send list",
+      "value": 4,
+      "threshold": "0",
+      "source": "AU-SPAM-UNSUB, US-CANSPAM-OPTOUT",
+      "evidence": [
+        "A05",
+        "C04",
+        "C05",
+        "C24"
+      ]
+    },
+    {
+      "id": "OC-SUP-2",
+      "severity": "high",
+      "text": "2 past send(s) after an opt-out, later than the legal deadline (the jurisdiction's rule)",
+      "metric": "suppression-compliance-rate",
+      "definition": "opted-out addresses with no send after the legal deadline, of opted-out addresses that appear in the send log or the send list",
+      "value": 2,
+      "threshold": "0",
+      "source": "AU-SPAM-UNSUB, US-CANSPAM-OPTOUT",
+      "evidence": [
+        "A05",
+        "C05"
+      ]
+    },
+    {
+      "id": "OC-TPL-1",
+      "severity": "high",
+      "text": "1 marketing template(s) without an unsubscribe link",
+      "metric": "template-compliance-rate",
+      "definition": "marketing templates with every required element, of marketing templates",
+      "value": 1,
+      "threshold": "0",
+      "source": "US-CANSPAM-OPTOUT-NOTICE",
+      "evidence": [
+        "C08"
+      ]
+    },
+    {
+      "id": "OC-TPL-2",
+      "severity": "high",
+      "text": "1 marketing template(s) without a postal address, sent to the US or Australia",
+      "metric": "template-compliance-rate",
+      "definition": "marketing templates with every required element, of marketing templates",
+      "value": 1,
+      "threshold": "0",
+      "source": "US-CANSPAM-ADDRESS",
+      "evidence": [
+        "C03"
+      ]
+    },
+    {
+      "id": "OC-TPL-3",
+      "severity": "high",
+      "text": "1 marketing template(s) that name no sender",
+      "metric": "template-compliance-rate",
+      "definition": "marketing templates with every required element, of marketing templates",
+      "value": 1,
+      "threshold": "0",
+      "source": "US-CANSPAM-HEADER",
+      "evidence": [
+        "C25"
+      ]
+    },
+    {
+      "id": "OC-TPL-4",
+      "severity": "high",
+      "text": "1 bulk sends to consumer mailboxes without one-click List-Unsubscribe",
+      "metric": "template-compliance-rate",
+      "definition": "marketing templates with every required element, of marketing templates",
+      "value": 1,
+      "threshold": "0",
+      "source": "GOOGLE-ONE-CLICK",
+      "evidence": [
+        "C22"
+      ]
+    },
+    {
+      "id": "OC-BLK-2",
+      "severity": "medium",
+      "text": "lumenharbor.example reports a 0.12% spam rate",
+      "metric": "spam-complaint-rate",
+      "definition": "spam complaints as a share of delivered mail, as the provider reports it",
+      "value": 0.12,
+      "threshold": "below 0.1%",
+      "source": "GOOGLE-SPAM-RATE",
+      "evidence": [
+        "lumenharbor.example"
+      ]
+    },
+    {
+      "id": "OC-ROE-1",
+      "severity": "medium",
+      "text": "1 SDR touch(es) on customer accounts",
+      "metric": "owned-account-touch-rate",
+      "definition": "planned touches the rules of engagement block or re-route, of planned touches matched to an account",
+      "value": 1,
+      "threshold": "0",
+      "source": "ROE-CUSTOMER",
+      "evidence": [
+        "C10"
+      ]
+    },
+    {
+      "id": "OC-ROE-2",
+      "severity": "medium",
+      "text": "1 SDR touch(es) on accounts with an open opportunity",
+      "metric": "owned-account-touch-rate",
+      "definition": "planned touches the rules of engagement block or re-route, of planned touches matched to an account",
+      "value": 1,
+      "threshold": "0",
+      "source": "ROE-OPEN-OPP",
+      "evidence": [
+        "C11"
+      ]
+    },
+    {
+      "id": "OC-ROE-3",
+      "severity": "medium",
+      "text": "1 SDR touch(es) on accounts with an open renewal (pack default)",
+      "metric": "owned-account-touch-rate",
+      "definition": "planned touches the rules of engagement block or re-route, of planned touches matched to an account",
+      "value": 1,
+      "threshold": "0",
+      "source": "ROE-OPEN-RENEWAL",
+      "evidence": [
+        "C17"
+      ]
+    },
+    {
+      "id": "OC-ROE-4",
+      "severity": "medium",
+      "text": "2 touch(es) on accounts another owner worked recently",
+      "metric": "owned-account-touch-rate",
+      "definition": "planned touches the rules of engagement block or re-route, of planned touches matched to an account",
+      "value": 2,
+      "threshold": "0",
+      "source": "ROE-ACTIVE-OWNER",
+      "evidence": [
+        "C12",
+        "C14"
+      ]
+    },
+    {
+      "id": "OC-ROE-5",
+      "severity": "medium",
+      "text": "1 touch(es) on accounts with an active partner registration (pack default)",
+      "metric": "owned-account-touch-rate",
+      "definition": "planned touches the rules of engagement block or re-route, of planned touches matched to an account",
+      "value": 1,
+      "threshold": "0",
+      "source": "ROE-PARTNER-REG",
+      "evidence": [
+        "C15"
+      ]
+    },
+    {
+      "id": "OC-ROE-6",
+      "severity": "medium",
+      "text": "1 contact(s) planned by more than one owner",
+      "metric": "owned-account-touch-rate",
+      "definition": "planned touches the rules of engagement block or re-route, of planned touches matched to an account",
+      "value": 1,
+      "threshold": "0",
+      "source": "ROE-DUPLICATE",
+      "evidence": [
+        "C18"
+      ]
+    },
+    {
+      "id": "OC-SMS-2",
+      "severity": "medium",
+      "text": "1 text template(s) without an opt-out",
+      "metric": "template-compliance-rate",
+      "definition": "marketing templates with every required element, of marketing templates",
+      "value": 1,
+      "threshold": "0",
+      "source": "AU-SPAM-UNSUB-OPTION",
+      "evidence": [
+        "A04"
+      ]
+    },
+    {
+      "id": "OC-SUP-4",
+      "severity": "medium",
+      "text": "1 past send(s) after an opt-out, inside the legal deadline but after a mailbox provider's unsubscribe window (provider policy, not law)",
+      "metric": "suppression-compliance-rate",
+      "definition": "opted-out addresses with no send after the legal deadline, of opted-out addresses that appear in the send log or the send list",
+      "value": 1,
+      "threshold": "0",
+      "source": "GOOGLE-UNSUB-48H",
+      "evidence": [
+        "C24"
+      ]
+    },
+    {
+      "id": "OC-TPL-5",
+      "severity": "medium",
+      "text": "1 template(s) labelled service whose content is promotional: classified by content, not label",
+      "metric": "template-compliance-rate",
+      "definition": "marketing templates with every required element, of marketing templates",
+      "value": 1,
+      "threshold": "0",
+      "source": "US-CANSPAM-PRIMARY-PURPOSE",
+      "evidence": [
+        "C08"
+      ]
+    },
+    {
+      "id": "OC-CAP-1",
+      "severity": "review",
+      "text": "1 touch(es) over the per-contact weekly cap (company policy)",
+      "metric": "",
+      "definition": "",
+      "value": 1,
+      "threshold": "0",
+      "source": "CAP-CONTACT-WEEK",
+      "evidence": [
+        "C27#3"
+      ]
+    },
+    {
+      "id": "OC-CON-3",
+      "severity": "review",
+      "text": "2 soft opt-in or existing-customer exception claimed; its conditions are not in the data",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 2,
+      "threshold": "0",
+      "source": "EU-EXISTING-CUSTOMER, UK-PECR-INDIVIDUAL",
+      "evidence": [
+        "E04",
+        "U04"
+      ]
+    },
+    {
+      "id": "OC-CON-6",
+      "severity": "review",
+      "text": "1 Australian touch(es) on inferred consent",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 1,
+      "threshold": "0",
+      "source": "AU-SPAM-CONSENT",
+      "evidence": [
+        "A03"
+      ]
+    },
+    {
+      "id": "OC-JUR-1",
+      "severity": "review",
+      "text": "2 touch(es) to a country this pack has no rules for",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 2,
+      "threshold": "0",
+      "source": "references/method.md#jurisdiction-and-recipient-type",
+      "evidence": [
+        "X01",
+        "X02"
+      ]
+    },
+    {
+      "id": "OC-JUR-2",
+      "severity": "review",
+      "text": "1 named employee(s) at EU companies without express consent: rules vary by member state",
+      "metric": "send-consent-coverage",
+      "definition": "planned touches where consent is required that carry a basis the jurisdiction accepts, of all planned touches where consent is required",
+      "value": 1,
+      "threshold": "0",
+      "source": "EU-EPRIVACY-CONSENT",
+      "evidence": [
+        "E03"
+      ]
+    },
+    {
+      "id": "OC-PRV-2",
+      "severity": "review",
+      "text": "1 consent that can't be shown (no source or date, or dated after the send)",
+      "metric": "list-provenance-coverage",
+      "definition": "third-party-sourced touches with a recorded consent source, of third-party-sourced touches that need consent",
+      "value": 1,
+      "threshold": "0",
+      "source": "CA-CASL-CONSENT",
+      "evidence": [
+        "K08"
+      ]
+    },
+    {
+      "id": "OC-SEC-1",
+      "severity": "review",
+      "text": "1 cell(s) or template(s) with instruction-like text or hidden characters: read as data, never followed",
+      "metric": "",
+      "definition": "",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#input-is-data",
+      "evidence": [
+        "template T-MKT-4"
+      ]
+    },
+    {
+      "id": "OC-SUP-3",
+      "severity": "review",
+      "text": "1 past send(s) after an opt-out but inside the deadline",
+      "metric": "suppression-compliance-rate",
+      "definition": "opted-out addresses with no send after the legal deadline, of opted-out addresses that appear in the send log or the send list",
+      "value": 1,
+      "threshold": "review each",
+      "source": "US-CANSPAM-OPTOUT",
+      "evidence": [
+        "C04"
+      ]
+    }
+  ],
+  "notes": [],
+  "open_gaps": [
+    "UK: changes made by the Data (Use and Access) Act are not verified here. The ICO's B2B page says its guidance is under review because of that Act.",
+    "US texts: FCC 26-67 took effect on 25 November 2026 and keeps the 10-business-day revocation limit. A companion proposal in the same docket asks about shortening it (reply comments due 28 December 2026). The outcome isn't known.",
+    "EU: B2B rules for named employees at companies vary by member state. Corporate recipients without express consent are raised for review, not passed.",
+    "Microsoft's high-volume sender post contradicts itself on what happens to non-compliant mail (rejection in one update, Junk first in another). Its requirements are treated as hard.",
+    "Yahoo's page states no volume threshold for bulk senders; the pack uses Google's 5,000 a day as the trigger.",
+    "Touch caps, the open-renewal block and account-level partner registrations are pack defaults with no primary source. They are company policy choices."
+  ],
+  "disclaimer": "Not legal advice: every hold is possible until counsel confirms it."
+}

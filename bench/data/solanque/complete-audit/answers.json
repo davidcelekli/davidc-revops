@@ -1,5 +1,15 @@
 {
  "answers": {
+  "BIL-Q08": {
+   "answer": "Collections, by name, reviewed each Monday. Two invoices are past 60 days, both in dispute.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "CAD-Q01": {
+   "answer": "Weekly, monthly, quarterly; each ends with named actions, and the next one starts with them. Two were late last week.",
+   "evidence": "interview",
+   "heard": []
+  },
   "CAD-Q02": {
    "answer": "There is no cutoff. Half the pipeline is updated during the call.",
    "evidence": "interview, and the export it named",
@@ -13,16 +23,6 @@
    "heard": [
     "forecast-bias"
    ]
-  },
-  "CPQ-Q07": {
-   "answer": "Yes, all three. The launch moved back two weeks because billing wasn't ready the first time we checked.",
-   "evidence": "interview",
-   "heard": []
-  },
-  "CSM-Q01": {
-   "answer": "Usage, tickets and payment, tested against last year's churn. Logins were dropped: they predicted nothing.",
-   "evidence": "interview",
-   "heard": []
   },
   "DMO-Q08": {
    "answer": "Last month, by the CRM administrator. It lists 40 unused fields due for removal.",
@@ -74,11 +74,6 @@
     "no-recycle-path"
    ]
   },
-  "LLC-Q14": {
-   "answer": "It skips anyone marked away and gives new hires half. Shares are unequal this month because two people are ramping.",
-   "evidence": "interview",
-   "heard": []
-  },
   "ONB-Q01": {
    "answer": "The package, with goals and promises, before the close. The CSM still asks the customer to confirm them.",
    "evidence": "interview",
@@ -86,6 +81,11 @@
   },
   "PSC-Q03": {
    "answer": "At discovery, in a required field. Last year one questionnaire came late, and it is in the review notes.",
+   "evidence": "interview",
+   "heard": []
+  },
+  "REN-Q05": {
+   "answer": "The renewal appears for next year, dated and owned. Add-ons are merged into it by hand.",
    "evidence": "interview",
    "heard": []
   },

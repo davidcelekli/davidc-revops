@@ -23,6 +23,7 @@ sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
 x-revops-relations:
+  - { rel: signalled_by, to: /metrics/commit-evidence-coverage.md, note: "commit deals whose evidence does not meet the category rule" }
   - { rel: occurs_in, to: /connective/revenue-forecasting.md }
   - { rel: occurs_in, to: /areas/sales.md }
   - { rel: signalled_by, to: /metrics/forecast-category-conversion.md }

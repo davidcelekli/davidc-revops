@@ -1,0 +1,59 @@
+opportunity_id,account,account_key,state,committed,deal_type,source,source_class,partner,amount,reference_date,reference_basis,registrations,active_registrations,sourced_registration_active,partner_discount_applied,private_offers,bookings,flags,why
+OPP-300,Ashby Coffee,ashby-coffee.example,open,,New Business,Partner Sourced,sourced,Larchwick Advisory,27000.0,2026-12-15,as of,REG-299,REG-299,yes,,,0,,
+OPP-301,Abernathy Tools,abernathy-tools.example,won,,New Business,Partner Sourced,sourced,Dunmorrow IT Services,48000.0,2026-11-20,booked,REG-201,,,,,1,registration_not_active_at_close,"REG-201: expired 2026-10-13, before 2026-11-20"
+OPP-302,Bellweather Mills,bellweather.example,won,,New Business,Partner Sourced,sourced,Keyhaven Cloud Resellers,61000.0,2026-12-01,booked,REG-202,,,,,1,registration_not_active_at_close,"REG-202: expired 2026-11-30, before 2026-12-01"
+OPP-303,Calloway Print,calloway-print.example,won,,New Business,Partner Sourced,sourced,Brightvale Partners,33000.0,2026-12-11,booked,REG-203,REG-203,yes,,,1,,
+OPP-304,Dorrance Supply,dorrance-supply.example,won,,New Business,Partner Sourced,sourced,Cobaltine Integration Group,39000.0,2026-12-05T21:00:00-06:00,booked,REG-204,REG-204,yes,,,1,,
+OPP-305,Everly Clinics,everly-clinics.example,open,,New Business,Partner Sourced,sourced,Larchwick Advisory,52000.0,2026-12-15,as of,REG-205,REG-205,yes,,,0,registration_lapses_before_close,"REG-205 expires 2026-12-30, before the close date 2027-01-30"
+OPP-306,Fairholm Logistics,fairholm.example,open,yes,New Business,Partner Sourced,sourced,Brightvale Partners,27000.0,2026-12-15,as of,REG-206,,,,,0,registration_lapses_before_close,REG-206 expired 2026-12-01
+OPP-307,Garrick Energy,garrick-energy.example,open,,New Business,Partner Sourced,sourced,Cobaltine Integration Group,74000.0,2026-12-15,as of,REG-207,REG-207,yes,,,0,,
+OPP-315,Ostrander Foods,ostrander-foods.example,open,,New Business,Partner Sourced,sourced,Brightvale Partners,58000.0,2026-12-15,as of,REG-210,REG-210,yes,,,0,,
+OPP-316,Ostrander Foods,ostrander-foods.example,open,,New Business,Partner Sourced,sourced,Cobaltine Integration Group,64000.0,2026-12-15,as of,REG-211,REG-211,yes,,,0,,
+OPP-317,Pellworth Group,pellworth.example,open,,New Business,Partner Sourced,sourced,Dunmorrow IT Services,22000.0,2026-12-15,as of,REG-212,REG-212,yes,,,0,,
+OPP-318,Pellworth Group,pellworth.example,open,,New Business,Partner Sourced,sourced,Keyhaven Cloud Resellers,41000.0,2026-12-15,as of,REG-213,REG-213,yes,,,0,,
+OPP-319,Quillby Studios,quillby.example,won,,New Business,Partner Sourced,sourced,Cobaltine Integration Group,24000.0,2026-10-20,booked,REG-215,REG-215,yes,,,1,,
+OPP-320,Rosewell Partners,rosewell.example,open,,New Business,Partner Sourced,sourced,Dunmorrow IT Services,45000.0,2026-12-15,as of,"REG-220, REG-221","REG-220, REG-221",yes,,,0,several_sourced_registrations,"2 approved sourced registrations: REG-220, REG-221"
+OPP-330,Tamsin Health,tamsin-health.example,open,,New Business,AE Generated,direct,,70000.0,2026-12-15,as of,,,,,,0,,
+OPP-331,Tamsin Health,tamsin-health.example,open,,New Business,Partner Sourced,sourced,Larchwick Advisory,70000.0,2026-12-15,as of,REG-230,REG-230,yes,,,0,,
+OPP-332,Ulverton Schools,ulverton.example,open,,New Business,SDR Generated,direct,,12000.0,2026-12-15,as of,,,,,,0,,
+OPP-333,Vasquez Tools,vasquez-tools.example,lost,,New Business,AE Generated,direct,,29000.0,2026-08-01,close,,,,,,0,,
+OPP-334,Ulverton Schools,ulverton.example,open,,New Business,Partner Sourced,sourced,Brightvale Partners,31000.0,2026-12-15,as of,REG-231,REG-231,yes,,,0,,
+OPP-335,Vasquez Tools,vasquez-tools.example,won,,New Business,Partner Sourced,sourced,Keyhaven Cloud Resellers,34000.0,2026-11-10,booked,REG-232,REG-232,yes,,,1,,
+OPP-340,Wendover Brewing,wendover.example,won,,New Business,Partner Sourced,sourced,Larchwick Advisory,37000.0,2026-11-17,booked,,,,,,1,partner_sourced_without_registration,no registration linked
+OPP-341,Ashgrove Legal,ashgrove-legal.example,open,,New Business,Partner Sourced,sourced,Cobaltine Integration Group,29000.0,2026-12-15,as of,REG-241,,,,,0,partner_sourced_without_registration,linked registrations: REG-241 Rejected Partner Sourced
+OPP-345,Brannock Fitness,brannock.example,open,,New Business,AE Generated,direct,Dunmorrow IT Services,43000.0,2026-12-15,as of,REG-245,REG-245,yes,,,0,sourced_registration_not_credited,REG-245 is an approved sourced registration; source is AE Generated
+OPP-350,Cindermoor Retail,cindermoor.example,open,,New Business,Marketplace,marketplace,Keyhaven Cloud Resellers,56000.0,2026-12-15,as of,REG-250,REG-250,,,,0,,
+OPP-351,Dewberry Farms,dewberry.example,open,,New Business,Co-Sell,co-sell,Larchwick Advisory,19000.0,2026-12-15,as of,REG-251,REG-251,,,,0,,
+OPP-355,Eastwick Marine,eastwick.example,won,,New Business,AE Generated,direct,,30000.0,2026-11-26,booked,,,,yes,,1,partner_discount_without_active_registration,partner discount applied; no approved registration protected the deal on the booked date (2026-11-26)
+OPP-357,Fenwick Labs,fenwick-labs.example,open,,Flat Renewal,Co-Sell,co-sell,Keyhaven Cloud Resellers,21000.0,2026-12-15,as of,REG-257,REG-257,,yes,,0,partner_discount_on_flat_renewal,partner registration discount on a flat renewal
+OPP-358,Glenrock Dental,glenrock.example,open,,Upsell,Co-Sell,co-sell,Brightvale Partners,8000.0,2026-12-15,as of,REG-258,REG-258,,yes,,0,partner_discount_below_floor,"amount $8,000 under the floor $10,000"
+OPP-359,Hartwell Bikes,hartwell.example,open,,Upsell,Co-Sell,co-sell,Cobaltine Integration Group,10000.0,2026-12-15,as of,REG-259,REG-259,,yes,,0,,
+OPP-360,Ironmere Metals,ironmere.example,open,,New Business,Partner Sourced,sourced,Dunmorrow IT Services,47000.0,2026-12-15,as of,REG-260,REG-260,yes,,,0,,
+OPP-361,Juniper Kitchens,juniper-kitchens.example,open,,New Business,Partner Sourced,sourced,Larchwick Advisory,26000.0,2026-12-15,as of,REG-261,REG-261,yes,,,0,,
+OPP-370,Marrowby County Council,marrowby-county.example,open,yes,New Business,Partner Sourced,sourced,Keyhaven Cloud Resellers,95000.0,2026-12-15,as of,REG-270,REG-270,yes,,,0,,
+OPP-371,Northamble Water,northamble-water.example,open,,New Business,Partner Sourced,sourced,Dunmorrow IT Services,67000.0,2026-12-15,as of,REG-271,REG-271,yes,,,0,,
+OPP-375,Orchard Peak Software,orchard-peak.example,won,,New Business,Marketplace,marketplace,Keyhaven Cloud Resellers,82000.0,2026-12-03,booked,REG-275,REG-275,,,,1,marketplace_without_private_offer,won marketplace deal with no private offer linked
+OPP-376,Pembury Analytics,pembury.example,won,,New Business,Marketplace,marketplace,Keyhaven Cloud Resellers,46000.0,2026-12-04,booked,REG-276,REG-276,,,PO-9001,1,,
+OPP-377,Pembury Analytics EU,pembury-eu.example,won,,New Business,Marketplace,marketplace,Keyhaven Cloud Resellers,18000.0,2026-12-07,booked,REG-277,REG-277,,,PO-9001,1,,
+OPP-385,Redfern Media,redfern-media.example,won,,New Business,Partner Sourced,sourced,Brightvale Partners,53000.0,2026-12-09,close,REG-285,REG-285,yes,,,0,won_without_booking,won partner deal with no booking
+OPP-386,Stillbrook Mutual,stillbrook-mutual.example,won,,New Business,Partner Sourced,sourced,Cobaltine Integration Group,50000.0,2026-12-02,booked,REG-286,REG-286,yes,,,1,booked_amount_differs,"booked $45,000 vs opportunity $50,000"
+OPP-387,Thornbury Cycles,thornbury.example,won,,New Business,Partner Sourced,sourced,Dunmorrow IT Services,40000.0,2026-12-02,booked,REG-287,REG-287,yes,,,1,,
+OPP-390,Wexley Retail,wexley-retail.example,won,,New Business,Partner Sourced,sourced,Brightvale Partners,36000.0,2025-12-19,booked,REG-290,REG-290,yes,,,1,,
+OPP-391,Wexley Retail,wexley-retail.example,open,,Renewal,Co-Sell,co-sell,Cobaltine Integration Group,36000.0,2026-12-15,as of,,,,,,0,renewal_moved_from_incumbent,"renewal credited to Cobaltine Integration Group; incumbent Brightvale Partners (partner on OPP-390, won 2025-12-19); no customer instruction recorded"
+OPP-392,Yarrow Hotels,yarrow-hotels.example,won,,New Business,Partner Sourced,sourced,Dunmorrow IT Services,44000.0,2025-11-14,booked,REG-292,REG-292,yes,,,1,,
+OPP-393,Yarrow Hotels,yarrow-hotels.example,open,,Renewal,Co-Sell,co-sell,Keyhaven Cloud Resellers,44000.0,2026-12-15,as of,,,,,,0,,
+OPP-395,Zinnia Labs,zinnia-labs.example,won,,New Business,Partner Sourced,sourced,Brightvale Partners,60000.0,2026-10-15,booked,REG-295,REG-295,yes,,,1,,
+OPP-396,Zinnia Labs,zinnia-labs.example,open,,New Business,AE Generated,direct,,25000.0,2026-12-15,as of,,,,,,0,related_deal_in_protection,"created 2026-11-20, within 90 days of the sourced win OPP-395 by Brightvale Partners (2026-10-15)"
+OPP-398,Abbot Marine,abbot-marine.example,open,,New Business,AE Generated,direct,,21000.0,2026-12-15,as of,,,,,,0,,
+OPP-399,Abbot Marine,abbot-marine.example,won,,New Business,Partner Sourced,sourced,Cobaltine Integration Group,32000.0,2026-06-01,booked,REG-298,REG-298,yes,,,1,,
+OPP-401,Halvorsen Marine,halvorsen-marine.example,won,,New Business,Partner Sourced,sourced,Brightvale Partners,42000.0,2026-11-24,booked,REG-401,REG-401,yes,,,1,,
+OPP-402,Ingleby Foods,ingleby.example,won,,Upsell,Co-Sell,co-sell,Cobaltine Integration Group,28000.0,2026-11-12,booked,REG-402,REG-402,,,,1,,
+OPP-403,Jessop Freight,jessop-freight.example,open,,New Business,Partner Sourced,sourced,Dunmorrow IT Services,26000.0,2026-12-15,as of,REG-403,REG-403,yes,yes,,0,,
+OPP-404,Kilbride Games,kilbride.example,won,,New Business,Marketplace,marketplace,Keyhaven Cloud Resellers,57000.0,2026-12-02,booked,REG-404,REG-404,,,PO-9101,1,,
+OPP-405,Lowther Clinics,lowther.example,open,yes,New Business,Partner Sourced,sourced,Larchwick Advisory,49000.0,2026-12-15,as of,REG-405,REG-405,yes,,,0,,
+OPP-406,Mossgiel Wines,mossgiel.example,open,,New Business,Co-Sell,co-sell,Brightvale Partners,23000.0,2026-12-15,as of,REG-406,REG-406,,,,0,,
+OPP-407,Netherby Steel,netherby.example,won,,New Business,Partner Sourced,sourced,Cobaltine Integration Group,65000.0,2026-10-30,booked,REG-407,REG-407,yes,,,1,,
+OPP-408,Oakhallow Insurance,oakhallow.example,open,yes,New Business,Marketplace,marketplace,Keyhaven Cloud Resellers,71000.0,2026-12-15,as of,REG-408,REG-408,,,PO-9102,0,,
+OPP-409,Penrose Robotics,penrose.example,open,,New Business,AE Generated,direct,,39000.0,2026-12-15,as of,REG-409,,,,,0,,
+OPP-410,Quenby Pharma,quenby.example,won,,New Business,Partner Sourced,sourced,Larchwick Advisory,55000.0,2026-12-08,booked,REG-410,REG-410,yes,yes,,1,,
+OPP-412,Sedgwick Audio,sedgwick.example,open,,New Business,Co-Sell,co-sell,Cobaltine Integration Group,20000.0,2026-12-15,as of,REG-412,,,,,0,,
