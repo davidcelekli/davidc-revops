@@ -13,6 +13,17 @@
   "Simple deals",
   "Software platform"
  ],
+ "segment_titles": {
+  "horizontal-saas": "Horizontal SaaS",
+  "hybrid-motion": "Hybrid motion",
+  "hybrid-pricing": "Hybrid pricing",
+  "inside-sales": "Inside sales",
+  "mid-market": "Mid-market",
+  "plg": "Product-led growth (PLG)",
+  "sensitive-data": "Sensitive data",
+  "simple-deal": "Simple deals",
+  "software-platform": "Software platform"
+ },
  "kit_counts": {
   "areas": 13,
   "connective_topics": 12,
@@ -850,7 +861,33 @@
     {
      "path": "references/wiki/cases/public-xl-fleet-stale-pipeline.md",
      "title": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": "hybrid systems for commercial fleet vehicles, Physical product, listed company, 2023"
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[posthog: company] free-to-paid kept apart from sales win rate[lenny: survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]",
+     "page": "references/wiki/connective/pipeline-management.md"
+    },
+    {
+     "segments": [
+      "simple-deal"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md) and simple deals (references/wiki/segments/simple-deal.md): What changes: short cycles, high volume; What good looks like: light qualification such as BANT;[gongbant: vendor] monthly coverage;[k30: practitioner] automated auto-close[rcoop: practitioner]; Warning sign: quarterly coverage read on day one of a 30-day-cycle business[k30: practitioner]",
+     "page": "references/wiki/connective/pipeline-management.md"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: security and privacy reviews; What good looks like: data-processing and security questions asked at qualification[posthog: company][operator: operator]; Warning sign: close dates pushed for review at the last stage[unsourced]",
+     "page": "references/wiki/connective/pipeline-management.md"
     }
    ],
    "leads_to": [
@@ -981,12 +1018,40 @@
     {
      "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
      "title": "Operator case: CRM governance with stage gates and canary-tested automations",
-     "scope": "area"
+     "scope": "area",
+     "closest": false,
+     "case_profile": ""
     },
     {
      "path": "references/wiki/cases/public-xl-fleet-stale-pipeline.md",
      "title": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)",
-     "scope": "area"
+     "scope": "area",
+     "closest": false,
+     "case_profile": "hybrid systems for commercial fleet vehicles, Physical product, listed company, 2023"
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[posthog: company] free-to-paid kept apart from sales win rate[lenny: survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]",
+     "page": "references/wiki/connective/pipeline-management.md"
+    },
+    {
+     "segments": [
+      "simple-deal"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md) and simple deals (references/wiki/segments/simple-deal.md): What changes: short cycles, high volume; What good looks like: light qualification such as BANT;[gongbant: vendor] monthly coverage;[k30: practitioner] automated auto-close[rcoop: practitioner]; Warning sign: quarterly coverage read on day one of a 30-day-cycle business[k30: practitioner]",
+     "page": "references/wiki/connective/pipeline-management.md"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: security and privacy reviews; What good looks like: data-processing and security questions asked at qualification[posthog: company][operator: operator]; Warning sign: close dates pushed for review at the last stage[unsourced]",
+     "page": "references/wiki/connective/pipeline-management.md"
     }
    ],
    "leads_to": [
@@ -1144,14 +1209,45 @@
    ],
    "cases": [
     {
-     "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
-     "title": "Operator case: CRM governance with stage gates and canary-tested automations",
-     "scope": "failure mode"
-    },
-    {
      "path": "references/wiki/cases/public-uipath-late-procurement-error.md",
      "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": true,
+     "match": 1,
+     "case_profile": "automation software, Software platform, Complex deals, listed company, 2024",
+     "why": "Shares the company's offering (Software platform). Ask, for each commit deal, who signs, what the paper path is and whether there is time to finish it in the quarter, and inspect the deal size as well as the close date.[gitmedd: company][uipath: filing]",
+     "differs": "Differs on deal complexity: the case is Complex deals, the company Simple deals. UiPath relied on large multi-year expansion deals at existing customers and reported the miss on an earnings call, cutting guidance the same day it announced a change of CEO.[uipath: filing]"
+    },
+    {
+     "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
+     "title": "Operator case: CRM governance with stage gates and canary-tested automations",
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": ""
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[posthog: company] free-to-paid kept apart from sales win rate[lenny: survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]",
+     "page": "references/wiki/connective/pipeline-management.md"
+    },
+    {
+     "segments": [
+      "simple-deal"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md) and simple deals (references/wiki/segments/simple-deal.md): What changes: short cycles, high volume; What good looks like: light qualification such as BANT;[gongbant: vendor] monthly coverage;[k30: practitioner] automated auto-close[rcoop: practitioner]; Warning sign: quarterly coverage read on day one of a 30-day-cycle business[k30: practitioner]",
+     "page": "references/wiki/connective/pipeline-management.md"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: security and privacy reviews; What good looks like: data-processing and security questions asked at qualification[posthog: company][operator: operator]; Warning sign: close dates pushed for review at the last stage[unsourced]",
+     "page": "references/wiki/connective/pipeline-management.md"
     }
    ],
    "leads_to": [
@@ -1306,7 +1402,43 @@
     {
      "path": "references/wiki/cases/public-uipath-late-procurement-error.md",
      "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": true,
+     "match": 1,
+     "case_profile": "automation software, Software platform, Complex deals, listed company, 2024",
+     "why": "Shares the company's offering (Software platform). Ask, for each commit deal, who signs, what the paper path is and whether there is time to finish it in the quarter, and inspect the deal size as well as the close date.[gitmedd: company][uipath: filing]",
+     "differs": "Differs on deal complexity: the case is Complex deals, the company Simple deals. UiPath relied on large multi-year expansion deals at existing customers and reported the miss on an earnings call, cutting guidance the same day it announced a change of CEO.[uipath: filing]"
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and hybrid motion (references/wiki/segments/hybrid-motion.md): Roll-up: self-serve forecast apart from sellers'[unsourced]; Main model: historical for self-serve, pipeline for sales-assisted deals[unsourced]; Categories and rules: no double count of self-serve revenue in seller accounts[echai: practitioner]; Accuracy focus: error by lane[unsourced]",
+     "page": "references/wiki/connective/revenue-forecasting.md"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Inside AEs with pooled or ratio-based SEs.[consensus: vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[consensus: vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[consensus: vendor]",
+     "page": "references/wiki/areas/sales.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md): What changes: Sales enters from product and billing thresholds.[posthog: company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[posthog: company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]",
+     "page": "references/wiki/areas/sales.md"
+    },
+    {
+     "segments": [
+      "hybrid-motion"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: Self-serve and demo-led entry for the same product.[ramp26: company][figma: filing]; What good looks like: Clear rules for when a self-serve account gets a seller, as Figma and Ramp run both paths.[figma: filing][ramp26: company]; Warning sign: Sales and self-serve competing for the same account; see Self-serve and sales split (references/wiki/failure-modes/self-serve-and-sales-split.md).[unsourced]",
+     "page": "references/wiki/areas/sales.md"
     }
    ],
    "leads_to": [
@@ -1441,12 +1573,46 @@
     {
      "path": "references/wiki/cases/operator-deal-desk-and-custom-product-desk.md",
      "title": "Operator case: a deal desk with a separate custom-product desk",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": ""
     },
     {
      "path": "references/wiki/cases/public-snyder-wholesale-fulfillment.md",
      "title": "Snyder Performance Engineering: Wholesale order handoff",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": "vehicle performance products, Physical product"
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Order form plus master agreement, with special terms added by hand.[operator: operator]; What good looks like: Any hand-added term is checked before the deal counts.[unsourced]; Warning sign: Special terms live only in the PDF.[unsourced]",
+     "page": "references/wiki/areas/closed-won-handoff.md"
+    },
+    {
+     "segments": [
+      "hybrid-motion"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: MongoDB bills self-serve usage monthly in arrears and sales-led customers on annual contracts.[mongoq: filing]; What good looks like: The contract attaches to the existing self-serve account.[unsourced]; Warning sign: Double billing when the self-serve plan isn't cancelled.[unsourced]",
+     "page": "references/wiki/areas/closed-won-handoff.md"
+    },
+    {
+     "segments": [
+      "simple-deal"
+     ],
+     "text": "Simple deal (references/wiki/segments/simple-deal.md) and Complex deal (references/wiki/segments/complex-deal.md): What changes: Complex deals carry ramps, custom products, several desks and redlines.[operator: operator]; What good looks like: Simple deals provision with no human step; complex deals are won only when every desk has approved.[operator: operator]; Warning sign: A person still starts provisioning for a standard deal.[operator: operator]",
+     "page": "references/wiki/areas/closed-won-handoff.md"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: A data-processing agreement sets how data is processed and returned.[gdpr: standard]; What good looks like: Its terms (data types, sub-processors, deletion) reach the delivery team.[gdpr: standard]; Warning sign: Provisioning in a region or with a sub-processor the agreement doesn't allow.[gdpr: standard]",
+     "page": "references/wiki/areas/closed-won-handoff.md"
     }
    ],
    "leads_to": [
@@ -1600,7 +1766,39 @@
     {
      "path": "references/wiki/cases/operator-deal-desk-and-custom-product-desk.md",
      "title": "Operator case: a deal desk with a separate custom-product desk",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": ""
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: more products, discounts and payment options[operator: operator]; What good looks like: CPQ tied to the CRM; standard order form; approvals only on exceptions[operator: operator]; Warning sign: quotes in spreadsheets; amount typed by hand[operator: operator]",
+     "page": "references/wiki/areas/cpq-quoting.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md): What changes: self-serve plans plus sales contracts above a spend threshold[posthog: company]; What good looks like: checkout is the quote below it; sales quotes follow published discount levels[phrules: company]; Warning sign: —",
+     "page": "references/wiki/areas/cpq-quoting.md"
+    },
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): What changes: data-processing terms are part of the order[gdpr: standard]; What good looks like: standard data-processing agreement linked from the order form; security documents self-served[gitnego: company][gitassure: company]; Warning sign: —",
+     "page": "references/wiki/areas/cpq-quoting.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md), PLG (references/wiki/segments/plg.md): What changes: High volume, standard paper; sales leads come from product and billing thresholds.[phsales: company]; What good looks like: A published ladder tied to spend and upfront payment, with no approval inside it and no discount on monthly plans.[phrules: company]; Warning sign: Sales discounts below the self-serve price.[unsourced]",
+     "page": "references/wiki/areas/deal-desk.md"
     }
    ],
    "leads_to": [
@@ -1735,14 +1933,51 @@
    ],
    "cases": [
     {
-     "path": "references/wiki/cases/public-computer-associates-unsigned-contracts.md",
-     "title": "Public case: Computer Associates charged over software contracts signed after quarter end (1998–2000, charged 2004)",
-     "scope": "failure mode"
-    },
-    {
      "path": "references/wiki/cases/public-synchronoss-side-letters.md",
      "title": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": true,
+     "match": 2,
+     "case_profile": "software and services for telecommunications companies, Software platform, listed company, 2016",
+     "why": "Shares the company's offering (Software platform). Every document negotiated with a deal counts toward its terms, so finance needs the side letters, separately dated agreements and emails, not only the first contract signed.[order: standard]",
+     "differs": "Synchronoss turned existing SaaS arrangements into perpetual licences to recognise revenue upfront, while side letters changed payment and contingency; it later restated about $190 million of revenue and paid a $12.5 million SEC penalty.[order: standard][secpr: standard]"
+    },
+    {
+     "path": "references/wiki/cases/public-computer-associates-unsigned-contracts.md",
+     "title": "Public case: Computer Associates charged over software contracts signed after quarter end (1998–2000, charged 2004)",
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": "software, Enterprise, Software platform, listed company, 2004"
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Common where reps add terms by hand to order forms, as in some mid-market teams, and in enterprise deals with redlines.[operator: operator]",
+     "page": "references/wiki/failure-modes/booked-deal-differs-from-contract.md"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Order form plus master agreement, with special terms added by hand.[operator: operator]; What good looks like: Any hand-added term is checked before the deal counts.[unsourced]; Warning sign: Special terms live only in the PDF.[unsourced]",
+     "page": "references/wiki/areas/closed-won-handoff.md"
+    },
+    {
+     "segments": [
+      "hybrid-motion"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: MongoDB bills self-serve usage monthly in arrears and sales-led customers on annual contracts.[mongoq: filing]; What good looks like: The contract attaches to the existing self-serve account.[unsourced]; Warning sign: Double billing when the self-serve plan isn't cancelled.[unsourced]",
+     "page": "references/wiki/areas/closed-won-handoff.md"
+    },
+    {
+     "segments": [
+      "simple-deal"
+     ],
+     "text": "Simple deal (references/wiki/segments/simple-deal.md) and Complex deal (references/wiki/segments/complex-deal.md): What changes: Complex deals carry ramps, custom products, several desks and redlines.[operator: operator]; What good looks like: Simple deals provision with no human step; complex deals are won only when every desk has approved.[operator: operator]; Warning sign: A person still starts provisioning for a standard deal.[operator: operator]",
+     "page": "references/wiki/areas/closed-won-handoff.md"
     }
    ],
    "leads_to": [],
@@ -1860,12 +2095,46 @@
     {
      "path": "references/wiki/cases/public-hp-quarter-end-discount-pattern.md",
      "title": "Public case: HP's quarter-end discounts teach its channel to expect third-month discounts (2015–2016)",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": "printing supplies, Enterprise, Partner and channel, Physical product, listed company, 2016"
     },
     {
      "path": "references/wiki/cases/public-marvell-quarter-end-pull-ins.md",
      "title": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": "semiconductors, Enterprise, Physical product, listed company, 2015"
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md) and product-led (references/wiki/segments/plg.md) teams use a fixed ladder with no early negotiation.[phrules: company]",
+     "page": "references/wiki/failure-modes/early-discounting.md"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Inside AEs with pooled or ratio-based SEs.[consensus: vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[consensus: vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[consensus: vendor]",
+     "page": "references/wiki/areas/sales.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md): What changes: Sales enters from product and billing thresholds.[posthog: company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[posthog: company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]",
+     "page": "references/wiki/areas/sales.md"
+    },
+    {
+     "segments": [
+      "hybrid-motion"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: Self-serve and demo-led entry for the same product.[ramp26: company][figma: filing]; What good looks like: Clear rules for when a self-serve account gets a seller, as Figma and Ramp run both paths.[figma: filing][ramp26: company]; Warning sign: Sales and self-serve competing for the same account; see Self-serve and sales split (references/wiki/failure-modes/self-serve-and-sales-split.md).[unsourced]",
+     "page": "references/wiki/areas/sales.md"
     }
    ],
    "leads_to": [],
@@ -2016,7 +2285,41 @@
     {
      "path": "references/wiki/cases/operator-renewal-at-close-and-churn-coding.md",
      "title": "Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": ""
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Usage-priced renewals hinge on committed against actual consumption, and small self-serve accounts often renew without an opportunity.[unsourced]",
+     "page": "references/wiki/failure-modes/renewals-worked-late.md"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md), Hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: Self-serve accounts renew in billing.[phsales: company] Atlassian's first sales team focused on renewals.[dietrich: practitioner]; What good looks like: Usage thresholds route growing accounts to a person; expansion ARR drives seller pay.[phsales: company][verna: practitioner]; Warning sign: Self-serve and sales both claim one expansion.",
+     "page": "references/wiki/areas/renewals-expansion.md"
+    },
+    {
+     "segments": [
+      "hybrid-motion",
+      "plg"
+     ],
+     "text": "Product-led (references/wiki/segments/plg.md) and hybrid motion (references/wiki/segments/hybrid-motion.md): What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[posthog: company] free-to-paid kept apart from sales win rate[lenny: survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]",
+     "page": "references/wiki/connective/pipeline-management.md"
+    },
+    {
+     "segments": [
+      "simple-deal"
+     ],
+     "text": "SMB (references/wiki/segments/smb.md), Transactional (references/wiki/segments/transactional.md), Simple deal (references/wiki/segments/simple-deal.md): What changes: Many small, sticky renewals.; What good looks like: Finance or operations sends and automates renewals for high-renewal products; one founder did this past $20M ARR.[lemkin: practitioner] Only at-risk or expanding accounts get a worked opportunity.[tunguzcs: practitioner]; Warning sign: Sales reps handling renewals and selling less new business.[lemkin: practitioner]",
+     "page": "references/wiki/areas/renewals-expansion.md"
     }
    ],
    "leads_to": [],
@@ -2131,14 +2434,51 @@
    ],
    "cases": [
     {
-     "path": "references/wiki/cases/operator-support-tiering-and-health-score.md",
-     "title": "Operator case: tiering support by customer value, with a health score checked against churn",
-     "scope": "failure mode"
-    },
-    {
      "path": "references/wiki/cases/public-gainsight-renewal-signals.md",
      "title": "Gainsight: Retrospective renewal signal analysis",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": true,
+     "match": 2,
+     "case_profile": "Software platform, 2017",
+     "why": "Shares the company's offering (Software platform). Test a health or risk score against accounts whose renewal outcome is known, using indicators recorded before the decision, such as feature usage and active-user share.[public-record: company]",
+     "differs": "This was the company's own retrospective analysis of its own customers; it reported associations, not prospective accuracy or the effect of acting on the score.[public-record: company]"
+    },
+    {
+     "path": "references/wiki/cases/operator-support-tiering-and-health-score.md",
+     "title": "Operator case: tiering support by customer value, with a health score checked against churn",
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": ""
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Reviews twice a year in one investor's rules of thumb.[tunguz: practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator: operator]; Warning sign: The same cadence for every account.[tunguz: practitioner]",
+     "page": "references/wiki/areas/customer-success.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md): What changes: Usage is visible in the product; one product-led company scores health on engagement and stickiness.[phhealth: company]; What good looks like: Product signals, grouped by account, decide when a human joins.[pocus: vendor][phsales: company] Where a buyer is in the user base but the account isn't product-qualified, CS runs hands-on activation.[verna: practitioner]; Warning sign: Large self-serve accounts with no owner.[unsourced]",
+     "page": "references/wiki/areas/customer-success.md"
+    },
+    {
+     "segments": [
+      "hybrid-pricing"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md), Hybrid pricing (references/wiki/segments/hybrid-pricing.md): What changes: Revenue follows consumption. Datadog credits its net retention to usage growth at existing customers, and MongoDB its growth to consumption by large customers.[ddog10k: filing][mongodb: filing]; What good looks like: Usage trends drive check-ins and expansion forecasts, not open opportunities.[revengine: practitioner][operator: operator]; Warning sign: Overage grows but nobody proposes a bigger commitment.[operator: operator]",
+     "page": "references/wiki/areas/customer-success.md"
+    },
+    {
+     "segments": [
+      "software-platform"
+     ],
+     "text": "API product (references/wiki/segments/api-product.md), Software platform (references/wiki/segments/software-platform.md): What changes: Adoption is keys, products called and use cases.[operator: operator] Datadog reports 61% of customers on four or more products.[ddog10q: filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator: operator]; Warning sign: A customer uses one module and is scored healthy.[operator: operator]",
+     "page": "references/wiki/areas/customer-success.md"
     }
    ],
    "leads_to": [
@@ -2253,39 +2593,86 @@
    ],
    "cases": [
     {
-     "path": "references/wiki/cases/public-ebay-paid-search.md",
-     "title": "eBay: Paid-search incrementality",
-     "scope": "area"
+     "path": "references/wiki/cases/public-toast-finance-lift.md",
+     "title": "Toast: Finance and Marketing test demand generation",
+     "scope": "area",
+     "closest": true,
+     "match": 1,
+     "case_profile": "restaurant software, Software platform, Vertical SaaS",
+     "why": "Shares the company's offering (Software platform). Marketing and Finance worked on measurement together, using matched-market tests for incremental traffic.[public-record: vendor] The check is to write down the endpoint and test unit first, and keep traffic lift, wins and incremental acquisition cost as separate numbers.",
+     "differs": "Differs on market focus: the case is Vertical SaaS, the company Horizontal SaaS. This was a restaurant software seller with a relatively short purchasing cycle, and the account is a Google-hosted case; it reports more new customer wins in the broader program but does not isolate their cause.[public-record: vendor]"
     },
     {
      "path": "references/wiki/cases/public-honeycomb-partner-registration.md",
      "title": "Honeycomb: Co-sell registration and partner credit",
-     "scope": "area"
-    },
-    {
-     "path": "references/wiki/cases/public-toast-finance-lift.md",
-     "title": "Toast: Finance and Marketing test demand generation",
-     "scope": "area"
+     "scope": "area",
+     "closest": false,
+     "case_profile": "observability, Partner and channel"
     },
     {
      "path": "references/wiki/cases/public-gitlab-lead-ownership-rules.md",
      "title": "Public case: GitLab's published rules for leads of departed owners and ramping SDRs (2023–2025)",
-     "scope": "area"
-    },
-    {
-     "path": "references/wiki/cases/public-merrill-lynch-account-distribution.md",
-     "title": "Public case: Merrill Lynch account distributions that rewarded past success (2012)",
-     "scope": "area"
+     "scope": "area",
+     "closest": false,
+     "case_profile": "listed company, 2023"
     },
     {
      "path": "references/wiki/cases/public-peninsula-performance-lead-allocation.md",
      "title": "Public case: Peninsula gives its best leads to last quarter's top sellers (2017 judgment)",
-     "scope": "area"
+     "scope": "area",
+     "closest": false,
+     "case_profile": "Field sales, 2017"
+    },
+    {
+     "path": "references/wiki/cases/public-ebay-paid-search.md",
+     "title": "eBay: Paid-search incrementality",
+     "scope": "area",
+     "closest": false,
+     "case_profile": "2014"
     },
     {
      "path": "references/wiki/cases/public-precision-lead-scoring.md",
      "title": "PRECISION: Lead scoring and nurture at an industrial supplier",
-     "scope": "area"
+     "scope": "area",
+     "closest": false,
+     "case_profile": "industrial supply, Physical product"
+    },
+    {
+     "path": "references/wiki/cases/public-merrill-lynch-account-distribution.md",
+     "title": "Public case: Merrill Lynch account distributions that rewarded past success (2012)",
+     "scope": "area",
+     "closest": false,
+     "case_profile": "securities brokerage, Enterprise, 2012"
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Worst in inbound-heavy mid-market teams with a large SDR function to feed.[unsourced]",
+     "page": "references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
+    },
+    {
+     "segments": [
+      "mid-market"
+     ],
+     "text": "Mid-market (references/wiki/segments/mid-market.md): What changes: Inbound and outbound both matter; What good looks like: Inbound (31%) and outbound (25%) lead the $5–50K band;[gu: survey] written MQL definitions and an SLA with sales.[pedguide: vendor]; Warning sign: MQL acceptance well under about 70%.[operator: operator]",
+     "page": "references/wiki/areas/marketing.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "PLG (references/wiki/segments/plg.md): What changes: The product is the first channel; What good looks like: Free-to-paid measured (median 8% in a 2026 survey);[f2p: practitioner] product-qualified leads passed to sales.[pql: vendor]; Warning sign: Sign-ups sent to sales without fit, value and intent tests.[pql: vendor]",
+     "page": "references/wiki/areas/marketing.md"
+    },
+    {
+     "segments": [
+      "hybrid-motion"
+     ],
+     "text": "Hybrid motion (references/wiki/segments/hybrid-motion.md), Usage-based (references/wiki/segments/usage-based.md): What changes: Self-serve and sales on one base; What good looks like: Low-touch trial and adoption, sales on expansion (Atlassian);[atlassian: filing] sign-ups and marketplace listings nurtured low-touch (Elastic).[elastic: filing]; Warning sign: Usage signals that never reach the account's rep.[operator: operator]",
+     "page": "references/wiki/areas/marketing.md"
     }
    ],
    "leads_to": [
@@ -2398,7 +2785,18 @@
     {
      "path": "references/wiki/cases/public-fonio-first-revops-hire.md",
      "title": "fonio.ai: Building RevOps before the first sales hire",
-     "scope": "area"
+     "scope": "area",
+     "closest": false,
+     "case_profile": "Early-stage"
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "sensitive-data"
+     ],
+     "text": "Sensitive data (references/wiki/segments/sensitive-data.md): Practice: Audited change; What good looks like: Systems and comp changes recorded for audit.[glcomm: company][anth: company]; Warning sign: Agent or automation changes without a record.[glsys: company]",
+     "page": "references/wiki/connective/revops-team-design.md"
     }
    ],
    "leads_to": [],
@@ -2519,19 +2917,61 @@
    ],
    "cases": [
     {
-     "path": "references/wiki/cases/operator-usage-credits-and-early-renewal.md",
-     "title": "Operator case: prepaid credits, burn-down and early renewal",
-     "scope": "failure mode"
+     "path": "references/wiki/cases/public-intercom-billing-cutover.md",
+     "title": "Intercom: Staged subscription billing cutover",
+     "scope": "failure mode",
+     "closest": true,
+     "match": 2,
+     "case_profile": "Hybrid motion",
+     "why": "Shares the company's motion (Hybrid motion). Use one integration layer for self-service and sales-led subscriptions, migrate customers in waves, and keep CRM, tax and billing records consistent at each wave.[public-record: vendor]",
+     "differs": "Intercom ran both purchase paths and wanted more flexible pricing; the account is Stripe's, with an intermediate snapshot and no billing-accuracy figures.[public-record: vendor]"
     },
     {
      "path": "references/wiki/cases/public-datadog-land-and-expand.md",
      "title": "Public case: Datadog's land-and-expand model",
-     "scope": "failure mode"
+     "scope": "failure mode",
+     "closest": true,
+     "match": 1,
+     "case_profile": "observability software, Enterprise, Product-led growth (PLG) / Inside sales / Partner and channel / Hybrid motion, Usage-based, Software platform, listed company, 2026",
+     "why": "Shares the company's motion (Hybrid motion and Inside sales and Product-led growth (PLG)), offering (Software platform). Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[ddogs1: filing][ddog10q: filing]",
+     "differs": "Differs on size: the case is Enterprise, the company Mid-market. Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[ddog10k: filing][ddogs1: filing] For a smaller or differently priced company: Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year), show each band's share of recurring revenue and products per customer, and name who owns renewals and upsell for each band."
     },
     {
-     "path": "references/wiki/cases/public-intercom-billing-cutover.md",
-     "title": "Intercom: Staged subscription billing cutover",
-     "scope": "failure mode"
+     "path": "references/wiki/cases/operator-usage-credits-and-early-renewal.md",
+     "title": "Operator case: prepaid credits, burn-down and early renewal",
+     "scope": "failure mode",
+     "closest": false,
+     "case_profile": ""
+    }
+   ],
+   "for_this_profile": [
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Only applies to product-led and hybrid companies.",
+     "page": "references/wiki/failure-modes/self-serve-and-sales-split.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "It is worst where self-serve plans reach large contract sizes (inference).[unsourced]",
+     "page": "references/wiki/failure-modes/self-serve-and-sales-split.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Enterprise stays mainly sales-led even in product-led companies.[verna: practitioner]",
+     "page": "references/wiki/failure-modes/self-serve-and-sales-split.md"
+    },
+    {
+     "segments": [
+      "plg"
+     ],
+     "text": "Separate self-serve reporting on its own is not the failure.",
+     "page": "references/wiki/failure-modes/self-serve-and-sales-split.md"
     }
    ],
    "leads_to": [

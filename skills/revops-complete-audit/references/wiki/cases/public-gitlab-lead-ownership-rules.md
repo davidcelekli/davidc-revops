@@ -4,6 +4,7 @@ title: "Public case: GitLab's published rules for leads of departed owners and r
 description: "GitLab's public handbook sets where every lead goes when its owner leaves, and how much of the lead flow a new SDR gets each month of ramp; a published practice, not a reported failure."
 status: draft
 tags: [case, public, routing, lead-lifecycle]
+x-revops-case-profile: { ownership: public, era: 2023 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: gitllc, resource: /sources/gitlab-handbook-lead-lifecycle.md }
@@ -44,6 +45,12 @@ Neither source reports results: no unassigned-lead counts, response times or rep
 - Treat lead share as a setting that changes with ramp month, and keep it in step with quota.[^mr120463]
 - **Check to apply:** count open leads owned by deactivated users or people who changed role in the last 90 days; then, for reps hired in the last six months, compare leads received per month with the written ramp schedule.
 - **Evidence boundary:** the company's own published rules with one-line reasons. They show what good practice looks like at one company, not that GitLab had the failures or that the rules fixed them.
+
+## How it transfers
+
+- **What carries over:** Write down, by lead status, where each lead goes when its owner leaves or changes role, and tie a new SDR's lead share to the ramp schedule and quota month by month.[^gitllc][^mr120463]
+- **What was specific to this case:** GitLab routes inbound leads through a routing tool with regional round robin pools and publishes these rules in a public handbook changed by merge requests; the sources report no results.[^gitllc][^mr120463]
+- **For a smaller or differently priced company:** With two or three SDRs and no routing tool, run the 90-day check by hand: filter open leads by owner against the list of current users, and reassign any held by a leaver to a named person the same week. A product-led company should apply the same rule to product-qualified leads and trial accounts, not only to form fills.
 
 [^gitllc]: GitLab Handbook, "Lead Lifecycle Management", 2025-09-18.
 [^mr120463]: GitLab, "SDR Lead Routing Levels Update" (handbook merge request 120463), 2023-02-27.

@@ -4,6 +4,7 @@ title: "Public case: Unity announces a per-install fee, apologises and later can
 description: "Unity announced a per-install Runtime Fee in September 2023, revised it ten days later with an apology for not consulting customers, and cancelled it in September 2024 in favour of seat price rises."
 status: draft
 tags: [case, public, pricing, billing, usage-based]
+x-revops-case-profile: { model: seat-subscription, offering: software-platform, industry: "game engine software", era: 2023 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: gwo, resource: /sources/gameworldobserver-unity-runtime-fee-2023.md }
@@ -49,6 +50,12 @@ The new meter was never billed to games customers in its announced form: it was 
 - Consulting customers before the announcement, rather than after, is the step Unity said it had skipped.[^letter]
 - **Check to apply:** before any change to what is metered or how it is priced, model the new bill for the top 50 accounts and a sample of small ones, show each the figure and the data behind it, and record their response before the change is announced.
 - **Evidence boundary:** company posts and news reports on one pricing change in one market (game developers). They show the reaction and the reversals; they don't show disputes, refunds or churn, because the fee was withdrawn before billing.
+
+## How it transfers
+
+- **What carries over:** Consult customers and model their new bills before changing what is metered; Unity apologised for not doing so and later replaced the new meter with a seat price rise.[^letter][^cancel]
+- **What was specific to this case:** A game engine sold on seat-based subscription plans added a per-install meter based on counts only Unity held, and the games community reacted almost unanimously against it.[^gwo][^tc][^letter]
+- **For a smaller or differently priced company:** A smaller company can run the same check by hand: compute the new bill for every account, speak to the ten most affected before announcing, and give at least one renewal cycle of notice. A seat-priced company adding a usage charge should check that customers can see the usage figure themselves before the first invoice.
 
 [^gwo]: Game World Observer, "Unity pricing update explained", 2023-09-12 (news report).
 [^tc]: TechCrunch, "Unity U-turns on controversial runtime fee and begs forgiveness", 2023-09-22 (news report).

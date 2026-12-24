@@ -4,6 +4,7 @@ title: "Public case: Dynatrace re-segments toward its largest accounts and moves
 description: "Dynatrace said in May 2024 that its Global 500 sellers each covered too many accounts while investment sat in the mid-commercial segment, and re-cut coverage so that more than 30% of accounts changed rep."
 status: draft
 tags: [case, public, territories, segmentation]
+x-revops-case-profile: { motion: partner-channel, offering: software-platform, industry: "observability software", ownership: public, era: 2024 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: dt24, resource: /sources/dynatrace-q4-fy2024-call.md }
@@ -46,6 +47,12 @@ As the CFO described it on the May 2024 call:[^dt24]
 - Re-cutting coverage moves a lot of accounts at once. Moving accounts with little ARR or pipeline limits the risk to current deals.[^dt25]
 - **Check to apply:** for each segment, list accounts per rep and each rep's share of the segment's potential spend; then, before any re-cut, total the open pipeline and ARR on the accounts that would change owner.
 - **Evidence boundary:** management's account on two earnings calls, the second three months after the change. It gives no data on how unbalanced the old territories were, defines the account counts only loosely, and doesn't show whether the new segments predict deal size better.
+
+## How it transfers
+
+- **What carries over:** Compare accounts per rep with where propensity to spend sits, and before a re-cut total the ARR and open pipeline on the accounts that would change owner; Dynatrace moved more than 30% of accounts and said those moved had little ARR or pipeline.[^dt24][^dt25]
+- **What was specific to this case:** A listed observability software company selling to a target market it calls the global 15,000, with deal cycles of about six to nine months and a mid-market it could move to partners and inside sales.[^dt25][^dt24]
+- **For a smaller or differently priced company:** Run the same comparison with fewer segments: rank accounts on one simple potential measure such as employee count or current spend, count each rep's top-tier accounts, and move only accounts with no open opportunity. A company with deal cycles of a few weeks will see the effect of a re-cut within one quarter, so review it then.
 
 [^dt24]: Dynatrace, Q4 fiscal 2024 earnings call, 2024-05-15 (transcript via The Motley Fool).
 [^dt25]: Dynatrace, Q1 fiscal 2025 earnings call, 2024-08-07 (transcript via The Motley Fool).

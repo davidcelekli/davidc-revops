@@ -4,6 +4,7 @@ title: "Public case: Computer Associates charged over software contracts signed 
 description: "The SEC alleged Computer Associates kept its books open after quarter end and recognised over $3.3 billion from at least 363 software contracts not yet executed; the company settled and accepted responsibility."
 status: draft
 tags: [case, public, closed-won, revenue-recognition, enforcement]
+x-revops-case-profile: { size: enterprise, offering: software-platform, industry: "software", ownership: public, era: 2004 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: sec, resource: /sources/sec-computer-associates-2004.md }
@@ -48,6 +49,12 @@ The SEC alleged that after the company substantially stopped the practice in the
 - Contracts that miss the quarter-end signature are a forecast problem to report, not a booking to make. In April 2005 Siebel warned that its quarter fell short because it couldn't finalise some contracts in the last days.[^siebel]
 - **Check to apply:** for every deal booked in the last week of a period, compare the signature date on the contract with the e-signature audit trail or the time the signed copy reached the company; list any deal where the paper arrived after period end.
 - **Evidence boundary:** SEC allegations in a settled case about deliberate backdating at one company over 20 years ago. They show what the gap costs when exploited; they don't measure how often unsigned or late-signed deals are booked by mistake.
+
+## How it transfers
+
+- **What carries over:** A booking must rest on a contract both parties signed within the period, shown by when the signed copy arrived rather than the date typed on it; the SEC alleged at least 363 contracts were booked before they were executed.[^litrel]
+- **What was specific to this case:** A listed software company selling licence contracts under pressure to meet Wall Street's quarterly estimates; the SEC alleged its head of sales took part and that Finance and Sales Accounting were not told about the backdated signatures.[^litrel]
+- **For a smaller or differently priced company:** Run the check on every deal closed in the last five working days of each month or quarter, comparing the CRM close date with the e-signature completion time. A subscription or usage-priced company should also check that no contract start date or first invoice comes before the signature.
 
 [^sec]: US Securities and Exchange Commission, press release 2004-134 on Computer Associates International, 2004-09-22.
 [^litrel]: US Securities and Exchange Commission, Litigation Release No. 18891, Computer Associates International, Sanjay Kumar, Stephen Richards and Steven Woghin, 2004-09-22.

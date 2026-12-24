@@ -4,6 +4,7 @@ title: "Public case: Synchronoss books licence revenue while side letters change
 description: "An SEC order and press release describe Synchronoss deals in 2016 where side letters and separately dated agreements meant the booked licence differed from what the customer had actually agreed, leading to a restatement of about $190 million."
 status: draft
 tags: [case, public, closed-won, revenue-recognition, enforcement]
+x-revops-case-profile: { offering: software-platform, industry: "software and services for telecommunications companies", ownership: public, era: 2016 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: secpr, resource: /sources/sec-synchronoss-2022.md }
@@ -47,6 +48,12 @@ Without admitting or denying the findings, Synchronoss agreed to cease and desis
 - Each deal was shaped to land revenue in a quarter, and on two of them the salesperson's bonus was tied to the revenue.[^order]
 - **Check to apply:** for each large deal closed in the last two weeks of a quarter, list every agreement, amendment, statement of work and side email with the same customer dated within 90 days either side, and confirm finance saw each one before the deal was booked.
 - **Evidence boundary:** settled SEC findings about deliberate concealment in three deals. They don't show how common such mismatches were, and they say nothing about how Synchronoss changed its order review afterwards.
+
+## How it transfers
+
+- **What carries over:** Every document negotiated with a deal counts toward its terms, so finance needs the side letters, separately dated agreements and emails, not only the first contract signed.[^order]
+- **What was specific to this case:** Synchronoss turned existing SaaS arrangements into perpetual licences to recognise revenue upfront, while side letters changed payment and contingency; it later restated about $190 million of revenue and paid a $12.5 million SEC penalty.[^order][^secpr]
+- **For a smaller or differently priced company:** Collect, for each large deal booked in the last two weeks of a quarter, every agreement and side email with that customer within 90 days and confirm finance saw them; a subscription company that recognises revenue over the term should still look for side promises on payment, refunds or free periods.
 
 [^secpr]: US Securities and Exchange Commission, "SEC Charges Synchronoss Technologies and Senior Employees" (press release 2022-101), 2022-06-07.
 [^order]: US Securities and Exchange Commission, "In the Matter of Marc Bandini" (Exchange Act Release No. 95051), 2022-06-07.

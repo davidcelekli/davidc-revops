@@ -4,6 +4,7 @@ title: "Public case: HP's quarter-end discounts teach its channel to expect thir
 description: "The SEC found that HP managers used ever larger quarter-end discounts to pull printing-supplies sales forward, until the channel expected them and HP took a $450 million inventory reduction."
 status: draft
 tags: [case, public, deal-desk, sales]
+x-revops-case-profile: { size: enterprise, motion: partner-channel, offering: physical-product, industry: "printing supplies", ownership: public, era: 2016 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: hp, resource: /sources/sec-hp-pull-ins-order-2020.md }
@@ -42,5 +43,11 @@ A working group named regional quarter-end pull-ins and the out-of-territory sal
 - Quarter-end discounts train buyers. The order records lower sales in the first two months of each quarter and a channel that came to expect larger discounts in the third, with steeper discounts each time.[^hp]
 - **Check to apply:** plot average discount by week of quarter for the last four quarters, alongside bookings by month. A discount curve that rises in the final weeks while first-month bookings fall is the signal.
 - **Evidence boundary:** the order covers a channel business selling consumables, not direct deals where value is agreed with one buyer. It shows quarter-end discounting and its cost, not the stage at which reps raised price.
+
+## How it transfers
+
+- **What carries over:** Track discount depth by week of the quarter: quarter-end discounts used to pull orders forward taught HP's channel to wait for larger third-month discounts, at lower margins.[^hp]
+- **What was specific to this case:** HP sold ink and toner through distributors and resellers as a listed company whose filings omitted the effect of the pull-ins; unwinding them cut about $450 million of supplies revenue.[^hp]
+- **For a smaller or differently priced company:** Run the same plot, for a direct-selling or subscription company, on new bookings and renewals by week of quarter, and flag reps or segments whose final-two-week discount is more than five points above their first-month average.
 
 [^hp]: US Securities and Exchange Commission, "In the Matter of HP Inc.", order, Release No. 33-10868, 2020-09-30.

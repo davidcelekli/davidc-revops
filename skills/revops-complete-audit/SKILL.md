@@ -161,7 +161,7 @@ blind grading of 200 plans found.
 
 ## Use a worked case
 
-When an observed issue resembles a worked case, use the case routing in `references/wiki/CONTEXT.md`. Match the decision, business motion and the relevant event before reusing the control. Turn the case check into a request for the client’s source record, accountable role, review window and fallback. Keep self-reported outcomes, public company disclosures and framework examples separate from evidence about this client.
+When an observed issue resembles a worked case, use the case routing in `references/wiki/CONTEXT.md`. Pick the case closest to this company, not the first one listed: every case page carries `x-revops-case-profile` (the company in the case on the profile's seven axes, plus industry, ownership and year), and `python3 scripts/wiki_query.py cases --profile profile.json --for <failure mode or area>` ranks the cases by the axes they share with the profile. The report does the same for each finding: the closest one or two cases, each with why it applies and what differs, then the rest as further reading. Read the case's "How it transfers" before reusing it: what carries over, what was specific to that company (scale, regulation, public-market disclosure), and how the check changes for a smaller or differently priced company. Say in the advice what differs between the case and this company. Don't stop at the case: combine it with what the wiki says for the company's segments. Each finding in the report carries up to four "For a company like this" lines (the failure mode's "Varies by segment" and its areas' "What good looks like by segment", for the profile's segments), and `python3 scripts/wiki_query.py tailor --profile profile.json --for <page>` gathers the same lines, the segment pages, the closest cases and the templates' "How to adapt" for any page. Write the recommendation for this company from those pieces, not the general rule. Match the decision, business motion and the relevant event before reusing the control. Turn the case check into a request for the client’s source record, accountable role, review window and fallback. Keep self-reported outcomes, public company disclosures and framework examples separate from evidence about this client.
 
 Pick the [framework](references/wiki/CONTEXT.md#select-a-framework-for-the-decision) that matches the decision. Ask for the local baseline, usable comparison, outcome and guardrail before claiming improvement. For a reversible change, use a small Plan–Do–Study–Act pilot with an accountable owner, a review date and an explicit scale, adapt or stop decision. A case suggests a check, while the client’s evidence determines the finding and maturity.
 
@@ -319,7 +319,9 @@ Hand back the `audit/` folder and a short summary in chat:
      then how often it was heard;
    - for each: the answers it was heard in, the first three fix steps with evidence labels, the
      owner from the page and the owning roles of its area, the metric to watch, the metric that
-     proves the fix, templates, cases, the failures it leads to and notes; every item cites its
+     proves the fix, templates, cases (the closest one or two to the profile first, each with why it
+     applies and what differs, then the rest as further reading), up to four lines on what the wiki says
+     for the profile's segments, the failures it leads to and notes; every item cites its
      page path under `references/wiki/`;
    - a 30/60/90-day plan (pack default rule): size the findings first (money, customers, deadline and one
      person beside each, by day 7), then baseline the signal and proof metrics; effort S in days
@@ -408,6 +410,14 @@ What came out (`examples/report.md`):
   fields until negotiation. Days 31–60: stage definitions and requirements, forecast category rules,
   provisioning, discount authority, booked-vs-contract, health score validation, renewals worked late,
   marketing measures, RevOps intake. Days 61–90: join self-serve and sales funnels; re-score.
+- Each finding adds up to four "For a company like this" lines from the wiki's segment guidance. For
+  stale pipeline these are the product-led and hybrid-motion, simple-deal and sensitive-data rows of
+  the pipeline topic.
+- Six findings name a closest case for this profile. Stage requirements leads with UiPath's late
+  procurement error, because it shares the software-platform offering. Its "what differs" line says
+  UiPath ran complex deals where this company runs simple ones, so its procurement checks may not
+  apply. Where no case shares an axis with the profile (XL Fleet sells hardware), the
+  report lists the cases without calling one closest.
 
 ## References
 

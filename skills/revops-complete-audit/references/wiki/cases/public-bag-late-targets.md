@@ -4,7 +4,8 @@ title: "Public case: German Federal Labour Court awards damages for targets set 
 description: "An employer told a manager his company targets for 2019 only in October and set no individual targets; Germany's Federal Labour Court upheld damages of about EUR 16,000 for the variable pay he lost."
 status: draft
 tags: [case, public, compensation, legal]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
+x-revops-case-profile: { era: 2025 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: bag25, resource: /sources/bag-10-azr-57-24-late-targets.md }
   - { id: bag20, resource: /sources/bag-8-azr-149-20-target-agreement.md }
@@ -46,6 +47,12 @@ The damages were calculated on what the court accepted he would have reached wit
 - Issue quotas and targets at the start of the period, every period; a late quota is not a cheaper quota.[^bag25]
 - Write the issue date into the plan and keep the proof that it was met.[^bag25]
 - Missing individual targets count as much as late company targets.[^bag25]
+
+## How it transfers
+
+- **What carries over:** Quotas and targets have to be issued at the start of the period, with proof of the date; targets set after most of the period has passed can no longer motivate, so setting them late did not cure the breach.[^bag25]
+- **What was specific to this case:** A German employer had promised managers their targets by 1 March in a works agreement, in a country where the works council co-determines pay structure; the employee was a manager rather than a seller, and the court awarded him EUR 16,035.94 in damages for the lost variable pay.[^bag25][^betrvg]
+- **For a smaller or differently priced company:** Check the issue date of every quota letter or target email against the period start, even where there is no works council or formal plan document; a smaller company that sets targets in a spreadsheet still needs a dated record showing that each person received theirs.
 
 [^bag25]: Federal Labour Court, 19 February 2025, 10 AZR 57/24.
 [^bag20]: Federal Labour Court, 17 December 2020, 8 AZR 149/20.

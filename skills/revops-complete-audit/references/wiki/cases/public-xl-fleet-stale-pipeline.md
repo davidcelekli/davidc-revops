@@ -4,6 +4,7 @@ title: "Public case: XL Fleet tells investors its CRM pipeline supports its fore
 description: "The SEC found in 2023 that over 90% of the $220 million sales pipeline XL Fleet promoted in its 2020 SPAC merger was speculative, including stale CRM entries, and that it never used the conversion rate it claimed."
 status: draft
 tags: [case, public, pipeline, forecasting]
+x-revops-case-profile: { offering: physical-product, industry: "hybrid systems for commercial fleet vehicles", ownership: public, era: 2023 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: sec, resource: /sources/sec-spruce-power-xl-fleet-order-2023.md }
@@ -44,5 +45,11 @@ On 28 September 2023, without admitting or denying the findings, Spruce Power co
 - A coverage multiple or conversion rate is only as good as its history. Claiming a one-third conversion rate that was never measured turned an inflated pipeline into an inflated forecast.[^sec]
 - **Check to apply:** before any pipeline figure leaves the sales team, list open opportunities owned by inactive users, with no logged buyer contact in the last 90 days, or at the lowest probability band, and show the total with and without them; then compare the conversion rate used with the measured rate from closed periods.
 - **Evidence boundary:** settled SEC findings about a SPAC disclosure. The order names stale entries but does not size them apart from the other speculative opportunities, and it says nothing about the company's pipeline hygiene rules or what was fixed.
+
+## How it transfers
+
+- **What carries over:** Before a pipeline figure leaves the sales team, take out opportunities owned by people who have left or with no recent buyer contact, and use only a conversion rate measured on closed periods.[^sec]
+- **What was specific to this case:** XL Fleet's pipeline was quoted to investors in a SPAC merger, came from a CRM built to organise and motivate reps, and reps were told to build three to five times their target.[^sec]
+- **For a smaller or differently priced company:** Run the same check before each board or lender meeting in a private company: show the pipeline total with and without inactive-owner and no-contact opportunities, next to the conversion rate measured over the last four quarters.
 
 [^sec]: US Securities and Exchange Commission, order in the matter of Spruce Power Holding Corporation (formerly XL Fleet), Release No. 33-11247, 2023-09-28.

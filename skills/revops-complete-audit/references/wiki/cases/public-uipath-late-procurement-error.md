@@ -4,7 +4,8 @@ title: "Public case: UiPath cuts guidance after large deals shrink, slip and hit
 description: "UiPath's first quarter fiscal 2025 call: large expansion deals closed smaller or slipped out of the quarter, one deal hit a procurement error late in the quarter, and management promised more deal scrutiny."
 status: draft
 tags: [case, public, forecasting, sales]
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-22T00:00:00Z" }
+x-revops-case-profile: { offering: software-platform, complexity: complex-deal, industry: "automation software", ownership: public, era: 2024 }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: uipath, resource: /sources/uipath-q1-fy2025-call.md }
   - { id: gitmedd, resource: /sources/gitlab-meddppicc.md }
@@ -43,6 +44,12 @@ Guidance was lowered on the call. The transcript doesn't give the result of the 
 - Size changes on large deals matter as much as slips: inspect what the buyer has agreed to buy, not only whether they will buy.[^uipath]
 - **Check to apply:** for each commit deal, find the buyer's own words confirming the signer and the paper process, dated within the last two weeks.
 - **Evidence boundary:** the transcript names one late procurement error. It doesn't say how many deals lacked paper-process evidence, or that a different review process would have changed the quarter.
+
+## How it transfers
+
+- **What carries over:** Ask, for each commit deal, who signs, what the paper path is and whether there is time to finish it in the quarter, and inspect the deal size as well as the close date.[^gitmedd][^uipath]
+- **What was specific to this case:** UiPath relied on large multi-year expansion deals at existing customers and reported the miss on an earnings call, cutting guidance the same day it announced a change of CEO.[^uipath]
+- **For a smaller or differently priced company:** Apply the paper-process questions, in a company with fewer and smaller deals, to any deal above its median size due to close in the last three weeks of the quarter, and record the buyer's confirmation of signer and process.
 
 [^uipath]: UiPath, first quarter fiscal 2025 earnings call transcript, 2024-05-29 (company investor material).
 [^gitmedd]: GitLab Handbook, MEDDPPICC, paper process questions (page modified 2026-04-28).

@@ -4,6 +4,7 @@ title: "Public case: RBS and NatWest fined after their mortgage sales process an
 description: "The UK regulator found that for over a year no one at RBS and NatWest owned or updated the advised mortgage sales process, adviser guidance was out of date and process changes reached advisers without training."
 status: draft
 tags: [case, public, sales, enablement]
+x-revops-case-profile: { industry: "retail banking (mortgages)", era: 2014 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: fca, resource: /sources/fca-rbs-natwest-mortgage-final-notice-2014.md }
@@ -46,5 +47,11 @@ The regulator imposed a penalty of £14,474,600, after a 30% discount for early 
 - The fix the regulator recorded is the one an auditor can test: a named owner for the guide and regular testing of sellers on its content.[^fca]
 - **Check to apply:** for each playbook, battlecard and sales SOP, find the named owner and the last review date. Then list process, pricing or policy changes made since that date and check each one is in the document and was covered in seller training.
 - **Evidence boundary:** the notice shows a sales process and guide with no owner, out-of-date guidance and untrained process changes in a regulated consumer setting. It does not cover competitive battlecards, and it does not measure the effect on sales outcomes.
+
+## How it transfers
+
+- **What carries over:** A sales process and the guide sellers use need a named owner who updates them when rules or process change, and a process change is not live until sellers are trained on it.[^fca]
+- **What was specific to this case:** Two UK banks selling regulated mortgage advice, where one unit designed products and another sold them, which left the sales process without an owner for over a year; the regulator imposed a penalty of £14,474,600.[^fca]
+- **For a smaller or differently priced company:** Find the owner and last review date of each playbook and list the changes made since; in a smaller company where one person owns sales, check that pricing or process changes reach the written guide and the reps within a set number of days.
 
 [^fca]: Financial Conduct Authority, "Final Notice: The Royal Bank of Scotland plc and National Westminster Bank Plc", 2014-08-27.

@@ -4,6 +4,7 @@ title: "Public case: VERITAS reports a material weakness from manual orders keye
 description: "VERITAS Software reported a material weakness for 2004 because information on manual customer orders was keyed into its order system without validation, causing revenue recognition errors."
 status: draft
 tags: [case, public, cpq, revenue-recognition]
+x-revops-case-profile: { offering: software-platform, industry: "software", ownership: public, era: 2005 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: veritas, resource: /sources/veritas-fy2004-10k.md }
@@ -42,5 +43,11 @@ Management concluded that internal control over financial reporting was not effe
 - The planned fix moved checks into the system and towards standard terms, and put a desk in the path of non-standard deals; that is the same direction as quoting from the opportunity with approved templates.[^veritas]
 - **Check to apply:** take ten recent won deals and trace each from the document the customer signed to the order and the invoice; count the fields a person typed by hand and the ones that differ.
 - **Evidence boundary:** the filing shows manual orders keyed into the order system without validation, and the revenue errors that followed. It doesn't say where quotes were built, whether a CRM was involved, or how large the errors were.
+
+## How it transfers
+
+- **What carries over:** Each time a person retypes an order from the customer's document into a system, the deal can change on the way; the planned fix was validation of manual orders, automated controls in the order system and standard terms.[^veritas]
+- **What was specific to this case:** VERITAS reported a material weakness in its 10-K for 2004, with an auditor attestation, from manual order entry combined with weak review of multiple-element software arrangements.[^veritas]
+- **For a smaller or differently priced company:** Trace ten won deals from the signed document to the order and the invoice and count the fields typed by hand and the ones that differ; a smaller company without a separate order system compares the CRM deal with the invoice instead.
 
 [^veritas]: VERITAS Software, Form 10-K for fiscal 2004, 2005-04-06.

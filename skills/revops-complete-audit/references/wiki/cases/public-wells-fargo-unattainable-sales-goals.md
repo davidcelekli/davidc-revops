@@ -4,6 +4,7 @@ title: "Public case: Wells Fargo keeps raising sales goals its own staff called 
 description: "Wells Fargo admitted that its Community Bank set sales plans seen internally as far above market opportunity, raised them through 2013 despite objections, and cut them mid-year without fixing them, until goals were scrapped in 2016."
 status: draft
 tags: [case, public, planning, quotas]
+x-revops-case-profile: { size: enterprise, industry: "retail banking", era: 2010 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: wfsof, resource: /sources/doj-wells-fargo-statement-of-facts-2020.md }
@@ -46,6 +47,12 @@ The Community Bank eliminated product sales goals for its employees in 2016.[^wf
 - When the people closest to the market say the number cannot be reached honestly, the question is what evidence the plan rests on: market opportunity, ramped capacity and past attainment.[^wfsof]
 - **Check to apply:** for the last two plan years, list every mid-year quota reduction or relief, and the share of sellers who still missed the reduced number. Ask for the capacity model the original quota was built from.
 - **Evidence boundary:** admitted facts about retail product goals and misconduct. They show plans set and raised above market opportunity despite objections. They don't give attainment rates, seller capacity figures or a rebuilt planning method.
+
+## How it transfers
+
+- **What carries over:** Repeated mid-year quota cuts, and sellers still missing the lowered number, show that a plan was not built from capacity and market opportunity.[^wfsof]
+- **What was specific to this case:** This was a large bank's retail branch network with product-count goals and incentive pay for products sold, where unattainable goals led thousands of employees to open unauthorized accounts and ended in a $3 billion criminal and civil resolution.[^wfsof][^wfdoj]
+- **For a smaller or differently priced company:** Run the same check at a smaller B2B company on two plan years: list every mid-year quota reduction and the share of reps who still missed the reduced number, and compare total quota with reps times ramped productivity from past attainment.
 
 [^wfsof]: US Department of Justice, "Exhibit A: Statement of Facts" (Wells Fargo deferred prosecution agreement), 2020-02-21.
 [^wfdoj]: US Department of Justice, "Wells Fargo Agrees to Pay $3 Billion to Resolve Criminal and Civil Investigations into Sales Practices", 2020-02-21 (read as reposted by the FDIC Office of Inspector General).

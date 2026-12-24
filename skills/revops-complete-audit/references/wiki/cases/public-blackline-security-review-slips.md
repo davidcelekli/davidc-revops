@@ -4,6 +4,7 @@ title: "Public case: BlackLine's deals slip as buyers' security, risk and compli
 description: "On its Q2 2026 call BlackLine said about $8 million of expected deals slipped as buyers ran longer evaluations that pulled in security, risk, compliance and IT reviewers, adding about 40–45 days to enterprise cycles."
 status: draft
 tags: [case, public, procurement, security, pipeline]
+x-revops-case-profile: { offering: software-platform, complexity: complex-deal, data-sensitivity: sensitive-data, industry: "financial close and accounting software", ownership: public, era: 2026 }
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: blq2, resource: /sources/fool-blackline-q2-2026-call.md }
@@ -44,5 +45,11 @@ Half of the slipped business had closed by the call, and the CFO said slipped de
 - Prepared answers help, and so does asking the buyer early who will review security, risk and compliance, and when.[^blq2]
 - **Check to apply:** for every deal forecast to close this quarter, record whether the buyer's security, risk or compliance reviewer is named and engaged, and the date their review is expected to finish. Flag any commit deal without one.
 - **Evidence boundary:** management's explanation on one call. It shows security and governance reviews lengthening cycles and slipping expected deals. It doesn't split the $8 million between security review, spending re-evaluation and build-versus-buy work, say when in each deal the reviews started, or show that earlier engagement would have kept the deals in the quarter. The CEO said security and risk teams were joining earlier, not later.
+
+## How it transfers
+
+- **What carries over:** Once buyers bring security, risk and compliance reviewers into a deal, the close date is only reliable if the plan for that deal names those reviewers and the date their review should finish.[^blq2]
+- **What was specific to this case:** BlackLine sold financial close and accounting software into large enterprise pursuits with 9-to-12-month cycles, and the new questions were about its AI governance model and AI agents, while regulators had not finalised AI guidance.[^blq2]
+- **For a smaller or differently priced company:** Run the same check at a smaller company with 30-to-90-day deals on any deal where the buyer handles personal or financial data: record at first meeting whether a security questionnaire or data-processing agreement is needed and who signs it, and keep a ready answer pack so one review does not add a month to a short cycle.
 
 [^blq2]: The Motley Fool, "BlackLine (BL) Q2 2026 Earnings Call Transcript", 2026-08-11.

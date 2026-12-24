@@ -14,7 +14,8 @@ then the `## Summary` of an area or topic page (layer 2), and only then the deta
 | Find what exists | `index.md` | one line per page; sources are listed last |
 | Design or staff a RevOps team | `connective/revops-team-design.md`, then `roles/*.md` | "Summary", "How it works"; roles' "When to hire" |
 | Find something ready to use | `templates/*.md` | "Template", "How to adapt" |
-| See a worked example | `cases/*.md`, or `illustrates` edges in `graph.json` | full page |
+| See a worked example | run `python3 scripts/wiki_query.py cases --profile profile.json --for <page>`, or `cases/*.md` and `illustrates` edges in `graph.json` | the closest case by `x-revops-case-profile`, then its "How it transfers" before the full page |
+| Answer for a specific company | run `python3 scripts/wiki_query.py tailor --profile profile.json --for <page>` (the seven-axis profile `revops-complete-audit` takes); it returns the page's lines for those segments, the `segments/*.md` to read, the closest `cases/*.md` and the `templates/*.md` | segments' "How practice differs"; cases' "How it transfers"; templates' "How to adapt": combine them into one answer for this company and say what was adapted from a case about a different company |
 | Write or edit any page | `SCHEMA.md` | "Page header", "Citing claims", and the template for that page type |
 | Take in the maintainer's notes for an area | `SCHEMA.md`, then `areas/<area>.md` | "Operator input"; the area's "Operator view" |
 | Interview the maintainer about an area | `areas/<area>.md` and its neighbours in `graph.json` (`hands_off_to` in and out) | "Scope", "Handoffs" |
