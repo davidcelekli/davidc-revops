@@ -1,5 +1,13 @@
 # Test, eval and benchmark results
 
+## Baseline refreeze (24 December 2026)
+
+The baseline was frozen again on main at `1dd14e74`, after pull requests #31 to #42. Gradia graded all 203,580 cases
+with no errors. By the adapter's pass rule, 200,175 of the 200,279 gated checks pass. The 104 failures are in
+marketing-performance (48, MQL acceptance), lead-lifecycle (38 pipeline per SDR, 15 average value by currency),
+territories, doc-extract and renewals (1 each). They are listed in `bench/ratchet.json`, and CI fails when any other
+check stops passing on the five worlds it runs ([how the ratchet works](README.md#the-regression-ratchet-in-ci)).
+
 ## Round 3 (17 December 2026): 100 companies, all 19 skills
 
 Fifty more simulated companies joined the benchmark, and every skill is now tested on company data. The new companies cover 50 industries outside the first two rounds, from a 12-person firm to a group of 21,000, with 18 org shapes, 11 kinds of price list and 5 levels of RevOps maturity. All 100 companies together use 17 currencies.
