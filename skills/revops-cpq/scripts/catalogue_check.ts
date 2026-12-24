@@ -18,6 +18,6 @@ run(() => {
   const out = need(args, "out");
   const result = catalogueCheck({ catalogue: need(args, "catalogue"), rules: need(args, "rules"), ...(asOf === undefined ? {} : { asOf }), out });
   if (profile === undefined) return result;
-  apply(profile, out, "catalogue_report.md");
+  if (apply(profile, out, "catalogue_report.md") === null) return result; // the profile names no segment
   return { ...result, files: [...(result["files"] as string[]), OUT_FILE] };
 });

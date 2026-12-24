@@ -63,6 +63,17 @@ class SharedCopies(unittest.TestCase):
             self.assertEqual(fh.read(), "X = 1\n")
         self.assertEqual(self.main()[0], 0)
 
+    def test_sync_spreads_the_owner_s_copy_even_when_outvoted(self):
+        owner = "skills/revops-complete-audit/scripts/case_match.py"
+        tree(self.root, {owner: "NEW = 1\n", "skills/a/scripts/case_match.py": "OLD = 1\n",
+                         "skills/b/scripts/case_match.py": "OLD = 1\n"})
+        code, out = self.main("--sync")
+        self.assertEqual(code, 0)
+        self.assertNotIn(f"synced  {owner}", out)
+        for rel in (owner, "skills/a/scripts/case_match.py", "skills/b/scripts/case_match.py"):
+            with open(os.path.join(self.root, rel)) as fh:
+                self.assertEqual(fh.read(), "NEW = 1\n", rel)
+
     def test_a_tie_has_no_majority_and_sync_refuses_to_guess(self):
         tree(self.root, {**labels("a", "X = 1\n"), **labels("b", "X = 2\n")})
         code, out = self.main("--sync")

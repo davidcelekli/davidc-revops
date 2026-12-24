@@ -194,6 +194,7 @@ export const SEGMENTS: Record<string, [Axis, string]> = {
 };
 const SEG_AXIS: Record<string, string> = Object.fromEntries(Object.entries(SEGMENTS).map(([s, [a]]) => [s, a]));
 const TITLES: Titles = Object.fromEntries(Object.entries(SEGMENTS).map(([s, [, t]]) => [s, t]));
+const BY_TITLE: Record<string, string> = Object.fromEntries(Object.entries(TITLES).map(([s, t]) => [t.toLowerCase(), s]));
 const AUDIT_KEYS = new Set(["company", "segments", "skip_questions", "notes", "fiscal_year_start_month", "revenue_unit"]);
 const RENEWALS_MAP: Record<string, Record<string, string>> = {
   pricing: { seat: "seat-subscription", usage: "usage-based", hybrid: "hybrid-pricing", "services-heavy": "services-heavy", marketplace: "marketplace" },
@@ -215,10 +216,24 @@ const isObject = (value: unknown): value is Record<string, unknown> => typeof va
 export function isAuditShape(raw: unknown): boolean {
   const segs = isObject(raw) ? raw["segments"] : undefined;
   return isObject(segs) && Object.keys(segs).length > 0 && Object.values(segs).every((v) =>
-    v === null || typeof v === "string" || (Array.isArray(v) && v.every((x) => typeof x === "string")));
+    v === null || typeof v === "string" || (Array.isArray(v) && v.every((x) => x === null || typeof x === "string")));
 }
 
-/** {company, shape, client: {axis: [slugs]}, dropped, not_given} from a profile object; InputError with every problem. */
+/** The slug for a segment named the ways the audit accepts it: its slug, its title or its page path
+ * ("segments/mid-market.md"). Anything else comes back as given, for the error to name. */
+export function segmentSlug(value: unknown): unknown {
+  const text = String(value).trim();
+  const low = text.toLowerCase();
+  if (low in SEG_AXIS) return low;
+  if (low in BY_TITLE) return BY_TITLE[low];
+  const path = text.replace(/^\/+/, "");
+  const slug = path.startsWith("segments/") && path.endsWith(".md") ? path.slice("segments/".length, -3) : "";
+  return slug in SEG_AXIS ? slug : value;
+}
+
+/** {company, shape, client: {axis: [slugs]}, dropped, not_given} from a profile object; InputError with every problem.
+ * An audit profile whose segments are all unknown (null) is valid, as the audit takes it: its client is empty and
+ * apply() then leaves the run untailored. */
 export function readProfile(raw: unknown): Profile {
   if (!isObject(raw)) throw new InputError("profile: must be a JSON object");
   const dropped: string[] = [];
@@ -228,9 +243,15 @@ export function readProfile(raw: unknown): Profile {
     shape = "audit";
     const errors = sorted(Object.keys(raw).filter((k) => !AUDIT_KEYS.has(k))).map((k) => `profile: unknown key ${repr(k)} (allowed: ${sorted(AUDIT_KEYS).join(", ")})`);
     const segs = raw["segments"] as Record<string, unknown>;
-    const given = Object.fromEntries(Object.entries(segs).filter(([, v]) => !(v === null || v === "" || (Array.isArray(v) && v.length === 0))));
-    let segErrors: string[];
-    [client, segErrors] = clientFromSegments(given, SEG_AXIS);
+    // as the audit reads it: a null or empty value (or list item) is an axis not given
+    const given: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(segs)) {
+      const vals = asList(v).filter((x) => x !== null && x !== "").map(segmentSlug);
+      if (vals.length > 0) given[k] = vals;
+    }
+    let segErrors: string[] = [];
+    if (Object.keys(given).length > 0) [client, segErrors] = clientFromSegments(given, SEG_AXIS);
+    else client = new Map();
     errors.push(...segErrors);
     if (raw["company"] !== undefined && raw["company"] !== null && typeof raw["company"] !== "string") errors.push("profile: 'company' must be text");
     if (errors.length > 0) throw new InputError(errors.join("; "));
@@ -254,7 +275,7 @@ export function readProfile(raw: unknown): Profile {
   } else {
     throw new InputError(`profile: give "segments" as {axis: segment}, such as {"size": "mid-market"} (axes: ${AXES.join(", ")})`);
   }
-  if (client.size === 0) throw new InputError(`profile: no segment could be read from it${dropped.length > 0 ? ` (${dropped.join("; ")})` : ""}`);
+  if (client.size === 0 && shape === "renewals") throw new InputError(`profile: no segment could be read from it${dropped.length > 0 ? ` (${dropped.join("; ")})` : ""}`);
   const company = shape === "audit" && typeof raw["company"] === "string" ? raw["company"].trim() : "";
   return {
     company: company || null, shape,
@@ -438,8 +459,10 @@ function sortKeys(value: unknown): unknown {
   return value;
 }
 
-/** Tailor the run in outDir: the section goes under the report's title, and profile_tailoring.json beside it. */
-export function apply(profile: Profile, outDir: string, report: string, guidancePath = GUIDANCE_PATH): Record<string, unknown> {
+/** Tailor the run in outDir: the section goes under the report's title, and profile_tailoring.json beside it.
+ * A profile that names no segment changes nothing: the run stays as it is without --profile, and null is returned. */
+export function apply(profile: Profile, outDir: string, report: string, guidancePath = GUIDANCE_PATH): Record<string, unknown> | null {
+  if (Object.keys(profile.client).length === 0) return null;
   const guidance = JSON.parse(readFileSync(guidancePath, "utf8")) as Guidance;
   const result = tailor(profile, guidance, outDir);
   const section = render(result);

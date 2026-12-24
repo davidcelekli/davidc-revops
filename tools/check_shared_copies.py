@@ -33,6 +33,9 @@ SHARED_NAMES = ("revops_labels.py", "test_revops_labels.py", "push_to_redash.py"
                 "revops_profile.py", "test_revops_profile.py", "case_match.py",
                 "close_export.py")
 SEARCH_ROOTS = ("skills", "examples")
+# A group whose file one skill owns: that copy is the right version, whatever most copies say, so --sync
+# spreads the owner's change instead of voting it down (16 skill copies would always outvote it).
+OWNERS = {"case_match.py": os.path.join("skills", "revops-complete-audit", "scripts", "case_match.py")}
 
 
 def find_groups(root, names=SHARED_NAMES, search_roots=SEARCH_ROOTS):
@@ -53,13 +56,16 @@ def digest(path):
         return hashlib.sha256(fh.read()).hexdigest()
 
 
-def check_group(root, paths):
-    """Return (majority_digest or None, {digest: [paths]})."""
+def check_group(root, paths, owner=None):
+    """Return (majority_digest or None, {digest: [paths]}). With an owner among the paths, the owner's
+    version stands in for the majority."""
     by_digest = {}
     for rel in paths:
         by_digest.setdefault(digest(os.path.join(root, rel)), []).append(rel)
     if len(by_digest) <= 1:
         return (next(iter(by_digest), None), by_digest)
+    if owner in paths:
+        return digest(os.path.join(root, owner)), by_digest
     ranked = sorted(by_digest.items(), key=lambda kv: -len(kv[1]))
     # A tie (e.g. 3 vs 3, or 1 vs 1) has no majority: refusing to guess is the
     # point, since the newer copy is as likely to be the fix as the bug.
@@ -82,14 +88,15 @@ def run(root, sync=False):
     for name, paths in find_groups(root).items():
         if len(paths) < 2:
             continue
-        majority, by_digest = check_group(root, paths)
+        majority, by_digest = check_group(root, paths, OWNERS.get(name))
         entry = {"name": name, "copies": len(paths), "ok": len(by_digest) == 1, "variants": []}
         for d, members in sorted(by_digest.items(), key=lambda kv: -len(kv[1])):
             entry["variants"].append({"sha256": d[:12], "majority": d == majority, "files": members})
         if not entry["ok"]:
             report["drifted"] += 1
             if sync and majority:
-                source = os.path.join(root, by_digest[majority][0])
+                owner = OWNERS.get(name)
+                source = os.path.join(root, owner if owner in by_digest[majority] else by_digest[majority][0])
                 for d, members in by_digest.items():
                     if d != majority:
                         for rel in members:
