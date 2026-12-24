@@ -156,6 +156,8 @@ Public companies' standard structures differ: ServiceNow subscriptions typically
 - [Non-standard deal share](../metrics/non-standard-deal-share.md): how often deals leave the standard, and which way.
 - Redline rate: share of deals with contract redlines, by segment.[^unsourced]
 
+Templates for terms the desk approves and tracks: [MFN clause review](../templates/mfn-clause-review.md) and [Booking rules](../templates/booking-rules.md).
+
 ### Discount guidelines and approval chains
 
 The approval matrix says who may approve which discount. Fill in the [discount approval matrix](../templates/discount-approval-matrix.md). Published examples run from a 2013 enterprise software vendor (reps up to 20%, three management levels up to 30%, 40% and 60%, the chief executive above)[^larkinwp] to a vendor training example (sales manager above 25%, senior VP above 50%, legal in parallel).[^sfappr] One operator's chain is in the Operator view. These are examples, not benchmarks; the full comparison is on [Unclear discount authority](../failure-modes/unclear-discount-authority.md).

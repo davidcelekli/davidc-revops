@@ -155,6 +155,8 @@ One public company's own buying page: purchase request five days to over three w
 
 - [Close-date push rate](../metrics/close-date-push-rate.md) by push reason; [commit slip rate](../metrics/commit-slip-rate.md) with and without a close plan; [sales cycle length](../metrics/sales-cycle-length.md) with procurement time shown.
 
+Find out who signs, and up to what amount, with the [signing authority checklist](../templates/buyer-signing-authority-checklist.md).
+
 ### Security review: questionnaires, reports and trust centres
 
 In the operator's experience a review took one of three forms:[^operator]

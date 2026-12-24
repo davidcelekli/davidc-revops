@@ -264,8 +264,11 @@ license: MIT
 
 * [Automation change-control checklist](templates/automation-change-control-checklist.md) - A checklist for changing CRM and GTM automations safely: request, design, sandbox build, canary test, full test, release notes and rollback.
 * [Board deck outline and all-hands revenue slide set](templates/board-and-all-hands-deck-outline.md) - A fill-in skeleton for the revenue section of a board deck and an all-hands deck, each slide tied to a dashboard and a metric definition.
+* [Booking rules: when a deal counts as booked](templates/booking-rules.md) *(draft)* - A fill-in policy for when an opportunity may be marked closed won and counted as a booking: the paper required, who checks it, the date it books on and quarter-end cut-off.
+* [Who signs at the buyer: signing authority checklist](templates/buyer-signing-authority-checklist.md) *(draft)* - A checklist for finding out, before procurement, who at the buyer may sign a contract of this size, and for checking the signature before the deal is booked.
 * [Closed-won handoff package](templates/closed-won-handoff-package.md) - The fields and documents that travel from sales to onboarding and customer success, and to billing and finance, when a deal closes.
 * [Comp plan change checklist by country](templates/comp-plan-change-checklist.md) *(draft)* - A country-by-country checklist of the agreement, consent, paperwork and timing a commission plan change needs before it takes effect, with the source for each line.
+* [Customer communication rule](templates/customer-communication-rule.md) *(draft)* - A rule and checklist for what never reaches a customer: internal discount authority and margins, other customers' data and prices, and unreleased roadmap promises, across people, documents and AI tools.
 * [Customer health score spec](templates/customer-health-score-spec.md) - A fill-in spec for a customer health score, with inputs, weights, bands, actions, and a method to calibrate it against churn using snapshots, a lift table and AUC.
 * [Dashboard spec](templates/dashboard-spec.md) - A one-page spec to write before building any dashboard: the question, audience, metric definitions, filters, chart choices, refresh, owner and retirement rule.
 * [Deal desk intake form and SLA](templates/deal-desk-intake-form.md) - The fields a rep fills in to request a deal desk review, the service levels by request type, and the escalation rules.
@@ -274,9 +277,11 @@ license: MIT
 * [GTM data dictionary](templates/gtm-data-dictionary.md) - A fill-in data dictionary for the go-to-market objects (account and hierarchy, contact, lead, opportunity, line items, contract, subscription and usage, renewal, case) with key fields, types, owners, stage requirements and source of truth.
 * [Lead and account routing rules spec](templates/lead-account-routing-spec.md) - A fill-in spec for routing leads and accounts: inputs, account matching, ordered rules, round robin and territory, SLAs, fallbacks, reclaim and change control.
 * [Lost-deal revisit rules](templates/lost-deal-revisit-rules.md) *(draft)* - A fill-in table that turns each loss reason into a revisit date, an owner and a do-not-revisit rule, plus the closed-lost fields that make returns measurable.
+* [MFN clause review](templates/mfn-clause-review.md) *(draft)* - A review sheet for most-favoured-customer (MFN) pricing clauses: what the clause compares, what triggers it, its carve-outs, who approves it and how it is tracked after signature.
 * [Month-end lookback and QBR agenda](templates/month-end-lookback-and-qbr-agenda.md) - Fill-in agendas for the monthly lookback and the internal quarterly business review, with sales and customer success versions.
 * [Opportunity stage definitions](templates/opportunity-stage-definitions.md) - Fill-in stage tables for new business, expansion and renewal opportunities: buyer milestone, entry and exit criteria, required fields, forecast category and probability.
 * [Weekly pipeline hygiene checklist and report spec](templates/pipeline-hygiene-checklist.md) - The weekly checklist RevOps runs before the forecast call, and the spec for each exception report it uses.
+* [Reference programme policy](templates/reference-programme-policy.md) *(draft)* - A fill-in policy for customer references: who is eligible, who approves each request, how often one customer can be asked, what is offered in return and how public endorsements are disclosed.
 * [Reforecast trigger matrix](templates/reforecast-trigger-matrix.md) *(draft)* - A fill-in table of the plan's assumptions, the trigger that watches each one, its band, owner and response, with plan version naming.
 * [Renewal playbook and churn reason codes](templates/renewal-playbook-and-churn-codes.md) - A renewal timeline from T-120 (T-180 for large or complex renewals) to the renewal date, the renewal record set-up, renewal outcomes, and a list of avoidable and unavoidable churn reason codes.
 * [Revenue metrics in SQL](templates/revenue-metrics-sql.md) - ANSI SQL for ARR, the net new ARR bridge, GRR, NRR, logo churn, win rate, pipeline coverage, sales cycle, CAC payback and magic number, against a simple generic warehouse schema.
@@ -492,11 +497,13 @@ license: MIT
 * [Clay: How we built our GTM engineering function](sources/clay-gtm-engineering-function-2026.md)
 * [Clay pricing memo (internal, published)](sources/clay-pricing-memo-2026.md)
 * [Civil Rights Litigation Clearinghouse: McReynolds v. Merrill Lynch & Co. case summary](sources/clearinghouse-mcreynolds-merrill-settlement.md)
+* [Clemson University contract signature authority policy](sources/clemson-contract-signature-authority.md)
 * [An experiment in graphical perception](sources/cleveland-mcgill-1986-graphical-perception.md)
 * [Clouded Judgement 12.26.25 - Exuberance Returning](sources/clouded-judgement-2025-12-26.md)
 * [Clouded Judgement: A look back at Q1 '25 public cloud software earnings](sources/clouded-judgement-q1-2025.md)
 * [Clozd: 5 lies your CRM is telling you about your buyers](sources/clozd-crm-loss-reasons.md)
 * [Clozd: win-loss analysis guide](sources/clozd-win-loss-guide.md)
+* [CMA guidance on the Vertical Agreements Block Exemption Order (CMA166, 2022)](sources/cma-vabeo-guidance-2022.md)
 * [CMS task order: Technical eligibility before price tradeoff source](sources/cms-technical-eligibility.md)
 * [France: Labour Code article L2312-8 (works council consultation)](sources/code-travail-l2312-8-cse.md)
 * [Coffee: how to implement MEDDIC inside Salesforce](sources/coffee-meddic-in-salesforce.md)
@@ -505,6 +512,7 @@ license: MIT
 * [2026 Sales Engineering Compensation & Workload Report](sources/consensus-se-report-2026.md)
 * [Clay business breakdown](sources/contrary-clay-2025.md)
 * [Cutting Edges 2026: frontier labs' revenue and inflated AI ARR](sources/contrary-cutting-edges-2026.md)
+* [Cornell Legal Information Institute: apparent authority](sources/cornell-lii-apparent-authority.md)
 * [Corporate Visions: using customer feedback to find seller blind spots](sources/corporate-visions-win-loss-feedback.md)
 * [Corporate Visions: how to conduct win-loss analysis](sources/corporate-visions-win-loss-guide.md)
 * [COSO Internal Control–Integrated Framework](sources/coso-internal-control-framework.md)
@@ -556,6 +564,7 @@ license: MIT
 * [Elastic N.V. Form 10-Q for quarter ended 31 Oct 2026](sources/elastic-10q-q2-fy27.md)
 * [Elastic: fiscal 2025 guidance cut after sales segmentation changes](sources/elastic-fy2025-guidance.md)
 * [Etsy Form 10-K for FY2025](sources/etsy-10k-fy25.md)
+* [Commission Regulation (EU) 2016/1905 adopting IFRS 15](sources/eu-ifrs15-regulation-2016-1905.md)
 * [EU: Pay Transparency Directive (EU) 2023/970](sources/eu-pay-transparency-directive-2023-970.md)
 * [Evolv Technologies: 10-K for fiscal 2025](sources/evolv-10k-fy2025.md)
 * [Federal Acquisition Regulation 16.504 on indefinite-quantity contracts](sources/far-indefinite-quantity.md)
@@ -603,6 +612,8 @@ license: MIT
 * [Freshworks Form 10-K FY2025](sources/frsh-10k-2025.md)
 * [Financial Times: Visual Vocabulary](sources/ft-visual-vocabulary.md)
 * [FTC: CAN-SPAM Act compliance guide for business](sources/ftc-can-spam-compliance-guide.md)
+* [FTC: Endorsement Guides, what people are asking](sources/ftc-endorsement-faq.md)
+* [FTC Endorsement Guides, 16 CFR Part 255 (2023 revision)](sources/ftc-endorsement-guides-16-cfr-255.md)
 * [Fullcast: pipeline change report](sources/fullcast-pipeline-change.md)
 * [Gainsight: customer success team planning and cost benchmarks](sources/gainsight-cs-cost-2016.md)
 * [Gainsight: highlights from the Customer Success Index 2023](sources/gainsight-cs-index-2023.md)
@@ -622,6 +633,7 @@ license: MIT
 * [GitLab All-Company Meetings](sources/gitlab-all-company-meetings.md)
 * [GitLab Handbook: channel operations](sources/gitlab-channel-operations.md)
 * [GitLab Handbook: channel partners, working with GitLab](sources/gitlab-channel-working-with-gitlab.md)
+* [GitLab Code of Business Conduct and Ethics (2026)](sources/gitlab-code-of-conduct-2026.md)
 * [GitLab Handbook: commercial sales enablement (customer journey)](sources/gitlab-commercial-enablement.md)
 * [Commercial Sales Manager Operating Rhythm](sources/gitlab-commercial-manager-operating-rhythm.md)
 * [GitLab Handbook: company KPIs](sources/gitlab-company-kpis.md)
@@ -629,12 +641,14 @@ license: MIT
 * [GitLab Handbook: cadence calls and executive business reviews](sources/gitlab-csm-cadence-ebr.md)
 * [GitLab Handbook: CSM onboarding](sources/gitlab-csm-onboarding.md)
 * [GitLab Handbook: CSM renewals](sources/gitlab-csm-renewals.md)
+* [GitLab Handbook (deleted 2024): customer advocacy sales support](sources/gitlab-customer-advocacy-sales-support-2024.md)
 * [GitLab Handbook: customer assurance activities](sources/gitlab-customer-assurance.md)
 * [GitLab Handbook: customer health scoring](sources/gitlab-customer-health-scoring.md)
 * [GitLab Handbook: sales guide to collaborating with legal](sources/gitlab-customer-negotiations.md)
 * [GitLab Handbook: deal desk and order management KPI results](sources/gitlab-deal-desk-kpis.md)
 * [GitLab Handbook: Deal Desk](sources/gitlab-deal-desk.md)
 * [Enterprise Area Sales Manager Handbook](sources/gitlab-enterprise-manager-operating-rhythm.md)
+* [GitLab Handbook: growth community programs (customer references)](sources/gitlab-growth-community-programs.md)
 * [GitLab handbook: financial planning and analysis](sources/gitlab-handbook-fpa.md)
 * [GitLab Handbook: go-to-market resources (opportunity types and stages)](sources/gitlab-handbook-gtm-stages.md)
 * [GitLab Handbook: lead lifecycle management](sources/gitlab-handbook-lead-lifecycle.md)
@@ -650,6 +664,8 @@ license: MIT
 * [GitLab Handbook: transitioning accounts from pre-sales to post-sales](sources/gitlab-presales-postsales-transition.md)
 * [GitLab Handbook: procurement](sources/gitlab-procurement.md)
 * [GitLab Handbook: product principles, product-qualified leads](sources/gitlab-product-principles-pql.md)
+* [GitLab Handbook (deleted 2024): customer reference programme external nomination](sources/gitlab-reference-external-nomination-2024.md)
+* [GitLab Handbook: SAFE framework](sources/gitlab-safe-framework.md)
 * [GitLab Handbook: Sales Commissions](sources/gitlab-sales-commissions-job-family.md)
 * [GitLab: fiscal 2021 sales compensation plan (archived handbook)](sources/gitlab-sales-comp-plan-fy21.md)
 * [GitLab Handbook: Sales Development](sources/gitlab-sales-development-handbook.md)
@@ -662,6 +678,7 @@ license: MIT
 * [GitLab Handbook: technical win](sources/gitlab-technical-win.md)
 * [GitLab Handbook: VP, Field Operations](sources/gitlab-vp-field-operations-job.md)
 * [Glean Surpasses $300M ARR](sources/glean-300m-press.md)
+* [George Mason University Policy 1147: signature authority for university contracts](sources/gmu-signature-authority-1147.md)
 * [Proper scoring rules and the Brier score](sources/gneiting-raftery-proper-scores.md)
 * [Gong Labs: an army of champions is a must](sources/gong-army-of-champions.md)
 * [Gong: BANT](sources/gong-bant.md)
@@ -675,6 +692,7 @@ license: MIT
 * [A new look at free-to-paid conversion](sources/growth-unhinged-free-to-paid-2026.md)
 * [Growth Unhinged: Do you need a GTM engineer?](sources/growth-unhinged-gtm-engineer-2025.md)
 * [2026 State of B2B GTM report](sources/growth-unhinged-state-of-gtm-2026.md)
+* [GSAR 552.238-81 Price Reductions clause (GSA)](sources/gsar-552-238-81-price-reductions.md)
 * [GitLab Form 10-K FY2026](sources/gtlb-10k-fy2026.md)
 * [Guidewire Software 10-K (fiscal 2023)](sources/guidewire-10k-fy2023.md)
 * [Your customer health score is probably astrology: here's how to test it](sources/hackernoon-health-score.md)
@@ -810,6 +828,7 @@ license: MIT
 * [Morgan and Rego: The value of different customer satisfaction and loyalty metrics in predicting business performance (2006)](sources/morgan-rego-2006-mksc-loyalty-metrics.md)
 * [Lincoln Murphy: the handoff is where CS goes to die](sources/murphy-handoff-2026.md)
 * [NAASE: Sales Engineering Signals 2025](sources/naase-se-signals-2025.md)
+* [National Instruments Corp. Form 10-K for 2022](sources/national-instruments-10k-2022.md)
 * [Gupta et al.: AUTOSUMM, automatic call summaries at a bank (ACL 2025)](sources/natwest-autosumm-2025.md)
 * [NBC News: Merrill Lynch agrees to settle racial bias suit for $160 million](sources/nbc-merrill-160m-settlement-2013.md)
 * [Defection Detection: Measuring and Understanding the Predictive Accuracy of Customer Churn Models](sources/neslin-et-al-defection-detection-2006.md)
@@ -822,6 +841,7 @@ license: MIT
 * [Okta: 10-K for fiscal 2022](sources/okta-10k-fy2022.md)
 * [Okta: 10-K for fiscal 2026](sources/okta-10k-fy2026.md)
 * [Okta: Q2 fiscal 2023 earnings call](sources/okta-q2-fy2023-call.md)
+* [OneStream, Inc. Form 10-K for 2025](sources/onestream-10k-2025.md)
 * [OnlyCFO: 2026 State of GTM benchmarks](sources/onlycfo-state-of-gtm-2026.md)
 * [The State of Onboarding 2026](sources/onramp-2026.md)
 * [1 million businesses putting AI to work](sources/openai-1m-businesses-2025.md)
@@ -864,6 +884,7 @@ license: MIT
 * [Progress Software: preliminary fourth quarter fiscal 2026 results](sources/progress-q4-fy2026-preliminary.md)
 * [Progyny: 10-K for 2025](sources/progyny-10k-2025.md)
 * [Everpure (PSTG): 10-K for fiscal 2026](sources/pstg-10k-fy2026.md)
+* [PwC Viewpoint revenue guide: 2.6 Identifying the contract (2025)](sources/pwc-viewpoint-identifying-contract-2025.md)
 * [Qualtrics: Transactional vs relational NPS](sources/qualtrics-relational-transactional-nps-2021.md)
 * [QuotaPath: clawback policy playbook](sources/quotapath-clawbacks.md)
 * [Rackham: SPIN Selling, and Huthwaite on the research behind it](sources/rackham-spin-selling.md)
@@ -1031,6 +1052,7 @@ license: MIT
 * [Vercel's AI sales agents (Jeanne Grosser)](sources/tunguz-vercel-lead-agent-2025.md)
 * [Twilio Inc. Form 10-K (year ended Dec 31, 2025)](sources/twilio-10k-2025.md)
 * [Twilio S-1 (October 2016)](sources/twilio-s1-2016.md)
+* [UiPath, Inc. Form 10-K for fiscal 2026](sources/uipath-10k-fy2026.md)
 * [UiPath: first quarter fiscal 2025 earnings call transcript](sources/uipath-q1-fy2025-call.md)
 * [UK: Employment Rights Act 1996 sections 1 and 4 (written particulars)](sources/uk-era-1996-written-particulars.md)
 * [UK: Employment Rights Act 2025 section 28 (restricted variations)](sources/uk-era-2025-s28-restricted-variations.md)

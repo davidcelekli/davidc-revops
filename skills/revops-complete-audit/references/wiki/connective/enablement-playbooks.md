@@ -178,6 +178,8 @@ page reads that as favouring playbooks that give reps an insight to tailor over 
 - [Enablement content usage](../metrics/enablement-content-usage.md): whether reps open the content that exists.
 - [SLA compliance rate](../metrics/sla-compliance-rate.md): whether the written SLAs are met.
 
+What never reaches a customer is stated once in the [Customer communication rule](../templates/customer-communication-rule.md).
+
 ### Where it lives, who owns it and how it stays current
 
 In a CRM vendor's survey, reps
