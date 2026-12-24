@@ -8,7 +8,7 @@ generated: { by: "agent/claude-opus-5-5", at: "2026-12-18T00:00:00Z" }
 sources:
   - { id: gitstages, resource: /sources/gitlab-handbook-gtm-stages.md }
   - { id: phsales, resource: /sources/posthog-handbook-new-sales.md }
-  - { id: phcrm, resource: /sources/posthog-handbook-crm.md }
+  - { id: phcrm, resource: /sources/posthog-crm-handbook.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
   - { id: fleet, resource: /sources/fleet-handbook-closed-lost.md }
 x-revops-relations:

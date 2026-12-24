@@ -55,14 +55,15 @@ jobs:
   bench-ratchet:
     # Runs every skill on a few benchmark worlds and fails if a check that passed in the frozen baseline now fails,
     # a known failure now passes without bench/ratchet.json being updated, or checks were removed. Adapter grading
-    # only; the full bench gate still applies. The five worlds cover 1,024 of the 1,042 skill and finding pairs.
+    # only; the full bench gate still applies. The nine worlds cover all 1,042 skill and finding pairs: the first five
+    # cover 1,024, and the last four were added for the 18 cpq, billing, deal-desk, onboarding and renewals pairs they miss.
     name: bench ratchet (${{ matrix.world }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        world: [ashgrove, voltumi, tradozzle, shiftaloe, scaffoldine]
+        world: [ashgrove, voltumi, tradozzle, shiftaloe, scaffoldine, byrovand, mopsworth, spotvelde, synthellor]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

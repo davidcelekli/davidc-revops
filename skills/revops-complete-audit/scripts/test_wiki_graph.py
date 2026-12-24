@@ -195,6 +195,53 @@ class Bundle(unittest.TestCase):
                       edges)
 
 
+class Duplicates(Bundle):
+    SRC_BODY = "## What it is\n\nx\n\n## What it supports\n\nx\n\n## Limits and bias\n\nx\n"
+
+    def source(self, rel, title, url):
+        self.put(rel, page(
+            "type: Source\ntitle: \"%s\"\nresource: %s\nx-revops-published: \"2026\"\n"
+            "x-revops-read: \"2026-12-10\"\nx-revops-evidence: company\nx-revops-licence: x" % (title, url),
+            self.SRC_BODY))
+
+    def test_two_source_pages_for_one_document_are_an_error(self):
+        self.good_bundle()
+        self.source("sources/a.md", "Handbook: CRM", "https://www.example.com/handbook/crm/")
+        self.source("sources/b.md", "Handbook: managing the CRM", "https://example.com/Handbook/CRM#loss")
+        errs = [m for m in self.errors() if "same document" in m]
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("/sources/a.md", errs[0])
+
+    def test_different_query_strings_are_different_documents(self):
+        self.good_bundle()
+        self.source("sources/a.md", "Report one", "https://example.com/r?id=1")
+        self.source("sources/b.md", "Report two", "https://example.com/r?id=2")
+        self.assertEqual(self.errors(), [])
+
+    def test_same_title_within_a_type_is_an_error_but_not_across_types(self):
+        self.good_bundle()
+        self.source("sources/a.md", "No exit criteria", "https://example.com/a")
+        self.assertEqual(self.errors(), [])
+        self.put("failure-modes/no-exit-2.md", page(
+            "type: Failure Mode\ntitle: No exit  criteria!\nx-revops-severity: high\nx-revops-effort: M",
+            FM_BODY))
+        errs = [m for m in self.errors() if "same title" in m]
+        self.assertEqual(len(errs), 1, errs)
+
+    def test_a_relation_stated_twice_is_an_error(self):
+        self.good_bundle()
+        self.put("metrics/stage-conversion.md", page(
+            "type: Metric\ntitle: Stage conversion\nx-revops-relations:\n"
+            "  - { rel: measures, to: /areas/sales.md }\n  - { rel: measures, to: ../areas/sales.md }", MET_BODY))
+        self.assertEqual([m for m in self.errors() if "twice" in m], ["relation stated twice: measures /areas/sales.md"])
+
+    def test_source_key(self):
+        self.assertEqual(wg.source_key("HTTPS://WWW.Example.com/A/"), "example.com/a")
+        self.assertEqual(wg.source_key("example.com/a?x=1#f"), "example.com/a?x=1")
+        self.assertIsNone(wg.source_key(""))
+        self.assertIsNone(wg.source_key("operator interview"[:0]))
+
+
 class Layers(Bundle):
     def stage(self, order="2", summary="Short."):
         body = "".join("## %s\n\n%s\n\n" % (h, summary if h == "Summary" else "x")

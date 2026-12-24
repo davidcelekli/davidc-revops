@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-24 (duplicate check)
+
+* **Update**: merged two Source pages that described the same PostHog CRM handbook page into [one](sources/posthog-crm-handbook.md); the pages that cited the second now cite it. The wiki check now fails on two Source pages for one document, two pages of a type with the same title, and a relation stated twice on a page.
+
 ## 2026-12-24 (policy templates)
 
 * **Creation**: Five templates for rules the areas referred to but no page set out: [Booking rules](templates/booking-rules.md) (when a deal counts as booked, kept apart from when a contract exists under ASC 606 and IFRS 15), [Who signs at the buyer](templates/buyer-signing-authority-checklist.md), [MFN clause review](templates/mfn-clause-review.md), [Reference programme policy](templates/reference-programme-policy.md) and the [Customer communication rule](templates/customer-communication-rule.md) (no discount authority, other customers' data or unreleased roadmap reaches a customer). 17 new source pages, all read in their originals: the GSA price reductions clause, the UK CMA's guidance on parity clauses, three filings naming MFN terms, two US public universities' signature-authority policies, Cornell's apparent-authority entry, PwC's guide to identifying a contract, IFRS 15 as adopted in the EU, the FTC Endorsement Guides and its FAQ, and GitLab's reference, SAFE and code-of-conduct pages (two of them deleted in 2024 and marked historical); GitLab's order-processing source page gained its booking rules. No `unsourced` marker was added. Where no source was found the pages say so: no published cap on how often a reference is asked, no filing that quantifies an MFN clause's cost, no private-company signing policy, and nothing on keeping discount bands from customers, which is stated as the company's own rule. Each template is linked from its owning area page. All new pages are drafts until the maintainer reviews them.
