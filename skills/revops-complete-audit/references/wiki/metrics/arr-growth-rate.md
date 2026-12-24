@@ -27,6 +27,13 @@ sources:
   - { id: cmacv, resource: /sources/chartmogul-acv-guide-2020.md }
   - { id: stripeacv, resource: /sources/stripe-acv-guide-2026.md }
   - { id: scg26, resource: /sources/saas-capital-growth-2026.md }
+  - { id: bmk, resource: /sources/benchmarkit-2025-site.md }
+  - { id: bmkr, resource: /sources/benchmarkit-2025.md }
+  - { id: cj25, resource: /sources/clouded-judgement-2025-12-26.md }
+  - { id: cjcomps, resource: /sources/cj-public-comps-2026-10.md }
+  - { id: a16zapps, resource: /sources/a16z-ai-app-revenue-2025.md }
+  - { id: bvpai, resource: /sources/bvp-state-of-ai-2025.md }
+  - { id: pacesetter, resource: /sources/saastr-iconiq-pacesetter-2026.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
 x-revops-relations:
   - { rel: measures, to: /connective/reporting-dashboards.md }
@@ -55,16 +62,27 @@ Each quarter, from the ARR balance at quarter end and the balance four quarters 
 
 ## Benchmarks
 
-This page adds rows by ARR band and survey that are not already in the growth table on [Net new ARR](net-new-arr.md). That table holds SaaS Capital's 2026 median (22%),[^scg26] Benchmarkit's 2025 figures and the AI-native comparison at $1–5M ARR.
+Growth medians differ by tens of points between ARR bands, backing and pricing, so compare against the closest cohort. [Net new ARR](net-new-arr.md) points here for its benchmarks.
 
 | Cohort | Value | Date and sample | Source | Evidence type |
 |---|---|---|---|---|
+| private B2B SaaS, 1,000+ companies | Median ARR growth 22%; bootstrapped 20%, equity-backed 25% | 2026 | SaaS Capital[^scg26] | survey |
+| private B2B SaaS | Median growth 26%; top quartile 50% | 2025 | Benchmarkit[^bmk] | survey |
+| private B2B SaaS by backing and pricing | VC-backed 30%, PE-backed 13%; usage-based 44% against subscription 25% | 2025 report, 2024 growth | Benchmarkit[^bmkr] | survey |
+| public cloud software | Median next-twelve-month growth 12% | 2025-12-26 | Clouded Judgement[^cj25] | practitioner |
+| what one investor wants at Series A | Compound monthly growth ≥15% below $1M ARR, ≥10% above | 2021 | Craft Ventures[^sacksm] | practitioner |
+| 800 B2B SaaS companies | Top quartile 300% a year below $1M ARR | 2025 | Poyar[^poyar] | survey |
+| same survey | AI-native median growth 110% against 40% for other SaaS at $1–5M ARR | 2025 | Poyar[^poyar] | survey |
+| companies a16z saw | Median enterprise AI app above $2M ARR in its first year (old best-in-class: $1M) | 2025 | a16z[^a16zapps] | practitioner |
+| ten fastest AI startups ("Supernovas") | About $40M ARR in year one, $125M in year two | 2025 | Bessemer[^bvpai] | practitioner |
+| public cloud companies | Median LTM revenue growth 16% | 2026-10 | Clouded Judgement[^cjcomps] | practitioner |
+| ICONIQ's fastest-growing cohort ("Pacesetters") | About 900% growth below $10M ARR, 115% above $100M | 2026, secondary write-up of a gated report | SaaStr on ICONIQ[^pacesetter] | practitioner |
 | Private B2B SaaS, all | median 25% in 2024, down from 30% in 2023 | 2025-06 report; self-reported survey | SaaS Capital[^scg25] | survey |
 | Same, by size | 25% growth is below median at $2M ARR and above median at $20M ARR | same | SaaS Capital[^scg25] | survey |
 | Private SaaS | ARR growth 15% in 2024, projected 20% for 2025 | 2025-11 report | KeyBanc and Sapphire[^sapphire] | survey |
 | Private software, median ARR $22M | median growth 24% in 2025 | 2026-11, small sample, secondary summary | KeyBanc via SaaStr[^keybanc] | practitioner |
 | B2B software by ARR band, second half of 2025 | year-over-year ARR growth: under $50M 111%; $50–100M 91%; $100M+ 33% | 2026, investor report, read from chart labels | ICONIQ[^iconiq] | practitioner (investor survey) |
-| B2B SaaS by ARR band | under $1M 75%; $5–20M 30%; $20–50M 35%; over $50M 15% (labelled "growth", not stated as median; $1–5M is on Net new ARR) | 2025-11, 800+ companies | High Alpha via Poyar[^poyar] | survey |
+| B2B SaaS by ARR band | under $1M 75%; $5–20M 30%; $20–50M 35%; over $50M 15% (labelled "growth", not stated as median; $1–5M is in the row above) | 2025-11, 800+ companies | High Alpha via Poyar[^poyar] | survey |
 | AI-native companies by ARR band | median 100% under $1M; 90% at $5–20M; 60% at $20–50M; 40% over $50M | same | High Alpha via Poyar[^poyar] | survey |
 | Respondents to a product benchmarks survey | about one-fifth growing at least 75% a year | 2023 | OpenView[^openview] | survey |
 
@@ -115,3 +133,10 @@ This page adds rows by ARR band and survey that are not already in the growth ta
 [^stripeacv]: Stripe, "Annual contract value (ACV) in SaaS", 2026-01-21 (vendor).
 [^scg26]: SaaS Capital, "2026 private B2B SaaS company growth rate benchmarks", 2026.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
+[^bmk]: Benchmarkit, 2025 B2B SaaS benchmarks web report (2024 data), 2025.
+[^bmkr]: Benchmarkit, "2025 B2B SaaS performance metrics benchmarks" (full report), 2025.
+[^cj25]: Ball, "Clouded Judgement 12.26.25", 2025-12-26 (public cloud medians).
+[^cjcomps]: Ball, Clouded Judgement weekly comps, 2026-10-30.
+[^a16zapps]: Moore and Andrusko, "What Working Means in the Era of AI Apps", a16z, 2025-06-06.
+[^bvpai]: Bessemer, "The State of AI 2025", 2025-08-13.
+[^pacesetter]: Lemkin, SaaStr, on ICONIQ's Pacesetter Index (secondary), 2026-09-18.

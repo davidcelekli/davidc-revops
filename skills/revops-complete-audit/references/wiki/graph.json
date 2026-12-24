@@ -28922,6 +28922,12 @@
     },
     {
       "from": "/failure-modes/agent-workflows-without-an-owner.md",
+      "to": "/sources/bccrt-moffatt-v-air-canada-2024.md",
+      "rel": "cites",
+      "note": "crt"
+    },
+    {
+      "from": "/failure-modes/agent-workflows-without-an-owner.md",
       "to": "/sources/forrester-revops-challenges-2026.md",
       "rel": "cites",
       "note": "forr26"
@@ -28966,6 +28972,12 @@
       "from": "/failure-modes/agent-workflows-without-an-owner.md",
       "to": "/metrics/automation-failure-rate.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/agent-workflows-without-an-owner.md",
+      "to": "/cases/public-air-canada-chatbot-liability.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -29156,6 +29168,24 @@
     },
     {
       "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/sources/sec-computer-associates-litrel-2004.md",
+      "rel": "cites",
+      "note": "calitrel"
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/sources/sec-synchronoss-2022.md",
+      "rel": "cites",
+      "note": "synpr"
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/sources/sec-synchronoss-bandini-order-2022.md",
+      "rel": "cites",
+      "note": "synorder"
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
       "to": "/sources/worldcc-contract-mgmt-2025.md",
       "rel": "cites",
       "note": "worldcc"
@@ -29170,6 +29200,18 @@
       "from": "/failure-modes/booked-deal-differs-from-contract.md",
       "to": "/metrics/booking-accuracy.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/cases/public-computer-associates-unsigned-contracts.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/booked-deal-differs-from-contract.md",
+      "to": "/cases/public-synchronoss-side-letters.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -29522,6 +29564,12 @@
     },
     {
       "from": "/failure-modes/comp-pays-wrong-behaviour.md",
+      "to": "/sources/doj-wells-fargo-statement-of-facts-2020.md",
+      "rel": "cites",
+      "note": "wfsof"
+    },
+    {
+      "from": "/failure-modes/comp-pays-wrong-behaviour.md",
       "to": "/sources/echai-hybrid-comp.md",
       "rel": "cites",
       "note": "echai"
@@ -29584,6 +29632,12 @@
       "from": "/failure-modes/comp-pays-wrong-behaviour.md",
       "to": "/metrics/quota-attainment.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/comp-pays-wrong-behaviour.md",
+      "to": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -30224,6 +30278,18 @@
     },
     {
       "from": "/failure-modes/early-discounting.md",
+      "to": "/sources/sec-hp-pull-ins-order-2020.md",
+      "rel": "cites",
+      "note": "hp"
+    },
+    {
+      "from": "/failure-modes/early-discounting.md",
+      "to": "/sources/sec-marvell-pull-ins-order-2019.md",
+      "rel": "cites",
+      "note": "marvell"
+    },
+    {
+      "from": "/failure-modes/early-discounting.md",
       "to": "/sources/yc-koomen-enterprise-sales-2024.md",
       "rel": "cites",
       "note": "koomen"
@@ -30237,6 +30303,18 @@
     {
       "from": "/failure-modes/early-discounting.md",
       "to": "/areas/deal-desk.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/early-discounting.md",
+      "to": "/cases/public-hp-quarter-end-discount-pattern.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/early-discounting.md",
+      "to": "/cases/public-marvell-quarter-end-pull-ins.md",
       "rel": "link",
       "note": ""
     },
@@ -30332,8 +30410,20 @@
     },
     {
       "from": "/failure-modes/fixed-coverage-rule.md",
+      "to": "/sources/sec-spruce-power-xl-fleet-order-2023.md",
+      "rel": "cites",
+      "note": "xlsec"
+    },
+    {
+      "from": "/failure-modes/fixed-coverage-rule.md",
       "to": "/metrics/pipeline-coverage.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/fixed-coverage-rule.md",
+      "to": "/cases/public-xl-fleet-stale-pipeline.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -31814,9 +31904,33 @@
     },
     {
       "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/sources/gameworldobserver-unity-runtime-fee-2023.md",
+      "rel": "cites",
+      "note": "gwo"
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
       "to": "/sources/salesforce-pricing-update-2025.md",
       "rel": "cites",
       "note": "sfprice"
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/sources/techcrunch-unity-u-turn-2023.md",
+      "rel": "cites",
+      "note": "tc"
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/sources/unity-cancels-runtime-fee-2024.md",
+      "rel": "cites",
+      "note": "unitycancel"
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/sources/unity-open-letter-2023.md",
+      "rel": "cites",
+      "note": "unityletter"
     },
     {
       "from": "/failure-modes/pricing-change-surprises-customers.md",
@@ -31828,6 +31942,12 @@
       "from": "/failure-modes/pricing-change-surprises-customers.md",
       "to": "/metrics/gross-revenue-retention.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/pricing-change-surprises-customers.md",
+      "to": "/cases/public-unity-runtime-fee.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -31916,6 +32036,18 @@
     },
     {
       "from": "/failure-modes/product-launched-before-quoting-ready.md",
+      "to": "/sources/inspire-q2-2025-10q.md",
+      "rel": "cites",
+      "note": "insq2"
+    },
+    {
+      "from": "/failure-modes/product-launched-before-quoting-ready.md",
+      "to": "/sources/inspire-q2-2025-results-release.md",
+      "rel": "cites",
+      "note": "insprel"
+    },
+    {
+      "from": "/failure-modes/product-launched-before-quoting-ready.md",
       "to": "/sources/mgi-revenue-leakage-2025.md",
       "rel": "cites",
       "note": "mgi"
@@ -31976,6 +32108,12 @@
     },
     {
       "from": "/failure-modes/quota-without-capacity.md",
+      "to": "/sources/doj-wells-fargo-statement-of-facts-2020.md",
+      "rel": "cites",
+      "note": "wfsof"
+    },
+    {
+      "from": "/failure-modes/quota-without-capacity.md",
       "to": "/sources/echai-hybrid-comp.md",
       "rel": "cites",
       "note": "echai"
@@ -32000,6 +32138,12 @@
     },
     {
       "from": "/failure-modes/quota-without-capacity.md",
+      "to": "/sources/sec-marvell-pull-ins-order-2019.md",
+      "rel": "cites",
+      "note": "marvell"
+    },
+    {
+      "from": "/failure-modes/quota-without-capacity.md",
       "to": "/sources/tunguz-median-attainment-2021.md",
       "rel": "cites",
       "note": "tunmed"
@@ -32020,6 +32164,18 @@
       "from": "/failure-modes/quota-without-capacity.md",
       "to": "/metrics/quota-attainment.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/quota-without-capacity.md",
+      "to": "/cases/public-marvell-quarter-end-pull-ins.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/quota-without-capacity.md",
+      "to": "/cases/public-wells-fargo-unattainable-sales-goals.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -32102,9 +32258,21 @@
     },
     {
       "from": "/failure-modes/quote-order-mismatch.md",
+      "to": "/sources/sec-synchronoss-bandini-order-2022.md",
+      "rel": "cites",
+      "note": "synorder"
+    },
+    {
+      "from": "/failure-modes/quote-order-mismatch.md",
       "to": "/sources/snowflake-10k-fy2026.md",
       "rel": "cites",
       "note": "snowflake"
+    },
+    {
+      "from": "/failure-modes/quote-order-mismatch.md",
+      "to": "/sources/veritas-fy2004-10k.md",
+      "rel": "cites",
+      "note": "veritas"
     },
     {
       "from": "/failure-modes/quote-order-mismatch.md",
@@ -32116,6 +32284,18 @@
       "from": "/failure-modes/quote-order-mismatch.md",
       "to": "/metrics/quote-data-integrity.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/quote-order-mismatch.md",
+      "to": "/cases/public-synchronoss-side-letters.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/quote-order-mismatch.md",
+      "to": "/cases/public-veritas-manual-order-entry.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -32870,6 +33050,12 @@
     },
     {
       "from": "/failure-modes/security-review-found-late.md",
+      "to": "/sources/fool-blackline-q2-2026-call.md",
+      "rel": "cites",
+      "note": "blq2"
+    },
+    {
+      "from": "/failure-modes/security-review-found-late.md",
       "to": "/sources/forrester-state-business-buying-2024.md",
       "rel": "cites",
       "note": "forr24"
@@ -32949,6 +33135,12 @@
     {
       "from": "/failure-modes/security-review-found-late.md",
       "to": "/areas/procurement-security-review.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/security-review-found-late.md",
+      "to": "/cases/public-blackline-security-review-slips.md",
       "rel": "link",
       "note": ""
     },
@@ -33752,6 +33944,12 @@
     },
     {
       "from": "/failure-modes/stale-pipeline.md",
+      "to": "/sources/sec-spruce-power-xl-fleet-order-2023.md",
+      "rel": "cites",
+      "note": "xlsec"
+    },
+    {
+      "from": "/failure-modes/stale-pipeline.md",
       "to": "/sources/weflow-pipeline-health.md",
       "rel": "cites",
       "note": "weflow"
@@ -33760,6 +33958,12 @@
       "from": "/failure-modes/stale-pipeline.md",
       "to": "/metrics/close-date-push-rate.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/stale-pipeline.md",
+      "to": "/cases/public-xl-fleet-stale-pipeline.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -33815,6 +34019,12 @@
       "to": "/sources/crayon-state-of-ci-2025.md",
       "rel": "cites",
       "note": "crayon25"
+    },
+    {
+      "from": "/failure-modes/stale-playbooks-and-battlecards.md",
+      "to": "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md",
+      "rel": "cites",
+      "note": "fca"
     },
     {
       "from": "/failure-modes/stale-playbooks-and-battlecards.md",
@@ -33874,6 +34084,12 @@
       "from": "/failure-modes/stale-playbooks-and-battlecards.md",
       "to": "/metrics/enablement-content-usage.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/stale-playbooks-and-battlecards.md",
+      "to": "/cases/public-rbs-natwest-unowned-sales-guide.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -33968,6 +34184,12 @@
     },
     {
       "from": "/failure-modes/unassigned-leads.md",
+      "to": "/sources/gitlab-handbook-lead-lifecycle.md",
+      "rel": "cites",
+      "note": "gitllc"
+    },
+    {
+      "from": "/failure-modes/unassigned-leads.md",
       "to": "/sources/hbr-2011-short-life-online-leads.md",
       "rel": "cites",
       "note": "hbr"
@@ -34004,6 +34226,12 @@
     },
     {
       "from": "/failure-modes/unassigned-leads.md",
+      "to": "/cases/public-gitlab-lead-ownership-rules.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/unassigned-leads.md",
       "to": "/metrics/time-to-assignment.md",
       "rel": "link",
       "note": ""
@@ -34025,6 +34253,24 @@
       "to": "/metrics/unassigned-lead-rate.md",
       "rel": "signalled_by",
       "note": ""
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/sources/dynatrace-q1-fy2025-call.md",
+      "rel": "cites",
+      "note": "dt25"
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/sources/dynatrace-q4-fy2024-call.md",
+      "rel": "cites",
+      "note": "dt24"
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/sources/lopez-perez-rios-mercado-arca-territory-2013.md",
+      "rel": "cites",
+      "note": "arca"
     },
     {
       "from": "/failure-modes/unbalanced-territories.md",
@@ -34054,6 +34300,18 @@
       "from": "/failure-modes/unbalanced-territories.md",
       "to": "/metrics/territory-potential-balance.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/cases/public-arca-territory-balance.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/unbalanced-territories.md",
+      "to": "/cases/public-dynatrace-account-resegmentation.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -34118,6 +34376,12 @@
     },
     {
       "from": "/failure-modes/unbilled-usage.md",
+      "to": "/sources/mfp-jackson-siemens-settlement-2020.md",
+      "rel": "cites",
+      "note": "mfp"
+    },
+    {
+      "from": "/failure-modes/unbilled-usage.md",
       "to": "/sources/mgi-revenue-leakage-2025.md",
       "rel": "cites",
       "note": "mgi"
@@ -34132,6 +34396,12 @@
       "from": "/failure-modes/unbilled-usage.md",
       "to": "/metrics/unbilled-usage-rate.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/unbilled-usage.md",
+      "to": "/cases/public-jackson-water-unbilled.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -34568,6 +34838,24 @@
     },
     {
       "from": "/failure-modes/undefined-win-rate.md",
+      "to": "/sources/gitlab-mr-close-rate-2019.md",
+      "rel": "cites",
+      "note": "gl33634"
+    },
+    {
+      "from": "/failure-modes/undefined-win-rate.md",
+      "to": "/sources/gitlab-mr-win-rate-explanation-2020.md",
+      "rel": "cites",
+      "note": "gl49711"
+    },
+    {
+      "from": "/failure-modes/undefined-win-rate.md",
+      "to": "/sources/gitlab-mr-win-rate-sales-assisted-2019.md",
+      "rel": "cites",
+      "note": "gl25811"
+    },
+    {
+      "from": "/failure-modes/undefined-win-rate.md",
       "to": "/sources/gong-win-rate-definition.md",
       "rel": "cites",
       "note": "gongwr"
@@ -34600,6 +34888,12 @@
       "from": "/failure-modes/undefined-win-rate.md",
       "to": "/metrics/opportunity-win-rate.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/undefined-win-rate.md",
+      "to": "/cases/public-gitlab-win-rate-definition.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -34832,6 +35126,12 @@
     },
     {
       "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/sources/gitlab-mr-sdr-routing-levels-2023.md",
+      "rel": "cites",
+      "note": "mr120463"
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
       "to": "/sources/hubspot-rotate-owners.md",
       "rel": "cites",
       "note": "hsrotate"
@@ -34844,8 +35144,38 @@
     },
     {
       "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/sources/mcreynolds-v-merrill-lynch-2012.md",
+      "rel": "cites",
+      "note": "mcr"
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/sources/tarbuck-v-peninsula-2017.md",
+      "rel": "cites",
+      "note": "tarbuck"
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
       "to": "/metrics/time-to-first-touch.md",
       "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/cases/public-gitlab-lead-ownership-rules.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/cases/public-merrill-lynch-account-distribution.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/uneven-lead-distribution.md",
+      "to": "/cases/public-peninsula-performance-lead-allocation.md",
+      "rel": "link",
       "note": ""
     },
     {
@@ -36386,6 +36716,24 @@
     },
     {
       "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/a16z-ai-app-revenue-2025.md",
+      "rel": "cites",
+      "note": "a16zapps"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/benchmarkit-2025-site.md",
+      "rel": "cites",
+      "note": "bmk"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/benchmarkit-2025.md",
+      "rel": "cites",
+      "note": "bmkr"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
       "to": "/sources/bentley-10k-2025.md",
       "rel": "cites",
       "note": "bentley"
@@ -36398,9 +36746,27 @@
     },
     {
       "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/bvp-state-of-ai-2025.md",
+      "rel": "cites",
+      "note": "bvpai"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
       "to": "/sources/chartmogul-acv-guide-2020.md",
       "rel": "cites",
       "note": "cmacv"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/cj-public-comps-2026-10.md",
+      "rel": "cites",
+      "note": "cjcomps"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/clouded-judgement-2025-12-26.md",
+      "rel": "cites",
+      "note": "cj25"
     },
     {
       "from": "/metrics/arr-growth-rate.md",
@@ -36455,6 +36821,12 @@
       "to": "/sources/saas-capital-growth-2026.md",
       "rel": "cites",
       "note": "scg26"
+    },
+    {
+      "from": "/metrics/arr-growth-rate.md",
+      "to": "/sources/saastr-iconiq-pacesetter-2026.md",
+      "rel": "cites",
+      "note": "pacesetter"
     },
     {
       "from": "/metrics/arr-growth-rate.md",
@@ -40748,39 +41120,15 @@
     },
     {
       "from": "/metrics/net-new-arr.md",
-      "to": "/sources/a16z-ai-app-revenue-2025.md",
-      "rel": "cites",
-      "note": "a16zapps"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
       "to": "/sources/benchmarkit-2025-site.md",
       "rel": "cites",
       "note": "bmk"
     },
     {
       "from": "/metrics/net-new-arr.md",
-      "to": "/sources/benchmarkit-2025.md",
-      "rel": "cites",
-      "note": "bmkr"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
-      "to": "/sources/bvp-state-of-ai-2025.md",
-      "rel": "cites",
-      "note": "bvpai"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
       "to": "/sources/cj-public-comps-2026-10.md",
       "rel": "cites",
       "note": "cjcomps"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
-      "to": "/sources/clouded-judgement-2025-12-26.md",
-      "rel": "cites",
-      "note": "cj25"
     },
     {
       "from": "/metrics/net-new-arr.md",
@@ -40820,18 +41168,6 @@
     },
     {
       "from": "/metrics/net-new-arr.md",
-      "to": "/sources/saas-capital-growth-2026.md",
-      "rel": "cites",
-      "note": "scgrowth"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
-      "to": "/sources/saastr-iconiq-pacesetter-2026.md",
-      "rel": "cites",
-      "note": "pacesetter"
-    },
-    {
-      "from": "/metrics/net-new-arr.md",
       "to": "/sources/sacks-burn-multiple-2020.md",
       "rel": "cites",
       "note": "sacksbm"
@@ -40863,6 +41199,12 @@
     {
       "from": "/metrics/net-new-arr.md",
       "to": "/metrics/arr-bridge.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/metrics/net-new-arr.md",
+      "to": "/metrics/arr-growth-rate.md",
       "rel": "link",
       "note": ""
     },

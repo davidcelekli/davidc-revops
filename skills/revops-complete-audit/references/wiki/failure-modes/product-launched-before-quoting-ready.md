@@ -6,7 +6,7 @@ status: stable
 tags: [cpq, quoting, product-launch]
 x-revops-severity: high
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -14,6 +14,8 @@ sources:
   - { id: mgi, resource: /sources/mgi-revenue-leakage-2025.md }
   - { id: gdpr, resource: /sources/gdpr-art-28.md }
   - { id: deloitte, resource: /sources/deloitte-asc606-2025.md }
+  - { id: insq2, resource: /sources/inspire-q2-2025-10q.md }
+  - { id: insprel, resource: /sources/inspire-q2-2025-results-release.md }
 x-revops-relations:
   - { rel: occurs_in, to: /areas/cpq-quoting.md }
   - { rel: signalled_by, to: /metrics/quote-data-integrity.md, note: "quotes with blank product or price after a launch" }
@@ -39,10 +41,18 @@ RevOps to prevent exactly this.[^operator]
 - Billing has no plan or rate for it, so it is invoiced late, by hand, or not at all. An analyst
   firm names handoffs between systems bridged by hand as a cause of revenue leakage.[^mgi]
 
+A public example of the wider gap, though not of quoting tools: [Inspire Medical
+Systems](../cases/public-inspire-launch-before-contracting.md) fully launched its Inspire V device in
+the U.S. in May 2025, but a physician and centre had to meet training, contracting and onboarding
+criteria before they could buy it.[^insq2] In August 2025 the company cut its 2025 revenue guidance
+to $900–910 million from $940–955 million, saying the launch was slower than expected; the filings
+don't say how much of that came from the contracting step.[^insprel]
+
 ## Signal
 
 - Quotes with a blank or placeholder product, or a zero or manual price, rising after a launch.[^operator]
 - Won deals for the new product with no invoice, or an invoice raised by hand.[^unsourced]
+- Customers who want the new product but can't yet order it, because contracting or onboarding steps are unfinished, as Inspire's centres couldn't in 2025.[^insq2]
 
 ## How to check
 
@@ -92,3 +102,5 @@ plan.[^unsourced]
 [^mgi]: MGI Research, "Revenue leakage", 2025-12-19.
 [^gdpr]: EU General Data Protection Regulation, Article 28, 2016.
 [^deloitte]: Deloitte, summary of ASC 606, 2025-11.
+[^insq2]: Inspire Medical Systems, Form 10-Q for the quarter ended 30 June 2025, 2025-08-04.
+[^insprel]: Inspire Medical Systems, second quarter 2025 results release (Form 8-K exhibit), 2025-08-04.

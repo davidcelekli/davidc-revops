@@ -6,7 +6,7 @@ status: stable
 tags: [sales, deal-desk]
 x-revops-severity: medium
 x-revops-effort: S
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: ebsta24, resource: /sources/ebsta-benchmarks-2024.md }
   - { id: larkinwp, resource: /sources/larkin-hbs-wp-2013.md }
@@ -14,6 +14,8 @@ sources:
   - { id: abel, resource: /sources/lenny-abel-founder-led-2024.md }
   - { id: koomen, resource: /sources/yc-koomen-enterprise-sales-2024.md }
   - { id: phrules, resource: /sources/posthog-contract-rules.md }
+  - { id: hp, resource: /sources/sec-hp-pull-ins-order-2020.md }
+  - { id: marvell, resource: /sources/sec-marvell-pull-ins-order-2019.md }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
 x-revops-relations:
   - { rel: occurs_in, to: /areas/sales.md }
@@ -27,10 +29,13 @@ x-revops-relations:
 
 A rep mentions or offers a discount early, to create urgency or answer a price question, before the buyer has agreed what the product is worth to them. Price becomes the conversation, and the discount stays even when it wasn't needed.[^unsourced] In one vendor's 2024 data, discussing discount before the negotiation stage went with win rates 39% lower, and 24% of deals were discounted; that is a correlation.[^ebsta24] Price is a strong lever: across the largest 1,200 public companies, a 1% price rise lifted operating profit about 8.7%, and a 5% price cut needed an 18.5% volume rise to break even.[^bmz]
 
+Two SEC orders show a related pattern, discounting to pull sales into the quarter, in channel and component sales rather than single deals. Neither shows when in a deal price was raised, and both companies settled without admitting or denying the findings.[^hp][^marvell] At [HP](../cases/public-hp-quarter-end-discount-pattern.md), quarter-end discounts to distributors from early 2015 created a pattern of lower sales in the first two months of each quarter and an expectation of larger discounts in the third, at lower margins.[^hp] At [Marvell](../cases/public-marvell-quarter-end-pull-ins.md), rebates, discounted prices, free products and extended payment terms pulled sales forward; pull-ins grew from $24 million in Q4 FY2015 to $64 million and then $77 million in the next two quarters.[^marvell]
+
 ## Signal
 
 - Discount fields filled, or approvals requested, on deals before the negotiation stage.[^ebsta24]
 - Discounts deepening in the last weeks of the quarter: in one enterprise software study, deals pulled into a quarter were discounted 6.2 points more.[^larkinwp]
+- Sales low in the first two months of the quarter and discounts larger in the third, the pattern the SEC found at HP.[^hp]
 
 ## How to check
 
@@ -68,3 +73,5 @@ Fewer deals with a discount recorded before negotiation, a stable or lower avera
 [^koomen]: Koomen, "Enterprise sales for founders", Y Combinator, 2024-07-08.
 [^phrules]: PostHog Handbook, "Contract rules", undated.
 [^unsourced]: The maintainer's or the agent's reasoning; needs a source.
+[^hp]: US Securities and Exchange Commission, "In the Matter of HP Inc.", order, Release No. 33-10868, 2020-09-30 (settled findings).
+[^marvell]: US Securities and Exchange Commission, "In the Matter of Marvell Technology Group, Ltd.", order, Release No. 33-10684, 2019-09-16 (settled findings).

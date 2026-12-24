@@ -6313,9 +6313,14 @@
        "id": "unsourced",
        "label": "none",
        "source": null
+      },
+      {
+       "id": "fca",
+       "label": "standard",
+       "source": "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md"
       }
      ],
-     "text": "Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[operator: operator] Give each page a review date and report overdue pages to owners.[unsourced]",
+     "text": "Give every kind of content an owner: enablement for playbooks and battlecards; RevOps for SOPs, rules of engagement and SLAs.[operator: operator] Give each page a review date and report overdue pages to owners.[unsourced] At RBS and NatWest, compliance recommended a new adviser guide with a clear owner responsible for maintaining and updating it and annual testing of advisers on it; it was introduced in late December 2012.[fca: standard]",
      "unsourced": false
     },
     {
@@ -6533,9 +6538,14 @@
        "id": "hsrotate",
        "label": "vendor",
        "source": "/sources/hubspot-rotate-owners.md"
+      },
+      {
+       "id": "gitllc",
+       "label": "company",
+       "source": "/sources/gitlab-handbook-lead-lifecycle.md"
       }
      ],
-     "text": "Reassign leads when an owner leaves; routing tools can find records owned by deactivated users and reroute them on a schedule.[leandata: vendor] Built-in round robin assigns only to active users, which covers new leads but not leads already owned.[hsrotate: vendor]",
+     "text": "Reassign leads when an owner leaves; routing tools can find records owned by deactivated users and reroute them on a schedule.[leandata: vendor] Built-in round robin assigns only to active users, which covers new leads but not leads already owned.[hsrotate: vendor] GitLab's published rule treats a lead owner leaving or changing role as a routing event: each lead is reassigned by its status, and qualifying or qualified leads go to an inactive-user queue (case (references/wiki/cases/public-gitlab-lead-ownership-rules.md)).[gitllc: company]",
      "unsourced": false
     }
    ],
@@ -7665,9 +7675,14 @@
        "id": "bridge",
        "label": "survey",
        "source": "/sources/bridge-group-sdr-2025.md"
+      },
+      {
+       "id": "mr120463",
+       "label": "company",
+       "source": "/sources/gitlab-mr-sdr-routing-levels-2023.md"
       }
      ],
-     "text": "Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)). (The figure comes from: Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025).) [bridge: survey]",
+     "text": "Give new hires a reduced share while they ramp; SDR ramp averaged about three months in the 2025 Bridge Group survey (see rep ramp time (references/wiki/metrics/rep-ramp-time.md)). (The figure comes from: Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025).) [bridge: survey] GitLab's published schedule gives a new SDR no leads in month 0, half the lead share in month 1 and the full share from month 2, on a quarter and then half of full quota (case (references/wiki/cases/public-gitlab-lead-ownership-rules.md)).[mr120463: company]",
      "unsourced": false
     },
     {

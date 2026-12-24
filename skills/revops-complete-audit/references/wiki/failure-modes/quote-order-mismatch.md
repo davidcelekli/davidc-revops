@@ -6,7 +6,7 @@ status: stable
 tags: [cpq, quoting, billing, data-quality]
 x-revops-severity: high
 x-revops-effort: M
-generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
+generated: { by: "agent/claude-opus-5-5", at: "2026-12-23T00:00:00Z" }
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
@@ -18,6 +18,8 @@ sources:
   - { id: deloitte, resource: /sources/deloitte-asc606-2025.md }
   - { id: snowflake, resource: /sources/snowflake-10k-fy2026.md }
   - { id: pricelever, resource: /sources/baker-marn-zawada-pricing-2010.md }
+  - { id: veritas, resource: /sources/veritas-fy2004-10k.md }
+  - { id: synorder, resource: /sources/sec-synchronoss-bandini-order-2022.md }
 x-revops-relations:
   - { rel: occurs_in, to: /areas/cpq-quoting.md }
   - { rel: occurs_in, to: /connective/handoffs.md }
@@ -36,6 +38,14 @@ As a deal moves from quote to contract, order, provisioning and invoice:
 - Side terms agreed by email never reach finance. One public company reported a material weakness
   (a serious gap in its financial controls) from revenue recognised without considering terms
   outside the contract.[^evolv]
+- Prices move between agreements negotiated together. At
+  [Synchronoss](../cases/public-synchronoss-side-letters.md), an SEC order found that an employee
+  switched values between a licence and an audit services agreement shortly before signature in 2016,
+  so the licence carried $6.15 million and the audit services $600,000, with the customer's total
+  unchanged (settled findings, neither admitted nor denied).[^synorder]
+- Manual orders are keyed into the order system. [VERITAS](../cases/public-veritas-manual-order-entry.md)
+  reported a material weakness at 31 December 2004 partly because manual customer orders were not
+  adequately reviewed to make sure they were entered correctly into its order system.[^veritas]
 - The provisioning team retypes delivery details by hand and sets up a different product, quantity
   or start date.[^operator]
 - Billing charges the wrong rate, misses a ramp step, or never bills usage run through spreadsheets.[^mgi]
@@ -53,6 +63,7 @@ break-even.[^pricelever]
 - Orders sent back by finance for correction before booking.[^gitkpi]
 - Won deals with nothing provisioned, or provisioned with different parameters.[^operator]
 - Invoices disputed or credit notes issued for price or quantity errors.[^unsourced]
+- Manual customer orders entered into the order system without adequate review by qualified staff, the gap VERITAS reported.[^veritas]
 
 ## How to check
 
@@ -107,3 +118,5 @@ delivery parameters and partner resale, where more numbers pass between more sys
 [^deloitte]: Deloitte, summary of ASC 606, 2025-11.
 [^snowflake]: Snowflake, 10-K for fiscal 2026, filed 2026-03-20.
 [^pricelever]: Baker, Marn and Zawada (McKinsey), pricing article in IndustryWeek, 2010.
+[^veritas]: VERITAS Software, Form 10-K for fiscal 2004, 2005-04-06.
+[^synorder]: US Securities and Exchange Commission, "In the Matter of Marc Bandini" (Exchange Act Release No. 95051), 2022-06-07 (settled findings).
