@@ -1,0 +1,105 @@
+{
+  "criteria": [
+    "metrics",
+    "economic_buyer",
+    "decision_criteria",
+    "decision_process",
+    "paper_process",
+    "identify_pain",
+    "champion",
+    "competition"
+  ],
+  "stages": [
+    {
+      "name": "Discovery",
+      "partial": [],
+      "confirmed": []
+    },
+    {
+      "name": "Qualified",
+      "partial": [
+        "identify_pain",
+        "champion"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Demo held",
+      "partial": [
+        "metrics",
+        "decision_criteria"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Proposal",
+      "partial": [
+        "economic_buyer",
+        "decision_process"
+      ],
+      "confirmed": [
+        "identify_pain"
+      ]
+    },
+    {
+      "name": "Security review",
+      "partial": [],
+      "confirmed": []
+    },
+    {
+      "name": "Negotiation",
+      "partial": [
+        "paper_process"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Legal review",
+      "partial": [],
+      "confirmed": []
+    },
+    {
+      "name": "Contract sent",
+      "partial": [],
+      "confirmed": [
+        "economic_buyer"
+      ]
+    }
+  ],
+  "stage_values": {
+    "Closed won": "won",
+    "Closed lost": "lost"
+  },
+  "forecast_categories": {
+    "Commit": "commit",
+    "Best case": "best case",
+    "Pipeline": "pipeline",
+    "Closed": "closed"
+  },
+  "categories": {
+    "commit": {
+      "confirmed": [
+        "economic_buyer",
+        "decision_process",
+        "paper_process"
+      ],
+      "partial": [
+        "champion"
+      ],
+      "min_stage": "Legal review"
+    },
+    "best case": {
+      "confirmed": [
+        "identify_pain"
+      ],
+      "partial": [
+        "champion",
+        "economic_buyer"
+      ],
+      "min_stage": "Proposal"
+    }
+  },
+  "own_domains": [
+    "corvaneth.example"
+  ]
+}

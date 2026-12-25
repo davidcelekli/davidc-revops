@@ -159,7 +159,9 @@
   "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/brackenfold/quota-capacity/roster.csv --bookings evals/brackenfold/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/brackenfold/quota-capacity",
   "revops-account-plays": "python3 skills/revops-account-plays/scripts/account_plays.py --accounts evals/brackenfold/account-plays/accounts.csv --catalog evals/brackenfold/account-plays/catalog.csv --signals evals/brackenfold/account-plays/signals.csv --contacts evals/brackenfold/account-plays/contacts.csv --holds evals/brackenfold/account-plays/holds.csv --config evals/brackenfold/account-plays/config.json --as-of 2026-11-30 --out out/evals/brackenfold/account-plays",
   "revops-feedback-themes": "python3 skills/revops-feedback-themes/scripts/feedback_themes.py --feedback evals/brackenfold/feedback-themes/feedback.csv --accounts evals/brackenfold/feedback-themes/accounts.csv --lost-deals evals/brackenfold/feedback-themes/lost_deals.csv --entitlements evals/brackenfold/feedback-themes/entitlements.csv --releases evals/brackenfold/feedback-themes/releases.csv --themes evals/brackenfold/feedback-themes/themes.json --config evals/brackenfold/feedback-themes/config.json --as-of 2026-11-30 --out out/evals/brackenfold/feedback-themes",
-  "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/brackenfold/pipeline --out out/evals/brackenfold/dashboard"
+  "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/brackenfold/pipeline --out out/evals/brackenfold/dashboard",
+  "revops-partner-deals": "python3 skills/revops-partner-deals/scripts/partner_deals.py --registrations evals/brackenfold/partner-deals/registrations.csv --opportunities evals/brackenfold/partner-deals/opportunities.csv --bookings evals/brackenfold/partner-deals/bookings.csv --config evals/brackenfold/partner-deals/config.json --as-of 2026-11-30 --out out/evals/brackenfold/partner-deals",
+  "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/brackenfold/deal-inspection/opportunities.csv --evidence evals/brackenfold/deal-inspection/evidence.csv --previous evals/brackenfold/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/brackenfold/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/brackenfold/deal-inspection"
  },
  "planted": [
   {
@@ -3461,6 +3463,2014 @@
      "path": "metrics.feature_gate_share",
      "op": "eq",
      "value": 0.3798
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-PD-findings",
+   "skill": "revops-partner-deals",
+   "pattern": "which partner-deal findings fire, with their deals and registrations",
+   "what": "Planted: won deal booked after its registration lapsed (approved 100-130 days before) (OP00672); registration approved the business day after the deal was booked (OP00549); booked on day 90 of the term: still covered, no finding (OP00497); booked on day 91: not covered (PD-EXP-1) (OP00761); open deal whose registration lapses 20 days before its close date (OP00929); two extensions where the programme allows one (REG-0048); a second partner's registration, same account and product, submitted while the first was protected (REG-0192, REG-0189); two approved sourced registrations (same partner) on one opportunity (OP00731, REG-0193); deal recorded as partner sourced with only a co-sell registration (OP00841); deal recorded as direct with an active sourced registration (OP00616); partner discount resting on a rejected registration (OP00730); partner discount on a flat renewal (RN-00698); partner discount on a deal under the programme's floor (OP00468); registration decided four business days after submission (REG-0092); registration waiting three business days (past the two-day service level) (REG-0196); registration waiting two business days: within, no finding (REG-0197); registration submitted five days after the RFP was published (REG-0019); registration submitted on the day the RFP was published: not flagged (REG-0155); won marketplace deal with no private offer on its registration or booking (OP00839); one private offer on two opportunities (PO-7731, OP00826, OP00930); approved registration linked to no opportunity (REG-0198); won partner deal with no booking (OP00745); booking 4% under the deal amount (OP00715); booking 0.5% under the deal amount: within the 1% tolerance (OP00717); renewal moved from the incumbent partner with no customer instruction (RN-00417); renewal moved from the incumbent with the customer's letter recorded: not flagged (RN-00656); booking that names only a private offer, joined through its one registration (OP00419); booking whose private offer is on no registration: joins nothing (PO-9904). Expected findings: PD-CON-1 1, PD-CON-2 1, PD-CON-3 21, PD-CRD-1 1, PD-CRD-2 1, PD-DSC-1 2, PD-DSC-2 1, PD-DSC-3 1, PD-EXP-1 3, PD-EXP-2 1, PD-EXP-3 1, PD-INC-1 1, PD-MKT-1 1, PD-MKT-2 1, PD-REC-1 1, PD-REC-2 1, PD-REC-3 1, PD-SLA-1 2, PD-SLA-2 1, PD-TND-1 1. Unplanted ones (mostly PD-CON-3: a direct deal already open at the account when the partner registered) follow from the same rules. No other finding should fire.",
+   "records": [
+    "OP00419",
+    "OP00468",
+    "OP00497",
+    "OP00549",
+    "OP00616",
+    "OP00672",
+    "OP00715",
+    "OP00717",
+    "OP00730",
+    "OP00731",
+    "OP00745",
+    "OP00761",
+    "OP00826",
+    "OP00839",
+    "OP00841",
+    "OP00929",
+    "OP00930",
+    "PO-7731",
+    "PO-9904",
+    "REG-0019",
+    "REG-0048",
+    "REG-0092",
+    "REG-0155",
+    "REG-0189",
+    "REG-0192",
+    "REG-0193",
+    "REG-0196",
+    "REG-0197",
+    "REG-0198",
+    "RN-00417",
+    "RN-00656",
+    "RN-00698"
+   ],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "ids": [
+      "PD-CON-1",
+      "PD-CON-2",
+      "PD-CON-3",
+      "PD-CRD-1",
+      "PD-CRD-2",
+      "PD-DSC-1",
+      "PD-DSC-2",
+      "PD-DSC-3",
+      "PD-EXP-1",
+      "PD-EXP-2",
+      "PD-EXP-3",
+      "PD-INC-1",
+      "PD-MKT-1",
+      "PD-MKT-2",
+      "PD-REC-1",
+      "PD-REC-2",
+      "PD-REC-3",
+      "PD-SLA-1",
+      "PD-SLA-2",
+      "PD-TND-1"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0192"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00731"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 21
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-3"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0020",
+      "REG-0032",
+      "REG-0039",
+      "REG-0040",
+      "REG-0041",
+      "REG-0065",
+      "REG-0069",
+      "REG-0103",
+      "REG-0104",
+      "REG-0106",
+      "REG-0116",
+      "REG-0120",
+      "REG-0130",
+      "REG-0136",
+      "REG-0153",
+      "REG-0154",
+      "REG-0183",
+      "REG-0186",
+      "REG-0188",
+      "REG-0189",
+      "REG-0192"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00841"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00616"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-DSC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-DSC-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00730",
+      "OP00761"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-DSC-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-DSC-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "RN-00698"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-DSC-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-DSC-3"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00468"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00549",
+      "OP00672",
+      "OP00761"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00929"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-3"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0048"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-INC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-INC-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "RN-00417"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-MKT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-MKT-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00839"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-MKT-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-MKT-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "PO-7731"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-REC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-REC-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0198"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-REC-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-REC-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00745"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-REC-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-REC-3"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00715"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-SLA-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-SLA-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0063",
+      "REG-0092"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-SLA-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-SLA-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0196"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-TND-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-TND-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0019"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-PD-registrations",
+   "skill": "revops-partner-deals",
+   "pattern": "each registration's protection at its reference date",
+   "what": "198 registrations: the deal's state, the reference date (earliest booking, else the close date; the run date for open deals), whether it was active then, its expiry and business days to the decision.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "partner-deals/registrations.csv",
+     "expected": "expected_partner_deals_registrations.csv",
+     "key": "registration_id",
+     "columns": [
+      "opportunity_state",
+      "reference_date",
+      "active_at_reference",
+      "expires",
+      "business_days_to_decision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-PD-opportunities",
+   "skill": "revops-partner-deals",
+   "pattern": "every opportunity's state and reference date",
+   "what": "597 opportunities, every one listed once in credit_checks.csv.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "partner-deals/credit_checks.csv",
+     "expected": "expected_partner_deals_opportunities.csv",
+     "key": "opportunity_id",
+     "columns": [
+      "state",
+      "reference_date"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-PD-metrics",
+   "skill": "revops-partner-deals",
+   "pattern": "credit coverage, sourced share, conflict rate, SLA and booking accuracy",
+   "what": "partner_credit_coverage.won_partner_deals 57, partner_credit_coverage.backed 52, partner_credit_coverage.share 0.9123, partner_credit_coverage.value_share 0.9796, sourced_pipeline_share.recorded 0.2916, registration_conflict_rate.approved 194, registration_conflict_rate.in_conflict 22, registration_conflict_rate.share 0.1134, sla_compliance_rate.decided 195, sla_compliance_rate.within 193, sla_compliance_rate.waiting_past_sla 1, booking_accuracy 0.9821.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.won_partner_deals",
+     "op": "eq",
+     "value": 57
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.backed",
+     "op": "eq",
+     "value": 52
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.share",
+     "op": "eq",
+     "value": 0.9123
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.value_share",
+     "op": "eq",
+     "value": 0.9796
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sourced_pipeline_share.recorded",
+     "op": "eq",
+     "value": 0.2916
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.approved",
+     "op": "eq",
+     "value": 194
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.in_conflict",
+     "op": "eq",
+     "value": 22
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.share",
+     "op": "eq",
+     "value": 0.1134
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.decided",
+     "op": "eq",
+     "value": 195
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.within",
+     "op": "eq",
+     "value": 193
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.waiting_past_sla",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.booking_accuracy",
+     "op": "eq",
+     "value": 0.9821
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-PD-stray",
+   "skill": "revops-partner-deals",
+   "pattern": "a booking that joins no opportunity",
+   "what": "The booking names only a private offer that no registration carries; it is listed, not guessed.",
+   "records": [
+    "PO-9904"
+   ],
+   "checks": [
+    {
+     "type": "csv_count",
+     "file": "partner-deals/reconciliation.csv",
+     "where": {
+      "kind": "booking with no opportunity"
+     },
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-findings",
+   "skill": "revops-deal-inspection",
+   "pattern": "which findings fire on the first run, with no readings",
+   "what": "55 open and 9 closed deals. Fires: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-REC-1, DI-REC-2, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-VRB-1, DI-WON-1. With no readings nothing is confirmed, so DI-CAT-2, DI-CON-1 and DI-RDG-1 must not fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "ids": [
+      "DI-CAT-1",
+      "DI-EVD-1",
+      "DI-NXT-1",
+      "DI-PSH-1",
+      "DI-REC-1",
+      "DI-REC-2",
+      "DI-SGN-1",
+      "DI-STG-1",
+      "DI-STL-1",
+      "DI-THR-1",
+      "DI-VRB-1",
+      "DI-WON-1"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-EVD-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-NXT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-PSH-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 6
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-REC-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-SGN-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 12
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-STL-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-THR-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-VRB-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-WON-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-CAT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-deals",
+   "skill": "revops-deal-inspection",
+   "pattern": "every deal's stated and evidenced category, buyer people and last buyer words",
+   "what": "Every open deal's evidence supports pipeline at most on the first run: commit and best case deals are ahead, pipeline deals match. Buyer people count authors and listed people on buyer-side items only, case ignored; a deal with no evidence sits at the first stage.",
+   "records": [
+    "OP00729",
+    "OP00741",
+    "OP00785",
+    "OP00787",
+    "OP00806",
+    "OP00810",
+    "OP00811",
+    "OP00815",
+    "OP00816",
+    "OP00820",
+    "OP00822",
+    "OP00823",
+    "OP00826",
+    "OP00827",
+    "OP00832",
+    "OP00835",
+    "OP00845",
+    "OP00848",
+    "OP00849",
+    "OP00850",
+    "OP00853",
+    "OP00858",
+    "OP00863",
+    "OP00866",
+    "OP00868",
+    "OP00870",
+    "OP00878",
+    "OP00879",
+    "OP00880",
+    "OP00881",
+    "OP00882",
+    "OP00884",
+    "OP00885",
+    "OP00889",
+    "OP00891",
+    "OP00894",
+    "OP00895",
+    "OP00897",
+    "OP00900",
+    "OP00902",
+    "OP00905",
+    "OP00910",
+    "OP00912",
+    "OP00915",
+    "OP00918",
+    "OP00919",
+    "OP00921",
+    "OP00923",
+    "OP00925",
+    "OP00931",
+    "OP00934",
+    "OP00935",
+    "OP00945",
+    "OP00947",
+    "OP00948",
+    "OP00778",
+    "OP00786",
+    "OP00796",
+    "OP00802",
+    "OP00831",
+    "OP00843",
+    "OP00854",
+    "OP00859",
+    "OP00887"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "deal-inspection/deals.csv",
+     "expected": "expected_deal_inspection_deals.csv",
+     "key": "deal",
+     "columns": [
+      "status",
+      "stage",
+      "evidenced_stage",
+      "category_meaning",
+      "evidenced_category",
+      "gap",
+      "buyer_people",
+      "evidence_items",
+      "last_buyer_evidence",
+      "push_count",
+      "signed_paper"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-commit",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit deals with no signer confirmed in the buyer's words",
+   "what": "All 12 open commit deals: no reading confirms an economic buyer.",
+   "records": [
+    "OP00810",
+    "OP00820",
+    "OP00823",
+    "OP00827",
+    "OP00835",
+    "OP00848",
+    "OP00849",
+    "OP00850",
+    "OP00866",
+    "OP00881",
+    "OP00884",
+    "OP00894"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00810",
+      "OP00820",
+      "OP00823",
+      "OP00827",
+      "OP00835",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00866",
+      "OP00881",
+      "OP00884",
+      "OP00894"
+     ],
+     "contains": {
+      "flags": "signer_not_confirmed"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00806",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00822",
+      "OP00826",
+      "OP00832",
+      "OP00845",
+      "OP00853",
+      "OP00858",
+      "OP00863",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00882",
+      "OP00885",
+      "OP00889",
+      "OP00891",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00910",
+      "OP00912",
+      "OP00915",
+      "OP00918",
+      "OP00919",
+      "OP00921",
+      "OP00923",
+      "OP00925",
+      "OP00931",
+      "OP00934",
+      "OP00935",
+      "OP00945",
+      "OP00947",
+      "OP00948",
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "signer_not_confirmed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-quiet",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit and best case deals with no buyer words for more than 14 days",
+   "what": "2 deal(s): buyer words 15 or more days ago, with a recent note from our side that does not reset the clock. A deal with buyer words exactly 14 days ago is not flagged.",
+   "records": [
+    "OP00806",
+    "OP00866"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00806",
+      "OP00866"
+     ],
+     "contains": {
+      "flags": "gone_quiet"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00810",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00820",
+      "OP00822",
+      "OP00823",
+      "OP00826",
+      "OP00827",
+      "OP00832",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00853",
+      "OP00858",
+      "OP00863",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00881",
+      "OP00882",
+      "OP00884",
+      "OP00885",
+      "OP00889",
+      "OP00891",
+      "OP00894",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00910",
+      "OP00912",
+      "OP00915",
+      "OP00918",
+      "OP00919",
+      "OP00921",
+      "OP00923",
+      "OP00925",
+      "OP00931",
+      "OP00934",
+      "OP00935",
+      "OP00945",
+      "OP00947",
+      "OP00948",
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "gone_quiet"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-thread",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit and best case deals with fewer than 2 buyer people",
+   "what": "2 deal(s). One person written in two cases counts once. One sender address on emails placed by domain is one person.",
+   "records": [
+    "OP00884",
+    "OP00891"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00884",
+      "OP00891"
+     ],
+     "contains": {
+      "flags": "single_threaded"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00806",
+      "OP00810",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00820",
+      "OP00822",
+      "OP00823",
+      "OP00826",
+      "OP00827",
+      "OP00832",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00853",
+      "OP00858",
+      "OP00863",
+      "OP00866",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00881",
+      "OP00882",
+      "OP00885",
+      "OP00889",
+      "OP00894",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00910",
+      "OP00912",
+      "OP00915",
+      "OP00918",
+      "OP00919",
+      "OP00921",
+      "OP00923",
+      "OP00925",
+      "OP00931",
+      "OP00934",
+      "OP00935",
+      "OP00945",
+      "OP00947",
+      "OP00948",
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "single_threaded"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-dates",
+   "skill": "revops-deal-inspection",
+   "pattern": "pushed twice or more, close date past, no dated next step",
+   "what": "Pushed: 6; close date past: 0; no next step dated on or after the as-of date: 1. OP00729, OP00785, OP00811, OP00884: close date on the as-of date, not past. 7 open deal(s) pushed once: not flagged.",
+   "records": [
+    "OP00729",
+    "OP00827",
+    "OP00832",
+    "OP00853",
+    "OP00915",
+    "OP00921",
+    "OP00935"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00827",
+      "OP00832",
+      "OP00853",
+      "OP00915",
+      "OP00935"
+     ],
+     "contains": {
+      "flags": "pushed"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00806",
+      "OP00810",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00820",
+      "OP00822",
+      "OP00823",
+      "OP00826",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00858",
+      "OP00863",
+      "OP00866",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00881",
+      "OP00882",
+      "OP00884",
+      "OP00885",
+      "OP00889",
+      "OP00891",
+      "OP00894",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00910",
+      "OP00912",
+      "OP00918",
+      "OP00919",
+      "OP00921",
+      "OP00923",
+      "OP00925",
+      "OP00931",
+      "OP00934",
+      "OP00945",
+      "OP00947",
+      "OP00948",
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "pushed"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00806",
+      "OP00810",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00820",
+      "OP00822",
+      "OP00823",
+      "OP00826",
+      "OP00827",
+      "OP00832",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00853",
+      "OP00858",
+      "OP00863",
+      "OP00866",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00881",
+      "OP00882",
+      "OP00884",
+      "OP00885",
+      "OP00889",
+      "OP00891",
+      "OP00894",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00910",
+      "OP00912",
+      "OP00915",
+      "OP00918",
+      "OP00919",
+      "OP00921",
+      "OP00923",
+      "OP00925",
+      "OP00931",
+      "OP00934",
+      "OP00935",
+      "OP00945",
+      "OP00947",
+      "OP00948",
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "close_date_past"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00921"
+     ],
+     "contains": {
+      "flags": "no_dated_next_step"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00806",
+      "OP00810",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00820",
+      "OP00822",
+      "OP00823",
+      "OP00826",
+      "OP00827",
+      "OP00832",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00853",
+      "OP00858",
+      "OP00863",
+      "OP00866",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00881",
+      "OP00882",
+      "OP00884",
+      "OP00885",
+      "OP00889",
+      "OP00891",
+      "OP00894",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00910",
+      "OP00912",
+      "OP00915",
+      "OP00918",
+      "OP00919",
+      "OP00923",
+      "OP00925",
+      "OP00931",
+      "OP00934",
+      "OP00935",
+      "OP00945",
+      "OP00947",
+      "OP00948",
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "no_dated_next_step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-evidence",
+   "skill": "revops-deal-inspection",
+   "pattern": "open deals with no evidence, and stages the evidence can't support",
+   "what": "2 open deal(s) with no evidence item. Every deal at or past Proposal (the first stage that needs a confirmed criterion) sits ahead of its evidence; a deal at the first stage never does.",
+   "records": [
+    "OP00925",
+    "OP00910"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00910",
+      "OP00925"
+     ],
+     "contains": {
+      "flags": "no_evidence"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00806",
+      "OP00810",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00820",
+      "OP00822",
+      "OP00823",
+      "OP00826",
+      "OP00827",
+      "OP00832",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00853",
+      "OP00858",
+      "OP00863",
+      "OP00866",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00881",
+      "OP00882",
+      "OP00884",
+      "OP00885",
+      "OP00889",
+      "OP00891",
+      "OP00894",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00912",
+      "OP00915",
+      "OP00918",
+      "OP00919",
+      "OP00921",
+      "OP00923",
+      "OP00931",
+      "OP00934",
+      "OP00935",
+      "OP00945",
+      "OP00947",
+      "OP00948"
+     ],
+     "contains": {
+      "flags": "no_evidence"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00741",
+      "OP00806",
+      "OP00810",
+      "OP00820",
+      "OP00823",
+      "OP00827",
+      "OP00832",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00858",
+      "OP00866",
+      "OP00881",
+      "OP00884",
+      "OP00894",
+      "OP00897",
+      "OP00912",
+      "OP00925"
+     ],
+     "contains": {
+      "flags": "stage_ahead_of_evidence"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00879",
+      "OP00895",
+      "OP00910",
+      "OP00918",
+      "OP00919",
+      "OP00931",
+      "OP00945",
+      "OP00947",
+      "OP00948"
+     ],
+     "contains": {
+      "flags": "stage_ahead_of_evidence"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-verbal",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit deals resting on a verbal yes",
+   "what": "1 commit deal(s) with \"good to go\" and \"verbally\" in a buyer email and no paper process confirmed.",
+   "records": [
+    "OP00849"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00849"
+     ],
+     "contains": {
+      "flags": "verbal_commit"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00806",
+      "OP00810",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00820",
+      "OP00822",
+      "OP00823",
+      "OP00826",
+      "OP00827",
+      "OP00832",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00850",
+      "OP00853",
+      "OP00858",
+      "OP00863",
+      "OP00866",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00881",
+      "OP00882",
+      "OP00884",
+      "OP00885",
+      "OP00889",
+      "OP00891",
+      "OP00894",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00910",
+      "OP00912",
+      "OP00915",
+      "OP00918",
+      "OP00919",
+      "OP00921",
+      "OP00923",
+      "OP00925",
+      "OP00931",
+      "OP00934",
+      "OP00935",
+      "OP00945",
+      "OP00947",
+      "OP00948",
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "verbal_commit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-won",
+   "skill": "revops-deal-inspection",
+   "pattern": "closed won deals with no signed order form or contract",
+   "what": "2 of 9 wins: OP00786 awaiting, OP00802 none. Not flagged: draft_and_countersigned, executed, signed.",
+   "records": [
+    "OP00786",
+    "OP00802"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00786",
+      "OP00802"
+     ],
+     "contains": {
+      "flags": "won_without_signed_paper"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00778",
+      "OP00796",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "won_without_signed_paper"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "verbal_only"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-bridge",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit bridged from the call on 2026-11-23 to now",
+   "what": "10 moves: OP00810 moved up from best case, OP00848 moved up from best case, OP00850 moved up from best case, OP00881 moved up from best case, OP00884 moved up from best case, OP00894 moved up from best case, OP00843 closed won, OP00854 closed won, OP00859 closed won, OP00887 closed won. Moved into commit with no buyer words after the last call: OP00810, OP00881, OP00894 (buyer words dated on the call date itself are not after it).",
+   "records": [
+    "OP00810",
+    "OP00848",
+    "OP00850",
+    "OP00881",
+    "OP00884",
+    "OP00894",
+    "OP00843",
+    "OP00854",
+    "OP00859",
+    "OP00887"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "reconciliation.balanced",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "type": "csv_table",
+     "file": "deal-inspection/reconciliation.csv",
+     "expected": "expected_deal_inspection_moves.csv",
+     "key": "deal",
+     "columns": [
+      "move",
+      "amount"
+     ]
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00810",
+      "OP00881",
+      "OP00894"
+     ],
+     "contains": {
+      "flags": "moved_into_commit_without_evidence"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00729",
+      "OP00741",
+      "OP00785",
+      "OP00787",
+      "OP00806",
+      "OP00811",
+      "OP00815",
+      "OP00816",
+      "OP00820",
+      "OP00822",
+      "OP00823",
+      "OP00826",
+      "OP00827",
+      "OP00832",
+      "OP00835",
+      "OP00845",
+      "OP00848",
+      "OP00849",
+      "OP00850",
+      "OP00853",
+      "OP00858",
+      "OP00863",
+      "OP00866",
+      "OP00868",
+      "OP00870",
+      "OP00878",
+      "OP00879",
+      "OP00880",
+      "OP00882",
+      "OP00884",
+      "OP00885",
+      "OP00889",
+      "OP00891",
+      "OP00895",
+      "OP00897",
+      "OP00900",
+      "OP00902",
+      "OP00905",
+      "OP00910",
+      "OP00912",
+      "OP00915",
+      "OP00918",
+      "OP00919",
+      "OP00921",
+      "OP00923",
+      "OP00925",
+      "OP00931",
+      "OP00934",
+      "OP00935",
+      "OP00945",
+      "OP00947",
+      "OP00948",
+      "OP00778",
+      "OP00786",
+      "OP00796",
+      "OP00802",
+      "OP00831",
+      "OP00843",
+      "OP00854",
+      "OP00859",
+      "OP00887"
+     ],
+     "contains": {
+      "flags": "moved_into_commit_without_evidence"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DI-asks",
+   "skill": "revops-deal-inspection",
+   "pattern": "what the reader should read next",
+   "what": "244 asks: for each open deal with evidence, every criterion its stated stage and category depend on (none is confirmed yet), and one per sentence with a negative signal.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "asks",
+     "op": "eq",
+     "value": 244
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00729",
+      "criterion": "champion"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00741",
+      "criterion": "decision_criteria"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00785",
+      "criterion": "champion"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00787",
+      "criterion": "identify_pain"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00806",
+      "criterion": "identify_pain"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00810",
+      "criterion": "metrics"
+     },
+     "field": "question",
+     "op": "any_true"
     }
    ]
   }

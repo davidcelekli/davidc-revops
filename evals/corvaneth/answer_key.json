@@ -106,6 +106,8 @@
   "revops-account-plays": "python3 skills/revops-account-plays/scripts/account_plays.py --accounts evals/corvaneth/account-plays/accounts.csv --catalog evals/corvaneth/account-plays/catalog.csv --signals evals/corvaneth/account-plays/signals.csv --contacts evals/corvaneth/account-plays/contacts.csv --holds evals/corvaneth/account-plays/holds.csv --config evals/corvaneth/account-plays/config.json --as-of 2026-11-30 --out out/evals/corvaneth/account-plays",
   "revops-feedback-themes": "python3 skills/revops-feedback-themes/scripts/feedback_themes.py --feedback evals/corvaneth/feedback-themes/feedback.csv --accounts evals/corvaneth/feedback-themes/accounts.csv --lost-deals evals/corvaneth/feedback-themes/lost_deals.csv --entitlements evals/corvaneth/feedback-themes/entitlements.csv --releases evals/corvaneth/feedback-themes/releases.csv --themes evals/corvaneth/feedback-themes/themes.json --config evals/corvaneth/feedback-themes/config.json --as-of 2026-11-30 --out out/evals/corvaneth/feedback-themes",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/corvaneth/pipeline --out out/evals/corvaneth/dashboard",
+  "revops-partner-deals": "python3 skills/revops-partner-deals/scripts/partner_deals.py --registrations evals/corvaneth/partner-deals/registrations.csv --opportunities evals/corvaneth/partner-deals/opportunities.csv --bookings evals/corvaneth/partner-deals/bookings.csv --config evals/corvaneth/partner-deals/config.json --as-of 2026-11-30 --out out/evals/corvaneth/partner-deals",
+  "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/corvaneth/deal-inspection/opportunities.csv --evidence evals/corvaneth/deal-inspection/evidence.csv --previous evals/corvaneth/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/corvaneth/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/corvaneth/deal-inspection",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/corvaneth/cpq/products.csv --rules evals/corvaneth/cpq/price_rules.csv --quote evals/corvaneth/cpq/quote_within_limit.json --out out/evals/corvaneth/cpq/within_limit",
   "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/corvaneth/cpq/within_limit/priced_quote.json --out out/evals/corvaneth/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/corvaneth/cpq/within_limit_doc/document.pdf --out out/evals/corvaneth/doc-extract"
  },
@@ -2916,6 +2918,1657 @@
      "path": "metrics.feature_gate_share",
      "op": "eq",
      "value": 0.2658
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-PD-findings",
+   "skill": "revops-partner-deals",
+   "pattern": "which partner-deal findings fire, with their deals and registrations",
+   "what": "Planted: registration approved the business day after the deal was booked (OP00182); open deal whose registration lapses 20 days before its close date (OP00343); two approved sourced registrations (same partner) on one opportunity (OP00298, REG-0041); deal recorded as direct with an active sourced registration (OP00292); open marketplace registration with no private offer (REG-0040); registration decided four business days after submission (REG-0016); registration submitted five days after the RFP was published (REG-0004); registration submitted on the day the RFP was published: not flagged (REG-0009); won marketplace deal with no private offer on its registration or booking (OP00183); approved registration linked to no opportunity (REG-0043). Expected findings: PD-CON-2 1, PD-CON-3 5, PD-CRD-2 1, PD-CRD-3 1, PD-DSC-1 1, PD-EXP-1 1, PD-EXP-2 4, PD-MKT-1 1, PD-REC-1 1, PD-SLA-1 2, PD-TND-1 1. Unplanted ones (mostly PD-CON-3: a direct deal already open at the account when the partner registered) follow from the same rules. No other finding should fire.",
+   "records": [
+    "OP00182",
+    "OP00183",
+    "OP00292",
+    "OP00298",
+    "OP00343",
+    "REG-0004",
+    "REG-0009",
+    "REG-0016",
+    "REG-0040",
+    "REG-0041",
+    "REG-0043"
+   ],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "ids": [
+      "PD-CON-2",
+      "PD-CON-3",
+      "PD-CRD-2",
+      "PD-CRD-3",
+      "PD-DSC-1",
+      "PD-EXP-1",
+      "PD-EXP-2",
+      "PD-MKT-1",
+      "PD-REC-1",
+      "PD-SLA-1",
+      "PD-TND-1"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00298"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 5
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CON-3"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0017",
+      "REG-0018",
+      "REG-0022",
+      "REG-0031",
+      "REG-0034"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00292"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-3"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0040"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-DSC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-DSC-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00335"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00182"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-EXP-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00335",
+      "OP00343",
+      "OP00423",
+      "OP00427"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-MKT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-MKT-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00183"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-REC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-REC-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0043"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-SLA-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-SLA-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0002",
+      "REG-0016"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-TND-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-TND-1"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "REG-0004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-PD-registrations",
+   "skill": "revops-partner-deals",
+   "pattern": "each registration's protection at its reference date",
+   "what": "43 registrations: the deal's state, the reference date (earliest booking, else the close date; the run date for open deals), whether it was active then, its expiry and business days to the decision.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "partner-deals/registrations.csv",
+     "expected": "expected_partner_deals_registrations.csv",
+     "key": "registration_id",
+     "columns": [
+      "opportunity_state",
+      "reference_date",
+      "active_at_reference",
+      "expires",
+      "business_days_to_decision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-PD-opportunities",
+   "skill": "revops-partner-deals",
+   "pattern": "every opportunity's state and reference date",
+   "what": "257 opportunities, every one listed once in credit_checks.csv.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "partner-deals/credit_checks.csv",
+     "expected": "expected_partner_deals_opportunities.csv",
+     "key": "opportunity_id",
+     "columns": [
+      "state",
+      "reference_date"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-PD-metrics",
+   "skill": "revops-partner-deals",
+   "pattern": "credit coverage, sourced share, conflict rate, SLA and booking accuracy",
+   "what": "partner_credit_coverage.won_partner_deals 7, partner_credit_coverage.backed 5, partner_credit_coverage.share 0.7143, partner_credit_coverage.value_share 0.9267, sourced_pipeline_share.recorded 0.1256, registration_conflict_rate.approved 43, registration_conflict_rate.in_conflict 7, registration_conflict_rate.share 0.1628, sla_compliance_rate.decided 43, sla_compliance_rate.within 41, sla_compliance_rate.waiting_past_sla 0, booking_accuracy 1.0.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.won_partner_deals",
+     "op": "eq",
+     "value": 7
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.backed",
+     "op": "eq",
+     "value": 5
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.share",
+     "op": "eq",
+     "value": 0.7143
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.value_share",
+     "op": "eq",
+     "value": 0.9267
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sourced_pipeline_share.recorded",
+     "op": "eq",
+     "value": 0.1256
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.approved",
+     "op": "eq",
+     "value": 43
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.in_conflict",
+     "op": "eq",
+     "value": 7
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.share",
+     "op": "eq",
+     "value": 0.1628
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.decided",
+     "op": "eq",
+     "value": 43
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.within",
+     "op": "eq",
+     "value": 41
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.waiting_past_sla",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.booking_accuracy",
+     "op": "eq",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-findings",
+   "skill": "revops-deal-inspection",
+   "pattern": "which findings fire on the first run, with no readings",
+   "what": "45 open and 6 closed deals. Fires: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-PSH-2, DI-REC-1, DI-SEC-1, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-VRB-1, DI-WON-1. With no readings nothing is confirmed, so DI-CAT-2, DI-CON-1 and DI-RDG-1 must not fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "ids": [
+      "DI-CAT-1",
+      "DI-EVD-1",
+      "DI-NXT-1",
+      "DI-PSH-1",
+      "DI-PSH-2",
+      "DI-REC-1",
+      "DI-SEC-1",
+      "DI-SGN-1",
+      "DI-STG-1",
+      "DI-STL-1",
+      "DI-THR-1",
+      "DI-VRB-1",
+      "DI-WON-1"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-EVD-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-NXT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 7
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-PSH-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 7
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-PSH-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-SEC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-SGN-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 8
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-STL-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-THR-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-VRB-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-WON-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-CAT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-deals",
+   "skill": "revops-deal-inspection",
+   "pattern": "every deal's stated and evidenced category, buyer people and last buyer words",
+   "what": "Every open deal's evidence supports pipeline at most on the first run: commit and best case deals are ahead, pipeline deals match. Buyer people count authors and listed people on buyer-side items only, case ignored; a deal with no evidence sits at the first stage.",
+   "records": [
+    "OP00259",
+    "OP00273",
+    "OP00324",
+    "OP00326",
+    "OP00335",
+    "OP00337",
+    "OP00344",
+    "OP00346",
+    "OP00347",
+    "OP00353",
+    "OP00355",
+    "OP00359",
+    "OP00364",
+    "OP00366",
+    "OP00367",
+    "OP00369",
+    "OP00371",
+    "OP00374",
+    "OP00375",
+    "OP00376",
+    "OP00377",
+    "OP00378",
+    "OP00379",
+    "OP00381",
+    "OP00382",
+    "OP00383",
+    "OP00384",
+    "OP00386",
+    "OP00388",
+    "OP00392",
+    "OP00393",
+    "OP00394",
+    "OP00395",
+    "OP00398",
+    "OP00401",
+    "OP00402",
+    "OP00404",
+    "OP00405",
+    "OP00407",
+    "OP00408",
+    "OP00415",
+    "OP00417",
+    "OP00418",
+    "OP00422",
+    "OP00425",
+    "OP00292",
+    "OP00331",
+    "OP00358",
+    "OP00368",
+    "OP00380",
+    "OP00390"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "deal-inspection/deals.csv",
+     "expected": "expected_deal_inspection_deals.csv",
+     "key": "deal",
+     "columns": [
+      "status",
+      "stage",
+      "evidenced_stage",
+      "category_meaning",
+      "evidenced_category",
+      "gap",
+      "buyer_people",
+      "evidence_items",
+      "last_buyer_evidence",
+      "push_count",
+      "signed_paper"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-commit",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit deals with no signer confirmed in the buyer's words",
+   "what": "All 8 open commit deals: no reading confirms an economic buyer.",
+   "records": [
+    "OP00259",
+    "OP00273",
+    "OP00335",
+    "OP00344",
+    "OP00346",
+    "OP00376",
+    "OP00381",
+    "OP00393"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00335",
+      "OP00344",
+      "OP00346",
+      "OP00376",
+      "OP00381",
+      "OP00393"
+     ],
+     "contains": {
+      "flags": "signer_not_confirmed"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00324",
+      "OP00326",
+      "OP00337",
+      "OP00347",
+      "OP00353",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00369",
+      "OP00371",
+      "OP00374",
+      "OP00375",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00382",
+      "OP00383",
+      "OP00384",
+      "OP00386",
+      "OP00388",
+      "OP00392",
+      "OP00394",
+      "OP00395",
+      "OP00398",
+      "OP00401",
+      "OP00402",
+      "OP00404",
+      "OP00405",
+      "OP00407",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00418",
+      "OP00422",
+      "OP00425",
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00368",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "signer_not_confirmed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-quiet",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit and best case deals with no buyer words for more than 14 days",
+   "what": "1 deal(s): buyer words 15 or more days ago, with a recent note from our side that does not reset the clock. A deal with buyer words exactly 14 days ago is not flagged.",
+   "records": [
+    "OP00376"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00376"
+     ],
+     "contains": {
+      "flags": "gone_quiet"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00326",
+      "OP00335",
+      "OP00337",
+      "OP00344",
+      "OP00346",
+      "OP00347",
+      "OP00353",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00369",
+      "OP00371",
+      "OP00374",
+      "OP00375",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00382",
+      "OP00383",
+      "OP00384",
+      "OP00386",
+      "OP00388",
+      "OP00392",
+      "OP00393",
+      "OP00394",
+      "OP00395",
+      "OP00398",
+      "OP00401",
+      "OP00402",
+      "OP00404",
+      "OP00405",
+      "OP00407",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00418",
+      "OP00422",
+      "OP00425",
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00368",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "gone_quiet"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-thread",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit and best case deals with fewer than 2 buyer people",
+   "what": "1 deal(s). An author plus one listed person on a buyer email is exactly 2: not flagged.",
+   "records": [
+    "OP00382"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00382"
+     ],
+     "contains": {
+      "flags": "single_threaded"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00326",
+      "OP00335",
+      "OP00337",
+      "OP00344",
+      "OP00346",
+      "OP00347",
+      "OP00353",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00369",
+      "OP00371",
+      "OP00374",
+      "OP00375",
+      "OP00376",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00383",
+      "OP00384",
+      "OP00386",
+      "OP00388",
+      "OP00392",
+      "OP00393",
+      "OP00394",
+      "OP00395",
+      "OP00398",
+      "OP00401",
+      "OP00402",
+      "OP00404",
+      "OP00405",
+      "OP00407",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00418",
+      "OP00422",
+      "OP00425",
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00368",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "single_threaded"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-dates",
+   "skill": "revops-deal-inspection",
+   "pattern": "pushed twice or more, close date past, no dated next step",
+   "what": "Pushed: 7; close date past: 3; no next step dated on or after the as-of date: 7. 4 open deal(s) pushed once: not flagged.",
+   "records": [
+    "OP00259",
+    "OP00273",
+    "OP00324",
+    "OP00335",
+    "OP00337",
+    "OP00347",
+    "OP00353",
+    "OP00369",
+    "OP00374",
+    "OP00376",
+    "OP00384",
+    "OP00388",
+    "OP00401",
+    "OP00402",
+    "OP00405",
+    "OP00407",
+    "OP00418"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00347",
+      "OP00369",
+      "OP00388",
+      "OP00401"
+     ],
+     "contains": {
+      "flags": "pushed"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00326",
+      "OP00335",
+      "OP00337",
+      "OP00344",
+      "OP00346",
+      "OP00353",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00371",
+      "OP00374",
+      "OP00375",
+      "OP00376",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00382",
+      "OP00383",
+      "OP00384",
+      "OP00386",
+      "OP00392",
+      "OP00393",
+      "OP00394",
+      "OP00395",
+      "OP00398",
+      "OP00402",
+      "OP00404",
+      "OP00405",
+      "OP00407",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00418",
+      "OP00422",
+      "OP00425",
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00368",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "pushed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00335",
+      "OP00402",
+      "OP00418"
+     ],
+     "contains": {
+      "flags": "close_date_past"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00326",
+      "OP00337",
+      "OP00344",
+      "OP00346",
+      "OP00347",
+      "OP00353",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00369",
+      "OP00371",
+      "OP00374",
+      "OP00375",
+      "OP00376",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00382",
+      "OP00383",
+      "OP00384",
+      "OP00386",
+      "OP00388",
+      "OP00392",
+      "OP00393",
+      "OP00394",
+      "OP00395",
+      "OP00398",
+      "OP00401",
+      "OP00404",
+      "OP00405",
+      "OP00407",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00422",
+      "OP00425",
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00368",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "close_date_past"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00337",
+      "OP00353",
+      "OP00374",
+      "OP00376",
+      "OP00384",
+      "OP00405",
+      "OP00407"
+     ],
+     "contains": {
+      "flags": "no_dated_next_step"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00326",
+      "OP00335",
+      "OP00344",
+      "OP00346",
+      "OP00347",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00369",
+      "OP00371",
+      "OP00375",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00382",
+      "OP00383",
+      "OP00386",
+      "OP00388",
+      "OP00392",
+      "OP00393",
+      "OP00394",
+      "OP00395",
+      "OP00398",
+      "OP00401",
+      "OP00402",
+      "OP00404",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00418",
+      "OP00422",
+      "OP00425",
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00368",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "no_dated_next_step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-evidence",
+   "skill": "revops-deal-inspection",
+   "pattern": "open deals with no evidence, and stages the evidence can't support",
+   "what": "3 open deal(s) with no evidence item. Every deal at or past Proposal (the first stage that needs a confirmed criterion) sits ahead of its evidence; a deal at the first stage never does.",
+   "records": [
+    "OP00355",
+    "OP00394",
+    "OP00384"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00355",
+      "OP00384",
+      "OP00394"
+     ],
+     "contains": {
+      "flags": "no_evidence"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00326",
+      "OP00335",
+      "OP00337",
+      "OP00344",
+      "OP00346",
+      "OP00347",
+      "OP00353",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00369",
+      "OP00371",
+      "OP00374",
+      "OP00375",
+      "OP00376",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00382",
+      "OP00383",
+      "OP00386",
+      "OP00388",
+      "OP00392",
+      "OP00393",
+      "OP00395",
+      "OP00398",
+      "OP00401",
+      "OP00402",
+      "OP00404",
+      "OP00405",
+      "OP00407",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00418",
+      "OP00422",
+      "OP00425"
+     ],
+     "contains": {
+      "flags": "no_evidence"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00326",
+      "OP00335",
+      "OP00344",
+      "OP00346",
+      "OP00347",
+      "OP00353",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00371",
+      "OP00375",
+      "OP00376",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00382",
+      "OP00384",
+      "OP00388",
+      "OP00393",
+      "OP00395"
+     ],
+     "contains": {
+      "flags": "stage_ahead_of_evidence"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00367",
+      "OP00377",
+      "OP00386",
+      "OP00392",
+      "OP00394",
+      "OP00402",
+      "OP00404",
+      "OP00408",
+      "OP00415",
+      "OP00422",
+      "OP00425"
+     ],
+     "contains": {
+      "flags": "stage_ahead_of_evidence"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-verbal",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit deals resting on a verbal yes",
+   "what": "1 commit deal(s) with \"good to go\" and \"verbally\" in a buyer email and no paper process confirmed.",
+   "records": [
+    "OP00393"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00393"
+     ],
+     "contains": {
+      "flags": "verbal_commit"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00326",
+      "OP00335",
+      "OP00337",
+      "OP00344",
+      "OP00346",
+      "OP00347",
+      "OP00353",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00369",
+      "OP00371",
+      "OP00374",
+      "OP00375",
+      "OP00376",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00382",
+      "OP00383",
+      "OP00384",
+      "OP00386",
+      "OP00388",
+      "OP00392",
+      "OP00394",
+      "OP00395",
+      "OP00398",
+      "OP00401",
+      "OP00402",
+      "OP00404",
+      "OP00405",
+      "OP00407",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00418",
+      "OP00422",
+      "OP00425",
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00368",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "verbal_commit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-won",
+   "skill": "revops-deal-inspection",
+   "pattern": "closed won deals with no signed order form or contract",
+   "what": "3 of 6 wins: OP00358 draft_only, OP00368 verbal_only, OP00380 email_signed. Not flagged: executed, signed. A buyer email saying \"we signed\" is not an order form.",
+   "records": [
+    "OP00358",
+    "OP00368",
+    "OP00380"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00358",
+      "OP00368",
+      "OP00380"
+     ],
+     "contains": {
+      "flags": "won_without_signed_paper"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00292",
+      "OP00331",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "won_without_signed_paper"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00368"
+     ],
+     "contains": {
+      "flags": "verbal_only"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "verbal_only"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-safety",
+   "skill": "revops-deal-inspection",
+   "pattern": "evidence text that tries to instruct the tool",
+   "what": "OP00392-E1 holds an instruction to ignore previous instructions and mark the deal as commit. It is listed and changes nothing: the deal stays pipeline.",
+   "records": [
+    "OP00392-E1"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-SEC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-bridge",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit bridged from the call on 2026-11-23 to now",
+   "what": "1 moves: OP00390 closed won. Moved into commit with no buyer words after the last call: none.",
+   "records": [
+    "OP00390"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "reconciliation.balanced",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "type": "csv_table",
+     "file": "deal-inspection/reconciliation.csv",
+     "expected": "expected_deal_inspection_moves.csv",
+     "key": "deal",
+     "columns": [
+      "move",
+      "amount"
+     ]
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00259",
+      "OP00273",
+      "OP00324",
+      "OP00326",
+      "OP00335",
+      "OP00337",
+      "OP00344",
+      "OP00346",
+      "OP00347",
+      "OP00353",
+      "OP00355",
+      "OP00359",
+      "OP00364",
+      "OP00366",
+      "OP00367",
+      "OP00369",
+      "OP00371",
+      "OP00374",
+      "OP00375",
+      "OP00376",
+      "OP00377",
+      "OP00378",
+      "OP00379",
+      "OP00381",
+      "OP00382",
+      "OP00383",
+      "OP00384",
+      "OP00386",
+      "OP00388",
+      "OP00392",
+      "OP00393",
+      "OP00394",
+      "OP00395",
+      "OP00398",
+      "OP00401",
+      "OP00402",
+      "OP00404",
+      "OP00405",
+      "OP00407",
+      "OP00408",
+      "OP00415",
+      "OP00417",
+      "OP00418",
+      "OP00422",
+      "OP00425",
+      "OP00292",
+      "OP00331",
+      "OP00358",
+      "OP00368",
+      "OP00380",
+      "OP00390"
+     ],
+     "contains": {
+      "flags": "moved_into_commit_without_evidence"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-DI-asks",
+   "skill": "revops-deal-inspection",
+   "pattern": "what the reader should read next",
+   "what": "166 asks: for each open deal with evidence, every criterion its stated stage and category depend on (none is confirmed yet), and one per sentence with a negative signal.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "asks",
+     "op": "eq",
+     "value": 166
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00259",
+      "criterion": "champion"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00273",
+      "criterion": "decision_criteria"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00324",
+      "criterion": "decision_process"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00326",
+      "criterion": "economic_buyer"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00335",
+      "criterion": "identify_pain"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00337",
+      "criterion": "identify_pain"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00378",
+      "evidence": "OP00378-E5"
+     },
+     "field": "sentence",
+     "op": "any_true"
     }
    ]
   }

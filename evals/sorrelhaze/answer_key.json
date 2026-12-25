@@ -78,6 +78,8 @@
   "revops-account-plays": "python3 skills/revops-account-plays/scripts/account_plays.py --accounts evals/sorrelhaze/account-plays/accounts.csv --catalog evals/sorrelhaze/account-plays/catalog.csv --signals evals/sorrelhaze/account-plays/signals.csv --contacts evals/sorrelhaze/account-plays/contacts.csv --holds evals/sorrelhaze/account-plays/holds.csv --config evals/sorrelhaze/account-plays/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/account-plays",
   "revops-feedback-themes": "python3 skills/revops-feedback-themes/scripts/feedback_themes.py --feedback evals/sorrelhaze/feedback-themes/feedback.csv --accounts evals/sorrelhaze/feedback-themes/accounts.csv --lost-deals evals/sorrelhaze/feedback-themes/lost_deals.csv --entitlements evals/sorrelhaze/feedback-themes/entitlements.csv --releases evals/sorrelhaze/feedback-themes/releases.csv --themes evals/sorrelhaze/feedback-themes/themes.json --config evals/sorrelhaze/feedback-themes/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/feedback-themes",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/sorrelhaze/pipeline --out out/evals/sorrelhaze/dashboard",
+  "revops-partner-deals": "python3 skills/revops-partner-deals/scripts/partner_deals.py --registrations evals/sorrelhaze/partner-deals/registrations.csv --opportunities evals/sorrelhaze/partner-deals/opportunities.csv --bookings evals/sorrelhaze/partner-deals/bookings.csv --config evals/sorrelhaze/partner-deals/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/partner-deals",
+  "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/sorrelhaze/deal-inspection/opportunities.csv --evidence evals/sorrelhaze/deal-inspection/evidence.csv --config evals/sorrelhaze/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/deal-inspection",
   "fallback:revops-crm-data-audit": "mkdir -p out/evals/sorrelhaze/utf8 && for f in opportunities accounts contacts; do iconv -f CP1252 -t UTF-8 evals/sorrelhaze/data-audit/$f.csv > out/evals/sorrelhaze/utf8/$f.csv; done && python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities out/evals/sorrelhaze/utf8/opportunities.csv --accounts out/evals/sorrelhaze/utf8/accounts.csv --contacts out/evals/sorrelhaze/utf8/contacts.csv --fields evals/sorrelhaze/data-audit/fields.csv --users evals/sorrelhaze/data-audit/users.csv --stages evals/sorrelhaze/data-audit/stages.csv --contact-roles evals/sorrelhaze/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/data-audit"
  },
  "planted": [
@@ -1932,6 +1934,828 @@
      "path": "metrics.feature_gate_share",
      "op": "eq",
      "value": 0.3125
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-PD-findings",
+   "skill": "revops-partner-deals",
+   "pattern": "which partner-deal findings fire, with their deals and registrations",
+   "what": "Planted: deal recorded as direct with an active sourced registration (OP00041). Expected findings: PD-CRD-2 1. Unplanted ones (mostly PD-CON-3: a direct deal already open at the account when the partner registered) follow from the same rules. No other finding should fire.",
+   "records": [
+    "OP00041"
+   ],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "ids": [
+      "PD-CRD-2"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "PD-CRD-2"
+     },
+     "field": "evidence",
+     "op": "eq",
+     "value": [
+      "OP00041"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-PD-registrations",
+   "skill": "revops-partner-deals",
+   "pattern": "each registration's protection at its reference date",
+   "what": "1 registrations: the deal's state, the reference date (earliest booking, else the close date; the run date for open deals), whether it was active then, its expiry and business days to the decision.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "partner-deals/registrations.csv",
+     "expected": "expected_partner_deals_registrations.csv",
+     "key": "registration_id",
+     "columns": [
+      "opportunity_state",
+      "reference_date",
+      "active_at_reference",
+      "expires",
+      "business_days_to_decision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-PD-opportunities",
+   "skill": "revops-partner-deals",
+   "pattern": "every opportunity's state and reference date",
+   "what": "150 opportunities, every one listed once in credit_checks.csv.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "partner-deals/credit_checks.csv",
+     "expected": "expected_partner_deals_opportunities.csv",
+     "key": "opportunity_id",
+     "columns": [
+      "state",
+      "reference_date"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-PD-metrics",
+   "skill": "revops-partner-deals",
+   "pattern": "credit coverage, sourced share, conflict rate, SLA and booking accuracy",
+   "what": "partner_credit_coverage.won_partner_deals 1, partner_credit_coverage.backed 1, partner_credit_coverage.share 1.0, partner_credit_coverage.value_share 1.0, sourced_pipeline_share.recorded 0.0, registration_conflict_rate.approved 1, registration_conflict_rate.in_conflict 0, registration_conflict_rate.share 0.0, sla_compliance_rate.decided 1, sla_compliance_rate.within 1, sla_compliance_rate.waiting_past_sla 0, booking_accuracy 1.0.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.won_partner_deals",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.backed",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.share",
+     "op": "eq",
+     "value": 1.0
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.partner_credit_coverage.value_share",
+     "op": "eq",
+     "value": 1.0
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sourced_pipeline_share.recorded",
+     "op": "eq",
+     "value": 0.0
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.approved",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.in_conflict",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.registration_conflict_rate.share",
+     "op": "eq",
+     "value": 0.0
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.decided",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.within",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.sla_compliance_rate.waiting_past_sla",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "type": "json",
+     "file": "partner-deals/partner_deals_summary.json",
+     "path": "metrics.booking_accuracy",
+     "op": "eq",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-findings",
+   "skill": "revops-deal-inspection",
+   "pattern": "which findings fire on the first run, with no readings",
+   "what": "14 open and 3 closed deals. Fires: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-PSH-2, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-WON-1. With no readings nothing is confirmed, so DI-CAT-2, DI-CON-1 and DI-RDG-1 must not fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "ids": [
+      "DI-CAT-1",
+      "DI-EVD-1",
+      "DI-NXT-1",
+      "DI-PSH-1",
+      "DI-PSH-2",
+      "DI-SGN-1",
+      "DI-STG-1",
+      "DI-STL-1",
+      "DI-THR-1",
+      "DI-WON-1"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-EVD-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-NXT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-PSH-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-PSH-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-SGN-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-STL-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-THR-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-WON-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "DI-CAT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-deals",
+   "skill": "revops-deal-inspection",
+   "pattern": "every deal's stated and evidenced category, buyer people and last buyer words",
+   "what": "Every open deal's evidence supports pipeline at most on the first run: commit and best case deals are ahead, pipeline deals match. Buyer people count authors and listed people on buyer-side items only, case ignored; a deal with no evidence sits at the first stage.",
+   "records": [
+    "OP00134",
+    "OP00136",
+    "OP00137",
+    "OP00139",
+    "OP00141",
+    "OP00142",
+    "OP00143",
+    "OP00144",
+    "OP00145",
+    "OP00146",
+    "OP00147",
+    "OP00148",
+    "OP00149",
+    "OP00150",
+    "OP00104",
+    "OP00107",
+    "OP00115"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "deal-inspection/deals.csv",
+     "expected": "expected_deal_inspection_deals.csv",
+     "key": "deal",
+     "columns": [
+      "status",
+      "stage",
+      "evidenced_stage",
+      "category_meaning",
+      "evidenced_category",
+      "gap",
+      "buyer_people",
+      "evidence_items",
+      "last_buyer_evidence",
+      "push_count",
+      "signed_paper"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-commit",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit deals with no signer confirmed in the buyer's words",
+   "what": "All 1 open commit deals: no reading confirms an economic buyer.",
+   "records": [
+    "OP00134"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00134"
+     ],
+     "contains": {
+      "flags": "signer_not_confirmed"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00136",
+      "OP00137",
+      "OP00139",
+      "OP00141",
+      "OP00142",
+      "OP00143",
+      "OP00144",
+      "OP00145",
+      "OP00146",
+      "OP00147",
+      "OP00148",
+      "OP00149",
+      "OP00150",
+      "OP00104",
+      "OP00107",
+      "OP00115"
+     ],
+     "contains": {
+      "flags": "signer_not_confirmed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-quiet",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit and best case deals with no buyer words for more than 14 days",
+   "what": "1 deal(s): buyer words 15 or more days ago, with a recent note from our side that does not reset the clock.",
+   "records": [
+    "OP00134"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00134"
+     ],
+     "contains": {
+      "flags": "gone_quiet"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00136",
+      "OP00137",
+      "OP00139",
+      "OP00141",
+      "OP00142",
+      "OP00143",
+      "OP00144",
+      "OP00145",
+      "OP00146",
+      "OP00147",
+      "OP00148",
+      "OP00149",
+      "OP00150",
+      "OP00104",
+      "OP00107",
+      "OP00115"
+     ],
+     "contains": {
+      "flags": "gone_quiet"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-thread",
+   "skill": "revops-deal-inspection",
+   "pattern": "commit and best case deals with fewer than 2 buyer people",
+   "what": "1 deal(s).",
+   "records": [
+    "OP00143"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00143"
+     ],
+     "contains": {
+      "flags": "single_threaded"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00134",
+      "OP00136",
+      "OP00137",
+      "OP00139",
+      "OP00141",
+      "OP00142",
+      "OP00144",
+      "OP00145",
+      "OP00146",
+      "OP00147",
+      "OP00148",
+      "OP00149",
+      "OP00150",
+      "OP00104",
+      "OP00107",
+      "OP00115"
+     ],
+     "contains": {
+      "flags": "single_threaded"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-dates",
+   "skill": "revops-deal-inspection",
+   "pattern": "pushed twice or more, close date past, no dated next step",
+   "what": "Pushed: 1; close date past: 4; no next step dated on or after the as-of date: 3. 1 open deal(s) pushed once: not flagged.",
+   "records": [
+    "OP00134",
+    "OP00136",
+    "OP00137",
+    "OP00141",
+    "OP00142",
+    "OP00148",
+    "OP00149",
+    "OP00150"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00134"
+     ],
+     "contains": {
+      "flags": "pushed"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00136",
+      "OP00137",
+      "OP00139",
+      "OP00141",
+      "OP00142",
+      "OP00143",
+      "OP00144",
+      "OP00145",
+      "OP00146",
+      "OP00147",
+      "OP00148",
+      "OP00149",
+      "OP00150",
+      "OP00104",
+      "OP00107",
+      "OP00115"
+     ],
+     "contains": {
+      "flags": "pushed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00137",
+      "OP00141",
+      "OP00142",
+      "OP00149"
+     ],
+     "contains": {
+      "flags": "close_date_past"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00134",
+      "OP00136",
+      "OP00139",
+      "OP00143",
+      "OP00144",
+      "OP00145",
+      "OP00146",
+      "OP00147",
+      "OP00148",
+      "OP00150",
+      "OP00104",
+      "OP00107",
+      "OP00115"
+     ],
+     "contains": {
+      "flags": "close_date_past"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00136",
+      "OP00148",
+      "OP00150"
+     ],
+     "contains": {
+      "flags": "no_dated_next_step"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00134",
+      "OP00137",
+      "OP00139",
+      "OP00141",
+      "OP00142",
+      "OP00143",
+      "OP00144",
+      "OP00145",
+      "OP00146",
+      "OP00147",
+      "OP00149",
+      "OP00104",
+      "OP00107",
+      "OP00115"
+     ],
+     "contains": {
+      "flags": "no_dated_next_step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-evidence",
+   "skill": "revops-deal-inspection",
+   "pattern": "open deals with no evidence, and stages the evidence can't support",
+   "what": "1 open deal(s) with no evidence item. Every deal at or past Proposal sent (the first stage that needs a confirmed criterion) sits ahead of its evidence; a deal at the first stage never does.",
+   "records": [
+    "OP00145"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00145"
+     ],
+     "contains": {
+      "flags": "no_evidence"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00134",
+      "OP00136",
+      "OP00137",
+      "OP00139",
+      "OP00141",
+      "OP00142",
+      "OP00143",
+      "OP00144",
+      "OP00146",
+      "OP00147",
+      "OP00148",
+      "OP00149",
+      "OP00150"
+     ],
+     "contains": {
+      "flags": "no_evidence"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00134",
+      "OP00142",
+      "OP00143",
+      "OP00145"
+     ],
+     "contains": {
+      "flags": "stage_ahead_of_evidence"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00141",
+      "OP00146",
+      "OP00149"
+     ],
+     "contains": {
+      "flags": "stage_ahead_of_evidence"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-won",
+   "skill": "revops-deal-inspection",
+   "pattern": "closed won deals with no signed order form or contract",
+   "what": "1 of 3 wins: OP00107 none. Not flagged: executed, signed.",
+   "records": [
+    "OP00107"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00107"
+     ],
+     "contains": {
+      "flags": "won_without_signed_paper"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00104",
+      "OP00115"
+     ],
+     "contains": {
+      "flags": "won_without_signed_paper"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "deal-inspection/deals.csv",
+     "key": "deal",
+     "ids": [
+      "OP00104",
+      "OP00107",
+      "OP00115"
+     ],
+     "contains": {
+      "flags": "verbal_only"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DI-asks",
+   "skill": "revops-deal-inspection",
+   "pattern": "what the reader should read next",
+   "what": "47 asks: for each open deal with evidence, every criterion its stated stage and category depend on (none is confirmed yet), and one per sentence with a negative signal.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-inspection/deal_inspection_summary.json",
+     "path": "asks",
+     "op": "eq",
+     "value": 47
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00134",
+      "criterion": "champion"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00136",
+      "criterion": "decision_criteria"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00137",
+      "criterion": "identify_pain"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00139",
+      "criterion": "metrics"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00142",
+      "criterion": "identify_pain"
+     },
+     "field": "question",
+     "op": "any_true"
+    },
+    {
+     "type": "json_list",
+     "file": "deal-inspection/asks.json",
+     "path": "asks",
+     "match": {
+      "deal": "OP00143",
+      "criterion": "metrics"
+     },
+     "field": "question",
+     "op": "any_true"
     }
    ]
   }
