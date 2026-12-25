@@ -27,8 +27,10 @@ import datetime as dt
 import json
 import math
 import os
+import importlib
 import random
 import shutil
+import sys
 
 D = dt.date
 AS_OF = D(2026, 11, 30)
@@ -3688,6 +3690,27 @@ def plant_feedback(world, out, key):
                  for m, v in (("feedback_match_rate", e["match_rate"]), ("feature_gate_share", e["gate_share"]))])
 
 
+# ---------------------------------------------------------------------------------------------
+# Skills whose eval data lives in its own module: tools/eval_<name>.py
+# ---------------------------------------------------------------------------------------------
+# Each module has write(world, out, key, mk), called after every writer above with the finished world (read it, never
+# change it; draw from its own random stream), and command(spec, base, slug), the skill's eval command. mk is this
+# module, for its helpers. EVAL_MODULES=a,b limits a run to those modules (for working on one).
+
+EVAL_MODULES = ["partner_deals", "deal_inspection", "billing_collections", "renewals", "lead_lifecycle",
+                "marketing_performance", "onboarding_support"]
+
+
+def eval_modules():
+    want = os.environ.get("EVAL_MODULES")
+    names = [n for n in EVAL_MODULES if want is None or n in want.split(",")]
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    return [importlib.import_module("eval_" + n) for n in names
+            if os.path.exists(os.path.join(here, f"eval_{n}.py"))]
+
+
 def run_commands(spec):
     s = spec["slug"]
     base = f"evals/{s}"
@@ -3741,6 +3764,8 @@ def run_commands(spec):
     cmds["revops-dashboards"] = (
         f"python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/{s}/pipeline "
         f"--out out/evals/{s}/dashboard")
+    for m in eval_modules():
+        cmds[m.SKILL] = m.command(spec, base, s)
     if spec.get("audit_mess", {}).get("encoding") == "cp1252":
         u = f"out/evals/{s}/utf8"
         cmds["fallback:revops-crm-data-audit"] = (
@@ -3793,6 +3818,9 @@ def generate(spec, root, seed):
     plant_counts(world, key)
     write_account_plays(world, out, key)
     write_feedback(world, out, key)
+    mk = sys.modules[__name__]
+    for m in eval_modules():
+        m.write(world, out, key, mk)
     opps = world["opps"]
     facts = {
         "opportunities": len(opps), "open": sum(o["status"] == "open" for o in opps),

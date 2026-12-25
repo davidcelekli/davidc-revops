@@ -17,6 +17,8 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | revops-account-plays | 0 |
 | revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
+| revops-partner-deals | 0 |
+| revops-deal-inspection | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -78,6 +80,22 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | `brackenfold-FT-links` | revops-feedback-themes | PASS | 735 values in 245 rows of feedback-themes/connections.csv match |
 | `brackenfold-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 143 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 654 |
 | `brackenfold-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-3-1, FT-4-1, FT-4-2, FT-5-1, FT-6-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [53602495.53] / value = [79] / value = [94] / value = [2] / value = [7] / value = [46514676.08] / value = [1] / metrics.feedback_match_rate = 0.7813 / metrics.feature_gate_share = 0.3798 |
+| `brackenfold-PD-findings` | revops-partner-deals | PASS | findings: PD-CON-1, PD-CON-2, PD-CON-3, PD-CRD-1, PD-CRD-2, PD-DSC-1, PD-DSC-2, PD-DSC-3, PD-EXP-1, PD-EXP-2, PD-EXP-3, PD-INC-1, PD-MKT-1, PD-MKT-2, PD-REC-1, PD-REC-2, PD-REC-3, PD-SLA-1, PD-SLA-2, PD-TND-1 / value = [1] / evidence = [["REG-0192"]] / value = [1] / evidence = [["OP00731"]] / value = [21] / evidence = [["REG-0020", "REG-0032", "REG-0039", "REG-0040", "REG-0041", "REG-0065", "REG-0 |
+| `brackenfold-PD-registrations` | revops-partner-deals | FAIL | 986 values in 198 rows of partner-deals/registrations.csv; 3 wrong: REG-0192 business_days_to_decision '1', expected ''; REG-0196 business_days_to_decision '3', expected ''; REG-0197 business_days_to_decision '2', expected '' |
+| `brackenfold-PD-opportunities` | revops-partner-deals | PASS | 1194 values in 597 rows of partner-deals/credit_checks.csv match |
+| `brackenfold-PD-metrics` | revops-partner-deals | PASS | metrics.partner_credit_coverage.won_partner_deals = 57 / metrics.partner_credit_coverage.backed = 52 / metrics.partner_credit_coverage.share = 0.9123 / metrics.partner_credit_coverage.value_share = 0.9796 / metrics.sourced_pipeline_share.recorded = 0.2916 / metrics.registration_conflict_rate.approved = 194 / metrics.registration_conflict_rate.in_conflict = 22 / metrics.registration_conflict_rate.s |
+| `brackenfold-PD-stray` | revops-partner-deals | PASS | booking with no opportunity: 1 rows, expected 1 |
+| `brackenfold-DI-findings` | revops-deal-inspection | PASS | findings: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-REC-1, DI-REC-2, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-VRB-1, DI-WON-1 / value = [2] / value = [1] / value = [6] / value = [3] / value = [12] / value = [2] / value = [2] / value = [1] / value = [2] / value = [1.0] |
+| `brackenfold-DI-deals` | revops-deal-inspection | PASS | 587 values in 64 rows of deal-inspection/deals.csv match |
+| `brackenfold-DI-commit` | revops-deal-inspection | PASS | 12/12 found in deal-inspection/deals.csv / none present |
+| `brackenfold-DI-quiet` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present |
+| `brackenfold-DI-thread` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present |
+| `brackenfold-DI-dates` | revops-deal-inspection | PASS | 6/6 found in deal-inspection/deals.csv / none present / none present / 1/1 found in deal-inspection/deals.csv / none present |
+| `brackenfold-DI-evidence` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present / 20/20 found in deal-inspection/deals.csv / none present |
+| `brackenfold-DI-verbal` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `brackenfold-DI-won` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present / none present |
+| `brackenfold-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 20 values in 10 rows of deal-inspection/reconciliation.csv match / 3/3 found in deal-inspection/deals.csv / none present |
+| `brackenfold-DI-asks` | revops-deal-inspection | PASS | asks = 244 / question = ["Read OP00729's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00741's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00785's evidence for Champion. Answer with a r |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -103,6 +121,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-account-plays | 0 |
 | revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
+| revops-partner-deals | 0 |
+| revops-deal-inspection | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
 | revops-cpq (over limit) | 0 |
@@ -177,6 +197,22 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `corvaneth-FT-links` | revops-feedback-themes | PASS | 243 values in 81 rows of feedback-themes/connections.csv match |
 | `corvaneth-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 97 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 271 |
 | `corvaneth-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-1, FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-6-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [21] / value = [29] / value = [4] / value = [12002840.0] / value = [1] / metrics.feedback_match_rate = 0.6421 / metrics.feature_gate_share = 0.2658 |
+| `corvaneth-PD-findings` | revops-partner-deals | PASS | findings: PD-CON-2, PD-CON-3, PD-CRD-2, PD-CRD-3, PD-DSC-1, PD-EXP-1, PD-EXP-2, PD-MKT-1, PD-REC-1, PD-SLA-1, PD-TND-1 / value = [1] / evidence = [["OP00298"]] / value = [5] / evidence = [["REG-0017", "REG-0018", "REG-0022", "REG-0031", "REG-0034"]] / value = [1] / evidence = [["OP00292"]] / value = [1] / evidence = [["REG-0040"]] / value = [1] / evidence = [["OP00335"]] / value = [1] / evidence = |
+| `corvaneth-PD-registrations` | revops-partner-deals | PASS | 215 values in 43 rows of partner-deals/registrations.csv match |
+| `corvaneth-PD-opportunities` | revops-partner-deals | PASS | 514 values in 257 rows of partner-deals/credit_checks.csv match |
+| `corvaneth-PD-metrics` | revops-partner-deals | PASS | metrics.partner_credit_coverage.won_partner_deals = 7 / metrics.partner_credit_coverage.backed = 5 / metrics.partner_credit_coverage.share = 0.7143 / metrics.partner_credit_coverage.value_share = 0.9267 / metrics.sourced_pipeline_share.recorded = 0.1256 / metrics.registration_conflict_rate.approved = 43 / metrics.registration_conflict_rate.in_conflict = 7 / metrics.registration_conflict_rate.share |
+| `corvaneth-DI-findings` | revops-deal-inspection | FAIL | findings: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-PSH-2, DI-REC-1, DI-SEC-1, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-VRB-1, DI-WON-1 / value = [3] / value = [7] / value = [7] / value = [3] / value = [1] / value = [8] / value = [1] / value = [2] / value = [1] / value = [3] / value = [1.0] |
+| `corvaneth-DI-deals` | revops-deal-inspection | FAIL | 467 values in 51 rows of deal-inspection/deals.csv; 1 wrong: OP00381 buyer_people '1', expected '2' |
+| `corvaneth-DI-commit` | revops-deal-inspection | PASS | 8/8 found in deal-inspection/deals.csv / none present |
+| `corvaneth-DI-quiet` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `corvaneth-DI-thread` | revops-deal-inspection | FAIL | 1/1 found in deal-inspection/deals.csv / present: OP00381 |
+| `corvaneth-DI-dates` | revops-deal-inspection | PASS | 7/7 found in deal-inspection/deals.csv / none present / 3/3 found in deal-inspection/deals.csv / none present / 7/7 found in deal-inspection/deals.csv / none present |
+| `corvaneth-DI-evidence` | revops-deal-inspection | PASS | 3/3 found in deal-inspection/deals.csv / none present / 23/23 found in deal-inspection/deals.csv / none present |
+| `corvaneth-DI-verbal` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `corvaneth-DI-won` | revops-deal-inspection | PASS | 3/3 found in deal-inspection/deals.csv / none present / 1/1 found in deal-inspection/deals.csv / none present |
+| `corvaneth-DI-safety` | revops-deal-inspection | PASS | value = [1] |
+| `corvaneth-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 2 values in 1 rows of deal-inspection/reconciliation.csv match / none present |
+| `corvaneth-DI-asks` | revops-deal-inspection | PASS | asks = 166 / question = ["Read OP00259's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00273's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00324's evidence for Decision process. Answer  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -202,6 +238,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-account-plays | 0 |
 | revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
+| revops-partner-deals | 0 |
+| revops-deal-inspection | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -257,6 +295,20 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `pebbleward-FT-links` | revops-feedback-themes | PASS | 567 values in 189 rows of feedback-themes/connections.csv match |
 | `pebbleward-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 212 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 900 |
 | `pebbleward-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-5-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [75] / value = [129] / value = [4] / value = [1033395.0] / value = [1] / metrics.feedback_match_rate = 0.7644 / metrics.feature_gate_share = 0.2632 |
+| `pebbleward-PD-findings` | revops-partner-deals | PASS | findings: PD-CRD-1, PD-DSC-1, PD-EXP-1, PD-EXP-3, PD-INC-1, PD-REC-1, PD-SLA-1 / value = [1] / evidence = [["OP00624"]] / value = [1] / evidence = [["OP00646"]] / value = [1] / evidence = [["OP00544"]] / value = [1] / evidence = [["REG-0007"]] / value = [1] / evidence = [["RN-00512"]] / value = [1] / evidence = [["REG-0036"]] / value = [1] / evidence = [["REG-0004"]] |
+| `pebbleward-PD-registrations` | revops-partner-deals | PASS | 179 values in 36 rows of partner-deals/registrations.csv match |
+| `pebbleward-PD-opportunities` | revops-partner-deals | PASS | 1462 values in 731 rows of partner-deals/credit_checks.csv match |
+| `pebbleward-PD-metrics` | revops-partner-deals | PASS | metrics.partner_credit_coverage.won_partner_deals = 12 / metrics.partner_credit_coverage.backed = 10 / metrics.partner_credit_coverage.share = 0.8333 / metrics.partner_credit_coverage.value_share = 0.7463 / metrics.sourced_pipeline_share.recorded = 0.0667 / metrics.registration_conflict_rate.approved = 35 / metrics.registration_conflict_rate.in_conflict = 0 / metrics.registration_conflict_rate.sha |
+| `pebbleward-DI-findings` | revops-deal-inspection | FAIL | findings: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-REC-1, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-WON-1 / value = [2] / value = [5] / value = [3] / value = [1] / value = [1] / value = [2] / value = [2] / value = [1.0] |
+| `pebbleward-DI-deals` | revops-deal-inspection | FAIL | 342 values in 37 rows of deal-inspection/deals.csv; 1 wrong: OP01031 buyer_people '1', expected '2' |
+| `pebbleward-DI-commit` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `pebbleward-DI-quiet` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `pebbleward-DI-thread` | revops-deal-inspection | FAIL | 1/1 found in deal-inspection/deals.csv / present: OP01031 |
+| `pebbleward-DI-dates` | revops-deal-inspection | PASS | 3/3 found in deal-inspection/deals.csv / none present / none present / 5/5 found in deal-inspection/deals.csv / none present |
+| `pebbleward-DI-evidence` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present / 6/6 found in deal-inspection/deals.csv / none present |
+| `pebbleward-DI-won` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present / none present |
+| `pebbleward-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 6 values in 3 rows of deal-inspection/reconciliation.csv match / none present |
+| `pebbleward-DI-asks` | revops-deal-inspection | PASS | asks = 63 / question = ["Read OP01009's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP01024's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP01031's evidence for Decision process. Answer w |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -282,6 +334,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-account-plays | 0 |
 | revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
+| revops-partner-deals | 0 |
+| revops-deal-inspection | 0 |
 | revops-cpq | 0 |
 | revops-cpq (over limit) | 0 |
 
@@ -345,6 +399,23 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `quillmesh-FT-links` | revops-feedback-themes | PASS | 501 values in 167 rows of feedback-themes/connections.csv match |
 | `quillmesh-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 140 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 690 |
 | `quillmesh-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-5-1, FT-6-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [83] / value = [109] / value = [2] / value = [2] / value = [8514839.0] / value = [1] / metrics.feedback_match_rate = 0.7971 / metrics.feature_gate_share = 0.3593 |
+| `quillmesh-PD-findings` | revops-partner-deals | PASS | findings: PD-CON-1, PD-CRD-1, PD-CRD-3, PD-EXP-1, PD-MKT-1, PD-REC-2, PD-SLA-2 / value = [1] / evidence = [["REG-0027"]] / value = [1] / evidence = [["OP00709"]] / value = [1] / evidence = [["REG-0024"]] / value = [1] / evidence = [["OP00817"]] / value = [1] / evidence = [["OP00636"]] / value = [1] / evidence = [["OP00674"]] / value = [1] / evidence = [["REG-0028"]] |
+| `quillmesh-PD-registrations` | revops-partner-deals | FAIL | 142 values in 29 rows of partner-deals/registrations.csv; 3 wrong: REG-0027 business_days_to_decision '1', expected ''; REG-0028 business_days_to_decision '3', expected ''; REG-0029 business_days_to_decision '2', expected '' |
+| `quillmesh-PD-opportunities` | revops-partner-deals | PASS | 1292 values in 646 rows of partner-deals/credit_checks.csv match |
+| `quillmesh-PD-metrics` | revops-partner-deals | PASS | metrics.partner_credit_coverage.won_partner_deals = 6 / metrics.partner_credit_coverage.backed = 5 / metrics.partner_credit_coverage.share = 0.8333 / metrics.partner_credit_coverage.value_share = 0.0675 / metrics.sourced_pipeline_share.recorded = 0.019 / metrics.registration_conflict_rate.approved = 26 / metrics.registration_conflict_rate.in_conflict = 0 / metrics.registration_conflict_rate.share  |
+| `quillmesh-DI-findings` | revops-deal-inspection | PASS | findings: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-REC-1, DI-REC-2, DI-SEC-1, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-VRB-1, DI-WON-1 / value = [2] / value = [3] / value = [4] / value = [1] / value = [1] / value = [3] / value = [1] / value = [3] / value = [1.0] |
+| `quillmesh-DI-deals` | revops-deal-inspection | FAIL | 485 values in 53 rows of deal-inspection/deals.csv; 1 wrong: OP00964 buyer_people '1', expected '2' |
+| `quillmesh-DI-commit` | revops-deal-inspection | PASS | 3/3 found in deal-inspection/deals.csv / none present |
+| `quillmesh-DI-quiet` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `quillmesh-DI-silent` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / 1/1 found in deal-inspection/deals.csv |
+| `quillmesh-DI-thread` | revops-deal-inspection | FAIL | 1/1 found in deal-inspection/deals.csv / present: OP00964 |
+| `quillmesh-DI-dates` | revops-deal-inspection | PASS | 4/4 found in deal-inspection/deals.csv / none present / none present / 3/3 found in deal-inspection/deals.csv / none present |
+| `quillmesh-DI-evidence` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present / 14/14 found in deal-inspection/deals.csv / none present |
+| `quillmesh-DI-verbal` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `quillmesh-DI-won` | revops-deal-inspection | PASS | 3/3 found in deal-inspection/deals.csv / none present / 1/1 found in deal-inspection/deals.csv / none present |
+| `quillmesh-DI-safety` | revops-deal-inspection | PASS | value = [1] |
+| `quillmesh-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 12 values in 6 rows of deal-inspection/reconciliation.csv match / 1/1 found in deal-inspection/deals.csv / none present |
+| `quillmesh-DI-asks` | revops-deal-inspection | PASS | asks = 130 / question = ["Read OP00860's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00870's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00874's evidence for Decision process. Answer  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -370,6 +441,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-account-plays | 0 |
 | revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
+| revops-partner-deals | 0 |
+| revops-deal-inspection | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -424,6 +497,19 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `sorrelhaze-FT-links` | revops-feedback-themes | PASS | 117 values in 39 rows of feedback-themes/connections.csv match |
 | `sorrelhaze-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 28 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 111 |
 | `sorrelhaze-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-1, FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [10] / value = [8] / value = [485610.0] / value = [1] / metrics.feedback_match_rate = 0.7477 / metrics.feature_gate_share = 0.3125 |
+| `sorrelhaze-PD-findings` | revops-partner-deals | PASS | findings: PD-CRD-2 / value = [1] / evidence = [["OP00041"]] |
+| `sorrelhaze-PD-registrations` | revops-partner-deals | PASS | 5 values in 1 rows of partner-deals/registrations.csv match |
+| `sorrelhaze-PD-opportunities` | revops-partner-deals | PASS | 300 values in 150 rows of partner-deals/credit_checks.csv match |
+| `sorrelhaze-PD-metrics` | revops-partner-deals | PASS | metrics.partner_credit_coverage.won_partner_deals = 1 / metrics.partner_credit_coverage.backed = 1 / metrics.partner_credit_coverage.share = 1.0 / metrics.partner_credit_coverage.value_share = 1.0 / metrics.sourced_pipeline_share.recorded = 0.0 / metrics.registration_conflict_rate.approved = 1 / metrics.registration_conflict_rate.in_conflict = 0 / metrics.registration_conflict_rate.share = 0.0 / m |
+| `sorrelhaze-DI-findings` | revops-deal-inspection | PASS | findings: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-PSH-2, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-WON-1 / value = [1] / value = [3] / value = [1] / value = [4] / value = [1] / value = [1] / value = [1] / value = [1] / value = [1.0] |
+| `sorrelhaze-DI-deals` | revops-deal-inspection | PASS | 157 values in 17 rows of deal-inspection/deals.csv match |
+| `sorrelhaze-DI-commit` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `sorrelhaze-DI-quiet` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `sorrelhaze-DI-thread` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present |
+| `sorrelhaze-DI-dates` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present / 4/4 found in deal-inspection/deals.csv / none present / 3/3 found in deal-inspection/deals.csv / none present |
+| `sorrelhaze-DI-evidence` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present / 4/4 found in deal-inspection/deals.csv / none present |
+| `sorrelhaze-DI-won` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present / none present |
+| `sorrelhaze-DI-asks` | revops-deal-inspection | PASS | asks = 47 / question = ["Read OP00134's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00136's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00137's evidence for Identified pain. Answer wi |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -449,6 +535,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-account-plays | 0 |
 | revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
+| revops-partner-deals | 0 |
+| revops-deal-inspection | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
 | revops-cpq (over limit) | 0 |
@@ -533,6 +621,23 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `tallowfin-FT-links` | revops-feedback-themes | PASS | 333 values in 111 rows of feedback-themes/connections.csv match |
 | `tallowfin-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 86 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 413 |
 | `tallowfin-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-5-1, FT-6-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [33] / value = [67] / value = [2] / value = [8] / value = [2956697.0] / value = [1] / metrics.feedback_match_rate = 0.7918 / metrics.feature_gate_share = 0.2619 |
+| `tallowfin-PD-findings` | revops-partner-deals | PASS | findings: PD-CON-1, PD-CON-3, PD-CRD-1, PD-DSC-1, PD-DSC-3, PD-EXP-1, PD-EXP-3, PD-INC-1, PD-REC-2, PD-REC-3, PD-SEC-1, PD-SLA-1, PD-SLA-2, PD-TND-1 / value = [1] / evidence = [["REG-0096"]] / value = [9] / evidence = [["REG-0002", "REG-0005", "REG-0016", "REG-0048", "REG-0052", "REG-0061", "REG-0064", "REG-0069", "REG-0087"]] / value = [1] / evidence = [["OP00392"]] / value = [2] / evidence = [[" |
+| `tallowfin-PD-registrations` | revops-partner-deals | FAIL | 486 values in 98 rows of partner-deals/registrations.csv; 3 wrong: REG-0096 business_days_to_decision '1', expected ''; REG-0097 business_days_to_decision '3', expected ''; REG-0098 business_days_to_decision '2', expected '' |
+| `tallowfin-PD-opportunities` | revops-partner-deals | PASS | 1022 values in 511 rows of partner-deals/credit_checks.csv match |
+| `tallowfin-PD-metrics` | revops-partner-deals | PASS | metrics.partner_credit_coverage.won_partner_deals = 17 / metrics.partner_credit_coverage.backed = 13 / metrics.partner_credit_coverage.share = 0.7647 / metrics.partner_credit_coverage.value_share = 0.7927 / metrics.sourced_pipeline_share.recorded = 0.2015 / metrics.registration_conflict_rate.approved = 94 / metrics.registration_conflict_rate.in_conflict = 9 / metrics.registration_conflict_rate.sha |
+| `tallowfin-DI-findings` | revops-deal-inspection | PASS | findings: DI-CAT-1, DI-EVD-1, DI-NXT-1, DI-PSH-1, DI-PSH-2, DI-REC-1, DI-REC-2, DI-SEC-1, DI-SGN-1, DI-STG-1, DI-STL-1, DI-THR-1, DI-VRB-1, DI-WON-1 / value = [2] / value = [4] / value = [14] / value = [4] / value = [1] / value = [1] / value = [20] / value = [2] / value = [3] / value = [1.0] |
+| `tallowfin-DI-deals` | revops-deal-inspection | FAIL | 648 values in 71 rows of deal-inspection/deals.csv; 1 wrong: OP00520 buyer_people '1', expected '2' |
+| `tallowfin-DI-commit` | revops-deal-inspection | PASS | 20/20 found in deal-inspection/deals.csv / none present |
+| `tallowfin-DI-quiet` | revops-deal-inspection | PASS | 3/3 found in deal-inspection/deals.csv / none present |
+| `tallowfin-DI-silent` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / 1/1 found in deal-inspection/deals.csv |
+| `tallowfin-DI-thread` | revops-deal-inspection | FAIL | 2/2 found in deal-inspection/deals.csv / present: OP00520 |
+| `tallowfin-DI-dates` | revops-deal-inspection | PASS | 14/14 found in deal-inspection/deals.csv / none present / 4/4 found in deal-inspection/deals.csv / none present / 4/4 found in deal-inspection/deals.csv / none present |
+| `tallowfin-DI-evidence` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present / 37/37 found in deal-inspection/deals.csv / none present |
+| `tallowfin-DI-verbal` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present |
+| `tallowfin-DI-won` | revops-deal-inspection | PASS | 3/3 found in deal-inspection/deals.csv / none present / none present |
+| `tallowfin-DI-safety` | revops-deal-inspection | PASS | value = [1] |
+| `tallowfin-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 8 values in 4 rows of deal-inspection/reconciliation.csv match / 1/1 found in deal-inspection/deals.csv / none present |
+| `tallowfin-DI-asks` | revops-deal-inspection | PASS | asks = 332 / question = ["Read OP00428's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00490's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00520's evidence for Decision process. Answer  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -553,8 +658,10 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-crm-data-audit | 98 | 0 | 0 |
 | revops-dashboards | 6 | 0 | 0 |
 | revops-deal-desk | 42 | 0 | 0 |
+| revops-deal-inspection | 58 | 10 | 0 |
 | revops-feedback-themes | 36 | 0 | 0 |
 | revops-icp-scoring | 27 | 0 | 0 |
+| revops-partner-deals | 22 | 3 | 0 |
 | revops-pipeline-health-forecast | 31 | 0 | 0 |
 | revops-quota-capacity | 6 | 0 | 0 |
 | revops-stage-conversion | 12 | 0 | 0 |

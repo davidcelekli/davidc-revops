@@ -1,0 +1,101 @@
+{
+  "criteria": [
+    "metrics",
+    "economic_buyer",
+    "decision_criteria",
+    "decision_process",
+    "paper_process",
+    "identify_pain",
+    "champion",
+    "competition"
+  ],
+  "stages": [
+    {
+      "name": "Discovery",
+      "partial": [],
+      "confirmed": []
+    },
+    {
+      "name": "Qualified",
+      "partial": [
+        "identify_pain",
+        "champion"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Solution validation",
+      "partial": [
+        "metrics",
+        "decision_criteria"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Business case",
+      "partial": [
+        "economic_buyer"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Proposal",
+      "partial": [
+        "decision_process"
+      ],
+      "confirmed": [
+        "identify_pain"
+      ]
+    },
+    {
+      "name": "Negotiation",
+      "partial": [
+        "paper_process"
+      ],
+      "confirmed": []
+    },
+    {
+      "name": "Contract sent",
+      "partial": [],
+      "confirmed": [
+        "economic_buyer"
+      ]
+    }
+  ],
+  "stage_values": {
+    "Closed won": "won",
+    "Closed lost": "lost"
+  },
+  "forecast_categories": {
+    "Commit": "commit",
+    "Best case": "best case",
+    "Pipeline": "pipeline",
+    "Closed": "closed"
+  },
+  "categories": {
+    "commit": {
+      "confirmed": [
+        "economic_buyer",
+        "decision_process",
+        "paper_process"
+      ],
+      "partial": [
+        "champion"
+      ],
+      "min_stage": "Negotiation"
+    },
+    "best case": {
+      "confirmed": [
+        "identify_pain"
+      ],
+      "partial": [
+        "champion",
+        "economic_buyer"
+      ],
+      "min_stage": "Business case"
+    }
+  },
+  "own_domains": [
+    "tallowfin.example"
+  ]
+}
