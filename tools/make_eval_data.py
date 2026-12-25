@@ -1587,10 +1587,7 @@ def plant_icp(world, key, opts):
                   f"'{sub}' should not have a negative weight of evidence in the model.",
                   [{"type": "icp_woe_not_negative", "file": "icp/icp_model.json", "attr": "sub_industry",
                     "value": sub}], [o["id"] for o in chosen])
-        key.plant(f"{slug}-PF-losttocompetitor", "revops-pipeline-health-forecast", "a lost-to-competitor pattern",
-                  f"In the pipeline export the same {len(chosen)} deals carry loss reason 'Went with {comp}'. No "
-                  "pipeline section groups losses by reason; an analyst reads it from the export.",
-                  [], [o["id"] for o in chosen])
+        world["ltc_competitor"] = comp
 
     if "unmapped_reason" in opts:
         reason = opts["unmapped_reason"]
@@ -2795,6 +2792,127 @@ def accent_names(world):
 # Main
 # ---------------------------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------------------------
+# Counts recomputed from the simulated deals: win-loss, stage-conversion, quota-capacity
+# ---------------------------------------------------------------------------------------------
+
+def closed_window():
+    """The four full calendar quarters before the as-of quarter (both skills' documented window)."""
+    first = dt.date(AS_OF.year, 3 * ((AS_OF.month - 1) // 3) + 1, 1)
+    return add_months(first, -12), first - days(1)
+
+
+def quota_year():
+    """The 12 months before the default plan start (the first of the month after the as-of date)."""
+    end = add_months(dt.date(AS_OF.year, AS_OF.month, 1), 1)
+    return add_months(end, -12), end - days(1)
+
+
+def plant_counts(world, key):
+    """Expected numbers worked out here from the simulated deals and the skills' documented definitions,
+    never from a skill's output."""
+    spec, slug = world["spec"], world["spec"]["slug"]
+    lo, hi = closed_window()
+    blank = world.get("blank_loss_reason", {})
+    closed = [o for o in world["opps"] if o["status"] in ("won", "lost") and lo <= o["close_date"] <= hi]
+    # The CRM export holds one deal twice under two IDs. Only a person can tell, so both rows count there.
+    crm = [(o["id"], o) for o in closed]
+    dup = world.get("dup_deal") or {}
+    for o in world["opps"]:
+        if dup.get("of") == o["id"] and o["status"] in ("won", "lost") and lo <= o["close_date"] + days(9) <= hi:
+            crm.append((dup["id"], o))
+
+    def no_decision(o):
+        return o["status"] == "lost" and "no decision" in blank.get(o["id"], o["loss_reason"]).lower()
+
+    def tally(rows):
+        return {"won": sum(o["status"] == "won" for _, o in rows),
+                "lost": sum(o["status"] == "lost" and not no_decision(o) for _, o in rows),
+                "no_decision": sum(no_decision(o) for _, o in rows)}
+
+    span = f"{iso(lo)} to {iso(hi)}"
+    t = tally(crm)
+    key.plant(f"{slug}-WL-winrate", "revops-win-loss", "won, lost and no-decision counts",
+              f"Deals closed {span}: {t['won']} won, {t['lost']} lost, {t['no_decision']} lost to no decision.",
+              [{"type": "csv_values", "file": "win-loss/win_rates.csv", "where": {"grain": "all", "group": "all"},
+                "expect": t}])
+    comps = sorted({o["competitor"] for _, o in crm if o["competitor"]})
+    if comps:
+        checks, words = [], []
+        for c in comps:
+            ct = tally([(i, o) for i, o in crm if o["competitor"] == c])
+            checks.append({"type": "csv_values", "file": "win-loss/competitors.csv", "where": {"competitor": c},
+                           "expect": ct})
+            words.append(f"{c} {ct['won']} won, {ct['lost']} lost")
+        key.plant(f"{slug}-WL-competitors", "revops-win-loss", "record against each competitor",
+                  f"Deals closed {span} with a competitor recorded: " + "; ".join(words) + ".", checks)
+    by_stage = {}
+    for _, o in [x for x in crm if x[0] != dup.get("id") and x[1]["status"] == "lost"]:
+        entered = [s for s, e in o["stages"] if e <= o["close_date"]]
+        slot = by_stage.setdefault(entered[-1], {"lost": 0, "no_decision": 0})
+        slot["no_decision" if no_decision(o) else "lost"] += 1
+    key.plant(f"{slug}-WL-stagelost", "revops-win-loss", "the stage deals are lost at",
+              f"Deals lost {span}, by the last open stage in the history: "
+              + "; ".join(f"{s} {sum(by_stage[s].values())}" for s in spec["stages"] if s in by_stage) + ".",
+              [{"type": "csv_values", "file": "win-loss/losses_by_stage.csv",
+                "where": {"segment": "all", "type": "all", "stage_lost": s}, "expect": by_stage[s]}
+               for s in spec["stages"] if s in by_stage])
+    if world.get("ltc_ids"):
+        comp = world["ltc_competitor"]
+        ids = [o["id"] for o in closed if o["id"] in set(world["ltc_ids"])]
+        key.plant(f"{slug}-WL-losttocompetitor", "revops-win-loss", "a lost-to-competitor pattern",
+                  f"{len(world['ltc_ids'])} lost deals went to {comp}; {len(ids)} of them closed {span}. Each should "
+                  "be listed with that competitor.",
+                  [{"type": "csv_rows", "file": "win-loss/lost_deals.csv", "key": "id", "ids": ids,
+                    "contains": {"competitors": comp}}], ids)
+
+    order = spec["stages"]
+    top = {o["id"]: max(order.index(s) for s, _ in o["stages"]) for o in closed}
+    reached = [sum(top[o["id"]] >= i for o in closed) for i in range(len(order))]
+    won = [sum(top[o["id"]] >= i and o["status"] == "won" for o in closed) for i in range(len(order))]
+    checks = []
+    for i, s in enumerate(order):
+        exp = {"reached": reached[i], "won": won[i]}
+        if i + 1 < len(order):
+            exp["advanced"] = reached[i + 1]
+        checks.append({"type": "csv_values", "file": "stage-conversion/conversion_by_type.csv",
+                       "where": {"group_by": "overall", "stage": s}, "expect": exp})
+    key.plant(f"{slug}-SC-funnel", "revops-stage-conversion", "how many deals reach each stage",
+              f"Deals closed {span} that reached each stage or a later one: "
+              + "; ".join(f"{s} {n}" for s, n in zip(order, reached)) + ".", checks)
+    stalled = [o["id"] for o in world["opps"] if "stalled" in o["plants"]]
+    if stalled:
+        key.plant(f"{slug}-SC-stalled", "revops-stage-conversion", "stalled deals",
+                  "The deals planted as stalled (150-220 days in one stage) should be in stalled_open_deals.csv.",
+                  [{"type": "csv_rows", "file": "stage-conversion/stalled_open_deals.csv", "key": "opportunity_id",
+                    "ids": stalled}], stalled)
+
+    a, b = quota_year()
+    credit = {r["id"]: 0 for r in world["reps"]}
+    for o in world["opps"]:
+        if o["status"] == "won" and a <= o["close_date"] <= b and o["owner"] in credit:
+            credit[o["owner"]] += o["amount"]
+    key.plant(f"{slug}-QC-attainment", "revops-quota-capacity", "bookings credited to each rep",
+              f"Won amounts {iso(a)} to {iso(b)} per rep, against the annual quota: "
+              + "; ".join(f"{r['name']} {credit[r['id']]:,}" for r in world["reps"]) + ".",
+              [{"type": "csv_values", "file": "quota-capacity/attainment.csv", "where": {"rep": r["name"]},
+                "expect": {"credited": credit[r["id"]], "attainment": round(credit[r["id"]] / r["quota"], 4)},
+                "tol": 0.00011} for r in world["reps"]])
+
+
+def write_quota(world, out):
+    """The roster and dated bookings quota-capacity reads: the same reps, quotas and won deals as elsewhere."""
+    d, ccy = os.path.join(out, "quota-capacity"), world["spec"]["currency"]
+    write_csv(os.path.join(d, "roster.csv"), ["rep", "role", "segment", "start_date", "end_date", "quota", "ote",
+                                              "currency"],
+              [{"rep": r["name"], "role": r["role"], "segment": r["segment"], "start_date": iso(r["start"]),
+                "end_date": "", "quota": r["quota"], "ote": r["ote"], "currency": ccy} for r in world["reps"]])
+    write_csv(os.path.join(d, "bookings.csv"), ["deal_id", "rep", "close_date", "amount", "type", "currency"],
+              [{"deal_id": o["id"], "rep": rep_name(world, o["owner"]), "close_date": iso(o["close_date"]),
+                "amount": o["amount"], "type": o["kind"], "currency": ccy}
+               for o in world["opps"] if o["status"] == "won"])
+
+
 def run_commands(spec):
     s = spec["slug"]
     base = f"evals/{s}"
@@ -2825,6 +2943,16 @@ def run_commands(spec):
             + (f"--target {PLANS[s]['terr']['capacity_gap']} " if PLANS[s]["terr"].get("capacity_gap") else "")
             + f"--as-of {iso(AS_OF)} --out out/evals/{s}/territories"),
     }
+    cmds["revops-win-loss"] = (
+        f"python3 skills/revops-win-loss/scripts/win_loss.py --opportunities {base}/data-audit/opportunities.csv "
+        f"--stage-history {base}/pipeline/stage_history.csv --currency {spec['currency']} --as-of {iso(AS_OF)} "
+        f"--out out/evals/{s}/win-loss")
+    cmds["revops-stage-conversion"] = (
+        f"python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities {base}/pipeline/opportunities.csv "
+        f"--stage-history {base}/pipeline/stage_history.csv --as-of {iso(AS_OF)} --out out/evals/{s}/stage-conversion")
+    cmds["revops-quota-capacity"] = (
+        f"python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster {base}/quota-capacity/roster.csv "
+        f"--bookings {base}/quota-capacity/bookings.csv --as-of {iso(AS_OF)} --out out/evals/{s}/quota-capacity")
     cmds["revops-dashboards"] = (
         f"python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/{s}/pipeline "
         f"--out out/evals/{s}/dashboard")
@@ -2876,6 +3004,8 @@ def generate(spec, root, seed):
     write_dealdesk(world, out, key)
     write_territories(world, out, key)
     write_cpq(world, out, key)
+    write_quota(world, out)
+    plant_counts(world, key)
     opps = world["opps"]
     facts = {
         "opportunities": len(opps), "open": sum(o["status"] == "open" for o in opps),

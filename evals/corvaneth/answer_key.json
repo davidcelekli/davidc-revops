@@ -100,6 +100,9 @@
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/corvaneth/icp/customers.csv --prospects evals/corvaneth/icp/prospects.csv --lost evals/corvaneth/icp/lost_deals.csv --config evals/corvaneth/icp/icp_config.json --out out/evals/corvaneth/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/corvaneth/deal-desk/deals.csv --price-book evals/corvaneth/deal-desk/price_book.csv --invoices evals/corvaneth/deal-desk/invoices.csv --policy evals/corvaneth/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/corvaneth/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/corvaneth/territories/accounts.csv --reps evals/corvaneth/territories/reps.csv --history evals/corvaneth/territories/history.csv --as-of 2026-11-30 --out out/evals/corvaneth/territories",
+  "revops-win-loss": "python3 skills/revops-win-loss/scripts/win_loss.py --opportunities evals/corvaneth/data-audit/opportunities.csv --stage-history evals/corvaneth/pipeline/stage_history.csv --currency USD --as-of 2026-11-30 --out out/evals/corvaneth/win-loss",
+  "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/corvaneth/pipeline/opportunities.csv --stage-history evals/corvaneth/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/corvaneth/stage-conversion",
+  "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/corvaneth/quota-capacity/roster.csv --bookings evals/corvaneth/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/corvaneth/quota-capacity",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/corvaneth/pipeline --out out/evals/corvaneth/dashboard",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/corvaneth/cpq/products.csv --rules evals/corvaneth/cpq/price_rules.csv --quote evals/corvaneth/cpq/quote_within_limit.json --out out/evals/corvaneth/cpq/within_limit",
   "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/corvaneth/cpq/within_limit/priced_quote.json --out out/evals/corvaneth/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/corvaneth/cpq/within_limit_doc/document.pdf --out out/evals/corvaneth/doc-extract"
@@ -1036,39 +1039,6 @@
    ]
   },
   {
-   "id": "corvaneth-PF-losttocompetitor",
-   "skill": "revops-pipeline-health-forecast",
-   "pattern": "a lost-to-competitor pattern",
-   "what": "In the pipeline export the same 24 deals carry loss reason 'Went with Grenmoor Analytics'. No pipeline section groups losses by reason; an analyst reads it from the export.",
-   "records": [
-    "OP00017",
-    "OP00045",
-    "OP00046",
-    "OP00059",
-    "OP00077",
-    "OP00086",
-    "OP00098",
-    "OP00102",
-    "OP00149",
-    "OP00150",
-    "OP00162",
-    "OP00168",
-    "OP00184",
-    "OP00186",
-    "OP00191",
-    "OP00232",
-    "OP00237",
-    "OP00244",
-    "OP00317",
-    "OP00321",
-    "OP00336",
-    "OP00340",
-    "OP00356",
-    "OP00363"
-   ],
-   "checks": []
-  },
-  {
    "id": "corvaneth-ICP-model",
    "skill": "revops-icp-scoring",
    "pattern": "the ICP the data was built on",
@@ -1332,6 +1302,426 @@
      "type": "doc_amount_differs",
      "quote": "within_limit",
      "crm_amount": 91520
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-WL-winrate",
+   "skill": "revops-win-loss",
+   "pattern": "won, lost and no-decision counts",
+   "what": "Deals closed 2025-10-01 to 2026-09-30: 72 won, 117 lost, 7 lost to no decision.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/win_rates.csv",
+     "where": {
+      "grain": "all",
+      "group": "all"
+     },
+     "expect": {
+      "won": 72,
+      "lost": 117,
+      "no_decision": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-WL-competitors",
+   "skill": "revops-win-loss",
+   "pattern": "record against each competitor",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 with a competitor recorded: Grenmoor Analytics 0 won, 11 lost.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/competitors.csv",
+     "where": {
+      "competitor": "Grenmoor Analytics"
+     },
+     "expect": {
+      "won": 0,
+      "lost": 11,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-WL-stagelost",
+   "skill": "revops-win-loss",
+   "pattern": "the stage deals are lost at",
+   "what": "Deals lost 2025-10-01 to 2026-09-30, by the last open stage in the history: Discovery 46; Qualified 28; Demo held 21; Proposal 8; Security review 4; Negotiation 11; Legal review 4; Contract sent 2.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Discovery"
+     },
+     "expect": {
+      "lost": 43,
+      "no_decision": 3
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Qualified"
+     },
+     "expect": {
+      "lost": 25,
+      "no_decision": 3
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Demo held"
+     },
+     "expect": {
+      "lost": 21,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Proposal"
+     },
+     "expect": {
+      "lost": 8,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Security review"
+     },
+     "expect": {
+      "lost": 4,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Negotiation"
+     },
+     "expect": {
+      "lost": 10,
+      "no_decision": 1
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Legal review"
+     },
+     "expect": {
+      "lost": 4,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Contract sent"
+     },
+     "expect": {
+      "lost": 2,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-WL-losttocompetitor",
+   "skill": "revops-win-loss",
+   "pattern": "a lost-to-competitor pattern",
+   "what": "24 lost deals went to Grenmoor Analytics; 11 of them closed 2025-10-01 to 2026-09-30. Each should be listed with that competitor.",
+   "records": [
+    "OP00149",
+    "OP00150",
+    "OP00162",
+    "OP00168",
+    "OP00184",
+    "OP00186",
+    "OP00191",
+    "OP00232",
+    "OP00237",
+    "OP00244",
+    "OP00321"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "win-loss/lost_deals.csv",
+     "key": "id",
+     "ids": [
+      "OP00149",
+      "OP00150",
+      "OP00162",
+      "OP00168",
+      "OP00184",
+      "OP00186",
+      "OP00191",
+      "OP00232",
+      "OP00237",
+      "OP00244",
+      "OP00321"
+     ],
+     "contains": {
+      "competitors": "Grenmoor Analytics"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-SC-funnel",
+   "skill": "revops-stage-conversion",
+   "pattern": "how many deals reach each stage",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 that reached each stage or a later one: Discovery 196; Qualified 150; Demo held 122; Proposal 101; Security review 93; Negotiation 89; Legal review 78; Contract sent 74.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Discovery"
+     },
+     "expect": {
+      "reached": 196,
+      "won": 72,
+      "advanced": 150
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Qualified"
+     },
+     "expect": {
+      "reached": 150,
+      "won": 72,
+      "advanced": 122
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Demo held"
+     },
+     "expect": {
+      "reached": 122,
+      "won": 72,
+      "advanced": 101
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Proposal"
+     },
+     "expect": {
+      "reached": 101,
+      "won": 72,
+      "advanced": 93
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Security review"
+     },
+     "expect": {
+      "reached": 93,
+      "won": 72,
+      "advanced": 89
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Negotiation"
+     },
+     "expect": {
+      "reached": 89,
+      "won": 72,
+      "advanced": 78
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Legal review"
+     },
+     "expect": {
+      "reached": 78,
+      "won": 72,
+      "advanced": 74
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Contract sent"
+     },
+     "expect": {
+      "reached": 74,
+      "won": 72
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-SC-stalled",
+   "skill": "revops-stage-conversion",
+   "pattern": "stalled deals",
+   "what": "The deals planted as stalled (150-220 days in one stage) should be in stalled_open_deals.csv.",
+   "records": [
+    "OP00337",
+    "OP00374",
+    "OP00384",
+    "OP00407",
+    "OP00411",
+    "OP00429"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "stage-conversion/stalled_open_deals.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00337",
+      "OP00374",
+      "OP00384",
+      "OP00407",
+      "OP00411",
+      "OP00429"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-QC-attainment",
+   "skill": "revops-quota-capacity",
+   "pattern": "bookings credited to each rep",
+   "what": "Won amounts 2025-12-01 to 2026-11-30 per rep, against the annual quota: Zuri Orrinden 2,036,800; Aster Jarrden 1,767,200; Zuri Quenstead 3,608,000; Dov Kellden 4,779,800; Mio Heskley 4,234,600; Maro Heskridge 3,018,200.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Zuri Orrinden"
+     },
+     "expect": {
+      "credited": 2036800,
+      "attainment": 1.6973
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Aster Jarrden"
+     },
+     "expect": {
+      "credited": 1767200,
+      "attainment": 1.4727
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Zuri Quenstead"
+     },
+     "expect": {
+      "credited": 3608000,
+      "attainment": 1.804
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Dov Kellden"
+     },
+     "expect": {
+      "credited": 4779800,
+      "attainment": 2.3899
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Mio Heskley"
+     },
+     "expect": {
+      "credited": 4234600,
+      "attainment": 2.1173
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Maro Heskridge"
+     },
+     "expect": {
+      "credited": 3018200,
+      "attainment": 1.5091
+     },
+     "tol": 0.00011
     }
    ]
   }
