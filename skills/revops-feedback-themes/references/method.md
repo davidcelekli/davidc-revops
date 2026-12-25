@@ -88,8 +88,10 @@ With an entitlement file, a theme's feature (its `feature`, or its name) is look
 Without an entitlement file, a theme is **shipped** only when a release dates it; otherwise **not assessed**.
 
 - **FT-4-1** gated themes, with the distinct accounts not on the plan: packaging or expansion, not a product gap.
-- **FT-4-2** themes asked for by accounts that already have the feature, or that asked after it was released:
-  adoption or enablement. Unused features are a known, large cost [vendor].
+- **FT-4-2** themes asked for by accounts that already have the feature: adoption or enablement. When the entitlement
+  file lists the feature, the account's plan decides, and an account whose plan is unknown is not counted. When only
+  the release file has it, an account counts if it asked on or after the release date. Unused features are a known,
+  large cost [vendor].
 
 ## FT-5: what is changing
 

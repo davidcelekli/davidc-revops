@@ -15,6 +15,7 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
 | revops-account-plays | 0 |
+| revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -67,10 +68,16 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | `brackenfold-AP-contacts` | revops-account-plays | PASS | 570 values in 570 rows of account-plays/plays.csv match |
 | `brackenfold-AP-headroom` | revops-account-plays | PASS | 2280 values in 570 rows of account-plays/headroom.csv match |
 | `brackenfold-AP-held` | revops-account-plays | PASS | 128 values in 128 rows of account-plays/held.csv match |
-| `brackenfold-AP-capacity` | revops-account-plays | PASS | Fenn Mabbhurst/: accounts 28, customers 11, plays 5, this_week 5, deferred 0, median_customer_arr 94452 / Fia Wyndwick/: accounts 34, customers 18, plays 7, this_week 7, deferred 0, median_customer_arr 105915.5 / Hollis Falridge/above range: accounts 40, customers 13, plays 4, this_week 4, deferred 0, median_customer_arr 590693 / Jem Ivelmore/above range: accounts 40, customers 17, plays 8, this_w |
-| `brackenfold-AP-holdout` | revops-account-plays | PASS | none present / Fenn Mabbhurst/control: 1 rows, expected 1 / Fenn Mabbhurst/treatment: 1 rows, expected 1 / Fia Wyndwick/control: 2 rows, expected 2 / Fia Wyndwick/treatment: 3 rows, expected 3 / Hollis Falridge/control: 1 rows, expected 1 / Hollis Falridge/treatment: 2 rows, expected 2 / Jem Ivelmore/control: 2 rows, expected 2 / Jem Ivelmore/treatment: 2 rows, expected 2 / Liro Nylden/control: 2  |
-| `brackenfold-AP-findings` | revops-account-plays | PASS | value = [42] / value = [7] / value = [24] / value = [63] / value = [33] / value = [31] / value = [51] / value = [119] |
+| `brackenfold-AP-capacity` | revops-account-plays | PASS | Fenn Mabbhurst/: accounts 28, customers 11, plays 5, this_week 5, deferred 0, median_customer_arr 94452 / Fia Wyndwick/: accounts 34, customers 18, plays 8, this_week 8, deferred 0, median_customer_arr 105915.5 / Hollis Falridge/above range: accounts 40, customers 13, plays 4, this_week 4, deferred 0, median_customer_arr 590693 / Jem Ivelmore/above range: accounts 40, customers 17, plays 8, this_w |
+| `brackenfold-AP-holdout` | revops-account-plays | PASS | none present / Fenn Mabbhurst/control: 1 rows, expected 1 / Fenn Mabbhurst/treatment: 1 rows, expected 1 / Fia Wyndwick/control: 3 rows, expected 3 / Fia Wyndwick/treatment: 3 rows, expected 3 / Hollis Falridge/control: 1 rows, expected 1 / Hollis Falridge/treatment: 2 rows, expected 2 / Jem Ivelmore/control: 2 rows, expected 2 / Jem Ivelmore/treatment: 2 rows, expected 2 / Liro Nylden/control: 2  |
+| `brackenfold-AP-findings` | revops-account-plays | PASS | value = [42] / value = [7] / value = [24] / value = [63] / value = [33] / value = [31] / value = [51] / value = [118] |
 | `brackenfold-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
+| `brackenfold-FT-themes` | revops-feedback-themes | PASS | 60 values in 5 rows of feedback-themes/themes.csv match |
+| `brackenfold-FT-accounts` | revops-feedback-themes | PASS | 1053 values in 356 rows of feedback-themes/theme_accounts.csv match |
+| `brackenfold-FT-trend` | revops-feedback-themes | PASS | 25 values in 5 rows of feedback-themes/trend.csv match |
+| `brackenfold-FT-links` | revops-feedback-themes | PASS | 735 values in 245 rows of feedback-themes/connections.csv match |
+| `brackenfold-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 143 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 654 |
+| `brackenfold-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-3-1, FT-4-1, FT-4-2, FT-5-1, FT-6-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [53602495.53] / value = [79] / value = [94] / value = [2] / value = [7] / value = [46514676.08] / value = [1] / metrics.feedback_match_rate = 0.7813 / metrics.feature_gate_share = 0.3798 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -94,6 +101,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
 | revops-account-plays | 0 |
+| revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
@@ -159,10 +167,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `corvaneth-AP-contacts` | revops-account-plays | PASS | 279 values in 279 rows of account-plays/plays.csv match |
 | `corvaneth-AP-headroom` | revops-account-plays | PASS | 1116 values in 279 rows of account-plays/headroom.csv match |
 | `corvaneth-AP-held` | revops-account-plays | PASS | 78 values in 78 rows of account-plays/held.csv match |
-| `corvaneth-AP-capacity` | revops-account-plays | PASS | Aster Jarrden/above range: accounts 69, customers 19, plays 6, this_week 5, deferred 1, median_customer_arr 75081 / Dov Kellden/: accounts 35, customers 14, plays 4, this_week 4, deferred 0, median_customer_arr 425681.0 / Maro Heskridge/: accounts 35, customers 9, plays 3, this_week 3, deferred 0, median_customer_arr 328205 / Mio Heskley/above range: accounts 35, customers 14, plays 6, this_week 5 |
-| `corvaneth-AP-holdout` | revops-account-plays | PASS | none present / Aster Jarrden/control: 1 rows, expected 1 / Aster Jarrden/treatment: 2 rows, expected 2 / Dov Kellden/control: 1 rows, expected 1 / Dov Kellden/treatment: 2 rows, expected 2 / Maro Heskridge/control: 0 rows, expected 0 / Maro Heskridge/treatment: 1 rows, expected 1 / Mio Heskley/control: 2 rows, expected 2 / Mio Heskley/treatment: 3 rows, expected 3 / Zuri Orrinden/control: 3 rows,  |
-| `corvaneth-AP-findings` | revops-account-plays | PASS | value = [15] / value = [6] / value = [15] / value = [24] / value = [22] / value = [16] / value = [24] / value = [37] |
+| `corvaneth-AP-capacity` | revops-account-plays | PASS | Aster Jarrden/above range: accounts 69, customers 19, plays 7, this_week 5, deferred 2, median_customer_arr 75081 / Dov Kellden/: accounts 35, customers 14, plays 4, this_week 4, deferred 0, median_customer_arr 425681.0 / Maro Heskridge/: accounts 35, customers 9, plays 3, this_week 3, deferred 0, median_customer_arr 328205 / Mio Heskley/above range: accounts 35, customers 14, plays 6, this_week 5 |
+| `corvaneth-AP-holdout` | revops-account-plays | PASS | none present / Aster Jarrden/control: 2 rows, expected 2 / Aster Jarrden/treatment: 2 rows, expected 2 / Dov Kellden/control: 1 rows, expected 1 / Dov Kellden/treatment: 2 rows, expected 2 / Maro Heskridge/control: 0 rows, expected 0 / Maro Heskridge/treatment: 1 rows, expected 1 / Mio Heskley/control: 3 rows, expected 3 / Mio Heskley/treatment: 3 rows, expected 3 / Zuri Orrinden/control: 3 rows,  |
+| `corvaneth-AP-findings` | revops-account-plays | PASS | value = [13] / value = [6] / value = [15] / value = [25] / value = [22] / value = [15] / value = [23] / value = [37] |
 | `corvaneth-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
+| `corvaneth-FT-themes` | revops-feedback-themes | PASS | 60 values in 5 rows of feedback-themes/themes.csv match |
+| `corvaneth-FT-accounts` | revops-feedback-themes | PASS | 356 values in 130 rows of feedback-themes/theme_accounts.csv match |
+| `corvaneth-FT-trend` | revops-feedback-themes | PASS | 25 values in 5 rows of feedback-themes/trend.csv match |
+| `corvaneth-FT-links` | revops-feedback-themes | PASS | 243 values in 81 rows of feedback-themes/connections.csv match |
+| `corvaneth-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 97 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 271 |
+| `corvaneth-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-1, FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-6-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [21] / value = [29] / value = [4] / value = [12002840.0] / value = [1] / metrics.feedback_match_rate = 0.6421 / metrics.feature_gate_share = 0.2658 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -186,6 +200,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
 | revops-account-plays | 0 |
+| revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -232,10 +247,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `pebbleward-AP-contacts` | revops-account-plays | PASS | 935 values in 935 rows of account-plays/plays.csv match |
 | `pebbleward-AP-headroom` | revops-account-plays | PASS | 3740 values in 935 rows of account-plays/headroom.csv match |
 | `pebbleward-AP-held` | revops-account-plays | PASS | 76 values in 76 rows of account-plays/held.csv match |
-| `pebbleward-AP-capacity` | revops-account-plays | PASS | Bex Ashwick/: accounts 62, customers 22, plays 11, this_week 11, deferred 0, median_customer_arr 2291.0 / Cato Brinwick/: accounts 65, customers 21, plays 9, this_week 9, deferred 0, median_customer_arr 2244 / Fenn Stavworth/: accounts 235, customers 86, plays 44, this_week 15, deferred 29, median_customer_arr 2267.5 / Hollis Stavworth/: accounts 61, customers 24, plays 18, this_week 15, deferred  |
-| `pebbleward-AP-holdout` | revops-account-plays | PASS | none present / Bex Ashwick/control: 2 rows, expected 2 / Bex Ashwick/treatment: 3 rows, expected 3 / Cato Brinwick/control: 3 rows, expected 3 / Cato Brinwick/treatment: 3 rows, expected 3 / Fenn Stavworth/control: 11 rows, expected 11 / Fenn Stavworth/treatment: 12 rows, expected 12 / Hollis Stavworth/control: 6 rows, expected 6 / Hollis Stavworth/treatment: 7 rows, expected 7 / Jem Paskworth/con |
-| `pebbleward-AP-findings` | revops-account-plays | PASS | value = [69] / value = [6] / value = [19] / value = [131] / value = [56] / value = [74] / value = [69] / value = [139] |
+| `pebbleward-AP-capacity` | revops-account-plays | PASS | Bex Ashwick/: accounts 62, customers 22, plays 11, this_week 11, deferred 0, median_customer_arr 2291.0 / Cato Brinwick/: accounts 65, customers 21, plays 9, this_week 9, deferred 0, median_customer_arr 2244 / Fenn Stavworth/: accounts 235, customers 86, plays 45, this_week 15, deferred 30, median_customer_arr 2267.5 / Hollis Stavworth/: accounts 61, customers 24, plays 18, this_week 15, deferred  |
+| `pebbleward-AP-holdout` | revops-account-plays | PASS | none present / Bex Ashwick/control: 2 rows, expected 2 / Bex Ashwick/treatment: 3 rows, expected 3 / Cato Brinwick/control: 3 rows, expected 3 / Cato Brinwick/treatment: 3 rows, expected 3 / Fenn Stavworth/control: 12 rows, expected 12 / Fenn Stavworth/treatment: 12 rows, expected 12 / Hollis Stavworth/control: 6 rows, expected 6 / Hollis Stavworth/treatment: 7 rows, expected 7 / Jem Paskworth/con |
+| `pebbleward-AP-findings` | revops-account-plays | PASS | value = [68] / value = [6] / value = [19] / value = [132] / value = [55] / value = [74] / value = [69] / value = [138] |
 | `pebbleward-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
+| `pebbleward-FT-themes` | revops-feedback-themes | PASS | 60 values in 5 rows of feedback-themes/themes.csv match |
+| `pebbleward-FT-accounts` | revops-feedback-themes | PASS | 1350 values in 492 rows of feedback-themes/theme_accounts.csv match |
+| `pebbleward-FT-trend` | revops-feedback-themes | PASS | 25 values in 5 rows of feedback-themes/trend.csv match |
+| `pebbleward-FT-links` | revops-feedback-themes | PASS | 567 values in 189 rows of feedback-themes/connections.csv match |
+| `pebbleward-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 212 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 900 |
+| `pebbleward-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-5-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [75] / value = [129] / value = [4] / value = [1033395.0] / value = [1] / metrics.feedback_match_rate = 0.7644 / metrics.feature_gate_share = 0.2632 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -259,6 +280,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
 | revops-account-plays | 0 |
+| revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-cpq (over limit) | 0 |
@@ -313,10 +335,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `quillmesh-AP-contacts` | revops-account-plays | PASS | 720 values in 720 rows of account-plays/plays.csv match |
 | `quillmesh-AP-headroom` | revops-account-plays | PASS | 2880 values in 720 rows of account-plays/headroom.csv match |
 | `quillmesh-AP-held` | revops-account-plays | PASS | 78 values in 78 rows of account-plays/held.csv match |
-| `quillmesh-AP-capacity` | revops-account-plays | PASS | Bex Ivelstead/: accounts 94, customers 27, plays 18, this_week 10, deferred 8, median_customer_arr 5921 / Elin Ashwick/: accounts 128, customers 61, plays 23, this_week 10, deferred 13, median_customer_arr 45399 / Ines Stavwick/: accounts 94, customers 21, plays 17, this_week 10, deferred 7, median_customer_arr 5370 / Nell Tarnridge/: accounts 128, customers 68, plays 15, this_week 10, deferred 5, |
-| `quillmesh-AP-holdout` | revops-account-plays | PASS | none present / Bex Ivelstead/control: 5 rows, expected 5 / Bex Ivelstead/treatment: 6 rows, expected 6 / Elin Ashwick/control: 7 rows, expected 7 / Elin Ashwick/treatment: 7 rows, expected 7 / Ines Stavwick/control: 4 rows, expected 4 / Ines Stavwick/treatment: 4 rows, expected 4 / Nell Tarnridge/control: 5 rows, expected 5 / Nell Tarnridge/treatment: 5 rows, expected 5 / Pim Raskford/control: 11  |
-| `quillmesh-AP-findings` | revops-account-plays | PASS | value = [46] / value = [6] / value = [19] / value = [93] / value = [41] / value = [41] / value = [63] / value = [140] |
+| `quillmesh-AP-capacity` | revops-account-plays | PASS | Bex Ivelstead/: accounts 94, customers 27, plays 18, this_week 10, deferred 8, median_customer_arr 5921 / Elin Ashwick/: accounts 128, customers 61, plays 25, this_week 10, deferred 15, median_customer_arr 45399 / Ines Stavwick/: accounts 94, customers 21, plays 18, this_week 10, deferred 8, median_customer_arr 5370 / Nell Tarnridge/: accounts 128, customers 68, plays 15, this_week 10, deferred 5, |
+| `quillmesh-AP-holdout` | revops-account-plays | PASS | none present / Bex Ivelstead/control: 5 rows, expected 5 / Bex Ivelstead/treatment: 6 rows, expected 6 / Elin Ashwick/control: 8 rows, expected 8 / Elin Ashwick/treatment: 8 rows, expected 8 / Ines Stavwick/control: 4 rows, expected 4 / Ines Stavwick/treatment: 5 rows, expected 5 / Nell Tarnridge/control: 5 rows, expected 5 / Nell Tarnridge/treatment: 5 rows, expected 5 / Pim Raskford/control: 11  |
+| `quillmesh-AP-findings` | revops-account-plays | PASS | value = [46] / value = [6] / value = [19] / value = [95] / value = [41] / value = [41] / value = [62] / value = [138] |
 | `quillmesh-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
+| `quillmesh-FT-themes` | revops-feedback-themes | PASS | 60 values in 5 rows of feedback-themes/themes.csv match |
+| `quillmesh-FT-accounts` | revops-feedback-themes | PASS | 1162 values in 393 rows of feedback-themes/theme_accounts.csv match |
+| `quillmesh-FT-trend` | revops-feedback-themes | PASS | 25 values in 5 rows of feedback-themes/trend.csv match |
+| `quillmesh-FT-links` | revops-feedback-themes | PASS | 501 values in 167 rows of feedback-themes/connections.csv match |
+| `quillmesh-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 140 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 690 |
+| `quillmesh-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-5-1, FT-6-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [83] / value = [109] / value = [2] / value = [2] / value = [8514839.0] / value = [1] / metrics.feedback_match_rate = 0.7971 / metrics.feature_gate_share = 0.3593 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -340,6 +368,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
 | revops-account-plays | 0 |
+| revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -385,10 +414,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `sorrelhaze-AP-contacts` | revops-account-plays | PASS | 98 values in 98 rows of account-plays/plays.csv match |
 | `sorrelhaze-AP-headroom` | revops-account-plays | PASS | 392 values in 98 rows of account-plays/headroom.csv match |
 | `sorrelhaze-AP-held` | revops-account-plays | PASS | 18 values in 18 rows of account-plays/held.csv match |
-| `sorrelhaze-AP-capacity` | revops-account-plays | PASS | Dara Gantley/below range: accounts 34, customers 8, plays 8, this_week 6, deferred 2, median_customer_arr 41620.5 / Esk Veskwick/below range: accounts 32, customers 15, plays 5, this_week 5, deferred 0, median_customer_arr 40026 / Wim Caldcote/below range: accounts 32, customers 9, plays 9, this_week 6, deferred 3, median_customer_arr 33372 |
-| `sorrelhaze-AP-holdout` | revops-account-plays | PASS | none present / Dara Gantley/control: 2 rows, expected 2 / Dara Gantley/treatment: 3 rows, expected 3 / Esk Veskwick/control: 1 rows, expected 1 / Esk Veskwick/treatment: 1 rows, expected 1 / Wim Caldcote/control: 3 rows, expected 3 / Wim Caldcote/treatment: 4 rows, expected 4 |
-| `sorrelhaze-AP-findings` | revops-account-plays | PASS | value = [8] / value = [1] / value = [4] / value = [17] / value = [3] / value = [7] / value = [12] / value = [13] |
+| `sorrelhaze-AP-capacity` | revops-account-plays | PASS | Dara Gantley/below range: accounts 34, customers 8, plays 9, this_week 6, deferred 3, median_customer_arr 41620.5 / Esk Veskwick/below range: accounts 32, customers 15, plays 5, this_week 5, deferred 0, median_customer_arr 40026 / Wim Caldcote/below range: accounts 32, customers 9, plays 9, this_week 6, deferred 3, median_customer_arr 33372 |
+| `sorrelhaze-AP-holdout` | revops-account-plays | PASS | none present / Dara Gantley/control: 3 rows, expected 3 / Dara Gantley/treatment: 4 rows, expected 4 / Esk Veskwick/control: 1 rows, expected 1 / Esk Veskwick/treatment: 1 rows, expected 1 / Wim Caldcote/control: 3 rows, expected 3 / Wim Caldcote/treatment: 4 rows, expected 4 |
+| `sorrelhaze-AP-findings` | revops-account-plays | PASS | value = [7] / value = [1] / value = [4] / value = [18] / value = [3] / value = [7] / value = [11] / value = [13] |
 | `sorrelhaze-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
+| `sorrelhaze-FT-themes` | revops-feedback-themes | PASS | 60 values in 5 rows of feedback-themes/themes.csv match |
+| `sorrelhaze-FT-accounts` | revops-feedback-themes | PASS | 148 values in 51 rows of feedback-themes/theme_accounts.csv match |
+| `sorrelhaze-FT-trend` | revops-feedback-themes | PASS | 25 values in 5 rows of feedback-themes/trend.csv match |
+| `sorrelhaze-FT-links` | revops-feedback-themes | PASS | 117 values in 39 rows of feedback-themes/connections.csv match |
+| `sorrelhaze-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 28 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 111 |
+| `sorrelhaze-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-1, FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [10] / value = [8] / value = [485610.0] / value = [1] / metrics.feedback_match_rate = 0.7477 / metrics.feature_gate_share = 0.3125 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -412,6 +447,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
 | revops-account-plays | 0 |
+| revops-feedback-themes | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
@@ -489,8 +525,14 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `tallowfin-AP-held` | revops-account-plays | PASS | 126 values in 126 rows of account-plays/held.csv match |
 | `tallowfin-AP-capacity` | revops-account-plays | PASS | Aster Quenley/above range: accounts 52, customers 11, plays 5, this_week 5, deferred 0, median_customer_arr 87643 / Bex Heskford/above range: accounts 53, customers 13, plays 5, this_week 5, deferred 0, median_customer_arr 56958 / Bex Ivelridge/: accounts 33, customers 8, plays 1, this_week 1, deferred 0, median_customer_arr 94725.5 / Cato Stavley/: accounts 37, customers 11, plays 3, this_week 3, |
 | `tallowfin-AP-holdout` | revops-account-plays | PASS | none present / Aster Quenley/control: 0 rows, expected 0 / Aster Quenley/treatment: 1 rows, expected 1 / Bex Heskford/control: 1 rows, expected 1 / Bex Heskford/treatment: 2 rows, expected 2 / Bex Ivelridge/control: 0 rows, expected 0 / Bex Ivelridge/treatment: 1 rows, expected 1 / Cato Stavley/control: 1 rows, expected 1 / Cato Stavley/treatment: 2 rows, expected 2 / Ines Ivelholt/control: 1 rows |
-| `tallowfin-AP-findings` | revops-account-plays | PASS | value = [18] / value = [8] / value = [20] / value = [30] / value = [25] / value = [38] / value = [41] / value = [49] / id = ["AP-PQA-1"] |
+| `tallowfin-AP-findings` | revops-account-plays | PASS | value = [17] / value = [8] / value = [20] / value = [31] / value = [25] / value = [38] / value = [41] / value = [49] / id = ["AP-PQA-1"] |
 | `tallowfin-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
+| `tallowfin-FT-themes` | revops-feedback-themes | PASS | 60 values in 5 rows of feedback-themes/themes.csv match |
+| `tallowfin-FT-accounts` | revops-feedback-themes | PASS | 681 values in 230 rows of feedback-themes/theme_accounts.csv match |
+| `tallowfin-FT-trend` | revops-feedback-themes | PASS | 25 values in 5 rows of feedback-themes/trend.csv match |
+| `tallowfin-FT-links` | revops-feedback-themes | PASS | 333 values in 111 rows of feedback-themes/connections.csv match |
+| `tallowfin-FT-unmatched` | revops-feedback-themes | PASS | 0 values in 86 rows of feedback-themes/unmatched.csv match / items_after_duplicates = 413 |
+| `tallowfin-FT-findings` | revops-feedback-themes | PASS | findings: FT-1-2, FT-1-3, FT-1-4, FT-1-5, FT-4-1, FT-4-2, FT-5-1, FT-6-1, FT-6-2, FT-SEC-1 / value = [1] / value = [1] / value = [1] / value = [5] / value = [33] / value = [67] / value = [2] / value = [8] / value = [2956697.0] / value = [1] / metrics.feedback_match_rate = 0.7918 / metrics.feature_gate_share = 0.2619 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -511,6 +553,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-crm-data-audit | 98 | 0 | 0 |
 | revops-dashboards | 6 | 0 | 0 |
 | revops-deal-desk | 42 | 0 | 0 |
+| revops-feedback-themes | 36 | 0 | 0 |
 | revops-icp-scoring | 27 | 0 | 0 |
 | revops-pipeline-health-forecast | 31 | 0 | 0 |
 | revops-quota-capacity | 6 | 0 | 0 |

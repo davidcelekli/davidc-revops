@@ -14,7 +14,7 @@ This is the pack's first test set, from before [`bench/`](../bench/README.md). T
 companies, the first 19 skills plus open scenarios for newer ones, frozen baselines and LLM-judge review), but grading it needs an outside
 evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
 and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
-The six companies check twelve skills, listed under [Results](#results); the others are tested by their own suites and
+The six companies check thirteen skills, listed under [Results](#results); the others are tested by their own suites and
 by [`wiki/`](wiki/README.md).
 
 [`wiki/`](wiki/README.md) is a separate held-out set: 91 small cases, each with an answer key derived from the
@@ -51,6 +51,10 @@ evals/<company>/
   account-plays/       revops-account-plays: accounts, catalog, signals, contacts, holds, config.json
   expected_account_plays.csv
                        the expected play, points, contact, headroom and week for every account
+  feedback-themes/     revops-feedback-themes: feedback, accounts, lost_deals, entitlements, releases,
+                       themes.json, config.json
+  expected_feedback_*.csv
+                       the expected themes, accounts per theme, trend, links and unmatched items
   product_usage.csv    PLG companies only: weekly usage per free and paid workspace (no script reads it)
 ```
 
@@ -129,7 +133,8 @@ Exact record IDs and the check behind each finding are in each company's `ANSWER
 | Won, lost and no-decision counts, overall and per competitor; the stage deals are lost at | all | win-loss, over the four full quarters before the as-of quarter |
 | How many closed deals reach each stage; the stalled deals above | all | stage-conversion |
 | Bookings credited to each rep, and attainment against quota | all | quota-capacity, over the 12 months to the as-of month's end |
-| The play for every account, its points, contact, headroom and week; held accounts at risk; 15 accounts set on the edge of a rule (a signal on day 90 or 91, a hold ending today, seat use of exactly 50%) | all | account-plays |
+| The play for every account, its points, contact, headroom and week; held accounts at risk; 18 accounts set on the edge of a rule (a signal on day 90 or 91, a hold ending today, seat use of exactly 50%) | all | account-plays |
+| Requests grouped into themes and ranked by accounts and ARR; one account asking far more than the rest; repeats 14 and 15 days apart; gap, higher plan or already shipped; share per quarter; links to lost deals and renewals; a word inside another word ("lasso" and "sso") | all | feedback-themes |
 | A churn reason the reason map doesn't know | Quillmesh | icp-scoring: listed as unmapped |
 | Discounts bunched under the 20% line, under-approved deals, an unknown approver title, a rep at 1.5x+ the team, a quarter-end spike, free months hiding a 31% discount, MFN on 30% of enterprise deals, discounts with no expiry, stale list prices, recorded discount not matching the prices | Tallowfin (most), others partly | deal-desk |
 | Booked vs billed: no invoice, late billing start, missing uplift, duplicate invoice | all | deal-desk reconciliation |
@@ -177,8 +182,9 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 | revops-stage-conversion | 12 | 12 | 0 | 6 |
 | revops-quota-capacity | 6 | 6 | 0 | 6 |
 | revops-account-plays | 60 | 60 | 0 | 6 |
+| revops-feedback-themes | 36 | 36 | 0 | 6 |
 
-All 329 findings pass.
+All 365 findings pass.
 
 The win-loss, stage-conversion and quota-capacity findings were added on 25 December 2026. Their expected numbers are
 counted in `tools/make_eval_data.py` from the simulated deals and each skill's documented definitions, and were
@@ -186,13 +192,21 @@ committed before the three skills first ran on this data. They test counting and
 has a won deal with a competitor recorded, so every competitor's record is 0 wins, and quota-capacity's capacity,
 ramp and comp-plan checks are not covered.
 
-The account-plays findings were also added on 25 December 2026. They cover the whole book: 3,073 accounts and 519
+The account-plays findings were also added on 25 December 2026. They cover the whole book: 3,073 accounts and 528
 plays. The expected answers are worked out in `tools/make_eval_data.py` from the skill's `references/method.md`, and
 were committed before the skill first ran on this data. On that first run the play, contact and hold were right for
 every account, and 45 of 60 findings passed. The other 15 came from three gaps in the key or the method page (see
 Key changes, 25 December 2026). These checks test whether the skill follows its own rules, not whether the plays win
-business. They do not cover two fresh signals of one type at an account, or a target with both a job change and
-another trigger, because the method page does not say how to score or contact those.
+business. Three cases the method page did not settle were added later: two fresh signals of one type, usage that fell
+back under the threshold, and a target with both a job change and a hand-raise. The page now states what the skill does, so
+those three confirm its behaviour rather than test it independently.
+
+The feedback-themes findings cover 3,051 made-up feedback items. The expected answers are worked out from the skill's
+`references/method.md` and were committed before its first run on this data. On that first run the ranking, accounts,
+revenue, links and unmatched items were right for every company, and 28 of 36 findings passed; Key changes, 25 December
+2026, explains the other 8. The feedback is built from short templates, so these checks test counting, matching and
+money, not whether a theme map suits real customers' words. About one item in twenty means a theme without using its
+words, and is expected to go unmatched.
 
 ### Mismatches
 
@@ -281,12 +295,22 @@ reading the output:
 | `*-AP-headroom` | seat headroom of 0 where seats can't be valued | blank | A blank says "not measured"; 0 would say "measured, none". Totals were right. |
 | `brackenfold-AP-findings` | an account with hiring and an `other` signal is not "intent only" | it is | The method page says `other` signals are "listed, nothing else". |
 
-The same review found a real error the key had not checked: `plays.csv` rounded ARR of $1 million and over to six
-digits (2,329,955 became `2.32996e+06`) on 48 accounts. The skill is fixed, and `*-AP-plays` now checks ARR too.
+Eight feedback-themes findings failed on their first run:
+
+| Key | Old expectation | New expectation | Why |
+|---|---|---|---|
+| `*-FT-findings` (6) | an account whose plan is unknown counts as already having a shipped feature if it asked after the release | not counted when the entitlement file lists the feature | The method page could be read both ways. Not claiming what an unknown plan includes is the careful reading, and the page now says so. |
+| `sorrelhaze-FT-themes`, `sorrelhaze-FT-trend` | trend "not assessed" | "not assessed: under 30 accounts in a quarter" | Same answer; the skill adds the reason. |
+
+In Corvaneth and Pebbleward the shipped feature was then left out of the entitlement file, to test a feature known only
+from its release date.
+
+The account-plays review also found a real error the key had not checked: `plays.csv` rounded ARR of $1 million and
+over to six digits (2,329,955 became `2.32996e+06`) on 48 accounts. The skill is fixed, and `*-AP-plays` now checks ARR too.
 
 ## Size
 
-About 10.6 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
+About 11.2 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
 company; the seed is `--seed 2026`.
 
 ## Cross-skill consistency
