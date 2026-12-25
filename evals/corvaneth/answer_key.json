@@ -108,6 +108,8 @@
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/corvaneth/pipeline --out out/evals/corvaneth/dashboard",
   "revops-partner-deals": "python3 skills/revops-partner-deals/scripts/partner_deals.py --registrations evals/corvaneth/partner-deals/registrations.csv --opportunities evals/corvaneth/partner-deals/opportunities.csv --bookings evals/corvaneth/partner-deals/bookings.csv --config evals/corvaneth/partner-deals/config.json --as-of 2026-11-30 --out out/evals/corvaneth/partner-deals",
   "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/corvaneth/deal-inspection/opportunities.csv --evidence evals/corvaneth/deal-inspection/evidence.csv --previous evals/corvaneth/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/corvaneth/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/corvaneth/deal-inspection",
+  "revops-billing-collections": "python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices evals/corvaneth/billing-collections/invoices.csv --payments evals/corvaneth/billing-collections/payments.csv --contracts evals/corvaneth/billing-collections/contracts.csv --deals evals/corvaneth/billing-collections/deals.csv --chases evals/corvaneth/billing-collections/chases.csv --finance evals/corvaneth/billing-collections/finance.csv --as-of 2026-11-30 --out out/evals/corvaneth/billing-collections",
+  "revops-renewals": "python3 skills/revops-renewals/scripts/renewals.py --contracts evals/corvaneth/renewals/contracts.csv --arr-movements evals/corvaneth/renewals/arr_movements.csv --signals evals/corvaneth/renewals/health_signals.csv --contacts evals/corvaneth/renewals/contacts.csv --as-of 2026-11-30 --out out/evals/corvaneth/renewals",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/corvaneth/cpq/products.csv --rules evals/corvaneth/cpq/price_rules.csv --quote evals/corvaneth/cpq/quote_within_limit.json --out out/evals/corvaneth/cpq/within_limit",
   "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/corvaneth/cpq/within_limit/priced_quote.json --out out/evals/corvaneth/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/corvaneth/cpq/within_limit_doc/document.pdf --out out/evals/corvaneth/doc-extract"
  },
@@ -4569,6 +4571,1383 @@
      },
      "field": "sentence",
      "op": "any_true"
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-ageing",
+   "skill": "revops-billing-collections",
+   "pattern": "every open invoice in its ageing bucket, with its collection flag",
+   "what": "11 invoices are open on 2026-11-30. Planted: INV-40100 120 days past due, owned, never chased; INV-40107 90 days past due, owned and chased (edge: still 61-90); INV-40097 91 days past due, owned and chased (edge: first day of 91+); INV-40118 40 days past due, disputed, owned and chased. Every other open invoice is under 31 days past due and carries no flag.",
+   "records": [
+    "INV-40100",
+    "INV-40107",
+    "INV-40097",
+    "INV-40118"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/ar_ageing.csv",
+     "expected": "expected_billing_collections_ar_ageing.csv",
+     "key": "invoice_id",
+     "columns": [
+      "open_balance",
+      "days_past_due",
+      "bucket",
+      "flags"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-ageing-edges",
+   "skill": "revops-billing-collections",
+   "pattern": "invoices set on a day boundary of the ageing rules",
+   "what": "Over 30 days past due before Not chased, over 60 before No owner, 91 days for the 91+ bucket: INV-40107 90 days past due, owned and chased (edge: still 61-90); INV-40097 91 days past due, owned and chased (edge: first day of 91+).",
+   "records": [
+    "INV-40107",
+    "INV-40097"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/ar_ageing.csv",
+     "key": "invoice_id",
+     "ids": [
+      "INV-40107"
+     ],
+     "where": {
+      "bucket": "61-90",
+      "flags": ""
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/ar_ageing.csv",
+     "key": "invoice_id",
+     "ids": [
+      "INV-40097"
+     ],
+     "where": {
+      "bucket": "91+",
+      "flags": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-schedule",
+   "skill": "revops-billing-collections",
+   "pattern": "recurring invoices against each contract's schedule",
+   "what": "61 contracts with a schedule (pay-as-you-go has none). C-00069 has no invoice for the period starting 2026-10-16; C-00270 starts 2027-01-01. Every other contract is billed in full, in advance; one-time fees and usage invoices are not counted.",
+   "records": [
+    "C-00069",
+    "C-00270"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/contract_billing.csv",
+     "expected": "expected_billing_collections_contract_billing.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "periods_due",
+      "scheduled_to_date",
+      "recurring_billed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-first-invoice",
+   "skill": "revops-billing-collections",
+   "pattern": "closed won to first invoice for every won deal",
+   "what": "61 won deals. OP00111 first invoiced 52 days after billing could start; OP00142 first invoiced 30 days after billing could start (edge: not over 30); OP00136 first invoiced 31 days after billing could start; OP00270 starts later. The rest are invoiced on the day billing can start.",
+   "records": [
+    "OP00111",
+    "OP00142",
+    "OP00136",
+    "OP00270"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/first_invoice.csv",
+     "expected": "expected_billing_collections_first_invoice.csv",
+     "key": "deal_id",
+     "columns": [
+      "flag",
+      "days_to_first_invoice",
+      "first_invoice_id"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-terms-long",
+   "skill": "revops-billing-collections",
+   "pattern": "invoices on terms longer than net 30",
+   "what": "31 contract(s) on net 60, net 90: C-00109, C-00111, C-00124, C-00128, C-00133, C-00138, C-00142, C-00143, C-00147, C-00152, C-00157, C-00165, C-00176, C-00177, C-00178, C-00181, C-00182, C-00183, C-00187, C-00192, C-00201, C-00207, C-00221, C-00233, C-00250, C-00266, C-00269, C-00272, C-00285, C-00287, C-00301.",
+   "records": [
+    "C-00109",
+    "C-00111",
+    "C-00124",
+    "C-00128",
+    "C-00133",
+    "C-00138",
+    "C-00142",
+    "C-00143",
+    "C-00147",
+    "C-00152",
+    "C-00157",
+    "C-00165",
+    "C-00176",
+    "C-00177",
+    "C-00178",
+    "C-00181",
+    "C-00182",
+    "C-00183",
+    "C-00187",
+    "C-00192",
+    "C-00201",
+    "C-00207",
+    "C-00221",
+    "C-00233",
+    "C-00250",
+    "C-00266",
+    "C-00269",
+    "C-00272",
+    "C-00285",
+    "C-00287",
+    "C-00301"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00109"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00111"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00124"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00128"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00133"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00138"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00142"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00143"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00147"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00152"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00157"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00165"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00176"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00177"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00178"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00181"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00182"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00183"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00187"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00192"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00201"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00207"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00221"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00233"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00250"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00266"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00269"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00272"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00285"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 90
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00287"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    },
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00301"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 60
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-recon",
+   "skill": "revops-billing-collections",
+   "pattern": "a month where billings don't tie to finance's revenue and deferred revenue",
+   "what": "In 2026-05 finance's revenue is off by 260,980.20 against billings of 2,899,780.00 (9%). Every other month ties exactly (billings = revenue + change in deferred revenue).",
+   "records": [
+    "2026-05"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/bookings_billings_revenue.csv",
+     "key": "period",
+     "ids": [
+      "2026-05"
+     ],
+     "where": {
+      "grain": "month",
+      "currency": "USD",
+      "flag": "Reconciliation gap"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-dso",
+   "skill": "revops-billing-collections",
+   "pattern": "DSO at the last closed month end, countback and simple",
+   "what": "At 2026-10-31 AR is 1,745,818.00; countback DSO 88.0 days, simple 193.1 (card payments taken on the day left out). Above the vendor median of 59, so DSO above median fires.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "billing-collections/dso.csv",
+     "where": {
+      "month_end": "2026-10-31",
+      "currency": "USD"
+     },
+     "expect": {
+      "dso_countback": 87.99,
+      "dso_simple": 193.05
+     },
+     "tol": 0.1
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-dso-sample",
+   "skill": "revops-billing-collections",
+   "pattern": "the DSO sample size at the last closed month end",
+   "what": "18 invoices issued 2026-08 to 2026-10 count toward DSO, so the 2026-10-31 row reads \"ok\" (fewer than 10 is a small sample).",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/dso.csv",
+     "key": "month_end",
+     "ids": [
+      "2026-10-31"
+     ],
+     "where": {
+      "currency": "USD",
+      "sample": "ok"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-BC-findings",
+   "skill": "revops-billing-collections",
+   "pattern": "how many findings of each kind fire",
+   "what": "Not chased 1, Disputed 1, Schedule underbilled 1, Late first invoice 2, Reconciliation gap 1, Long payment terms 31, DSO above median 1. No other kind should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Not chased"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "No owner"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Failed payment"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Disputed"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Unbilled usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Underbilled usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billed above usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Commitment used up"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Early renewal"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Slow burn"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule underbilled"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule overbilled"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Short last period"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billing not set up"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Possible double billing"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Won, not invoiced"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Late first invoice"
+     },
+     "count": 2
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Reconciliation gap"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Usage terms missing"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Long payment terms"
+     },
+     "count": 31
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "DSO above median"
+     },
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-RN-calendar",
+   "skill": "revops-renewals",
+   "pattern": "the renewal calendar for every contract",
+   "what": "111 contracts, 93 open: status, renewal date, days and bucket (0-30 days T-30, 31-60 T-60, 61-90 T-90, then Later; negative Past renewal), notice deadline (renewal date minus notice days, or whole months back) and days to it. Buckets: Past renewal 1, T-30 9, T-60 9, T-90 6, Later 69. On a bucket edge: RN-0036 day 61.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/renewal_calendar.csv",
+     "expected": "expected_renewals_calendar.csv",
+     "key": "contract_id",
+     "columns": [
+      "status",
+      "renewal_date",
+      "days_to_renewal",
+      "bucket",
+      "notice_deadline",
+      "deadline_status",
+      "days_to_deadline"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "contracts",
+     "op": "eq",
+     "value": 111
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "open",
+     "op": "eq",
+     "value": 93
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "buckets",
+     "op": "eq",
+     "value": {
+      "Past renewal": 1,
+      "T-30": 9,
+      "T-60": 9,
+      "T-90": 6,
+      "Later": 69
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-RN-missed",
+   "skill": "revops-renewals",
+   "pattern": "notice windows already missed",
+   "what": "18 open contracts whose notice deadline has passed while the renewal date has not (11 of them auto-renew, so a Missed window trap), including RN-0030 (deadline yesterday). Renewal dates tie, so each id is checked on its own.",
+   "records": [
+    "RN-0016",
+    "RN-0017",
+    "RN-0018",
+    "RN-0019",
+    "RN-0020",
+    "RN-0021",
+    "RN-0023",
+    "RN-0024",
+    "RN-0025",
+    "RN-0027",
+    "RN-0028",
+    "RN-0030",
+    "RN-0031",
+    "RN-0032",
+    "RN-0033",
+    "RN-0035",
+    "RN-0036",
+    "RN-0041"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0016"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0017"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0018"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0019"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0020"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0021"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0023"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0024"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0025"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0027"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0028"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0030"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0031"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0032"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0033"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0035"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0036"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0041"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0016"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0018"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0019"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0020"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0021"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0023"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0028"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0030"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0031"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0032"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0035"
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-RN-deadlines",
+   "skill": "revops-renewals",
+   "pattern": "notice deadlines due soon and close",
+   "what": "5 deadlines today or within 14 days (due soon), 9 auto-renewing contracts with the deadline today or within 30 days (Deadline close). Edges: deadline today RN-0022 (both lists); day 14 RN-0048 (due soon); day 15 RN-0040 (not due soon); day 30 RN-0038 (close); day 31 RN-0039 (not close). The day-15 and day-31 contracts are checked through the calendar only: no check type tests that an id is absent from a JSON list.",
+   "records": [
+    "RN-0022",
+    "RN-0048",
+    "RN-0040",
+    "RN-0038",
+    "RN-0039"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0022"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0037"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0043"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0044"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0048"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0022"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0037"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0038"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0043"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0044"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0046"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0049"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0051"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0052"
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-RN-byhand",
+   "skill": "revops-renewals",
+   "pattern": "notices to count by hand, and business-day readings",
+   "what": "auto-renewing with no notice period, renewing within 180 days: RN-0026; no notice basis, the calendar date outside the trap window but the business reading within it, so At risk if business days: RN-0069; no notice basis, the calendar date already within the window, so it stays Deadline close: RN-0052; auto-renew 'TBC' with the deadline passed: counted by hand, never a trap: RN-0036; notice of '3 months' counted back in whole calendar months: RN-0043. 1 contract At risk if business days.",
+   "records": [
+    "RN-0026",
+    "RN-0069",
+    "RN-0052",
+    "RN-0036",
+    "RN-0043"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.at_risk_if_business_days",
+     "op": "contains",
+     "value": "RN-0069"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0026"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0069"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0052"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0036"
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0043"
+     ],
+     "where": {
+      "deadline_status": "computed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-RN-renewed",
+   "skill": "revops-renewals",
+   "pattern": "renewed, ended and unconfirmed contracts",
+   "what": "RN-0005 status Renewed; RN-0007 a successor starting on its renewal date, same product, same value; RN-0002 a successor naming it in renews_contract, signed 60 days after it ended; RN-0012 a churned customer's contract nobody marked: past renewal: confirm status; 14 churned customers' contracts marked 'Churned' are ended.",
+   "records": [
+    "RN-0005",
+    "RN-0007",
+    "RN-0002",
+    "RN-0012"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0005"
+     ],
+     "where": {
+      "status": "renewed (status column)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0007"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0075)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0002"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0050)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0012"
+     ],
+     "where": {
+      "status": "past renewal: confirm status"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0008",
+      "RN-0004",
+      "RN-0009",
+      "RN-0011",
+      "RN-0015",
+      "RN-0034",
+      "RN-0001",
+      "RN-0014",
+      "RN-0029",
+      "RN-0006",
+      "RN-0047",
+      "RN-0003",
+      "RN-0013",
+      "RN-0010"
+     ],
+     "contains": {
+      "status": "ended"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-RN-uplift",
+   "skill": "revops-renewals",
+   "pattern": "planned renewal prices against the cap and escalator",
+   "what": "12 open contracts with a planned price: 1 Below escalator, 1 Over cap, 1 Uplift not applied, 9 Within cap. Planted: RN-0057 over the cap; RN-0059 exactly at the cap (within it); RN-0076 flat: uplift not applied; RN-0107 under its 3% escalator; RN-0056 exactly at its 3% escalator.",
+   "records": [
+    "RN-0057",
+    "RN-0059",
+    "RN-0076",
+    "RN-0107",
+    "RN-0056"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/uplift.csv",
+     "expected": "expected_renewals_uplift.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "uplift_pct",
+      "over_cap_amount",
+      "short_of_escalator_amount"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-RN-atrisk",
+   "skill": "revops-renewals",
+   "pattern": "accounts at risk, their band and tier",
+   "what": "55 accounts listed (26 action, 29 watch): red, or a champion who left or has been quiet over 60 days. Planted: Solbioresearch champion left, green score: action; Onctherpharma champion quiet exactly 60 days: not flagged, not listed; Plexvaxclinical champion quiet 61 days, green: watch; Genmabsciences quiet champion plus late payment (a weak signal) on a green account: action; Vaxoncclinical red, low seat use and usage, champion active: action; Kinmabresearch score exactly 60 with an active champion: yellow, not listed. Accounts first paying from June 2026 are not band-checked (new-account rule).",
+   "records": [
+    "Solbioresearch",
+    "Onctherpharma",
+    "Plexvaxclinical",
+    "Genmabsciences",
+    "Vaxoncclinical",
+    "Kinmabresearch"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/at_risk.csv",
+     "expected": "expected_renewals_at_risk.csv",
+     "key": "account",
+     "columns": [
+      "band",
+      "tier",
+      "health_score"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-RN-retention",
+   "skill": "revops-renewals",
+   "pattern": "trailing 12-month and quarterly NRR and GRR",
+   "what": "Accounts paying on 2025-10-01, followed to 2026-09-30: NRR 95.3%, GRR 75.8% on 12,897,801 USD from 41 accounts, 10 churned. 2026-Q3 alone: NRR 106.2%, GRR 95.7%.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "trailing_12m",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 12897801,
+      "nrr_pct": 95.3,
+      "grr_pct": 75.8,
+      "logos_start": 41,
+      "logos_churned": 10
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "quarter",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 24696793,
+      "nrr_pct": 106.2,
+      "grr_pct": 95.7,
+      "logos_start": 86,
+      "logos_churned": 6
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "retention.headline.period",
+     "op": "eq",
+     "value": "2026-Q3"
     }
    ]
   }

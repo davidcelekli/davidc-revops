@@ -14,7 +14,7 @@ This is the pack's first test set, from before [`bench/`](../bench/README.md). T
 companies, the first 19 skills plus open scenarios for newer ones, frozen baselines and LLM-judge review), but grading it needs an outside
 evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
 and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
-The six companies check fifteen skills, listed under [Results](#results); the others are tested by their own suites and
+The six companies check seventeen skills, listed under [Results](#results); the others are tested by their own suites and
 by [`wiki/`](wiki/README.md).
 
 [`wiki/`](wiki/README.md) is a separate held-out set: 91 small cases, each with an answer key derived from the
@@ -64,6 +64,14 @@ evals/<company>/
   expected_deal_inspection_*.csv
                        every deal's expected stated vs evidenced category, buyer people and last buyer words;
                        the commit bridge moves
+  billing-collections/ revops-billing-collections: contracts, deals, invoices, payments, chases, finance, usage
+                       (Quillmesh, Brackenfold), from a sample of each company's won deals
+  expected_billing_collections_*.csv
+                       the expected ageing row, schedule check, first invoice and commitment burn
+  renewals/            revops-renewals: contracts, arr_movements, health_signals, contacts, usage (Quillmesh,
+                       Brackenfold), from each company's customers and its account-plays book
+  expected_renewals_*.csv
+                       the expected calendar for every contract, the uplift check and the at-risk list
   product_usage.csv    PLG companies only: weekly usage per free and paid workspace (no script reads it)
 ```
 
@@ -146,6 +154,8 @@ Exact record IDs and the check behind each finding are in each company's `ANSWER
 | Requests grouped into themes and ranked by accounts and ARR; one account asking far more than the rest; repeats 14 and 15 days apart; gap, higher plan or already shipped; share per quarter; links to lost deals and renewals; a word inside another word ("lasso" and "sso") | all | feedback-themes |
 | Registrations lapsed before the booking or approved after it, and one booked on day 90 (covered) vs day 91; an open deal whose registration ends before its close; extensions past the limit; a second partner registering a protected account; two sourced registrations on one deal; source and registration disagreeing; partner discounts on a rejected registration, a flat renewal and a deal under the floor; approvals past the two-day service level (and a wait of exactly two days); a registration after the RFP (and one on the day); marketplace deals with no or a shared private offer; bookings missing, 4% short (0.5% is within) or joined only through the offer; a renewal moved from the incumbent; a note that reads like an instruction | all (most in Brackenfold, the partner-channel company; Sorrelhaze has one partner deal) | partner-deals |
 | Commit deals with no signer confirmed; buyer words 15+ days ago (14 is the edge); one buyer person (case duplicates, a name only in our own note, an author plus a listed person); a verbal yes on commit; wins with only a draft, an unsigned copy, a "we signed" email or a verbal yes; deals with no evidence; text that tries to instruct the tool; the commit bridge from the last call | all (bridge in all but Sorrelhaze) | deal-inspection |
+| Unchased and unowned overdue invoices (30/31, 60/61 and 90/91-day edges), disputed and failed payments, part-paid invoices; overage unbilled, billed at the committed rate or billed inside the commitment; commitments used up, burning early or slow; missing and duplicate schedule invoices; won deals never invoiced or invoiced late (30/31-day edge); a self-serve plan billed after the move to a contract; net 45-90 terms; high DSO; a month where billings don't tie to revenue | all (usage: Quillmesh, Brackenfold) | billing-collections |
+| The renewal calendar and notice deadline of every contract; notice windows missed, due today, on day 14/15 and 30/31; business-day and no-basis notice, unreadable auto-renew, notice in months; renewed by status, successor or link (a 50% successor and a 49% decoy); prices over the cap, at it, flat and under an escalator; commitments burning fast, slow or used up; a champion who left or went quiet (60 vs 61 days); a health score of exactly 60; trailing 12-month and quarterly NRR and GRR | all (usage burn: Quillmesh, Brackenfold; escalators: Tallowfin, Corvaneth) | renewals |
 | A churn reason the reason map doesn't know | Quillmesh | icp-scoring: listed as unmapped |
 | Discounts bunched under the 20% line, under-approved deals, an unknown approver title, a rep at 1.5x+ the team, a quarter-end spike, free months hiding a 31% discount, MFN on 30% of enterprise deals, discounts with no expiry, stale list prices, recorded discount not matching the prices | Tallowfin (most), others partly | deal-desk |
 | Booked vs billed: no invoice, late billing start, missing uplift, duplicate invoice | all | deal-desk reconciliation |
@@ -196,8 +206,10 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 | revops-feedback-themes | 36 | 36 | 0 | 6 |
 | revops-partner-deals | 25 | 22 | 3 | 6 |
 | revops-deal-inspection | 68 | 58 | 10 | 6 |
+| revops-billing-collections | 51 | 51 | 0 | 6 |
+| revops-renewals | 50 | 50 | 0 | 6 |
 
-445 of 458 findings pass. The 13 failures are listed under [Mismatches](#mismatches).
+546 of 559 findings pass. The 13 failures are listed under [Mismatches](#mismatches).
 
 The win-loss, stage-conversion and quota-capacity findings were added on 25 December 2026. Their expected numbers are
 counted in `tools/make_eval_data.py` from the simulated deals and each skill's documented definitions, and were
@@ -239,6 +251,17 @@ from the skill's `references/method.md` and committed before the skill first ran
   the key's author read a short block of the script's bridge code. The moves were still worked out from the method
   page, but the bridge check is not fully independent. On the first run 58 of 68 passed; the 10 failures are one
   skill gap (Mismatches, item 3).
+- **Billing and collections:** every open invoice's balance, days past due, bucket and flag; every contract's billed
+  vs schedule result; every won deal's time to first invoice; each usage contract's burn; planted usage months; DSO at
+  2026-10-31; the month billings don't tie; and how many findings of each kind fire, zero included. Not covered: RPO,
+  price changes, credit notes, write-offs and more than one currency. All 51 passed on the first run.
+- **Renewals:** the calendar of every contract, the notice and auto-renew traps, the uplift rules, the pack-default
+  health score with its at-risk tiers, burn flags kept well away from their thresholds, and NRR and GRR on a ledger
+  that matches the book's ARR. Not covered: the back-test and fitted health matrix (one snapshot, no profile), the
+  renewal-opportunity checks, burn ratios and run-out dates; the trap lists are checked for misses, not extras. To
+  settle two cases the key's author read two short blocks of the script (contract status and which contracts the
+  uplift table lists); the expected values were written before that. All 50 pass. Two generator bugs the first run
+  showed were fixed (see What was corrected).
 
 ### Mismatches
 
@@ -304,6 +327,10 @@ fixed in the generator, and the key is regenerated from it:
   "leaving" was also written as an inactive CRM user; an early return skipped some Sorrelhaze plants.
 - One expectation was wrong about the data: Sorrelhaze has only 4 churned customers, so its key now expects
   the ICP backtest not to pass (and it doesn't).
+- The first run of renewals (25 December 2026) found two bugs in its generator, fixed there. It wrote an
+  account's first recurring win as expansion when a services-only deal came first (an unknown opening under the
+  method page, so retention was not assessed); and it rounded `uplift_pct` to one decimal, a precision the method
+  page never sets (the key now holds the formula's value, compared within 0.005).
 
 None of the mismatches above came from changing a key after seeing the output.
 
@@ -352,7 +379,7 @@ over to six digits (2,329,955 became `2.32996e+06`) on 48 accounts. The skill is
 
 ## Size
 
-About 12.0 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
+About 12.9 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
 company; the seed is `--seed 2026`.
 
 ## Cross-skill consistency

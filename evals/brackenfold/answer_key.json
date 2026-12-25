@@ -161,7 +161,9 @@
   "revops-feedback-themes": "python3 skills/revops-feedback-themes/scripts/feedback_themes.py --feedback evals/brackenfold/feedback-themes/feedback.csv --accounts evals/brackenfold/feedback-themes/accounts.csv --lost-deals evals/brackenfold/feedback-themes/lost_deals.csv --entitlements evals/brackenfold/feedback-themes/entitlements.csv --releases evals/brackenfold/feedback-themes/releases.csv --themes evals/brackenfold/feedback-themes/themes.json --config evals/brackenfold/feedback-themes/config.json --as-of 2026-11-30 --out out/evals/brackenfold/feedback-themes",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/brackenfold/pipeline --out out/evals/brackenfold/dashboard",
   "revops-partner-deals": "python3 skills/revops-partner-deals/scripts/partner_deals.py --registrations evals/brackenfold/partner-deals/registrations.csv --opportunities evals/brackenfold/partner-deals/opportunities.csv --bookings evals/brackenfold/partner-deals/bookings.csv --config evals/brackenfold/partner-deals/config.json --as-of 2026-11-30 --out out/evals/brackenfold/partner-deals",
-  "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/brackenfold/deal-inspection/opportunities.csv --evidence evals/brackenfold/deal-inspection/evidence.csv --previous evals/brackenfold/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/brackenfold/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/brackenfold/deal-inspection"
+  "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/brackenfold/deal-inspection/opportunities.csv --evidence evals/brackenfold/deal-inspection/evidence.csv --previous evals/brackenfold/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/brackenfold/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/brackenfold/deal-inspection",
+  "revops-billing-collections": "python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices evals/brackenfold/billing-collections/invoices.csv --payments evals/brackenfold/billing-collections/payments.csv --contracts evals/brackenfold/billing-collections/contracts.csv --usage evals/brackenfold/billing-collections/usage.csv --deals evals/brackenfold/billing-collections/deals.csv --chases evals/brackenfold/billing-collections/chases.csv --finance evals/brackenfold/billing-collections/finance.csv --as-of 2026-11-30 --out out/evals/brackenfold/billing-collections",
+  "revops-renewals": "python3 skills/revops-renewals/scripts/renewals.py --contracts evals/brackenfold/renewals/contracts.csv --arr-movements evals/brackenfold/renewals/arr_movements.csv --signals evals/brackenfold/renewals/health_signals.csv --contacts evals/brackenfold/renewals/contacts.csv --usage evals/brackenfold/renewals/usage.csv --as-of 2026-11-30 --out out/evals/brackenfold/renewals"
  },
  "planted": [
   {
@@ -5471,6 +5473,1514 @@
      },
      "field": "question",
      "op": "any_true"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-ageing",
+   "skill": "revops-billing-collections",
+   "pattern": "every open invoice in its ageing bucket, with its collection flag",
+   "what": "14 invoices are open on 2026-11-30. Planted: INV-40096 45 days past due, last chased 20 days ago; INV-40088 61 days past due, chased by an automated reminder, no owner; INV-40105 10 days past due, 40% paid. Every other open invoice is under 31 days past due and carries no flag.",
+   "records": [
+    "INV-40096",
+    "INV-40088",
+    "INV-40105"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/ar_ageing.csv",
+     "expected": "expected_billing_collections_ar_ageing.csv",
+     "key": "invoice_id",
+     "columns": [
+      "open_balance",
+      "days_past_due",
+      "bucket",
+      "flags"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-schedule",
+   "skill": "revops-billing-collections",
+   "pattern": "recurring invoices against each contract's schedule",
+   "what": "41 contracts with a schedule (pay-as-you-go has none). C-00469 has no invoice for the period starting 2026-07-01. Every other contract is billed in full, in advance; one-time fees and usage invoices are not counted.",
+   "records": [
+    "C-00469"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/contract_billing.csv",
+     "expected": "expected_billing_collections_contract_billing.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "periods_due",
+      "scheduled_to_date",
+      "recurring_billed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-first-invoice",
+   "skill": "revops-billing-collections",
+   "pattern": "closed won to first invoice for every won deal",
+   "what": "28 won deals. OP00455 first invoiced 35 days after billing could start. The rest are invoiced on the day billing can start.",
+   "records": [
+    "OP00455"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/first_invoice.csv",
+     "expected": "expected_billing_collections_first_invoice.csv",
+     "key": "deal_id",
+     "columns": [
+      "flag",
+      "days_to_first_invoice",
+      "first_invoice_id"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-burn",
+   "skill": "revops-billing-collections",
+   "pattern": "commitment burn per usage contract, counted to the last closed month",
+   "what": "28 usage contracts, counted to 2026-10-31 because November is still open. early: U-00419; on pace: U-00450, U-00469, U-00455, U-00453, U-00393, U-00413, U-00478, U-00497, U-00447, U-00440, U-00463, U-00473, U-00521, U-00485, U-00549, U-00424, U-00553, U-00471, U-00631, U-00619, U-00578, U-00665, U-00642, U-00672, U-00536; slow: U-00443; used up: U-00426.",
+   "records": [
+    "U-00443",
+    "U-00426",
+    "U-00419"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/commitment_burn.csv",
+     "expected": "expected_billing_collections_commitment_burn.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "commitment",
+      "consumed",
+      "burn_ratio",
+      "counted_to"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-usage",
+   "skill": "revops-billing-collections",
+   "pattern": "usage billed against metered usage at the contract rates",
+   "what": "Overage is billed monthly in arrears at the overage rate. Planted: U-00426 2026-07 unbilled usage; U-00450 2026-02 billed above usage. Every other month with billable usage (3) is billed in full.",
+   "records": [
+    "U-00426 2026-07",
+    "U-00450 2026-02"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00426"
+     ],
+     "where": {
+      "month": "2026-07",
+      "flag": "Unbilled usage"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00426"
+     ],
+     "where": {
+      "month": "2026-08",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00426"
+     ],
+     "where": {
+      "month": "2026-09",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00426"
+     ],
+     "where": {
+      "month": "2026-10",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00450"
+     ],
+     "where": {
+      "month": "2026-02",
+      "flag": "Billed above usage"
+     }
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/usage_billing.csv",
+     "where": {
+      "flag": "Unbilled usage"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/usage_billing.csv",
+     "where": {
+      "flag": "Underbilled usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/usage_billing.csv",
+     "where": {
+      "flag": "Billed above usage"
+     },
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-terms",
+   "skill": "revops-billing-collections",
+   "pattern": "a usage contract without its overage rate and rollover rule",
+   "what": "U-00443 has a commitment but no overage rate and no rollover rule. It stays inside its commitment, so its months are still judged.",
+   "records": [
+    "U-00443"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "billing-collections/billing_summary.json",
+     "path": "usage_terms_missing",
+     "op": "contains",
+     "value": "U-00443"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-dso",
+   "skill": "revops-billing-collections",
+   "pattern": "DSO at the last closed month end, countback and simple",
+   "what": "At 2026-10-31 AR is 521,543.30; countback DSO 31.2 days, simple 31.1 (card payments taken on the day left out). Under the vendor median of 59.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "billing-collections/dso.csv",
+     "where": {
+      "month_end": "2026-10-31",
+      "currency": "EUR"
+     },
+     "expect": {
+      "dso_countback": 31.17,
+      "dso_simple": 31.08
+     },
+     "tol": 0.1
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-dso-sample",
+   "skill": "revops-billing-collections",
+   "pattern": "the DSO sample size at the last closed month end",
+   "what": "33 invoices issued 2026-08 to 2026-10 count toward DSO, so the 2026-10-31 row reads \"ok\" (fewer than 10 is a small sample).",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/dso.csv",
+     "key": "month_end",
+     "ids": [
+      "2026-10-31"
+     ],
+     "where": {
+      "currency": "EUR",
+      "sample": "ok"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-BC-findings",
+   "skill": "revops-billing-collections",
+   "pattern": "how many findings of each kind fire",
+   "what": "Not chased 1, No owner 1, Unbilled usage 1, Billed above usage 1, Commitment used up 1, Early renewal 1, Slow burn 1, Schedule underbilled 1, Late first invoice 1, Usage terms missing 1. No other kind should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Not chased"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "No owner"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Failed payment"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Disputed"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Unbilled usage"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Underbilled usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billed above usage"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Commitment used up"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Early renewal"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Slow burn"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule underbilled"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule overbilled"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Short last period"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billing not set up"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Possible double billing"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Won, not invoiced"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Late first invoice"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Reconciliation gap"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Usage terms missing"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Long payment terms"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "DSO above median"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-calendar",
+   "skill": "revops-renewals",
+   "pattern": "the renewal calendar for every contract",
+   "what": "269 contracts, 237 open: status, renewal date, days and bucket (0-30 days T-30, 31-60 T-60, 61-90 T-90, then Later; negative Past renewal), notice deadline (renewal date minus notice days, or whole months back) and days to it. Buckets: Past renewal 0, T-30 16, T-60 15, T-90 20, Later 186. On a bucket edge: RN-0035 day 30, RN-0036 day 30, RN-0054 day 60, RN-0055 day 60, RN-0056 day 61, RN-0079 day 90, RN-0080 day 90, RN-0081 day 91.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/renewal_calendar.csv",
+     "expected": "expected_renewals_calendar.csv",
+     "key": "contract_id",
+     "columns": [
+      "status",
+      "renewal_date",
+      "days_to_renewal",
+      "bucket",
+      "notice_deadline",
+      "deadline_status",
+      "days_to_deadline"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "contracts",
+     "op": "eq",
+     "value": 269
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "open",
+     "op": "eq",
+     "value": 237
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "buckets",
+     "op": "eq",
+     "value": {
+      "Past renewal": 0,
+      "T-30": 16,
+      "T-60": 15,
+      "T-90": 20,
+      "Later": 186
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-missed",
+   "skill": "revops-renewals",
+   "pattern": "notice windows already missed",
+   "what": "30 open contracts whose notice deadline has passed while the renewal date has not (26 of them auto-renew, so a Missed window trap), including RN-0053 (deadline yesterday). Renewal dates tie, so each id is checked on its own.",
+   "records": [
+    "RN-0021",
+    "RN-0022",
+    "RN-0023",
+    "RN-0024",
+    "RN-0025",
+    "RN-0026",
+    "RN-0027",
+    "RN-0028",
+    "RN-0029",
+    "RN-0030",
+    "RN-0031",
+    "RN-0032",
+    "RN-0033",
+    "RN-0034",
+    "RN-0035",
+    "RN-0036",
+    "RN-0037",
+    "RN-0038",
+    "RN-0039",
+    "RN-0041",
+    "RN-0042",
+    "RN-0043",
+    "RN-0044",
+    "RN-0045",
+    "RN-0046",
+    "RN-0047",
+    "RN-0050",
+    "RN-0051",
+    "RN-0053",
+    "RN-0078"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0021"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0022"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0023"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0024"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0025"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0026"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0027"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0028"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0029"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0030"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0031"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0032"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0033"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0034"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0035"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0036"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0037"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0038"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0039"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0041"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0042"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0043"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0044"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0045"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0046"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0047"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0050"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0051"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0053"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0078"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0021"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0022"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0023"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0024"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0025"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0027"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0028"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0029"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0030"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0031"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0033"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0034"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0035"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0036"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0037"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0038"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0041"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0042"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0043"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0044"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0045"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0046"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0050"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0051"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0053"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0078"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-deadlines",
+   "skill": "revops-renewals",
+   "pattern": "notice deadlines due soon and close",
+   "what": "17 deadlines today or within 14 days (due soon), 23 auto-renewing contracts with the deadline today or within 30 days (Deadline close). Edges: deadline today RN-0082 (both lists); day 14 RN-0087 (due soon); day 15 RN-0089 (not due soon); day 30 RN-0075 (close); day 31 RN-0099 (not close). The day-15 and day-31 contracts are checked through the calendar only: no check type tests that an id is absent from a JSON list.",
+   "records": [
+    "RN-0082",
+    "RN-0087",
+    "RN-0089",
+    "RN-0075",
+    "RN-0099"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0054"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0055"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0056"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0057"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0058"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0059"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0060"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0063"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0064"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0065"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0066"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0067"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0069"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0082"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0085"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0086"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0087"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0055"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0056"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0058"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0059"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0060"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0063"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0064"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0065"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0066"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0069"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0071"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0072"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0074"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0075"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0076"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0077"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0079"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0080"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0082"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0085"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0086"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0091"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0096"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-byhand",
+   "skill": "revops-renewals",
+   "pattern": "notices to count by hand, and business-day readings",
+   "what": "auto-renewing with no notice period, renewing within 180 days: RN-0102; business-day notice: no date computed, and the rough reading (notice x 7/5 back) falls within 30 days, so At risk if business days: RN-0106. 1 contract At risk if business days.",
+   "records": [
+    "RN-0102",
+    "RN-0106"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.at_risk_if_business_days",
+     "op": "contains",
+     "value": "RN-0106"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0102"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0106"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-renewed",
+   "skill": "revops-renewals",
+   "pattern": "renewed, ended and unconfirmed contracts",
+   "what": "RN-0003 status Renewed; RN-0004 a successor starting on its renewal date, same product, same value; RN-0002 a successor naming it in renews_contract, signed 60 days after it ended; 29 churned customers' contracts marked 'Terminated' are ended.",
+   "records": [
+    "RN-0003",
+    "RN-0004",
+    "RN-0002"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0003"
+     ],
+     "where": {
+      "status": "renewed (status column)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0004"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0025)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0002"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0047)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0120",
+      "RN-0001",
+      "RN-0010",
+      "RN-0009",
+      "RN-0049",
+      "RN-0018",
+      "RN-0017",
+      "RN-0019",
+      "RN-0068",
+      "RN-0013",
+      "RN-0006",
+      "RN-0061",
+      "RN-0020",
+      "RN-0011",
+      "RN-0014",
+      "RN-0070",
+      "RN-0073",
+      "RN-0048",
+      "RN-0040",
+      "RN-0005",
+      "RN-0015",
+      "RN-0113",
+      "RN-0052",
+      "RN-0008",
+      "RN-0062",
+      "RN-0012",
+      "RN-0016",
+      "RN-0095",
+      "RN-0007"
+     ],
+     "contains": {
+      "status": "ended"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-uplift",
+   "skill": "revops-renewals",
+   "pattern": "planned renewal prices against the cap and escalator",
+   "what": "33 open contracts with a planned price: 1 Over cap, 1 Uplift not applied, 31 Within cap. Planted: RN-0242 over the cap; RN-0243 exactly at the cap (within it); RN-0064 flat: uplift not applied.",
+   "records": [
+    "RN-0242",
+    "RN-0243",
+    "RN-0064"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/uplift.csv",
+     "expected": "expected_renewals_uplift.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "uplift_pct",
+      "over_cap_amount",
+      "short_of_escalator_amount"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-usage",
+   "skill": "revops-renewals",
+   "pattern": "usage commitments burning fast, slow and on pace",
+   "what": "RN-0152 burning at 1.6x pace: Early renewal; RN-0153 at 0.45x: Slow burn; RN-0058 at 1.0x: On pace; RN-0103 at 2.6x, past its commitment: Commitment used up; RN-0233 no commitment: Pay as you go; RN-0123 a two-year deal with an annual grant: 1.3x in year one, 0.45x in year two, so slow against this year's grant (used up if read as the whole term): Slow burn. Ratios sit far from 0.8 and 1.2, so they hold whether or not November counts as a full month.",
+   "records": [
+    "RN-0152",
+    "RN-0153",
+    "RN-0058",
+    "RN-0103",
+    "RN-0233",
+    "RN-0123"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0152"
+     ],
+     "where": {
+      "flag": "Early renewal"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0153"
+     ],
+     "where": {
+      "flag": "Slow burn"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0058"
+     ],
+     "where": {
+      "flag": "On pace"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0103"
+     ],
+     "where": {
+      "flag": "Commitment used up"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0233"
+     ],
+     "where": {
+      "flag": "Pay as you go"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0123"
+     ],
+     "where": {
+      "flag": "Slow burn"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-atrisk",
+   "skill": "revops-renewals",
+   "pattern": "accounts at risk, their band and tier",
+   "what": "144 accounts listed (63 action, 81 watch): red, or a champion who left or has been quiet over 60 days. Planted: Rivadorncargo champion left, green score: action; Oostwaldcargo champion quiet exactly 60 days: not flagged, not listed; Bergmarspedition champion quiet 61 days, green: watch; Marmontspedition quiet champion plus late payment (a weak signal) on a green account: action; Monttescargo red, low seat use and usage, champion active: action; Dornportolines score exactly 60 with an active champion: yellow, not listed. Accounts first paying from June 2026 are not band-checked (new-account rule).",
+   "records": [
+    "Rivadorncargo",
+    "Oostwaldcargo",
+    "Bergmarspedition",
+    "Marmontspedition",
+    "Monttescargo",
+    "Dornportolines"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/at_risk.csv",
+     "expected": "expected_renewals_at_risk.csv",
+     "key": "account",
+     "columns": [
+      "band",
+      "tier",
+      "health_score"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-RN-retention",
+   "skill": "revops-renewals",
+   "pattern": "trailing 12-month and quarterly NRR and GRR",
+   "what": "Accounts paying on 2025-10-01, followed to 2026-09-30: NRR 87.3%, GRR 75.8% on 44,560,194 EUR from 107 accounts, 14 churned. 2026-Q3 alone: NRR 105.0%, GRR 96.9%.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "trailing_12m",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 44560194,
+      "nrr_pct": 87.3,
+      "grr_pct": 75.8,
+      "logos_start": 107,
+      "logos_churned": 14
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "quarter",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 92488996,
+      "nrr_pct": 105.0,
+      "grr_pct": 96.9,
+      "logos_start": 193,
+      "logos_churned": 7
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "retention.headline.period",
+     "op": "eq",
+     "value": "2026-Q3"
     }
    ]
   }

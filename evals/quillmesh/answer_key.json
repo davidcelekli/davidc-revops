@@ -112,6 +112,8 @@
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/quillmesh/pipeline --out out/evals/quillmesh/dashboard",
   "revops-partner-deals": "python3 skills/revops-partner-deals/scripts/partner_deals.py --registrations evals/quillmesh/partner-deals/registrations.csv --opportunities evals/quillmesh/partner-deals/opportunities.csv --bookings evals/quillmesh/partner-deals/bookings.csv --config evals/quillmesh/partner-deals/config.json --as-of 2026-11-30 --out out/evals/quillmesh/partner-deals",
   "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/quillmesh/deal-inspection/opportunities.csv --evidence evals/quillmesh/deal-inspection/evidence.csv --previous evals/quillmesh/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/quillmesh/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/quillmesh/deal-inspection",
+  "revops-billing-collections": "python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices evals/quillmesh/billing-collections/invoices.csv --payments evals/quillmesh/billing-collections/payments.csv --contracts evals/quillmesh/billing-collections/contracts.csv --usage evals/quillmesh/billing-collections/usage.csv --deals evals/quillmesh/billing-collections/deals.csv --chases evals/quillmesh/billing-collections/chases.csv --finance evals/quillmesh/billing-collections/finance.csv --as-of 2026-11-30 --out out/evals/quillmesh/billing-collections",
+  "revops-renewals": "python3 skills/revops-renewals/scripts/renewals.py --contracts evals/quillmesh/renewals/contracts.csv --arr-movements evals/quillmesh/renewals/arr_movements.csv --signals evals/quillmesh/renewals/health_signals.csv --contacts evals/quillmesh/renewals/contacts.csv --usage evals/quillmesh/renewals/usage.csv --as-of 2026-11-30 --out out/evals/quillmesh/renewals",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/quillmesh/cpq/products.csv --rules evals/quillmesh/cpq/price_rules.csv --quote evals/quillmesh/cpq/quote_within_limit.json --out out/evals/quillmesh/cpq/within_limit"
  },
  "planted": [
@@ -4532,6 +4534,1507 @@
      },
      "field": "sentence",
      "op": "any_true"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-ageing",
+   "skill": "revops-billing-collections",
+   "pattern": "every open invoice in its ageing bucket, with its collection flag",
+   "what": "7 invoices are open on 2026-11-30. Planted: INV-40223 31 days past due, never chased; INV-40228 30 days past due, never chased (edge: not yet over 30); INV-40259 10 days past due, 40% paid; 2 failed card payments; overage invoice INV-40286 disputed. Every other open invoice is under 31 days past due and carries no flag.",
+   "records": [
+    "INV-40223",
+    "INV-40228",
+    "INV-40259",
+    "INV-40278",
+    "INV-40289"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/ar_ageing.csv",
+     "expected": "expected_billing_collections_ar_ageing.csv",
+     "key": "invoice_id",
+     "columns": [
+      "open_balance",
+      "days_past_due",
+      "bucket",
+      "flags"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-ageing-edges",
+   "skill": "revops-billing-collections",
+   "pattern": "invoices set on a day boundary of the ageing rules",
+   "what": "Over 30 days past due before Not chased, over 60 before No owner, 91 days for the 91+ bucket: INV-40228 30 days past due, never chased (edge: not yet over 30).",
+   "records": [
+    "INV-40228"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/ar_ageing.csv",
+     "key": "invoice_id",
+     "ids": [
+      "INV-40228"
+     ],
+     "where": {
+      "bucket": "1-30",
+      "flags": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-schedule",
+   "skill": "revops-billing-collections",
+   "pattern": "recurring invoices against each contract's schedule",
+   "what": "59 contracts with a schedule (pay-as-you-go has none). Every other contract is billed in full, in advance; one-time fees and usage invoices are not counted.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/contract_billing.csv",
+     "expected": "expected_billing_collections_contract_billing.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "periods_due",
+      "scheduled_to_date",
+      "recurring_billed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-first-invoice",
+   "skill": "revops-billing-collections",
+   "pattern": "closed won to first invoice for every won deal",
+   "what": "30 won deals. The rest are invoiced on the day billing can start.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/first_invoice.csv",
+     "expected": "expected_billing_collections_first_invoice.csv",
+     "key": "deal_id",
+     "columns": [
+      "flag",
+      "days_to_first_invoice",
+      "first_invoice_id"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-burn",
+   "skill": "revops-billing-collections",
+   "pattern": "commitment burn per usage contract, counted to the last closed month",
+   "what": "30 usage contracts, counted to 2026-10-31 because November is still open. early: U-00566; on pace: U-00595, U-00592, U-00586, U-00602, U-00594, U-00603, U-00587, U-00590, U-00581, U-00684, U-00672, U-00682, U-00689, U-00629, U-00721, U-00657, U-00762, U-00701, U-00761, U-00712, U-00760, U-00734, U-00783, U-00784, U-00699; payg: U-00413; slow: U-00528; used up: U-00437, U-00466.",
+   "records": [
+    "U-00437",
+    "U-00466",
+    "U-00528",
+    "U-00413",
+    "U-00566"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/commitment_burn.csv",
+     "expected": "expected_billing_collections_commitment_burn.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "commitment",
+      "consumed",
+      "burn_ratio",
+      "counted_to"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-usage",
+   "skill": "revops-billing-collections",
+   "pattern": "usage billed against metered usage at the contract rates",
+   "what": "Overage is billed monthly in arrears at the overage rate. Planted: U-00437 2026-07 unbilled usage; U-00466 2026-09 underbilled usage. Every other month with billable usage (13) is billed in full.",
+   "records": [
+    "U-00437 2026-07",
+    "U-00466 2026-09"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00413"
+     ],
+     "where": {
+      "month": "2026-03",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00413"
+     ],
+     "where": {
+      "month": "2026-04",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00413"
+     ],
+     "where": {
+      "month": "2026-05",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00413"
+     ],
+     "where": {
+      "month": "2026-06",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00413"
+     ],
+     "where": {
+      "month": "2026-07",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00413"
+     ],
+     "where": {
+      "month": "2026-08",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00413"
+     ],
+     "where": {
+      "month": "2026-09",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00413"
+     ],
+     "where": {
+      "month": "2026-10",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00437"
+     ],
+     "where": {
+      "month": "2026-07",
+      "flag": "Unbilled usage"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00437"
+     ],
+     "where": {
+      "month": "2026-08",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00437"
+     ],
+     "where": {
+      "month": "2026-09",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00437"
+     ],
+     "where": {
+      "month": "2026-10",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00466"
+     ],
+     "where": {
+      "month": "2026-08",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00466"
+     ],
+     "where": {
+      "month": "2026-09",
+      "flag": "Underbilled usage"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/usage_billing.csv",
+     "key": "contract_id",
+     "ids": [
+      "U-00466"
+     ],
+     "where": {
+      "month": "2026-10",
+      "flag": "Billed"
+     }
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/usage_billing.csv",
+     "where": {
+      "flag": "Unbilled usage"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/usage_billing.csv",
+     "where": {
+      "flag": "Underbilled usage"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/usage_billing.csv",
+     "where": {
+      "flag": "Billed above usage"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-double",
+   "skill": "revops-billing-collections",
+   "pattern": "a self-serve plan still charged after the move to a contract",
+   "what": "Qualumcloud kept paying its self-serve card plan for the first months of contract C-00413 (from 2026-03-01). Decoy: Kaifenio stopped its self-serve plan two months before contract C-00581 began.",
+   "records": [
+    "C-00413",
+    "C-00581"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "double_billing",
+     "match": {
+      "account": "Qualumcloud"
+     },
+     "field": "contract_id",
+     "op": "eq",
+     "value": "C-00413"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-dso",
+   "skill": "revops-billing-collections",
+   "pattern": "DSO at the last closed month end, countback and simple",
+   "what": "At 2026-10-31 AR is 21,037.96; countback DSO 13.4 days, simple 13.4 (card payments taken on the day left out). Under the vendor median of 59.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "billing-collections/dso.csv",
+     "where": {
+      "month_end": "2026-10-31",
+      "currency": "USD"
+     },
+     "expect": {
+      "dso_countback": 13.4,
+      "dso_simple": 13.4
+     },
+     "tol": 0.1
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-dso-sample",
+   "skill": "revops-billing-collections",
+   "pattern": "the DSO sample size at the last closed month end",
+   "what": "26 invoices issued 2026-08 to 2026-10 count toward DSO, so the 2026-10-31 row reads \"ok\" (fewer than 10 is a small sample).",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/dso.csv",
+     "key": "month_end",
+     "ids": [
+      "2026-10-31"
+     ],
+     "where": {
+      "currency": "USD",
+      "sample": "ok"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-BC-findings",
+   "skill": "revops-billing-collections",
+   "pattern": "how many findings of each kind fire",
+   "what": "Not chased 1, Failed payment 2, Disputed 1, Unbilled usage 1, Underbilled usage 1, Commitment used up 2, Early renewal 1, Slow burn 1, Possible double billing 1. No other kind should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Not chased"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "No owner"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Failed payment"
+     },
+     "count": 2
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Disputed"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Unbilled usage"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Underbilled usage"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billed above usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Commitment used up"
+     },
+     "count": 2
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Early renewal"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Slow burn"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule underbilled"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule overbilled"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Short last period"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billing not set up"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Possible double billing"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Won, not invoiced"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Late first invoice"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Reconciliation gap"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Usage terms missing"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Long payment terms"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "DSO above median"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-calendar",
+   "skill": "revops-renewals",
+   "pattern": "the renewal calendar for every contract",
+   "what": "321 contracts, 258 open: status, renewal date, days and bucket (0-30 days T-30, 31-60 T-60, 61-90 T-90, then Later; negative Past renewal), notice deadline (renewal date minus notice days, or whole months back) and days to it. Buckets: Past renewal 0, T-30 19, T-60 18, T-90 13, Later 206. On a bucket edge: RN-0069 day 30, RN-0070 day 30, RN-0071 day 31, RN-0091 day 61, RN-0105 day 90, RN-0106 day 91.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/renewal_calendar.csv",
+     "expected": "expected_renewals_calendar.csv",
+     "key": "contract_id",
+     "columns": [
+      "status",
+      "renewal_date",
+      "days_to_renewal",
+      "bucket",
+      "notice_deadline",
+      "deadline_status",
+      "days_to_deadline"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "contracts",
+     "op": "eq",
+     "value": 321
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "open",
+     "op": "eq",
+     "value": 258
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "buckets",
+     "op": "eq",
+     "value": {
+      "Past renewal": 0,
+      "T-30": 19,
+      "T-60": 18,
+      "T-90": 13,
+      "Later": 206
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-missed",
+   "skill": "revops-renewals",
+   "pattern": "notice windows already missed",
+   "what": "22 open contracts whose notice deadline has passed while the renewal date has not (21 of them auto-renew, so a Missed window trap), including RN-0083 (deadline yesterday). Renewal dates tie, so each id is checked on its own.",
+   "records": [
+    "RN-0051",
+    "RN-0052",
+    "RN-0053",
+    "RN-0054",
+    "RN-0055",
+    "RN-0056",
+    "RN-0057",
+    "RN-0058",
+    "RN-0059",
+    "RN-0061",
+    "RN-0062",
+    "RN-0063",
+    "RN-0064",
+    "RN-0065",
+    "RN-0066",
+    "RN-0067",
+    "RN-0068",
+    "RN-0077",
+    "RN-0083",
+    "RN-0084",
+    "RN-0085",
+    "RN-0086"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0051"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0052"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0053"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0054"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0055"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0056"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0057"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0058"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0059"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0061"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0062"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0063"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0064"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0065"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0066"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0067"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0068"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0077"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0083"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0084"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0085"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0086"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0051"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0052"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0053"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0054"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0055"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0056"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0057"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0058"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0059"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0061"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0062"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0063"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0064"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0065"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0066"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0067"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0068"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0077"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0083"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0084"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0085"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-deadlines",
+   "skill": "revops-renewals",
+   "pattern": "notice deadlines due soon and close",
+   "what": "12 deadlines today or within 14 days (due soon), 16 auto-renewing contracts with the deadline today or within 30 days (Deadline close). Edges: deadline today RN-0100 (both lists); day 14 RN-0076 (due soon); day 15 RN-0089 (not due soon); day 30 RN-0117 (close); day 31 RN-0118 (not close). The day-15 and day-31 contracts are checked through the calendar only: no check type tests that an id is absent from a JSON list.",
+   "records": [
+    "RN-0100",
+    "RN-0076",
+    "RN-0089",
+    "RN-0117",
+    "RN-0118"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0069"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0070"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0071"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0073"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0074"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0075"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0076"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0078"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0079"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0080"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0081"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0100"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0069"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0070"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0071"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0073"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0074"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0075"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0078"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0079"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0080"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0081"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0082"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0087"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0088"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0100"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0101"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0117"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-byhand",
+   "skill": "revops-renewals",
+   "pattern": "notices to count by hand, and business-day readings",
+   "what": "auto-renewing with no notice period, renewing within 180 days: RN-0113. 0 contracts At risk if business days.",
+   "records": [
+    "RN-0113"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0113"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-renewed",
+   "skill": "revops-renewals",
+   "pattern": "renewed, ended and unconfirmed contracts",
+   "what": "RN-0024 status Renewed; RN-0013 a successor starting on its renewal date, same product, same value; RN-0025 a successor worth exactly half of it (at least half counts); RN-0321 a self-serve plan with no renewal date: in no bucket; RN-0320 a self-serve plan with no renewal date: in no bucket; 60 churned customers' contracts marked 'Cancelled' are ended.",
+   "records": [
+    "RN-0024",
+    "RN-0013",
+    "RN-0025",
+    "RN-0321",
+    "RN-0320"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0024"
+     ],
+     "where": {
+      "status": "renewed (status column)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0013"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0094)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0025"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0224)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0321"
+     ],
+     "where": {
+      "status": "open"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0320"
+     ],
+     "where": {
+      "status": "open"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0050",
+      "RN-0008",
+      "RN-0036",
+      "RN-0003",
+      "RN-0002",
+      "RN-0039",
+      "RN-0047",
+      "RN-0090",
+      "RN-0012",
+      "RN-0010",
+      "RN-0162",
+      "RN-0043",
+      "RN-0042",
+      "RN-0046",
+      "RN-0030",
+      "RN-0004",
+      "RN-0049",
+      "RN-0021",
+      "RN-0015",
+      "RN-0031",
+      "RN-0038",
+      "RN-0123",
+      "RN-0016",
+      "RN-0032",
+      "RN-0017",
+      "RN-0019",
+      "RN-0156",
+      "RN-0040",
+      "RN-0022",
+      "RN-0018",
+      "RN-0037",
+      "RN-0033",
+      "RN-0029",
+      "RN-0072",
+      "RN-0045",
+      "RN-0005",
+      "RN-0104",
+      "RN-0001",
+      "RN-0124",
+      "RN-0007",
+      "RN-0112",
+      "RN-0006",
+      "RN-0009",
+      "RN-0026",
+      "RN-0034",
+      "RN-0108",
+      "RN-0044",
+      "RN-0020",
+      "RN-0011",
+      "RN-0041",
+      "RN-0163",
+      "RN-0095",
+      "RN-0048",
+      "RN-0027",
+      "RN-0035",
+      "RN-0158",
+      "RN-0023",
+      "RN-0028",
+      "RN-0060",
+      "RN-0014"
+     ],
+     "contains": {
+      "status": "ended"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-uplift",
+   "skill": "revops-renewals",
+   "pattern": "planned renewal prices against the cap and escalator",
+   "what": "23 open contracts with a planned price: 1 Over cap, 1 Uplift not applied, 21 Within cap. Planted: RN-0262 over the cap; RN-0239 a hair over the cap, inside the 0.05-point tolerance; RN-0136 flat: uplift not applied.",
+   "records": [
+    "RN-0262",
+    "RN-0239",
+    "RN-0136"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/uplift.csv",
+     "expected": "expected_renewals_uplift.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "uplift_pct",
+      "over_cap_amount",
+      "short_of_escalator_amount"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-usage",
+   "skill": "revops-renewals",
+   "pattern": "usage commitments burning fast, slow and on pace",
+   "what": "RN-0211 burning at 1.6x pace: Early renewal; RN-0138 at 0.45x: Slow burn; RN-0099 at 1.0x: On pace; RN-0152 at 2.6x, past its commitment: Commitment used up; RN-0176 no commitment: Pay as you go. Ratios sit far from 0.8 and 1.2, so they hold whether or not November counts as a full month.",
+   "records": [
+    "RN-0211",
+    "RN-0138",
+    "RN-0099",
+    "RN-0152",
+    "RN-0176"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0211"
+     ],
+     "where": {
+      "flag": "Early renewal"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0138"
+     ],
+     "where": {
+      "flag": "Slow burn"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0099"
+     ],
+     "where": {
+      "flag": "On pace"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0152"
+     ],
+     "where": {
+      "flag": "Commitment used up"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/usage_burn.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0176"
+     ],
+     "where": {
+      "flag": "Pay as you go"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-atrisk",
+   "skill": "revops-renewals",
+   "pattern": "accounts at risk, their band and tier",
+   "what": "153 accounts listed (58 action, 95 watch): red, or a champion who left or has been quiet over 60 days. Planted: Senpixdev champion left, green score: action; Orbixbase champion quiet exactly 60 days: not flagged, not listed; Orbkaicloud champion quiet 61 days, green: watch; Lumvelhq quiet champion plus late payment (a weak signal) on a green account: action; Kaitally red, low seat use and usage, champion active: action; Drozetio score exactly 60 with an active champion: yellow, not listed. Accounts first paying from June 2026 are not band-checked (new-account rule).",
+   "records": [
+    "Senpixdev",
+    "Orbixbase",
+    "Orbkaicloud",
+    "Lumvelhq",
+    "Kaitally",
+    "Drozetio"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/at_risk.csv",
+     "expected": "expected_renewals_at_risk.csv",
+     "key": "account",
+     "columns": [
+      "band",
+      "tier",
+      "health_score"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-RN-retention",
+   "skill": "revops-renewals",
+   "pattern": "trailing 12-month and quarterly NRR and GRR",
+   "what": "Accounts paying on 2025-10-01, followed to 2026-09-30: NRR 101.1%, GRR 77.4% on 15,591,590 USD from 123 accounts, 28 churned. 2026-Q3 alone: NRR 102.5%, GRR 94.5%.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "trailing_12m",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 15591590,
+      "nrr_pct": 101.1,
+      "grr_pct": 77.4,
+      "logos_start": 123,
+      "logos_churned": 28
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "quarter",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 27692764,
+      "nrr_pct": 102.5,
+      "grr_pct": 94.5,
+      "logos_start": 248,
+      "logos_churned": 11
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "retention.headline.period",
+     "op": "eq",
+     "value": "2026-Q3"
     }
    ]
   }
