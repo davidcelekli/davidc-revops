@@ -188,6 +188,9 @@ def read_table(path):
         data = [{head[i]: v for i, v in enumerate(r) if i < len(head)} for r in rows[1:]
                 if any(v not in (None, "") for v in r)]
     else:
+        with open(path, "rb") as fh:   # Python 3.13's csv reads NUL bytes without an error
+            if b"\x00" in fh.read(4096):
+                raise InputError(f"{path}: has NUL bytes, so it is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
         for enc in ("utf-8-sig", "cp1252"):   # Excel on Windows saves CSV as Windows-1252
             try:
                 with open(path, newline="", encoding=enc) as fh:
@@ -197,6 +200,8 @@ def read_table(path):
                 break
             except UnicodeDecodeError:
                 continue
+            except csv.Error as e:
+                raise InputError(f"{path}: not a readable CSV ({e}); a file with NUL bytes is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
         else:
             raise InputError(f"{path}: not UTF-8 or Windows-1252 text; save it as UTF-8 CSV")
     cols = {c for c, names in ALIASES.items() if any(n in head for n in names)}
@@ -462,11 +467,36 @@ def parse_failures(records, label):
 
 
 def load_reason_map(path):
+    """[(pattern, group)] from a CSV with pattern and group columns (any case or spacing in the header)."""
     rules = []
     if path and os.path.exists(path):
-        with open(path, newline="", encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
-                rules.append((r["pattern"].strip().lower(), r["group"].strip()))
+        with open(path, "rb") as fh:   # Python 3.13's csv reads NUL bytes without an error
+            if b"\x00" in fh.read(4096):
+                raise InputError(f"{path}: has NUL bytes, so it is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
+        for enc in ("utf-8-sig", "cp1252"):
+            try:
+                with open(path, newline="", encoding=enc) as fh:
+                    reader = csv.DictReader(fh)
+                    rows = [{norm_header(k): (v or "") for k, v in r.items() if k} for r in reader]
+                    head = {norm_header(h) for h in reader.fieldnames or [] if h}
+                break
+            except UnicodeDecodeError:
+                continue
+            except csv.Error as e:
+                raise InputError(f"{path}: not a readable CSV ({e}); a file with NUL bytes is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
+        else:
+            raise InputError(f"{path}: not UTF-8 or Windows-1252 text; save it as UTF-8 CSV")
+        if not {"pattern", "group"} <= head:
+            raise InputError(f"{path}: a reason map needs a pattern and a group column; found {sorted(head)}")
+        groups = sorted(DEFAULTS["group_weights"])
+        for r in rows:
+            if not r.get("pattern", "").strip():
+                continue
+            group = re.sub(r"[\s-]+", "_", r.get("group", "").strip().lower())
+            if group not in groups:
+                raise InputError(f"{path}: reason {r['pattern'].strip()!r} has group {r.get('group', '')!r}; a group "
+                                 f"is one of {', '.join(groups)}")
+            rules.append((r["pattern"].strip().lower(), group))
     return rules
 
 
@@ -1520,6 +1550,66 @@ def similarity(f1, f2, model):
     return s
 
 
+class TwinIndex:
+    """Records grouped by their values for the chosen attributes. similarity() and the near-match count depend on
+    nothing else, so each prospect is compared once per distinct combination (a few dozen) instead of once per record
+    (thousands): scoring a long prospect list against a large customer base stays linear in the prospects. Ordering
+    and ties are kept exactly as a stable sort of the records would give them."""
+
+    def __init__(self, recs, model):
+        self.attrs = [m["attr"] for m in model]
+        self.ivs = [m["iv"] for m in model]
+        self.groups = {}   # key -> [(position in recs, record)], in recs order
+        self.fit_losses = {}   # key -> {reason: (records lost or churned for fit with it, first position)}
+        for i, r in enumerate(recs):
+            key = tuple(value_of(r["f"], a) for a in self.attrs)
+            self.groups.setdefault(key, []).append((i, r))
+            reasons = self.fit_losses.setdefault(key, {})
+            if r["kind"].endswith(":not_fit"):
+                reason = r.get("reason") or "unknown"
+                count, first = reasons.get(reason, (0, i))
+                reasons[reason] = (count + 1, first)
+
+    def key(self, f):
+        return tuple(value_of(f, a) for a in self.attrs)
+
+    def sims(self, fkey):
+        """{group key: similarity}, summed in model order exactly as similarity() does."""
+        out = {}
+        for k in self.groups:
+            s = 0.0
+            for a, b, iv in zip(fkey, k, self.ivs):
+                if a is not None and a == b:
+                    s += iv
+            out[k] = s
+        return out
+
+    def top(self, sims, n):
+        """The first n records of sorted(recs, key=-similarity): highest similarity first, ties in recs order."""
+        picked = []
+        for level in sorted(set(sims.values()), reverse=True):
+            tied = sorted((x for k, v in sims.items() if v == level for x in self.groups[k]), key=lambda x: x[0])
+            picked += tied[:n - len(picked)]
+            if len(picked) >= n:
+                break
+        return [r for _i, r in picked]
+
+    def near(self, fkey, need):
+        """(records matching the prospect on at least `need` of its known attributes, how many of them were lost
+        or churned for fit, and the most common reason among those, as Counter.most_common would name it)."""
+        n, bad, reasons = 0, 0, {}
+        for k, members in self.groups.items():
+            if sum(1 for a, b in zip(fkey, k) if a is not None and a == b) < need:
+                continue
+            n += len(members)
+            for reason, (count, first) in self.fit_losses[k].items():
+                bad += count
+                total, earliest = reasons.get(reason, (0, first))
+                reasons[reason] = (total + count, min(earliest, first))
+        common = min(reasons, key=lambda x: (-reasons[x][0], reasons[x][1])) if reasons else None
+        return n, bad, common
+
+
 def pct(values, q):
     v = sorted(values)
     if not v:
@@ -1623,8 +1713,10 @@ def run(a):
     pqa_scale = engagement_scale([p.get("pqa") for p in prospects])
     has_intent = "intent" in pcols
     intent_rank = {}
+    best_idx, active_idx, near_idx = TwinIndex(best, chosen), TwinIndex(active, chosen), TwinIndex(weighted(recs), chosen)
     for p in prospects:
         f = features(p)
+        fkey = best_idx.key(f)
         score, contribs, conf = score_features(f, chosen)
         match = match_customer(p.get("domain"), cust_idx)
         tier, excl = prospect_tier(p, score, conf, cfg, customer=match)
@@ -1637,23 +1729,21 @@ def run(a):
                                 owner_role=p.get("owner_role", ""), open_opp=is_yes(p.get("open_opportunity")),
                                 expansion=p.get("expansion_type", ""), pqa=pqa)
         twins, band = [], ""
-        top_sim = max((similarity(f, r["f"], chosen) for r in active), default=0.0)
+        active_sims = active_idx.sims(fkey)
+        top_sim = max(active_sims.values(), default=0.0)
         if top_sim > 0:
-            twins = [r["rec"].get("company", "?") for r in
-                     sorted(best, key=lambda r: -similarity(f, r["f"], chosen))[:3] if similarity(f, r["f"], chosen) > 0]
-            sims = sorted(active, key=lambda r: -similarity(f, r["f"], chosen))
-            arrs = [num(r["rec"].get("arr")) for r in sims[:5] if num(r["rec"].get("arr"))]
+            best_sims = best_idx.sims(fkey)
+            twins = [r["rec"].get("company", "?") for r in best_idx.top(best_sims, 3)
+                     if similarity(f, r["f"], chosen) > 0]
+            arrs = [num(r["rec"].get("arr")) for r in active_idx.top(active_sims, 5) if num(r["rec"].get("arr"))]
             lo, hi = pct(arrs, 0.25), pct(arrs, 0.75)
             band = f"{lo:,.0f}-{hi:,.0f}" if lo is not None else ""
         present = [m for m in chosen if value_of(f, m["attr"]) is not None]
         need = max(3, math.ceil(0.6 * len(present)))
-        near = [r for r in weighted(recs)
-                if sum(1 for m in present if value_of(f, m["attr"]) == value_of(r["f"], m["attr"])) >= need]
-        close_bad = [r for r in near if r["kind"].endswith(":not_fit")]
+        n_near, n_bad, common = near_idx.near(fkey, need)
         flag = ""
-        if len(present) >= 3 and len(close_bad) >= 3 and len(close_bad) / len(near) >= 0.4:
-            common = Counter(r.get("reason") or "unknown" for r in close_bad).most_common(1)[0][0]
-            flag = f"similar to {len(close_bad)} accounts lost or churned for fit reasons (most common: {common})"
+        if len(present) >= 3 and n_bad >= 3 and n_bad / n_near >= 0.4:
+            flag = f"similar to {n_bad} accounts lost or churned for fit reasons (most common: {common})"
         gaps = []
         workable = tier in WORKABLE   # excluded, check-record and existing customers are not worth enriching
         n_workable += workable

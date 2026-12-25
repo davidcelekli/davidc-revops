@@ -1167,6 +1167,11 @@ def calendar(contracts, as_of, cfg):
     """One row per contract, soonest renewal first."""
     for c in contracts:
         c["_renewal"], c["_renewal_how"] = renewal_of(c)
+    # successor_of only looks at the same account's contracts: hand it those, in file order, instead of every
+    # contract, so the search grows with the account's contracts rather than with the whole file squared
+    by_account = {}
+    for c in contracts:
+        by_account.setdefault(norm_key(c["account_id"] or c["account"]), []).append(c)
     rows = []
     for c in contracts:
         f = c["fields"]
@@ -1176,7 +1181,8 @@ def calendar(contracts, as_of, cfg):
                "renewal_date_source": how, "days_to_renewal": "", "bucket": "", "status": "open"}
         st = norm_key(c["status_text"])
         days = (ren["value"] - as_of).days if usable(ren) else None
-        succ, near = successor_of(c, contracts, ren["value"], cfg) if usable(ren) else (None, [])
+        same_account = by_account[norm_key(c["account_id"] or c["account"])]
+        succ, near = successor_of(c, same_account, ren["value"], cfg) if usable(ren) else (None, [])
         if st in RENEWED:
             row["status"] = "renewed (status column)"
         elif st in ENDED:

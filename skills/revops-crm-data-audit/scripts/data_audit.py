@@ -431,6 +431,8 @@ def read_csv_rows(path, heads=None):
         raw = fh.read()
     if raw.startswith(b"\xef\xbb\xbf"):
         raw = raw[3:]
+    if b"\x00" in raw[:4096]:   # Python 3.13's csv reads NUL bytes without an error
+        raise InputError(f"{os.path.basename(path)}: has NUL bytes, so it is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
     lines, fallback = [], 0
     for b in raw.splitlines(keepends=True):
         try:
@@ -443,7 +445,10 @@ def read_csv_rows(path, heads=None):
                                  "and re-run")
             fallback += 1
     reader = csv.DictReader(io.StringIO("".join(lines), newline=""))
-    data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in reader]
+    try:
+        data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in reader]
+    except csv.Error as e:
+        raise InputError(f"{os.path.basename(path)}: not a readable CSV ({e}); a file with NUL bytes is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
     if heads is not None:
         heads.update({norm_header(h): h for h in reader.fieldnames or [] if h})
     if fallback:

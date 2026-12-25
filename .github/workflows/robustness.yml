@@ -1,0 +1,127 @@
+name: robustness
+
+# Pull requests: same input gives byte-identical output (different hash seed, time zone, output and working folder),
+# and fixed-seed messy CSV exports crash no skill. Two worlds, a few minutes.
+# Weekly and by hand: the same on all nine CI worlds with new fuzz seeds, input scaling up to about 800,000 rows,
+# and mutation testing of each Python skill's unit tests. Reports go to the job summary and an artifact.
+
+on:
+  pull_request:
+  schedule:
+    - cron: "41 5 * * 2"
+  workflow_dispatch:
+    inputs:
+      mutants:
+        description: "Mutants per skill"
+        default: "25"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: robustness-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    # Named explicitly so pipefail is on: each step pipes the report through tee, and the check's own exit must count.
+    shell: bash
+
+jobs:
+  determinism-and-fuzz:
+    name: determinism and fuzz (${{ matrix.world }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        world: ${{ fromJSON(github.event_name == 'pull_request' && '["ashgrove","synthellor"]' || '["ashgrove","voltumi","tradozzle","shiftaloe","scaffoldine","byrovand","mopsworth","spotvelde","synthellor"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Same input, same output
+        run: python3 tools/skill_robustness.py determinism --world "${{ matrix.world }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Messy CSV exports crash no skill
+        env:
+          # Pull requests replay fixed seeds; the weekly run tries new ones, named in the report so a failure replays.
+          SEED: ${{ github.event_name == 'pull_request' && '1' || github.run_number }}
+          ROUNDS: ${{ github.event_name == 'pull_request' && '2' || '5' }}
+        run: |
+          python3 tools/skill_robustness.py fuzz --world "${{ matrix.world }}" --seed "$((SEED * 100))" \
+            --rounds "$ROUNDS" --report "$RUNNER_TEMP/fuzz-${{ matrix.world }}.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-${{ matrix.world }}
+          path: ${{ runner.temp }}/fuzz-${{ matrix.world }}.json
+          if-no-files-found: ignore
+
+  perf:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Run time and memory as input grows
+        run: |
+          python3 tools/skill_robustness.py perf --world ashgrove --scales 1,10,100 --timeout 1800 \
+            --report "$RUNNER_TEMP/perf.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: perf
+          path: ${{ runner.temp }}/perf.json
+          if-no-files-found: ignore
+
+  mutation:
+    if: github.event_name != 'pull_request'
+    name: mutation (${{ matrix.skill }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [revops-account-plays, revops-billing-collections, revops-board-deck-check, revops-call-notes-to-crm,
+                revops-complete-audit, revops-crm-data-audit, revops-dashboards, revops-deal-desk,
+                revops-deal-inspection, revops-feedback-themes, revops-icp-scoring, revops-lead-lifecycle, revops-marketing-performance,
+                revops-onboarding-support, revops-outbound-compliance, revops-partner-deals,
+                revops-pipeline-health-forecast, revops-quota-capacity, revops-renewals, revops-stage-conversion,
+                revops-territories, revops-win-loss]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Do the unit tests catch deliberate mistakes?
+        env:
+          MUTANTS: ${{ inputs.mutants || '25' }}
+        # Report only: equivalent mutants mean no skill reaches 100%, so survivors are read, not gated.
+        run: |
+          python3 tools/mutation_test.py --skills "${{ matrix.skill }}" --mutants "$MUTANTS" --seed "${{ github.run_number }}" \
+            --quiet --json "$RUNNER_TEMP/mutation.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-${{ matrix.skill }}
+          path: ${{ runner.temp }}/mutation.json
+          if-no-files-found: ignore
