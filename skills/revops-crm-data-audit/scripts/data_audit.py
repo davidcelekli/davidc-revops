@@ -1520,7 +1520,7 @@ class Audit:
             nums = [num(m.get(field)) for m in members if m.get(field)]
             nums = [x for x in nums if x and x > 0]
             if len(nums) > 1 and max(nums) / min(nums) > self.cfg["merge_size_ratio"]:
-                out.append(f"{label} ({min(nums):g} vs {max(nums):g})")
+                out.append(f"{label} ({min(nums):.15g} vs {max(nums):.15g})")
         return out
 
     def check_duplicate_contacts(self):

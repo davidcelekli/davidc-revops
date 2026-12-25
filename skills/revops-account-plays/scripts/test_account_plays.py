@@ -505,6 +505,18 @@ class NumbersInPlays(unittest.TestCase):
         _, _, _, p = run_skill([cust("A1", arr="2329955"), cust("A2", arr="1200000"), cust("A3", arr="88000.5")])
         self.assertEqual([p[a]["arr"] for a in ("A1", "A2", "A3")], ["2329955", "1200000", "88000.50"])
 
+    def test_seats_and_usage_over_a_million_are_written_in_full(self):
+        _, _, out, p = run_skill([cust("A1", seats_licensed="1234567", seats_used="1300001"), cust("A2")],
+                                 [sig("A2", "usage", value="1600001")], config={"pqa_usage_threshold": 1500001})
+        self.assertEqual((p["A1"]["play"], p["A2"]["play"]), ("expand", "expand"))
+        text = ""
+        for f in sorted(os.listdir(out)):
+            with open(os.path.join(out, f), encoding="utf-8") as fh:
+                text += fh.read()
+        self.assertNotRegex(text, r"\de\+0\d")
+        for n in ("1234567", "1300001", "1500001"):
+            self.assertIn(n, text)
+
     def test_a_protect_play_scores_only_risk_renewal_and_headroom(self):
         extra = [sig("A1", t) for t in ("hand_raise", "intent", "hiring", "job_change")]
         _, _, _, p = run_skill([cust("A1", health="Red", seats_used="130"), cust("A2", health="Red")], signals=extra,

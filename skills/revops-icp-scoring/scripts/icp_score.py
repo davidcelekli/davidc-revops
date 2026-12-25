@@ -580,11 +580,11 @@ def extra_band(attr, v):
         return None
     cuts = EXTRA_BANDS[attr]
     if n < cuts[0]:
-        return f"under {cuts[0]:g}"
+        return f"under {cuts[0]:.15g}"
     for lo, hi in zip(cuts, cuts[1:]):
         if n < hi:
-            return f"{lo:g} to under {hi:g}"
-    return f"{cuts[-1]:g} or more"
+            return f"{lo:.15g} to under {hi:.15g}"
+    return f"{cuts[-1]:.15g} or more"
 
 
 def features(rec):

@@ -262,5 +262,14 @@ class LabelsAndCredits(unittest.TestCase):
                       "(MIT, Stan Rymkiewicz / DefaultHQ) and coreyhaines31/marketingskills; no thresholds adopted.", t)
 
 
+class LongNumbersInConflicts(unittest.TestCase):
+    def test_revenue_clash_is_written_in_full(self):
+        """1,234,567 vs 8,400,000 was written 1.23457e+06 vs 8.4e+06."""
+        import types
+        audit = types.SimpleNamespace(cfg={"merge_size_ratio": 3.0})
+        got = da.Audit.merge_conflicts(audit, [{"revenue": "1234567"}, {"revenue": "8400000"}])
+        self.assertEqual(got, ["revenue (1234567 vs 8400000)"])
+
+
 if __name__ == "__main__":
     unittest.main()

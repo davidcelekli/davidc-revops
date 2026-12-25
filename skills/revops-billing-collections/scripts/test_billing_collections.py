@@ -311,6 +311,16 @@ class UsageRun(Tmp):
             usage = [{"contract_id": con["contract_id"], "month": start, "quantity": "0"}] + list(usage)
         return self.run_skill(invs, contracts=[con], usage=usage, **kw)
 
+    def test_a_large_implied_rate_is_written_in_full(self):
+        """12,500 a unit was written 1.25e+04."""
+        usage = [{"contract_id": "U1", "month": f"2026-{m:02d}", "quantity": "300"} for m in range(1, 7)]
+        invs = [inv(invoice_id="JUN", contract_id="U1", invoice_date="2026-07-03", amount="3750000", charge_type="overage",
+                    period_start="2026-06-01", period_end="2026-06-30", status="paid", paid_date="2026-07-10")]
+        code, _r, s, out = self.go(invs, usage, con={**USAGE_CON, "overage_rate": "15000"})
+        self.assertEqual(code, 0, _r)
+        rows = {r["month"]: r for r in self.rows(out, "usage_billing.csv")}
+        self.assertIn("implied rate of 12500 against", rows["2026-06"]["what"])
+
     def test_overage_unbilled_underbilled_and_arrears_matched(self):
         usage = [{"contract_id": "U1", "month": f"2026-{m:02d}", "quantity": "300"} for m in range(1, 8)]
         # commitment 1000 at 1/unit: Jan-Mar 900, Apr 100 covered + 200 over; May-Jul 300 over each
