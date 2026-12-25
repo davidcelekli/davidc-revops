@@ -28,7 +28,7 @@ A new sending domain or tool starts a large campaign without authentication. Goo
 
 ## Signal
 
-Falling open rates on one domain; spam rates near Google's 0.30% ceiling; templates without an unsubscribe link or postal address.[^goog]
+Spam rates near Google's 0.30% ceiling; marketing mail without one-click unsubscribe and a visible unsubscribe link;[^goog] templates without a postal address.[^ftc]
 
 ## How to check
 

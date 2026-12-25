@@ -1,0 +1,38 @@
+name: source-links
+
+# Weekly check that every wiki Source page still reaches its document. It runs on a schedule, not on pull
+# requests, because other sites' downtime would make unrelated pull requests fail. It fails when a link is dead
+# (404, 410 or a name that no longer resolves); moved, blocked and erroring links are listed in the summary only.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Check every Source page's link
+        run: |
+          set +e
+          python3 tools/check_source_links.py --json "$RUNNER_TEMP/source-links.json" > "$RUNNER_TEMP/source-links.md"
+          code=$?
+          cat "$RUNNER_TEMP/source-links.md" >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+      - name: Keep the full result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source-links
+          path: ${{ runner.temp }}/source-links.json
+          if-no-files-found: ignore

@@ -55,7 +55,7 @@ Lock the plan of record and give every re-forecast a distinct name; never edit t
 
 ## How to adapt
 
-- Tie each trigger to an assumption the plan actually made; Okta's 2022 outlook cut came from capacity built more slowly than planned after attrition and a sales-team merger.[^okta22]
+- Tie each trigger to an assumption the plan actually made; Okta put over half of its 2022 outlook cut down to sales-team integration problems and part to attrition that left capacity lower than planned.[^okta22]
 - Seasonal businesses phase bookings by their own history; usage-priced businesses add committed and consumed revenue as separate rows.[^unsourced]
 - Early-stage teams with few sellers drop the monthly pace trigger and watch hires and ramp.[^unsourced]
 

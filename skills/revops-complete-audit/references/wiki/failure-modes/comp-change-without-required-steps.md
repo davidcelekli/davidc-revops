@@ -80,7 +80,7 @@ Ask PLN-Q18. List sellers by country (and US state); for each, check whether the
 - **Avoid mid-year changes altogether** where possible: they cost trust as well as legal risk.[^a16zcomp]
 - Owner: the compensation analyst or head of sales operations, with HR and employment counsel in each country.
 - Common snag: one global plan document with no record of which countries' steps were done.[^unsourced]
-- Common snag: assuming every change needs works-council consent. A Dutch appeal court held that raising a sales-target threshold from 75% to 85% changed the level of pay, not the system, so no consent was needed; the duty to discuss targets first still applied.[^kpn]
+- Common snag: assuming every change needs works-council consent. A Dutch appeal court, in summary proceedings, held that the works council had not shown that raising one sales target's threshold from 75% to 85% changed the pay system, so it had no consent right; the collective agreement's separate duty to discuss targets with the council first did not give it one.[^kpn]
 - Common snag: changes reach sellers late. In a vendor survey only 12% of companies could put a plan change in place within two weeks.[^civ]
 
 ## How to verify the fix
@@ -93,7 +93,7 @@ For each country with sellers, the record shows the required step and its date b
 - Structure changes are agreed with works councils or sellers before the effective date; target resets are issued at the period start.[^betrvg][^wor27][^cass98][^cass11]
 - Every seller who must sign has signed the current plan.[^ca2751][^ny191]
 - Plan criteria are written, accessible and gender-neutral for EU sellers.[^eupt]
-- **By company type:** a single-country US company mostly needs signed plans in states that require them; a company with sellers in Germany, the Netherlands or France plans months ahead for works councils and consent.[^betrvg][^wor27][^cass98]
+- **By company type:** a single-country US company mostly needs signed plans in states that require them;[^ca2751][^ny191] a company with sellers in Germany, the Netherlands or France plans ahead for works councils and consent.[^betrvg][^wor27][^cass98]
 
 ## Varies by segment
 

@@ -32,7 +32,7 @@ As the CFO described it on the May 2024 call:[^dt24]
 
 ## What changed
 
-- The sales force was refocused on the Global 500 and strategic enterprise accounts, the accounts with the largest potential ARR. Customer success was aligned to the new segmentation, and the mid-market moved toward partners and inside sales.[^dt24]
+- The sales force was refocused on the Global 500 and strategic enterprise accounts, the accounts with the largest potential ARR. Customer success was aligned to the new segmentation, the mid-market was to be driven mainly through partners, and inside sales capacity was added at the bottom of the coverage pyramid.[^dt24]
 - More than 30% of accounts moved to new reps, and accounts per rep changed. The CFO said some accounts move every year, but not on this scale, and the guidance allowed for some near-term impact.[^dt24]
 - The territory and account coverage changes were completed in April 2024. The CFO said that customer segmentation had previously had eight to 10 accounts and now had four to five.[^dt25]
 

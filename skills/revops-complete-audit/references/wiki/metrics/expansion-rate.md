@@ -42,7 +42,7 @@ How much more a group of existing customers pays at the end of a 12-month window
 
 - **Numerator:** expansion ARR over the trailing 12 months from customers paying at the start: upsell (more seats or usage), cross-sell (other products) and price rises.[^saascap] Count each customer's increase once, net of any downgrade on the same account, or gross, but say which.[^kellogg]
 - **Denominator:** ARR of the same customers at the start of the window.[^saascap]
-- **Window:** trailing 12 months, reported monthly or quarterly.[^saascap]
+- **Window:** 12 months, comparing the same customers' recurring revenue with a year earlier.[^saascap]
 - **Excluded:** ARR from customers who joined during the window; one-off and services fees.[^saascap]
 - **Identity:** on the same cohort and window, [net revenue retention](net-revenue-retention.md) = [gross revenue retention](gross-revenue-retention.md) + expansion rate, because NRR adds back exactly what GRR leaves out.[^saascap] A vendor's renewal forecast uses the same split, forecasting upsell, downsell and churn separately.[^czforecast]
 
@@ -58,9 +58,9 @@ No survey found reports expansion as a share of starting ARR. Surveys report exp
 |---|---|---|---|---|
 | Private SaaS by ARR band, expansion share (base unconfirmed: net new ARR in the report note, total revenue in the firm's blog) | 15% (under $1M), 23% ($1–5M), 34% ($5–20M), 40% ($20–50M), 60% (over $50M) | 2025; VC-published survey of 800+ companies, self-reported | High Alpha[^highalpha][^highalphablog] | survey |
 | Private SaaS, older survey | median 19% of ARR from upsells and expansion; base not explained | 2017 KBCM and forEntrepreneurs survey, cited in 2018 | ChartMogul[^chartmogulexp] | vendor |
-| IT buyers meeting price increases at renewal | 79% in the past 12 months | 2026; buyer-side vendor's index, sample not stated | Zylo[^zylo] | vendor |
+| IT leaders meeting price increases at renewal | 79% in the past 12 months | 2026; buyer-side vendor's index, sample not stated | Zylo[^zylo] | vendor |
 
-**Where sources disagree.** High Alpha's 15–60% (2025) and the 19% from 2017 measure different bases and years and cannot be compared directly; High Alpha's own blog describes the same band figures as a share of total revenue rather than of net new ARR.[^highalpha][^highalphablog][^chartmogulexp]
+**Where sources disagree.** High Alpha's 15–60% (2025) and the 19% from 2017 measure different bases and years and cannot be compared directly; High Alpha's own blog describes the 23%, 34% and 40% band figures as a share of total revenue rather than of net new ARR.[^highalpha][^highalphablog][^chartmogulexp]
 
 ### Named companies and their definitions
 

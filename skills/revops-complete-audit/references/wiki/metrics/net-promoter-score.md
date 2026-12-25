@@ -61,7 +61,7 @@ Relationship NPS on a fixed cycle (annual, six-monthly or quarterly), avoiding p
 | SaaS companies, median | 33 (29 in 2025; 33 in 2021) | 2026; 76 companies, 387 surveys | Survicate[^survicate] | vendor |
 | B2B programmes by sector | Healthcare 65 (63 blended) highest; telecommunications 34 blended, lowest | May–Jul 2026; 340 B2B programmes, 40+ countries, self-reported | CustomerGauge[^cgauge] | vendor |
 
-**Where sources disagree.** The two vendor datasets differ in who is counted (survey-tool customers against self-reported CX programmes), so a B2B median of 44 and sector averages of 34–65 are not comparable.[^survicate][^cgauge]
+**Where sources disagree.** The two vendor datasets differ in who is counted (survey-tool customers against self-reported CX programmes), so a B2B median of 44 and sector figures from 34 (telecoms, blended) to 65 (healthcare, 2026 survey) are not comparable.[^survicate][^cgauge]
 
 ### Named companies and their definitions
 
@@ -78,7 +78,7 @@ Companies that disclose NPS in filings rarely say how it was measured.
 
 - Relationship and transactional NPS are reported separately, each with its response count and response rate.[^qualtrics][^bain3]
 - NPS is not tied to frontline bonuses, which led staff to chase scores; surveys are anonymous or run by a third party to limit coaching and response bias.[^bain3]
-- In B2B, several roles per account answer and the score is shown per account and by role, weighted by revenue when prioritising.[^cgauge]
+- In B2B, several roles per account answer and the score is shown per account, weighted by revenue when prioritising.[^cgauge]
 - NPS is read with retention data, not as a substitute: in peer-reviewed tests, top-2-box satisfaction predicted retention best and NPS did not beat other measures.[^dehaan][^keiningham]
 - **By company type:** B2B medians sit near 44 and SaaS near 33 in one vendor's data.[^survicate] Single examples from filings sit far higher: Progyny, whose respondents are end users of an employer-paid benefit, reports +81;[^progyny] Everpure, a storage and data management platform, reports a certified 84.[^pstg]
 

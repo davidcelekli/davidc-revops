@@ -42,7 +42,7 @@ Neither source reports results: no unassigned-lead counts, response times or rep
 ## Lessons
 
 - A departure is a routing event: write down, by lead status, where each of the leaver's leads goes, so none sit with an inactive owner.[^gitllc]
-- Treat lead share as a setting that changes with ramp month, and keep it in step with quota.[^mr120463]
+- Treat lead share as a setting that changes with ramp month, and set it month by month alongside quota (GitLab's lead share runs ahead of quota).[^mr120463]
 - **Check to apply:** count open leads owned by deactivated users or people who changed role in the last 90 days; then, for reps hired in the last six months, compare leads received per month with the written ramp schedule.
 - **Evidence boundary:** the company's own published rules with one-line reasons. They show what good practice looks like at one company, not that GitLab had the failures or that the rules fixed them.
 

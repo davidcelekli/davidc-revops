@@ -39,13 +39,13 @@ On its second-quarter call, on 31 August 2022, management described three causes
 
 ## Results
 
-The re-forecast came in the middle of the year, after a quarter's results, rather than at a planned trigger. Okta's later annual report discloses a securities class action alleging misleading statements about the Auth0 integration, so the account above is contested.[^okta22]
+The re-forecast came in the middle of the year, after a quarter's results. Okta's later annual report discloses a securities class action alleging misleading statements about the Auth0 integration, so the account above is contested.[^okta22]
 
 ## Lessons
 
 - A capacity plan rests on hires landing and sellers staying; watch both against the plan every month, not only bookings.[^okta22]
 - Mergers of sales teams add attrition and ramp risk that the plan should carry as explicit assumptions with triggers.[^okta22]
-- Re-forecast as soon as a capacity assumption breaks, as a new named version, rather than waiting for the quarter.[^okta22]
+- Re-forecast as soon as a capacity assumption breaks, rather than waiting for the quarter.[^okta22]
 
 ## How it transfers
 

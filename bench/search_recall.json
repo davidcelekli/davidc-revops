@@ -1,0 +1,221 @@
+{
+ "found": {
+  "account-routing": [],
+  "agent-owner": [],
+  "ai-resolution-repeat": [
+   "areas/customer-support.md"
+  ],
+  "ai-sdr": [
+   "failure-modes/ai-sdr-without-baseline.md"
+  ],
+  "amendment-comparison": [],
+  "attribution-vs-lift": [
+   "areas/marketing.md"
+  ],
+  "audit-lower-maturity": [],
+  "audit-resource-priority": [],
+  "auto-support-ack": [
+   "metrics/first-response-time.md"
+  ],
+  "battlecard-stale": [],
+  "bookings-deferred": [],
+  "burn-with-contraction": [
+   "metrics/burn-multiple.md"
+  ],
+  "buyer-loss": [],
+  "buying-criteria": [],
+  "cadence-output": [
+   "templates/month-end-lookback-and-qbr-agenda.md"
+  ],
+  "calendar-usage": [
+   "metrics/unbilled-usage-rate.md"
+  ],
+  "call-instruction": [],
+  "canada-sequence-consent": [
+   "metrics/send-consent-coverage.md"
+  ],
+  "catalog-aliases": [
+   "failure-modes/stage-and-status-mixed.md"
+  ],
+  "commit-below-won": [],
+  "commit-on-rep-notes": [
+   "metrics/commit-evidence-coverage.md"
+  ],
+  "commit-sensitivity": [],
+  "competitive-fill": [
+   "metrics/competitive-win-rate.md"
+  ],
+  "conflicting-definitions": [],
+  "contract-deadline": [],
+  "coverage-target": [
+   "failure-modes/fixed-coverage-rule.md"
+  ],
+  "credit-overwrite": [
+   "failure-modes/pipeline-credit-disputed.md"
+  ],
+  "customer-value-baseline": [],
+  "cycles-with-open": [],
+  "dashboard-brief": [],
+  "data-fields-unused": [
+   "failure-modes/undocumented-crm-fields.md",
+   "templates/gtm-data-dictionary.md"
+  ],
+  "deck-check": [
+   "connective/reporting-dashboards.md"
+  ],
+  "declined-lead-reentry": [
+   "failure-modes/no-recycle-path.md"
+  ],
+  "disputed-aging": [
+   "areas/billing-collections.md"
+  ],
+  "distributor-forecast": [],
+  "early-discount": [
+   "failure-modes/early-discounting.md"
+  ],
+  "export-drop": [],
+  "fit-vs-intent": [],
+  "forecast-interval": [],
+  "gross-margin-by-product": [],
+  "hardware-first-value": [
+   "metrics/time-to-value.md"
+  ],
+  "health-audit": [
+   "metrics/health-score-churn-lift.md"
+  ],
+  "icp-leakage": [
+   "failure-modes/icp-not-in-data.md",
+   "failure-modes/stale-scoring-model.md"
+  ],
+  "implementation-date": [
+   "metrics/onboarding-duration.md"
+  ],
+  "late-approver": [],
+  "late-renewal-contract": [],
+  "lead-acceptance": [],
+  "lead-assigned-to-queue": [
+   "metrics/unassigned-lead-rate.md"
+  ],
+  "manual-board-refresh": [
+   "templates/board-and-all-hands-deck-outline.md"
+  ],
+  "marketplace-fee-yield": [],
+  "meter-finalization": [
+   "metrics/unbilled-usage-rate.md"
+  ],
+  "missing-signup-join": [],
+  "mixed-currency-aging": [
+   "areas/billing-collections.md",
+   "metrics/days-sales-outstanding.md"
+  ],
+  "net-vs-gross-capacity": [],
+  "new-billing-rollout": [
+   "metrics/unbilled-usage-rate.md"
+  ],
+  "new-sku-before-quote": [],
+  "not-enough-inventory": [],
+  "notes-to-crm": [
+   "connective/pipeline-management.md"
+  ],
+  "notice-deadline": [
+   "areas/renewals-expansion.md",
+   "failure-modes/renewals-worked-late.md"
+  ],
+  "one-deal-many-stages": [],
+  "one-sales-clock": [
+   "connective/revenue-forecasting.md"
+  ],
+  "opening-cohort": [
+   "metrics/gross-revenue-retention.md"
+  ],
+  "partner-credit-expired": [
+   "metrics/partner-credit-coverage.md"
+  ],
+  "payback-without-margin": [],
+  "payg-burn": [],
+  "payments-margin": [],
+  "public-ceiling": [],
+  "quota-vs-ote": [],
+  "quote-approval": [
+   "areas/cpq-quoting.md"
+  ],
+  "quote-order-join": [
+   "failure-modes/quote-order-mismatch.md"
+  ],
+  "regulated-security": [
+   "areas/procurement-security-review.md"
+  ],
+  "renewal-expansion": [
+   "metrics/net-revenue-retention.md"
+  ],
+  "renewals-ownership": [
+   "failure-modes/unclear-expansion-ownership.md"
+  ],
+  "rep-hire": [],
+  "reversed-wins": [
+   "failure-modes/manual-provisioning-after-close.md",
+   "metrics/won-without-provisioning.md"
+  ],
+  "revops-staffing": [
+   "connective/revops-team-design.md",
+   "failure-modes/revops-as-ticket-queue.md"
+  ],
+  "routing-recursion": [],
+  "rpo-guide": [],
+  "sales-credit-usage": [],
+  "same-account-timeline": [],
+  "scan-terms": [],
+  "sdr-booking": [
+   "failure-modes/sdr-handoff-without-criteria.md",
+   "metrics/sdr-meeting-conversion-rate.md"
+  ],
+  "seasonal-capacity": [],
+  "segmentation-collision": [],
+  "services-backlog": [
+   "segments/professional-services.md"
+  ],
+  "services-utilization": [],
+  "several-handoffs": [
+   "overview.md"
+  ],
+  "side-letter": [
+   "failure-modes/side-terms-outside-deal-desk.md"
+  ],
+  "small-win-rate": [],
+  "spreadsheet-calendar": [],
+  "stage-conversion": [],
+  "stage-history-holes": [],
+  "stale-data-cutoff": [
+   "failure-modes/forecast-call-on-stale-data.md"
+  ],
+  "strong-territory": [],
+  "structured-experiments": [
+   "metrics/sourced-pipeline-share.md"
+  ],
+  "subsidiary-identity": [],
+  "support-burden": [
+   "failure-modes/untiered-support-load.md",
+   "metrics/tickets-per-account-by-tier.md"
+  ],
+  "territory-new-hire-ramp": [],
+  "territory-partner-overlap": [],
+  "unlinked-product-signups": [],
+  "uplift-change": [
+   "areas/renewals-expansion.md"
+  ],
+  "usage-forecast": [],
+  "volume-bracket": [],
+  "weekend-hand-raise": [],
+  "which-accounts-this-week": []
+ },
+ "limit": 10,
+ "schema": "revops-bench.search-recall.v1",
+ "totals": {
+  "mrr": 0.199,
+  "page_recall": 0.299,
+  "pages": 184,
+  "pages_found": 55,
+  "questions": 105,
+  "questions_complete": 14
+ }
+}

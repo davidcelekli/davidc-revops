@@ -74,9 +74,9 @@ Growth medians differ by tens of points between ARR bands, backing and pricing, 
 | 800 B2B SaaS companies | Top quartile 300% a year below $1M ARR | 2025 | Poyar[^poyar] | survey |
 | same survey | AI-native median growth 110% against 40% for other SaaS at $1–5M ARR | 2025 | Poyar[^poyar] | survey |
 | companies a16z saw | Median enterprise AI app above $2M ARR in its first year (old best-in-class: $1M) | 2025 | a16z[^a16zapps] | practitioner |
-| ten fastest AI startups ("Supernovas") | About $40M ARR in year one, $125M in year two | 2025 | Bessemer[^bvpai] | practitioner |
+| ten AI startups Bessemer classes as "Supernovas" (averages) | About $40M ARR in year one, $125M in year two | 2025 | Bessemer[^bvpai] | practitioner |
 | public cloud companies | Median LTM revenue growth 16% | 2026-10 | Clouded Judgement[^cjcomps] | practitioner |
-| ICONIQ's fastest-growing cohort ("Pacesetters") | About 900% growth below $10M ARR, 115% above $100M | 2026, secondary write-up of a gated report | SaaStr on ICONIQ[^pacesetter] | practitioner |
+| ICONIQ's fastest-growing cohort ("Pacesetters") | Median about 900% growth below $10M ARR, 115% above $100M | 2026, secondary write-up of ICONIQ's index | SaaStr on ICONIQ[^pacesetter] | practitioner |
 | Private B2B SaaS, all | median 25% in 2024, down from 30% in 2023 | 2025-06 report; self-reported survey | SaaS Capital[^scg25] | survey |
 | Same, by size | 25% growth is below median at $2M ARR and above median at $20M ARR | same | SaaS Capital[^scg25] | survey |
 | Private SaaS | ARR growth 15% in 2024, projected 20% for 2025 | 2025-11 report | KeyBanc and Sapphire[^sapphire] | survey |
@@ -104,7 +104,7 @@ Growth medians differ by tens of points between ARR bands, backing and pricing, 
 - Companies with material foreign revenue show growth at reported and constant currency, as Bentley does.[^bentley]
 - ARR growth and revenue growth are shown together and the gap explained; at CrowdStrike ARR grew 24% while revenue grew 22%.[^crwd]
 - The same growth figure feeds the [Rule of 40](rule-of-40.md); Bessemer's efficiency score adds ARR growth to free-cash-flow margin.[^bvp]
-- **By company type:** under $50M ARR, ICONIQ's data shows growth above 100% and above $100M about a third of that.[^iconiq] AI-native companies grow about three times faster than other SaaS in one survey, and faster in every band.[^poyar] Usage-priced companies' ARR moves with recent consumption, so their growth swings more from quarter to quarter.[^mongodb][^bentley]
+- **By company type:** under $50M ARR, ICONIQ's data shows growth above 100% and above $100M about a third of that.[^iconiq] AI-native companies grow about three times faster than other SaaS in one survey, and faster in every band.[^poyar] Where ARR annualises recent consumption, it moves with usage, so growth can vary from quarter to quarter.[^mongodb][^bentley]
 
 ## Pitfalls
 

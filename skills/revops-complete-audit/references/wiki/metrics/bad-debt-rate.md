@@ -82,7 +82,7 @@ Few software companies disclose the inputs, and none publishes the ratio itself.
 
 - **Provision is not write-off.** Zoom's fiscal 2025 write-offs ($30.9M) ran well above its provision ($22.2M) as the allowance fell; quote one or the other, never a mix.[^zoom10k]
 - **Billings in the denominator.** Annual-in-advance invoices include amounts not yet earned; Salesforce books excess allowance against unearned revenue, not expense. Use invoiced revenue.[^salesforce]
-- **Credits counted as bad debt.** Dispute credits and refunds reduce revenue; Zoom reserves them against deferred revenue, apart from credit losses.[^zoom10k]
+- **Credits counted as bad debt.** Service credits are variable consideration that affects revenue, not credit losses; Zoom also keeps reserves other than its credit-loss allowance as reductions of receivables against deferred revenue.[^zoom10k]
 - **Write-offs flatter collection metrics.** A write-off reduces receivables, so DSO falls and the collection effectiveness index can rise with no cash collected; read [DSO](days-sales-outstanding.md) and the [collection effectiveness index](collection-effectiveness-index.md) next to this rate.[^accttools]
 - **Churn booked twice or never.** A customer lost to non-payment should leave ARR when the receivable is written off, once.[^kellogg] See [logo churn rate](logo-churn-rate.md).
 - **Method changes.** CECL (and the ASU 2025-05 expedient) changes the provision's timing, not the eventual write-offs; compare write-offs across a change.[^bdo][^rsm]

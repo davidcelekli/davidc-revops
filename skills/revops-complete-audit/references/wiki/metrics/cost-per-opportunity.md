@@ -55,7 +55,7 @@ Few sources report this metric, and none found states its method in full. Figure
 | Cohort | Value | Date and sample | Source | Evidence type |
 |---|---|---|---|---|
 | B2B SaaS, AI fully embedded in GTM against others | $8,300 against $8,700 (metric not defined) | Survey of 205 GTM executives, April 2025; secondary summary | ICONIQ via SaaStr[^iconiq25] | practitioner |
-| B2B software, ICONIQ 2026 survey | About $8.5K–8.9K, similar with or without AI | 150+ GTM executives, January 2026; read by a vendor, not checked against the report | Intempt[^intempt] | vendor |
+| B2B software, ICONIQ 2026 survey | About $8.5K–8.9K, similar with or without AI | GTM executives at 150+ B2B software companies, January 2026; read by a vendor, not checked against the report | Intempt[^intempt] | vendor |
 | Same 2026 data, direction | Costs per lead and per opportunity fell year on year except in SMB | 2026 | OnlyCFO[^onlycfo] | practitioner |
 | B2B companies, quarterly change | Cost per opportunity improved about 3% in Q3 2024, then rose about 85% in Q4 | 2024; 135 companies, about $690M spend, 1.1M opportunities | HockeyStack[^hockey] | vendor |
 | B2B advertisers, cost per dollar of pipeline (derived) | $7.97 of sourced pipeline per $1 across channels (about $0.13 per pipeline dollar); $10.20 on LinkedIn (about $0.10) | 2025; 90 advertisers with connected CRMs, $43.3M spend | Metadata[^metadata] | vendor |

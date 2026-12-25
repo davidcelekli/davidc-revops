@@ -141,6 +141,22 @@ bench/out/<id>` exits 1 when any of these happen:
 When a change fixes a listed failure, run `python3 bench/ratchet.py record --run-dir bench/out/<id>` and commit the
 smaller file. The list only shrinks. The ratchet is a sample: the full gate above still decides a change.
 
+### Wiki search recall in CI
+
+`bench/wiki_search_recall.py` asks `wiki_query.py search` each of the 105 practitioner questions in
+`fixtures/wiki-practitioner-questions.json`, as written, and records where each page the answer needs lands in the
+first 10 results. It uses no model, so it gives the same result on every run. It measures the search an agent starts
+from; `bench/wiki_questions.py` still scores an agent's own trace.
+
+The baseline in `bench/search_recall.json` finds 55 of the 184 needed pages (29.9%) in the first 10 results. Only 14
+of the 105 questions get every page they need, and the mean reciprocal rank is 0.199. The search matches a
+question's words against page titles, tags and descriptions, not page text, so long questions in a practitioner's
+own words often miss.
+
+The bench tests run `check` on every pull request. It fails when a page the baseline found is lost, or a baseline
+question is removed. Questions added later are reported, not gated. After an intended change, `record` writes the
+new baseline, and it refuses to drop a found page unless `--allow-loss` is given.
+
 ### Outlier companies: a separate, ungraded run
 
 `bench/outliers/` holds 25 more invented companies chosen for awkward shapes: five deals, one rep, nothing won,
