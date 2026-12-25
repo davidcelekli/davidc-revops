@@ -1,10 +1,11 @@
 """Add up both grading passes for a candidate arm. usage: tally.py CANDIDATE_ARM  -> summary-<arm>.json and verdicts-<arm>.json (no reasons)"""
 import json, glob, os, sys, statistics
 D = os.path.dirname(os.path.abspath(__file__)); cand = sys.argv[1]
+BASE = os.environ.get('BASE', 'without'); TAG = cand + ('' if BASE == 'without' else f'-vs-{BASE}')
 C = ['diagnosis', 'priority', 'ownership', 'verification', 'uncertainty', 'business_fit']
 S = {c['id']: c['input'] for c in json.load(open(f'{D}/private/scenario-inputs.json'))['cases']}
 K = json.load(open(f'{D}/private/scenario-keys.json'))
-V = {p: {v['id']: v for v in map(lambda f: json.load(open(f)), glob.glob(f'{D}/private/verdicts/{cand}-p{p}/*.json'))} for p in (1, 2)}
+V = {p: {v['id']: v for v in map(lambda f: json.load(open(f)), glob.glob(f'{D}/private/verdicts/{TAG}-p{p}/*.json'))} for p in (1, 2)}
 ids = sorted(set(V[1]) & set(V[2]))
 def arm_stats(side, keep):
     out = {}
@@ -25,17 +26,17 @@ def block(keep):
     return {'n': len(keep), 'with': arm_stats('cand', keep), 'without': arm_stats('base', keep),
             'preferred_with': {p: sum(V[p][i]['preferred'] == cand for i in keep) for p in (1, 2)},
             'verdict_changes_between_passes': {'six_checks': flips, 'profile': pf}, 'six_checks_by_stage_pass1': stage}
-runs = {a: [json.load(open(f)) for f in glob.glob(f'{D}/private/runs/{a}/*.json')] for a in (cand, 'without')}
-summ = {'candidate': cand, 'all': block(ids), 'without_N42': block([i for i in ids if i != 'N42']),
+runs = {a: [json.load(open(f)) for f in glob.glob(f'{D}/private/runs/{a}/*.json')] for a in (cand, BASE)}
+summ = {'candidate': cand, 'base': BASE, 'all': block(ids), 'without_N42': block([i for i in ids if i != 'N42']),
         'runs': {a: {'n': len(r), 'median_s': statistics.median(x['wall_s'] for x in r), 'cost_usd': round(sum(x['cost_usd'] or 0 for x in r), 2),
                      'opened_skills': sum(any(u['name'] in ('Skill', 'Read') for u in x['tool_uses']) for x in r),
                      'searched_web': sum(any(u['name'].startswith('Web') for u in x['tool_uses']) for x in r),
                      'models': sorted({x['init']['model'] for x in r})} for a, r in runs.items()},
         'judge_cost_usd': round(sum(v['cost_usd'] or 0 for p in V.values() for v in p.values()), 2)}
-json.dump(summ, open(f'{D}/summary-{cand}.json', 'w'), indent=1)
+json.dump(summ, open(f'{D}/summary-{TAG}.json', 'w'), indent=1)
 json.dump({i: {p: {'with': {c: V[p][i]['cand'][c] for c in C} | {'profile': V[p][i]['cand']['profile']},
                    'without': {c: V[p][i]['base'][c] for c in C} | {'profile': V[p][i]['base']['profile']},
                    'a_is': V[p][i]['a_is'], 'preferred': V[p][i]['preferred']} for p in (1, 2)} for i in ids},
-          open(f'{D}/verdicts-{cand}.json', 'w'), indent=1)
+          open(f'{D}/verdicts-{TAG}.json', 'w'), indent=1)
 a = summ['all']; print(json.dumps({k: a[k] for k in ('n', 'preferred_with', 'verdict_changes_between_passes')}),
                       '\nwith', {k: v for k, v in a['with'].items() if k != 'by_pass'}, '\nwithout', {k: v for k, v in a['without'].items() if k != 'by_pass'})

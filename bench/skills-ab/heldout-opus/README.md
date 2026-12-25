@@ -97,4 +97,54 @@ As registered in [`PLAN.md`](PLAN.md).
   case that the wiki also covers. That was already true on December 15, so it applies to both runs.
 - **Held back.** The scenarios, keys, reports and judge reasons are held back for practitioner review, as before.
 
-Public RevOps skill packs as a third arm are planned. They wait on the owner's choice of packs.
+## Against three public RevOps skill packs
+
+[`PLAN-packs.md`](PLAN-packs.md) was committed before any report with a pack was written. It adds three public,
+MIT-licensed RevOps skill packs as more arms (45, 32 and 211 skills), published here only as Packs A, B and C.
+
+- **Setup.** Each pack was installed unchanged, and its reports were written with the same model, brief and tools
+  as above.
+- **Against the baseline.** Each was graded blind against the same reports without skills, twice.
+- **Head to head.** This repo's skills were graded blind against each pack, twice.
+- **Use.** Every report in every arm opened its skills.
+
+| Against the reports without skills, average of both gradings | This repo | Pack A | Pack B | Pack C |
+|:--|--:|--:|--:|--:|
+| Six-check passes, with the skills | **298.5** | 296.5 | 293.0 | 291.5 |
+| The same reports without skills, in that pairing | 288.0 | 291.5 | 289.5 | 293.5 |
+| Gain over the baseline | **+10.5** | +5.0 | +3.5 | −2.0 |
+| Most verdicts changed between gradings, one side | 4 | 5 | 5 | 3 |
+| Reports passing all six | **48.5** | 46.5 | 43.0 | 41.5 |
+| Profile expectations met, of 200 | **181.0** | 176.0 | 180.5 | 179.5 |
+| Preferred over the baseline, of 50 (both gradings) | **40 / 45** | 31 / 30 | 36 / 36 | 30 / 31 |
+| Model cost, 50 reports | $25.70 | $21.61 | $15.78 | $16.63 |
+
+| Head to head, average of both gradings | This repo | The pack | Most verdicts changed | Preferred this repo, of 50 |
+|:--|--:|--:|--:|--:|
+| Against Pack A, six checks | **297.5** | 289.5 | 5 | 41 / 40 |
+| Against Pack B, six checks | **296.0** | 292.0 | 4 | 37 / 36 |
+| Against Pack C, six checks | **296.0** | 287.0 | 4 | 40 / 42 |
+
+How to read it, by the noise rule in the plan:
+
+- **Only this repo's gain over the baseline clears the noise.** A difference counts only when it is larger than
+  the most verdicts that changed between the two gradings on one side.
+  - This repo's skills gain 10.5 checks, against at most 4 verdicts changed.
+  - Pack A gains 5 against 5, Pack B 3.5 against 5, and Pack C loses 2 against 3. None of those clears the noise.
+- **Head to head.** This repo's skills score higher than every pack.
+  - Against Packs A and C, the margins of 8 and 9 checks clear the noise.
+  - Against Pack B, the margin of 4 equals the noise, so on the six checks it is a tie. Even so, the judge
+    preferred this repo's reports in 36 to 37 of 50 pairs.
+- **The baseline moves with its pairing.** The same 50 reports without skills scored 288 to 293.5 depending on
+  which arm they were graded next to. Round 4 saw the same effect: a pairwise judge marks a report down beside a
+  stronger one. Compare each pack with the baseline it was graded beside, as the gain row does.
+- **Profile fit is level across all four arms** (176 to 183 of 200). No pack makes Opus 5.6's reports better fitted
+  to the company.
+
+Files:
+- [`summary-pack-A.json`](summary-pack-A.json) through `summary-pack-C.json`;
+- [`summary-with-vs-pack-A.json`](summary-with-vs-pack-A.json) through `-C`. In these, `with` is this repo and
+  `without` is the pack;
+- the matching `verdicts-*.json` files.
+
+The packs' names, their text and the reports are not published.
