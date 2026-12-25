@@ -82,6 +82,8 @@ How it is applied:
   no number is published (sources.md, "PQA"). So `pqa_usage_threshold` has no default. Until it is
   set, usage signals are listed and switch on nothing (AP-PQA-1). `value` is compared as a number in
   whatever unit your usage export uses (active users, events); set the threshold in that unit.
+- **Each type counts once.** Several signals of one type in the window score as one. For usage, any reading in the
+  window at or above the threshold counts, even when a later one is lower.
 - **Hand-raise is its own trigger,** with no threshold: GitLab defines a hand-raise PQL as a user who
   requests to speak to sales from within the product.
 - **Champion job change** is a `job_change` row whose `account_id` is the account the person joined
@@ -127,7 +129,8 @@ Each play names one contact:
 `contact_why` says which rule picked the contact and how many days ago they were engaged. A play with
 no economic buyer on file, or one not engaged in the window, is flagged (AP-CON-1). A play with no
 contact at all is AP-CON-2. For a new-logo play from a job change, the person named in the signal's
-`value` is the contact when they appear among the account's contacts.
+`value` is the contact when they appear among the account's contacts. When the target also raised a hand or passed the
+PQA threshold, the usual order above applies.
 
 Putting the economic buyer first is a **design choice**. No source in `sources.md` shows that reaching
 the economic buyer beats reaching the most responsive contact. Change the order with `contact_order`.

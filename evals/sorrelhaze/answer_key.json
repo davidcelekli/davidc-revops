@@ -76,6 +76,7 @@
   "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/sorrelhaze/pipeline/opportunities.csv --stage-history evals/sorrelhaze/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/stage-conversion",
   "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/sorrelhaze/quota-capacity/roster.csv --bookings evals/sorrelhaze/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/quota-capacity",
   "revops-account-plays": "python3 skills/revops-account-plays/scripts/account_plays.py --accounts evals/sorrelhaze/account-plays/accounts.csv --catalog evals/sorrelhaze/account-plays/catalog.csv --signals evals/sorrelhaze/account-plays/signals.csv --contacts evals/sorrelhaze/account-plays/contacts.csv --holds evals/sorrelhaze/account-plays/holds.csv --config evals/sorrelhaze/account-plays/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/account-plays",
+  "revops-feedback-themes": "python3 skills/revops-feedback-themes/scripts/feedback_themes.py --feedback evals/sorrelhaze/feedback-themes/feedback.csv --accounts evals/sorrelhaze/feedback-themes/accounts.csv --lost-deals evals/sorrelhaze/feedback-themes/lost_deals.csv --entitlements evals/sorrelhaze/feedback-themes/entitlements.csv --releases evals/sorrelhaze/feedback-themes/releases.csv --themes evals/sorrelhaze/feedback-themes/themes.json --config evals/sorrelhaze/feedback-themes/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/feedback-themes",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/sorrelhaze/pipeline --out out/evals/sorrelhaze/dashboard",
   "fallback:revops-crm-data-audit": "mkdir -p out/evals/sorrelhaze/utf8 && for f in opportunities accounts contacts; do iconv -f CP1252 -t UTF-8 evals/sorrelhaze/data-audit/$f.csv > out/evals/sorrelhaze/utf8/$f.csv; done && python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities out/evals/sorrelhaze/utf8/opportunities.csv --accounts out/evals/sorrelhaze/utf8/accounts.csv --contacts out/evals/sorrelhaze/utf8/contacts.csv --fields evals/sorrelhaze/data-audit/fields.csv --users evals/sorrelhaze/data-audit/users.csv --stages evals/sorrelhaze/data-audit/stages.csv --contact-roles evals/sorrelhaze/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/data-audit"
  },
@@ -1033,7 +1034,7 @@
    "id": "sorrelhaze-AP-plays",
    "skill": "revops-account-plays",
    "pattern": "the play and ARR for every account",
-   "what": "98 accounts: 8 protect, 6 expand, 8 new-logo, 76 none.",
+   "what": "98 accounts: 7 protect, 7 expand, 9 new-logo, 75 none.",
    "records": [],
    "checks": [
     {
@@ -1052,7 +1053,7 @@
    "id": "sorrelhaze-AP-priority",
    "skill": "revops-account-plays",
    "pattern": "points, priority and rank of each play",
-   "what": "22 plays ranked by points, then ARR, then account ID.",
+   "what": "23 plays ranked by points, then ARR, then account ID.",
    "records": [],
    "checks": [
     {
@@ -1072,7 +1073,7 @@
    "id": "sorrelhaze-AP-queue",
    "skill": "revops-account-plays",
    "pattern": "the weekly cap, protect plays first",
-   "what": "At most 6 plays per rep this week; 5 wait.",
+   "what": "At most 6 plays per rep this week; 6 wait.",
    "records": [],
    "checks": [
     {
@@ -1163,9 +1164,9 @@
      "expect": {
       "accounts": 34,
       "customers": 8,
-      "plays": 8,
+      "plays": 9,
       "this_week": 6,
-      "deferred": 2,
+      "deferred": 3,
       "median_customer_arr": 41620.5
      }
     },
@@ -1207,7 +1208,7 @@
    "id": "sorrelhaze-AP-holdout",
    "skill": "revops-account-plays",
    "pattern": "a holdout split inside each rep's book",
-   "what": "Half of each rep's 14 expand and new-logo plays, rounded down, are control; no protect play is held out.",
+   "what": "Half of each rep's 16 expand and new-logo plays, rounded down, are control; no protect play is held out.",
    "records": [],
    "checks": [
     {
@@ -1249,7 +1250,6 @@
       "A0042",
       "A0044",
       "A0045",
-      "A0047",
       "A0048",
       "A0049",
       "A0050",
@@ -1264,7 +1264,6 @@
       "A0060",
       "A0061",
       "A0062",
-      "A0064",
       "A0065",
       "A0066",
       "A0067",
@@ -1308,7 +1307,7 @@
       "owner": "Dara Gantley",
       "group": "control"
      },
-     "count": 2
+     "count": 3
     },
     {
      "type": "csv_count",
@@ -1317,7 +1316,7 @@
       "owner": "Dara Gantley",
       "group": "treatment"
      },
-     "count": 3
+     "count": 4
     },
     {
      "type": "csv_count",
@@ -1361,7 +1360,7 @@
    "id": "sorrelhaze-AP-findings",
    "skill": "revops-account-plays",
    "pattern": "the counts behind the report's findings",
-   "what": "AP-PRO-1 8, AP-HLD-2 1, AP-HLD-1 4, AP-CON-1 17, AP-IDL-1 3, AP-INT-1 7, AP-INT-2 12, AP-HDR-1 13.",
+   "what": "AP-PRO-1 7, AP-HLD-2 1, AP-HLD-1 4, AP-CON-1 18, AP-IDL-1 3, AP-INT-1 7, AP-INT-2 11, AP-HDR-1 13.",
    "records": [],
    "checks": [
     {
@@ -1373,7 +1372,7 @@
      },
      "field": "value",
      "op": "eq",
-     "value": 8
+     "value": 7
     },
     {
      "type": "json_list",
@@ -1406,7 +1405,7 @@
      },
      "field": "value",
      "op": "eq",
-     "value": 17
+     "value": 18
     },
     {
      "type": "json_list",
@@ -1439,7 +1438,7 @@
      },
      "field": "value",
      "op": "eq",
-     "value": 12
+     "value": 11
     },
     {
      "type": "json_list",
@@ -1458,7 +1457,7 @@
    "id": "sorrelhaze-AP-edges",
    "skill": "revops-account-plays",
    "pattern": "accounts set on the edge of a rule",
-   "what": "A0054 expand: a hand-raise on day 90 still counts; A0025 none: a hand-raise on day 91 has expired; A0093 protect: red health beats a hand-raise and seat over-use; A0044 protect: a support escalation beats a hand-raise; A0052 none: seat use of exactly 50% is not low; A0086 protect: seat use of 49% is low; A0095 none: every licensed seat in use is not over-use; A0073 expand: one seat over the licence is over-use; A0020 none: a signal dated after the as-of date starts nothing; A0094 expand: a hold that ended yesterday no longer blocks; A0059 none: a hold ending on the as-of date still blocks; A0010 none: a hold with an unreadable end date still blocks; A0078 none: intent and hiring never start a play; A0038 none: an instruction in a note is only text; A0063 new-logo: a former champion who joined a target starts a play, with that person as the contact.",
+   "what": "A0054 expand: a hand-raise on day 90 still counts; A0025 none: a hand-raise on day 91 has expired; A0093 protect: red health beats a hand-raise and seat over-use; A0044 protect: a support escalation beats a hand-raise; A0052 none: seat use of exactly 50% is not low; A0086 protect: seat use of 49% is low; A0095 none: every licensed seat in use is not over-use; A0073 expand: one seat over the licence is over-use; A0020 none: a signal dated after the as-of date starts nothing; A0094 expand: a hold that ended yesterday no longer blocks; A0059 none: a hold ending on the as-of date still blocks; A0010 none: a hold with an unreadable end date still blocks; A0078 none: intent and hiring never start a play; A0038 none: an instruction in a note is only text; A0063 new-logo: a former champion who joined a target starts a play, with that person as the contact; A0091 expand: two hand-raises in the window score once; A0047 expand: any usage reading in the window at or above the threshold counts, not only the latest; A0064 new-logo: with a hand-raise too, the usual contact order applies, not the former champion.",
    "records": [
     "A0054",
     "A0025",
@@ -1474,7 +1473,10 @@
     "A0010",
     "A0078",
     "A0038",
-    "A0063"
+    "A0063",
+    "A0091",
+    "A0047",
+    "A0064"
    ],
    "checks": [
     {
@@ -1641,6 +1643,295 @@
      "where": {
       "play": "new-logo"
      }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0091"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0047"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0064"
+     ],
+     "where": {
+      "play": "new-logo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-themes",
+   "skill": "revops-feedback-themes",
+   "pattern": "themes ranked by the accounts and revenue behind them",
+   "what": "113 items, 111 after duplicates. First is Private networking: 18 accounts, 712,863 ARR.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/themes.csv",
+     "expected": "expected_feedback_themes.csv",
+     "key": [
+      "theme"
+     ],
+     "columns": [
+      "rank",
+      "class",
+      "accounts",
+      "items",
+      "top_account_share",
+      "arr",
+      "arr_other_currencies",
+      "arr_renewing",
+      "arr_renewing_other",
+      "lost_deals",
+      "lost_amount",
+      "trend"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-accounts",
+   "skill": "revops-feedback-themes",
+   "pattern": "each account behind each theme",
+   "what": "51 pairs of theme and account, with items, renewal in the window and whether the plan has the feature.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/theme_accounts.csv",
+     "expected": "expected_feedback_accounts.csv",
+     "key": [
+      "theme",
+      "account_key"
+     ],
+     "columns": [
+      "items",
+      "feature_status",
+      "renewing_in_window"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-trend",
+   "skill": "revops-feedback-themes",
+   "pattern": "share of accounts per theme, last two complete quarters",
+   "what": "Schema change alerts 5/25 to 6/18, not assessed: under 30 accounts in a quarter; Run history search 1/25 to 1/18, not assessed: under 30 accounts in a quarter; Private networking 10/25 to 4/18, not assessed: under 30 accounts in a quarter; Pipeline cost view 2/25 to 4/18, not assessed: under 30 accounts in a quarter; Backfill wizard 2/25 to 2/18, not assessed: under 30 accounts in a quarter.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/trend.csv",
+     "expected": "expected_feedback_trend.csv",
+     "key": [
+      "theme"
+     ],
+     "columns": [
+      "from_accounts",
+      "from_total",
+      "to_accounts",
+      "to_total",
+      "status"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-links",
+   "skill": "revops-feedback-themes",
+   "pattern": "lost deals and renewals tied to each theme",
+   "what": "14 links to lost deals and 25 to renewals within 180 days.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/connections.csv",
+     "expected": "expected_feedback_links.csv",
+     "key": [
+      "kind",
+      "theme",
+      "id"
+     ],
+     "columns": [
+      "class",
+      "amount",
+      "product_fit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-unmatched",
+   "skill": "revops-feedback-themes",
+   "pattern": "items that match no theme",
+   "what": "28 items hold no label or keyword of a theme. Some mean a theme but don't say its words, and one says \"lasso\", which must not match \"sso\".",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/unmatched.csv",
+     "expected": "expected_feedback_unmatched.csv",
+     "key": [
+      "id"
+     ],
+     "columns": [
+      "why"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "items_after_duplicates",
+     "op": "eq",
+     "value": 111
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-findings",
+   "skill": "revops-feedback-themes",
+   "pattern": "which findings fire, and their counts",
+   "what": "FT-1-2 1, FT-1-3 1, FT-1-4 1, FT-1-5 5, FT-4-1 10, FT-4-2 8, FT-6-2 485,610, FT-SEC-1 1; FT-1-1 fires too. No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "ids": [
+      "FT-1-1",
+      "FT-1-2",
+      "FT-1-3",
+      "FT-1-4",
+      "FT-1-5",
+      "FT-4-1",
+      "FT-4-2",
+      "FT-6-2",
+      "FT-SEC-1"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-4"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-5"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 5
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-4-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 10
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-4-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 8
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-6-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 485610
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-SEC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "metrics.feedback_match_rate",
+     "op": "eq",
+     "value": 0.7477
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "metrics.feature_gate_share",
+     "op": "eq",
+     "value": 0.3125
     }
    ]
   }

@@ -128,11 +128,14 @@ class Checker:
 
     def c_csv_table(self, c):
         """Every row of an expected CSV (in evals/<company>/) against the output: the same keys, once each, and the
-        same `columns`. `only` keeps the expected rows to compare; an expected "?" is not compared."""
-        want = {r[c["key"]]: r for r in read_csv(os.path.join(self.eval, c["expected"])) if self._match(r, c.get("only"))}
+        same `columns`. `key` is one column or a list. `only` keeps the expected rows to compare; an expected "?" is
+        not compared."""
+        on = [c["key"]] if isinstance(c["key"], str) else c["key"]
+        want = {"/".join(r[k] for k in on): r for r in read_csv(os.path.join(self.eval, c["expected"]))
+                if self._match(r, c.get("only"))}
         got = {}
         for r in self.file(c["file"]):
-            got.setdefault(r.get(c["key"]), []).append(r)
+            got.setdefault("/".join(r.get(k) or "" for k in on), []).append(r)
         bad = [f"{k} missing" for k in want if k not in got] + [f"{k} not expected" for k in got if k not in want]
         bad += [f"{k} listed {len(v)} times" for k, v in got.items() if len(v) > 1]
         compared = 0
@@ -148,8 +151,14 @@ class Checker:
                     same = b is not None and norm(a) == norm(b)
                 if not same:
                     bad.append(f"{k} {col} {b!r}, expected {a!r}")
-        return not bad and compared > 0, (f"{compared} values in {len(want)} rows of {c['file']}"
-                                          + (f"; {len(bad)} wrong: " + "; ".join(bad[:5]) if bad else " match"))
+        return not bad and bool(want), (f"{compared} values in {len(want)} rows of {c['file']}"
+                                        + (f"; {len(bad)} wrong: " + "; ".join(bad[:5]) if bad else " match"))
+
+    def c_json_ids(self, c):
+        """The ids of a list, exactly: none missing and none extra."""
+        got = sorted(x["id"] for x in get_path(self.file(c["file"]), c["path"]))
+        return got == sorted(c["ids"]), f"{c['path']}: {', '.join(got)}" + (
+            "" if got == sorted(c["ids"]) else f"; expected {', '.join(sorted(c['ids']))}")
 
     def c_csv_count(self, c):
         n = sum(self._match(r, c["where"]) for r in self.file(c["file"]))
