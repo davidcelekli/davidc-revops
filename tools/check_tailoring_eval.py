@@ -117,6 +117,12 @@ def cases_fit(client, chosen, pool):
 
 # ---------------------------------------------------------------- running the skills
 
+def tailors(src):
+    """True when a skill's script tailors its report to --profile: through run_main (most skills) or by calling
+    revops_profile.apply itself (revops-renewals, whose own profile also drives its health matrix)."""
+    return "run_main(" in src or "revops_profile.apply(" in src
+
+
 def profiled_skills(root, key):
     """{skill: command} for the skills in the eval commands whose script reads --profile."""
     out = {}
@@ -124,7 +130,7 @@ def profiled_skills(root, key):
         if ":" in skill or not cmd.startswith("python3 "):
             continue
         script = os.path.join(root, shlex.split(cmd)[1])
-        if os.path.isfile(script) and "run_main" in read_text(script):
+        if os.path.isfile(script) and tailors(read_text(script)):
             out[skill] = cmd
     return out
 

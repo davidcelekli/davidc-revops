@@ -88,7 +88,7 @@ class CoverageCheck(unittest.TestCase):
             script = "skills/%s/scripts/run.py" % s
             os.makedirs(os.path.join(root, os.path.dirname(script)))
             with open(os.path.join(root, script), "w") as fh:
-                fh.write("run_main\n")
+                fh.write("revops_profile.run_main(main, None, __file__, fail)\n")
             cmds[s] = "python3 %s --out out/x" % script
         with open(os.path.join(root, "evals/acme/answer_key.json"), "w") as fh:
             json.dump({"commands": cmds}, fh)
@@ -105,6 +105,11 @@ class CoverageCheck(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("acme/revops-renewals", msg)
         self.assertIn(t.RERUN, msg)
+
+    def test_tailors_finds_both_ways_a_skill_tailors(self):
+        self.assertTrue(t.tailors("return revops_profile.run_main(_main, argv, __file__, fail)"))
+        self.assertTrue(t.tailors("revops_profile.apply(company, a.out, __file__)"))
+        self.assertFalse(t.tailors("import revops_profile  # labels only"))
 
     def test_check_coverage_fails_on_a_dropped_skill(self):
         ok, msg = t.check_coverage(self.make_root(self.RESULTS, []))

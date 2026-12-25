@@ -2,7 +2,7 @@
 
 Written by `tools/check_tailoring_eval.py` from the keys in `evals/tailoring/keys/`. Checks T1 to T9 are described in that script and in `evals/tailoring/README.md`; a `c` suffix is the same check on the contrast profile. Failures are reported as they are; the keys are not edited to match.
 
-**1560 checks pass, 0 fail; 0 skill runs not discriminating.**
+**1656 checks pass, 0 fail; 0 skill runs not discriminating.**
 
 ## Brackenfold Freight (`brackenfold`)
 
@@ -218,6 +218,22 @@ Profile: Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner an
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 8 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-renewals | T1 | PASS | untailored |
+| revops-renewals | T2 | PASS | identical |
+| revops-renewals | T3 | PASS | section under the title |
+| revops-renewals | T4 | PASS | findings unchanged |
+| revops-renewals | T5 | PASS | 4 lines, all fit |
+| revops-renewals | T6 | PASS | 4 of 16 fitting wiki lines shown |
+| revops-renewals | T7 | PASS | found first |
+| revops-renewals | T8 | PASS | 2 closest of 7 in the pool |
+| revops-renewals | T9 | PASS | every gap named |
+| revops-renewals | T3c | PASS | section under the title |
+| revops-renewals | T4c | PASS | findings unchanged |
+| revops-renewals | T5c | PASS | 4 lines, all fit |
+| revops-renewals | T6c | PASS | 4 of 10 fitting wiki lines shown |
+| revops-renewals | T7c | PASS | found first |
+| revops-renewals | T8c | PASS | 1 closest of 7 in the pool |
+| revops-renewals | T9c | PASS | every gap named |
 | revops-lead-lifecycle | T1 | PASS | untailored |
 | revops-lead-lifecycle | T2 | PASS | identical |
 | revops-lead-lifecycle | T3 | PASS | section under the title |
@@ -481,6 +497,22 @@ Profile: Corvaneth Health: size Mid-market; motion Field sales; pricing model Se
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 6 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-renewals | T1 | PASS | untailored |
+| revops-renewals | T2 | PASS | identical |
+| revops-renewals | T3 | PASS | section under the title |
+| revops-renewals | T4 | PASS | findings unchanged |
+| revops-renewals | T5 | PASS | 4 lines, all fit |
+| revops-renewals | T6 | PASS | 4 of 10 fitting wiki lines shown |
+| revops-renewals | T7 | PASS | found first |
+| revops-renewals | T8 | PASS | 1 closest of 4 in the pool |
+| revops-renewals | T9 | PASS | every gap named |
+| revops-renewals | T3c | PASS | section under the title |
+| revops-renewals | T4c | PASS | findings unchanged |
+| revops-renewals | T5c | PASS | 4 lines, all fit |
+| revops-renewals | T6c | PASS | 4 of 15 fitting wiki lines shown |
+| revops-renewals | T7c | PASS | found first |
+| revops-renewals | T8c | PASS | 0 closest of 4 in the pool |
+| revops-renewals | T9c | PASS | every gap named |
 | revops-lead-lifecycle | T1 | PASS | untailored |
 | revops-lead-lifecycle | T2 | PASS | identical |
 | revops-lead-lifecycle | T3 | PASS | section under the title |
@@ -744,6 +776,22 @@ Profile: Pebbleward: size Mid-market; motion Inside sales / Product-led growth (
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 4 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-renewals | T1 | PASS | untailored |
+| revops-renewals | T2 | PASS | identical |
+| revops-renewals | T3 | PASS | section under the title |
+| revops-renewals | T4 | PASS | findings unchanged |
+| revops-renewals | T5 | PASS | 4 lines, all fit |
+| revops-renewals | T6 | PASS | 4 of 15 fitting wiki lines shown |
+| revops-renewals | T7 | PASS | found first |
+| revops-renewals | T8 | PASS | 2 closest of 4 in the pool |
+| revops-renewals | T9 | PASS | every gap named |
+| revops-renewals | T3c | PASS | section under the title |
+| revops-renewals | T4c | PASS | findings unchanged |
+| revops-renewals | T5c | PASS | 4 lines, all fit |
+| revops-renewals | T6c | PASS | 4 of 16 fitting wiki lines shown |
+| revops-renewals | T7c | PASS | found first |
+| revops-renewals | T8c | PASS | 1 closest of 4 in the pool |
+| revops-renewals | T9c | PASS | every gap named |
 | revops-lead-lifecycle | T1 | PASS | untailored |
 | revops-lead-lifecycle | T2 | PASS | identical |
 | revops-lead-lifecycle | T3 | PASS | section under the title |
@@ -1007,6 +1055,22 @@ Profile: Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing mo
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 7 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-renewals | T1 | PASS | untailored |
+| revops-renewals | T2 | PASS | identical |
+| revops-renewals | T3 | PASS | section under the title |
+| revops-renewals | T4 | PASS | findings unchanged |
+| revops-renewals | T5 | PASS | 4 lines, all fit |
+| revops-renewals | T6 | PASS | 4 of 17 fitting wiki lines shown |
+| revops-renewals | T7 | PASS | found first |
+| revops-renewals | T8 | PASS | 2 closest of 7 in the pool |
+| revops-renewals | T9 | PASS | every gap named |
+| revops-renewals | T3c | PASS | section under the title |
+| revops-renewals | T4c | PASS | findings unchanged |
+| revops-renewals | T5c | PASS | 4 lines, all fit |
+| revops-renewals | T6c | PASS | 4 of 9 fitting wiki lines shown |
+| revops-renewals | T7c | PASS | found first |
+| revops-renewals | T8c | PASS | 2 closest of 7 in the pool |
+| revops-renewals | T9c | PASS | every gap named |
 | revops-lead-lifecycle | T1 | PASS | untailored |
 | revops-lead-lifecycle | T2 | PASS | identical |
 | revops-lead-lifecycle | T3 | PASS | section under the title |
@@ -1270,6 +1334,22 @@ Profile: Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offeri
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 5 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-renewals | T1 | PASS | untailored |
+| revops-renewals | T2 | PASS | identical |
+| revops-renewals | T3 | PASS | section under the title |
+| revops-renewals | T4 | PASS | findings unchanged |
+| revops-renewals | T5 | PASS | 2 lines, all fit |
+| revops-renewals | T6 | PASS | 2 of 2 fitting wiki lines shown |
+| revops-renewals | T7 | PASS | found first |
+| revops-renewals | T8 | PASS | 0 closest of 4 in the pool |
+| revops-renewals | T9 | PASS | every gap named |
+| revops-renewals | T3c | PASS | section under the title |
+| revops-renewals | T4c | PASS | findings unchanged |
+| revops-renewals | T5c | PASS | 4 lines, all fit |
+| revops-renewals | T6c | PASS | 4 of 19 fitting wiki lines shown |
+| revops-renewals | T7c | PASS | found first |
+| revops-renewals | T8c | PASS | 1 closest of 4 in the pool |
+| revops-renewals | T9c | PASS | every gap named |
 | revops-lead-lifecycle | T1 | PASS | untailored |
 | revops-lead-lifecycle | T2 | PASS | identical |
 | revops-lead-lifecycle | T3 | PASS | section under the title |
@@ -1533,6 +1613,22 @@ Profile: Tallowfin: size Mid-market; motion Field sales; offering Software platf
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 6 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-renewals | T1 | PASS | untailored |
+| revops-renewals | T2 | PASS | identical |
+| revops-renewals | T3 | PASS | section under the title |
+| revops-renewals | T4 | PASS | findings unchanged |
+| revops-renewals | T5 | PASS | 4 lines, all fit |
+| revops-renewals | T6 | PASS | 4 of 10 fitting wiki lines shown |
+| revops-renewals | T7 | PASS | found first |
+| revops-renewals | T8 | PASS | 2 closest of 4 in the pool |
+| revops-renewals | T9 | PASS | every gap named |
+| revops-renewals | T3c | PASS | section under the title |
+| revops-renewals | T4c | PASS | findings unchanged |
+| revops-renewals | T5c | PASS | 4 lines, all fit |
+| revops-renewals | T6c | PASS | 4 of 15 fitting wiki lines shown |
+| revops-renewals | T7c | PASS | found first |
+| revops-renewals | T8c | PASS | 0 closest of 4 in the pool |
+| revops-renewals | T9c | PASS | every gap named |
 | revops-lead-lifecycle | T1 | PASS | untailored |
 | revops-lead-lifecycle | T2 | PASS | identical |
 | revops-lead-lifecycle | T3 | PASS | section under the title |
@@ -1584,7 +1680,7 @@ Profile: Tallowfin: size Mid-market; motion Field sales; offering Software platf
 
 ## Worked cases called closest (coverage, not pass or fail)
 
-Runs with the company's own profile: 36 with two closest cases, 15 with one, 45 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, brackenfold/quota-capacity, brackenfold/stage-conversion, brackenfold/win-loss, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/quota-capacity, corvaneth/stage-conversion, corvaneth/territories, corvaneth/win-loss, pebbleward/account-plays, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/partner-deals, pebbleward/pipeline-health-forecast, pebbleward/quota-capacity, pebbleward/stage-conversion, pebbleward/territories, pebbleward/win-loss, quillmesh/lead-lifecycle, quillmesh/pipeline-health-forecast, quillmesh/stage-conversion, quillmesh/win-loss, sorrelhaze/account-plays, sorrelhaze/billing-collections, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/deal-inspection, sorrelhaze/feedback-themes, sorrelhaze/icp-scoring, sorrelhaze/lead-lifecycle, sorrelhaze/marketing-performance, sorrelhaze/onboarding-support, sorrelhaze/partner-deals, sorrelhaze/pipeline-health-forecast, sorrelhaze/quota-capacity, sorrelhaze/stage-conversion, sorrelhaze/territories, sorrelhaze/win-loss, tallowfin/icp-scoring, tallowfin/quota-capacity, tallowfin/stage-conversion, tallowfin/territories, tallowfin/win-loss.
+Runs with the company's own profile: 40 with two closest cases, 16 with one, 46 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, brackenfold/quota-capacity, brackenfold/stage-conversion, brackenfold/win-loss, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/quota-capacity, corvaneth/stage-conversion, corvaneth/territories, corvaneth/win-loss, pebbleward/account-plays, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/partner-deals, pebbleward/pipeline-health-forecast, pebbleward/quota-capacity, pebbleward/stage-conversion, pebbleward/territories, pebbleward/win-loss, quillmesh/lead-lifecycle, quillmesh/pipeline-health-forecast, quillmesh/stage-conversion, quillmesh/win-loss, sorrelhaze/account-plays, sorrelhaze/billing-collections, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/deal-inspection, sorrelhaze/feedback-themes, sorrelhaze/icp-scoring, sorrelhaze/lead-lifecycle, sorrelhaze/marketing-performance, sorrelhaze/onboarding-support, sorrelhaze/partner-deals, sorrelhaze/pipeline-health-forecast, sorrelhaze/quota-capacity, sorrelhaze/renewals, sorrelhaze/stage-conversion, sorrelhaze/territories, sorrelhaze/win-loss, tallowfin/icp-scoring, tallowfin/quota-capacity, tallowfin/stage-conversion, tallowfin/territories, tallowfin/win-loss.
 
 ## Wiki answers (`wiki_query.py tailor`, every failure-mode page)
 
