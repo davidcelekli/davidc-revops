@@ -1,0 +1,33 @@
+theme,account_key,account,items,sources,arr,currency,plan,segment,renewal_date,renewing_in_window,feature_status,last_item,item_ids
+Salesforce two-way sync,cobaltreach.example,Cobalt Reach,2,call; request,136000.0,USD,Enterprise,Enterprise,2027-03-15,yes,missing,2026-11-22,FB-0013; FB-0083
+Salesforce two-way sync,coldharbour.example,Coldharbour,3,call; request,18000.0,USD,Starter,SMB,2027-09-03,,missing,2026-11-30,FB-0004; FB-0015; FB-0091
+Salesforce two-way sync,fernhollow.example,Fernhollow,4,call; request,120000.0,EUR,Enterprise,Enterprise,2027-10-15,,missing,2026-12-29,FB-0007; FB-0014; FB-0016; FB-0084
+Salesforce two-way sync,ironvale.example,Ironvale,4,request; survey; ticket,129000.0,USD,Enterprise,Enterprise,2027-03-15,yes,missing,2026-11-22,FB-0005; FB-0011; FB-0017; FB-0085
+Salesforce two-way sync,islingtonworks.example,Islington Works,1,call,12000.0,USD,Starter,SMB,2027-01-01,yes,missing,2026-12-27,FB-0092
+Salesforce two-way sync,lanterne.example,Lanterne,2,survey; ticket,10000.0,USD,Starter,SMB,2027-06-17,yes,missing,2026-12-25,FB-0006; FB-0093
+Salesforce two-way sync,larchfield.example,Larchfield,5,request; survey; ticket,127000.0,USD,Enterprise,Enterprise,2027-03-10,yes,missing,2026-12-29,FB-0008; FB-0009; FB-0012; FB-0086; FB-0124
+Salesforce two-way sync,oakhurstdata.example,Oakhurst Data,3,survey,124000.0,USD,Enterprise,Enterprise,2027-03-15,yes,missing,2026-12-01,FB-0001; FB-0003; FB-0087
+Salesforce two-way sync,orchardine.example,Orchardine,1,request,16000.0,USD,Starter,SMB,2027-05-19,yes,missing,2026-11-08,FB-0094
+Salesforce two-way sync,ravensby.example,Ravensby,1,call,124000.0,EUR,Enterprise,Enterprise,2027-06-12,yes,missing,2026-11-09,FB-0088
+Salesforce two-way sync,rookwood.example,Rookwood,3,call; survey; ticket,17000.0,USD,Starter,SMB,2027-09-24,,missing,2026-12-05,FB-0010; FB-0018; FB-0095
+Salesforce two-way sync,umberleigh.example,Umberleigh,1,request,14000.0,USD,Starter,SMB,2027-06-01,yes,missing,2026-11-28,FB-0096
+Salesforce two-way sync,underhill.example,Underhill,2,request; ticket,139000.0,USD,Enterprise,Enterprise,2027-06-14,yes,missing,2026-10-20,FB-0002; FB-0089
+Salesforce two-way sync,yarrowdale.example,Yarrowdale,1,call,126000.0,USD,Enterprise,Enterprise,2027-02-16,yes,missing,2026-10-17,FB-0090
+Audit log export,harrowgate.example,Harrowgate,1,survey,32000.0,USD,Pro,Mid-market,2027-04-29,yes,included,2026-09-29,FB-0071
+Audit log export,kestrelmoor.example,Kestrelmoor,1,survey,49000.0,USD,Pro,Mid-market,2027-10-09,,included,2026-11-14,FB-0072
+Audit log export,northwyn.example,Northwyn,1,ticket,34000.0,USD,Pro,Mid-market,2027-12-04,,included,2026-09-15,FB-0073
+Audit log export,quillon.example,Quillon,1,call,49000.0,USD,Pro,Mid-market,2027-01-19,yes,included,2026-10-31,FB-0074
+Audit log export,thornbury.example,Thornbury,1,call,37000.0,USD,Pro,Mid-market,2027-03-25,yes,included,2026-10-05,FB-0075
+SSO and SCIM,alderwick.example,Alderwick,1,call,11000.0,USD,Starter,SMB,2027-07-21,,gated,2026-10-13,FB-0076
+SSO and SCIM,brambleton.example,Brambleton,1,call,45000.0,USD,Pro,Mid-market,2027-11-05,,gated,2026-12-15,FB-0077
+SSO and SCIM,dunmorelabs.example,Dunmore Labs,2,ticket,8000.0,USD,Starter,SMB,2027-06-10,yes,gated,2026-10-12,FB-0036; FB-0078
+SSO and SCIM,eastfold.example,Eastfold,2,request; ticket,46000.0,USD,Pro,Mid-market,2027-03-28,yes,gated,2026-12-24,FB-0064; FB-0079
+SSO and SCIM,glenarc.example,Glenarc,2,request; ticket,8000.0,USD,Starter,SMB,2027-04-16,yes,gated,2026-10-26,FB-0038; FB-0080
+SSO and SCIM,juniperrow.example,Juniper Row,3,call; ticket,24000.0,USD,Starter,SMB,2027-04-15,yes,gated,2026-12-17,FB-0061; FB-0063; FB-0081
+SSO and SCIM,marrowby.example,Marrowby,6,call; request; survey; ticket,21000.0,USD,Starter,SMB,2027-06-14,yes,gated,2026-12-01,FB-0035; FB-0037; FB-0039; FB-0062; FB-0065; FB-0082
+Dark mode,ashcombe.example,Ashcombe,2,request; ticket,35000.0,USD,Pro,Mid-market,2027-09-27,,missing,2026-11-05,FB-0060; FB-0098
+Dark mode,wrenfield.example,Wrenfield,2,call; request,36000.0,USD,Pro,Mid-market,2027-03-01,yes,missing,2026-08-06,FB-0034; FB-0097
+Dark mode,zephyrmills.example,Zephyr Mills,31,call; request; survey; ticket,21000.0,USD,Starter,SMB,2027-01-18,yes,missing,2026-12-28,FB-0019; FB-0020; FB-0021; FB-0022; FB-0023; FB-0024; FB-0025; FB-0026; FB-0027; FB-0028; FB-0029; FB-0030; FB-0031; FB-0032; FB-0033; FB-0045; FB-0046; FB-0047; FB-0048; FB-0049; FB-0050; FB-0051; FB-0052; FB-0053; FB-0054; FB-0055; FB-0056; FB-0057; FB-0058; FB-0059; FB-0126
+Bulk edit,moorgateanalytics.example,Moorgate Analytics,1,survey,,,,,,,missing,2026-12-02,FB-0125
+Bulk edit,saltmere.example,Saltmere,4,call; request; survey; ticket,25000.0,USD,Starter,SMB,2027-01-23,yes,missing,2026-12-20,FB-0041; FB-0042; FB-0067; FB-0068
+Bulk edit,vexmoor.example,Vexmoor,2,call; ticket,20000.0,USD,Starter,SMB,2027-02-09,yes,missing,2026-11-08,FB-0040; FB-0066

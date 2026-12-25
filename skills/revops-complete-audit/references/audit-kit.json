@@ -752,8 +752,8 @@
  "counts": {
   "areas": 13,
   "connective_topics": 12,
-  "failure_modes": 73,
-  "questions": 310,
+  "failure_modes": 75,
+  "questions": 311,
   "rubrics": 13,
   "segments": 26,
   "stages": 6
@@ -2670,6 +2670,111 @@
      "segments": [
       "enterprise"
      ],
+     "text": "Enterprise feedback arrives mostly through account teams.[unsourced]"
+    }
+   ],
+   "cases": [],
+   "caused_by": [],
+   "causes": [],
+   "description": "Customer requests in tickets, calls and lost deals are counted as mentions with no account or revenue behind them, so the loudest customer sets the list.",
+   "effort": "M",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "glcip",
+       "label": "company",
+       "source": "/sources/gitlab-customer-issues-prioritization.md"
+      }
+     ],
+     "text": "Link every request to the customer record and, when relevant, note the segment or tier.[glcip: company]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "fbrev",
+       "label": "vendor",
+       "source": "/sources/featurebase-revenue-prioritization.md"
+      }
+     ],
+     "text": "Total revenue per request over distinct companies, each once.[fbrev: vendor]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "glcip",
+       "label": "company",
+       "source": "/sources/gitlab-customer-issues-prioritization.md"
+      }
+     ],
+     "text": "Treat customer labels and rankings as input to planning, not a strict order.[glcip: company]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/revenue-at-risk-by-feedback-theme.md",
+     "title": "Revenue at risk by feedback theme"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/areas/customer-success.md",
+     "title": "Customer success"
+    },
+    {
+     "path": "/areas/customer-support.md",
+     "title": "Customer support"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: customer success operations, with product."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/crm-administrator.md",
+     "title": "CRM administrator"
+    },
+    {
+     "path": "/roles/customer-success-operations.md",
+     "title": "Customer success operations"
+    },
+    {
+     "path": "/roles/data-scientist.md",
+     "title": "Data scientist"
+    }
+   ],
+   "path": "/failure-modes/feature-requests-ranked-by-mentions.md",
+   "questions": [
+    "SUP-Q11"
+   ],
+   "severity": "medium",
+   "signalled_by": [
+    {
+     "path": "/metrics/revenue-at-risk-by-feedback-theme.md",
+     "title": "Revenue at risk by feedback theme"
+    }
+   ],
+   "slug": "feature-requests-ranked-by-mentions",
+   "snag": null,
+   "stages": [
+    "/stages/delivery-customer-success.md"
+   ],
+   "templates": [],
+   "title": "Feature requests ranked by mentions"
+  },
+  {
+   "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
+      "enterprise"
+     ],
      "text": "Enterprise teams with low win rates carry higher multiples by value but fewer deals by count, spread over more quarters.[kenough: practitioner][sloft: vendor]"
     },
     {
@@ -3234,6 +3339,90 @@
     }
    ],
    "title": "Forecast by gut, with no category rules"
+  },
+  {
+   "applies_to": [],
+   "by_segment": [],
+   "cases": [],
+   "caused_by": [],
+   "causes": [],
+   "description": "Requests for features that sit on a higher plan, or that already shipped, are logged as product gaps, so packaging and adoption problems go to engineering.",
+   "effort": "S",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "glcip",
+       "label": "company",
+       "source": "/sources/gitlab-customer-issues-prioritization.md"
+      }
+     ],
+     "text": "Record the customer's plan (SKU) with every request.[glcip: company]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "unsourced",
+       "label": "none",
+       "source": null
+      },
+      {
+       "id": "pendo",
+       "label": "vendor",
+       "source": "/sources/pendo-feature-adoption-2019.md"
+      }
+     ],
+     "text": "Send requests for features on a higher plan to the account team as expansion, and requests for shipped features to enablement.[unsourced] A product-analytics vendor describes little-used features as ones that \"need to be improved, promoted, or retired\".[pendo: vendor]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/feature-gate-share.md",
+     "title": "Feature gate share"
+    }
+   ],
+   "gaps": [],
+   "occurs_in": [
+    {
+     "path": "/areas/customer-success.md",
+     "title": "Customer success"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: customer success operations."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/customer-success-operations.md",
+     "title": "Customer success operations"
+    },
+    {
+     "path": "/roles/data-scientist.md",
+     "title": "Data scientist"
+    }
+   ],
+   "path": "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+   "questions": [
+    "SUP-Q11"
+   ],
+   "severity": "medium",
+   "signalled_by": [
+    {
+     "path": "/metrics/feature-gate-share.md",
+     "title": "Feature gate share"
+    }
+   ],
+   "slug": "gated-or-shipped-features-logged-as-gaps",
+   "snag": null,
+   "stages": [
+    "/stages/delivery-customer-success.md"
+   ],
+   "templates": [],
+   "title": "Gated or shipped features logged as gaps"
   },
   {
    "applies_to": [],
@@ -11407,6 +11596,27 @@
   {
    "ask_if": [],
    "ask_if_invalid": [],
+   "follow_up": "if requests are counted by tickets or votes, ask who the top request's accounts are.",
+   "follow_up_questions": [],
+   "id": "SUP-Q11",
+   "listen_for": [
+    "/failure-modes/feature-requests-ranked-by-mentions.md",
+    "/failure-modes/gated-or-shipped-features-logged-as-gaps.md"
+   ],
+   "page": "/areas/customer-support.md",
+   "page_title": "Customer support",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/delivery-customer-success.md",
+   "text": "How do feature requests from tickets, calls and lost deals reach product? Can you say how many accounts, and how much ARR, are behind the top five, and which are already on a higher plan or already shipped?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
    "follow_up": "if \"it depends who you ask\", ask for three recent approved deals and who approved them.",
    "follow_up_questions": [],
    "id": "DDK-Q01",
@@ -17212,10 +17422,12 @@
   "/failure-modes/custom-deal-without-feasibility-check.md": "Custom deal sold without a feasibility check",
   "/failure-modes/decks-built-by-hand.md": "Decks built by hand",
   "/failure-modes/early-discounting.md": "Discounting before value is agreed",
+  "/failure-modes/feature-requests-ranked-by-mentions.md": "Feature requests ranked by mentions",
   "/failure-modes/fixed-coverage-rule.md": "Fixed coverage rule",
   "/failure-modes/forecast-bias.md": "Forecast bias: sandbagging and happy ears",
   "/failure-modes/forecast-call-on-stale-data.md": "Forecast call on stale data",
   "/failure-modes/forecast-without-category-rules.md": "Forecast by gut, with no category rules",
+  "/failure-modes/gated-or-shipped-features-logged-as-gaps.md": "Gated or shipped features logged as gaps",
   "/failure-modes/health-score-not-validated.md": "Health score never tested against churn",
   "/failure-modes/icp-not-in-data.md": "ICP not usable in data",
   "/failure-modes/idle-owned-accounts.md": "Accounts held but not worked",
@@ -17937,6 +18149,8 @@
    "failure_modes": [
     "/failure-modes/churn-not-classified.md",
     "/failure-modes/contact-only-at-renewal.md",
+    "/failure-modes/feature-requests-ranked-by-mentions.md",
+    "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
     "/failure-modes/health-score-not-validated.md",
     "/failure-modes/unclear-expansion-ownership.md"
    ],
@@ -18110,6 +18324,7 @@
    ],
    "code": "SUP",
    "failure_modes": [
+    "/failure-modes/feature-requests-ranked-by-mentions.md",
     "/failure-modes/sla-breaches-not-tracked.md",
     "/failure-modes/untiered-support-load.md"
    ],
@@ -18135,7 +18350,8 @@
     "SUP-Q07",
     "SUP-Q08",
     "SUP-Q09",
-    "SUP-Q10"
+    "SUP-Q10",
+    "SUP-Q11"
    ],
    "rubric": [
     {

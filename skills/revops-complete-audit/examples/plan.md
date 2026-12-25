@@ -2,7 +2,7 @@
 
 Profile: Horizontal SaaS, Hybrid motion, Hybrid pricing, Inside sales, Mid-market, Product-led growth (PLG), Sensitive data, Simple deals, Software platform.
 
-292 questions to ask, 18 skipped for this profile. Questions come from the wiki; each line names the page that owns it. Mark a failure mode as heard only when the answer or the evidence shows it.
+293 questions to ask, 18 skipped for this profile. Questions come from the wiki; each line names the page that owns it. Mark a failure mode as heard only when the answer or the evidence shows it.
 
 ## 1. Marketing and demand
 
@@ -473,6 +473,9 @@ Page: `references/wiki/areas/customer-support.md`
 - **SUP-Q10** If you use AI in support, what share of all conversations does it resolve without a person, and how many of those customers come back within a week?
   - Listen for: Support load with no tiers (`untiered-support-load`)
   - Follow-up: if only a vendor "resolution rate" is known, ask for its denominator.
+- **SUP-Q11** How do feature requests from tickets, calls and lost deals reach product? Can you say how many accounts, and how much ARR, are behind the top five, and which are already on a higher plan or already shipped?
+  - Listen for: Feature requests ranked by mentions (`feature-requests-ranked-by-mentions`); Gated or shipped features logged as gaps (`gated-or-shipped-features-logged-as-gaps`)
+  - Follow-up: if requests are counted by tickets or votes, ask who the top request's accounts are.
 
 ### Product delivery, onboarding and implementation
 

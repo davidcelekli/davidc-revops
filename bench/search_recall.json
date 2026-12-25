@@ -74,6 +74,10 @@
    "failure-modes/early-discounting.md"
   ],
   "export-drop": [],
+  "feedback-top-requests": [
+   "metrics/feature-gate-share.md",
+   "metrics/revenue-at-risk-by-feedback-theme.md"
+  ],
   "fit-vs-intent": [],
   "forecast-interval": [],
   "gross-margin-by-product": [],
@@ -211,11 +215,11 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.199,
-  "page_recall": 0.299,
-  "pages": 184,
-  "pages_found": 55,
-  "questions": 105,
-  "questions_complete": 14
+  "mrr": 0.2,
+  "page_recall": 0.306,
+  "pages": 186,
+  "pages_found": 57,
+  "questions": 106,
+  "questions_complete": 15
  }
 }

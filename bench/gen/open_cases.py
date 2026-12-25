@@ -257,6 +257,39 @@ def partner_inputs():
       ["P-4","Hesketh Labs","hesketh.example","AE-2","2026-11-02","2026-11-30","Closed Won","won","Closed",30000,"New Business","Partner Sourced","Alder Partners","Core",10,"Yes",""],
       ["P-5","Iverton Bank","iverton.example","AE-2","2026-09-01","2026-11-28","Closed Won","won","Closed",70000,"New Business","Partner Sourced","Cedar Cloud","Core",0,"No",""])
     return {"registrations.csv":regs,"opportunities.csv":opps,"config.json":{"timezone":"UTC","stage_values":{"Closed Won":"won","Closed Lost":"lost"}}}
+def feedback_inputs():
+    acc=table("account,account_domain,arr,currency,segment,plan,renewal_date",
+      ["Ashby Freight","ashby.example",120000,"USD","Enterprise","Enterprise","2027-02-15"],
+      ["Brackley Foods","brackley.example",60000,"USD","Mid-market","Pro","2027-08-01"],
+      ["Corran Health","corran.example",45000,"USD","Mid-market","Pro","2027-01-20"],
+      ["Dunmore Labs","dunmore.example",30000,"USD","SMB","Starter","2027-10-05"],
+      ["Elsworth Retail","elsworth.example",15000,"USD","SMB","Starter","2027-09-12"])
+    fb=table("id,account,account_domain,date,source,text,label,product_area,severity",
+      ["F-01","Ashby Freight","ashby.example","2026-10-02","ticket","Our ops team wants two-way sync with Salesforce","crm-sync","integrations",""],
+      ["F-02","Brackley Foods","brackley.example","2026-10-09","call","They keep asking when CRM sync both ways lands","crm-sync","integrations",""],
+      ["F-03","Corran Health","corran.example","2026-10-21","request","Please sync opportunity fields back into Salesforce","crm-sync","integrations",""],
+      ["F-04","Dunmore Labs","dunmore.example","2026-11-03","survey","Salesforce updates should flow back automatically","crm-sync","integrations",""],
+      ["F-05","Elsworth Retail","elsworth.example","2026-10-04","request","Edit many records at once from the list view","bulk-edit","workflow",""],
+      ["F-06","Elsworth Retail","elsworth.example","2026-10-11","ticket","Changing owners one record at a time takes hours","bulk-edit","workflow",""],
+      ["F-07","Elsworth Retail","elsworth.example","2026-10-19","call","Need a way to update fifty rows in one go","bulk-edit","workflow",""],
+      ["F-08","Elsworth Retail","elsworth.example","2026-10-28","survey","Mass update for status changes would save us a day a week","bulk-edit","workflow",""],
+      ["F-09","Elsworth Retail","elsworth.example","2026-11-06","request","Select several rows and change a field together","bulk-edit","workflow",""],
+      ["F-10","Elsworth Retail","elsworth.example","2026-11-15","ticket","Bulk editing tags is still missing for us","bulk-edit","workflow",""],
+      ["F-11","Brackley Foods","brackley.example","2026-10-14","call","Security review needs single sign-on before rollout","sso","security",""],
+      ["F-12","Dunmore Labs","dunmore.example","2026-11-01","ticket","Can we log in with Okta instead of passwords","sso","security",""],
+      ["F-13","Corran Health","corran.example","2026-11-12","request","Export of the audit trail for our compliance team","audit-log","security",""])
+    ent=table("feature,plans",["SSO","Enterprise"])
+    rel=table("feature,release_date",["Audit log export","2026-09-01"])
+    lost=table("deal_id,account,account_domain,amount,currency,loss_reason,loss_detail,close_date",
+      ["OPP-1","Fairlight Media","fairlight.example",50000,"USD","Product fit","Needed two-way Salesforce sync","2026-11-10"],
+      ["OPP-2","Glenrock Energy","glenrock.example",40000,"USD","Price","Budget cut this year","2026-11-18"])
+    themes={"themes":{"Salesforce two-way sync":{"labels":["crm-sync"],"keywords":["Salesforce sync"],"feature":"Salesforce two-way sync"},
+                      "Bulk edit":{"labels":["bulk-edit"],"keywords":["bulk edit"],"feature":"Bulk edit"},
+                      "SSO":{"labels":["sso"],"keywords":["single sign-on"],"feature":"SSO"},
+                      "Audit log export":{"labels":["audit-log"],"keywords":["audit log"],"feature":"Audit log export"}}}
+    cfg={"home_currency":"USD","plan_order":["Starter","Pro","Enterprise"],"product_loss_reasons":["Product fit"]}
+    return {"feedback.csv":fb,"accounts.csv":acc,"entitlements.csv":ent,"releases.csv":rel,"lost_deals.csv":lost,
+            "themes.json":themes,"config.json":cfg}
 def outbound_inputs():
     ct=table("contact_id,email,phone,name,account,account_domain,country,recipient_type,consent_basis,consent_date,consent_source,last_purchase_date,last_inquiry_date,list_source,role_relevant,channel,planned_send_date,template_id,owner,sender_domain,tps_ctps",
       ["C-1","ana@maple.example","","Ana Field","Maple Co","maple.example","CA","corporate","implied_inquiry","","","","2026-03-01","own","","email","2026-12-10","T-1","SDR-1","mail.lanternsoft.example",""],
@@ -355,6 +388,26 @@ def account_plays_cases():
     ]
 
 
+def feedback_themes_cases():
+    sync = row(theme="Salesforce two-way sync")
+    sold = row(kind="lost deal", id="OPP-1")
+    return feedback_inputs(), [
+        check("accounts-counted-once", "themes.csv", row(theme="Salesforce two-way sync", accounts="4", items="4")),
+        check("loud-account-ranked-low", "themes.csv", row(theme="Bulk edit", accounts="1", items="6", rank="4")),
+        check("gate-share-of-accounts", "feedback_themes_summary.json",
+              {"kind": "json_value", "pointer": "/metrics/feature_gate_share"}, number=0.4),
+        check("one-account-dominates", "feedback_themes_summary.json", ranked(id="FT-1-3")),
+        check("sync-revenue-behind-theme", "themes.csv", {**row(theme="Salesforce two-way sync"), "field": "arr"},
+              number=255000),
+        check("request-already-on-higher-plan", "themes.csv", row(theme="SSO", **{"class": "gated"})),
+        check("request-already-shipped", "themes.csv", row(theme="Audit log export", **{"class": "shipped"})),
+        check("real-gap-decoy", "themes.csv", flagged("themes.csv", "theme", "Salesforce two-way sync", "class", "gated|shipped"),
+              absent=True, requires=sync),
+        check("product-loss-linked", "connections.csv", sold),
+        check("price-loss-decoy", "connections.csv", row(kind="lost deal", id="OPP-2"), absent=True, requires=sold),
+    ]
+
+
 def scenarios():
     return [
         ("marketpilot", "lead-lifecycle", "transactional", "2026-12-08", lead_cases()),
@@ -371,6 +424,7 @@ def scenarios():
         ("alderchannel", "partner-deals", "subscription", "2026-12-08", partner_deals_cases()),
         ("lanternsend", "outbound-compliance", "subscription", "2026-12-08", outbound_compliance_cases()),
         ("tarnbook", "account-plays", "subscription", "2026-12-08", account_plays_cases()),
+        ("quarrybell", "feedback-themes", "subscription", "2026-12-31", feedback_themes_cases()),
     ]
 
 

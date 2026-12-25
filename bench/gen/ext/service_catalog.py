@@ -220,6 +220,12 @@ LATE = {
     "partner-registration-rules-not-enforced": [
         ("DDK-Q12", "Nobody at booking. We paid a reseller margin last quarter on a registration that had expired two months before the close.",
          "Deal desk, at booking: approved, unexpired and first for that account, or no partner discount. Two were refused last quarter.")],
+    "feature-requests-ranked-by-mentions": [
+        ("SUP-Q11", "By votes in the portal. One customer filed forty tickets about dark mode, so that tops the roadmap list; nobody knows which accounts or how much ARR sit behind the others.",
+         "Each request is linked to its CRM account, and the review sees how many accounts and how much ARR ask for each theme, counting a loud account once.")],
+    "gated-or-shipped-features-logged-as-gaps": [
+        ("SUP-Q11", "Everything goes in as a gap. Half the SSO requests came from Starter customers, and SSO is in Enterprise; audit export shipped in August and is still on the list.",
+         "Before a request counts as a gap we check the customer's plan and the release notes. Requests for a feature on a higher plan go to the account manager.")],
 }
 LATE_SICK, LATE_WELL = 4, 2
 ANSWERS.update({m: rows[0] for m, rows in LATE.items()})

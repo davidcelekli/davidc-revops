@@ -32,6 +32,7 @@ files and interview answers and leaves CRM and other operational systems read-on
 | Partner deal registrations and credit: protection terms, first to register, credit and discount backed by a registration, approval times, marketplace and booking reconciliation | `revops-partner-deals` |
 | Before an outbound send: consent by country and recipient type, suppression deadlines, template content, bulk sender authentication, rules of engagement on owned accounts (not legal advice) | `revops-outbound-compliance` |
 | Why deals are won and lost, loss-reason quality, competitors | `revops-win-loss` |
+| Customer feedback themes by distinct accounts and ARR, gap vs gated vs shipped, quarter-on-quarter change, gaps tied to losses and renewals | `revops-feedback-themes` |
 | Discount, approval and booked-vs-billed checks on deal data | `revops-deal-desk` |
 | Pricing a quote, producing an order form, checking the catalogue and price rules | `revops-cpq` |
 | Reading terms out of signed contracts and order forms | `revops-contract-extract` |

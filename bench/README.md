@@ -182,7 +182,7 @@ and fixes the snapshot date. The generator validates the keys and writes them se
 scratch=$(mktemp -d)
 python3 -m bench.gen.open_cases --out "$scratch/fixtures"
 python3 bench/run_skills.py --run-id open --data "$scratch/fixtures/data" --keys "$scratch/fixtures/keys" \
-  --out "$scratch/runs" --skills lead-lifecycle,quota-capacity,billing-collections,onboarding-support,marketing-performance,win-loss,complete-audit,deal-inspection,partner-deals,outbound-compliance,account-plays
+  --out "$scratch/runs" --skills lead-lifecycle,quota-capacity,billing-collections,onboarding-support,marketing-performance,win-loss,complete-audit,deal-inspection,partner-deals,outbound-compliance,account-plays,feedback-themes
 python3 bench/make_cases.py --run-dir "$scratch/runs/open"
 python3 bench/report.py --cases "$scratch/runs/open/cases" --slot candidate \
   --baselines "$scratch/baselines" --out "$scratch/report"
@@ -201,6 +201,7 @@ python3 bench/report.py --cases "$scratch/runs/open/cases" --slot candidate \
 | Partner channel (partner deals) | Credit and discount on a registration that expired before close; a second partner registering the same account later versus the first; partner-sourced credit with no registration versus credit fully backed |
 | Outbound send (outbound compliance) | Canadian implied consent from an inquiry outside six months versus inside; a UK sole trader on a bought list versus a UK corporate address; an address on the suppression list |
 | Account book (account plays) | A red-health account with low seat use takes protect, not expand; a hand-raise and usage over the threshold start expand plays; intent alone and a renewal hold start none |
+| Customer feedback (feedback themes) | Four accounts asking once each outrank one account asking six times, and the one loud account is flagged; a request already on a higher plan and one already shipped versus a real gap; a product-fit loss that names the theme versus a price loss |
 
 The audit scenarios supply interview judgments and maturity levels. They verify routing to cited findings,
 ranking, scoring coverage and action packaging. [Recommendation review](AUDIT-EVAL.md) describes an independent
@@ -278,6 +279,14 @@ cell, so stale entries get noticed.
 ## Key changes
 
 Changes to what a key expects, with the reason. Each is made in `bench/gen`, never by hand in `bench/keys`.
+
+- **2026-12-24, feedback themes in the audit interviews.** The two failure modes added with the feedback
+  themes skill (feature requests ranked by mentions; gated or shipped features logged as gaps) are planted
+  as late modes in `bench/gen/ext/service_catalog.py`, heard at SUP-Q11: eight cohort-3 companies show one
+  and four give the look-alike. No other company's plan changes. In the eight, the extra finding moves the
+  later ranks down by one, and where it ties another finding or makes a fourth quick fix, the rank or
+  30-day-window check that is no longer certain is dropped (gridovar 3, mainfrost 2, otavelle 1, podrelle 3).
+  All other checks are unchanged.
 
 - **2026-12-11, open win/loss stage-fit locator.** The public fixture encodes the Price-before-Proposal
   and Budget-in-Discovery rule from the win/loss method and the wiki's sales-stage truth criteria.

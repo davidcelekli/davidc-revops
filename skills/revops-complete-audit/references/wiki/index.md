@@ -67,10 +67,12 @@ license: MIT
 * [Custom deal sold without a feasibility check](failure-modes/custom-deal-without-feasibility-check.md) - A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.
 * [Decks built by hand](failure-modes/decks-built-by-hand.md) - All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.
 * [Discounting before value is agreed](failure-modes/early-discounting.md) - Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.
+* [Feature requests ranked by mentions](failure-modes/feature-requests-ranked-by-mentions.md) *(draft)* - Customer requests in tickets, calls and lost deals are counted as mentions with no account or revenue behind them, so the loudest customer sets the list.
 * [Fixed coverage rule](failure-modes/fixed-coverage-rule.md) - Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.
 * [Forecast bias: sandbagging and happy ears](failure-modes/forecast-bias.md) - Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.
 * [Forecast call on stale data](failure-modes/forecast-call-on-stale-data.md) - The weekly forecast call runs before the pipeline is updated and cleaned, so the number rests on old close dates, stages and amounts.
 * [Forecast by gut, with no category rules](failure-modes/forecast-without-category-rules.md) - Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.
+* [Gated or shipped features logged as gaps](failure-modes/gated-or-shipped-features-logged-as-gaps.md) *(draft)* - Requests for features that sit on a higher plan, or that already shipped, are logged as product gaps, so packaging and adoption problems go to engineering.
 * [Health score never tested against churn](failure-modes/health-score-not-validated.md) - The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.
 * [ICP not usable in data](failure-modes/icp-not-in-data.md) - The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.
 * [Accounts held but not worked](failure-modes/idle-owned-accounts.md) - Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.
@@ -168,6 +170,7 @@ license: MIT
 * [Enablement content usage](metrics/enablement-content-usage.md) - How much of the enablement library reps actually use, and on which deals: opens of playbooks, SOPs and battlecards by rep, page and open opportunity. Also called: content adoption.
 * [Expansion headroom](metrics/expansion-headroom.md) *(draft)* - List-price value an account could still buy: products it doesn't own, seats used beyond those licensed, and the gap to a higher edition, reported per axis and in total. Also called: whitespace, wallet gap.
 * [Expansion rate](metrics/expansion-rate.md) *(draft)* - Expansion ARR (upsell, cross-sell and price rises) from customers paying at the start of a 12-month window, as a share of their starting ARR. Also called: gross expansion rate, expansion ARR rate.
+* [Feature gate share](metrics/feature-gate-share.md) *(draft)* - Share of accounts raising feedback whose request is for a feature on a higher plan than theirs. Also called: gated request share.
 * [First response time](metrics/first-response-time.md) - Time from a customer raising a support ticket to the first human reply, reported by support tier against that tier's target. Also called: FRT, first reply time.
 * [Forecast accuracy](metrics/forecast-accuracy.md) - How far the forecast made at a fixed point in a period was from the actual result, measured the same way every period. Also called: forecast error.
 * [Forecast category conversion](metrics/forecast-category-conversion.md) - For each forecast category (commit, best case, pipeline), the share of its value at a fixed point in the period that closed won in the period.
@@ -214,6 +217,7 @@ license: MIT
 * [Remaining performance obligations (RPO and cRPO)](metrics/remaining-performance-obligations.md) - Contracted revenue not yet recognised; cRPO is the part expected within 12 months. Also called: RPO, cRPO, contracted backlog.
 * [Renewal opportunity lead time](metrics/renewal-opportunity-lead-time.md) - Days between a renewal opportunity being created (or first worked) and the end of the contract term it renews.
 * [Rep ramp time](metrics/rep-ramp-time.md) - How long a new seller takes to reach full, steady-state productivity, and the ramp curve on the way. Also called: ramp time, time to productivity.
+* [Revenue at risk by feedback theme](metrics/revenue-at-risk-by-feedback-theme.md) *(draft)* - ARR, and ARR renewing soon, of the distinct accounts that raised each customer feedback theme; each account once per theme, never summed across themes. Also called: revenue behind a feature request, feedback theme ARR.
 * [Rule of 40](metrics/rule-of-40.md) - Revenue growth rate plus profit margin; 40% or more is the target for scaled software companies.
 * [Runway](metrics/runway.md) - Months until cash runs out at the current net burn. Also called: cash runway.
 * [SaaS quick ratio](metrics/saas-quick-ratio.md) - Recurring revenue gained (new plus expansion) divided by recurring revenue lost (churn plus contraction) in a period. Also called: quick ratio.
@@ -572,6 +576,7 @@ license: MIT
 * [FCA Final Notice: The Royal Bank of Scotland plc and National Westminster Bank Plc (2014)](sources/fca-rbs-natwest-mortgage-final-notice-2014.md)
 * [FCC: stop unwanted robocalls and texts; TCPA revocation order (2026)](sources/fcc-tcpa-robocalls-texts.md)
 * [FDIC OIG (reposting DOJ): Wells Fargo agrees to pay $3 billion (2020)](sources/fdic-oig-wells-fargo-3b-2020.md)
+* [Featurebase help: prioritizing requests using customer and company data](sources/featurebase-revenue-prioritization.md)
 * [The Rule of 40% For a Healthy SaaS Company](sources/feld-rule-of-40-2015.md)
 * [Fessler v. IBM (US Court of Appeals, Fourth Circuit, 2020)](sources/fessler-v-ibm-2020.md)
 * [Few: Bullet graph design specification](sources/few-bullet-graph-spec-2013.md)
@@ -644,6 +649,7 @@ license: MIT
 * [GitLab Handbook (deleted 2024): customer advocacy sales support](sources/gitlab-customer-advocacy-sales-support-2024.md)
 * [GitLab Handbook: customer assurance activities](sources/gitlab-customer-assurance.md)
 * [GitLab Handbook: customer health scoring](sources/gitlab-customer-health-scoring.md)
+* [GitLab Handbook: customer issues prioritization framework](sources/gitlab-customer-issues-prioritization.md)
 * [GitLab Handbook: sales guide to collaborating with legal](sources/gitlab-customer-negotiations.md)
 * [GitLab Handbook: deal desk and order management KPI results](sources/gitlab-deal-desk-kpis.md)
 * [GitLab Handbook: Deal Desk](sources/gitlab-deal-desk.md)
@@ -855,6 +861,7 @@ license: MIT
 * [PayPal FY2025 earnings release](sources/paypal-results-fy25.md)
 * [Pedowitz Group: how to write a sales and marketing SLA both teams respect](sources/pedowitz-sla-blog-2026.md)
 * [Pedowitz Group: what SLAs should exist between sales and marketing](sources/pedowitz-sla-guide.md)
+* [Pendo: 2019 Feature Adoption Report announcement](sources/pendo-feature-adoption-2019.md)
 * [Stop the Meeting Madness](sources/perlow-hadley-eun-meeting-madness-2017.md)
 * [Default Alive or Default Dead?](sources/pg-default-alive-2015.md)
 * [Planet Labs: 10-Q for the quarter ended 31 October 2026](sources/planet-labs-10q-q3-fy2027.md)

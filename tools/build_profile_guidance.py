@@ -33,7 +33,7 @@ TAILORED = (
     "revops-deal-inspection", "revops-icp-scoring", "revops-lead-lifecycle", "revops-marketing-performance",
     "revops-onboarding-support", "revops-partner-deals", "revops-pipeline-health-forecast",
     "revops-quota-capacity", "revops-renewals", "revops-stage-conversion", "revops-territories",
-    "revops-win-loss",
+    "revops-win-loss", "revops-feedback-themes",
     "revops-cpq",   # TypeScript: scripts/lib/profile.ts is its port of revops_profile.py, checked against it by a test
 )
 # Skills left as they are, and why (the PR and SKILL.md say the same).

@@ -381,6 +381,8 @@ METRIC_GROUP = {
     "opportunity-stage-conversion": "opportunities that entered each stage in the same period",
     "opportunity-win-rate": "opportunities closed in the period",
     "partner-credit-coverage": "won deals in the period with partner credit or a partner discount",
+    "revenue-at-risk-by-feedback-theme": "accounts that raised each feedback theme, each once",
+    "feature-gate-share": "accounts with a feature request in the period",
     "pipeline-coverage": "open pipeline due to close in the period, against the target still to win",
     "pipeline-per-sdr": "SDR-sourced opportunities accepted by an AE, per ramped SDR",
     "pqa-to-opportunity-rate": "accounts that passed the product-usage threshold in the period",
@@ -1078,7 +1080,7 @@ REPORT_NAMES = {
     "revops-billing-collections": "billing and collections", "revops-onboarding-support": "onboarding and support",
     "revops-renewals": "renewals", "revops-territories": "territories", "revops-quota-capacity": "quota and capacity",
     "revops-crm-data-audit": "CRM data audit", "revops-call-notes-to-crm": "call notes", "revops-deal-inspection": "deal evidence review", "revops-account-plays": "account plays", "revops-partner-deals": "partner deals", "revops-outbound-compliance": "outbound send check", "revops-board-deck-check": "board deck check",
-    "revops-dashboards": "dashboards"}
+    "revops-dashboards": "dashboards", "revops-feedback-themes": "feedback themes"}
 RE_REPORT = re.compile(r"(?:skill-runs/)?(?<![\w-])(%s)(?![\w-])(/(?=[\w.-]+\.(?:csv|json|md)\b))?" % "|".join(
     sorted(map(re.escape, REPORT_NAMES), key=len, reverse=True)))
 

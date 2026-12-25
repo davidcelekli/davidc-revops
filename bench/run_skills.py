@@ -52,7 +52,7 @@ SKILL_ORDER = ["pipeline-forecast", "data-audit", "icp-scoring", "deal-desk", "t
                "deal-journeys", "cpq", "doc-extract", "call-notes", "claim-check", "dashboards",
                "lead-lifecycle", "quota-capacity", "billing-collections", "onboarding-support",
                "marketing-performance", "win-loss", "complete-audit",
-               "deal-inspection", "partner-deals", "outbound-compliance", "account-plays"]
+               "deal-inspection", "partner-deals", "outbound-compliance", "account-plays", "feedback-themes"]
 
 # Single-run Python skills: (flag, [accepted file names in <data>/<slug>/<skill>/]) in argv order.
 INPUTS = {
@@ -129,6 +129,11 @@ INPUTS = {
                   ("--send-log", ["send_log.csv"]), ("--templates", ["templates.csv"]),
                   ("--accounts", ["accounts.csv"]), ("--sender-profile", ["sender_profile.csv"]),
                   ("--config", ["config.json"])]},
+    "feedback-themes": {
+        "script": "revops-feedback-themes/scripts/feedback_themes.py", "as_of": True,
+        "files": [("--feedback", ["feedback.csv"]), ("--accounts", ["accounts.csv"]), ("--lost-deals", ["lost_deals.csv"]),
+                  ("--entitlements", ["entitlements.csv"]), ("--releases", ["releases.csv"]),
+                  ("--objections", ["objections.csv"]), ("--themes", ["themes.json"]), ("--config", ["config.json"])]},
     "account-plays": {
         "script": "revops-account-plays/scripts/account_plays.py", "as_of": True,
         "files": [("--accounts", ["accounts.csv"]), ("--catalog", ["catalog.csv"]), ("--signals", ["signals.csv"]),

@@ -41,6 +41,7 @@ EXPECTED = {
     "revops-onboarding-support", "revops-renewals", "revops-territories", "revops-quota-capacity",
     "revops-crm-data-audit", "revops-call-notes-to-crm", "revops-board-deck-check", "revops-dashboards",
     "revops-deal-inspection", "revops-account-plays", "revops-partner-deals", "revops-outbound-compliance",
+    "revops-feedback-themes",
 }
 LOCATE_KINDS = {"csv", "json", "json_list"}
 

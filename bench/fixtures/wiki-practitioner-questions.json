@@ -1004,6 +1004,16 @@
   "review": "Join won partner-credited deals to their registrations and check status, term and conflicts on the booking date in the programme's time zone. Report the share backed by an active, first registration and list exceptions for approval."
  },
  {
+  "id": "feedback-top-requests",
+  "question": "Product says the top request is whatever has the most tickets and votes. How do we rank customer feedback so the roadmap review sees what is really at stake?",
+  "skill": "revops-feedback-themes",
+  "pages": [
+   "metrics/revenue-at-risk-by-feedback-theme.md",
+   "metrics/feature-gate-share.md"
+  ],
+  "review": "Count each account once per theme and show the ARR behind it, renewals due soon and product-fit losses that name it. Mark requests already on a higher plan or already shipped apart from real gaps, and flag a theme carried by one loud account."
+ },
+ {
   "id": "canada-sequence-consent",
   "question": "Our SDRs want to load a bought list of Canadian and UK contacts into next week's sequence. What should we check first?",
   "skill": "revops-outbound-compliance",

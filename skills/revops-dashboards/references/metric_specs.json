@@ -435,6 +435,17 @@
    "window": "trailing_12m"
   },
   {
+   "id": "revops.delivery-customer-success.feature_gate_share",
+   "slug": "feature-gate-share",
+   "title": "Feature gate share",
+   "synonyms": [
+    "gated request share"
+   ],
+   "additivity": "non_additive",
+   "unit": "percent",
+   "window": "stated"
+  },
+  {
    "id": "revops.delivery-customer-success.first_response_time",
    "slug": "first-response-time",
    "title": "First response time",
@@ -930,6 +941,18 @@
    "additivity": "non_additive",
    "unit": "months",
    "window": "cohort_life"
+  },
+  {
+   "id": "revops.delivery-customer-success.revenue_at_risk_by_feedback_theme",
+   "slug": "revenue-at-risk-by-feedback-theme",
+   "title": "Revenue at risk by feedback theme",
+   "synonyms": [
+    "revenue behind a feature request",
+    "feedback theme ARR"
+   ],
+   "additivity": "additive",
+   "unit": "currency",
+   "window": "stated"
   },
   {
    "id": "revops.revops-operating-system.rule_of_40",

@@ -1,4 +1,4 @@
-"""Smoke the eleven newer skills through their CLI and the benchmark adapter."""
+"""Smoke the twelve newer skills through their CLI and the benchmark adapter."""
 
 import csv
 import io
@@ -21,7 +21,7 @@ class OpenCasesTest(unittest.TestCase):
             bundle = root / "fixtures"
             open_cases.generate(bundle)
             skills = sorted({scenario[1] for scenario in open_cases.scenarios()})
-            self.assertEqual(len(skills), 11)
+            self.assertEqual(len(skills), 12)
             for run in ("original", "reformatted"):
                 if run == "reformatted":
                     self.reformat_exports(bundle / "data")

@@ -9496,6 +9496,229 @@
      "path": "metrics.owned_account_touch_rate"
     }
    ]
+  },
+  {
+   "name": "revops-feedback-themes",
+   "entrypoint": "scripts/feedback_themes.py",
+   "runtime": "python3",
+   "stages": [
+    4,
+    5
+   ],
+   "questions": [
+    "Which customer feedback themes have the most accounts and ARR behind them, counting each account once?",
+    "Which requested features already sit on a higher plan, or have already shipped?",
+    "Which product gaps are tied to product-fit losses and to renewals due soon?",
+    "Is any theme's share of accounts changing from one quarter to the next?",
+    "Can the feedback data be trusted: unmatched items, duplicates, one loud account, one source only?"
+   ],
+   "inputs": [
+    {
+     "key": "feedback",
+     "flag": "--feedback",
+     "required": true,
+     "files": [
+      "feedback.csv",
+      "feedback.xlsx"
+     ],
+     "what": "Feedback export: id, account or domain, date, source, text, label",
+     "skill_folder_only": true
+    },
+    {
+     "key": "accounts",
+     "flag": "--accounts",
+     "required": false,
+     "files": [
+      "accounts.csv",
+      "accounts.xlsx"
+     ],
+     "what": "Account list: account or domain, ARR, currency, segment, plan, renewal date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "lost_deals",
+     "flag": "--lost-deals",
+     "required": false,
+     "files": [
+      "lost_deals.csv"
+     ],
+     "what": "Lost deals: deal ID, account, amount, loss reason and detail, close date",
+     "skill_folder_only": true
+    },
+    {
+     "key": "entitlements",
+     "flag": "--entitlements",
+     "required": false,
+     "files": [
+      "entitlements.csv"
+     ],
+     "what": "Features and the plans that include them",
+     "skill_folder_only": true
+    },
+    {
+     "key": "releases",
+     "flag": "--releases",
+     "required": false,
+     "files": [
+      "releases.csv"
+     ],
+     "what": "Features and their release dates",
+     "skill_folder_only": true
+    },
+    {
+     "key": "themes",
+     "flag": "--themes",
+     "required": false,
+     "files": [
+      "themes.json"
+     ],
+     "what": "Theme map from the prep run: each theme's labels, keywords and feature",
+     "skill_folder_only": true
+    },
+    {
+     "key": "config",
+     "flag": "--config",
+     "required": false,
+     "files": [
+      "config.json"
+     ],
+     "what": "Config from the prep run: home currency and rates, renewal window, plan order, product-fit loss reasons",
+     "skill_folder_only": true
+    }
+   ],
+   "command": "python3 {skill_dir}/scripts/feedback_themes.py --feedback {feedback} [--accounts {accounts}] [--lost-deals {lost_deals}] [--entitlements {entitlements}] [--releases {releases}] [--themes {themes}] [--config {config}] --out {out}",
+   "auto_run": true,
+   "auto_run_reason": "deterministic on exports; without a theme map each label is a theme, and checks without their file are marked not assessed",
+   "outputs": [
+    "report.md",
+    "themes.csv",
+    "theme_accounts.csv",
+    "trend.csv",
+    "connections.csv",
+    "unmatched.csv",
+    "feedback_themes_summary.json"
+   ],
+   "sample_data": "sample-data/feedback.csv",
+   "notes": "Read-only: nothing is written to a CRM, ticketing tool or roadmap. Accounts count once per theme and theme revenue is never added together; other currencies are converted only with a configured rate. A renewal that raised a gap is not churn risk by itself. Not mapped: FT-1-1, FT-1-2, FT-1-4, FT-1-5 (data trust), FT-5-1 (trend), FT-6-1, FT-6-2 (connections), FT-SEC-1 (instruction-like text in a cell).",
+   "crosswalk": [
+    {
+     "check": "FT-1-3",
+     "defined_at": "scripts/feedback_themes.py",
+     "locate": {
+      "file": "feedback_themes_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "FT-1-3"
+      }
+     },
+     "ran": {
+      "file": "feedback_themes_summary.json",
+      "kind": "json",
+      "path": "theme_rows"
+     },
+     "failure_modes": [
+      "feature-requests-ranked-by-mentions"
+     ],
+     "metrics": [
+      "revenue-at-risk-by-feedback-theme"
+     ],
+     "questions": [
+      "SUP-Q11"
+     ]
+    },
+    {
+     "check": "FT-3-1",
+     "defined_at": "scripts/feedback_themes.py",
+     "locate": {
+      "file": "feedback_themes_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "FT-3-1"
+      }
+     },
+     "ran": {
+      "file": "feedback_themes_summary.json",
+      "kind": "json",
+      "path": "metrics.revenue_at_risk_by_theme"
+     },
+     "failure_modes": [
+      "feature-requests-ranked-by-mentions"
+     ],
+     "metrics": [
+      "revenue-at-risk-by-feedback-theme"
+     ],
+     "questions": [
+      "SUP-Q11"
+     ]
+    },
+    {
+     "check": "FT-4-1",
+     "defined_at": "scripts/feedback_themes.py",
+     "locate": {
+      "file": "feedback_themes_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "FT-4-1"
+      }
+     },
+     "ran": {
+      "file": "feedback_themes_summary.json",
+      "kind": "json",
+      "path": "metrics.feature_gate_share"
+     },
+     "failure_modes": [
+      "gated-or-shipped-features-logged-as-gaps"
+     ],
+     "metrics": [
+      "feature-gate-share"
+     ],
+     "questions": [
+      "SUP-Q11"
+     ]
+    },
+    {
+     "check": "FT-4-2",
+     "defined_at": "scripts/feedback_themes.py",
+     "locate": {
+      "file": "feedback_themes_summary.json",
+      "kind": "json_list",
+      "path": "findings",
+      "match": {
+       "id": "FT-4-2"
+      }
+     },
+     "ran": {
+      "file": "feedback_themes_summary.json",
+      "kind": "json",
+      "path": "theme_rows"
+     },
+     "failure_modes": [
+      "gated-or-shipped-features-logged-as-gaps"
+     ],
+     "metrics": [
+      "feature-gate-share"
+     ],
+     "questions": [
+      "SUP-Q11"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "metric": "feature-gate-share",
+     "file": "feedback_themes_summary.json",
+     "kind": "json",
+     "path": "metrics.feature_gate_share"
+    },
+    {
+     "metric": "revenue-at-risk-by-feedback-theme",
+     "file": "themes.csv",
+     "kind": "csv"
+    }
+   ]
   }
  ],
  "interview_only": [
