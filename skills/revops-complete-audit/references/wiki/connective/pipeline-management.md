@@ -77,7 +77,7 @@ sources:
   - { id: atlassian, resource: /sources/atlassian-10k-fy2026.md }
   - { id: snowflake, resource: /sources/snowflake-10k-fy2026.md }
   - { id: phsales, resource: /sources/posthog-handbook-new-sales.md }
-  - { id: phcrm, resource: /sources/posthog-handbook-crm.md }
+  - { id: phcrm, resource: /sources/posthog-crm-handbook.md }
   - { id: duoblog, resource: /sources/duolingo-resurrected-users-2017.md }
   - { id: ugout, resource: /sources/usergems-outreach-case.md }
   - { id: uggh, resource: /sources/usergems-greenhouse-case.md }

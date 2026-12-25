@@ -127,9 +127,10 @@ bench/reports/<id>` passes or fails the run. Don't run the skills or the gate on
 
 ### The regression ratchet in CI
 
-Every pull request runs all skills on five worlds (ashgrove, voltumi, tradozzle, shiftaloe, scaffoldine), one CI job
-each. The jobs grade with `bench/adapter.py` alone, so they don't need Gradia. Together the five worlds cover 1,024 of
-the 1,042 skill and finding pairs. `bench/ratchet.json` records, for each of the 100 worlds, the number of gated checks
+Every pull request runs all skills on nine worlds (ashgrove, voltumi, tradozzle, shiftaloe, scaffoldine, byrovand,
+mopsworth, spotvelde, synthellor), one CI job each. The jobs grade with `bench/adapter.py` alone, so they don't need
+Gradia. Together the nine worlds cover all 1,042 skill and finding pairs; the last four were chosen as the fewest worlds
+that cover the 18 pairs the first five miss. `bench/ratchet.json` records, for each of the 100 worlds, the number of gated checks
 per skill and the ids of the checks that fail in the frozen baseline. `python3 bench/ratchet.py check --run-dir
 bench/out/<id>` exits 1 when any of these happen:
 

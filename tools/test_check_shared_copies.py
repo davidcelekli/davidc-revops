@@ -96,6 +96,19 @@ class SharedCopies(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(out, "")
 
+    def test_a_companion_name_is_grouped_only_beside_its_companion(self):
+        tree(self.root, {"skills/a/scripts/date_order.py": "D\n", "skills/a/scripts/test_date_order.py": "T\n",
+                         "skills/b/scripts/date_order.py": "D\n", "skills/b/scripts/test_date_order.py": "T\n",
+                         "skills/c/scripts/test_date_order.py": "its own test\n"})
+        code, out = self.main()
+        self.assertEqual(code, 0)
+        self.assertIn("test_date_order.py: 2 identical copies", out)
+        tree(self.root, {"skills/b/scripts/test_date_order.py": "T, edited\n"})
+        code, out = self.main()
+        self.assertEqual(code, 1)
+        self.assertIn("skills/b/scripts/test_date_order.py", out)
+        self.assertNotIn("skills/c/", out)
+
     def test_the_repository_itself_has_no_drift(self):
         report = csc.run(csc.ROOT)
         self.assertEqual(report["drifted"], 0, report)

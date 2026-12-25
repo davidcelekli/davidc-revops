@@ -867,7 +867,6 @@ license: MIT
 * [PostHog Handbook: contract rules](sources/posthog-contract-rules.md)
 * [PostHog Handbook: how sales uses the CRM](sources/posthog-crm-handbook.md)
 * [PostHog Handbook: customer support](sources/posthog-customer-support.md)
-* [PostHog handbook: managing our CRM](sources/posthog-handbook-crm.md)
 * [PostHog handbook: new business sales](sources/posthog-handbook-new-sales.md)
 * [PostHog Handbook: customer health tracking](sources/posthog-health-tracking.md)
 * [PostHog Handbook: managing contracts](sources/posthog-managing-contracts.md)

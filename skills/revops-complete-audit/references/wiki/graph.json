@@ -9756,17 +9756,6 @@
       ]
     },
     {
-      "path": "/sources/posthog-handbook-crm.md",
-      "type": "Source",
-      "title": "PostHog handbook: managing our CRM",
-      "description": "PostHog's public handbook page on CRM rules, including loss reasons, duplicates and following up lost renewals.",
-      "status": "draft",
-      "tags": [
-        "source",
-        "revival-replan-comp-law"
-      ]
-    },
-    {
       "path": "/sources/posthog-handbook-new-sales.md",
       "type": "Source",
       "title": "PostHog handbook: new business sales",
@@ -26471,7 +26460,7 @@
     },
     {
       "from": "/connective/pipeline-management.md",
-      "to": "/sources/posthog-handbook-crm.md",
+      "to": "/sources/posthog-crm-handbook.md",
       "rel": "cites",
       "note": "phcrm"
     },
@@ -31799,7 +31788,7 @@
     },
     {
       "from": "/failure-modes/lost-deals-never-reopened.md",
-      "to": "/sources/posthog-handbook-crm.md",
+      "to": "/sources/posthog-crm-handbook.md",
       "rel": "cites",
       "note": "phcrm"
     },
@@ -54911,7 +54900,7 @@
     },
     {
       "from": "/templates/lost-deal-revisit-rules.md",
-      "to": "/sources/posthog-handbook-crm.md",
+      "to": "/sources/posthog-crm-handbook.md",
       "rel": "cites",
       "note": "phcrm"
     },

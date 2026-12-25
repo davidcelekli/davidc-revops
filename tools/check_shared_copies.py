@@ -31,7 +31,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # every file under the search roots with this basename.
 SHARED_NAMES = ("revops_labels.py", "test_revops_labels.py", "push_to_redash.py", "date_order.py",
                 "revops_profile.py", "test_revops_profile.py", "case_match.py",
-                "close_export.py")
+                "close_export.py", "test_date_order.py")
+# A name that is shared only where its companion file sits in the same folder: test_date_order.py is the shared
+# test of date_order.py, while skills that read dates their own way keep a test of their own under that name.
+COMPANIONS = {"test_date_order.py": "date_order.py"}
 SEARCH_ROOTS = ("skills", "examples")
 # A group whose file one skill owns: that copy is the right version, whatever most copies say, so --sync
 # spreads the owner's change instead of voting it down (16 skill copies would always outvote it).
@@ -46,7 +49,7 @@ def find_groups(root, names=SHARED_NAMES, search_roots=SEARCH_ROOTS):
             dirnames[:] = sorted(d for d in dirnames if not d.startswith(".") and d != "node_modules"
                                  and d != "__pycache__")
             for name in filenames:
-                if name in groups:
+                if name in groups and (name not in COMPANIONS or COMPANIONS[name] in filenames):
                     groups[name].append(os.path.relpath(os.path.join(dirpath, name), root))
     return {name: sorted(paths) for name, paths in groups.items()}
 

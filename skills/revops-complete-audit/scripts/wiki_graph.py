@@ -622,6 +622,7 @@ def lint(root, today=None):
         if path not in linked and t not in ("Glossary", "Reading List", "Overview"):
             backlog.append((path, "isolated: nothing links to or from it"))
 
+    errors += lint_duplicates(pages, edges)
     errors += lint_metric_specs(root, pages)
     errors += lint_routing(root, pages)
 
@@ -629,6 +630,49 @@ def lint(root, today=None):
     for f in stale_files:
         errors.append(("/" + f, "out of date: run 'wiki_graph.py build'"))
     return {"pages": len(pages), "edges": len(edges), "errors": errors, "backlog": backlog}
+
+
+# ---------------------------------------------------------------- duplicates
+
+def source_key(url):
+    """A Source page's resource URL reduced to what identifies the document: no scheme, 'www.', fragment or
+    trailing slash, case-folded host and path. Two Source pages with the same key describe one document."""
+    m = re.match(r"^\s*(?:[a-z][a-z0-9+.-]*://)?([^/?#]*)([^?#]*)(\?[^#]*)?", str(url or ""), re.I)
+    if not m or not m.group(1):
+        return None
+    host = m.group(1).lower()
+    host = host[4:] if host.startswith("www.") else host
+    return host + m.group(2).rstrip("/").lower() + (m.group(3) or "")
+
+
+def lint_duplicates(pages, edges):
+    """One home per fact: no two Source pages for the same document, no two pages of a type with the same
+    title, and no relation stated twice on one page."""
+    errors, seen_src, seen_title, seen_edge = [], {}, {}, set()
+    for path, pg in sorted(pages.items()):
+        h, t = pg["header"], pg["header"].get("type")
+        if t == "Source":
+            key = source_key(h.get("resource"))
+            if key in seen_src:
+                errors.append((path, "describes the same document as %s (%s): merge them into one Source page"
+                               % (seen_src[key], h.get("resource"))))
+            elif key:
+                seen_src[key] = path
+        title = re.sub(r"[^a-z0-9]+", " ", str(h.get("title") or "").lower()).strip()
+        if title:
+            if (t, title) in seen_title:
+                errors.append((path, "same title as %s: give each %s page its own title, or merge them"
+                               % (seen_title[(t, title)], t)))
+            else:
+                seen_title[(t, title)] = path
+    for e in edges:
+        if e["rel"] in BUILT_IN:
+            continue
+        k = (e["from"], e["rel"], e["to"])
+        if k in seen_edge:
+            errors.append((e["from"], "relation stated twice: %s %s" % (e["rel"], e["to"])))
+        seen_edge.add(k)
+    return errors
 
 
 # ---------------------------------------------------------------- metric specs

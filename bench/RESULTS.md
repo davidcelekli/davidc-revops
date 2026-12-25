@@ -6,7 +6,7 @@ The baseline was frozen again on main at `1dd14e74`, after pull requests #31 to 
 with no errors. By the adapter's pass rule, 200,175 of the 200,279 gated checks pass. The 104 failures are in
 marketing-performance (48, MQL acceptance), lead-lifecycle (38 pipeline per SDR, 15 average value by currency),
 territories, doc-extract and renewals (1 each). They are listed in `bench/ratchet.json`, and CI fails when any other
-check stops passing on the five worlds it runs ([how the ratchet works](README.md#the-regression-ratchet-in-ci)).
+check stops passing on the nine worlds it runs ([how the ratchet works](README.md#the-regression-ratchet-in-ci)).
 
 ## Round 3 (17 December 2026): 100 companies, all 19 skills
 
