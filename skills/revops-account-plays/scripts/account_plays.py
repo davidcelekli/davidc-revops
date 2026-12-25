@@ -751,10 +751,10 @@ def decide(a, sigs, conts, holds, hr, cfg, as_of, ccy):
             add("hand_raise", when=latest["hand_raise"]["age"])
             trigger.append("hand_raise")
         if usage_q:
-            add("usage_pqa", value=usage_q["value"], when=usage_q["age"], t=f"{thr:g}")
+            add("usage_pqa", value=usage_q["value"], when=usage_q["age"], t=num(thr))
             trigger.append("usage_pqa")
         if hr["seats_over"] > 0:
-            add("seat_overuse", value=hr["seats_over"], t=f"{a['seats_licensed']:g}")
+            add("seat_overuse", value=hr["seats_over"], t=num(a["seats_licensed"]))
             trigger.append("seat_overuse")
         if "job_change" in latest:
             add("job_change", value=latest["job_change"]["value"] or "(unnamed)", when=latest["job_change"]["age"])
@@ -763,7 +763,7 @@ def decide(a, sigs, conts, holds, hr, cfg, as_of, ccy):
             add("hand_raise", when=latest["hand_raise"]["age"])
             trigger.append("hand_raise")
         if usage_q:
-            add("usage_pqa", value=usage_q["value"], when=usage_q["age"], t=f"{thr:g}")
+            add("usage_pqa", value=usage_q["value"], when=usage_q["age"], t=num(thr))
             trigger.append("usage_pqa")
         if "job_change" in latest:
             add("job_change", value=latest["job_change"]["value"] or "(unnamed)", when=latest["job_change"]["age"])
@@ -845,8 +845,8 @@ def analyse(accts, catalog, signals, contacts, holds, cfg, as_of, ccy, notes):
         decisions[aid] = (a, hr, d)
         hrows.append({"account_id": aid, "account": a["account"], "owner": a["owner"], "is_customer": "yes" if a["customer"] else "no",
                       "products_not_owned": "; ".join(hr["products_not_owned"]), "product_headroom": num(hr["product_headroom"]),
-                      "seats_licensed": "" if a["seats_licensed"] is None else f"{a['seats_licensed']:g}",
-                      "seats_used": "" if a["seats_used"] is None else f"{a['seats_used']:g}",
+                      "seats_licensed": num(a["seats_licensed"]),
+                      "seats_used": num(a["seats_used"]),
                       "seat_use": "" if hr["seat_use"] is None else hr["seat_use"], "seats_over": hr["seats_over"],
                       "seats_unused": hr["seats_unused"], "seat_price": num(hr["seat_price"]),
                       "seat_headroom": num(hr["seat_headroom"]), "edition": a["edition"],

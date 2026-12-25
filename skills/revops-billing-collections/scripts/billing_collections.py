@@ -1476,8 +1476,9 @@ def usage_billing(contracts, usage, ledger, as_of, cfg):
                 row["flag"] = "Underbilled usage"
                 row["unbilled"] = round(billable - x, 2)
                 implied = x / over_units if over_units else None
+                fmt = ".0f" if implied and abs(implied) >= 1000 else ".4g"   # .4g writes 12,500 as 1.25e+04
                 row["what"] = (f"invoiced {money(x, ccy, 2)} against {money(billable, ccy, 2)}" +
-                               (f": an implied rate of {implied:.4g} against the contract's {rate}" if implied else ""))
+                               (f": an implied rate of {implied:{fmt}} against the contract's {rate}" if implied else ""))
             rows.append(row)
     rate = {}
     for ccy in sorted({r["currency"] for r in rows}):

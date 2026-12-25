@@ -92,5 +92,14 @@ class AnyCurrencyCode(unittest.TestCase):
             self.assertIsNone(m.plain_number(text), repr(text))
 
 
+class LongQuantities(unittest.TestCase):
+    def test_a_comma_decimal_quantity_keeps_every_digit(self):
+        """1.234.567 units was rewritten as 1.23457e+06 and read back as 1,234,570."""
+        rows = [{"quantity": q, "net_price": "1.100,25", "discount_pct": "12,5"} for q in ("1.234.567", "2.345.678,5", "12,5")]
+        m.convert_decimals(rows, "deals", {})
+        self.assertEqual([m.num(r["quantity"]) for r in rows], [1234567, 2345678.5, 12.5])
+        self.assertEqual(rows[0]["discount_pct"], "12.5")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -66,5 +66,15 @@ class DateOrder(unittest.TestCase):
         self.assertEqual(self.read("31/02/2026", "03/25/2026", "04/05/2026"), ["31/02/2026", "2026-03-25", "2026-04-05"])
 
 
+class LongNumbersInBandLabels(unittest.TestCase):
+    def test_band_cutoffs_are_written_in_full(self):
+        """A cutoff of 1,234,568 was written 1.23457e+06."""
+        rows = [{"_raw": {"cards": str(v)}} for v in (100, 250000, 1234567, 1234568, 1234569, 2500000, 7654321, 9000000)]
+        m.setup_extra_attributes({"extra_attributes": ["cards"]}, rows)
+        self.addCleanup(m.setup_extra_attributes, {}, [])
+        labels = [m.extra_band("extra:cards", v) for v in ("100", "250000", "1234568", "9000000")]
+        self.assertEqual(labels, ["under 250000", "250000 to under 1234568", "1234568 to under 2500000", "2500000 or more"])
+
+
 if __name__ == "__main__":
     unittest.main()

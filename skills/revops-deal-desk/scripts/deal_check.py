@@ -438,7 +438,7 @@ def convert_decimals(rows, label, notes):
             got = split_money(v.replace("%", ""))
             val = money_value(got[1], "comma") if got else None
             if val is not None:
-                r[c] = f"{got[0] * val:g}" + ("%" if pct else "")
+                r[c] = f"{got[0] * val:.15g}" + ("%" if pct else "")
 
 
 def fx_setup(policy, tables):
