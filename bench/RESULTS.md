@@ -1,5 +1,13 @@
 # Test, eval and benchmark results
 
+## Baseline refreeze (25 December 2026)
+
+The baseline was frozen again on main at `0f69fe46`, after pull requests #43 to #50, which added the feedback themes
+skill and more tests. The skills ran 17,340 jobs with no crashes, and Gradia graded all 203,666 cases with no errors.
+The ratchet passes on all 100 worlds: 200,261 of the 200,365 gated checks pass, and the 104 failures are the same
+ones listed in `bench/ratchet.json` since the last refreeze. Pull requests #51 to #53, merged after `0f69fe46`, change
+no skill code.
+
 ## Baseline refreeze (24 December 2026)
 
 The baseline was frozen again on main at `1dd14e74`, after pull requests #31 to #42. Gradia graded all 203,580 cases
