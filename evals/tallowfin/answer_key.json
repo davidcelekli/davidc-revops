@@ -143,6 +143,8 @@
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/tallowfin/pipeline --out out/evals/tallowfin/dashboard",
   "revops-partner-deals": "python3 skills/revops-partner-deals/scripts/partner_deals.py --registrations evals/tallowfin/partner-deals/registrations.csv --opportunities evals/tallowfin/partner-deals/opportunities.csv --bookings evals/tallowfin/partner-deals/bookings.csv --config evals/tallowfin/partner-deals/config.json --as-of 2026-11-30 --out out/evals/tallowfin/partner-deals",
   "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/tallowfin/deal-inspection/opportunities.csv --evidence evals/tallowfin/deal-inspection/evidence.csv --previous evals/tallowfin/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/tallowfin/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/tallowfin/deal-inspection",
+  "revops-billing-collections": "python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices evals/tallowfin/billing-collections/invoices.csv --payments evals/tallowfin/billing-collections/payments.csv --contracts evals/tallowfin/billing-collections/contracts.csv --deals evals/tallowfin/billing-collections/deals.csv --chases evals/tallowfin/billing-collections/chases.csv --finance evals/tallowfin/billing-collections/finance.csv --as-of 2026-11-30 --out out/evals/tallowfin/billing-collections",
+  "revops-renewals": "python3 skills/revops-renewals/scripts/renewals.py --contracts evals/tallowfin/renewals/contracts.csv --arr-movements evals/tallowfin/renewals/arr_movements.csv --signals evals/tallowfin/renewals/health_signals.csv --contacts evals/tallowfin/renewals/contacts.csv --as-of 2026-11-30 --out out/evals/tallowfin/renewals",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/tallowfin/cpq/products.csv --rules evals/tallowfin/cpq/price_rules.csv --quote evals/tallowfin/cpq/quote_within_limit.json --out out/evals/tallowfin/cpq/within_limit",
   "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/tallowfin/cpq/within_limit/priced_quote.json --out out/evals/tallowfin/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/tallowfin/cpq/within_limit_doc/document.pdf --out out/evals/tallowfin/doc-extract"
  },
@@ -5697,6 +5699,1048 @@
      },
      "field": "sentence",
      "op": "any_true"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-ageing",
+   "skill": "revops-billing-collections",
+   "pattern": "every open invoice in its ageing bucket, with its collection flag",
+   "what": "9 invoices are open on 2026-11-30. Planted: INV-40102 75 days past due, last chased 40 days ago; INV-40109 61 days past due, chased by an automated reminder, no owner; INV-40110 60 days past due, no owner (edge: not yet over 60); INV-40095 90 days past due, owned and chased (edge: still 61-90); INV-40094 91 days past due, owned and chased (edge: first day of 91+); INV-40114 40 days past due, disputed, owned and chased. Every other open invoice is under 31 days past due and carries no flag.",
+   "records": [
+    "INV-40102",
+    "INV-40109",
+    "INV-40110",
+    "INV-40095",
+    "INV-40094",
+    "INV-40114"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/ar_ageing.csv",
+     "expected": "expected_billing_collections_ar_ageing.csv",
+     "key": "invoice_id",
+     "columns": [
+      "open_balance",
+      "days_past_due",
+      "bucket",
+      "flags"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-ageing-edges",
+   "skill": "revops-billing-collections",
+   "pattern": "invoices set on a day boundary of the ageing rules",
+   "what": "Over 30 days past due before Not chased, over 60 before No owner, 91 days for the 91+ bucket: INV-40110 60 days past due, no owner (edge: not yet over 60); INV-40095 90 days past due, owned and chased (edge: still 61-90); INV-40094 91 days past due, owned and chased (edge: first day of 91+).",
+   "records": [
+    "INV-40110",
+    "INV-40095",
+    "INV-40094"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/ar_ageing.csv",
+     "key": "invoice_id",
+     "ids": [
+      "INV-40110"
+     ],
+     "where": {
+      "bucket": "31-60",
+      "flags": ""
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/ar_ageing.csv",
+     "key": "invoice_id",
+     "ids": [
+      "INV-40095"
+     ],
+     "where": {
+      "bucket": "61-90",
+      "flags": ""
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/ar_ageing.csv",
+     "key": "invoice_id",
+     "ids": [
+      "INV-40094"
+     ],
+     "where": {
+      "bucket": "91+",
+      "flags": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-schedule",
+   "skill": "revops-billing-collections",
+   "pattern": "recurring invoices against each contract's schedule",
+   "what": "64 contracts with a schedule (pay-as-you-go has none). C-00219 was invoiced twice for one period (INV-40118 and INV-40119); C-00380 (deal OP00380, started 2026-07-27) has never been invoiced; C-00595 starts 2027-01-01. Every other contract is billed in full, in advance; one-time fees and usage invoices are not counted.",
+   "records": [
+    "C-00219",
+    "C-00380",
+    "C-00595"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/contract_billing.csv",
+     "expected": "expected_billing_collections_contract_billing.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "periods_due",
+      "scheduled_to_date",
+      "recurring_billed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-first-invoice",
+   "skill": "revops-billing-collections",
+   "pattern": "closed won to first invoice for every won deal",
+   "what": "64 won deals. OP00144 first invoiced 45 days after billing could start; OP00137 first invoiced 30 days after billing could start (edge: not over 30); OP00201 first invoiced 31 days after billing could start; OP00380 never invoiced; OP00595 starts later. The rest are invoiced on the day billing can start.",
+   "records": [
+    "OP00144",
+    "OP00137",
+    "OP00201",
+    "OP00380",
+    "OP00595"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/first_invoice.csv",
+     "expected": "expected_billing_collections_first_invoice.csv",
+     "key": "deal_id",
+     "columns": [
+      "flag",
+      "days_to_first_invoice",
+      "first_invoice_id"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-terms-long",
+   "skill": "revops-billing-collections",
+   "pattern": "invoices on terms longer than net 30",
+   "what": "1 contract(s) on net 45: C-00144.",
+   "records": [
+    "C-00144"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "billing-collections/billing_summary.json",
+     "path": "long_payment_terms",
+     "match": {
+      "contract_id": "C-00144"
+     },
+     "field": "terms_days",
+     "op": "eq",
+     "value": 45
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-recon",
+   "skill": "revops-billing-collections",
+   "pattern": "a month where billings don't tie to finance's revenue and deferred revenue",
+   "what": "In 2026-08 finance's revenue is off by 102,139.92 against billings of 851,166.00 (12%). Every other month ties exactly (billings = revenue + change in deferred revenue).",
+   "records": [
+    "2026-08"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/bookings_billings_revenue.csv",
+     "key": "period",
+     "ids": [
+      "2026-08"
+     ],
+     "where": {
+      "grain": "month",
+      "currency": "USD",
+      "flag": "Reconciliation gap"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-dso",
+   "skill": "revops-billing-collections",
+   "pattern": "DSO at the last closed month end, countback and simple",
+   "what": "At 2026-10-31 AR is 142,704.00; countback DSO 36.6 days, simple 48.7 (card payments taken on the day left out). Under the vendor median of 59.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "billing-collections/dso.csv",
+     "where": {
+      "month_end": "2026-10-31",
+      "currency": "USD"
+     },
+     "expect": {
+      "dso_countback": 36.61,
+      "dso_simple": 48.72
+     },
+     "tol": 0.1
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-dso-sample",
+   "skill": "revops-billing-collections",
+   "pattern": "the DSO sample size at the last closed month end",
+   "what": "24 invoices issued 2026-08 to 2026-10 count toward DSO, so the 2026-10-31 row reads \"ok\" (fewer than 10 is a small sample).",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/dso.csv",
+     "key": "month_end",
+     "ids": [
+      "2026-10-31"
+     ],
+     "where": {
+      "currency": "USD",
+      "sample": "ok"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-BC-findings",
+   "skill": "revops-billing-collections",
+   "pattern": "how many findings of each kind fire",
+   "what": "Not chased 1, No owner 1, Disputed 1, Schedule overbilled 1, Billing not set up 1, Won, not invoiced 1, Late first invoice 2, Reconciliation gap 1, Long payment terms 1. No other kind should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Not chased"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "No owner"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Failed payment"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Disputed"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Unbilled usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Underbilled usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billed above usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Commitment used up"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Early renewal"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Slow burn"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule underbilled"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule overbilled"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Short last period"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billing not set up"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Possible double billing"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Won, not invoiced"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Late first invoice"
+     },
+     "count": 2
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Reconciliation gap"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Usage terms missing"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Long payment terms"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "DSO above median"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-RN-calendar",
+   "skill": "revops-renewals",
+   "pattern": "the renewal calendar for every contract",
+   "what": "160 contracts, 138 open: status, renewal date, days and bucket (0-30 days T-30, 31-60 T-60, 61-90 T-90, then Later; negative Past renewal), notice deadline (renewal date minus notice days, or whole months back) and days to it. Buckets: Past renewal 1, T-30 7, T-60 4, T-90 10, Later 117. On a bucket edge: RN-0023 day 30, RN-0037 day 90, RN-0038 day 91.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/renewal_calendar.csv",
+     "expected": "expected_renewals_calendar.csv",
+     "key": "contract_id",
+     "columns": [
+      "status",
+      "renewal_date",
+      "days_to_renewal",
+      "bucket",
+      "notice_deadline",
+      "deadline_status",
+      "days_to_deadline"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "contracts",
+     "op": "eq",
+     "value": 160
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "open",
+     "op": "eq",
+     "value": 138
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "buckets",
+     "op": "eq",
+     "value": {
+      "Past renewal": 1,
+      "T-30": 7,
+      "T-60": 4,
+      "T-90": 10,
+      "Later": 117
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-RN-missed",
+   "skill": "revops-renewals",
+   "pattern": "notice windows already missed",
+   "what": "16 open contracts whose notice deadline has passed while the renewal date has not (13 of them auto-renew, so a Missed window trap), including RN-0038 (deadline yesterday). Renewal dates tie, so each id is checked on its own.",
+   "records": [
+    "RN-0016",
+    "RN-0017",
+    "RN-0018",
+    "RN-0019",
+    "RN-0020",
+    "RN-0022",
+    "RN-0023",
+    "RN-0024",
+    "RN-0026",
+    "RN-0027",
+    "RN-0028",
+    "RN-0032",
+    "RN-0033",
+    "RN-0034",
+    "RN-0036",
+    "RN-0038"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0016"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0017"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0018"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0019"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0020"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0022"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0023"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0024"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0026"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0027"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0028"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0032"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0033"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0034"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0036"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0038"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0017"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0018"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0019"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0020"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0022"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0023"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0026"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0027"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0028"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0032"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0033"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0036"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0038"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-RN-deadlines",
+   "skill": "revops-renewals",
+   "pattern": "notice deadlines due soon and close",
+   "what": "6 deadlines today or within 14 days (due soon), 11 auto-renewing contracts with the deadline today or within 30 days (Deadline close). Edges: deadline today RN-0044 (both lists); day 14 RN-0025 (due soon); day 15 RN-0054 (not due soon); day 30 RN-0045 (close); day 31 RN-0040 (not close). The day-15 and day-31 contracts are checked through the calendar only: no check type tests that an id is absent from a JSON list.",
+   "records": [
+    "RN-0044",
+    "RN-0025",
+    "RN-0054",
+    "RN-0045",
+    "RN-0040"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0025"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0029"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0030"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0031"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0041"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0044"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0029"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0030"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0031"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0037"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0041"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0044"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0045"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0047"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0048"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0051"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0052"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-RN-byhand",
+   "skill": "revops-renewals",
+   "pattern": "notices to count by hand, and business-day readings",
+   "what": "auto-renewing with no notice period, renewing within 180 days: RN-0060; business-day notice: no date computed, and the rough reading (notice x 7/5 back) falls within 30 days, so At risk if business days: RN-0035; notice of '3 months' counted back in whole calendar months: RN-0036. 1 contract At risk if business days.",
+   "records": [
+    "RN-0060",
+    "RN-0035",
+    "RN-0036"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.at_risk_if_business_days",
+     "op": "contains",
+     "value": "RN-0035"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0060"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0035"
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0036"
+     ],
+     "where": {
+      "deadline_status": "computed"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-RN-renewed",
+   "skill": "revops-renewals",
+   "pattern": "renewed, ended and unconfirmed contracts",
+   "what": "RN-0003 status Renewed; RN-0010 a successor starting on its renewal date, same product, same value; RN-0007 a successor naming it in renews_contract, signed 60 days after it ended; RN-0009 a successor worth 49% of it: not a renewal, so the old one is past renewal: confirm status; 18 churned customers' contracts marked 'Not renewed' are ended.",
+   "records": [
+    "RN-0003",
+    "RN-0010",
+    "RN-0007",
+    "RN-0009"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0003"
+     ],
+     "where": {
+      "status": "renewed (status column)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0010"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0111)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0007"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0095)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0009"
+     ],
+     "where": {
+      "status": "past renewal: confirm status"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0061",
+      "RN-0014",
+      "RN-0065",
+      "RN-0064",
+      "RN-0062",
+      "RN-0005",
+      "RN-0011",
+      "RN-0001",
+      "RN-0002",
+      "RN-0055",
+      "RN-0008",
+      "RN-0004",
+      "RN-0015",
+      "RN-0021",
+      "RN-0012",
+      "RN-0013",
+      "RN-0043",
+      "RN-0006"
+     ],
+     "contains": {
+      "status": "ended"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-RN-uplift",
+   "skill": "revops-renewals",
+   "pattern": "planned renewal prices against the cap and escalator",
+   "what": "24 open contracts with a planned price: 1 Below escalator, 2 Over cap, 1 Uplift not applied, 20 Within cap. Planted: RN-0137 over the cap; RN-0048 a large renewal over the cap; RN-0109 exactly at the cap (within it); RN-0106 flat: uplift not applied; RN-0070 under its 3% escalator; RN-0094 exactly at its 3% escalator.",
+   "records": [
+    "RN-0137",
+    "RN-0048",
+    "RN-0109",
+    "RN-0106",
+    "RN-0070",
+    "RN-0094"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/uplift.csv",
+     "expected": "expected_renewals_uplift.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "uplift_pct",
+      "over_cap_amount",
+      "short_of_escalator_amount"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-RN-atrisk",
+   "skill": "revops-renewals",
+   "pattern": "accounts at risk, their band and tier",
+   "what": "82 accounts listed (28 action, 54 watch): red, or a champion who left or has been quiet over 60 days. Planted: Lindalholdings champion left, green score: action; Linvenretail champion quiet exactly 60 days: not flagged, not listed; Halostworks champion quiet 61 days, green: watch; Ravharttrading quiet champion plus late payment (a weak signal) on a green account: action; Pellintrading red, low seat use and usage, champion active: action; Fenlinindustries score exactly 60 with an active champion: yellow, not listed. Accounts first paying from June 2026 are not band-checked (new-account rule).",
+   "records": [
+    "Lindalholdings",
+    "Linvenretail",
+    "Halostworks",
+    "Ravharttrading",
+    "Pellintrading",
+    "Fenlinindustries"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/at_risk.csv",
+     "expected": "expected_renewals_at_risk.csv",
+     "key": "account",
+     "columns": [
+      "band",
+      "tier",
+      "health_score"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-RN-retention",
+   "skill": "revops-renewals",
+   "pattern": "trailing 12-month and quarterly NRR and GRR",
+   "what": "Accounts paying on 2025-10-01, followed to 2026-09-30: NRR 100.2%, GRR 88.6% on 5,321,249 USD from 55 accounts, 7 churned. 2026-Q3 alone: NRR 101.3%, GRR 99.1%.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "trailing_12m",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 5321249,
+      "nrr_pct": 100.2,
+      "grr_pct": 88.6,
+      "logos_start": 55,
+      "logos_churned": 7
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "quarter",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 10272775,
+      "nrr_pct": 101.3,
+      "grr_pct": 99.1,
+      "logos_start": 108,
+      "logos_churned": 1
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "retention.headline.period",
+     "op": "eq",
+     "value": "2026-Q3"
     }
    ]
   }

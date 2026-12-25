@@ -1,0 +1,39 @@
+contract_id,status,renewal_date,days_to_renewal,bucket,notice_deadline,deadline_status,days_to_deadline
+RN-0001,renewed (successor RN-0007),2026-01-19,-315,,?,?,?
+RN-0002,renewed (status column),2026-07-21,-132,,?,?,?
+RN-0003,past renewal: confirm status,2026-08-10,-112,Past renewal,2026-07-11,computed,-142
+RN-0004,open,2026-12-12,12,T-30,2026-10-13,computed,-48
+RN-0005,open,2026-12-12,12,T-30,2026-10-13,computed,-48
+RN-0006,open,2026-12-17,17,T-30,2026-11-20,computed,-10
+RN-0007,open,2027-01-19,50,T-60,2026-11-20,computed,-10
+RN-0008,open,2027-01-20,51,T-60,2026-12-15,computed,15
+RN-0009,open,2027-02-01,63,T-90,2026-12-31,computed,31
+RN-0010,?,2027-03-08,98,,?,?,?
+RN-0011,?,2027-03-13,103,,?,?,?
+RN-0012,open,2027-03-15,105,Later,2026-11-30,computed,0
+RN-0013,?,2027-03-19,109,,?,?,?
+RN-0014,open,2027-03-27,117,Later,2026-11-29,computed,-1
+RN-0015,open,2027-04-04,125,Later,2026-12-20,?,20
+RN-0016,open,2027-04-11,132,Later,2026-12-14,computed,14
+RN-0017,open,2027-04-24,145,Later,2027-02-23,computed,85
+RN-0018,open,2027-04-27,148,Later,2026-12-30,computed,30
+RN-0019,open,2027-05-06,157,Later,2027-02-02,?,64
+RN-0020,open,2027-05-08,159,Later,2027-03-09,computed,99
+RN-0021,open,2027-05-16,167,Later,,?,
+RN-0022,open,2027-05-21,172,Later,2027-03-22,computed,112
+RN-0023,open,2027-05-23,174,Later,2027-03-24,computed,114
+RN-0024,open,2027-06-07,189,Later,2027-04-08,computed,129
+RN-0025,open,2027-06-07,189,Later,2027-04-08,computed,129
+RN-0026,open,2027-07-04,216,Later,2027-05-05,computed,156
+RN-0027,open,2027-07-05,217,Later,2027-05-06,computed,157
+RN-0028,open,2027-07-19,231,Later,2027-05-20,computed,171
+RN-0029,open,2027-07-21,233,Later,2027-05-22,computed,173
+RN-0030,open,2027-07-26,238,Later,2027-05-27,computed,178
+RN-0031,open,2027-08-21,264,Later,2027-07-22,computed,234
+RN-0032,open,2027-09-16,290,Later,2027-08-17,computed,260
+RN-0033,open,2027-10-16,320,Later,2027-08-17,computed,260
+RN-0034,open,2027-10-25,329,Later,2027-08-26,computed,269
+RN-0035,open,2027-10-31,335,Later,2027-09-01,computed,275
+RN-0036,open,2027-11-01,336,Later,2027-09-02,computed,276
+RN-0037,open,2027-11-17,352,Later,2027-09-18,computed,292
+RN-0038,open,2027-11-24,359,Later,2027-09-25,computed,299

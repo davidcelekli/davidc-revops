@@ -1,0 +1,60 @@
+invoice_id,account,contract_id,deal_id,invoice_date,due_date,period_start,period_end,amount,currency,type,charge_type,status,payment_method,credits_invoice_id,units,unit_rate,owner,dispute,notes
+INV-40001,Venrilhealth,C-00041,OP00041,2025-06-10,2025-07-10,2025-06-10,2025-06-10,17010.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40002,Venrilhealth,C-00041,OP00041,2025-06-10,2025-07-10,2025-06-10,2026-06-09,31188.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40003,Tulbriinsurance,C-00053,OP00053,2025-07-12,2025-08-11,2025-07-12,2025-07-12,18000.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40004,Tulbriinsurance,C-00053,OP00053,2025-07-12,2025-08-11,2025-07-12,2026-07-11,48000.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40005,Scohoninsurance,C-00047,OP00047,2025-07-14,2025-08-13,2025-07-14,2025-07-14,46926.00,USD,invoice,services,paid,bank transfer,,,,Wim Caldcote,,one-time services
+INV-40006,Scohoninsurance,C-00047,OP00047,2025-07-14,2025-08-13,2025-07-14,2026-07-13,72996.00,USD,invoice,subscription,paid,bank transfer,,,,Wim Caldcote,,
+INV-40007,Tanmermutual,C-00049,OP00049,2025-07-25,2025-08-24,2025-07-25,2025-07-25,54000.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40008,Tanmermutual,C-00049,OP00049,2025-07-25,2025-08-24,2025-07-25,2026-07-24,24000.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40009,Honbribank,C-00048,OP00048,2025-08-03,2025-09-02,2025-08-03,2025-08-03,30888.00,USD,invoice,services,paid,bank transfer,,,,Wim Caldcote,,one-time services
+INV-40010,Honbribank,C-00048,OP00048,2025-08-03,2025-09-02,2025-08-03,2026-08-02,18024.00,USD,invoice,subscription,paid,bank transfer,,,,Wim Caldcote,,
+INV-40011,Honpeminsurance,C-00052,OP00052,2025-08-14,2025-09-13,2025-08-14,2025-08-14,30960.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40012,Honpeminsurance,C-00052,OP00052,2025-08-14,2025-09-13,2025-08-14,2026-08-13,20640.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40013,Casdowbank,,OP00050,2025-10-02,2025-11-01,2025-08-23,2025-08-23,33984.00,USD,invoice,services,paid,bank transfer,,,,Wim Caldcote,,one-time services
+INV-40014,Rilvengroup,C-00060,OP00060,2025-10-26,2025-11-25,2025-10-26,2025-10-26,34920.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40015,Rilvengroup,C-00060,OP00060,2025-10-26,2025-11-25,2025-10-26,2026-10-25,23280.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40016,Casmerbank,C-00068,OP00068,2025-11-24,2025-12-24,2025-11-24,2025-11-24,16776.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40017,Casmerbank,C-00068,OP00068,2025-11-24,2025-12-24,2025-11-24,2026-11-23,22368.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40018,Honpeminsurance,C-00071,OP00071,2025-12-13,2026-01-12,2025-12-13,2025-12-13,66816.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40019,Honpeminsurance,C-00071,OP00071,2025-12-13,2026-01-12,2025-12-13,2026-12-12,22272.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40020,Castanenergy,C-00065,OP00065,2025-12-19,2026-01-18,2025-12-19,2025-12-19,33372.00,USD,invoice,services,paid,bank transfer,,,,Wim Caldcote,,one-time services
+INV-40021,Castanenergy,C-00065,OP00065,2025-12-19,2026-01-18,2025-12-19,2026-12-18,33372.00,USD,invoice,subscription,paid,bank transfer,,,,Wim Caldcote,,
+INV-40022,Brimermutual,C-00073,OP00073,2026-01-22,2026-02-21,2026-01-22,2026-01-22,72000.00,USD,invoice,services,paid,bank transfer,,,,Wim Caldcote,,one-time services
+INV-40023,Brimermutual,C-00073,OP00073,2026-01-22,2026-02-21,2026-01-22,2027-01-21,24000.00,USD,invoice,subscription,paid,bank transfer,,,,Wim Caldcote,,
+INV-40024,Honrilenergy,C-00077,OP00077,2026-02-06,2026-03-08,2026-02-06,2026-02-06,67968.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40025,Honrilenergy,C-00077,OP00077,2026-02-06,2026-03-08,2026-02-06,2027-02-05,22656.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40026,Pemcasretail,C-00083,OP00083,2026-03-11,2026-04-10,2026-03-11,2026-03-11,51786.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40027,Pemcasretail,C-00083,OP00083,2026-03-11,2026-04-10,2026-03-11,2027-03-10,48912.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40028,Tultanbank,C-00082,OP00082,2026-03-13,2026-04-12,2026-03-13,2026-03-13,72000.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40029,Tultanbank,C-00082,OP00082,2026-03-13,2026-04-12,2026-03-13,2027-03-12,33000.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40030,Merpemenergy,C-00084,OP00084,2026-03-26,2026-04-25,2026-03-26,2026-03-26,16848.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40031,Merpemenergy,C-00084,OP00084,2026-03-26,2026-04-25,2026-03-26,2027-03-25,39312.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40032,Scohonhealth,C-00074,OP00074,2026-04-05,2026-05-05,2026-04-05,2026-04-05,15516.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40033,Scohonhealth,C-00074,OP00074,2026-04-05,2026-05-05,2026-04-05,2027-04-04,72408.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40034,Merdowhealth,C-00099,OP00099,2026-04-15,2026-05-15,2026-04-15,2026-04-15,18000.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40035,Merdowhealth,C-00099,OP00099,2026-04-15,2026-05-15,2026-04-15,2027-04-14,51000.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40036,Tulbriinsurance,C-00110,OP00110,2026-05-09,2026-06-08,2026-05-09,2026-05-09,69120.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40037,Tulbriinsurance,C-00110,OP00110,2026-05-09,2026-06-08,2026-05-09,2027-05-08,31680.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40038,Scotaninsurance,C-00095,OP00095,2026-05-10,2026-06-09,2026-05-10,2026-05-10,16776.00,USD,invoice,services,paid,bank transfer,,,,Wim Caldcote,,one-time services
+INV-40039,Scotaninsurance,C-00095,OP00095,2026-05-10,2026-06-09,2026-05-10,2027-05-09,41940.00,USD,invoice,subscription,paid,bank transfer,,,,Wim Caldcote,,
+INV-40040,Dowmergroup,C-00094,OP00094,2026-05-25,2026-06-24,2026-05-25,2026-05-25,15642.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40041,Dowmergroup,C-00094,OP00094,2026-05-25,2026-06-24,2026-05-25,2027-05-24,46920.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40042,Scomermutual,C-00097,OP00097,2026-06-01,2026-07-01,2026-06-01,2026-06-01,16848.00,USD,invoice,services,paid,bank transfer,,,,Wim Caldcote,,one-time services
+INV-40043,Scomermutual,C-00097,OP00097,2026-06-01,2026-07-01,2026-06-01,2027-05-31,22464.00,USD,invoice,subscription,paid,bank transfer,,,,Wim Caldcote,,
+INV-40044,Caslakenergy,C-00116,OP00116,2026-06-10,2026-07-10,2026-06-10,2026-06-10,67896.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40045,Caslakenergy,C-00116,OP00116,2026-06-10,2026-07-10,2026-06-10,2027-06-09,50928.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40046,Briscohealth,C-00107,OP00107,2026-06-16,2026-07-16,2026-06-16,2026-06-16,36000.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40047,Briscohealth,C-00107,OP00107,2026-06-16,2026-07-16,2026-06-16,2027-06-15,57000.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40048,Merbrihealth,,OP00113,2026-06-27,2026-07-27,2026-06-27,2026-06-27,68040.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40049,Lakbrienergy,,OP00098,2026-07-05,2026-08-04,2026-07-05,2026-07-05,16794.00,USD,invoice,services,paid,bank transfer,,,,Wim Caldcote,,one-time services
+INV-40050,Venrilmedia,C-00122,OP00122,2026-07-08,2026-08-07,2026-07-08,2026-07-08,17082.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40051,Venrilmedia,C-00122,OP00122,2026-07-08,2026-08-07,2026-07-08,2027-07-07,22776.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40052,Tulbriinsurance,,OP00120,2026-07-12,2026-08-11,2026-07-12,2026-07-12,67248.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40053,Dowscoenergy,C-00111,OP00111,2026-07-23,2026-08-22,2026-07-23,2026-07-23,18000.00,USD,invoice,services,paid,bank transfer,,,,Esk Veskwick,,one-time services
+INV-40054,Dowscoenergy,C-00111,OP00111,2026-07-23,2026-08-22,2026-07-23,2027-07-22,24000.00,USD,invoice,subscription,paid,bank transfer,,,,Esk Veskwick,,
+INV-40055,Dowscoinsurance,C-00104,OP00104,2026-08-01,2026-08-31,2026-08-01,2026-08-01,33408.00,USD,invoice,services,paid,bank transfer,,,,Dara Gantley,,one-time services
+INV-40056,Dowscoinsurance,C-00104,OP00104,2026-08-01,2026-08-31,2026-08-01,2027-07-31,22272.00,USD,invoice,subscription,paid,bank transfer,,,,Dara Gantley,,
+INV-40057,Casmerbank,C-00068,OP00068,2026-09-21,2026-10-21,2026-09-21,2026-09-21,6000.00,USD,invoice,services,disputed,bank transfer,,,,Esk Veskwick,work not accepted yet,extra integration work
+INV-40058,Tanmermutual,C-00049,OP00049,2026-09-30,2026-10-30,2026-09-30,2026-09-30,9000.00,USD,invoice,services,open,bank transfer,,,,Dara Gantley,,change request
+INV-40059,Honpeminsurance,C-00052,OP00052,2026-10-01,2026-10-31,2026-10-01,2026-10-01,9000.00,USD,invoice,services,open,bank transfer,,,,Esk Veskwick,,additional training days

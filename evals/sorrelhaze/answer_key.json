@@ -80,6 +80,8 @@
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/sorrelhaze/pipeline --out out/evals/sorrelhaze/dashboard",
   "revops-partner-deals": "python3 skills/revops-partner-deals/scripts/partner_deals.py --registrations evals/sorrelhaze/partner-deals/registrations.csv --opportunities evals/sorrelhaze/partner-deals/opportunities.csv --bookings evals/sorrelhaze/partner-deals/bookings.csv --config evals/sorrelhaze/partner-deals/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/partner-deals",
   "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/sorrelhaze/deal-inspection/opportunities.csv --evidence evals/sorrelhaze/deal-inspection/evidence.csv --config evals/sorrelhaze/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/deal-inspection",
+  "revops-billing-collections": "python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices evals/sorrelhaze/billing-collections/invoices.csv --payments evals/sorrelhaze/billing-collections/payments.csv --contracts evals/sorrelhaze/billing-collections/contracts.csv --deals evals/sorrelhaze/billing-collections/deals.csv --chases evals/sorrelhaze/billing-collections/chases.csv --finance evals/sorrelhaze/billing-collections/finance.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/billing-collections",
+  "revops-renewals": "python3 skills/revops-renewals/scripts/renewals.py --contracts evals/sorrelhaze/renewals/contracts.csv --arr-movements evals/sorrelhaze/renewals/arr_movements.csv --signals evals/sorrelhaze/renewals/health_signals.csv --contacts evals/sorrelhaze/renewals/contacts.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/renewals",
   "fallback:revops-crm-data-audit": "mkdir -p out/evals/sorrelhaze/utf8 && for f in opportunities accounts contacts; do iconv -f CP1252 -t UTF-8 evals/sorrelhaze/data-audit/$f.csv > out/evals/sorrelhaze/utf8/$f.csv; done && python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities out/evals/sorrelhaze/utf8/opportunities.csv --accounts out/evals/sorrelhaze/utf8/accounts.csv --contacts out/evals/sorrelhaze/utf8/contacts.csv --fields evals/sorrelhaze/data-audit/fields.csv --users evals/sorrelhaze/data-audit/users.csv --stages evals/sorrelhaze/data-audit/stages.csv --contact-roles evals/sorrelhaze/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/data-audit"
  },
  "planted": [
@@ -2756,6 +2758,689 @@
      },
      "field": "question",
      "op": "any_true"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-BC-ageing",
+   "skill": "revops-billing-collections",
+   "pattern": "every open invoice in its ageing bucket, with its collection flag",
+   "what": "3 invoices are open on 2026-11-30. Planted: INV-40058 31 days past due, never chased; INV-40059 30 days past due, never chased (edge: not yet over 30); INV-40057 40 days past due, disputed, owned and chased. Every other open invoice is under 31 days past due and carries no flag.",
+   "records": [
+    "INV-40058",
+    "INV-40059",
+    "INV-40057"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/ar_ageing.csv",
+     "expected": "expected_billing_collections_ar_ageing.csv",
+     "key": "invoice_id",
+     "columns": [
+      "open_balance",
+      "days_past_due",
+      "bucket",
+      "flags"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-BC-ageing-edges",
+   "skill": "revops-billing-collections",
+   "pattern": "invoices set on a day boundary of the ageing rules",
+   "what": "Over 30 days past due before Not chased, over 60 before No owner, 91 days for the 91+ bucket: INV-40059 30 days past due, never chased (edge: not yet over 30).",
+   "records": [
+    "INV-40059"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/ar_ageing.csv",
+     "key": "invoice_id",
+     "ids": [
+      "INV-40059"
+     ],
+     "where": {
+      "bucket": "1-30",
+      "flags": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-BC-schedule",
+   "skill": "revops-billing-collections",
+   "pattern": "recurring invoices against each contract's schedule",
+   "what": "28 contracts with a schedule (pay-as-you-go has none). C-00108 (deal OP00108, started 2026-06-23) has never been invoiced; C-00123 starts 2027-01-01. Every other contract is billed in full, in advance; one-time fees and usage invoices are not counted.",
+   "records": [
+    "C-00108",
+    "C-00123"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/contract_billing.csv",
+     "expected": "expected_billing_collections_contract_billing.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "periods_due",
+      "scheduled_to_date",
+      "recurring_billed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-BC-first-invoice",
+   "skill": "revops-billing-collections",
+   "pattern": "closed won to first invoice for every won deal",
+   "what": "32 won deals. OP00050 first invoiced 40 days after billing could start; OP00108 never invoiced; OP00123 starts later. The rest are invoiced on the day billing can start.",
+   "records": [
+    "OP00050",
+    "OP00108",
+    "OP00123"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "billing-collections/first_invoice.csv",
+     "expected": "expected_billing_collections_first_invoice.csv",
+     "key": "deal_id",
+     "columns": [
+      "flag",
+      "days_to_first_invoice",
+      "first_invoice_id"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-BC-recon",
+   "skill": "revops-billing-collections",
+   "pattern": "a month where billings don't tie to finance's revenue and deferred revenue",
+   "what": "In 2026-09 finance's revenue is off by 2,250.00 against billings of 15,000.00 (15%). Every other month ties exactly (billings = revenue + change in deferred revenue).",
+   "records": [
+    "2026-09"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/bookings_billings_revenue.csv",
+     "key": "period",
+     "ids": [
+      "2026-09"
+     ],
+     "where": {
+      "grain": "month",
+      "currency": "USD",
+      "flag": "Reconciliation gap"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-BC-dso-sample",
+   "skill": "revops-billing-collections",
+   "pattern": "the DSO sample size at the last closed month end",
+   "what": "5 invoices issued 2026-08 to 2026-10 count toward DSO, so the 2026-10-31 row reads \"small sample\" (fewer than 10 is a small sample).",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "billing-collections/dso.csv",
+     "key": "month_end",
+     "ids": [
+      "2026-10-31"
+     ],
+     "where": {
+      "currency": "USD",
+      "sample": "small sample"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-BC-findings",
+   "skill": "revops-billing-collections",
+   "pattern": "how many findings of each kind fire",
+   "what": "Not chased 1, Disputed 1, Billing not set up 1, Won, not invoiced 1, Late first invoice 1, Reconciliation gap 1. No other kind should fire (DSO above median not checked).",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Not chased"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "No owner"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Failed payment"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Disputed"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Unbilled usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Underbilled usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billed above usage"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Commitment used up"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Early renewal"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Slow burn"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule underbilled"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Schedule overbilled"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Short last period"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Billing not set up"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Possible double billing"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Won, not invoiced"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Late first invoice"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Reconciliation gap"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Usage terms missing"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "billing-collections/findings.csv",
+     "where": {
+      "kind": "Long payment terms"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-RN-calendar",
+   "skill": "revops-renewals",
+   "pattern": "the renewal calendar for every contract",
+   "what": "38 contracts, 32 open: status, renewal date, days and bucket (0-30 days T-30, 31-60 T-60, 61-90 T-90, then Later; negative Past renewal), notice deadline (renewal date minus notice days, or whole months back) and days to it. Buckets: Past renewal 1, T-30 3, T-60 2, T-90 1, Later 26. On a bucket edge: none.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/renewal_calendar.csv",
+     "expected": "expected_renewals_calendar.csv",
+     "key": "contract_id",
+     "columns": [
+      "status",
+      "renewal_date",
+      "days_to_renewal",
+      "bucket",
+      "notice_deadline",
+      "deadline_status",
+      "days_to_deadline"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "contracts",
+     "op": "eq",
+     "value": 38
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "open",
+     "op": "eq",
+     "value": 32
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "buckets",
+     "op": "eq",
+     "value": {
+      "Past renewal": 1,
+      "T-30": 3,
+      "T-60": 2,
+      "T-90": 1,
+      "Later": 26
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-RN-missed",
+   "skill": "revops-renewals",
+   "pattern": "notice windows already missed",
+   "what": "5 open contracts whose notice deadline has passed while the renewal date has not (2 of them auto-renew, so a Missed window trap), including RN-0014 (deadline yesterday). Renewal dates tie, so each id is checked on its own.",
+   "records": [
+    "RN-0004",
+    "RN-0005",
+    "RN-0006",
+    "RN-0007",
+    "RN-0014"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0004"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0005"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0006"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0007"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "missed_notice_windows",
+     "op": "contains",
+     "value": "RN-0014"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0005"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.missed_window",
+     "op": "contains",
+     "value": "RN-0014"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-RN-deadlines",
+   "skill": "revops-renewals",
+   "pattern": "notice deadlines due soon and close",
+   "what": "2 deadlines today or within 14 days (due soon), 3 auto-renewing contracts with the deadline today or within 30 days (Deadline close). Edges: deadline today RN-0012 (both lists); day 14 RN-0016 (due soon); day 15 RN-0008 (not due soon); day 30 RN-0018 (close); day 31 RN-0009 (not close). The day-15 and day-31 contracts are checked through the calendar only: no check type tests that an id is absent from a JSON list.",
+   "records": [
+    "RN-0012",
+    "RN-0016",
+    "RN-0008",
+    "RN-0018",
+    "RN-0009"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0012"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "notices_due_soon",
+     "op": "contains",
+     "value": "RN-0016"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0012"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0015"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.deadline_close",
+     "op": "contains",
+     "value": "RN-0018"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-RN-byhand",
+   "skill": "revops-renewals",
+   "pattern": "notices to count by hand, and business-day readings",
+   "what": "auto-renewing with no notice period, renewing within 180 days: RN-0021; no notice basis, the calendar date outside the trap window but the business reading within it, so At risk if business days: RN-0019; no notice basis, the calendar date already within the window, so it stays Deadline close: RN-0015; auto-renew 'TBC' with the deadline passed: counted by hand, never a trap: RN-0006. 1 contract At risk if business days.",
+   "records": [
+    "RN-0021",
+    "RN-0019",
+    "RN-0015",
+    "RN-0006"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.at_risk_if_business_days",
+     "op": "contains",
+     "value": "RN-0019"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0021"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0019"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0015"
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "traps.count_by_hand",
+     "op": "contains",
+     "value": "RN-0006"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-RN-renewed",
+   "skill": "revops-renewals",
+   "pattern": "renewed, ended and unconfirmed contracts",
+   "what": "RN-0002 status Renewed; RN-0001 a successor starting on its renewal date, same product, same value; RN-0003 a churned customer's contract nobody marked: past renewal: confirm status; 3 churned customers' contracts marked 'Not renewed' are ended.",
+   "records": [
+    "RN-0002",
+    "RN-0001",
+    "RN-0003"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0002"
+     ],
+     "where": {
+      "status": "renewed (status column)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0001"
+     ],
+     "where": {
+      "status": "renewed (successor RN-0007)"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0003"
+     ],
+     "where": {
+      "status": "past renewal: confirm status"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "renewals/renewal_calendar.csv",
+     "key": "contract_id",
+     "ids": [
+      "RN-0010",
+      "RN-0013",
+      "RN-0011"
+     ],
+     "contains": {
+      "status": "ended"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-RN-uplift",
+   "skill": "revops-renewals",
+   "pattern": "planned renewal prices against the cap and escalator",
+   "what": "5 open contracts with a planned price: 1 Over cap, 1 Uplift not applied, 3 Within cap. Planted: RN-0034 over the cap; RN-0005 exactly at the cap (within it); RN-0032 flat: uplift not applied.",
+   "records": [
+    "RN-0034",
+    "RN-0005",
+    "RN-0032"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/uplift.csv",
+     "expected": "expected_renewals_uplift.csv",
+     "key": "contract_id",
+     "columns": [
+      "flag",
+      "uplift_pct",
+      "over_cap_amount",
+      "short_of_escalator_amount"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-RN-atrisk",
+   "skill": "revops-renewals",
+   "pattern": "accounts at risk, their band and tier",
+   "what": "18 accounts listed (11 action, 7 watch): red, or a champion who left or has been quiet over 60 days. Planted: Hondowmutual champion left, green score: action; Venrilhealth champion quiet exactly 60 days: not flagged, not listed; Briscoretail champion quiet 61 days, green: watch; Castanenergy quiet champion plus late payment (a weak signal) on a green account: action; Casmerbank red, low seat use and usage, champion active: action; Laktulretail score exactly 60 with an active champion: yellow, not listed. Accounts first paying from June 2026 are not band-checked (new-account rule).",
+   "records": [
+    "Hondowmutual",
+    "Venrilhealth",
+    "Briscoretail",
+    "Castanenergy",
+    "Casmerbank",
+    "Laktulretail"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "renewals/at_risk.csv",
+     "expected": "expected_renewals_at_risk.csv",
+     "key": "account",
+     "columns": [
+      "band",
+      "tier",
+      "health_score"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-RN-retention",
+   "skill": "revops-renewals",
+   "pattern": "trailing 12-month and quarterly NRR and GRR",
+   "what": "Accounts paying on 2025-10-01, followed to 2026-09-30: NRR 108.5%, GRR 96.8% on 762,178 USD from 16 accounts, 1 churned. 2026-Q3 alone: NRR 95.4%, GRR 95.4%.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "trailing_12m",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 762178,
+      "nrr_pct": 108.5,
+      "grr_pct": 96.8,
+      "logos_start": 16,
+      "logos_churned": 1
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "csv_values",
+     "file": "renewals/retention.csv",
+     "where": {
+      "grain": "quarter",
+      "period": "2026-Q3"
+     },
+     "expect": {
+      "start": 1425003,
+      "nrr_pct": 95.4,
+      "grr_pct": 95.4,
+      "logos_start": 30,
+      "logos_churned": 1
+     },
+     "tol": 0.01
+    },
+    {
+     "type": "json",
+     "file": "renewals/renewals_summary.json",
+     "path": "retention.headline.period",
+     "op": "eq",
+     "value": "2026-Q3"
     }
    ]
   }
