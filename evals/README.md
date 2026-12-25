@@ -14,7 +14,7 @@ This is the pack's first test set, from before [`bench/`](../bench/README.md). T
 companies, the first 19 skills plus open scenarios for newer ones, frozen baselines and LLM-judge review), but grading it needs an outside
 evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
 and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
-The six companies check eleven skills, listed under [Results](#results); the others are tested by their own suites and
+The six companies check twelve skills, listed under [Results](#results); the others are tested by their own suites and
 by [`wiki/`](wiki/README.md).
 
 [`wiki/`](wiki/README.md) is a separate held-out set: 91 small cases, each with an answer key derived from the
@@ -48,6 +48,9 @@ evals/<company>/
   cpq/                 revops-cpq (three companies): products, price_rules, two quotes from real deals,
                        crm_values.json for the paper-vs-CRM check
   quota-capacity/      revops-quota-capacity: roster, bookings (the same reps and won deals)
+  account-plays/       revops-account-plays: accounts, catalog, signals, contacts, holds, config.json
+  expected_account_plays.csv
+                       the expected play, points, contact, headroom and week for every account
   product_usage.csv    PLG companies only: weekly usage per free and paid workspace (no script reads it)
 ```
 
@@ -126,6 +129,7 @@ Exact record IDs and the check behind each finding are in each company's `ANSWER
 | Won, lost and no-decision counts, overall and per competitor; the stage deals are lost at | all | win-loss, over the four full quarters before the as-of quarter |
 | How many closed deals reach each stage; the stalled deals above | all | stage-conversion |
 | Bookings credited to each rep, and attainment against quota | all | quota-capacity, over the 12 months to the as-of month's end |
+| The play for every account, its points, contact, headroom and week; held accounts at risk; 15 accounts set on the edge of a rule (a signal on day 90 or 91, a hold ending today, seat use of exactly 50%) | all | account-plays |
 | A churn reason the reason map doesn't know | Quillmesh | icp-scoring: listed as unmapped |
 | Discounts bunched under the 20% line, under-approved deals, an unknown approver title, a rep at 1.5x+ the team, a quarter-end spike, free months hiding a 31% discount, MFN on 30% of enterprise deals, discounts with no expiry, stale list prices, recorded discount not matching the prices | Tallowfin (most), others partly | deal-desk |
 | Booked vs billed: no invoice, late billing start, missing uplift, duplicate invoice | all | deal-desk reconciliation |
@@ -172,14 +176,23 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 | revops-win-loss | 19 | 19 | 0 | 6 |
 | revops-stage-conversion | 12 | 12 | 0 | 6 |
 | revops-quota-capacity | 6 | 6 | 0 | 6 |
+| revops-account-plays | 60 | 60 | 0 | 6 |
 
-All 269 findings pass.
+All 329 findings pass.
 
 The win-loss, stage-conversion and quota-capacity findings were added on 25 December 2026. Their expected numbers are
 counted in `tools/make_eval_data.py` from the simulated deals and each skill's documented definitions, and were
 committed before the three skills first ran on this data. They test counting and matching, not judgement: no company
 has a won deal with a competitor recorded, so every competitor's record is 0 wins, and quota-capacity's capacity,
 ramp and comp-plan checks are not covered.
+
+The account-plays findings were also added on 25 December 2026. They cover the whole book: 3,073 accounts and 519
+plays. The expected answers are worked out in `tools/make_eval_data.py` from the skill's `references/method.md`, and
+were committed before the skill first ran on this data. On that first run the play, contact and hold were right for
+every account, and 45 of 60 findings passed. The other 15 came from three gaps in the key or the method page (see
+Key changes, 25 December 2026). These checks test whether the skill follows its own rules, not whether the plays win
+business. They do not cover two fresh signals of one type at an account, or a target with both a job change and
+another trigger, because the method page does not say how to score or contact those.
 
 ### Mismatches
 
@@ -257,9 +270,23 @@ second usage-spike check. Before these changes 225 of 232 checked findings passe
 After them 231 of 232 pass. The remaining failure is `brackenfold-ICP-model`, which was already failing.
 It passes since the row-order fix in pull request #5, so all 232 now pass.
 
+### Key changes, 25 December 2026
+
+Fifteen account-plays findings failed on their first run. No play, contact or hold was wrong. What changed, after
+reading the output:
+
+| Key | Old expectation | New expectation | Why |
+|---|---|---|---|
+| `*-AP-priority`, `*-AP-queue` | a protect play scores every signal on the account | it scores only its risks, a renewal soon and headroom | The script does this on purpose, but the method page did not say so. The page now states it. A buying signal doesn't make a save more urgent. |
+| `*-AP-headroom` | seat headroom of 0 where seats can't be valued | blank | A blank says "not measured"; 0 would say "measured, none". Totals were right. |
+| `brackenfold-AP-findings` | an account with hiring and an `other` signal is not "intent only" | it is | The method page says `other` signals are "listed, nothing else". |
+
+The same review found a real error the key had not checked: `plays.csv` rounded ARR of $1 million and over to six
+digits (2,329,955 became `2.32996e+06`) on 48 accounts. The skill is fixed, and `*-AP-plays` now checks ARR too.
+
 ## Size
 
-About 9.5 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
+About 10.6 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
 company; the seed is `--seed 2026`.
 
 ## Cross-skill consistency

@@ -1368,7 +1368,7 @@
   {
    "id": "quillmesh-AP-plays",
    "skill": "revops-account-plays",
-   "pattern": "the play for every account",
+   "pattern": "the play and ARR for every account",
    "what": "720 accounts: 46 protect, 47 expand, 40 new-logo, 587 none.",
    "records": [],
    "checks": [
@@ -1378,6 +1378,7 @@
      "expected": "expected_account_plays.csv",
      "key": "account_id",
      "columns": [
+      "arr",
       "play"
      ]
     }

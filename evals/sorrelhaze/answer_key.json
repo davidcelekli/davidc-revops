@@ -1032,7 +1032,7 @@
   {
    "id": "sorrelhaze-AP-plays",
    "skill": "revops-account-plays",
-   "pattern": "the play for every account",
+   "pattern": "the play and ARR for every account",
    "what": "98 accounts: 8 protect, 6 expand, 8 new-logo, 76 none.",
    "records": [],
    "checks": [
@@ -1042,6 +1042,7 @@
      "expected": "expected_account_plays.csv",
      "key": "account_id",
      "columns": [
+      "arr",
       "play"
      ]
     }

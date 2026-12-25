@@ -14,6 +14,7 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | revops-win-loss | 0 |
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
+| revops-account-plays | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -60,6 +61,16 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | `brackenfold-SC-funnel` | revops-stage-conversion | PASS | overall/Discovery: reached 442, won 178, advanced 323 / overall/Qualified: reached 323, won 178, advanced 264 / overall/Pilot: reached 264, won 178, advanced 230 / overall/Proposal: reached 230, won 178, advanced 200 / overall/Negotiation: reached 200, won 178 |
 | `brackenfold-SC-stalled` | revops-stage-conversion | PASS | 4/4 found in stage-conversion/stalled_open_deals.csv |
 | `brackenfold-QC-attainment` | revops-quota-capacity | PASS | Tove Lornstead: credited 1086100, attainment 1.3576 / Fia Wyndwick: credited 1755400, attainment 2.1942 / Yara Ulvford: credited 1453000, attainment 1.8162 / Vida Orrinwick: credited 1596600, attainment 1.9957 / Liro Nylden: credited 1578300, attainment 1.9729 / Fenn Mabbhurst: credited 1859000, attainment 2.3237 / Ulla Quenridge: credited 979500, attainment 1.2244 / Sefa Ashworth: credited 124720 |
+| `brackenfold-AP-plays` | revops-account-plays | PASS | 1140 values in 570 rows of account-plays/plays.csv match |
+| `brackenfold-AP-priority` | revops-account-plays | PASS | 1710 values in 570 rows of account-plays/plays.csv match |
+| `brackenfold-AP-queue` | revops-account-plays | PASS | 570 values in 570 rows of account-plays/plays.csv match |
+| `brackenfold-AP-contacts` | revops-account-plays | PASS | 570 values in 570 rows of account-plays/plays.csv match |
+| `brackenfold-AP-headroom` | revops-account-plays | PASS | 2280 values in 570 rows of account-plays/headroom.csv match |
+| `brackenfold-AP-held` | revops-account-plays | PASS | 128 values in 128 rows of account-plays/held.csv match |
+| `brackenfold-AP-capacity` | revops-account-plays | PASS | Fenn Mabbhurst/: accounts 28, customers 11, plays 5, this_week 5, deferred 0, median_customer_arr 94452 / Fia Wyndwick/: accounts 34, customers 18, plays 7, this_week 7, deferred 0, median_customer_arr 105915.5 / Hollis Falridge/above range: accounts 40, customers 13, plays 4, this_week 4, deferred 0, median_customer_arr 590693 / Jem Ivelmore/above range: accounts 40, customers 17, plays 8, this_w |
+| `brackenfold-AP-holdout` | revops-account-plays | PASS | none present / Fenn Mabbhurst/control: 1 rows, expected 1 / Fenn Mabbhurst/treatment: 1 rows, expected 1 / Fia Wyndwick/control: 2 rows, expected 2 / Fia Wyndwick/treatment: 3 rows, expected 3 / Hollis Falridge/control: 1 rows, expected 1 / Hollis Falridge/treatment: 2 rows, expected 2 / Jem Ivelmore/control: 2 rows, expected 2 / Jem Ivelmore/treatment: 2 rows, expected 2 / Liro Nylden/control: 2  |
+| `brackenfold-AP-findings` | revops-account-plays | PASS | value = [42] / value = [7] / value = [24] / value = [63] / value = [33] / value = [31] / value = [51] / value = [119] |
+| `brackenfold-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -82,6 +93,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-win-loss | 0 |
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
+| revops-account-plays | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
@@ -141,6 +153,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `corvaneth-SC-funnel` | revops-stage-conversion | PASS | overall/Discovery: reached 196, won 72, advanced 150 / overall/Qualified: reached 150, won 72, advanced 122 / overall/Demo held: reached 122, won 72, advanced 101 / overall/Proposal: reached 101, won 72, advanced 93 / overall/Security review: reached 93, won 72, advanced 89 / overall/Negotiation: reached 89, won 72, advanced 78 / overall/Legal review: reached 78, won 72, advanced 74 / overall/Cont |
 | `corvaneth-SC-stalled` | revops-stage-conversion | PASS | 6/6 found in stage-conversion/stalled_open_deals.csv |
 | `corvaneth-QC-attainment` | revops-quota-capacity | PASS | Zuri Orrinden: credited 2036800, attainment 1.6973 / Aster Jarrden: credited 1767200, attainment 1.4727 / Zuri Quenstead: credited 3608000, attainment 1.804 / Dov Kellden: credited 4779800, attainment 2.3899 / Mio Heskley: credited 4234600, attainment 2.1173 / Maro Heskridge: credited 3018200, attainment 1.5091 |
+| `corvaneth-AP-plays` | revops-account-plays | PASS | 558 values in 279 rows of account-plays/plays.csv match |
+| `corvaneth-AP-priority` | revops-account-plays | PASS | 837 values in 279 rows of account-plays/plays.csv match |
+| `corvaneth-AP-queue` | revops-account-plays | PASS | 279 values in 279 rows of account-plays/plays.csv match |
+| `corvaneth-AP-contacts` | revops-account-plays | PASS | 279 values in 279 rows of account-plays/plays.csv match |
+| `corvaneth-AP-headroom` | revops-account-plays | PASS | 1116 values in 279 rows of account-plays/headroom.csv match |
+| `corvaneth-AP-held` | revops-account-plays | PASS | 78 values in 78 rows of account-plays/held.csv match |
+| `corvaneth-AP-capacity` | revops-account-plays | PASS | Aster Jarrden/above range: accounts 69, customers 19, plays 6, this_week 5, deferred 1, median_customer_arr 75081 / Dov Kellden/: accounts 35, customers 14, plays 4, this_week 4, deferred 0, median_customer_arr 425681.0 / Maro Heskridge/: accounts 35, customers 9, plays 3, this_week 3, deferred 0, median_customer_arr 328205 / Mio Heskley/above range: accounts 35, customers 14, plays 6, this_week 5 |
+| `corvaneth-AP-holdout` | revops-account-plays | PASS | none present / Aster Jarrden/control: 1 rows, expected 1 / Aster Jarrden/treatment: 2 rows, expected 2 / Dov Kellden/control: 1 rows, expected 1 / Dov Kellden/treatment: 2 rows, expected 2 / Maro Heskridge/control: 0 rows, expected 0 / Maro Heskridge/treatment: 1 rows, expected 1 / Mio Heskley/control: 2 rows, expected 2 / Mio Heskley/treatment: 3 rows, expected 3 / Zuri Orrinden/control: 3 rows,  |
+| `corvaneth-AP-findings` | revops-account-plays | PASS | value = [15] / value = [6] / value = [15] / value = [24] / value = [22] / value = [16] / value = [24] / value = [37] |
+| `corvaneth-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -163,6 +185,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-win-loss | 0 |
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
+| revops-account-plays | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -203,6 +226,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `pebbleward-SC-funnel` | revops-stage-conversion | PASS | overall/Trial: reached 593, won 233, advanced 429 / overall/Qualified: reached 429, won 233, advanced 330 / overall/Proposal: reached 330, won 233, advanced 261 / overall/Closing: reached 261, won 233 |
 | `pebbleward-SC-stalled` | revops-stage-conversion | PASS | 5/5 found in stage-conversion/stalled_open_deals.csv |
 | `pebbleward-QC-attainment` | revops-quota-capacity | PASS | Yeso Elmridge: credited 73900, attainment 0.2053 / Fenn Stavworth: credited 88700, attainment 0.2464 / Oro Caldridge: credited 74500, attainment 0.2069 / Nim Paskmore: credited 64200, attainment 0.1783 / Jem Paskworth: credited 44000, attainment 0.1222 / Cato Brinwick: credited 48200, attainment 0.1339 / Bex Ashwick: credited 49100, attainment 0.1364 / Tove Kellworth: credited 39700, attainment 0. |
+| `pebbleward-AP-plays` | revops-account-plays | PASS | 1870 values in 935 rows of account-plays/plays.csv match |
+| `pebbleward-AP-priority` | revops-account-plays | PASS | 2805 values in 935 rows of account-plays/plays.csv match |
+| `pebbleward-AP-queue` | revops-account-plays | PASS | 935 values in 935 rows of account-plays/plays.csv match |
+| `pebbleward-AP-contacts` | revops-account-plays | PASS | 935 values in 935 rows of account-plays/plays.csv match |
+| `pebbleward-AP-headroom` | revops-account-plays | PASS | 3740 values in 935 rows of account-plays/headroom.csv match |
+| `pebbleward-AP-held` | revops-account-plays | PASS | 76 values in 76 rows of account-plays/held.csv match |
+| `pebbleward-AP-capacity` | revops-account-plays | PASS | Bex Ashwick/: accounts 62, customers 22, plays 11, this_week 11, deferred 0, median_customer_arr 2291.0 / Cato Brinwick/: accounts 65, customers 21, plays 9, this_week 9, deferred 0, median_customer_arr 2244 / Fenn Stavworth/: accounts 235, customers 86, plays 44, this_week 15, deferred 29, median_customer_arr 2267.5 / Hollis Stavworth/: accounts 61, customers 24, plays 18, this_week 15, deferred  |
+| `pebbleward-AP-holdout` | revops-account-plays | PASS | none present / Bex Ashwick/control: 2 rows, expected 2 / Bex Ashwick/treatment: 3 rows, expected 3 / Cato Brinwick/control: 3 rows, expected 3 / Cato Brinwick/treatment: 3 rows, expected 3 / Fenn Stavworth/control: 11 rows, expected 11 / Fenn Stavworth/treatment: 12 rows, expected 12 / Hollis Stavworth/control: 6 rows, expected 6 / Hollis Stavworth/treatment: 7 rows, expected 7 / Jem Paskworth/con |
+| `pebbleward-AP-findings` | revops-account-plays | PASS | value = [69] / value = [6] / value = [19] / value = [131] / value = [56] / value = [74] / value = [69] / value = [139] |
+| `pebbleward-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -225,6 +258,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-win-loss | 0 |
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
+| revops-account-plays | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-cpq (over limit) | 0 |
@@ -273,6 +307,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `quillmesh-SC-funnel` | revops-stage-conversion | PASS | overall/Product qualified: reached 517, won 206, advanced 377 / overall/Discovery: reached 377, won 206, advanced 311 / overall/Technical validation: reached 311, won 206, advanced 255 / overall/Proposal: reached 255, won 206, advanced 229 / overall/Procurement: reached 229, won 206 |
 | `quillmesh-SC-stalled` | revops-stage-conversion | PASS | 5/5 found in stage-conversion/stalled_open_deals.csv |
 | `quillmesh-QC-attainment` | revops-quota-capacity | PASS | Wim Stavden: credited 196200, attainment 0.327 / Bex Ivelstead: credited 143100, attainment 0.2385 / Ines Stavwick: credited 139800, attainment 0.233 / Vida Quenworth: credited 127400, attainment 0.2123 / Elin Ashwick: credited 2118300, attainment 2.3537 / Nell Tarnridge: credited 3688200, attainment 4.098 / Pim Raskford: credited 11119700, attainment 7.9426 |
+| `quillmesh-AP-plays` | revops-account-plays | PASS | 1440 values in 720 rows of account-plays/plays.csv match |
+| `quillmesh-AP-priority` | revops-account-plays | PASS | 2160 values in 720 rows of account-plays/plays.csv match |
+| `quillmesh-AP-queue` | revops-account-plays | PASS | 720 values in 720 rows of account-plays/plays.csv match |
+| `quillmesh-AP-contacts` | revops-account-plays | PASS | 720 values in 720 rows of account-plays/plays.csv match |
+| `quillmesh-AP-headroom` | revops-account-plays | PASS | 2880 values in 720 rows of account-plays/headroom.csv match |
+| `quillmesh-AP-held` | revops-account-plays | PASS | 78 values in 78 rows of account-plays/held.csv match |
+| `quillmesh-AP-capacity` | revops-account-plays | PASS | Bex Ivelstead/: accounts 94, customers 27, plays 18, this_week 10, deferred 8, median_customer_arr 5921 / Elin Ashwick/: accounts 128, customers 61, plays 23, this_week 10, deferred 13, median_customer_arr 45399 / Ines Stavwick/: accounts 94, customers 21, plays 17, this_week 10, deferred 7, median_customer_arr 5370 / Nell Tarnridge/: accounts 128, customers 68, plays 15, this_week 10, deferred 5, |
+| `quillmesh-AP-holdout` | revops-account-plays | PASS | none present / Bex Ivelstead/control: 5 rows, expected 5 / Bex Ivelstead/treatment: 6 rows, expected 6 / Elin Ashwick/control: 7 rows, expected 7 / Elin Ashwick/treatment: 7 rows, expected 7 / Ines Stavwick/control: 4 rows, expected 4 / Ines Stavwick/treatment: 4 rows, expected 4 / Nell Tarnridge/control: 5 rows, expected 5 / Nell Tarnridge/treatment: 5 rows, expected 5 / Pim Raskford/control: 11  |
+| `quillmesh-AP-findings` | revops-account-plays | PASS | value = [46] / value = [6] / value = [19] / value = [93] / value = [41] / value = [41] / value = [63] / value = [140] |
+| `quillmesh-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -295,6 +339,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-win-loss | 0 |
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
+| revops-account-plays | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -334,6 +379,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `sorrelhaze-SC-funnel` | revops-stage-conversion | PASS | overall/Lead: reached 72, won 26, advanced 48 / overall/Scoping: reached 48, won 26, advanced 34 / overall/Proposal sent: reached 34, won 26, advanced 30 / overall/Negotiation: reached 30, won 26 |
 | `sorrelhaze-SC-stalled` | revops-stage-conversion | PASS | 3/3 found in stage-conversion/stalled_open_deals.csv |
 | `sorrelhaze-QC-attainment` | revops-quota-capacity | PASS | Wim Caldcote: credited 277500, attainment 0.3964 / Esk Veskwick: credited 769100, attainment 1.0987 / Dara Gantley: credited 810000, attainment 1.1571 |
+| `sorrelhaze-AP-plays` | revops-account-plays | PASS | 196 values in 98 rows of account-plays/plays.csv match |
+| `sorrelhaze-AP-priority` | revops-account-plays | PASS | 294 values in 98 rows of account-plays/plays.csv match |
+| `sorrelhaze-AP-queue` | revops-account-plays | PASS | 98 values in 98 rows of account-plays/plays.csv match |
+| `sorrelhaze-AP-contacts` | revops-account-plays | PASS | 98 values in 98 rows of account-plays/plays.csv match |
+| `sorrelhaze-AP-headroom` | revops-account-plays | PASS | 392 values in 98 rows of account-plays/headroom.csv match |
+| `sorrelhaze-AP-held` | revops-account-plays | PASS | 18 values in 18 rows of account-plays/held.csv match |
+| `sorrelhaze-AP-capacity` | revops-account-plays | PASS | Dara Gantley/below range: accounts 34, customers 8, plays 8, this_week 6, deferred 2, median_customer_arr 41620.5 / Esk Veskwick/below range: accounts 32, customers 15, plays 5, this_week 5, deferred 0, median_customer_arr 40026 / Wim Caldcote/below range: accounts 32, customers 9, plays 9, this_week 6, deferred 3, median_customer_arr 33372 |
+| `sorrelhaze-AP-holdout` | revops-account-plays | PASS | none present / Dara Gantley/control: 2 rows, expected 2 / Dara Gantley/treatment: 3 rows, expected 3 / Esk Veskwick/control: 1 rows, expected 1 / Esk Veskwick/treatment: 1 rows, expected 1 / Wim Caldcote/control: 3 rows, expected 3 / Wim Caldcote/treatment: 4 rows, expected 4 |
+| `sorrelhaze-AP-findings` | revops-account-plays | PASS | value = [8] / value = [1] / value = [4] / value = [17] / value = [3] / value = [7] / value = [12] / value = [13] |
+| `sorrelhaze-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -356,6 +411,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-win-loss | 0 |
 | revops-stage-conversion | 0 |
 | revops-quota-capacity | 0 |
+| revops-account-plays | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
@@ -425,6 +481,16 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `tallowfin-SC-funnel` | revops-stage-conversion | PASS | overall/Discovery: reached 355, won 100, advanced 288 / overall/Qualified: reached 288, won 100, advanced 255 / overall/Solution validation: reached 255, won 100, advanced 231 / overall/Business case: reached 231, won 100, advanced 216 / overall/Proposal: reached 216, won 100, advanced 208 / overall/Negotiation: reached 208, won 100, advanced 153 / overall/Contract sent: reached 153, won 100 |
 | `tallowfin-SC-stalled` | revops-stage-conversion | PASS | 4/4 found in stage-conversion/stalled_open_deals.csv |
 | `tallowfin-QC-attainment` | revops-quota-capacity | PASS | Bex Heskford: credited 577400, attainment 0.5249 / Kiva Nylmore: credited 1000400, attainment 0.9095 / Tam Orrinhurst: credited 752300, attainment 0.6839 / Aster Quenley: credited 1401600, attainment 1.2742 / Tam Gantholt: credited 908400, attainment 0.8258 / Lark Gantford: credited 1442600, attainment 0.8014 / Bex Ivelridge: credited 654200, attainment 0.3634 / Xan Gantworth: credited 1036400, at |
+| `tallowfin-AP-plays` | revops-account-plays | PASS | 942 values in 471 rows of account-plays/plays.csv match |
+| `tallowfin-AP-priority` | revops-account-plays | PASS | 1413 values in 471 rows of account-plays/plays.csv match |
+| `tallowfin-AP-queue` | revops-account-plays | PASS | 471 values in 471 rows of account-plays/plays.csv match |
+| `tallowfin-AP-contacts` | revops-account-plays | PASS | 471 values in 471 rows of account-plays/plays.csv match |
+| `tallowfin-AP-headroom` | revops-account-plays | PASS | 1884 values in 471 rows of account-plays/headroom.csv match |
+| `tallowfin-AP-held` | revops-account-plays | PASS | 126 values in 126 rows of account-plays/held.csv match |
+| `tallowfin-AP-capacity` | revops-account-plays | PASS | Aster Quenley/above range: accounts 52, customers 11, plays 5, this_week 5, deferred 0, median_customer_arr 87643 / Bex Heskford/above range: accounts 53, customers 13, plays 5, this_week 5, deferred 0, median_customer_arr 56958 / Bex Ivelridge/: accounts 33, customers 8, plays 1, this_week 1, deferred 0, median_customer_arr 94725.5 / Cato Stavley/: accounts 37, customers 11, plays 3, this_week 3, |
+| `tallowfin-AP-holdout` | revops-account-plays | PASS | none present / Aster Quenley/control: 0 rows, expected 0 / Aster Quenley/treatment: 1 rows, expected 1 / Bex Heskford/control: 1 rows, expected 1 / Bex Heskford/treatment: 2 rows, expected 2 / Bex Ivelridge/control: 0 rows, expected 0 / Bex Ivelridge/treatment: 1 rows, expected 1 / Cato Stavley/control: 1 rows, expected 1 / Cato Stavley/treatment: 2 rows, expected 2 / Ines Ivelholt/control: 1 rows |
+| `tallowfin-AP-findings` | revops-account-plays | PASS | value = [18] / value = [8] / value = [20] / value = [30] / value = [25] / value = [38] / value = [41] / value = [49] / id = ["AP-PQA-1"] |
+| `tallowfin-AP-edges` | revops-account-plays | PASS | 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found in account-plays/plays.csv / 1/1 found  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -439,6 +505,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 | Skill | Pass | Fail | Not checked |
 |---|---|---|---|
+| revops-account-plays | 60 | 0 | 0 |
 | revops-contract-extract | 4 | 0 | 0 |
 | revops-cpq | 6 | 0 | 0 |
 | revops-crm-data-audit | 98 | 0 | 0 |

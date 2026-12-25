@@ -1729,7 +1729,7 @@
   {
    "id": "corvaneth-AP-plays",
    "skill": "revops-account-plays",
-   "pattern": "the play for every account",
+   "pattern": "the play and ARR for every account",
    "what": "279 accounts: 15 protect, 12 expand, 9 new-logo, 243 none.",
    "records": [],
    "checks": [
@@ -1739,6 +1739,7 @@
      "expected": "expected_account_plays.csv",
      "key": "account_id",
      "columns": [
+      "arr",
       "play"
      ]
     }

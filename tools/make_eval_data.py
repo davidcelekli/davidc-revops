@@ -3102,26 +3102,28 @@ def decide_plays(world):
         price = lambda p, e: next((x[1] for x in cat[p] if x[0] == e), None)
         r["h_product"] = sum(price(p, ed) or cat[p][0][1] for p in cat if p not in r["products"])
         r["h_edition"] = sum(cat[p][-1][1] - price(p, ed) for p in r["products"] if price(p, ed) is not None)
-        r["h_seat"] = 0
-        if over:
+        r["h_seat"] = ""  # blank: no seats, or no seat price to value them with
+        if r["customer"]:
             first = sorted(r["products"])[0]
-            seat = next((x[2] for x in cat[first] if x[0] == ed), "") or ap.get("seat_price") or 0
-            r["h_seat"] = (r["used"] - r["licensed"]) * seat
-        r["headroom"] = r["h_product"] + r["h_edition"] + r["h_seat"]
+            seat = next((x[2] for x in cat[first] if x[0] == ed), "") or ap.get("seat_price")
+            if seat:
+                r["h_seat"] = max(0, r["used"] - r["licensed"]) * seat
+        r["headroom"] = r["h_product"] + r["h_edition"] + (r["h_seat"] or 0)
         r["active_holds"] = [h for h in r["holds"] if not (h[1][:2] == "20" and h[1] < iso(AS_OF))]
         risk = r["customer"] and ("churn_risk" in fresh or "support_escalation" in fresh or r["health"] == "Red" or low)
         ask = "hand_raise" in fresh or pqa or (over if r["customer"] else "job_change" in fresh)
         r["would"] = "protect" if risk else ("expand" if r["customer"] else "new-logo") if ask else "none"
         r["risk"], r["ask"] = risk, ask
         r["play"] = "none" if r["active_holds"] else r["would"]
-        r["intent_only"] = r["play"] == "none" and not r["active_holds"] and bool(fresh) and \
-            set(fresh) <= {"intent", "hiring"}
-        pts = sum(W[k] for k in ("churn_risk", "hand_raise", "support_escalation", "job_change", "intent", "hiring")
-                  if k in fresh)
-        pts += W["usage_pqa"] * pqa + W["health_red"] * (r["health"] == "Red") + W["seat_overuse"] * over \
-            + W["low_seat_use"] * low
-        if r["play"] == "protect" and 0 <= (r["renewal"] - AS_OF).days <= 120:
-            pts += W["renewal_soon"]
+        r["intent_only"] = r["play"] == "none" and not r["active_holds"] and \
+            set(fresh) - {"other"} in ({"intent"}, {"hiring"}, {"intent", "hiring"})
+        if r["play"] == "protect":  # a save scores its risks and the renewal, not signs of interest in buying
+            pts = sum(W[k] for k in ("churn_risk", "support_escalation") if k in fresh) + W["low_seat_use"] * low \
+                + W["health_red"] * (r["health"] == "Red") \
+                + W["renewal_soon"] * (0 <= (r["renewal"] - AS_OF).days <= 120)
+        else:
+            pts = sum(W[k] for k in ("hand_raise", "job_change", "intent", "hiring") if k in fresh) \
+                + W["usage_pqa"] * pqa + W["seat_overuse"] * over
         r["points"] = pts + min(20, r["headroom"] // 10000)
         r["priority"] = "high" if r["points"] >= 50 else "medium" if r["points"] >= 30 else "low"
         # contact: the named former champion, else an engaged economic buyer, else champion, else most recent
@@ -3193,9 +3195,10 @@ def write_account_plays(world, out, key):
 
     # The expected answer for every account, one row each. A contact of "?" is a tie and is not checked.
     write_csv(os.path.join(out, "expected_account_plays.csv"),
-              ["account_id", "play", "rank", "points", "priority", "status", "contact", "product_headroom",
+              ["account_id", "arr", "play", "rank", "points", "priority", "status", "contact", "product_headroom",
                "seat_headroom", "edition_headroom", "total_headroom", "held", "at_risk"],
-              [{"account_id": r["id"], "play": r["play"], "rank": r.get("rank", ""),
+              [{"account_id": r["id"], "arr": "" if r["arr"] is None else r["arr"], "play": r["play"],
+                "rank": r.get("rank", ""),
                 "points": r["points"] if "rank" in r else "", "priority": r["priority"] if "rank" in r else "",
                 "status": r.get("status", ""),
                 "contact": "" if "rank" not in r else "?" if r["contact"] is None else r["contact"],
@@ -3210,9 +3213,9 @@ def write_account_plays(world, out, key):
     def table(file, columns, only=None):
         return dict({"type": "csv_table", "file": f + file, "expected": exp, "key": "account_id", "columns": columns},
                     **({"only": only} if only else {}))
-    key.plant(f"{slug}-AP-plays", skill, "the play for every account",
+    key.plant(f"{slug}-AP-plays", skill, "the play and ARR for every account",
               f"{len(book)} accounts: " + ", ".join(f"{v} {k}" for k, v in n.items()) + ".",
-              [table("plays.csv", ["play"])])
+              [table("plays.csv", ["arr", "play"])])
     key.plant(f"{slug}-AP-priority", skill, "points, priority and rank of each play",
               f"{len(plays)} plays ranked by points, then ARR, then account ID.",
               [table("plays.csv", ["rank", "points", "priority"])])

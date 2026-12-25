@@ -2184,7 +2184,7 @@
   {
    "id": "tallowfin-AP-plays",
    "skill": "revops-account-plays",
-   "pattern": "the play for every account",
+   "pattern": "the play and ARR for every account",
    "what": "471 accounts: 18 protect, 12 expand, 12 new-logo, 429 none.",
    "records": [],
    "checks": [
@@ -2194,6 +2194,7 @@
      "expected": "expected_account_plays.csv",
      "key": "account_id",
      "columns": [
+      "arr",
       "play"
      ]
     }

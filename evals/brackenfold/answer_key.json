@@ -1723,7 +1723,7 @@
   {
    "id": "brackenfold-AP-plays",
    "skill": "revops-account-plays",
-   "pattern": "the play for every account",
+   "pattern": "the play and ARR for every account",
    "what": "570 accounts: 42 protect, 35 expand, 23 new-logo, 470 none.",
    "records": [],
    "checks": [
@@ -1733,6 +1733,7 @@
      "expected": "expected_account_plays.csv",
      "key": "account_id",
      "columns": [
+      "arr",
       "play"
      ]
     }
@@ -2853,7 +2854,7 @@
    "id": "brackenfold-AP-findings",
    "skill": "revops-account-plays",
    "pattern": "the counts behind the report's findings",
-   "what": "AP-PRO-1 42, AP-HLD-2 7, AP-HLD-1 24, AP-CON-1 63, AP-IDL-1 33, AP-INT-1 30, AP-INT-2 51, AP-HDR-1 119.",
+   "what": "AP-PRO-1 42, AP-HLD-2 7, AP-HLD-1 24, AP-CON-1 63, AP-IDL-1 33, AP-INT-1 31, AP-INT-2 51, AP-HDR-1 119.",
    "records": [],
    "checks": [
     {
@@ -2920,7 +2921,7 @@
      },
      "field": "value",
      "op": "eq",
-     "value": 30
+     "value": 31
     },
     {
      "type": "json_list",
