@@ -1,0 +1,38 @@
+{
+ "company": "pebbleward",
+ "from_table": "PLG freemium plus inside sales, per-seat, ~180 staff, employee HR data",
+ "profile": {
+  "company": "Pebbleward",
+  "segments": {
+   "size": "mid-market",
+   "motion": [
+    "plg",
+    "inside-sales"
+   ],
+   "pricing_model": "seat-subscription",
+   "offering": "software-platform",
+   "complexity": "simple-deal",
+   "data_sensitivity": "sensitive-data",
+   "market_focus": "horizontal-saas"
+  }
+ },
+ "contrast_profile": {
+  "company": "Pebbleward (contrast)",
+  "segments": {
+   "size": "enterprise",
+   "motion": "field-sales",
+   "pricing_model": "usage-based",
+   "complexity": "complex-deal"
+  }
+ },
+ "null_profile": {
+  "company": "Pebbleward",
+  "segments": {
+   "size": null,
+   "motion": [
+    null,
+    ""
+   ]
+  }
+ }
+}
