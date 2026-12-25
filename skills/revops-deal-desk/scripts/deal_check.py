@@ -411,6 +411,12 @@ def convert_money(rows, label, cols, notes, fx=None):
 DECIMAL_COLUMNS = {"deals": ["discount_pct", "uplift_pct", "quantity"]}
 
 
+def full_num(x):
+    """A number written out in full, never in e-notation: 1234567 and 12.5, not 1.23457e+06."""
+    s = f"{float(x):.10f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
+
+
 def convert_decimals(rows, label, notes):
     """Discount, uplift and quantity follow the file's separators: in a file written 1.234,56, "12,5" is 12.5,
     not 125. The convention comes from these columns and the file's amounts together; only a file that shows
@@ -438,7 +444,7 @@ def convert_decimals(rows, label, notes):
             got = split_money(v.replace("%", ""))
             val = money_value(got[1], "comma") if got else None
             if val is not None:
-                r[c] = f"{got[0] * val:g}" + ("%" if pct else "")
+                r[c] = full_num(got[0] * val) + ("%" if pct else "")
 
 
 def fx_setup(policy, tables):

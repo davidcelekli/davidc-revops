@@ -574,17 +574,23 @@ def setup_extra_attributes(cfg, rows):
             EXTRA_BANDS[attr] = cuts
 
 
+def full_num(x):
+    """A number written out in full, never in e-notation: 1234567 and 12.5, not 1.23457e+06."""
+    s = f"{float(x):.10f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
+
+
 def extra_band(attr, v):
     n = num(v)
     if n is None:
         return None
     cuts = EXTRA_BANDS[attr]
     if n < cuts[0]:
-        return f"under {cuts[0]:g}"
+        return f"under {full_num(cuts[0])}"
     for lo, hi in zip(cuts, cuts[1:]):
         if n < hi:
-            return f"{lo:g} to under {hi:g}"
-    return f"{cuts[-1]:g} or more"
+            return f"{full_num(lo)} to under {full_num(hi)}"
+    return f"{full_num(cuts[-1])} or more"
 
 
 def features(rec):

@@ -1106,6 +1106,12 @@ class UnionFind:
 
 # ---------- the audit ----------
 
+def full_num(x):
+    """A number written out in full, never in e-notation: 1234567 and 12.5, not 1.23457e+06."""
+    s = f"{float(x):.10f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
+
+
 class Audit:
     def __init__(self, data, cfg, as_of):
         self.cfg, self.as_of = cfg, as_of
@@ -1520,7 +1526,7 @@ class Audit:
             nums = [num(m.get(field)) for m in members if m.get(field)]
             nums = [x for x in nums if x and x > 0]
             if len(nums) > 1 and max(nums) / min(nums) > self.cfg["merge_size_ratio"]:
-                out.append(f"{label} ({min(nums):g} vs {max(nums):g})")
+                out.append(f"{label} ({full_num(min(nums))} vs {full_num(max(nums))})")
         return out
 
     def check_duplicate_contacts(self):
