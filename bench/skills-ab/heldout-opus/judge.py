@@ -1,10 +1,11 @@
 """Blind pair grading of a candidate arm against the baseline, on the six Dec-15 criteria plus keyed profile fit.
-usage: judge.py CANDIDATE_ARM PASS N_PARALLEL [id ...]   PASS: 1 (A/B by hash) or 2 (swapped)"""
+usage: [BASE=arm] judge.py CANDIDATE_ARM PASS N_PARALLEL [id ...]   PASS: 1 (A/B by hash) or 2 (swapped)"""
 import json, os, re, subprocess, sys, hashlib
 from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.environ.get('JUDGE_MODEL', 'claude-opus-5-6')
 cand, ps, par, ids = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4:]
+BASE = os.environ.get('BASE', 'without')   # the arm the candidate is graded against
 S = {c['id']: c['input'] for c in json.load(open(f'{D}/private/scenario-inputs.json'))['cases']}
 K = json.load(open(f'{D}/private/scenario-keys.json'))
 P = json.load(open(f'{D}/private/profile-keys.json'))
@@ -22,11 +23,11 @@ def scrub(t):
     t = re.sub(r'(/[\w.\-]+){2,}', '[path]', t)
     return re.sub(r'\b(revops-[a-z\-]+|SKILL\.md|complete-audit)\b', '[name]', t)
 def one(sid):
-    out = f'{D}/private/verdicts/{cand}-p{ps}/{sid}.json'
+    out = f'{D}/private/verdicts/{cand}' + ('' if BASE == 'without' else f'-vs-{BASE}') + f'-p{ps}/{sid}.json'
     if os.path.exists(out): return sid, 'cached'
-    rep = {a: json.load(open(f'{D}/private/runs/{a}/{sid}.json'))['report'] for a in (cand, 'without')}
-    first = cand if int(hashlib.sha256(sid.encode()).hexdigest(), 16) % 2 == 0 else 'without'
-    order = [first, 'without' if first == cand else cand]
+    rep = {a: json.load(open(f'{D}/private/runs/{a}/{sid}.json'))['report'] for a in (cand, BASE)}
+    first = cand if int(hashlib.sha256(sid.encode()).hexdigest(), 16) % 2 == 0 else BASE
+    order = [first, BASE if first == cand else cand]
     if ps == 2: order.reverse()
     i = S[sid]
     pk = '\n'.join(f"{e['id']}: {e['check']}" for e in P[sid])
@@ -50,7 +51,7 @@ def one(sid):
     if v is None: return sid, 'ERROR'
     who = {'A': order[0], 'B': order[1]}
     rec = {'id': sid, 'model': MODEL, 'pass': ps, 'a_is': order[0], 'verdict': v, 'cost_usd': r.get('total_cost_usd'),
-           'cand': v['A' if order[0] == cand else 'B'], 'base': v['A' if order[0] == 'without' else 'B'], 'preferred': who[v['preference']]}
+           'cand': v['A' if order[0] == cand else 'B'], 'base': v['A' if order[0] == BASE else 'B'], 'preferred': who[v['preference']]}
     json.dump(rec, open(out, 'w'), indent=1)
     return sid, 'ok'
 with ThreadPoolExecutor(par) as ex:
