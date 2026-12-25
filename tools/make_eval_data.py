@@ -3082,6 +3082,29 @@ def build_book(world, out):
                     first = next((c for c in r["contacts"] if c["role"] != "economic_buyer"), r["contacts"][0])
                     sg["value"] = first["name"]
             world["ap_cases"].append((name, r["id"], play, why))
+    extra = [
+        ("twice", True, {"signals": [S("hand_raise", 5), S("hand_raise", 40)]}, "expand",
+         "two hand-raises in the window score once"),
+        ("usagedrop", True, {"signals": [S("usage", 60, 100000), S("usage", 2, 0)]}, "expand" if ap["pqa"] else "none",
+         "any usage reading in the window at or above the threshold counts, not only the latest"),
+        ("jobandask", False, {"signals": [S("job_change", 20, "NAMED"), S("hand_raise", 5)]}, "new-logo",
+         "with a hand-raise too, the usual contact order applies, not the former champion"),
+    ]
+    rng2 = random.Random(f"{slug}:account-plays:more:{world['seed']}")
+    used = {aid for _, aid, _, _ in world["ap_cases"]}
+    for name, is_cust, change, play, why in extra:
+        pool = [r for r in book if r["customer"] == is_cust and not r["holds"] and r["id"] not in used
+                and any(c["role"] == "economic_buyer" for c in r["contacts"])
+                and any(c["role"] != "economic_buyer" for c in r["contacts"])]
+        r = rng2.choice(pool)
+        used.add(r["id"])
+        r["signals"] = change["signals"]
+        if is_cust:
+            r.update({"health": "Green", "licensed": 100, "used": 80})
+        for sg in r["signals"]:
+            if sg["value"] == "NAMED":
+                sg["value"] = next(c["name"] for c in r["contacts"] if c["role"] != "economic_buyer")
+        world["ap_cases"].append((name, r["id"], play, why))
     world["book"] = book
 
 
@@ -3094,7 +3117,8 @@ def decide_plays(world):
         age = [(s, (AS_OF - s["date"]).days) for s in r["signals"]]
         fresh = {s["type"]: s for s, n in age if 0 <= n <= (30 if s["type"] == "intent" else 90)}
         r["stale_intent"] = sum(s["type"] == "intent" and n > 30 for s, n in age)
-        pqa = "usage" in fresh and ap["pqa"] is not None and fresh["usage"]["value"] >= ap["pqa"]
+        pqa = ap["pqa"] is not None and any(s["type"] == "usage" and 0 <= n <= 90 and s["value"] >= ap["pqa"]
+                                            for s, n in age)
         over = r["customer"] and r["used"] > r["licensed"]
         low = r["customer"] and r["used"] < 0.5 * r["licensed"]
         # headroom: products not owned, seats over the licence, the edition gap
@@ -3130,7 +3154,7 @@ def decide_plays(world):
         cs = r["contacts"]
         r["eb_ok"] = any(c["role"] == "economic_buyer" and (AS_OF - c["engaged"]).days <= 90 for c in cs)
         named = [c for c in cs if r["play"] == "new-logo" and "job_change" in fresh
-                 and c["name"] == fresh["job_change"]["value"]]
+                 and "hand_raise" not in fresh and not pqa and c["name"] == fresh["job_change"]["value"]]
         champs = [c for c in cs if c["role"] == "champion"]
         pick = named or ([c for c in cs if c["role"] == "economic_buyer"] if r["eb_ok"] else champs or cs)
         latest = [c for c in pick if c["engaged"] == max(x["engaged"] for x in pick)]
@@ -3293,6 +3317,7 @@ def write_account_plays(world, out, key):
 # Feedback themes: what customers ask for, counted by account and revenue
 # ---------------------------------------------------------------------------------------------
 # themes: kind -> (name, label, feature, keywords, a sentence that means it but holds no keyword).
+# release_only: the entitlement file leaves the shipped feature out, so only the release file says it exists.
 # mix: share of items per kind, before and from the last complete quarter. Every phrase is made up.
 
 FT_KINDS = ("gap", "loud", "gated", "shipped", "planned")
@@ -3320,7 +3345,7 @@ FT = {
                     "We can't tell what each bank charges"),
         "planned": ("Scenario planning", "scenarios", "Scenario planning", ["scenario planning", "what-if forecast"],
                     "The board wants a downside case")}},
-    "corvaneth": {"quiet": 0.4, "mix": ([26, 2, 22, 14, 12], [26, 2, 22, 14, 12]), "currency": ("CHF", None),
+    "corvaneth": {"release_only": True, "quiet": 0.4, "mix": ([26, 2, 22, 14, 12], [26, 2, 22, 14, 12]), "currency": ("CHF", None),
                   "product_reasons": ["Missing feature"], "window_at": 0.5, "themes": {
         "gap": ("Patient diary import", "diary-import", "Diary import", ["diary import", "patient diary"],
                 "Site staff retype what patients wrote"),
@@ -3344,7 +3369,7 @@ FT = {
                     "Shippers ask for our carbon figures"),
         "planned": ("Pallet exchange", "pallets", "Pallet exchange", ["pallet exchange", "pallet balance"],
                     "Nobody knows who owes us pallets")}},
-    "pebbleward": {"quiet": 0.2, "mix": ([45, 2, 14, 16, 8], [18, 2, 24, 24, 12]), "currency": None,
+    "pebbleward": {"release_only": True, "quiet": 0.2, "mix": ([45, 2, 14, 16, 8], [18, 2, 24, 24, 12]), "currency": None,
                    "product_reasons": None, "window_at": None, "themes": {
         "gap": ("Shift swaps", "shift-swaps", "Shift swaps", ["shift swap", "shift swaps"],
                 "Staff trade hours in a group chat"),
@@ -3516,6 +3541,8 @@ def count_themes(world):
         for k in keys:
             plan = acc[k]["plan"] if k in acc else ""
             status[k] = "missing" if not plans else "?" if not plan else "included" if plan in plans else "gated"
+        if kind == "shipped" and ft.get("release_only"):  # known only from its release date
+            status = {k: "?" for k in keys}
         cls = "gap" if not plans else "gated" if "gated" in status.values() else "shipped"
         money = lambda ks: round(sum(acc[k]["arr"] * rate[acc[k]["currency"]] for k in ks
                                      if k in acc and acc[k]["currency"] in rate), 2)
@@ -3538,7 +3565,7 @@ def count_themes(world):
         pool = (x0 + x1) / (n0 + n1)
         z = change / math.sqrt(pool * (1 - pool) * (1 / n0 + 1 / n1)) if 0 < pool < 1 else 0
         if min(n0, n1) < 30:
-            move = "not assessed"
+            move = "not assessed: under 30 accounts in a quarter"
         elif abs(change) >= 0.1 and math.erfc(abs(z) / math.sqrt(2)) < 0.05:
             move = "shift up" if change > 0 else "shift down"
         rows.append({"theme": name, "class": cls, "accounts": len(keys), "items": len(mine), "arr": money(keys),
@@ -3557,7 +3584,8 @@ def count_themes(world):
     released = D(2026, 5, 12)
     have = {k for r in rows for k, v in r["_status"].items() if v == "included"}
     shipped = next(r for r in rows if r["theme"] == ft["themes"]["shipped"][0])
-    have |= {i["key"] for i in shipped["_items"] if i["key"] and i["date"] > released}
+    if ft.get("release_only"):  # no plan to check, so the release date decides
+        have |= {i["key"] for i in shipped["_items"] if i["key"] and i["date"] >= released}
     near = {k for r in gaps for k in r["_near"]}
     gated = {k for r in rows for k, v in r["_status"].items() if v == "gated"}
     everyone = {k for r in rows for k in r["_keys"]}
@@ -3598,8 +3626,8 @@ def write_feedback(world, out, key):
     th = ft["themes"]
     write_csv(os.path.join(d, "entitlements.csv"), ["feature", "plans"],
               [{"feature": th["gap"][2], "plans": ""}, {"feature": th["loud"][2], "plans": ""},
-               {"feature": th["gated"][2], "plans": editions[-1]},
-               {"feature": th["shipped"][2], "plans": "; ".join(editions)}])
+               {"feature": th["gated"][2], "plans": editions[-1]}]
+              + ([] if ft.get("release_only") else [{"feature": th["shipped"][2], "plans": "; ".join(editions)}]))
     write_csv(os.path.join(d, "releases.csv"), ["feature", "release_date"],
               [{"feature": th["shipped"][2], "release_date": "2026-05-12"},
                {"feature": th["planned"][2], "release_date": "2027-02-15"}])

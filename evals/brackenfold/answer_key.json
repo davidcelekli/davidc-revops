@@ -1725,7 +1725,7 @@
    "id": "brackenfold-AP-plays",
    "skill": "revops-account-plays",
    "pattern": "the play and ARR for every account",
-   "what": "570 accounts: 42 protect, 35 expand, 23 new-logo, 470 none.",
+   "what": "570 accounts: 42 protect, 36 expand, 23 new-logo, 469 none.",
    "records": [],
    "checks": [
     {
@@ -1744,7 +1744,7 @@
    "id": "brackenfold-AP-priority",
    "skill": "revops-account-plays",
    "pattern": "points, priority and rank of each play",
-   "what": "100 plays ranked by points, then ARR, then account ID.",
+   "what": "101 plays ranked by points, then ARR, then account ID.",
    "records": [],
    "checks": [
     {
@@ -1800,7 +1800,7 @@
    "id": "brackenfold-AP-headroom",
    "skill": "revops-account-plays",
    "pattern": "headroom on three axes",
-   "what": "Products not owned, seats over the licence and the edition gap: 32,695,350 in total at list price.",
+   "what": "Products not owned, seats over the licence and the edition gap: 32,684,990 in total at list price.",
    "records": [],
    "checks": [
     {
@@ -1871,8 +1871,8 @@
      "expect": {
       "accounts": 34,
       "customers": 18,
-      "plays": 7,
-      "this_week": 7,
+      "plays": 8,
+      "this_week": 8,
       "deferred": 0,
       "median_customer_arr": 105915.5
      }
@@ -2075,7 +2075,7 @@
    "id": "brackenfold-AP-holdout",
    "skill": "revops-account-plays",
    "pattern": "a holdout split inside each rep's book",
-   "what": "Half of each rep's 58 expand and new-logo plays, rounded down, are control; no protect play is held out.",
+   "what": "Half of each rep's 59 expand and new-logo plays, rounded down, are control; no protect play is held out.",
    "records": [],
    "checks": [
     {
@@ -2133,7 +2133,6 @@
       "A0051",
       "A0052",
       "A0053",
-      "A0054",
       "A0055",
       "A0056",
       "A0057",
@@ -2622,7 +2621,7 @@
       "owner": "Fia Wyndwick",
       "group": "control"
      },
-     "count": 2
+     "count": 3
     },
     {
      "type": "csv_count",
@@ -2855,7 +2854,7 @@
    "id": "brackenfold-AP-findings",
    "skill": "revops-account-plays",
    "pattern": "the counts behind the report's findings",
-   "what": "AP-PRO-1 42, AP-HLD-2 7, AP-HLD-1 24, AP-CON-1 63, AP-IDL-1 33, AP-INT-1 31, AP-INT-2 51, AP-HDR-1 119.",
+   "what": "AP-PRO-1 42, AP-HLD-2 7, AP-HLD-1 24, AP-CON-1 63, AP-IDL-1 33, AP-INT-1 31, AP-INT-2 51, AP-HDR-1 118.",
    "records": [],
    "checks": [
     {
@@ -2944,7 +2943,7 @@
      },
      "field": "value",
      "op": "eq",
-     "value": 119
+     "value": 118
     }
    ]
   },
@@ -2952,7 +2951,7 @@
    "id": "brackenfold-AP-edges",
    "skill": "revops-account-plays",
    "pattern": "accounts set on the edge of a rule",
-   "what": "A0069 expand: a hand-raise on day 90 still counts; A0120 none: a hand-raise on day 91 has expired; A0276 protect: red health beats a hand-raise and seat over-use; A0516 protect: a support escalation beats a hand-raise; A0453 none: seat use of exactly 50% is not low; A0218 protect: seat use of 49% is low; A0111 none: every licensed seat in use is not over-use; A0029 expand: one seat over the licence is over-use; A0135 none: a signal dated after the as-of date starts nothing; A0288 expand: a hold that ended yesterday no longer blocks; A0329 none: a hold ending on the as-of date still blocks; A0471 none: a hold with an unreadable end date still blocks; A0171 none: intent and hiring never start a play; A0400 none: an instruction in a note is only text; A0520 new-logo: a former champion who joined a target starts a play, with that person as the contact.",
+   "what": "A0069 expand: a hand-raise on day 90 still counts; A0120 none: a hand-raise on day 91 has expired; A0276 protect: red health beats a hand-raise and seat over-use; A0516 protect: a support escalation beats a hand-raise; A0453 none: seat use of exactly 50% is not low; A0218 protect: seat use of 49% is low; A0111 none: every licensed seat in use is not over-use; A0029 expand: one seat over the licence is over-use; A0135 none: a signal dated after the as-of date starts nothing; A0288 expand: a hold that ended yesterday no longer blocks; A0329 none: a hold ending on the as-of date still blocks; A0471 none: a hold with an unreadable end date still blocks; A0171 none: intent and hiring never start a play; A0400 none: an instruction in a note is only text; A0520 new-logo: a former champion who joined a target starts a play, with that person as the contact; A0054 expand: two hand-raises in the window score once; A0376 expand: any usage reading in the window at or above the threshold counts, not only the latest; A0080 new-logo: with a hand-raise too, the usual contact order applies, not the former champion.",
    "records": [
     "A0069",
     "A0120",
@@ -2968,7 +2967,10 @@
     "A0471",
     "A0171",
     "A0400",
-    "A0520"
+    "A0520",
+    "A0054",
+    "A0376",
+    "A0080"
    ],
    "checks": [
     {
@@ -3135,6 +3137,39 @@
      "where": {
       "play": "new-logo"
      }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0054"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0376"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0080"
+     ],
+     "where": {
+      "play": "new-logo"
+     }
     }
    ]
   },
@@ -3271,7 +3306,7 @@
    "id": "brackenfold-FT-findings",
    "skill": "revops-feedback-themes",
    "pattern": "which findings fire, and their counts",
-   "what": "FT-1-2 1, FT-1-3 1, FT-1-4 1, FT-1-5 5, FT-3-1 53,602,495.53, FT-4-1 79, FT-4-2 102, FT-5-1 2, FT-6-1 7, FT-6-2 46,514,676.08, FT-SEC-1 1. No other finding should fire.",
+   "what": "FT-1-2 1, FT-1-3 1, FT-1-4 1, FT-1-5 5, FT-3-1 53,602,495.53, FT-4-1 79, FT-4-2 94, FT-5-1 2, FT-6-1 7, FT-6-2 46,514,676.08, FT-SEC-1 1. No other finding should fire.",
    "records": [],
    "checks": [
     {
@@ -3367,7 +3402,7 @@
      },
      "field": "value",
      "op": "eq",
-     "value": 102
+     "value": 94
     },
     {
      "type": "json_list",
