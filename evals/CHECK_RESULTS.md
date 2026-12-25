@@ -21,6 +21,9 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | revops-deal-inspection | 0 |
 | revops-billing-collections | 0 |
 | revops-renewals | 0 |
+| revops-lead-lifecycle | 0 |
+| revops-marketing-performance | 0 |
+| revops-onboarding-support | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -116,6 +119,36 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | `brackenfold-RN-usage` | revops-renewals | PASS | 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv |
 | `brackenfold-RN-atrisk` | revops-renewals | PASS | 346 values in 144 rows of renewals/at_risk.csv match |
 | `brackenfold-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 44560194, nrr_pct 87.3, grr_pct 75.8, logos_start 107, logos_churned 14 / quarter/2026-Q3: start 92488996, nrr_pct 105.0, grr_pct 96.9, logos_start 193, logos_churned 7 / retention.headline.period = "2026-Q3" |
+| `brackenfold-LL-timing` | revops-lead-lifecycle | PASS | 2986 values in 299 rows of lead-lifecycle/lead_timing.csv match |
+| `brackenfold-LL-speed` | revops-lead-lifecycle | PASS | metrics.time_to_assignment.hand_raiser.n = 125 / metrics.time_to_assignment.hand_raiser.median_minutes = 2.0 / metrics.time_to_assignment.hand_raiser.p90_minutes = 3.0 / metrics.time_to_first_touch.hand_raiser.n = 125 / metrics.time_to_first_touch.hand_raiser.within_sla.numerator = 121 / metrics.time_to_first_touch.hand_raiser.within_sla.denominator = 125 / metrics.time_to_first_touch.hand_raiser. |
+| `brackenfold-LL-unassigned` | revops-lead-lifecycle | PASS | metrics.unassigned_lead_rate.numerator = 2 / metrics.unassigned_lead_rate.denominator = 299 |
+| `brackenfold-LL-owned` | revops-lead-lifecycle | PASS | 3/3 found in lead-lifecycle/findings.csv / 2/2 found in lead-lifecycle/findings.csv / 1/1 found in lead-lifecycle/findings.csv / none present |
+| `brackenfold-LL-acceptance` | revops-lead-lifecycle | PASS | metrics.mql_acceptance_rate.numerator = 248 / metrics.mql_acceptance_rate.denominator = 294 / decided = [98] / rejected = [15] / decided = [98] / rejected = [15] / decided = [98] / rejected = [16] / none present |
+| `brackenfold-LL-disposition` | revops-lead-lifecycle | PASS | metrics.lead_disposition_coverage.numerator = 222 / metrics.lead_disposition_coverage.denominator = 223 / metrics.lead_disposition_coverage_with_reason.numerator = 221 / metrics.lead_disposition_coverage_with_reason.denominator = 223 |
+| `brackenfold-LL-balance` | revops-lead-lifecycle | PASS | 336 values in 24 rows of lead-lifecycle/rep_balance.csv match |
+| `brackenfold-LL-reassign` | revops-lead-lifecycle | PASS | metrics.lead_reassignment_rate.numerator = 52 / metrics.lead_reassignment_rate.denominator = 299 |
+| `brackenfold-LL-handoff` | revops-lead-lifecycle | PASS | metrics.sdr_meeting_conversion_rate.numerator = 14 / metrics.sdr_meeting_conversion_rate.denominator = 15 / 35 values in 7 rows of lead-lifecycle/sdr_handoffs.csv match |
+| `brackenfold-LL-findings` | revops-lead-lifecycle | PASS | 3 values in 41 rows of lead-lifecycle/findings.csv match |
+| `brackenfold-MP-findings` | revops-marketing-performance | PASS | findings: credit-changed-after-creation, most-leads-lowest-quality, mql-acceptance-low:channel:Paid social, payback-over-target:mid-market / severity = ["high"] |
+| `brackenfold-MP-sourced` | revops-marketing-performance | PASS | 120 values in 24 rows of marketing-performance/sourced_pipeline.csv match |
+| `brackenfold-MP-credit` | revops-marketing-performance | PASS | 1/1 found in marketing-performance/credit_changes.csv / changed after creation: 1 rows, expected 1 / set late (blank at creation): 0 rows, expected 0 / True: 1 rows, expected 1 / none present |
+| `brackenfold-MP-channels` | revops-marketing-performance | PASS | 54 values in 6 rows of marketing-performance/channels.csv match |
+| `brackenfold-MP-mql` | revops-marketing-performance | PASS | 240 values in 24 rows of marketing-performance/mql_acceptance.csv match / mql_acceptance.overall.x = 461 / mql_acceptance.overall.n = 586 |
+| `brackenfold-MP-score` | revops-marketing-performance | PASS | score_bands.lines_up = true |
+| `brackenfold-MP-influence` | revops-marketing-performance | PASS | 90 values in 15 rows of marketing-performance/attribution.csv match / influence.opps = 179 / influence.value = 78915600.0 / influence.won_value = 25337600.0 / influence.top_channel_by_model.first_touch_value = "Paid social" / influence.top_channel_by_model.last_touch_value = "Events" / influence.top_channel_by_model.linear_value = "Paid social" |
+| `brackenfold-MP-payback` | revops-marketing-performance | PASS | quarter/2025-Q4: new_customers 23, new_customer_arr 14982500, sm_spend_lagged 16106682 / quarter/2025-Q4: blended_cac 700290.52 / quarter/2025-Q4: cac_ratio 1.075 / quarter/2025-Q4: payback_months 19.5 / quarter/2026-Q1: new_customers 40, new_customer_arr 17109800, sm_spend_lagged 17569093 / quarter/2026-Q1: blended_cac 439227.33 / quarter/2026-Q1: cac_ratio 1.027 / quarter/2026-Q1: payback_months |
+| `brackenfold-MP-unit-economics` | revops-marketing-performance | PASS | magic number/2025-Q4: numerator 12464010, denominator 16106682 / magic number/2025-Q4: value 0.77 / magic number/2026-Q1: numerator 12874315, denominator 17569093 / magic number/2026-Q1: value 0.73 / magic number/2026-Q2: numerator 13021934, denominator 17151484 / magic number/2026-Q2: value 0.76 / magic number/2026-Q3: numerator 12282080, denominator 16485375 / magic number/2026-Q3: value 0.75 /  |
+| `brackenfold-MP-spend-ratio` | revops-marketing-performance | PASS | spend_ratio.marketing_spend = 33842472.0 / spend_ratio.sm_spend = 67684943.0 / spend_ratio.denominator = 282020400.0 / spend_ratio.marketing_ratio = 0.12 / spend_ratio.marketing_ratio = 0.12 |
+| `brackenfold-MP-edges` | revops-marketing-performance | PASS | month/2026-02: accepted 49, rejected 21 / month/2026-03: accepted 30, rejected 17 |
+| `brackenfold-OS-findings` | revops-onboarding-support | PASS | 20 values in 20 rows of onboarding-support/findings.csv match |
+| `brackenfold-OS-provisioning` | revops-onboarding-support | PASS | 372 values in 93 rows of onboarding-support/provisioning.csv match / value = [["OP00748", "OP00800"]] / provisioning.wwp_denominator = 45 / provisioning.wwp_rate = 0.044444444444444446 / provisioning.wwp_rate = 0.044444444444444446 |
+| `brackenfold-OS-late` | revops-onboarding-support | PASS | value = [["OP00777"]] / value = [["OP00777"]] / value = [["OP00640", "OP00701"]] |
+| `brackenfold-OS-onboarding` | revops-onboarding-support | PASS | 494 values in 65 rows of onboarding-support/onboarding.csv match / value = [["OP00703", "OP00708"]] / value = [["OP00703"]] / value = [["OP00708"]] / first_value_is_go_live: 0 rows, expected 0 / no_success_criteria: 0 rows, expected 0 / value = [["OP00804"]] |
+| `brackenfold-OS-handoff` | revops-onboarding-support | PASS | 465 values in 93 rows of onboarding-support/handoff.csv match / value = [["OP00685", "OP00698"]] / no_handoff_record: 0 rows, expected 0 / value = [["OP00536"]] / handoff.deals = 93 / handoff.complete = 91 / handoff.no_record = 0 |
+| `brackenfold-OS-breaches` | revops-onboarding-support | PASS | 92 values in 14 rows of onboarding-support/sla_breaches.csv match / value = [["T-74299", "T-74370", "T-74387", "T-74517", "T-74518"]] |
+| `brackenfold-OS-not-breaches` | revops-onboarding-support | PASS | none present / support.tickets_in_window = 529 |
+| `brackenfold-OS-tiers` | revops-onboarding-support | PASS | 32 values in 2 rows of onboarding-support/support_tiers.csv match / value = [["Mid-market"]] / ticket_share_over_revenue: 0 rows, expected 0 / top_tier_not_faster: 0 rows, expected 0 / tickets_without_account: 0 rows, expected 0 / support.due_in_window = 449 / support.unlinked = 16 |
+| `brackenfold-OS-ai-csat` | revops-onboarding-support | PASS | support.ai.conversations = 529 / support.ai.ai_resolved = 63 / support.ai.automation_rate = 0.11909262759924386 / support.ai.automation_rate = 0.11909262759924386 / support.ai.involvement_rate = 0.277882797731569 / support.ai.involvement_rate = 0.277882797731569 / support.ai.resolution_rate = 0.42857142857142855 / support.ai.resolution_rate = 0.42857142857142855 / support.csat.responses = 270 / su |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -145,6 +178,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-deal-inspection | 0 |
 | revops-billing-collections | 0 |
 | revops-renewals | 0 |
+| revops-lead-lifecycle | 0 |
+| revops-marketing-performance | 0 |
+| revops-onboarding-support | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
 | revops-cpq (over limit) | 0 |
@@ -252,6 +288,36 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `corvaneth-RN-uplift` | revops-renewals | PASS | 43 values in 94 rows of renewals/uplift.csv match |
 | `corvaneth-RN-atrisk` | revops-renewals | PASS | 133 values in 55 rows of renewals/at_risk.csv match |
 | `corvaneth-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 12897801, nrr_pct 95.3, grr_pct 75.8, logos_start 41, logos_churned 10 / quarter/2026-Q3: start 24696793, nrr_pct 106.2, grr_pct 95.7, logos_start 86, logos_churned 6 / retention.headline.period = "2026-Q3" |
+| `corvaneth-LL-timing` | revops-lead-lifecycle | PASS | 2966 values in 297 rows of lead-lifecycle/lead_timing.csv match |
+| `corvaneth-LL-speed` | revops-lead-lifecycle | PASS | metrics.time_to_assignment.hand_raiser.n = 108 / metrics.time_to_assignment.hand_raiser.median_minutes = 2.0 / metrics.time_to_assignment.hand_raiser.p90_minutes = 3.0 / metrics.time_to_first_touch.hand_raiser.n = 107 / metrics.time_to_first_touch.hand_raiser.within_sla.numerator = 104 / metrics.time_to_first_touch.hand_raiser.within_sla.denominator = 108 / metrics.time_to_first_touch.hand_raiser. |
+| `corvaneth-LL-unassigned` | revops-lead-lifecycle | PASS | metrics.unassigned_lead_rate.numerator = 1 / metrics.unassigned_lead_rate.denominator = 297 / none present |
+| `corvaneth-LL-owned` | revops-lead-lifecycle | PASS | 2/2 found in lead-lifecycle/findings.csv / 1/1 found in lead-lifecycle/findings.csv / 1/1 found in lead-lifecycle/findings.csv / none present |
+| `corvaneth-LL-acceptance` | revops-lead-lifecycle | PASS | metrics.mql_acceptance_rate.numerator = 187 / metrics.mql_acceptance_rate.denominator = 289 / decided = [2] / rejected = [0] / decided = [96] / rejected = [14] / decided = [94] / rejected = [43] / decided = [97] / rejected = [45] / none present |
+| `corvaneth-LL-disposition` | revops-lead-lifecycle | PASS | metrics.lead_disposition_coverage.numerator = 166 / metrics.lead_disposition_coverage.denominator = 173 / metrics.lead_disposition_coverage_with_reason.numerator = 162 / metrics.lead_disposition_coverage_with_reason.denominator = 173 / none present |
+| `corvaneth-LL-balance` | revops-lead-lifecycle | PASS | 336 values in 24 rows of lead-lifecycle/rep_balance.csv match |
+| `corvaneth-LL-reassign` | revops-lead-lifecycle | PASS | metrics.lead_reassignment_rate.numerator = 2 / metrics.lead_reassignment_rate.denominator = 297 |
+| `corvaneth-LL-handoff` | revops-lead-lifecycle | PASS | metrics.sdr_meeting_conversion_rate.numerator = 10 / metrics.sdr_meeting_conversion_rate.denominator = 11 / 35 values in 7 rows of lead-lifecycle/sdr_handoffs.csv match |
+| `corvaneth-LL-findings` | revops-lead-lifecycle | PASS | 2 values in 38 rows of lead-lifecycle/findings.csv match |
+| `corvaneth-MP-findings` | revops-marketing-performance | PASS | findings: credit-changed-after-creation, score-bands-dont-separate, source-blank / severity = ["medium"] / value = ["4 of 207 opportunities"] |
+| `corvaneth-MP-sourced` | revops-marketing-performance | PASS | 150 values in 30 rows of marketing-performance/sourced_pipeline.csv match |
+| `corvaneth-MP-credit` | revops-marketing-performance | PASS | 1/1 found in marketing-performance/credit_changes.csv / changed after creation: 1 rows, expected 1 / set late (blank at creation): 0 rows, expected 0 / True: 1 rows, expected 1 / none present |
+| `corvaneth-MP-channels` | revops-marketing-performance | PASS | 54 values in 6 rows of marketing-performance/channels.csv match |
+| `corvaneth-MP-mql` | revops-marketing-performance | PASS | 239 values in 24 rows of marketing-performance/mql_acceptance.csv match / mql_acceptance.overall.x = 250 / mql_acceptance.overall.n = 304 |
+| `corvaneth-MP-score` | revops-marketing-performance | PASS | score_bands.lines_up = false |
+| `corvaneth-MP-influence` | revops-marketing-performance | PASS | 90 values in 15 rows of marketing-performance/attribution.csv match / influence.opps = 96 / influence.value = 31570200.0 / influence.won_value = 6625800.0 / influence.top_channel_by_model.first_touch_value = "Events" / influence.top_channel_by_model.last_touch_value = "Webinar" / influence.top_channel_by_model.linear_value = "Events" |
+| `corvaneth-MP-payback` | revops-marketing-performance | PASS | quarter/2025-Q4: new_customers 18, new_customer_arr 5705300, sm_spend_lagged 4698260 / quarter/2025-Q4: blended_cac 261014.44 / quarter/2025-Q4: cac_ratio 0.823 / quarter/2025-Q4: payback_months 14.1 / quarter/2026-Q1: new_customers 14, new_customer_arr 4259400, sm_spend_lagged 4633342 / quarter/2026-Q1: blended_cac 330953.0 / quarter/2026-Q1: cac_ratio 1.088 / quarter/2026-Q1: payback_months 18.6 |
+| `corvaneth-MP-unit-economics` | revops-marketing-performance | PASS | magic number/2025-Q4: numerator 2482740, denominator 4698260 / magic number/2025-Q4: value 0.53 / magic number/2026-Q1: numerator 2120168, denominator 4633342 / magic number/2026-Q1: value 0.46 / magic number/2026-Q2: numerator 1912171, denominator 4243785 / magic number/2026-Q2: value 0.45 / magic number/2026-Q3: numerator 2212075, denominator 4381617 / magic number/2026-Q3: value 0.5 / gross mar |
+| `corvaneth-MP-spend-ratio` | revops-marketing-performance | PASS | spend_ratio.marketing_spend = 8981883.0 / spend_ratio.sm_spend = 17963767.0 / spend_ratio.denominator = 179637700.0 / spend_ratio.marketing_ratio = 0.05 / spend_ratio.marketing_ratio = 0.05 |
+| `corvaneth-MP-edges` | revops-marketing-performance | PASS | channel/Events: accepted 70, rejected 30 / channel/Paid social: accepted 14, rejected 15 / 1/1 found in marketing-performance/channels.csv |
+| `corvaneth-OS-findings` | revops-onboarding-support | PASS | 15 values in 15 rows of onboarding-support/findings.csv match |
+| `corvaneth-OS-provisioning` | revops-onboarding-support | PASS | 136 values in 34 rows of onboarding-support/provisioning.csv match / value = [["OP00270"]] / provisioning.wwp_denominator = 10 / provisioning.wwp_rate = 0.1 / provisioning.wwp_rate = 0.1 |
+| `corvaneth-OS-late` | revops-onboarding-support | PASS | value = [["OP00319"]] / kickoff_before_access: 0 rows, expected 0 / metering_not_confirmed: 0 rows, expected 0 |
+| `corvaneth-OS-onboarding` | revops-onboarding-support | PASS | 180 values in 24 rows of onboarding-support/onboarding.csv match / value = [["OP00250"]] / value = [["OP00250"]] / exit_without_first_value: 0 rows, expected 0 / value = [["OP00261"]] / value = [["OP00215"]] / value = [["OP00272"]] |
+| `corvaneth-OS-handoff` | revops-onboarding-support | PASS | 169 values in 34 rows of onboarding-support/handoff.csv match / handoff_incomplete: 0 rows, expected 0 / value = [["OP00368"]] / value = [["OP00314"]] / handoff.deals = 34 / handoff.complete = 33 / handoff.no_record = 1 |
+| `corvaneth-OS-breaches` | revops-onboarding-support | PASS | 54 values in 8 rows of onboarding-support/sla_breaches.csv match / value = [["T-63129", "T-63135", "T-63209", "T-63231", "T-63336", "T-63371"]] |
+| `corvaneth-OS-not-breaches` | revops-onboarding-support | PASS | none present / support.tickets_in_window = 374 |
+| `corvaneth-OS-tiers` | revops-onboarding-support | PASS | 32 values in 2 rows of onboarding-support/support_tiers.csv match / sla_below_goal: 0 rows, expected 0 / ticket_share_over_revenue: 0 rows, expected 0 / top_tier_not_faster: 0 rows, expected 0 / tickets_without_account: 0 rows, expected 0 / support.due_in_window = 348 / support.unlinked = 8 |
+| `corvaneth-OS-ai-csat` | revops-onboarding-support | PASS | support.ai.conversations = 374 / support.ai.ai_resolved = 16 / support.ai.automation_rate = 0.0427807486631016 / support.ai.automation_rate = 0.0427807486631016 / support.ai.involvement_rate = 0.08288770053475936 / support.ai.involvement_rate = 0.08288770053475936 / support.ai.resolution_rate = 0.5161290322580645 / support.ai.resolution_rate = 0.5161290322580645 / support.csat.responses = 180 / su |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -281,6 +347,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-deal-inspection | 0 |
 | revops-billing-collections | 0 |
 | revops-renewals | 0 |
+| revops-lead-lifecycle | 0 |
+| revops-marketing-performance | 0 |
+| revops-onboarding-support | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -365,6 +434,37 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `pebbleward-RN-uplift` | revops-renewals | PASS | 25 values in 326 rows of renewals/uplift.csv match |
 | `pebbleward-RN-atrisk` | revops-renewals | PASS | 449 values in 197 rows of renewals/at_risk.csv match |
 | `pebbleward-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 2123089, nrr_pct 90.4, grr_pct 76.2, logos_start 140, logos_churned 32 / quarter/2026-Q3: start 3543317, nrr_pct 92.3, grr_pct 92.1, logos_start 271, logos_churned 20 / retention.headline.period = "2026-Q3" |
+| `pebbleward-LL-timing` | revops-lead-lifecycle | PASS | 2957 values in 296 rows of lead-lifecycle/lead_timing.csv match |
+| `pebbleward-LL-speed` | revops-lead-lifecycle | PASS | metrics.time_to_assignment.hand_raiser.n = 134 / metrics.time_to_assignment.hand_raiser.median_minutes = 2.0 / metrics.time_to_assignment.hand_raiser.p90_minutes = 3.0 / metrics.time_to_first_touch.hand_raiser.n = 133 / metrics.time_to_first_touch.hand_raiser.within_sla.numerator = 126 / metrics.time_to_first_touch.hand_raiser.within_sla.denominator = 134 / metrics.time_to_first_touch.hand_raiser. |
+| `pebbleward-LL-unassigned` | revops-lead-lifecycle | PASS | metrics.unassigned_lead_rate.numerator = 1 / metrics.unassigned_lead_rate.denominator = 296 |
+| `pebbleward-LL-owned` | revops-lead-lifecycle | PASS | 2/2 found in lead-lifecycle/findings.csv / 2/2 found in lead-lifecycle/findings.csv / none present |
+| `pebbleward-LL-acceptance` | revops-lead-lifecycle | PASS | metrics.mql_acceptance_rate.numerator = 247 / metrics.mql_acceptance_rate.denominator = 292 / decided = [97] / rejected = [15] / decided = [100] / rejected = [15] / decided = [95] / rejected = [15] / none present |
+| `pebbleward-LL-disposition` | revops-lead-lifecycle | PASS | metrics.lead_disposition_coverage.numerator = 222 / metrics.lead_disposition_coverage.denominator = 223 / metrics.lead_disposition_coverage_with_reason.numerator = 221 / metrics.lead_disposition_coverage_with_reason.denominator = 223 |
+| `pebbleward-LL-balance` | revops-lead-lifecycle | PASS | 364 values in 26 rows of lead-lifecycle/rep_balance.csv match |
+| `pebbleward-LL-reassign` | revops-lead-lifecycle | PASS | metrics.lead_reassignment_rate.numerator = 4 / metrics.lead_reassignment_rate.denominator = 296 |
+| `pebbleward-LL-handoff` | revops-lead-lifecycle | PASS | metrics.sdr_meeting_conversion_rate.numerator = 12 / metrics.sdr_meeting_conversion_rate.denominator = 13 / 35 values in 7 rows of lead-lifecycle/sdr_handoffs.csv match |
+| `pebbleward-LL-findings` | revops-lead-lifecycle | PASS | 2 values in 28 rows of lead-lifecycle/findings.csv match / lenses.signups_owned_by_reps_without_mql = ["L-0301"] |
+| `pebbleward-MP-findings` | revops-marketing-performance | PASS | findings: new-business-at-paying-account, payback-over-target:smb, pqa-not-worked, rejection-trigger, source-field-mixes-channel, volume-up-acceptance-down / value = ["2 opportunities"] / value = ["1 of 600 opportunities"] |
+| `pebbleward-MP-sourced` | revops-marketing-performance | PASS | 175 values in 35 rows of marketing-performance/sourced_pipeline.csv match |
+| `pebbleward-MP-credit` | revops-marketing-performance | PASS | changed after creation: 0 rows, expected 0 / set late (blank at creation): 0 rows, expected 0 / True: 0 rows, expected 0 / none present |
+| `pebbleward-MP-channels` | revops-marketing-performance | PASS | 54 values in 6 rows of marketing-performance/channels.csv match |
+| `pebbleward-MP-mql` | revops-marketing-performance | PASS | 238 values in 24 rows of marketing-performance/mql_acceptance.csv match / mql_acceptance.overall.x = 315 / mql_acceptance.overall.n = 396 |
+| `pebbleward-MP-score` | revops-marketing-performance | PASS | score_bands.lines_up = true |
+| `pebbleward-MP-influence` | revops-marketing-performance | PASS | 72 values in 12 rows of marketing-performance/attribution.csv match / influence.opps = 125 / influence.value = 1033600.0 / influence.won_value = 394200.0 / influence.top_channel_by_model.first_touch_value = "Paid social" / influence.top_channel_by_model.last_touch_value = "Email nurture" / influence.top_channel_by_model.linear_value = "Paid social" |
+| `pebbleward-MP-payback` | revops-marketing-performance | PASS | quarter/2025-Q4: new_customers 48, new_customer_arr 507500, sm_spend_lagged 392234 / quarter/2025-Q4: blended_cac 8171.54 / quarter/2025-Q4: cac_ratio 0.773 / quarter/2025-Q4: payback_months 11.3 / quarter/2026-Q1: new_customers 45, new_customer_arr 412100, sm_spend_lagged 407605 / quarter/2026-Q1: blended_cac 9057.89 / quarter/2026-Q1: cac_ratio 0.989 / quarter/2026-Q1: payback_months 14.5 / quar |
+| `pebbleward-MP-unit-economics` | revops-marketing-performance | PASS | magic number/2025-Q4: numerator 557395, denominator 392234 / magic number/2025-Q4: value 1.42 / magic number/2026-Q1: numerator 558709, denominator 407605 / magic number/2026-Q1: value 1.37 / magic number/2026-Q2: numerator 514917, denominator 376702 / magic number/2026-Q2: value 1.37 / magic number/2026-Q3: numerator 589892, denominator 415479 / magic number/2026-Q3: value 1.42 |
+| `pebbleward-MP-spend-ratio` | revops-marketing-performance | PASS | spend_ratio.marketing_spend = 808483.0 / spend_ratio.sm_spend = 1616955.0 / spend_ratio.denominator = 3233900.0 / spend_ratio.marketing_ratio = 0.25 / spend_ratio.marketing_ratio = 0.25 |
+| `pebbleward-MP-product-led` | revops-marketing-performance | PASS | product_led.pqa_to_opportunity.x = 31 / product_led.pqa_to_opportunity.n = 72 / product_led.pqa_contacted.x = 63 / product_led.pqa_contacted.n = 72 / product_led.new_business_at_paying = ["OP00562", "OP00665"] / product_led.new_business_at_paying = ["OP00562", "OP00665"] / free_to_paid/2025-03: n 10, x 1 / free_to_paid/2025-09: n 21, x 3 |
+| `pebbleward-MP-edges` | revops-marketing-performance | PASS | none present |
+| `pebbleward-OS-findings` | revops-onboarding-support | PASS | 13 values in 13 rows of onboarding-support/findings.csv match |
+| `pebbleward-OS-provisioning` | revops-onboarding-support | PASS | 335 values in 113 rows of onboarding-support/provisioning.csv match / value = [["OP01011"]] / provisioning.wwp_denominator = 37 / provisioning.wwp_rate = 0.02702702702702703 / provisioning.wwp_rate = 0.02702702702702703 |
+| `pebbleward-OS-late` | revops-onboarding-support | PASS | provisioned_late: 0 rows, expected 0 / kickoff_before_access: 0 rows, expected 0 / metering_not_confirmed: 0 rows, expected 0 |
+| `pebbleward-OS-onboarding` | revops-onboarding-support | PASS | 530 values in 68 rows of onboarding-support/onboarding.csv match / value = [["OP00912"]] / value = [["OP00796", "OP00912"]] / exit_without_first_value: 0 rows, expected 0 / value = [["OP00869"]] / value = [["OP00824"]] / kickoff_late: 0 rows, expected 0 |
+| `pebbleward-OS-handoff` | revops-onboarding-support | PASS | 369 values in 74 rows of onboarding-support/handoff.csv match / value = [["OP00981"]] / value = [["OP00834"]] / csm_not_before_close: 0 rows, expected 0 / handoff.deals = 74 / handoff.complete = 72 / handoff.no_record = 1 |
+| `pebbleward-OS-breaches` | revops-onboarding-support | PASS | 34 values in 5 rows of onboarding-support/sla_breaches.csv match / value = [["T-85216", "T-85331", "T-85343", "T-85600"]] |
+| `pebbleward-OS-not-breaches` | revops-onboarding-support | PASS | none present / support.tickets_in_window = 613 |
+| `pebbleward-OS-tiers` | revops-onboarding-support | PASS | 32 values in 2 rows of onboarding-support/support_tiers.csv match / sla_below_goal: 0 rows, expected 0 / value = [["SMB"]] / top_tier_not_faster: 0 rows, expected 0 / tickets_without_account: 0 rows, expected 0 / support.due_in_window = 501 / support.unlinked = 11 |
+| `pebbleward-OS-ai-csat` | revops-onboarding-support | PASS | support.ai.conversations = 613 / support.ai.ai_resolved = 99 / support.ai.automation_rate = 0.16150081566068517 / support.ai.automation_rate = 0.16150081566068517 / support.ai.involvement_rate = 0.35073409461663946 / support.ai.involvement_rate = 0.35073409461663946 / support.ai.resolution_rate = 0.4604651162790698 / support.ai.resolution_rate = 0.4604651162790698 / support.csat.responses = 293 /  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -394,6 +494,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-deal-inspection | 0 |
 | revops-billing-collections | 0 |
 | revops-renewals | 0 |
+| revops-lead-lifecycle | 0 |
+| revops-marketing-performance | 0 |
+| revops-onboarding-support | 0 |
 | revops-cpq | 0 |
 | revops-cpq (over limit) | 0 |
 
@@ -493,6 +596,37 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `quillmesh-RN-usage` | revops-renewals | PASS | 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv |
 | `quillmesh-RN-atrisk` | revops-renewals | PASS | 365 values in 153 rows of renewals/at_risk.csv match |
 | `quillmesh-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 15591590, nrr_pct 101.1, grr_pct 77.4, logos_start 123, logos_churned 28 / quarter/2026-Q3: start 27692764, nrr_pct 102.5, grr_pct 94.5, logos_start 248, logos_churned 11 / retention.headline.period = "2026-Q3" |
+| `quillmesh-LL-timing` | revops-lead-lifecycle | PASS | 2955 values in 296 rows of lead-lifecycle/lead_timing.csv match |
+| `quillmesh-LL-speed` | revops-lead-lifecycle | PASS | metrics.time_to_assignment.hand_raiser.n = 134 / metrics.time_to_assignment.hand_raiser.median_minutes = 2.0 / metrics.time_to_assignment.hand_raiser.p90_minutes = 3.0 / metrics.time_to_first_touch.hand_raiser.n = 133 / metrics.time_to_first_touch.hand_raiser.within_sla.numerator = 126 / metrics.time_to_first_touch.hand_raiser.within_sla.denominator = 134 / metrics.time_to_first_touch.hand_raiser. |
+| `quillmesh-LL-unassigned` | revops-lead-lifecycle | PASS | metrics.unassigned_lead_rate.numerator = 2 / metrics.unassigned_lead_rate.denominator = 296 |
+| `quillmesh-LL-owned` | revops-lead-lifecycle | PASS | 1/1 found in lead-lifecycle/findings.csv / 1/1 found in lead-lifecycle/findings.csv / none present |
+| `quillmesh-LL-acceptance` | revops-lead-lifecycle | PASS | metrics.mql_acceptance_rate.numerator = 247 / metrics.mql_acceptance_rate.denominator = 291 / decided = [97] / rejected = [15] / decided = [99] / rejected = [15] / decided = [95] / rejected = [14] / none present |
+| `quillmesh-LL-disposition` | revops-lead-lifecycle | PASS | metrics.lead_disposition_coverage.numerator = 207 / metrics.lead_disposition_coverage.denominator = 208 / metrics.lead_disposition_coverage_with_reason.numerator = 206 / metrics.lead_disposition_coverage_with_reason.denominator = 208 |
+| `quillmesh-LL-balance` | revops-lead-lifecycle | PASS | 328 values in 24 rows of lead-lifecycle/rep_balance.csv match |
+| `quillmesh-LL-reassign` | revops-lead-lifecycle | PASS | metrics.lead_reassignment_rate.numerator = 4 / metrics.lead_reassignment_rate.denominator = 296 |
+| `quillmesh-LL-handoff` | revops-lead-lifecycle | PASS | metrics.sdr_meeting_conversion_rate.numerator = 12 / metrics.sdr_meeting_conversion_rate.denominator = 13 / 35 values in 7 rows of lead-lifecycle/sdr_handoffs.csv match |
+| `quillmesh-LL-findings` | revops-lead-lifecycle | PASS | 1 values in 32 rows of lead-lifecycle/findings.csv match / lenses.signups_owned_by_reps_without_mql = ["L-0303"] |
+| `quillmesh-MP-findings` | revops-marketing-performance | PASS | findings: credit-changed-after-creation, new-business-at-paying-account, payback-over-target:mid-market / severity = ["high"] / value = ["1 opportunities"] |
+| `quillmesh-MP-sourced` | revops-marketing-performance | PASS | 180 values in 36 rows of marketing-performance/sourced_pipeline.csv match |
+| `quillmesh-MP-credit` | revops-marketing-performance | PASS | 1/1 found in marketing-performance/credit_changes.csv / changed after creation: 1 rows, expected 1 / set late (blank at creation): 0 rows, expected 0 / True: 1 rows, expected 1 / none present |
+| `quillmesh-MP-channels` | revops-marketing-performance | PASS | 45 values in 5 rows of marketing-performance/channels.csv match |
+| `quillmesh-MP-mql` | revops-marketing-performance | PASS | 230 values in 23 rows of marketing-performance/mql_acceptance.csv match / mql_acceptance.overall.x = 261 / mql_acceptance.overall.n = 303 |
+| `quillmesh-MP-score` | revops-marketing-performance | PASS | score_bands.lines_up = true |
+| `quillmesh-MP-influence` | revops-marketing-performance | PASS | 72 values in 12 rows of marketing-performance/attribution.csv match / influence.opps = 94 / influence.value = 8382500.0 / influence.won_value = 3557800.0 / influence.top_channel_by_model.first_touch_value = "Webinar" / influence.top_channel_by_model.last_touch_value = "Events" / influence.top_channel_by_model.linear_value = "Webinar" |
+| `quillmesh-MP-payback` | revops-marketing-performance | PASS | quarter/2025-Q4: new_customers 50, new_customer_arr 3886500, sm_spend_lagged 4357739 / quarter/2025-Q4: blended_cac 87154.78 / quarter/2025-Q4: cac_ratio 1.121 / quarter/2025-Q4: payback_months 16.8 / quarter/2026-Q1: new_customers 35, new_customer_arr 3747300, sm_spend_lagged 4803922 / quarter/2026-Q1: blended_cac 137254.91 / quarter/2026-Q1: cac_ratio 1.282 / quarter/2026-Q1: payback_months 19.2 |
+| `quillmesh-MP-unit-economics` | revops-marketing-performance | PASS | magic number/2025-Q4: numerator 4316068, denominator 4357739 / magic number/2025-Q4: value 0.99 / magic number/2026-Q1: numerator 5742404, denominator 4803922 / magic number/2026-Q1: value 1.2 / magic number/2026-Q2: numerator 4606385, denominator 4530849 / magic number/2026-Q2: value 1.02 / magic number/2026-Q3: numerator 5638920, denominator 4872497 / magic number/2026-Q3: value 1.16 |
+| `quillmesh-MP-spend-ratio` | revops-marketing-performance | PASS | spend_ratio.marketing_spend = 9426143.0 / spend_ratio.sm_spend = 18852284.0 / spend_ratio.denominator = 31420800.0 / spend_ratio.marketing_ratio = 0.3 / spend_ratio.marketing_ratio = 0.3 |
+| `quillmesh-MP-product-led` | revops-marketing-performance | PASS | product_led.pqa_to_opportunity.x = 31 / product_led.pqa_to_opportunity.n = 72 / product_led.pqa_contacted.x = 72 / product_led.pqa_contacted.n = 72 / product_led.new_business_at_paying = ["OP00676"] / free_to_paid/2025-03: n 19, x 2 / free_to_paid/2025-09: n 15, x 1 |
+| `quillmesh-MP-edges` | revops-marketing-performance | PASS | none present / 1/1 found in marketing-performance/channels.csv |
+| `quillmesh-OS-findings` | revops-onboarding-support | PASS | 21 values in 21 rows of onboarding-support/findings.csv match |
+| `quillmesh-OS-provisioning` | revops-onboarding-support | PASS | 295 values in 85 rows of onboarding-support/provisioning.csv match / value = [["OP00864", "OP00915"]] / provisioning.wwp_denominator = 25 / provisioning.wwp_rate = 0.08 / provisioning.wwp_rate = 0.08 |
+| `quillmesh-OS-late` | revops-onboarding-support | PASS | value = [["OP00833"]] / value = [["OP00833"]] / value = [["OP00782", "OP00877"]] |
+| `quillmesh-OS-onboarding` | revops-onboarding-support | PASS | 388 values in 50 rows of onboarding-support/onboarding.csv match / value = [["OP00760"]] / value = [["OP00760"]] / exit_without_first_value: 0 rows, expected 0 / value = [["OP00676"]] / value = [["OP00817"]] / kickoff_late: 0 rows, expected 0 |
+| `quillmesh-OS-handoff` | revops-onboarding-support | PASS | 349 values in 70 rows of onboarding-support/handoff.csv match / value = [["OP00943"]] / value = [["OP00800"]] / value = [["OP00641"]] / handoff.deals = 70 / handoff.complete = 68 / handoff.no_record = 1 |
+| `quillmesh-OS-breaches` | revops-onboarding-support | PASS | 54 values in 8 rows of onboarding-support/sla_breaches.csv match / value = [["T-41227", "T-41316", "T-41324", "T-41438", "T-41462", "T-41621"]] |
+| `quillmesh-OS-not-breaches` | revops-onboarding-support | PASS | none present / support.tickets_in_window = 631 |
+| `quillmesh-OS-tiers` | revops-onboarding-support | PASS | 48 values in 3 rows of onboarding-support/support_tiers.csv match / sla_below_goal: 0 rows, expected 0 / value = [["SMB"]] / top_tier_not_faster: 0 rows, expected 0 / value = [["all tickets"]] / support.due_in_window = 525 / support.unlinked = 50 |
+| `quillmesh-OS-ai-csat` | revops-onboarding-support | PASS | support.ai.conversations = 631 / support.ai.ai_resolved = 54 / support.ai.automation_rate = 0.08557844690966719 / support.ai.automation_rate = 0.08557844690966719 / support.ai.involvement_rate = 0.2076069730586371 / support.ai.involvement_rate = 0.2076069730586371 / support.ai.resolution_rate = 0.4122137404580153 / support.ai.resolution_rate = 0.4122137404580153 / support.csat.responses = 327 / su |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -522,6 +656,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-deal-inspection | 0 |
 | revops-billing-collections | 0 |
 | revops-renewals | 0 |
+| revops-lead-lifecycle | 0 |
+| revops-marketing-performance | 0 |
+| revops-onboarding-support | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -604,6 +741,32 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `sorrelhaze-RN-uplift` | revops-renewals | PASS | 17 values in 33 rows of renewals/uplift.csv match |
 | `sorrelhaze-RN-atrisk` | revops-renewals | PASS | 50 values in 18 rows of renewals/at_risk.csv match |
 | `sorrelhaze-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 762178, nrr_pct 108.5, grr_pct 96.8, logos_start 16, logos_churned 1 / quarter/2026-Q3: start 1425003, nrr_pct 95.4, grr_pct 95.4, logos_start 30, logos_churned 1 / retention.headline.period = "2026-Q3" |
+| `sorrelhaze-LL-timing` | revops-lead-lifecycle | PASS | 873 values in 88 rows of lead-lifecycle/lead_timing.csv match |
+| `sorrelhaze-LL-speed` | revops-lead-lifecycle | PASS | metrics.time_to_assignment.hand_raiser.n = 38 / metrics.time_to_assignment.hand_raiser.median_minutes = 2.0 / metrics.time_to_assignment.hand_raiser.p90_minutes = 3.0 / metrics.time_to_first_touch.hand_raiser.n = 37 / metrics.time_to_first_touch.hand_raiser.within_sla.numerator = 29 / metrics.time_to_first_touch.hand_raiser.within_sla.denominator = 38 / metrics.time_to_first_touch.hand_raiser.medi |
+| `sorrelhaze-LL-unassigned` | revops-lead-lifecycle | PASS | metrics.unassigned_lead_rate.numerator = 3 / metrics.unassigned_lead_rate.denominator = 88 |
+| `sorrelhaze-LL-owned` | revops-lead-lifecycle | PASS | 1/1 found in lead-lifecycle/findings.csv / 1/1 found in lead-lifecycle/findings.csv / none present |
+| `sorrelhaze-LL-acceptance` | revops-lead-lifecycle | PASS | metrics.mql_acceptance_rate.numerator = 68 / metrics.mql_acceptance_rate.denominator = 81 / decided = [28] / rejected = [5] / decided = [29] / rejected = [4] / decided = [24] / rejected = [4] / none present |
+| `sorrelhaze-LL-disposition` | revops-lead-lifecycle | PASS | metrics.lead_disposition_coverage.numerator = 58 / metrics.lead_disposition_coverage.denominator = 62 / metrics.lead_disposition_coverage_with_reason.numerator = 55 / metrics.lead_disposition_coverage_with_reason.denominator = 62 |
+| `sorrelhaze-LL-balance` | revops-lead-lifecycle | PASS | 84 values in 6 rows of lead-lifecycle/rep_balance.csv match |
+| `sorrelhaze-LL-reassign` | revops-lead-lifecycle | FAIL | metrics.lead_reassignment_rate.numerator = 2 / metrics.lead_reassignment_rate.denominator = 85 |
+| `sorrelhaze-LL-handoff` | revops-lead-lifecycle | PASS | metrics.sdr_meeting_conversion_rate.numerator = 4 / metrics.sdr_meeting_conversion_rate.denominator = 5 / 10 values in 2 rows of lead-lifecycle/sdr_handoffs.csv match |
+| `sorrelhaze-LL-findings` | revops-lead-lifecycle | PASS | 1 values in 42 rows of lead-lifecycle/findings.csv match |
+| `sorrelhaze-MP-findings` | revops-marketing-performance | PASS | findings: credit-changed-after-creation, source-blank / severity = ["high"] / value = ["2 of 78 opportunities"] |
+| `sorrelhaze-MP-sourced` | revops-marketing-performance | PASS | 145 values in 29 rows of marketing-performance/sourced_pipeline.csv match |
+| `sorrelhaze-MP-credit` | revops-marketing-performance | PASS | 1/1 found in marketing-performance/credit_changes.csv / changed after creation: 1 rows, expected 1 / set late (blank at creation): 0 rows, expected 0 / True: 1 rows, expected 1 |
+| `sorrelhaze-MP-channels` | revops-marketing-performance | PASS | 24 values in 3 rows of marketing-performance/channels.csv match |
+| `sorrelhaze-MP-payback` | revops-marketing-performance | PASS | quarter/2025-Q4: new_customers 3, new_customer_arr 164000, sm_spend_lagged 356772 / quarter/2025-Q4: blended_cac 118924.0 / quarter/2025-Q4: cac_ratio 2.175 / quarter/2026-Q1: new_customers 5, new_customer_arr 448500, sm_spend_lagged 375902 / quarter/2026-Q1: blended_cac 75180.4 / quarter/2026-Q1: cac_ratio 0.838 / quarter/2026-Q2: new_customers 7, new_customer_arr 504300, sm_spend_lagged 361382 / |
+| `sorrelhaze-MP-unit-economics` | revops-marketing-performance | PASS | magic number/2025-Q4: numerator 152339, denominator 356772 / magic number/2025-Q4: value 0.43 / magic number/2026-Q1: numerator 136309, denominator 375902 / magic number/2026-Q1: value 0.36 / magic number/2026-Q2: numerator 144387, denominator 361382 / magic number/2026-Q2: value 0.4 / magic number/2026-Q3: numerator 145129, denominator 373745 / magic number/2026-Q3: value 0.39 |
+| `sorrelhaze-MP-spend-ratio` | revops-marketing-performance | PASS | spend_ratio.marketing_spend = 738395.0 / spend_ratio.sm_spend = 1476787.0 / spend_ratio.denominator = 12306600.0 / spend_ratio.marketing_ratio = 0.06 / spend_ratio.marketing_ratio = 0.06 |
+| `sorrelhaze-OS-findings` | revops-onboarding-support | PASS | 16 values in 16 rows of onboarding-support/findings.csv match |
+| `sorrelhaze-OS-provisioning` | revops-onboarding-support | PASS | 44 values in 11 rows of onboarding-support/provisioning.csv match / value = [["OP00130"]] / provisioning.wwp_denominator = 3 / provisioning.wwp_rate = 0.3333333333333333 / provisioning.wwp_rate = 0.3333333333333333 |
+| `sorrelhaze-OS-late` | revops-onboarding-support | PASS | value = [["OP00119"]] / kickoff_before_access: 0 rows, expected 0 / metering_not_confirmed: 0 rows, expected 0 |
+| `sorrelhaze-OS-onboarding` | revops-onboarding-support | PASS | 64 values in 8 rows of onboarding-support/onboarding.csv match / value = [["OP00104", "OP00111"]] / value = [["OP00111"]] / value = [["OP00104"]] / first_value_is_go_live: 0 rows, expected 0 / value = [["OP00122"]] / value = [["OP00119", "OP00123"]] |
+| `sorrelhaze-OS-handoff` | revops-onboarding-support | PASS | 54 values in 11 rows of onboarding-support/handoff.csv match / handoff_incomplete: 0 rows, expected 0 / value = [["OP00113"]] / csm_not_before_close: 0 rows, expected 0 / handoff.deals = 11 / handoff.complete = 10 / handoff.no_record = 1 |
+| `sorrelhaze-OS-breaches` | revops-onboarding-support | PASS | 69 values in 10 rows of onboarding-support/sla_breaches.csv match / value = [["T-96036", "T-96038", "T-96045", "T-96067"]] |
+| `sorrelhaze-OS-not-breaches` | revops-onboarding-support | PASS | none present / support.tickets_in_window = 46 |
+| `sorrelhaze-OS-tiers` | revops-onboarding-support | PASS | 48 values in 3 rows of onboarding-support/support_tiers.csv match / value = [["Mid-market"]] / ticket_share_over_revenue: 0 rows, expected 0 / value = [["Enterprise"]] / tickets_without_account: 0 rows, expected 0 / support.due_in_window = 46 / support.unlinked = 0 |
+| `sorrelhaze-OS-ai-csat` | revops-onboarding-support | PASS | support.ai.conversations = 46 / support.ai.ai_resolved = 0 / support.ai.automation_rate = 0.0 / support.ai.automation_rate = 0.0 / support.ai.involvement_rate = 0.0 / support.ai.involvement_rate = 0.0 / support.csat.responses = 21 / support.csat.csat = 1.0 / support.csat.csat = 1.0 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -633,6 +796,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-deal-inspection | 0 |
 | revops-billing-collections | 0 |
 | revops-renewals | 0 |
+| revops-lead-lifecycle | 0 |
+| revops-marketing-performance | 0 |
+| revops-onboarding-support | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
 | revops-cpq (over limit) | 0 |
@@ -751,6 +917,36 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `tallowfin-RN-uplift` | revops-renewals | PASS | 84 values in 139 rows of renewals/uplift.csv match |
 | `tallowfin-RN-atrisk` | revops-renewals | PASS | 190 values in 82 rows of renewals/at_risk.csv match |
 | `tallowfin-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 5321249, nrr_pct 100.2, grr_pct 88.6, logos_start 55, logos_churned 7 / quarter/2026-Q3: start 10272775, nrr_pct 101.3, grr_pct 99.1, logos_start 108, logos_churned 1 / retention.headline.period = "2026-Q3" |
+| `tallowfin-LL-timing` | revops-lead-lifecycle | PASS | 3055 values in 306 rows of lead-lifecycle/lead_timing.csv match |
+| `tallowfin-LL-speed` | revops-lead-lifecycle | PASS | metrics.time_to_assignment.hand_raiser.n = 125 / metrics.time_to_assignment.hand_raiser.median_minutes = 2.0 / metrics.time_to_assignment.hand_raiser.p90_minutes = 3.0 / metrics.time_to_first_touch.hand_raiser.n = 125 / metrics.time_to_first_touch.hand_raiser.within_sla.numerator = 122 / metrics.time_to_first_touch.hand_raiser.within_sla.denominator = 125 / metrics.time_to_first_touch.hand_raiser. |
+| `tallowfin-LL-unassigned` | revops-lead-lifecycle | PASS | metrics.unassigned_lead_rate.numerator = 2 / metrics.unassigned_lead_rate.denominator = 306 / none present |
+| `tallowfin-LL-owned` | revops-lead-lifecycle | PASS | 5/5 found in lead-lifecycle/findings.csv / 3/3 found in lead-lifecycle/findings.csv / 2/2 found in lead-lifecycle/findings.csv / none present |
+| `tallowfin-LL-acceptance` | revops-lead-lifecycle | PASS | metrics.mql_acceptance_rate.numerator = 255 / metrics.mql_acceptance_rate.denominator = 301 / decided = [3] / rejected = [0] / decided = [102] / rejected = [16] / decided = [99] / rejected = [15] / decided = [97] / rejected = [15] / none present |
+| `tallowfin-LL-disposition` | revops-lead-lifecycle | PASS | metrics.lead_disposition_coverage.numerator = 229 / metrics.lead_disposition_coverage.denominator = 231 / metrics.lead_disposition_coverage_with_reason.numerator = 227 / metrics.lead_disposition_coverage_with_reason.denominator = 231 |
+| `tallowfin-LL-balance` | revops-lead-lifecycle | PASS | 336 values in 24 rows of lead-lifecycle/rep_balance.csv match |
+| `tallowfin-LL-reassign` | revops-lead-lifecycle | PASS | metrics.lead_reassignment_rate.numerator = 4 / metrics.lead_reassignment_rate.denominator = 306 |
+| `tallowfin-LL-handoff` | revops-lead-lifecycle | PASS | metrics.sdr_meeting_conversion_rate.numerator = 15 / metrics.sdr_meeting_conversion_rate.denominator = 22 / 40 values in 8 rows of lead-lifecycle/sdr_handoffs.csv match |
+| `tallowfin-LL-findings` | revops-lead-lifecycle | PASS | 5 values in 38 rows of lead-lifecycle/findings.csv match |
+| `tallowfin-MP-findings` | revops-marketing-performance | PASS | findings: accepted-not-qualified, credit-set-late, payback-over-target:enterprise, source-blank, source-field-mixes-channel / value = ["7 of 414 opportunities"] / value = ["2 of 414 opportunities"] |
+| `tallowfin-MP-sourced` | revops-marketing-performance | PASS | 180 values in 36 rows of marketing-performance/sourced_pipeline.csv match |
+| `tallowfin-MP-credit` | revops-marketing-performance | PASS | 1/1 found in marketing-performance/credit_changes.csv / changed after creation: 0 rows, expected 0 / set late (blank at creation): 1 rows, expected 1 / True: 1 rows, expected 1 / none present |
+| `tallowfin-MP-channels` | revops-marketing-performance | PASS | 54 values in 6 rows of marketing-performance/channels.csv match |
+| `tallowfin-MP-mql` | revops-marketing-performance | PASS | 240 values in 24 rows of marketing-performance/mql_acceptance.csv match / mql_acceptance.overall.x = 824 / mql_acceptance.overall.n = 966 |
+| `tallowfin-MP-score` | revops-marketing-performance | PASS | score_bands.lines_up = true |
+| `tallowfin-MP-influence` | revops-marketing-performance | PASS | 108 values in 18 rows of marketing-performance/attribution.csv match / influence.opps = 168 / influence.value = 14766500.0 / influence.won_value = 3609300.0 / influence.top_channel_by_model.first_touch_value = "Paid search" / influence.top_channel_by_model.last_touch_value = "Webinar" / influence.top_channel_by_model.linear_value = "Paid search" |
+| `tallowfin-MP-payback` | revops-marketing-performance | PASS | quarter/2025-Q4: new_customers 16, new_customer_arr 1329600, sm_spend_lagged 2689294 / quarter/2025-Q4: blended_cac 168080.88 / quarter/2025-Q4: cac_ratio 2.023 / quarter/2025-Q4: payback_months 33.7 / quarter/2026-Q1: new_customers 16, new_customer_arr 1406600, sm_spend_lagged 2670170 / quarter/2026-Q1: blended_cac 166885.62 / quarter/2026-Q1: cac_ratio 1.898 / quarter/2026-Q1: payback_months 31. |
+| `tallowfin-MP-unit-economics` | revops-marketing-performance | PASS | magic number/2025-Q4: numerator 1676678, denominator 2689294 / magic number/2025-Q4: value 0.62 / magic number/2026-Q1: numerator 1483240, denominator 2670170 / magic number/2026-Q1: value 0.56 / magic number/2026-Q2: numerator 1332245, denominator 2384802 / magic number/2026-Q2: value 0.56 / magic number/2026-Q3: numerator 1698108, denominator 2631145 / magic number/2026-Q3: value 0.65 / gross ma |
+| `tallowfin-MP-spend-ratio` | revops-marketing-performance | PASS | spend_ratio.marketing_spend = 5161843.0 / spend_ratio.sm_spend = 10323679.0 / spend_ratio.denominator = 57354300.0 / spend_ratio.marketing_ratio = 0.09 / spend_ratio.marketing_ratio = 0.09 |
+| `tallowfin-MP-edges` | revops-marketing-performance | PASS | 1/1 found in marketing-performance/credit_changes.csv / none present / 1/1 found in marketing-performance/channels.csv |
+| `tallowfin-OS-findings` | revops-onboarding-support | PASS | 15 values in 15 rows of onboarding-support/findings.csv match |
+| `tallowfin-OS-provisioning` | revops-onboarding-support | PASS | 212 values in 53 rows of onboarding-support/provisioning.csv match / value = [["OP00612"]] / provisioning.wwp_denominator = 14 / provisioning.wwp_rate = 0.07142857142857142 / provisioning.wwp_rate = 0.07142857142857142 |
+| `tallowfin-OS-late` | revops-onboarding-support | PASS | value = [["OP00591"]] / kickoff_before_access: 0 rows, expected 0 / metering_not_confirmed: 0 rows, expected 0 |
+| `tallowfin-OS-onboarding` | revops-onboarding-support | PASS | 339 values in 44 rows of onboarding-support/onboarding.csv match / value = [["OP00573"]] / value = [["OP00369"]] / value = [["OP00573"]] / first_value_is_go_live: 0 rows, expected 0 / no_success_criteria: 0 rows, expected 0 / value = [["OP00550", "OP00653"]] |
+| `tallowfin-OS-handoff` | revops-onboarding-support | PASS | 265 values in 53 rows of onboarding-support/handoff.csv match / value = [["OP00405"]] / no_handoff_record: 0 rows, expected 0 / value = [["OP00469", "OP00483"]] / handoff.deals = 53 / handoff.complete = 52 / handoff.no_record = 0 |
+| `tallowfin-OS-breaches` | revops-onboarding-support | PASS | 201 values in 29 rows of onboarding-support/sla_breaches.csv match / value = [["T-52177", "T-52262", "T-52315", "T-52474"]] |
+| `tallowfin-OS-not-breaches` | revops-onboarding-support | PASS | none present / support.tickets_in_window = 468 |
+| `tallowfin-OS-tiers` | revops-onboarding-support | PASS | 32 values in 2 rows of onboarding-support/support_tiers.csv match / value = [["Mid-market"]] / ticket_share_over_revenue: 0 rows, expected 0 / top_tier_not_faster: 0 rows, expected 0 / tickets_without_account: 0 rows, expected 0 / support.due_in_window = 441 / support.unlinked = 9 |
+| `tallowfin-OS-ai-csat` | revops-onboarding-support | PASS | support.ai.conversations = 468 / support.ai.ai_resolved = 17 / support.ai.automation_rate = 0.03632478632478633 / support.ai.automation_rate = 0.03632478632478633 / support.ai.involvement_rate = 0.09829059829059829 / support.ai.involvement_rate = 0.09829059829059829 / support.ai.resolution_rate = 0.3695652173913043 / support.ai.resolution_rate = 0.3695652173913043 / support.csat.responses = 239 /  |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -775,6 +971,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-deal-inspection | 58 | 10 | 0 |
 | revops-feedback-themes | 36 | 0 | 0 |
 | revops-icp-scoring | 27 | 0 | 0 |
+| revops-lead-lifecycle | 59 | 1 | 0 |
+| revops-marketing-performance | 64 | 0 | 0 |
+| revops-onboarding-support | 54 | 0 | 0 |
 | revops-partner-deals | 22 | 3 | 0 |
 | revops-pipeline-health-forecast | 31 | 0 | 0 |
 | revops-quota-capacity | 6 | 0 | 0 |

@@ -2,7 +2,7 @@
 
 Written by `tools/check_tailoring_eval.py` from the keys in `evals/tailoring/keys/`. Checks T1 to T9 are described in that script and in `evals/tailoring/README.md`; a `c` suffix is the same check on the contrast profile. Failures are reported as they are; the keys are not edited to match.
 
-**1272 checks pass, 0 fail; 0 skill runs not discriminating.**
+**1560 checks pass, 0 fail; 0 skill runs not discriminating.**
 
 ## Brackenfold Freight (`brackenfold`)
 
@@ -218,6 +218,54 @@ Profile: Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner an
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 8 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-lead-lifecycle | T1 | PASS | untailored |
+| revops-lead-lifecycle | T2 | PASS | identical |
+| revops-lead-lifecycle | T3 | PASS | section under the title |
+| revops-lead-lifecycle | T4 | PASS | findings unchanged |
+| revops-lead-lifecycle | T5 | PASS | 4 lines, all fit |
+| revops-lead-lifecycle | T6 | PASS | 4 of 8 fitting wiki lines shown |
+| revops-lead-lifecycle | T7 | PASS | found first |
+| revops-lead-lifecycle | T8 | PASS | 2 closest of 8 in the pool |
+| revops-lead-lifecycle | T9 | PASS | every gap named |
+| revops-lead-lifecycle | T3c | PASS | section under the title |
+| revops-lead-lifecycle | T4c | PASS | findings unchanged |
+| revops-lead-lifecycle | T5c | PASS | 2 lines, all fit |
+| revops-lead-lifecycle | T6c | PASS | 2 of 2 fitting wiki lines shown |
+| revops-lead-lifecycle | T7c | PASS | found first |
+| revops-lead-lifecycle | T8c | PASS | 0 closest of 8 in the pool |
+| revops-lead-lifecycle | T9c | PASS | every gap named |
+| revops-marketing-performance | T1 | PASS | untailored |
+| revops-marketing-performance | T2 | PASS | identical |
+| revops-marketing-performance | T3 | PASS | section under the title |
+| revops-marketing-performance | T4 | PASS | findings unchanged |
+| revops-marketing-performance | T5 | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6 | PASS | 4 of 8 fitting wiki lines shown |
+| revops-marketing-performance | T7 | PASS | found first |
+| revops-marketing-performance | T8 | PASS | 2 closest of 7 in the pool |
+| revops-marketing-performance | T9 | PASS | every gap named |
+| revops-marketing-performance | T3c | PASS | section under the title |
+| revops-marketing-performance | T4c | PASS | findings unchanged |
+| revops-marketing-performance | T5c | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6c | PASS | 4 of 6 fitting wiki lines shown |
+| revops-marketing-performance | T7c | PASS | found first |
+| revops-marketing-performance | T8c | PASS | 0 closest of 7 in the pool |
+| revops-marketing-performance | T9c | PASS | every gap named |
+| revops-onboarding-support | T1 | PASS | untailored |
+| revops-onboarding-support | T2 | PASS | identical |
+| revops-onboarding-support | T3 | PASS | section under the title |
+| revops-onboarding-support | T4 | PASS | findings unchanged |
+| revops-onboarding-support | T5 | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6 | PASS | 4 of 13 fitting wiki lines shown |
+| revops-onboarding-support | T7 | PASS | found first |
+| revops-onboarding-support | T8 | PASS | 2 closest of 13 in the pool |
+| revops-onboarding-support | T9 | PASS | every gap named |
+| revops-onboarding-support | T3c | PASS | section under the title |
+| revops-onboarding-support | T4c | PASS | findings unchanged |
+| revops-onboarding-support | T5c | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6c | PASS | 4 of 12 fitting wiki lines shown |
+| revops-onboarding-support | T7c | PASS | found first |
+| revops-onboarding-support | T8c | PASS | 0 closest of 13 in the pool |
+| revops-onboarding-support | T9c | PASS | every gap named |
 
 ## Corvaneth Health (`corvaneth`)
 
@@ -433,6 +481,54 @@ Profile: Corvaneth Health: size Mid-market; motion Field sales; pricing model Se
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 6 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-lead-lifecycle | T1 | PASS | untailored |
+| revops-lead-lifecycle | T2 | PASS | identical |
+| revops-lead-lifecycle | T3 | PASS | section under the title |
+| revops-lead-lifecycle | T4 | PASS | findings unchanged |
+| revops-lead-lifecycle | T5 | PASS | 4 lines, all fit |
+| revops-lead-lifecycle | T6 | PASS | 4 of 9 fitting wiki lines shown |
+| revops-lead-lifecycle | T7 | PASS | found first |
+| revops-lead-lifecycle | T8 | PASS | 2 closest of 10 in the pool |
+| revops-lead-lifecycle | T9 | PASS | every gap named |
+| revops-lead-lifecycle | T3c | PASS | section under the title |
+| revops-lead-lifecycle | T4c | PASS | findings unchanged |
+| revops-lead-lifecycle | T5c | PASS | 3 lines, all fit |
+| revops-lead-lifecycle | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-lead-lifecycle | T7c | PASS | found first |
+| revops-lead-lifecycle | T8c | PASS | 0 closest of 10 in the pool |
+| revops-lead-lifecycle | T9c | PASS | every gap named |
+| revops-marketing-performance | T1 | PASS | untailored |
+| revops-marketing-performance | T2 | PASS | identical |
+| revops-marketing-performance | T3 | PASS | section under the title |
+| revops-marketing-performance | T4 | PASS | findings unchanged |
+| revops-marketing-performance | T5 | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6 | PASS | 4 of 5 fitting wiki lines shown |
+| revops-marketing-performance | T7 | PASS | found first |
+| revops-marketing-performance | T8 | PASS | 1 closest of 5 in the pool |
+| revops-marketing-performance | T9 | PASS | every gap named |
+| revops-marketing-performance | T3c | PASS | section under the title |
+| revops-marketing-performance | T4c | PASS | findings unchanged |
+| revops-marketing-performance | T5c | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6c | PASS | 4 of 8 fitting wiki lines shown |
+| revops-marketing-performance | T7c | PASS | found first |
+| revops-marketing-performance | T8c | PASS | 0 closest of 5 in the pool |
+| revops-marketing-performance | T9c | PASS | every gap named |
+| revops-onboarding-support | T1 | PASS | untailored |
+| revops-onboarding-support | T2 | PASS | identical |
+| revops-onboarding-support | T3 | PASS | section under the title |
+| revops-onboarding-support | T4 | PASS | findings unchanged |
+| revops-onboarding-support | T5 | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6 | PASS | 4 of 14 fitting wiki lines shown |
+| revops-onboarding-support | T7 | PASS | found first |
+| revops-onboarding-support | T8 | PASS | 2 closest of 12 in the pool |
+| revops-onboarding-support | T9 | PASS | every gap named |
+| revops-onboarding-support | T3c | PASS | section under the title |
+| revops-onboarding-support | T4c | PASS | findings unchanged |
+| revops-onboarding-support | T5c | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6c | PASS | 4 of 16 fitting wiki lines shown |
+| revops-onboarding-support | T7c | PASS | found first |
+| revops-onboarding-support | T8c | PASS | 0 closest of 12 in the pool |
+| revops-onboarding-support | T9c | PASS | every gap named |
 
 ## Pebbleward (`pebbleward`)
 
@@ -648,6 +744,54 @@ Profile: Pebbleward: size Mid-market; motion Inside sales / Product-led growth (
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 4 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-lead-lifecycle | T1 | PASS | untailored |
+| revops-lead-lifecycle | T2 | PASS | identical |
+| revops-lead-lifecycle | T3 | PASS | section under the title |
+| revops-lead-lifecycle | T4 | PASS | findings unchanged |
+| revops-lead-lifecycle | T5 | PASS | 4 lines, all fit |
+| revops-lead-lifecycle | T6 | PASS | 4 of 7 fitting wiki lines shown |
+| revops-lead-lifecycle | T7 | PASS | found first |
+| revops-lead-lifecycle | T8 | PASS | 1 closest of 8 in the pool |
+| revops-lead-lifecycle | T9 | PASS | every gap named |
+| revops-lead-lifecycle | T3c | PASS | section under the title |
+| revops-lead-lifecycle | T4c | PASS | findings unchanged |
+| revops-lead-lifecycle | T5c | PASS | 4 lines, all fit |
+| revops-lead-lifecycle | T6c | PASS | 4 of 9 fitting wiki lines shown |
+| revops-lead-lifecycle | T7c | PASS | found first |
+| revops-lead-lifecycle | T8c | PASS | 2 closest of 8 in the pool |
+| revops-lead-lifecycle | T9c | PASS | every gap named |
+| revops-marketing-performance | T1 | PASS | untailored |
+| revops-marketing-performance | T2 | PASS | identical |
+| revops-marketing-performance | T3 | PASS | section under the title |
+| revops-marketing-performance | T4 | PASS | findings unchanged |
+| revops-marketing-performance | T5 | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6 | PASS | 4 of 9 fitting wiki lines shown |
+| revops-marketing-performance | T7 | PASS | found first |
+| revops-marketing-performance | T8 | PASS | 1 closest of 10 in the pool |
+| revops-marketing-performance | T9 | PASS | every gap named |
+| revops-marketing-performance | T3c | PASS | section under the title |
+| revops-marketing-performance | T4c | PASS | findings unchanged |
+| revops-marketing-performance | T5c | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6c | PASS | 4 of 7 fitting wiki lines shown |
+| revops-marketing-performance | T7c | PASS | found first |
+| revops-marketing-performance | T8c | PASS | 2 closest of 10 in the pool |
+| revops-marketing-performance | T9c | PASS | every gap named |
+| revops-onboarding-support | T1 | PASS | untailored |
+| revops-onboarding-support | T2 | PASS | identical |
+| revops-onboarding-support | T3 | PASS | section under the title |
+| revops-onboarding-support | T4 | PASS | findings unchanged |
+| revops-onboarding-support | T5 | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6 | PASS | 4 of 16 fitting wiki lines shown |
+| revops-onboarding-support | T7 | PASS | found first |
+| revops-onboarding-support | T8 | PASS | 2 closest of 12 in the pool |
+| revops-onboarding-support | T9 | PASS | every gap named |
+| revops-onboarding-support | T3c | PASS | section under the title |
+| revops-onboarding-support | T4c | PASS | findings unchanged |
+| revops-onboarding-support | T5c | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6c | PASS | 4 of 15 fitting wiki lines shown |
+| revops-onboarding-support | T7c | PASS | found first |
+| revops-onboarding-support | T8c | PASS | 2 closest of 12 in the pool |
+| revops-onboarding-support | T9c | PASS | every gap named |
 
 ## Quillmesh (`quillmesh`)
 
@@ -863,6 +1007,54 @@ Profile: Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing mo
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 7 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-lead-lifecycle | T1 | PASS | untailored |
+| revops-lead-lifecycle | T2 | PASS | identical |
+| revops-lead-lifecycle | T3 | PASS | section under the title |
+| revops-lead-lifecycle | T4 | PASS | findings unchanged |
+| revops-lead-lifecycle | T5 | PASS | 4 lines, all fit |
+| revops-lead-lifecycle | T6 | PASS | 4 of 6 fitting wiki lines shown |
+| revops-lead-lifecycle | T7 | PASS | found first |
+| revops-lead-lifecycle | T8 | PASS | 0 closest of 7 in the pool |
+| revops-lead-lifecycle | T9 | PASS | every gap named |
+| revops-lead-lifecycle | T3c | PASS | section under the title |
+| revops-lead-lifecycle | T4c | PASS | findings unchanged |
+| revops-lead-lifecycle | T5c | PASS | 4 lines, all fit |
+| revops-lead-lifecycle | T6c | PASS | 4 of 8 fitting wiki lines shown |
+| revops-lead-lifecycle | T7c | PASS | found first |
+| revops-lead-lifecycle | T8c | PASS | 2 closest of 7 in the pool |
+| revops-lead-lifecycle | T9c | PASS | every gap named |
+| revops-marketing-performance | T1 | PASS | untailored |
+| revops-marketing-performance | T2 | PASS | identical |
+| revops-marketing-performance | T3 | PASS | section under the title |
+| revops-marketing-performance | T4 | PASS | findings unchanged |
+| revops-marketing-performance | T5 | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6 | PASS | 4 of 9 fitting wiki lines shown |
+| revops-marketing-performance | T7 | PASS | found first |
+| revops-marketing-performance | T8 | PASS | 2 closest of 10 in the pool |
+| revops-marketing-performance | T9 | PASS | every gap named |
+| revops-marketing-performance | T3c | PASS | section under the title |
+| revops-marketing-performance | T4c | PASS | findings unchanged |
+| revops-marketing-performance | T5c | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6c | PASS | 4 of 5 fitting wiki lines shown |
+| revops-marketing-performance | T7c | PASS | found first |
+| revops-marketing-performance | T8c | PASS | 2 closest of 10 in the pool |
+| revops-marketing-performance | T9c | PASS | every gap named |
+| revops-onboarding-support | T1 | PASS | untailored |
+| revops-onboarding-support | T2 | PASS | identical |
+| revops-onboarding-support | T3 | PASS | section under the title |
+| revops-onboarding-support | T4 | PASS | findings unchanged |
+| revops-onboarding-support | T5 | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6 | PASS | 4 of 12 fitting wiki lines shown |
+| revops-onboarding-support | T7 | PASS | found first |
+| revops-onboarding-support | T8 | PASS | 2 closest of 13 in the pool |
+| revops-onboarding-support | T9 | PASS | every gap named |
+| revops-onboarding-support | T3c | PASS | section under the title |
+| revops-onboarding-support | T4c | PASS | findings unchanged |
+| revops-onboarding-support | T5c | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6c | PASS | 4 of 11 fitting wiki lines shown |
+| revops-onboarding-support | T7c | PASS | found first |
+| revops-onboarding-support | T8c | PASS | 2 closest of 13 in the pool |
+| revops-onboarding-support | T9c | PASS | every gap named |
 
 ## Sorrelhaze Data (`sorrelhaze`)
 
@@ -1078,6 +1270,54 @@ Profile: Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offeri
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 5 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-lead-lifecycle | T1 | PASS | untailored |
+| revops-lead-lifecycle | T2 | PASS | identical |
+| revops-lead-lifecycle | T3 | PASS | section under the title |
+| revops-lead-lifecycle | T4 | PASS | findings unchanged |
+| revops-lead-lifecycle | T5 | PASS | 3 lines, all fit |
+| revops-lead-lifecycle | T6 | PASS | 3 of 3 fitting wiki lines shown |
+| revops-lead-lifecycle | T7 | PASS | found first |
+| revops-lead-lifecycle | T8 | PASS | 0 closest of 8 in the pool |
+| revops-lead-lifecycle | T9 | PASS | every gap named |
+| revops-lead-lifecycle | T3c | PASS | section under the title |
+| revops-lead-lifecycle | T4c | PASS | findings unchanged |
+| revops-lead-lifecycle | T5c | PASS | 4 lines, all fit |
+| revops-lead-lifecycle | T6c | PASS | 4 of 9 fitting wiki lines shown |
+| revops-lead-lifecycle | T7c | PASS | found first |
+| revops-lead-lifecycle | T8c | PASS | 2 closest of 8 in the pool |
+| revops-lead-lifecycle | T9c | PASS | every gap named |
+| revops-marketing-performance | T1 | PASS | untailored |
+| revops-marketing-performance | T2 | PASS | identical |
+| revops-marketing-performance | T3 | PASS | section under the title |
+| revops-marketing-performance | T4 | PASS | findings unchanged |
+| revops-marketing-performance | T5 | PASS | 2 lines, all fit |
+| revops-marketing-performance | T6 | PASS | 2 of 2 fitting wiki lines shown |
+| revops-marketing-performance | T7 | PASS | found first |
+| revops-marketing-performance | T8 | PASS | 0 closest of 1 in the pool |
+| revops-marketing-performance | T9 | PASS | every gap named |
+| revops-marketing-performance | T3c | PASS | section under the title |
+| revops-marketing-performance | T4c | PASS | findings unchanged |
+| revops-marketing-performance | T5c | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6c | PASS | 4 of 11 fitting wiki lines shown |
+| revops-marketing-performance | T7c | PASS | found first |
+| revops-marketing-performance | T8c | PASS | 0 closest of 1 in the pool |
+| revops-marketing-performance | T9c | PASS | every gap named |
+| revops-onboarding-support | T1 | PASS | untailored |
+| revops-onboarding-support | T2 | PASS | identical |
+| revops-onboarding-support | T3 | PASS | section under the title |
+| revops-onboarding-support | T4 | PASS | findings unchanged |
+| revops-onboarding-support | T5 | PASS | 3 lines, all fit |
+| revops-onboarding-support | T6 | PASS | 3 of 3 fitting wiki lines shown |
+| revops-onboarding-support | T7 | PASS | found first |
+| revops-onboarding-support | T8 | PASS | 0 closest of 12 in the pool |
+| revops-onboarding-support | T9 | PASS | every gap named |
+| revops-onboarding-support | T3c | PASS | section under the title |
+| revops-onboarding-support | T4c | PASS | findings unchanged |
+| revops-onboarding-support | T5c | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6c | PASS | 4 of 23 fitting wiki lines shown |
+| revops-onboarding-support | T7c | PASS | found first |
+| revops-onboarding-support | T8c | PASS | 2 closest of 12 in the pool |
+| revops-onboarding-support | T9c | PASS | every gap named |
 
 ## Tallowfin (`tallowfin`)
 
@@ -1293,10 +1533,58 @@ Profile: Tallowfin: size Mid-market; motion Field sales; offering Software platf
 | revops-billing-collections | T7c | PASS | found first |
 | revops-billing-collections | T8c | PASS | 1 closest of 6 in the pool |
 | revops-billing-collections | T9c | PASS | every gap named |
+| revops-lead-lifecycle | T1 | PASS | untailored |
+| revops-lead-lifecycle | T2 | PASS | identical |
+| revops-lead-lifecycle | T3 | PASS | section under the title |
+| revops-lead-lifecycle | T4 | PASS | findings unchanged |
+| revops-lead-lifecycle | T5 | PASS | 4 lines, all fit |
+| revops-lead-lifecycle | T6 | PASS | 4 of 9 fitting wiki lines shown |
+| revops-lead-lifecycle | T7 | PASS | found first |
+| revops-lead-lifecycle | T8 | PASS | 2 closest of 9 in the pool |
+| revops-lead-lifecycle | T9 | PASS | every gap named |
+| revops-lead-lifecycle | T3c | PASS | section under the title |
+| revops-lead-lifecycle | T4c | PASS | findings unchanged |
+| revops-lead-lifecycle | T5c | PASS | 3 lines, all fit |
+| revops-lead-lifecycle | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-lead-lifecycle | T7c | PASS | found first |
+| revops-lead-lifecycle | T8c | PASS | 0 closest of 9 in the pool |
+| revops-lead-lifecycle | T9c | PASS | every gap named |
+| revops-marketing-performance | T1 | PASS | untailored |
+| revops-marketing-performance | T2 | PASS | identical |
+| revops-marketing-performance | T3 | PASS | section under the title |
+| revops-marketing-performance | T4 | PASS | findings unchanged |
+| revops-marketing-performance | T5 | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6 | PASS | 4 of 5 fitting wiki lines shown |
+| revops-marketing-performance | T7 | PASS | found first |
+| revops-marketing-performance | T8 | PASS | 2 closest of 7 in the pool |
+| revops-marketing-performance | T9 | PASS | every gap named |
+| revops-marketing-performance | T3c | PASS | section under the title |
+| revops-marketing-performance | T4c | PASS | findings unchanged |
+| revops-marketing-performance | T5c | PASS | 4 lines, all fit |
+| revops-marketing-performance | T6c | PASS | 4 of 8 fitting wiki lines shown |
+| revops-marketing-performance | T7c | PASS | found first |
+| revops-marketing-performance | T8c | PASS | 0 closest of 7 in the pool |
+| revops-marketing-performance | T9c | PASS | every gap named |
+| revops-onboarding-support | T1 | PASS | untailored |
+| revops-onboarding-support | T2 | PASS | identical |
+| revops-onboarding-support | T3 | PASS | section under the title |
+| revops-onboarding-support | T4 | PASS | findings unchanged |
+| revops-onboarding-support | T5 | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6 | PASS | 4 of 12 fitting wiki lines shown |
+| revops-onboarding-support | T7 | PASS | found first |
+| revops-onboarding-support | T8 | PASS | 2 closest of 12 in the pool |
+| revops-onboarding-support | T9 | PASS | every gap named |
+| revops-onboarding-support | T3c | PASS | section under the title |
+| revops-onboarding-support | T4c | PASS | findings unchanged |
+| revops-onboarding-support | T5c | PASS | 4 lines, all fit |
+| revops-onboarding-support | T6c | PASS | 4 of 16 fitting wiki lines shown |
+| revops-onboarding-support | T7c | PASS | found first |
+| revops-onboarding-support | T8c | PASS | 0 closest of 12 in the pool |
+| revops-onboarding-support | T9c | PASS | every gap named |
 
 ## Worked cases called closest (coverage, not pass or fail)
 
-Runs with the company's own profile: 27 with two closest cases, 12 with one, 42 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, brackenfold/quota-capacity, brackenfold/stage-conversion, brackenfold/win-loss, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/quota-capacity, corvaneth/stage-conversion, corvaneth/territories, corvaneth/win-loss, pebbleward/account-plays, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/partner-deals, pebbleward/pipeline-health-forecast, pebbleward/quota-capacity, pebbleward/stage-conversion, pebbleward/territories, pebbleward/win-loss, quillmesh/lead-lifecycle, quillmesh/pipeline-health-forecast, quillmesh/stage-conversion, quillmesh/win-loss, sorrelhaze/account-plays, sorrelhaze/billing-collections, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/deal-inspection, sorrelhaze/feedback-themes, sorrelhaze/icp-scoring, sorrelhaze/partner-deals, sorrelhaze/pipeline-health-forecast, sorrelhaze/quota-capacity, sorrelhaze/stage-conversion, sorrelhaze/territories, sorrelhaze/win-loss, tallowfin/icp-scoring, tallowfin/quota-capacity, tallowfin/stage-conversion, tallowfin/territories, tallowfin/win-loss.
+Runs with the company's own profile: 36 with two closest cases, 15 with one, 45 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, brackenfold/quota-capacity, brackenfold/stage-conversion, brackenfold/win-loss, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/quota-capacity, corvaneth/stage-conversion, corvaneth/territories, corvaneth/win-loss, pebbleward/account-plays, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/partner-deals, pebbleward/pipeline-health-forecast, pebbleward/quota-capacity, pebbleward/stage-conversion, pebbleward/territories, pebbleward/win-loss, quillmesh/lead-lifecycle, quillmesh/pipeline-health-forecast, quillmesh/stage-conversion, quillmesh/win-loss, sorrelhaze/account-plays, sorrelhaze/billing-collections, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/deal-inspection, sorrelhaze/feedback-themes, sorrelhaze/icp-scoring, sorrelhaze/lead-lifecycle, sorrelhaze/marketing-performance, sorrelhaze/onboarding-support, sorrelhaze/partner-deals, sorrelhaze/pipeline-health-forecast, sorrelhaze/quota-capacity, sorrelhaze/stage-conversion, sorrelhaze/territories, sorrelhaze/win-loss, tallowfin/icp-scoring, tallowfin/quota-capacity, tallowfin/stage-conversion, tallowfin/territories, tallowfin/win-loss.
 
 ## Wiki answers (`wiki_query.py tailor`, every failure-mode page)
 

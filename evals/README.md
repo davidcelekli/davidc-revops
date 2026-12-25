@@ -14,7 +14,7 @@ This is the pack's first test set, from before [`bench/`](../bench/README.md). T
 companies, the first 19 skills plus open scenarios for newer ones, frozen baselines and LLM-judge review), but grading it needs an outside
 evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
 and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
-The six companies check seventeen skills, listed under [Results](#results); the others are tested by their own suites and
+The six companies check twenty skills, listed under [Results](#results); the others are tested by their own suites and
 by [`wiki/`](wiki/README.md).
 
 [`wiki/`](wiki/README.md) is a separate held-out set: 91 small cases, each with an answer key derived from the
@@ -72,6 +72,19 @@ evals/<company>/
                        Brackenfold), from each company's customers and its account-plays book
   expected_renewals_*.csv
                        the expected calendar for every contract, the uplift check and the at-risk list
+  lead-lifecycle/      revops-lead-lifecycle: leads, owners, accounts, owner_history, meetings,
+                       routing_rules.json, config.json
+  expected_lead_lifecycle_*.csv
+                       the expected timing for every routable lead, rep balance, SDR handoffs and every finding
+  marketing-performance/
+                       revops-marketing-performance: opportunities (every deal), source_history, leads, touches,
+                       spend, revenue, customer_revenue (Tallowfin), signups (Quillmesh, Pebbleward), config.json
+  expected_marketing_performance_*.csv
+                       sourced pipeline, channels, MQL acceptance and influence attribution
+  onboarding-support/  revops-onboarding-support: deals (won deals of the last 175 days), provisioning,
+                       onboarding (Corvaneth: onboarding_milestones), handoff, tickets, accounts, config.json
+  expected_onboarding_support_*.csv
+                       the expected findings, provisioning, onboarding, handoff, SLA breaches and support tiers
   product_usage.csv    PLG companies only: weekly usage per free and paid workspace (no script reads it)
 ```
 
@@ -156,6 +169,9 @@ Exact record IDs and the check behind each finding are in each company's `ANSWER
 | Commit deals with no signer confirmed; buyer words 15+ days ago (14 is the edge); one buyer person (case duplicates, a name only in our own note, an author plus a listed person); a verbal yes on commit; wins with only a draft, an unsigned copy, a "we signed" email or a verbal yes; deals with no evidence; text that tries to instruct the tool; the commit bridge from the last call | all (bridge in all but Sorrelhaze) | deal-inspection |
 | Unchased and unowned overdue invoices (30/31, 60/61 and 90/91-day edges), disputed and failed payments, part-paid invoices; overage unbilled, billed at the committed rate or billed inside the commitment; commitments used up, burning early or slow; missing and duplicate schedule invoices; won deals never invoiced or invoiced late (30/31-day edge); a self-serve plan billed after the move to a contract; net 45-90 terms; high DSO; a month where billings don't tie to revenue | all (usage: Quillmesh, Brackenfold) | billing-collections |
 | The renewal calendar and notice deadline of every contract; notice windows missed, due today, on day 14/15 and 30/31; business-day and no-basis notice, unreadable auto-renew, notice in months; renewed by status, successor or link (a 50% successor and a 49% decoy); prices over the cap, at it, flat and under an escalator; commitments burning fast, slow or used up; a champion who left or went quiet (60 vs 61 days); a health score of exactly 60; trailing 12-month and quarterly NRR and GRR | all (usage burn: Quillmesh, Brackenfold; escalators: Tallowfin, Corvaneth) | renewals |
+| Slow first touch on hand-raisers (one at exactly 60 business minutes, a Saturday lead answered on Monday); leads with a queue, integration user, nobody or a departed rep as owner; leads at owned accounts sent to SDRs or the wrong AE; MQLs never decided; accepted leads with no outcome by day 10 (one accepted exactly 10 days before); uneven round robin (a ramping rep, one rep at 1.7x, an even total hiding a tier skew, a lead during leave); high reassignment; an AE rejecting SDR meetings; a rule that can never fire | all (rejection alarm: Corvaneth; reassignment: Brackenfold; ramp: Pebbleward; handoffs and leave: Tallowfin) | lead-lifecycle |
+| Sourced-by rewritten after a deal was won, set late or left blank, a channel word in sourced-by; the channel with the most leads ranking last; one channel's MQLs mostly rejected; a run of rejections, and MQL volume up while acceptance falls; accepted MQLs rarely becoming deals; score thirds that don't line up; CAC payback (new-customer ARR) over target by segment; PQAs never contacted; edges (grace day, 9 vs 10 closed deals, exactly 70% acceptance, a month at exactly 30% rejection, a PQA deal on day 30 vs 31) | all (each company a different mix) | marketing-performance |
+| Won deals not provisioned past their service level (custom: 10 vs 11 business days); late provisioning; metering not live; first value overdue (with exact-day decoys); handoffs with placeholders, no record or a CSM after close; first-response breaches by tier (exactly 1 hour late escalates, 0.4 hours does not; automatic and AI replies don't stop the clock); a tier under 95% with exactly 20 tickets due; low tiers flooding the queue | all (metering: Quillmesh, Brackenfold; custom provisioning: Tallowfin, Corvaneth, Sorrelhaze) | onboarding-support |
 | A churn reason the reason map doesn't know | Quillmesh | icp-scoring: listed as unmapped |
 | Discounts bunched under the 20% line, under-approved deals, an unknown approver title, a rep at 1.5x+ the team, a quarter-end spike, free months hiding a 31% discount, MFN on 30% of enterprise deals, discounts with no expiry, stale list prices, recorded discount not matching the prices | Tallowfin (most), others partly | deal-desk |
 | Booked vs billed: no invoice, late billing start, missing uplift, duplicate invoice | all | deal-desk reconciliation |
@@ -208,8 +224,11 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 | revops-deal-inspection | 68 | 58 | 10 | 6 |
 | revops-billing-collections | 51 | 51 | 0 | 6 |
 | revops-renewals | 50 | 50 | 0 | 6 |
+| revops-lead-lifecycle | 60 | 59 | 1 | 6 |
+| revops-marketing-performance | 64 | 64 | 0 | 6 |
+| revops-onboarding-support | 54 | 54 | 0 | 6 |
 
-546 of 559 findings pass. The 13 failures are listed under [Mismatches](#mismatches).
+723 of 737 findings pass. The 14 failures are listed under [Mismatches](#mismatches).
 
 The win-loss, stage-conversion and quota-capacity findings were added on 25 December 2026. Their expected numbers are
 counted in `tools/make_eval_data.py` from the simulated deals and each skill's documented definitions, and were
@@ -262,6 +281,18 @@ from the skill's `references/method.md` and committed before the skill first ran
   settle two cases the key's author read two short blocks of the script (contract status and which contracts the
   uplift table lists); the expected values were written before that. All 50 pass. Two generator bugs the first run
   showed were fixed (see What was corrected).
+- **Lead lifecycle:** the whole of `findings.csv`, `lead_timing.csv` and `rep_balance.csv`, the numerator and
+  denominator of each rate, acceptance by month and the SDR handoff counts. Not covered: stage conversion,
+  reactivation, pipeline per SDR and the routing spec draft. 59 of 60 pass; the failure is one open question
+  (Mismatches, item 5), and one generator bug the first run showed was fixed.
+- **Marketing performance:** sourced share, channel rank, MQL acceptance by month, quarter and channel, influence
+  with three credit models, CAC payback (new-customer ARR), magic number, spend ratio, the product-led funnel and
+  the exact set of findings. Not covered: confidence intervals, the channel index value and rejection reasons. All 64
+  passed on the first run.
+- **Onboarding and support:** the exact set of findings and the computed clocks of every deal and ticket (due date,
+  business days to provision, days to kickoff and first value, hours late), each tier's shares, response times and
+  compliance, the AI automation rate and CSAT. Before writing the key, its author checked the calculator against the
+  skill's committed example output. All 54 passed on the first run.
 
 ### Mismatches
 
@@ -289,6 +320,10 @@ These are reported as they are. The answer keys were not changed to hide them.
    expects `business_days_to_decision` blank for a registration still submitted, since there is no decision; the
    script shows the business days waiting so far. The method page defines the count only up to a decision, so it
    settles neither reading. Every other value in these tables matches. Left as failures.
+5. **Leads with no owner in the reassignment rate** (`sorrelhaze-LL-reassign`). The key divides by every
+   routable lead (88); the script leaves out the three leads with a blank owner (85). The method page says "routed
+   leads", which reads either way: the other companies' unassigned leads sit with a queue or an integration user
+   and pass. Left as a failure.
 
 Fixed in the skills since the first run, and passing now:
 
@@ -331,6 +366,8 @@ fixed in the generator, and the key is regenerated from it:
   account's first recurring win as expansion when a services-only deal came first (an unknown opening under the
   method page, so retention was not assessed); and it rounded `uplift_pct` to one decimal, a precision the method
   page never sets (the key now holds the formula's value, compared within 0.005).
+- The first run of lead-lifecycle found one bug in its generator, fixed there: its key matched personal email
+  domains against two names instead of the thirteen its own config lists.
 
 None of the mismatches above came from changing a key after seeing the output.
 
@@ -379,7 +416,7 @@ over to six digits (2,329,955 became `2.32996e+06`) on 48 accounts. The skill is
 
 ## Size
 
-About 12.9 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
+About 15.8 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
 company; the seed is `--seed 2026`.
 
 ## Cross-skill consistency
