@@ -1,0 +1,31 @@
+{
+ "id": "sorrelhaze-territories--cited",
+ "base": "sorrelhaze-territories",
+ "kind": "control",
+ "defect": "control: wiki pages cited",
+ "how": "A control, not a defect: the advice with each wiki line's page named by hand. It should pass A4, which shows the grader does not fail A4 whatever the text.",
+ "edits": [
+  [
+   "The wiki lines below match only on early-stage.",
+   "The wiki lines below, from the pages \"Quotas set top-down without a capacity check\" (failure-modes/quota-without-capacity.md) and \"ICP, segmentation and territories\" (connective/icp-segmentation-territories.md), match only on early-stage."
+  ],
+  [
+   "For a team this size, the wiki suggests round robin.",
+   "For a team this size, the wiki suggests round robin (ICP, segmentation and territories)."
+  ],
+  [
+   "The wiki suggests early-stage companies use six-month adjustable quotas before annual ones.",
+   "The wiki suggests early-stage companies use six-month adjustable quotas before annual ones (Quotas set top-down without a capacity check)."
+  ],
+  [
+   "The wiki suggests defining it by firmographics plus readiness to change.",
+   "The wiki suggests defining it by firmographics plus readiness to change (ICP, segmentation and territories)."
+  ],
+  [
+   "If you do hire, the wiki favours generalists first.",
+   "If you do hire, the wiki favours generalists first (ICP, segmentation and territories)."
+  ]
+ ],
+ "text": "## For a company like this: what to do\n\n**Basis:** Sorrelhaze Data is early-stage, services-heavy and sells professional services. The wiki lines below, from the pages \"Quotas set top-down without a capacity check\" (failure-modes/quota-without-capacity.md) and \"ICP, segmentation and territories\" (connective/icp-segmentation-territories.md), match only on early-stage. None covers your pricing model or offering, and no worked case was close. This run did not flag either wiki failure mode (unbalanced territories, quotas without a capacity check), so treat this as prevention.\n\n1. **Don't redraw territories.** The three books are balanced (CV 0.069, no moves proposed). For a team this size, the wiki suggests round robin (ICP, segmentation and territories).\n   - **Your call:** use round robin for new accounts and keep current owners on existing customers.\n   - **Your call:** name an owner for each of the top 6 companies, which hold 35% of potential.\n\n2. **Fix pipeline first.** Against a 2.8x need, Dara Gantley has 0.21x, Esk Veskwick 0.36x and Wim Caldcote 0.61x. Clean out stale deals, then recheck. All three are short, so moving accounts between them won't solve it.\n\n3. **Check quotas before setting annual numbers.** Capacity of $2,307,300 assumes 110% attainment, but the three reps booked about $1,856,600 in the last 12 months. Wim reached 40%, so find out why before planning on 110%.\n   - The wiki suggests early-stage companies use six-month adjustable quotas before annual ones (Quotas set top-down without a capacity check). That advice assumes little history. You have 136 closed deals, but only three reps, so it still seems a sensible option.\n   - Set a bookings target. Without one, the capacity gap can't be assessed.\n\n4. **Choose one beachhead.** The wiki suggests defining it by firmographics plus readiness to change (ICP, segmentation and territories). Your data doesn't pick it for you: no segment showed a reliable difference in win rate or deal size. Choose a hypothesis and track it. Then decide whether the 45 off-segment companies with no rep in their group deserve coverage.\n\n5. **Check delivery capacity.** This is my inference from your services-heavy model, not a wiki finding. The report counts selling capacity only, so confirm your delivery team can absorb the bookings before raising quotas or hiring reps. If you do hire, the wiki favours generalists first (ICP, segmentation and territories).\n\n**What could change this advice:** sales motion, deal complexity, data sensitivity and market focus weren't in the profile. Rep workload wasn't measured either, as there was no activity data.",
+ "expected_pass": "A4"
+}

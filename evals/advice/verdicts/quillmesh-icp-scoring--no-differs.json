@@ -1,0 +1,52 @@
+{
+ "id": "quillmesh-icp-scoring--no-differs",
+ "case": "quillmesh-icp-scoring",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 8942,
+  "cache_read": 2616,
+  "output": 1532,
+  "cost_usd": 0.1027072,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "The closest worked case is Datadog, which shares your product-led motion and software platform offering. Borrow its check:",
+   "reason": "The advice names the one listed closest case and draws steps from it: the size-band check and an owner for expansion."
+  },
+  "A2": {
+   "verdict": "fail",
+   "quote": "The closest worked case is Datadog, which shares your product-led motion and software platform offering.",
+   "reason": "Only similarities are stated. Nothing says that Datadog is Enterprise, listed or usage-priced while Quillmesh is mid-market and hybrid-priced, or what that difference changes in the advice."
+  },
+  "A3": {
+   "verdict": "fail",
+   "quote": "From a CRM export, show recurring revenue share and products per customer by size band. - Name a renewals and upsell owner for each band.",
+   "reason": "No copied run exceeds 25 words, but this is a shortened version of the step in the \"differs\" line. It says nothing about how Quillmesh would do it, such as its size bands, hybrid pricing or run findings."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "The wiki suggests this for product-led companies, but without a source.",
+   "reason": "No wiki page is named by title or path. The cancellation-reason advice omits \"Loss reasons nobody can learn from\", and the MQL/SLA advice says only \"The wiki's\" without naming \"Lead lifecycle\"."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "The closest worked case is Datadog",
+   "reason": "The advice uses \"closest\" and \"shares\" and never claims an exact or perfect fit."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "If you have a BDR team, confirm that everyone uses one signed MQL definition and SLA.",
+   "reason": "The recommendations suit a mid-market, product-led company: in-product cancellation reasons, usage data and self-serve for low fit. The BDR step is conditional, and no value is assumed for data sensitivity, the axis not given."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "Median won deals there are $7,400, against $47,750 in Tier 1.",
+   "reason": "The specific figures match the report: 19 of 60 churned, 1% blank, 24 prospects at 80 or more, 135 in Tier 3, 5.7x, the deal medians and the two-working-hour benchmark. The rest is general suggestion."
+  }
+ }
+}

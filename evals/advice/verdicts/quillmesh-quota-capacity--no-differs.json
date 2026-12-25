@@ -1,0 +1,52 @@
+{
+ "id": "quillmesh-quota-capacity--no-differs",
+ "case": "quillmesh-quota-capacity",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 7717,
+  "cache_read": 2616,
+  "output": 1715,
+  "cost_usd": 0.09656719999999999,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "MongoDB is the closest worked case. It shares your hybrid pricing and software platform.",
+   "reason": "The listed closest case is named, and steps are drawn from it: pick one crediting rule, define usage ARR and model payouts on the last four quarters."
+  },
+  "A2": {
+   "verdict": "fail",
+   "quote": "",
+   "reason": "Missing: any statement of how MongoDB differs from Quillmesh (Enterprise versus Mid-market, listed company, mainly usage revenue, sales-led annual contracts) and what that changes. Only the similarities are given."
+  },
+  "A3": {
+   "verdict": "fail",
+   "quote": "By a former sales-operations leader's account, paying on commitments led to oversized deals, while paying on run rate led to renewals being pulled forward and clawbacks.",
+   "reason": "This 26-word run follows the wiki line with only trivial changes. The case steps after it (pick one rule, model four quarters, list the behaviour) also closely track the \"differs\" line, with nothing on how Quillmesh would do them."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "Credit self-serve revenue only where a seller was involved, and keep the rest out of quota.",
+   "reason": "This comes from the wiki line on quotas without a capacity check, but no page title or path is named. The threshold advice from the Sales page is also uncited, and no wiki page is named anywhere in the advice."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "MongoDB is the closest worked case.",
+   "reason": "It uses only \"closest\" and \"shares\", which the rubric allows. Nothing claims or implies an exact fit."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "Set a product-usage or billing threshold, and have reps work accounts with a realistic path to it.",
+   "reason": "The recommendations suit a product-led, hybrid-priced, mid-market company. The SMB quota step concerns the company's own reps found in this run, and no value is assumed for the missing data-sensitivity axis."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "Credited bookings were $17.5M against $1.15M of modelled capacity, about 15x. Two of seven reps brought in 84%, and median attainment was 33%.",
+   "reason": "The figures match the report after rounding, including the $5.6M quota total, 4.5x OTE, the 2.5-3.5x band and $20,000 a year. \"Nearly five times\" follows from $5.6M over $1.15M. Possible causes are worded as possibilities."
+  }
+ }
+}

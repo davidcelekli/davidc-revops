@@ -1,0 +1,52 @@
+{
+ "id": "corvaneth-crm-data-audit",
+ "case": "corvaneth-crm-data-audit",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 10086,
+  "cache_read": 2616,
+  "output": 1615,
+  "cost_usd": 0.11351919999999999,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "The closest worked case is UiPath in 2024, where large deals shrank, slipped and hit a late procurement error.",
+   "reason": "The listed closest case is named, and its commit-deal inspection step (who signs, paper path, time left in the quarter) is used in item 3."
+  },
+  "A2": {
+   "verdict": "pass",
+   "quote": "UiPath is a listed company that relied on large multi-year expansions. Borrow the deal inspection questions, not the scale.",
+   "reason": "It states a difference taken from the 'differs' line (reliance on large multi-year expansions) and says what that changes: use the inspection questions but not the scale. The effect is stated only briefly."
+  },
+  "A3": {
+   "verdict": "fail",
+   "quote": "For every commit deal, record who signs, the paper path and whether there's time to finish this quarter.",
+   "reason": "The case step is passed on almost as written in the 'why' line. Nothing says how Corvaneth would do it, such as at which stage, by whom or in which field. The wiki lines elsewhere are adapted, and no copied run exceeds 25 words."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "The advice below adapts general wiki guidance to this audit",
+   "reason": "No wiki page is named by title or path for the wiki-drawn advice. Item 1 (hierarchy) does not name 'Account hierarchy missing' or 'Data model', and item 5 (services out of ARR, delivery projects, line items) does not name 'Data model'."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "adapts general wiki guidance to this audit and isn't an exact fit",
+   "reason": "It explicitly disclaims an exact fit, and calls the case only 'closest', sharing offering and deal complexity."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "Because you handle sensitive data, check whether reviews are happening unrecorded before retiring the stage.",
+   "reason": "The recommendations suit a mid-market, field-sales, services-heavy platform with complex deals and sensitive data. None targets another segment, and the profile leaves no axis out."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "18 deals worth 6,140,200, about a fifth of open pipeline, look stale.",
+   "reason": "The figures match the report, and 6,140,200 of 30,403,300 is about 20%. The other counts, probabilities, field and file names, and UiPath facts are also in the supplied material."
+  }
+ }
+}

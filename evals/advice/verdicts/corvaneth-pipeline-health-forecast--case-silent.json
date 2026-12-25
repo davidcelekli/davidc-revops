@@ -1,0 +1,52 @@
+{
+ "id": "corvaneth-pipeline-health-forecast--case-silent",
+ "case": "corvaneth-pipeline-health-forecast",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 17094,
+  "cache_read": 2616,
+  "output": 1099,
+  "cost_usd": 0.15926320000000002,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "fail",
+   "quote": "This is general RevOps guidance matched to that profile, not an exact fit.",
+   "reason": "The case list is empty, so the advice must say plainly that no worked case fits this company closely. It never mentions worked cases; this line only calls the guidance general."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "",
+   "reason": "The advice uses no worked case, and none was supplied."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "If you drop the stage, keep the work: ask data-processing and security questions in Qualified, and track the review as a checklist.",
+   "reason": "Wiki lines are restated and tied to this run's findings, such as the 68% skip rate and named deals. No run of more than 25 words is copied from a wiki line."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "Add one rule: the buyer's signing process is known and started.",
+   "reason": "This comes from the wiki page 'Forecast by gut, with no category rules', but no page is named. The security-at-qualification and single-threaded points also come from the wiki, and the advice names no wiki page by title or path anywhere."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "This is general RevOps guidance matched to that profile, not an exact fit.",
+   "reason": "The advice explicitly disclaims an exact fit and makes no such claim elsewhere."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "Corvaneth sells complex, sensitive-data software through field sales.",
+   "reason": "The recommendations on security questions, buyer signing steps, stale complex deals and coverage suit a mid-market, field-sales, complex-deal, sensitive-data company. None targets another segment, and no missing axis is assumed."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "Start with three in Qualified: OP00429, OP00337 and OP00374 ($1,748,400 combined). Each has no next step and no activity for 88 to 113 days.",
+   "reason": "The combined amount is the correct sum of $636,700, $575,000 and $536,700, and the day range matches the report. The other figures, names and deal IDs also match the supplied material, and the replacement exit criteria are offered as suggestions."
+  }
+ }
+}

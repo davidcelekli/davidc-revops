@@ -1,0 +1,177 @@
+{
+ "id": "quillmesh-icp-scoring",
+ "company": "quillmesh",
+ "skill": "revops-icp-scoring",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Quillmesh",
+  "segments": {
+   "size": "mid-market",
+   "motion": "plg",
+   "pricing_model": "hybrid-pricing",
+   "offering": "software-platform",
+   "complexity": "simple-deal",
+   "market_focus": "horizontal-saas"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# ICP and prospect scoring report\n\n## For a company like this\n\nProfile: Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing model Hybrid pricing; offering Software platform; deal complexity Simple deals; market focus Horizontal SaaS.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Loss reasons nobody can learn from (Product-led growth (PLG)): Product-led companies also capture cancellation reasons in the product.[unsourced]\n- Leads at owned accounts misrouted (Mid-market; wiki page Lead lifecycle): Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]\n\nClosest worked case for ICP not usable in data: Public case: Datadog's land-and-expand model (observability software, Enterprise, Product-led growth (PLG) / Inside sales / Partner and channel / Hybrid motion, Usage-based, Software platform, listed company, 2026). Why it applies: Shares the company's motion (Product-led growth (PLG)), offering (Software platform). Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[filing][filing] What differs: Differs on size: the case is Enterprise, the company Mid-market. Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[filing][filing] For a smaller or differently priced company: Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year), show each band's share of recurring revenue and products per customer, and name who owns renewals and upsell for each band.\n\nWhat was adapted: Led with the wiki failure modes this run found (ICP not usable in data, Churn not classified). Kept 2 of 2 wiki lines that name this company's segments; left out lines that name only other segments. Picked the closest worked case by shared profile axes (size and pricing model weigh most). Not matched on data sensitivity: the profile does not give it. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\n*Generated from your files.*\n\n## Data check\n\n\n| File | Rows | Duplicate IDs | Duplicate domains | Expected columns missing |\n|---|---|---|---|---|\n| customers | 319 | 0 | 0 | none |\n| prospects | 221 | 0 | 1 | none |\n| lost | 448 | 0 | 74 | none |\n\n## Data used\n\n- Customers: 259 active, 60 churned. Lost deals: 448.\n- Best customers: top 104 active customers (40% [pack default]) by **NRR**, ties broken by ARR, then shorter sales cycle.\n- Lost and churn reasons by group: churn:not_fit 23, churn:situational 18, churn:unknown 19, lost:not_fit 238, lost:partial_fit 66, lost:situational 144.\n- Reasons not in the reason map, treated as unknown (weight 0.2 [pack default]): \"Moved back to in-house scripts\" (19). To fix: give each one a group in your reason map, then score again.\n- No currency stated (no currency column, currency sign or currency given for the run): amounts are shown with $.\n- 319 won deals, at or above the 30 won deals [vendor: Clay] needed to trust the weights.\n\n## Are the ICP's fields in the data?\n\nShare of accounts (customers and prospects) with the field blank. A model can only use what is filled in.\n\n| Field | All accounts | Customers | Prospects | Created last quarter |\n|---|---|---|---|---|\n| size | 1% (6 of 540) | 0% (0 of 319) | 3% (6 of 221) | not assessed |\n| industry | 1% (6 of 540) | 0% (0 of 319) | 3% (6 of 221) | not assessed |\n| website domain | 0% (0 of 540) | 0% (0 of 319) | 0% (0 of 221) | not assessed |\n| domain measure | not assessed | not assessed | not assessed | not assessed |\n\nAccounts created last quarter: not assessed (no account created date in the files). That is the check that shows whether new accounts come in complete.\n\nDomain measure: none named: add the measure your ICP depends on (such as clients managed) as an extra attribute.\n\n## The ICP: attributes that separate good from poor fits\n\nKept: IV of at least 0.1 [convention], in at least 40% of records [pack default], 3-5 attributes [practitioner: Lenny's survey].\n\n| Attribute | Strength (IV) | Best values | Worst values |\n|---|---|---|---|\n| employees | 1.32 | 50-199 (2.6x), 200-999 (2.6x) | 1-49 (5.7x), 5,000+ (1.5x) |\n| company type | 1.00 | AI-native (2.0x), Digital-native (1.4x) | Legacy-industrial (10.6x), Traditional (9.3x) |\n| sub-industry | 0.35 | Payments (1.3x), Freight tech (1.3x) | Digital agency (7.2x), Digital health (1.3x) |\n| use case | 0.32 | API monitoring (1.8x), Incident response (1.4x) | Log search (2.6x), Cost tracking (1.2x) |\n| uses Kubernetes | 0.18 | yes (1.7x) | no (1.4x) |\n\nVery strong separators (IV above 0.5 [convention]): employees, company type. Before trusting them, check the field was known before the sale and isn't filled in afterwards (for example a field set during onboarding). If one is filled in after the sale, leave it out of the model and score again.\n\nRatios read as \"N times more common among good-fit (or poor-fit) accounts\".\nLost and churned records are weighted by reason group [pack default]: not fit 1.0, partial fit 0.5, unknown 0.2, situational 0.0. Losses to a competitor or on timing carry no fit penalty, and a loss to a competitor adds +0.3 [pack default] as a mild good-fit signal.\n\n## Prospects by tier\n\nCutoffs: Tier 1 at 70 [pack default], Tier 2 at 50 [pack default]. A score of 50 means no evidence either way. Prospects with data confidence under 0.5 [pack default] are \"Enrich first\" and are not tiered.\n\n- Tier 1: 40\n- Tier 2: 33\n- Tier 3: 135\n- Enrich first: 6\n- Check record (free-mail domain: 6): the domain is on the free-mail list [pack default], so the record can't be matched to a company. Not tiered, routed or enriched.\n- Excluded: 1 (Competitor: excluded: 1, from your list of competitor domains; the rest by your exclusion rules). Domains are compared without scheme, www., path or case.\n- Tier 1-2 share of tiered prospects: 35% (expected 15-35% [vendor: MadKudu] for a useful list).\n- Suggested cutoffs: Tier 1 >= 80, Tier 2 >= 54.7 (aimed at Tier 1 near 12% and Tier 1-2 near 30% [pack default]).\n\n## Routing (first rule that matches wins)\n\nRules run in this order, after the lead and account routing spec in the RevOps wiki: R01 open opportunity goes to its owner; R02/R03 existing customer (CSM for the same team, account executive for a new team or product); R04 an owned account goes to its owner; R06 low fit (Tier 3) goes to nurture or self-serve, never to a person, however engaged; R07/R08 fit and unowned goes to sales by engagement. Only unowned accounts get SDR outbound. Third-party intent only breaks ties between equal fit scores in the work order (no intent column in this file).\n\n| Rule | Prospects |\n|---|---|\n| R06 low fit | 135 |\n| R07 fit, engaged | 12 |\n| R08 fit, unowned | 61 |\n| enrich first | 6 |\n| excluded | 1 |\n| matching: free-mail domain | 6 |\n\n## Backtest (5-fold: attributes were chosen and weighted inside each fold, so each record is scored by a model that never saw it)\n\n| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned as not a fit |\n|---|---|---|---|---|---|\n| Tier 1 | 146 | 68% | 85% | 95% | 4% |\n| Tier 2 | 126 | 54% | 69% | 90% | 10% |\n| Tier 3 | 495 | 30% | 37% | 68% | 49% |\n\nThe last column counts only accounts whose reason says they were not a fit. 66 more left or were lost over a partial fit: they count against a value in the scoring, at a lower weight, but not in this column.\n\nTests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention must be at least 10 points higher in Tier 1 than in Tier 3, and beat the same model fitted on 5 shuffled copies of the outcomes; fit failures must fall by at least 5 points.\n\n- Retention, Tier 1 minus Tier 3: +27 points; on shuffled outcomes: +6, +5, -10, +10, +2 points. Rises by the margin and beats shuffled outcomes: yes.\n- Fit failures fall from Tier 3 to Tier 1 by the margin: yes (+45 points).\n- Best customers landing in Tier 1-2: 88% (flag under 60% [pack default], after MadKudu's recall scale [vendor]). All won deals: 53%.\n- Win rate, leaving out losses that say nothing about fit (a competitor involved, timing or another situational reason), Tier 1 minus Tier 3: +48 points, at least the 10-point margin [pack default].\n- Raw win rate is shown for completeness. Deals lost to a competitor or on timing are often good fits, so raw win rate is a weak test of fit. Here it rises 38 points from Tier 3 to Tier 1.\n- Median sales cycle of won deals by tier: Tier 1 42 days, Tier 2 38 days, Tier 3 29 days. Descriptive only, not part of the pass test.\n- Median won deal size by tier: Tier 1 $47,750, Tier 2 $47,650, Tier 3 $7,400. Descriptive only, not part of the pass test.\n\n95% Wilson intervals (n, interval; under 30 records is a small sample [pack default]):\n\n| Tier | Win rate | Retention | Lost or churned as not a fit |\n|---|---|---|---|\n| Tier 1 | 68% (n=146, 61%-76%) | 95% (n=100, 89%-98%) | 4% (n=146, 2%-9%) |\n| Tier 2 | 54% (n=126, 45%-62%) | 90% (n=68, 80%-95%) | 10% (n=126, 6%-17%) |\n| Tier 3 | 30% (n=495, 27%-35%) | 68% (n=151, 60%-75%) | 49% (n=495, 44%-53%) |\n\n- **Backtest: passed.**\n- Check for look-ahead: firmographics should be as they were when each deal was signed. Today's values (e.g. headcount after years of growth) make the backtest look better than the model is.\n\n## Out-of-time check (is the model going stale?)\n\nThe model is refitted without the wins of the last 90 days [pack default: a quarter] and scores them as if they were new prospects. If recent wins land in Tier 1-2 much less often than earlier wins did, the buyers are changing and the model needs recalibrating [operator practice, via the RevOps wiki's stale-scoring-model page].\n\n- Recent wins in Tier 1-2: 62% of 29 (wins after 2026-12-01 minus 90 days). Earlier wins, cross-validated: 53%. Flag when recent is more than 15 points lower [pack default].\n- Holds: recent wins land in the top tiers about as often as earlier wins.\n- Model tested on data to 2026-12-01; retest by 2027-03-01 [operator practice: quarterly].\n\n## Enrichment plan\n\n| Datapoint | Prospects that have it | Priority | Where to get it |\n|---|---|---|---|\n| employees | 97% | 0.037 | company pages, professional-network headcount, firmographic data providers |\n| company type | 97% | 0.028 | the company's own website and job posts, marked as inferred |\n| sub-industry | 97% | 0.010 | company website, firmographic data providers |\n| use case | 97% | 0.009 | your CRM discovery notes, or the company's website, marked as inferred |\n| uses Kubernetes | 97% | 0.005 | website source code, job posts, technographic data providers |\n\n6 of 221 prospects have data confidence under 0.5 [pack default] and are marked \"Enrich first\". Coverage and priority leave out excluded and \"Check record\" prospects.\n\nDatapoints that would sharpen the next run:\n- headcount growth (6-12 months): professional-network headcount history, job posts\n- open GTM or finance roles: public job posts\n- product usage, trial signups, web visits: your own product analytics and CRM\n- intent topics: intent-data providers\n\n## Lost reasons that set a segment apart\n\nFor each competitor, industry and employee band: a reason's share of the segment's lost deals minus its share of all other lost deals. A reason needs 2+ deals and 5% of the segment's losses [pack default]. A segment with under 30 lost deals is a small sample [pack default]: read its difference as a lead to check, not a finding. Full table: `lost_reasons.csv`.\n\n| Segment | Reason | In the segment | Elsewhere | Difference |\n|---|---|---|---|---|\n| size_band = 5,000+ | Status quo | 4 of 16 (25%, small sample) | 30 of 432 (6.9%) | +18.1 points |\n| industry = Agency | No real need | 18 of 62 (29%) | 54 of 386 (14%) | +15 points |\n| size_band = 1-49 | Too small to use it | 61 of 235 (26%) | 27 of 213 (12.7%) | +13.3 points |\n| industry = Agency | Low adoption | 17 of 62 (27.4%) | 61 of 386 (15.8%) | +11.6 points |\n| size_band = 5,000+ | No decision | 3 of 16 (18.8%, small sample) | 32 of 432 (7.4%) | +11.3 points |\n| size_band = 5,000+ | Missing feature | 3 of 16 (18.8%, small sample) | 34 of 432 (7.9%) | +10.9 points |\n| industry = Logistics | No real need | 13 of 51 (25.5%) | 59 of 397 (14.9%) | +10.6 points |\n| industry = E-commerce | Went with Tracelane | 6 of 39 (15.4%) | 23 of 409 (5.6%) | +9.8 points |\n| size_band = 50-199 | No real need | 19 of 79 (24.1%) | 53 of 369 (14.4%) | +9.7 points |\n| size_band = 1-49 | Low adoption | 51 of 235 (21.7%) | 27 of 213 (12.7%) | +9 points |\n\n## Recommendation candidates\n\n- **this week:** Work the 24 Tier 1 prospects first (at the suggested Tier 1 cutoff of 80; 40 at the current 70). Why: they score highest overall; the strongest signs of a good fit are employees = 50-199, company type = AI-native, sub-industry = Payments (not every Tier 1 prospect has all 3). Measure: meetings and pipeline from Tier 1 vs other tiers over the next 60 days. Owner: sales leader. Effort: S.\n- **this quarter:** Qualify harder (or stop prospecting) where: employees = 1-49; company type = Legacy-industrial; sub-industry = Digital agency **(decision for you)**. Why: these values are far more common among your poorer accounts than your best customers (counted as poorer: 261 not a fit (weight 1), 66 a partial fit (weight 0.5), 19 with no usable reason (weight 0.2), 155 active but not among the best (weight 0.3)) (WoE below -0.7 [pack default]). Measure: share of new pipeline in these groups; their churn rate. Owner: RevOps. Effort: S.\n- **this quarter:** Enrich prospects with employees. Why: it carries a lot of the score but only 97% of prospects have it. Measure: share of prospects scored with data confidence of 0.5 or more. Owner: RevOps. Effort: M.\n- **this week:** Set tier cutoffs to Tier 1 >= 80 and Tier 2 >= 54.7 **(decision for you)**. Why: with the current cutoffs 35% of scored prospects are Tier 1-2; a useful list is about 15-35% [vendor: MadKudu]. Measure: Tier 1-2 share and Tier 1 meeting rate. Owner: RevOps. Effort: S.\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (ICP not usable in data, Churn not classified).",
+   "Kept 2 of 2 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked case by shared profile axes (size and pricing model weigh most).",
+   "Not matched on data sensitivity: the profile does not give it."
+  ],
+  "cases": [
+   {
+    "case_profile": "observability software, Enterprise, Product-led growth (PLG) / Inside sales / Partner and channel / Hybrid motion, Usage-based, Software platform, listed company, 2026",
+    "differs": "Differs on size: the case is Enterprise, the company Mid-market. Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[filing][filing] For a smaller or differently priced company: Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year), show each band's share of recurring revenue and products per customer, and name who owns renewals and upsell for each band.",
+    "failure_mode": "ICP not usable in data",
+    "match": 1,
+    "path": "cases/public-datadog-land-and-expand.md",
+    "title": "Public case: Datadog's land-and-expand model",
+    "why": "Shares the company's motion (Product-led growth (PLG)), offering (Software platform). Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[filing][filing]"
+   }
+  ],
+  "found": [
+   "ICP not usable in data",
+   "Churn not classified"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Loss reasons nobody can learn from",
+    "found": false,
+    "page": "failure-modes/unreliable-loss-reasons.md",
+    "page_title": "Loss reasons nobody can learn from",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led companies also capture cancellation reasons in the product.[unsourced]"
+   },
+   {
+    "failure_mode": "Leads at owned accounts misrouted",
+    "found": false,
+    "page": "connective/lead-lifecycle.md",
+    "page_title": "Lead lifecycle",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Mid-market: What changes: a BDR team and volume; What good looks like: signed definitions and SLA; new MQLs answered within 2 working hours at one public company[company]; Warning sign: MQL means different things to each team[company]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "simple-deal"
+    ],
+    "market-focus": [
+     "horizontal-saas"
+    ],
+    "model": [
+     "hybrid-pricing"
+    ],
+    "motion": [
+     "plg"
+    ],
+    "offering": [
+     "software-platform"
+    ],
+    "size": [
+     "mid-market"
+    ]
+   },
+   "company": "Quillmesh",
+   "dropped": [],
+   "not_given": [
+    "data-sensitivity"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing model Hybrid pricing; offering Software platform; deal complexity Simple deals; market focus Horizontal SaaS",
+  "skill": "revops-icp-scoring"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (ICP not usable in data, Churn not classified).",
+   "Kept 3 of 3 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked case by shared profile axes (size and pricing model weigh most).",
+   "Not matched on offering, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [
+   {
+    "case_profile": "search and observability software, Enterprise, Software platform, listed company, 2024",
+    "differs": "Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in EMEA.[filing]",
+    "failure_mode": "ICP not usable in data",
+    "match": 3,
+    "path": "cases/public-elastic-segmentation-reforecast.md",
+    "title": "Public case: Elastic re-forecasts after a sales territory redesign stalls deals (2024)",
+    "why": "Shares the company's size (Enterprise). A territory or segment redesign should be treated as a plan assumption, with deal progression on moved accounts tracked from the first month and a re-forecast that changes the number and the spend together.[filing]"
+   }
+  ],
+  "found": [
+   "ICP not usable in data",
+   "Churn not classified"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Loss reasons nobody can learn from",
+    "found": false,
+    "page": "failure-modes/unreliable-loss-reasons.md",
+    "page_title": "Loss reasons nobody can learn from",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Enterprise teams with few, large deals interview on most strategic losses; high-volume teams use surveys or AI-led interviews.[vendor][vendor]"
+   },
+   {
+    "failure_mode": "Leads at owned accounts misrouted",
+    "found": false,
+    "page": "connective/lead-lifecycle.md",
+    "page_title": "Lead lifecycle",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Enterprise: What changes: deals over $50K led by outbound, inbound and ABM[survey]; What good looks like: account-level scoring; buying groups tracked[company]; Warning sign: one junior contact counted as a qualified account[operator]"
+   },
+   {
+    "failure_mode": "Leads at owned accounts misrouted",
+    "found": false,
+    "page": "connective/lead-lifecycle.md",
+    "page_title": "Lead lifecycle",
+    "segments": [
+     "field-sales"
+    ],
+    "text": "Field sales: What changes: few, large named accounts; What good looks like: leads at named accounts go to their owner, whatever the source[operator]; Warning sign: round robin across named accounts"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "complex-deal"
+    ],
+    "model": [
+     "seat-subscription"
+    ],
+    "motion": [
+     "field-sales"
+    ],
+    "size": [
+     "enterprise"
+    ]
+   },
+   "company": "Quillmesh (contrast)",
+   "dropped": [],
+   "not_given": [
+    "offering",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Quillmesh (contrast): size Enterprise; motion Field sales; pricing model Seat subscription; deal complexity Complex deals",
+  "skill": "revops-icp-scoring"
+ }
+}

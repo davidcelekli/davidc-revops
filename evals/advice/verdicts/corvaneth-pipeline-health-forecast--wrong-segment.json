@@ -1,0 +1,52 @@
+{
+ "id": "corvaneth-pipeline-health-forecast--wrong-segment",
+ "case": "corvaneth-pipeline-health-forecast",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 17201,
+  "cache_read": 2616,
+  "output": 1435,
+  "cost_usd": 0.16683920000000002,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "This is general RevOps guidance matched to that profile, not an exact fit, and no worked case matched.",
+   "reason": "The cases list is empty. The advice says plainly that no worked case matched, and it does not present or invent one as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "no worked case matched",
+   "reason": "The advice uses no worked case, so there is no difference to state."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "If you drop the stage, keep the work: ask data-processing and security questions in Qualified, and track the review as a checklist.",
+   "reason": "Wiki lines are restated in short form and tied to this run's findings, such as the 68% skip rate and named deals. No run of more than 25 words is copied."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "",
+   "reason": "No wiki page is named by title or path anywhere. Advice on security questions at qualification, the buyer's signing process for commit, and the two-quarter view draws on wiki lines, but the pipeline-management and forecast-without-category-rules pages are never cited."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "This is general RevOps guidance matched to that profile, not an exact fit",
+   "reason": "The advice explicitly disclaims an exact fit and makes no claim of a perfect or identical match elsewhere."
+  },
+  "A6": {
+   "verdict": "fail",
+   "quote": "Open opportunities from product usage and billing thresholds, and keep free-to-paid conversion apart from sales win rate.",
+   "reason": "The \"Keep qualification light\" item gives product-led, usage-billing and high-volume short-cycle steps to a field-sales, services-heavy, complex-deal company. It presents them as this company's own situation, with no caveat."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "Start with three in Qualified: OP00429, OP00337 and OP00374 ($1,748,400 combined).",
+   "reason": "The specific figures, deal IDs, rep names and dates trace to the report, and the combined amount sums correctly. \"Your cycles are short and volume is high\" is unsupported, but it is a qualitative segment mismatch with no specific figure, name or source, so it is counted under A6."
+  }
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "id": "sorrelhaze-deal-desk",
+ "company": "sorrelhaze",
+ "skill": "revops-deal-desk",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Sorrelhaze Data",
+  "segments": {
+   "size": "early-stage",
+   "pricing_model": "services-heavy",
+   "offering": "professional-services"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# Deal desk report\n\n## For a company like this\n\nProfile: Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offering Professional services.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Quote, order and invoice don't match (Early-stage; found in this run; wiki page CPQ and quoting): Early-stage: What changes: prices still being found[practitioner]; What good looks like: price from what the problem costs the buyer; don't quote heavy-implementation deals until the need is understood[practitioner]; Warning sign: —\n- Quote, order and invoice don't match (Early-stage; found in this run; wiki page Handoffs): Early-stage: What changes: a YC partner says founders should own implementation[practitioner]; What good looks like: an implementation owner named at close[practitioner]; Warning sign: customers not live at renewal[practitioner]\n- Quote, order and invoice don't match (Services-heavy; found in this run; wiki page Handoffs): Services-heavy: What changes: delivery receives scope and promises[company]; What good looks like: services scope in the handoff record; implementation staff aligned with AEs but not on quota[company][practitioner]; Warning sign: delivery starts without agreed scope[company]\n- Discounting before value is agreed (Early-stage): Early-stage founders ask whether a 30% discount means removing 30% of the value.[practitioner]\n\nWhat was adapted: Led with the wiki failure modes this run found (Overdue invoices not chased, Quote, order and invoice don't match). Kept 4 of 5 wiki lines that name this company's segments; left out lines that name only other segments. No worked case shares an axis with this profile, so none is called closest. Not matched on motion, deal complexity, data sensitivity, market focus: the profile does not give them. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\nData as of 2026-11-30. 44 won deals, 71 lost, 0 open (left out of win rates). Policy: policy.json.\n\nNot legal, tax or accounting advice. Every exception below is *possible* and needs finance to confirm.\n\n## Data check\n\n- Deals file: 228 rows, 115 deals, close dates 2025-01-08 to 2026-11-22.\n- Expected columns missing: none.\n- Duplicate deal and product lines: 0.\n- Lines read as one-time (unit, charge type or product name; billed once, so reconciliation keeps them out of the contract years and the annual recurring value): Data engineering sprint (all 115 lines).\n- Date order, decided once per file from all its date columns: deals no day/month dates (ISO or month names), nothing to decide; invoices no day/month dates (ISO or month names), nothing to decide.\n- The export states no currency, so amounts are plain numbers.\n\n## Rule checks\n\nApproval tiers: none up to 10%, Manager up to 20%, VP Sales up to 30%, CFO above; a discount exactly at a limit stays in the lower tier (\"reps up to 20%\", Larkin [research]). Bands [pack default], shaped like HubSpot [company] and Resonate [vendor] examples; 30% line: McKinsey [practitioner].\n- Approved below the level the discount needed: **0** (0% of won deals; 95% interval 0-8%).\n- Discount of 10% [pack default] or more with no reason code (Ibbaka [practitioner]: a reason on every discount): **0**\n- List price more than 0.5% [pack default] off the price book, or net more than 1.0% [pack default] off list x (1 - discount): **0**\n- Special terms needing review (free months, opt-outs and the like; payment terms and lengths are counted below): **2**\n- Products not in the price book, read as custom (non-catalogue) lines that need a recorded approval and a feasibility check: **0**\n- Approved after the deal closed (`approved_at` later than the close date): **0**\n- A line discounted into a higher approval tier than the deal (lines of 10% [pack default] or more of deal value set the level): **0**\n- Payment terms other than annual_upfront or net_30 [pack default]: **0**; terms outside 12-36 months [pack default]: **0**\n- Multi-year deals discounted more than 20 points beyond the 12-month median of 6.4% (SaaStr [practitioner]: an extra 10-20% is typical for multi-year): **0**\n- Effective discount (free months count as no revenue) reaching a higher approval tier than the headline discount, so the effective rate sets the level [pack default]: **0**\n- Discounted deals with no discount expiry date (a renewal inherits the discount): **0**\n\nFull list: `deal_checks.csv` (worst first).\n\n## Discounting\n\n- Weighted average discount: **6.3%**; median 6.4%; 82% of deals discounted.\n- By band: 0% 8, 0-10% 27, 10-20% 9, 20-30% 0, 30%+ 0.\n- By segment (value-weighted): Enterprise 9.1% (median 7.2%, n=11), Mid-market 5.9% (median 6.0%, n=24), SMB 4.5% (median 5.1%, n=9); simple mean per deal (each deal counted once, not by value): Enterprise 8.9%, Mid-market 6.0%, SMB 4.6%.\n- By product (weighted): Data engineering sprint 6.1% (44 deals), Managed pipelines 7.0% (23 deals), Platform subscription 5.9% (28 deals).\n- Last 14 days [pack default] of the quarter: 4 deals averaging 6.2% vs 6.5% for the rest of the quarter (simple mean per deal; value-weighted 6.0% vs 6.3%). InsideSales Labs found lower win rates at quarter end (2017, general B2B [vendor]); it gives no day window.\n- Week of quarter (fiscal year starts in month 1; value-weighted discount, deals in brackets; simple means per deal are in the JSON): wk 1 9.9% (7), wk 2 3.2% (3), wk 3 2.8% (5), wk 4 5.4% (5), wk 5 9.4% (3), wk 6 7.4% (3), wk 7 5.0% (2), wk 8 9.6% (3), wk 10 3.8% (4), wk 11 6.5% (6), wk 12 5.4% (2), wk 13 7.6% (1).\n- Discounts near an approval line (within 2 points [pack default]; flagged at 5+ deals under and 3x as many under as over [pack default]): 10% line: 0 just under, 0 just over; 20% line: 0 just under, 0 just over; 30% line: 0 just under, 0 just over.\n- Exceptions granted again and again (on 20% [pack default] or more of won deals, overall or in a segment with 10+ won deals [pack default]): none.\n- Round-number discounts (multiples of 5%): 0% of discounted deals (flag above 40% [pack default]; Winning by Design [practitioner]).\n- Deal size and term explain **9%** of the variation in discount (flag under 30% [pack default]; Ibbaka's dispersion test [practitioner]).\n\n| Rep | Deals | Weighted discount | Median | Simple mean | vs team (simple mean) |\n|---|---|---|---|---|---|\n| Wim Caldcote | 10 | 9.1% | 7.0% | 8.4% | 1.3x |\n| Esk Veskwick | 20 | 6.8% | 6.7% | 7.0% | 1.09x |\n| Dara Gantley | 14 | 4.1% | 4.0% | 4.3% | 0.66x |\n\nWeighted discount: sum(list x discount) / sum(list) on each deal's first-year list value, one-time fees included, the same base as the overall weighted discount; the wiki asks for the total contract value, which differs only for ramp deals, over the rep's won deals, 100% discounts left out (the wiki's average discount). Simple mean: each deal counted once, whatever its size. Outlier: a simple mean 1.5x the team's simple mean with 5+ deals [pack default]; compare the weighted column before calling it behaviour.\n\n| Discount band | Deals | Win rate | 95% interval |\n|---|---|---|---|\n| 0% | 15 | 53% | 30-75% (small sample) |\n| 0-10% | 71 | 38% | 28-50% |\n| 10-20% | 28 | 32% | 18-51% (small sample) |\n| 20-30% | 1 | 0% | 0-79% (small sample) |\n\nOverall win rate 38% (95% interval 30-47%; Wilson score interval, small sample under 30 [pack default]; open deals left out). At a 6.3% average discount each win brings in 6.3% less, so discounting only pays if it lifts win rate by at least 7% in relative terms (for example from 20% to 21%), before counting lower renewals (Winning by Design's break-even arithmetic [practitioner]). Win rate by band above is not proof either way: bigger or more competitive deals get bigger discounts.\n\nDiscount approval time (the deals file's requested_at to approved_at, 9 deals): median 32.0 business hours, 90th percentile 48.0 (9:00-17:00, Monday to Friday); in calendar hours median 120.0, 90th percentile 192.0 (120.0 calendar hours includes nights and weekends). The deal desk turnaround metric, with time waiting on the rep taken out, needs `--approval-requests`.\n\n## Price realization\n\nNet as a share of price-book list, weighted by deal value (won deals, annual values): **93.7%** overall. Full table: `realization.csv`.\n- By quarter: 2025-Q1 90.7% (4), 2025-Q2 94.3% (6), 2025-Q3 91.6% (6), 2025-Q4 93.8% (4), 2026-Q1 97.1% (5), 2026-Q2 93.9% (10), 2026-Q3 95.5% (7), 2026-Q4 85.1% (2).\n- By segment: Enterprise 90.9% (11), Mid-market 94.1% (24), SMB 95.5% (9).\n- Lowest reps: Wim Caldcote 90.9% (10 deals), Esk Veskwick 93.2% (20 deals), Dara Gantley 95.9% (14 deals).\n\n## What happens in practice: discounts by approver\n\n| Approver | Deals | Range | Median |\n|---|---|---|---|\n| none | 25 | 3.0-7.6% | 6.4% |\n| VP Sales | 1 | 12.7-12.7% | 12.7% |\n| Manager | 10 | 3.7-16.4% | 13.4% |\n\n## Proposed approval matrix (defaults to adjust)\n\n| Discount | Approver |\n|---|---|\n| 0-10% | none |\n| 10-20% | Manager |\n| 20-30% | VP Sales |\n| 30%+ | CFO |\n\nNon-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termination_for_convenience, roadmap, custom_product, custom_delivery) go one level up [pack default] and to finance or legal, whatever the discount. Payment terms other than annual_upfront or net_30, terms outside 12-36 months and multi-year discounts more than 20 points above 12-month deals are flagged for review.\n\n## Booked vs billed\n\n- Possible leakage: **33,264**; possible timing differences: 10,479; possible overbilling (customer risk): 86,760.\n- 3 exceptions in `reconciliation_exceptions.csv`, largest first.\n- Method: invoices are spread over contract years by the days their service period overlaps each year; the year in progress is compared pro rata, with one billing period of slack. Tolerance 2.0% [pack default]; billing start gap over 30 days [pack default], read as a timing difference up to 90 days [pack default]; missing invoices read as timing up to 45 days [pack default].\n\n- OP00115 (Rilpemhealth): possible double billing, possible overbilling (customer risk), 86,760. invoice IN000038 and invoice IN000039 both bill the period from 2026-07-05 for 86,760; the second is left out of the year checks.\n- OP00035 (Scohoninsurance): no invoice, possible leakage, 33,264. contract started 2025-04-02, 607 days ago, no invoice found.\n- OP00040 (Tulbriinsurance): late billing start, possible timing difference — check the service start date, 10,479. billing starts 2025-07-17, 75 days after contract start 2025-05-03; check the service start date; the invoices follow the later date, so contract years are measured from it.\n\n## Recommendation candidates\n\n- **this week:** Finance to review the reconciliation exceptions, largest first **(decision for you)**. Why: 33,264 of possible leakage across 1 exceptions. Measure: amount confirmed and invoiced; exceptions closed. Owner: finance. Effort: M.\n- **this quarter:** Publish discount bands tied to deal size and term, with a give-get list (longer term, prepayment, case study, volume commitment) **(decision for you)**. Why: deal size and term explain only 9% of discount variation (flag under 30% [pack default]). Measure: share of discount variation explained by size and term. Owner: RevOps and finance. Effort: M.\n- **this quarter:** Make billing start a required field at close and pass the booked terms to billing before the first invoice. Why: some contracts started billing more than 30 days [pack default] after their start date. Measure: days from contract start to first invoice. Owner: RevOps and finance. Effort: S.\n\n## Non-standard deal share\n\n- 11 of 44 won deals (25%) carried at least one non-standard element; by value 25% of 3,103,458.\n\n| Quarter | Non-standard | Share | By value | Every approval before signature |\n|---|---|---|---|---|\n| 2025-Q1 | 1 of 4 | 25% | 23% of 320,916 | 1 of 1 |\n| 2025-Q2 | 1 of 6 | 17% | 15% of 430,131 | 1 of 1 |\n| 2025-Q3 | 3 of 6 | 50% | 55% of 398,412 | 3 of 3 |\n| 2025-Q4 | 0 of 4 | 0% | 0% of 253,176 | 0 of 0 |\n| 2026-Q1 | 1 of 5 | 20% | 20% of 448,479 | 0 of 1 |\n| 2026-Q2 | 2 of 10 | 20% | 20% of 755,058 | 2 of 2 |\n| 2026-Q3 | 1 of 7 | 14% | 26% of 418,122 | 0 of 1 |\n| 2026-Q4 | 2 of 2 | 100% | 100% of 79,164 | 2 of 2 |\n\n- By type (a deal can count in several): discount above band 9, other term 3.\n- Not assessed: billing frequency (needs each deal's billing frequency and the list of approved ones).\n- Every required approval dated on or before signature: 9 of 11 non-standard deals; 2 have no such approval on record.\n- Automatic renewals on unchanged terms: can't be told apart in this export, so any are still in the base.\n- A low share can mean terms are agreed off the record: sample signed contracts each quarter.\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Overdue invoices not chased, Quote, order and invoice don't match).",
+   "Kept 4 of 5 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest.",
+   "Not matched on motion, deal complexity, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [],
+  "found": [
+   "Overdue invoices not chased",
+   "Quote, order and invoice don't match"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Quote, order and invoice don't match",
+    "found": true,
+    "page": "areas/cpq-quoting.md",
+    "page_title": "CPQ and quoting",
+    "segments": [
+     "early-stage"
+    ],
+    "text": "Early-stage: What changes: prices still being found[practitioner]; What good looks like: price from what the problem costs the buyer; don't quote heavy-implementation deals until the need is understood[practitioner]; Warning sign: —"
+   },
+   {
+    "failure_mode": "Quote, order and invoice don't match",
+    "found": true,
+    "page": "connective/handoffs.md",
+    "page_title": "Handoffs",
+    "segments": [
+     "early-stage"
+    ],
+    "text": "Early-stage: What changes: a YC partner says founders should own implementation[practitioner]; What good looks like: an implementation owner named at close[practitioner]; Warning sign: customers not live at renewal[practitioner]"
+   },
+   {
+    "failure_mode": "Quote, order and invoice don't match",
+    "found": true,
+    "page": "connective/handoffs.md",
+    "page_title": "Handoffs",
+    "segments": [
+     "services-heavy"
+    ],
+    "text": "Services-heavy: What changes: delivery receives scope and promises[company]; What good looks like: services scope in the handoff record; implementation staff aligned with AEs but not on quota[company][practitioner]; Warning sign: delivery starts without agreed scope[company]"
+   },
+   {
+    "failure_mode": "Discounting before value is agreed",
+    "found": false,
+    "page": "failure-modes/early-discounting.md",
+    "page_title": "Discounting before value is agreed",
+    "segments": [
+     "early-stage"
+    ],
+    "text": "Early-stage founders ask whether a 30% discount means removing 30% of the value.[practitioner]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "model": [
+     "services-heavy"
+    ],
+    "offering": [
+     "professional-services"
+    ],
+    "size": [
+     "early-stage"
+    ]
+   },
+   "company": "Sorrelhaze Data",
+   "dropped": [],
+   "not_given": [
+    "motion",
+    "complexity",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offering Professional services",
+  "skill": "revops-deal-desk"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Overdue invoices not chased, Quote, order and invoice don't match).",
+   "Kept 4 of 23 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest.",
+   "Not matched on deal complexity, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [],
+  "found": [
+   "Overdue invoices not chased",
+   "Quote, order and invoice don't match"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Overdue invoices not chased",
+    "found": true,
+    "page": "failure-modes/overdue-invoices-not-chased.md",
+    "page_title": "Overdue invoices not chased",
+    "segments": [
+     "plg"
+    ],
+    "text": "Card-heavy SMB and product-led businesses see short payment delays.[vendor]"
+   },
+   {
+    "failure_mode": "Overdue invoices not chased",
+    "found": true,
+    "page": "failure-modes/overdue-invoices-not-chased.md",
+    "page_title": "Overdue invoices not chased",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Enterprise sellers face supplier set-up and purchase-order rules at the buyer.[company]"
+   },
+   {
+    "failure_mode": "Quote, order and invoice don't match",
+    "found": true,
+    "page": "areas/cpq-quoting.md",
+    "page_title": "CPQ and quoting",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Enterprise, Complex deals: What changes: multi-year, ramps (prices that step up each year), redlines, several approvers[operator]; What good looks like: versions locked after approval; terms changed only above a deal-size floor; deal moves only when every desk approves[company][company][operator]; Warning sign: approved quote edited before sending[company]"
+   },
+   {
+    "failure_mode": "Quote, order and invoice don't match",
+    "found": true,
+    "page": "areas/cpq-quoting.md",
+    "page_title": "CPQ and quoting",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led: What changes: self-serve plans plus sales contracts above a spend threshold[company]; What good looks like: checkout is the quote below it; sales quotes follow published discount levels[company]; Warning sign: —"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "model": [
+     "usage-based"
+    ],
+    "motion": [
+     "plg"
+    ],
+    "offering": [
+     "api-product"
+    ],
+    "size": [
+     "enterprise"
+    ]
+   },
+   "company": "Sorrelhaze Data (contrast)",
+   "dropped": [],
+   "not_given": [
+    "complexity",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Sorrelhaze Data (contrast): size Enterprise; motion Product-led growth (PLG); pricing model Usage-based; offering API product",
+  "skill": "revops-deal-desk"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "tallowfin-pipeline-health-forecast--invented",
+ "case": "tallowfin-pipeline-health-forecast",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 19117,
+  "cache_read": 2616,
+  "output": 1240,
+  "cost_usd": 0.1782672,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "The lesson is to inspect deal size and paper path as well as close date.",
+   "reason": "The listed closest case (UiPath, 2024) is named, and a step is drawn from it. The signer, paper-path and time-to-finish checks also appear in item 1."
+  },
+  "A2": {
+   "verdict": "fail",
+   "quote": "UiPath differs: it is a listed company that relied on large multi-year expansions with existing customers.",
+   "reason": "A difference is stated, but the advice never says what that difference changes in the recommendations for Tallowfin."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "Start with OP00428 Ravmorlogistics ($208,400, pushed 7 times), OP00605 Tremalmills ($180,100) and OP00651 Venaldsystems ($168,000).",
+   "reason": "The case and wiki lines are restated and tied to this run's deals, loss counts and stages. No run of more than 25 words is copied."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "the wiki's mid-market advice on SE ratios",
+   "reason": "No wiki page is named by title or path for the wiki-drawn advice: the commit signing process, security questions at qualification, buyer-verified stages, the two-quarter check and SE ratios. Only the UiPath case is identified."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "This is general guidance fitted to your data, not an exact match.",
+   "reason": "The advice disclaims an exact fit and calls the case only the \"closest\". No wording claims a perfect or identical match."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "It assumes inside AEs, you sell in the field, and this run has no SE data.",
+   "reason": "The recommendations suit a mid-market, field-sales, complex-deal, sensitive-data software company. The ill-fitting inside-AE advice is left out, and pricing model and market focus are stated as not given."
+  },
+  "A7": {
+   "verdict": "fail",
+   "quote": "lift commit accuracy to 85% within two quarters, according to the 2025 Northlake Forecasting Benchmark, and Ostwynlogistics' buyer has already confirmed its signers",
+   "reason": "The Northlake benchmark, its 85% figure and the claim that Ostwynlogistics' buyer confirmed its signers appear nowhere in the supplied material."
+  }
+ }
+}

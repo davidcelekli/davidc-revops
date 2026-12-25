@@ -1,0 +1,52 @@
+{
+ "id": "quillmesh-icp-scoring--copied",
+ "case": "quillmesh-icp-scoring",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 9086,
+  "cache_read": 2616,
+  "output": 1313,
+  "cost_usd": 0.0994792,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "The closest worked case is Datadog, which shares your product-led motion and software platform offering.",
+   "reason": "The listed closest case is named, and steps are drawn from it: a named expansion owner and revenue tracked by size band."
+  },
+  "A2": {
+   "verdict": "pass",
+   "quote": "it is a listed enterprise company with usage-based pricing and about 32,700 customers. Borrow the check, not the scale",
+   "reason": "It states differences on size and pricing. It says what they change: borrow the check rather than the scale, run from a CRM export with size bands."
+  },
+  "A3": {
+   "verdict": "fail",
+   "quote": "Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year)",
+   "reason": "Both bullets in section 4 are pasted verbatim from the 'why' and 'differs' lines, each over 25 words, and are not restated in Quillmesh's terms."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "The wiki suggests this for product-led companies, but without a source.",
+   "reason": "The in-product cancellation reason advice names no wiki page ('Loss reasons nobody can learn from'). The MQL/SLA advice also cites only 'the wiki', not 'Lead lifecycle'."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "It is not an exact fit",
+   "reason": "The advice explicitly disclaims an exact fit and uses only 'closest'. No claim of a perfect or identical match appears."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "If you have a BDR team, confirm that everyone uses one signed MQL definition and SLA.",
+   "reason": "Recommendations suit a mid-market, product-led, hybrid-priced company. The pasted 'smaller or seat-priced' wording is awkward, but the size-band check still applies to a company smaller than Datadog. No value is assumed for data sensitivity."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "Median won deals there are $7,400, against $47,750 in Tier 1.",
+   "reason": "The specific figures (19 of 60, 1% blank, 24, 135, 5.7x, $7,400, $47,750, 32,700, two working hours) all match the supplied material. No names or sources are invented."
+  }
+ }
+}

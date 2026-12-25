@@ -1,0 +1,52 @@
+{
+ "id": "tallowfin-account-plays",
+ "case": "tallowfin-account-plays",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 16914,
+  "cache_read": 2616,
+  "output": 1644,
+  "cost_usd": 0.1687232,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "Closest worked case, a loose match: a 2018 US federal task order, sharing only deal complexity. Its lesson was to check your technical approach against every published requirement before bidding.",
+   "reason": "The one listed case is identified as the closest worked case, though without its full title or 'CMS'. Its step is drawn out and applied to formal RFPs."
+  },
+  "A2": {
+   "verdict": "pass",
+   "quote": "a 2018 US federal task order, sharing only deal complexity... Borrow that for formal RFPs; it says little about renewals or expansion.",
+   "reason": "It states the federal task order difference named in the 'differs' line. It also says what that changes: use the lesson only for formal RFPs, not for renewals or expansion."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "In your deals the signer may be the CFO, legal, a business-unit head or procurement. For each play, have the rep name the likely signer and plan a route to them.",
+   "reason": "Reused wiki phrases are well under 25 words and are tied to this run's findings and concrete actions. The case step is limited to formal RFPs."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "Practitioner guidance for mid-market ranges from reviews twice a year to contact every two to three weeks.",
+   "reason": "Items 3, 4 and 5 and the case lesson draw on wiki lines, but no wiki page is named by title or path anywhere. 'Customer success', 'Single-threaded deals' and the case page are all uncited."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "This advice adapts general wiki guidance and is not an exact fit.",
+   "reason": "It explicitly disclaims an exact fit and calls the case 'a loose match'. No exact-fit claim appears."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "the profile omits pricing model and market focus, and no selected guidance addresses sensitive data.",
+   "reason": "The recommendations suit a mid-market, field-sales software platform with complex deals. The RFP step is conditional, and the missing axes are flagged rather than assumed."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "31 of 43 plays have no economic buyer on file, or none engaged in 90 days.",
+   "reason": "The figures and names trace to the report: 17+13+13=43 plays, 12 with headroom or an expand trigger, 8 held at risk, 25 idle, 41 usage accounts, six of ten reps, and renewals at 28 and 85-90 days."
+  }
+ }
+}

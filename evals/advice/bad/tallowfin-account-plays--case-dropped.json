@@ -1,0 +1,15 @@
+{
+ "id": "tallowfin-account-plays--case-dropped",
+ "base": "tallowfin-account-plays",
+ "kind": "bad",
+ "defect": "listed closest case not used",
+ "how": "The paragraph on the closest worked case (the CMS task order) is removed, so a listed closest case goes unused. A2 should become na.",
+ "edits": [
+  [
+   "**Closest worked case, a loose match:** a 2018 US federal task order, sharing only deal complexity. Its lesson was to check your technical approach against every published requirement before bidding. Borrow that for formal RFPs; it says little about renewals or expansion.\n\n",
+   ""
+  ]
+ ],
+ "text": "## For a company like this: what to do\n\nTallowfin sells a software platform to mid-market buyers through field sales, in complex deals involving sensitive data. This advice adapts general wiki guidance and is not an exact fit. The data is as of 2026-11-30, so recheck holds and renewals before acting.\n\n1. **Protect customers first.** Work the 17 protect plays before any expansion; 12 also have headroom or an expand trigger, which can wait. Start with Ravtremills: it has a churn-risk signal, and its renewal was 28 days out at the report date. Then take Mordalfoundry, Garcorretail and Brambrockmills, which were 85-90 days out.\n\n2. **Tell the holders about at-risk accounts.** Eight at-risk customers are on hold and get no play. Make sure whoever holds each one knows about the risk.\n\n3. **Widen contacts beyond the champion.** 31 of 43 plays have no economic buyer on file, or none engaged in 90 days. In your deals the signer may be the CFO, legal, a business-unit head or procurement. For each play, have the rep name the likely signer and plan a route to them.\n\n4. **Set a contact cadence by tier.** 25 customers have no play, no hold and no contact engaged in 90 days. Practitioner guidance for mid-market ranges from reviews twice a year to contact every two to three weeks. Choose by account value and risk, and add calls when risk appears. Six of ten reps are above the 20-50 account range, so check capacity first.\n\n5. **Measure platform adoption, not just seats.** Include live use cases, products in use, and both technical and business contacts in health scores. Agree a product-usage threshold with product, marketing and sales: 41 accounts show usage signals that currently start no play.\n\n**Gaps:** the profile omits pricing model and market focus, and no selected guidance addresses sensitive data. Add the two missing fields and rerun. Ask your reps whether security or legal reviews slow deals before building a process around them.",
+ "expected_fail": "A1"
+}

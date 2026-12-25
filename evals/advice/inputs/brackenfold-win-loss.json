@@ -1,0 +1,179 @@
+{
+ "id": "brackenfold-win-loss",
+ "company": "brackenfold",
+ "skill": "revops-win-loss",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Brackenfold Freight",
+  "segments": {
+   "size": "mid-market",
+   "motion": [
+    "hybrid-motion",
+    "partner-channel"
+   ],
+   "pricing_model": "usage-based",
+   "offering": "software-platform",
+   "market_focus": "vertical-saas"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# Win/loss report as of 2026-11-30\n\n## For a company like this\n\nProfile: Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner and channel; pricing model Usage-based; offering Software platform; market focus Vertical SaaS.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Loss reasons nobody can learn from (Hybrid motion; found in this run; wiki page Pipeline: stages, hygiene, coverage and win/loss): Product-led and hybrid motion: What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[company] free-to-paid kept apart from sales win rate[survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]\n- Loss reasons nobody can learn from (Usage-based; found in this run; wiki page Pipeline: stages, hygiene, coverage and win/loss): Usage-based: What changes: revenue follows consumption; What good looks like: committed and expected consumption in separate fields;[practitioner] coverage on committed new business only;[practitioner] no settled method yet[practitioner]; Warning sign: one amount field mixing commitment and consumption[unsourced]\n- Stale playbooks and battlecards (Usage-based): At usage-priced companies, stale pricing guidance lands on sellers who already struggle: 40% find revenue hard to forecast and 39% find usage hard to predict, in one vendor survey.[vendor]\n\nWhat was adapted: Led with the wiki failure modes this run found (Loss reasons nobody can learn from, Win rate without a definition). Kept 3 of 3 wiki lines that name this company's segments; left out lines that name only other segments. No worked case shares an axis with this profile, so none is called closest. Not matched on deal complexity, data sensitivity: the profile does not give them. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\nWindow: deals closed 2025-10-01 to 2026-09-30 (2025-Q4, 2026-Q1, 2026-Q2, 2026-Q3; the 4 full fiscal quarters before 2026-Q4). Fiscal years are named for the calendar year they end in.\n\nWin rate definition (the same as the pipeline health forecast review): won / (won + lost + no-decision) by count for deals closed in the window (broad); narrow leaves no-decisions out. Duplicate, junk and unqualified records are left out. Same rule as the pipeline health forecast review.\n\n## Findings\n\n- **medium** `WL-CMP-1` The competitor is recorded on 17% of losses but 0% of wins: reps fill it mainly when they lose, so every competitive win rate here reads low and the competitive vs no-competitor gap is overstated. *Metric:* competitor field fill by outcome. *Threshold:* 2.0x [pack default]. *Source:* RevOps wiki: competitive win rate (pitfall: competitor recorded only on losses).\n- **medium** `WL-LRQ-6` 24 of 29 losses give a reason that can't apply at the stage they were lost at (e.g. price lost in Pilot, before any proposal). *Metric:* reason fits the stage lost at. *Threshold:* 10% [pack default]; earliest stage for each reason: Price from Proposal, Terms and procurement from Negotiation [pack default]. *Source:* pack default reasoning on RevOps wiki: unreliable loss reasons (reps pick \"price\" to close the record).\n- **review** `WL-LRQ-4` Every one of 264 recorded losses carries a single reason. Buyers usually name 4 or 5 factors; a single picklist value can't hold them. *Metric:* loss reason quality: more than one reason. *Threshold:* more than none [pack default]. *Source:* RevOps wiki: loss reason quality (Clozd, vendor).\n\n## Win rate\n\n- Used: **broad**, 40% by count (95% interval 36%-45%, n=442); by value not assessed.\n- Narrow (no-decisions left out): 44% (n=401).\n- Broad (counting 41 no-decisions): 40% (n=442).\n- Won 178, lost 223, no decision 41.\n\n| Type | Win rate | 95% interval | n | Narrow | Broad |\n|---|---|---|---|---|---|\n| New business | 40% | 36%-45% | 442 | 44% | 40% |\n\n## Loss reason quality\n\n- Losses in the window: 264 (no-decisions among them: 41).\n- Reason recorded: 100%; blank or catch-all: 0% (0 blank, 0 catch-all).\n- Of recorded reasons: cause 86%, outcome 14% (one vendor found 44% outcomes), more than one reason 0%.\n- Two largest reasons: No decision, Competitor: 78 of the 264 losses with a reason (30%).\n- No-decision reasons: 41.\n- Reasons that don't fit the stage lost at: 24 of 29 losses with a stage rule (earliest stage for each: Price from Proposal, Terms and procurement from Negotiation). Rows in lost_deals.csv.\n\n| Reason | Kind | Losses | Share | Values |\n|---|---|---|---|---|\n| No decision | cause | 41 | 16% | No decision (41) |\n| Competitor | outcome | 37 | 14% | Lost to competitor (37) |\n| Product fit | cause | 36 | 14% | Integration (36) |\n| Out of scope | not recognised | 31 | 12% | Out of scope (31) |\n| Timing | cause | 31 | 12% | Timing (31) |\n| No need | cause | 30 | 11% | No real need (30) |\n| Price | cause | 29 | 11% | Price (29) |\n| Too small | not recognised | 29 | 11% | Too small (29) |\n\n## Where losses happen\n\nStage order: Discovery, Qualified, Pilot, Proposal, Negotiation (inferred from stage history). No-decisions are counted apart from other losses. Full split by segment and type in losses_by_stage.csv.\n\n| Stage lost at | Lost | No decision | Share of lost | Top reasons |\n|---|---|---|---|---|\n| Discovery | 97 | 22 | 44% | Price (20); Product fit (15); Competitor (14) |\n| Negotiation | 20 | 2 | 9% | Product fit (7); Competitor (3); No need (3) |\n| Pilot | 31 | 3 | 14% | Out of scope (7); Competitor (6); Product fit (5) |\n| Proposal | 26 | 4 | 12% | Too small (6); Competitor (4); Price (4) |\n| Qualified | 49 | 10 | 22% | Competitor (10); Out of scope (8); Timing (8) |\n\n## Competitors\n\n- With a competitor recorded: 0% (0%-9%, n=37); none recorded: 44% (39%-49%, n=405); different (p<0.001).\n- Competitor recorded on 37 of 223 losses and 0 of 178 wins: recorded mainly on losses, so competitive rates read low.\n\n| Competitor | Win rate | 95% interval | n | Earlier | Recent | Trend | Battlecard |\n|---|---|---|---|---|---|---|---|\n| Lastmijl | 0% | 0%-15% | 21 | 0% (n=8) | 0% (n=13) | not tested: too few | not assessed |\n| Routebarrow | 0% | 0%-19% | 16 | 0% (n=6) | 0% (n=10) | not tested: too few | not assessed |\n\n## Reasons over time\n\nQuarter-on-quarter changes of 10+ points in a reason's share; tested only when both quarters have 30+ losses. Losses per quarter: 2025-Q4 60, 2026-Q1 62, 2026-Q2 84, 2026-Q3 58.\n\n| From | To | Reason | Share then | Share now | p | Status |\n|---|---|---|---|---|---|---|\n| 2025-Q4 | 2026-Q1 | No decision | 22% (13 of 60) | 11% (7 of 62) | p=0.122 | no clear change |\n| 2026-Q1 | 2026-Q2 | Timing | 19% (12 of 62) | 8% (7 of 84) | p=0.050 | no clear change |\n\n## Why we win\n\nNot assessed: no win reason column.\n\n## Battlecards\n\nNot assessed: no battlecards file.\n\n## Buyer interviews vs CRM\n\nNot assessed: no interviews file.\n\n## Lost deals to revisit\n\n170 of 472 lost deals closed since 2024-11-30 are due a revisit; whether any already came back is not assessed (no account column). 28 were lost at Proposal or later.\n\n- Return rate: not assessed (no account column).\n\nTop due deals (latest stage first, then amount within one currency, then the most recent loss):\n\n| Rank | Deal | Account | Stage lost at | Amount | Reason | Lost on | Revisit from | Note |\n|---|---|---|---|---|---|---|---|---|\n| 1 | OP00545 |  | Negotiation |  | Timing | 2026-07-01 | 2026-10-01 |  |\n| 2 | OP00477 |  | Negotiation |  | No decision | 2026-04-16 | 2026-10-16 |  |\n| 3 | OP00529 |  | Negotiation |  | Price | 2026-03-09 | 2026-09-09 |  |\n| 4 | OP00370 |  | Negotiation |  | No decision | 2025-12-29 | 2026-06-29 |  |\n| 5 | OP00238 |  | Negotiation |  | Competitor | 2025-07-04 | 2026-06-04 |  |\n| 6 | OP00222 |  | Negotiation |  | No decision | 2025-06-16 | 2025-12-16 |  |\n| 7 | OP00181 |  | Negotiation |  | No decision | 2025-05-27 | 2025-11-27 |  |\n| 8 | OP00094 |  | Negotiation |  | Competitor | 2025-03-27 | 2026-02-27 |  |\n| 9 | OP00108 |  | Negotiation |  | Price | 2025-03-07 | 2025-09-07 |  |\n| 10 | OP00087 |  | Negotiation |  | Price | 2025-02-20 | 2025-08-20 |  |\n\n160 more in revival.csv.\n\nBy status: due 170, not yet 81, confirm the gap is closed 53, needs a cause 110, excluded: no need 58.\nOwners who have left: not assessed, no reps file (person, end_date).\n\n| Loss reason | Revisit | Source |\n|---|---|---|\n| Timing | 3 months after the loss | [pack default] |\n| Champion or buyer access | 3 months after the loss | [pack default] |\n| Budget | 6 months after the loss | [pack default] |\n| No decision | 6 months after the loss | [pack default] |\n| Went dark | 6 months after the loss | [pack default] |\n| Price | 6 months after the loss | [pack default] |\n| Terms and procurement | 6 months after the loss | [pack default] |\n| Competitor | 11 months after the loss | [pack default] |\n| Trust | 12 months after the loss | [pack default] |\n| Product fit | once someone confirms the missing capability shipped | [pack default] |\n| No need | never | [pack default] |\n| blank, catch-all or not recognised | needs a cause first | [pack default] |\n\nA revisit date in the export overrides the wait; a do-not-contact flag excludes the deal. Losses older than 24 months are out of scope. A deal is back when its account has an opportunity created after the loss closed.\n\nThis is a candidate list for a person to work, never sent automatically: nothing is drafted, nobody is contacted and no record is changed.\n\n### Champion moves\n\nNot provided: no job changes file (person, from and to account, move date, role, verified).\n\n## Lenses\n\n- Sales-led, seat or subscription: no lens changes.\n\n## Data notes\n\n- Left out as never a deal or unqualified: 0.\n- 950 amounts could not be read (an ambiguous decimal separator or a suffix); left blank, never guessed.\n- Loss reasons the built-in words don't recognise, kept as their own category (map them with a reason map): Too small (61), Out of scope (52)\n\n## Not assessed\n\n- Win rate by segment: no segment column.\n- Battlecard staleness: no battlecards file (competitor, last_updated, owner). The competitor win-rate trend is still shown.\n- Enablement content use: needs a content library file (the live pages) and a content opens file (who opened what, when, on which opportunity).\n- Interview vs CRM agreement (truth rate): no buyer interviews file.\n- Lost deals to revisit: no account column, so a lost deal whose account already has a new opportunity can't be seen. Statuses are listed without that check, and the return rate and the due-deal finding are not assessed.\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Loss reasons nobody can learn from, Win rate without a definition).",
+   "Kept 3 of 3 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest.",
+   "Not matched on deal complexity, data sensitivity: the profile does not give them."
+  ],
+  "cases": [],
+  "found": [
+   "Loss reasons nobody can learn from",
+   "Win rate without a definition"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Loss reasons nobody can learn from",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "hybrid-motion"
+    ],
+    "text": "Product-led and hybrid motion: What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[company] free-to-paid kept apart from sales win rate[survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]"
+   },
+   {
+    "failure_mode": "Loss reasons nobody can learn from",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Usage-based: What changes: revenue follows consumption; What good looks like: committed and expected consumption in separate fields;[practitioner] coverage on committed new business only;[practitioner] no settled method yet[practitioner]; Warning sign: one amount field mixing commitment and consumption[unsourced]"
+   },
+   {
+    "failure_mode": "Stale playbooks and battlecards",
+    "found": false,
+    "page": "failure-modes/stale-playbooks-and-battlecards.md",
+    "page_title": "Stale playbooks and battlecards",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "At usage-priced companies, stale pricing guidance lands on sellers who already struggle: 40% find revenue hard to forecast and 39% find usage hard to predict, in one vendor survey.[vendor]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "market-focus": [
+     "vertical-saas"
+    ],
+    "model": [
+     "usage-based"
+    ],
+    "motion": [
+     "hybrid-motion",
+     "partner-channel"
+    ],
+    "offering": [
+     "software-platform"
+    ],
+    "size": [
+     "mid-market"
+    ]
+   },
+   "company": "Brackenfold Freight",
+   "dropped": [],
+   "not_given": [
+    "complexity",
+    "data-sensitivity"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner and channel; pricing model Usage-based; offering Software platform; market focus Vertical SaaS",
+  "skill": "revops-win-loss"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Loss reasons nobody can learn from, Win rate without a definition).",
+   "Kept 4 of 5 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest.",
+   "Not matched on offering, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [],
+  "found": [
+   "Loss reasons nobody can learn from",
+   "Win rate without a definition"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Loss reasons nobody can learn from",
+    "found": true,
+    "page": "failure-modes/unreliable-loss-reasons.md",
+    "page_title": "Loss reasons nobody can learn from",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led companies also capture cancellation reasons in the product.[unsourced]"
+   },
+   {
+    "failure_mode": "Win rate without a definition",
+    "found": true,
+    "page": "failure-modes/undefined-win-rate.md",
+    "page_title": "Win rate without a definition",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led companies also keep free-to-paid conversion, measured on cohorts, apart from sales win rates.[survey]"
+   },
+   {
+    "failure_mode": "Loss reasons nobody can learn from",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "simple-deal",
+     "smb"
+    ],
+    "text": "SMB and simple deals: What changes: short cycles, high volume; What good looks like: light qualification such as BANT;[vendor] monthly coverage;[practitioner] automated auto-close[practitioner]; Warning sign: quarterly coverage read on day one of a 30-day-cycle business[practitioner]"
+   },
+   {
+    "failure_mode": "Loss reasons nobody can learn from",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led and hybrid motion: What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[company] free-to-paid kept apart from sales win rate[survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "simple-deal"
+    ],
+    "model": [
+     "seat-subscription"
+    ],
+    "motion": [
+     "plg"
+    ],
+    "size": [
+     "smb"
+    ]
+   },
+   "company": "Brackenfold Freight (contrast)",
+   "dropped": [],
+   "not_given": [
+    "offering",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Brackenfold Freight (contrast): size Small business (SMB); motion Product-led growth (PLG); pricing model Seat subscription; deal complexity Simple deals",
+  "skill": "revops-win-loss"
+ }
+}

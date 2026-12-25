@@ -1,0 +1,52 @@
+{
+ "id": "sorrelhaze-deal-desk--copied",
+ "case": "sorrelhaze-deal-desk",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 8221,
+  "cache_read": 2616,
+  "output": 1072,
+  "cost_usd": 0.08773919999999999,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "No worked case matched, and sales motion, deal complexity, data sensitivity and market focus weren't provided.",
+   "reason": "The case list is empty. The advice says plainly that no worked case matched and presents none as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "No worked case matched",
+   "reason": "The advice uses no worked case, so there is no difference to state."
+  },
+  "A3": {
+   "verdict": "fail",
+   "quote": "Early-stage: What changes: prices still being found[practitioner]; What good looks like: price from what the problem costs the buyer; don't quote heavy-implementation deals until the need is understood[practitioner]; Warning sign: —",
+   "reason": "Section 4 pastes the CPQ and quoting wiki line verbatim, including its labels, source tags and empty warning sign. The copied run is longer than 25 words."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "",
+   "reason": "No wiki page is named anywhere. Section 3 draws on the Handoffs page and section 4 on CPQ and quoting, but neither is cited by title or path."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "Treat this as a starting point, not an exact fit.",
+   "reason": "The advice makes no claim of an exact fit and explicitly disclaims one."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "a named implementation owner; at your stage, this could be a founder",
+   "reason": "The recommendations suit an early-stage, services-heavy company: sprint scope, handoff and light discount control. The axes missing from the profile are listed as not provided, and no value is assumed for them."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "no invoice found for a contract that started 2025-04-02; 33,264 possible leakage",
+   "reason": "The account names, IDs, amounts, dates, 44 won deals, 6.3%, 2 of 11 and 9% all match the report. The additions are written as general suggestions."
+  }
+ }
+}

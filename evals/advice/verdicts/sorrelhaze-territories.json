@@ -1,0 +1,52 @@
+{
+ "id": "sorrelhaze-territories",
+ "case": "sorrelhaze-territories",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 7107,
+  "cache_read": 2616,
+  "output": 1130,
+  "cost_usd": 0.0799872,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "no worked case was close",
+   "reason": "The case list is empty. The advice says plainly that no worked case was close, and it neither presents nor invents one."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "no worked case was close",
+   "reason": "The advice uses no worked case, so there is no difference to state."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "That advice assumes little history. You have 136 closed deals, but only three reps, so it still seems a sensible option.",
+   "reason": "The wiki lines are restated and tied to this run's findings (three reps, 136 deals, no separating segment). No run of more than 25 words is copied."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "The wiki suggests early-stage companies use six-month adjustable quotas before annual ones.",
+   "reason": "Wiki-drawn advice (round robin, six-month quotas, beachhead, generalists first) is credited only to \"the wiki\". No page title or path is given for any item; the intro's paraphrased failure modes are not cited as sources."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "The wiki lines below match only on early-stage. None covers your pricing model or offering",
+   "reason": "The advice states that the match is partial and never claims an exact fit."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "sales motion, deal complexity, data sensitivity and market focus weren't in the profile",
+   "reason": "The recommendations suit an early-stage, services-heavy company with three reps. The axes missing from the profile are named as missing, and no value is assumed for them."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "the three reps booked about $1,856,600 in the last 12 months",
+   "reason": "This figure is the correct sum of the reported bookings ($810,000 + $769,100 + $277,500). The other figures match the report, and the delivery capacity point is labelled as inference."
+  }
+ }
+}

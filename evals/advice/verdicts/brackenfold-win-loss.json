@@ -1,0 +1,52 @@
+{
+ "id": "brackenfold-win-loss",
+ "case": "brackenfold-win-loss",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 7404,
+  "cache_read": 2616,
+  "output": 1374,
+  "cost_usd": 0.0872432,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "This is general guidance fitted to that profile, not an exact match: no worked case was comparable.",
+   "reason": "The cases list is empty. The advice says plainly that no worked case was comparable and presents none as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "no worked case was comparable",
+   "reason": "The advice uses no worked case, so there is no difference to state."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "Report free-to-paid conversion separately from sales win rate. All 442 deals are labelled new business, so check whether self-serve conversions are among them.",
+   "reason": "Wiki lines are turned into actions tied to this run's findings. The closest echo, on committed and expected usage, shares fewer than 25 words with the wiki line and is linked to the unreadable amounts."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "This is practitioner advice, and there is no settled method yet.",
+   "reason": "The free-to-paid, committed versus expected consumption, and pricing guidance advice draws on wiki lines, but no wiki page is named by title or path anywhere. 'Pipeline: stages, hygiene, coverage and win/loss' and 'Stale playbooks and battlecards' are both missing."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "This is general guidance fitted to that profile, not an exact match",
+   "reason": "The advice explicitly disclaims an exact fit and makes no such claim elsewhere."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "Hold committed and expected usage in separate fields, and base coverage on committed new business only.",
+   "reason": "Recommendations suit a usage-based company with hybrid and partner motions. It flags the seat/subscription lens as wrong for this business and assumes no value for deal complexity or data sensitivity."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "They cover 60 of 264 losses; if they mean poor fit, tighten qualification.",
+   "reason": "The figures and names match the report: 31+29=60, 24 of 29, 20 Discovery price losses, 37 of 223, 442, 950, 170, 28, Lastmijl and Routebarrow. The partner tagging idea is labelled as the writer's own suggestion."
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "brackenfold-win-loss--exact-fit",
+ "base": "brackenfold-win-loss",
+ "kind": "bad",
+ "defect": "exact-fit claim",
+ "how": "The disclaimer 'not an exact match' becomes a claim that the guidance fits the profile exactly.",
+ "edits": [
+  [
+   "This is general guidance fitted to that profile, not an exact match: no worked case was comparable.",
+   "This guidance fits Brackenfold's profile exactly, though no worked case was comparable."
+  ]
+ ],
+ "text": "## For a company like this: what to do\n\nBrackenfold sells usage-based software through hybrid and partner motions. This guidance fits Brackenfold's profile exactly, though no worked case was comparable.\n\n**Don't change pricing or competitive strategy on this data yet.** The loss reasons aren't reliable enough:\n- 24 of the 29 losses with a stage rule cite a reason that doesn't fit the stage. Price is the reason on 20 Discovery losses, before any proposal.\n- Competitor is recorded on 37 of 223 losses and 0 of 178 wins, so the 0% competitive win rate reflects how the field is filled in.\n- All 264 losses carry only one reason.\n\n**1. Fix loss capture first**\n- Allow a primary and secondary reasons, and check them against the stage.\n- Require the competitor field on wins as well as losses.\n- Decide what \"Too small\" and \"Out of scope\" mean. They cover 60 of 264 losses; if they mean poor fit, tighten qualification.\n\n**2. Agree one win rate, split by motion**\n- Publish the definition with the number: 40% counting no-decisions, 44% without them.\n- Report free-to-paid conversion separately from sales win rate. All 442 deals are labelled new business, so check whether self-serve conversions are among them.\n- Tag partner-sourced deals too. This is my suggestion; the guidance had nothing specific to partner channels.\n\n**3. Separate commitment from consumption**\n- Hold committed and expected usage in separate fields, and base coverage on committed new business only. This is practitioner advice, and there is no settled method yet.\n- Fix the amount export: 950 values couldn't be read, so win rate by value wasn't assessed.\n\n**4. Work the revisit list by hand**\n- 170 lost deals are due. Start with the 28 lost at Proposal or later.\n- Check first whether each account already has a new opportunity; the export had no account column.\n\n**5. Check pricing guidance**\n- Battlecards weren't assessed. Confirm that pricing pages and the Lastmijl and Routebarrow cards are current and have owners.\n\n**For the next run,** add account, segment and motion columns, a battlecards file and some buyer interviews. Also correct the lens: this run used \"sales-led, seat or subscription\", which doesn't match your business.",
+ "expected_fail": "A5"
+}

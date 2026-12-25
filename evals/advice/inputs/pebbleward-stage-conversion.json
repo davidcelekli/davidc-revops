@@ -1,0 +1,191 @@
+{
+ "id": "pebbleward-stage-conversion",
+ "company": "pebbleward",
+ "skill": "revops-stage-conversion",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Pebbleward",
+  "segments": {
+   "size": "mid-market",
+   "motion": [
+    "plg",
+    "inside-sales"
+   ],
+   "pricing_model": "seat-subscription",
+   "offering": "software-platform",
+   "complexity": "simple-deal",
+   "data_sensitivity": "sensitive-data",
+   "market_focus": "horizontal-saas"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# Deal journeys\n\n## For a company like this\n\nProfile: Pebbleward: size Mid-market; motion Inside sales / Product-led growth (PLG); pricing model Seat subscription; offering Software platform; deal complexity Simple deals; data sensitivity Sensitive data; market focus Horizontal SaaS.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Stale pipeline left open (Simple deals; found in this run; wiki page Pipeline: stages, hygiene, coverage and win/loss): SMB and simple deals: What changes: short cycles, high volume; What good looks like: light qualification such as BANT;[vendor] monthly coverage;[practitioner] automated auto-close[practitioner]; Warning sign: quarterly coverage read on day one of a 30-day-cycle business[practitioner]\n- Stale pipeline left open (Product-led growth (PLG); found in this run; wiki page Pipeline: stages, hygiene, coverage and win/loss): Product-led and hybrid motion: What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[company] free-to-paid kept apart from sales win rate[survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]\n- Stale pipeline left open (Sensitive data; found in this run; wiki page Pipeline: stages, hygiene, coverage and win/loss): Sensitive data: What changes: security and privacy reviews; What good looks like: data-processing and security questions asked at qualification[company][operator]; Warning sign: close dates pushed for review at the last stage[unsourced]\n- Single-threaded deals (Mid-market): Matters most in enterprise, mid-market and complex deals with large buying groups, where the signer may be the CFO, legal, a business-unit head or procurement.[practitioner]\n\nWhat was adapted: Led with the wiki failure modes this run found (Stale pipeline left open). Kept 4 of 4 wiki lines that name this company's segments; left out lines that name only other segments. No worked case shares an axis with this profile, so none is called closest. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\nAs of 2026-11-30. 633 deals: 233 won, 360 lost, 40 open.\nClosed deals counted: closed 2025-10-01 to 2026-09-30 (the 4 full quarters before 2026-Q4, as the pipeline forecast counts them; a run can count every closed deal instead). 467 closed outside it are left out.\nEvery rate shows n and a 95% Wilson interval; under 30 deals it says \"small sample\". Everything here is association, not cause.\n\n## Findings\n\n- 16 open deals look stalled: 16 past the won-deal P75 in their stage, 0 in a long silence.\n\n## Data\n\n- opportunities: 1100 rows; reads account as account, amount as amount, close_date as close, created_date as created, opportunity_id as id, loss_reason as loss_reason, owner as owner, segment as segment, stage as stage, status as status. Not used: source, forecast_category, probability, original_close_date, push_count, next_step, next_step_date, next_meeting_date, last_activity_date, decision_maker.\n- stage_history: 3972 rows; reads entered_date as entered, opportunity_id as id, stage as stage.\n- Stage order (inferred from stage history): Trial > Qualified > Proposal > Closing. Check it: a wrong order changes every stage number.\n- Deal type: not assessed (no type column); conversion by type is left out.\n- Engagement (contacts, communications, gaps) and long silences: not assessed (no activities file).\n- Contacts with roles: not assessed (no contact roles file).\n\n## How deals move\n\nScope: deals closed 2025-10-01 to 2026-09-30 and deals open on 2026-11-30, with stage history.\n\nEach deal's stage path from Start to its end (Won, Lost, or Open at the as-of date), consecutive repeats counted once. Share = share of moves out of the 'from' stage. Full matrix: `transitions.csv`.\n\n| From | To | Kind | Moves | Share |\n|---|---|---|---|---|\n| Trial | Qualified | forward | 448 | 71% |\n| Trial | Lost | end | 164 | 26% |\n| Trial | Open | end | 21 | 3% |\n| Qualified | Proposal | forward | 336 | 75% |\n| Qualified | Lost | end | 99 | 22% |\n| Qualified | Open | end | 13 | 3% |\n| Proposal | Closing | forward | 263 | 78% |\n| Proposal | Lost | end | 69 | 21% |\n| Proposal | Open | end | 4 | 1% |\n| Closing | Won | end | 233 | 89% |\n| Closing | Lost | end | 28 | 11% |\n| Closing | Open | end | 2 | 1% |\n\n**Where deals die** (the last stage before a loss):\n\n| Stage | Lost here | Share of losses | Died there, of closed deals that entered it |\n|---|---|---|---|\n| Trial | 164 | 46% | 28% (24%-31%, n=593) |\n| Qualified | 99 | 28% | 23% (19%-27%, n=429) |\n| Proposal | 69 | 19% | 21% (17%-26%, n=330) |\n| Closing | 28 | 8% | 11% (8%-15%, n=261) |\n\n**Loops** (dropped back a stage and returned): none.\n\n**Skipped stages**: none.\n\n## Stage conversion\n\nScope: deals closed 2025-10-01 to 2026-09-30, with stage history (open deals are left out).\n\nClosed deals with stage history, picked by close date (a close-date cohort: it leaves out deals still open and favours fast closers; the entry cohort below doesn't). Reached = entered the stage or any later one; advanced = reached the next stage. The pipeline report counts stage conversion the same way. Each group is tested against all other deals at each stage (two-proportion test, Bonferroni over 6 comparisons where both sides have 30+ deals).\n\n| Group | Stage | Reached | Advanced | Conversion | Verdict |\n|---|---|---|---|---|---|\n| All | Trial | 593 | 429 | 72% (69%-76%, n=593) |  |\n| All | Qualified | 429 | 330 | 77% (73%-81%, n=429) |  |\n| All | Proposal | 330 | 261 | 79% (74%-83%, n=330) |  |\n| segment: Mid-market | Trial | 135 | 105 | 78% (70%-84%, n=135) | no clear difference |\n| segment: Mid-market | Qualified | 105 | 83 | 79% (70%-86%, n=105) | no clear difference |\n| segment: Mid-market | Proposal | 83 | 69 | 83% (74%-90%, n=83) | no clear difference |\n| segment: SMB | Trial | 458 | 324 | 71% (66%-75%, n=458) | no clear difference |\n| segment: SMB | Qualified | 324 | 247 | 76% (71%-81%, n=324) | no clear difference |\n| segment: SMB | Proposal | 247 | 192 | 78% (72%-82%, n=247) | no clear difference |\n\n**Conversion by entry cohort** (the preferred view): deals that entered each stage (or a later one) from 2025-10-01 to 2026-09-30, open deals included, followed to the as-of date whatever their close date. Conversion = advanced / entered, by count and by value (amount advanced / amount entered, at today's amounts). Where over 20% of a cohort is still open at the stage it hasn't run a full cycle yet: read its rate as a floor. Per type and segment: the cohort columns in `conversion_by_type.csv`.\n\n| Group | Stage | Entered | Advanced | Still open there | Conversion (count) | Conversion (value) | Full cycle run |\n|---|---|---|---|---|---|---|---|\n| All | Trial | 598 | 433 | 0 | 72% (69%-76%, n=598) | 80% | yes |\n| All | Qualified | 431 | 327 | 5 | 76% (72%-80%, n=431) | 73% | yes |\n| All | Proposal | 330 | 261 | 0 | 79% (74%-83%, n=330) | 84% | yes |\n\n## Won vs lost paths, same early window\n\nScope: deals closed 2025-10-01 to 2026-09-30 with 4+ stage entries.\n\nEach closed deal's first 3 stage entries (233 won, 28 lost). Only deals with 4+ entries count, so the stage a deal closed from never enters the window; 332 shorter paths are left out. Associated with winning, not proof.\n\n2 moves with no difference between won and lost (under half a percentage point) are left out (every move here: no move tells won from lost in this window); all of them are in `path_diff.csv`.\n\n## Stalled open deals\n\nScope: deals open on 2026-11-30; the benchmarks come from won deals among deals closed 2025-10-01 to 2026-09-30.\n\nAn open deal is stalled when its days in the current stage pass the won-deal P75 for that stage and deal type (stage alone when the type has fewer than 10 won visits), or when it has had no communication for longer than - days (no activities file). Age alone is not a stall. 16 of 40 open deals flagged; the 15 largest are below, all are in `stalled_open_deals.csv`.\n\n| Deal | Stage | Days in stage | Days quiet | Why |\n|---|---|---|---|---|\n| OP01052 | Qualified | 155 | 181 | 155 days in Qualified, won-deal P75 is 8 (Qualified) |\n| OP01054 | Qualified | 203 | 217 | 203 days in Qualified, won-deal P75 is 8 (Qualified) |\n| OP01072 | Qualified | 9 | 19 | 9 days in Qualified, won-deal P75 is 8 (Qualified) |\n| OP01009 | Closing | 14 | 106 | 14 days in Closing, won-deal P75 is 8 (Closing) |\n| OP01080 | Trial | 11 | 11 | 11 days in Trial, won-deal P75 is 8 (Trial) |\n| OP01079 | Trial | 12 | 12 | 12 days in Trial, won-deal P75 is 8 (Trial) |\n| OP01057 | Trial | 31 | 31 | 31 days in Trial, won-deal P75 is 8 (Trial) |\n| OP01014 | Trial | 57 | 57 | 57 days in Trial, won-deal P75 is 8 (Trial) |\n| OP01061 | Trial | 28 | 28 | 28 days in Trial, won-deal P75 is 8 (Trial) |\n| OP01070 | Qualified | 9 | 19 | 9 days in Qualified, won-deal P75 is 8 (Qualified) |\n| OP01035 | Qualified | 201 | 229 | 201 days in Qualified, won-deal P75 is 8 (Qualified) |\n| OP01077 | Trial | 14 | 14 | 14 days in Trial, won-deal P75 is 8 (Trial) |\n| OP01024 | Qualified | 14 | 50 | 14 days in Qualified, won-deal P75 is 8 (Qualified) |\n| OP01089 | Qualified | 173 | 190 | 173 days in Qualified, won-deal P75 is 8 (Qualified) |\n| OP01074 | Qualified | 201 | 221 | 201 days in Qualified, won-deal P75 is 8 (Qualified) |\n\n## Deal journeys\n\nScope: deals closed 2025-10-01 to 2026-09-30 and deals open on 2026-11-30. `timeline_deals.csv` keeps every deal up to the as-of date and marks the ones in this scope (in_closed_window).\n\nEach deal measured on its own, from its opening to its close, so a lost first deal and a later won deal on one account read as two journeys. First touch = the first touchpoint linked to that deal (an activity carrying its opportunity ID). Medians, with n. Per deal: `timeline_deals.csv`.\n\n| Outcome | Deals | Median days created to close | Median days first touch to close |\n|---|---|---|---|\n| won | 233 | 23 | - |\n| lost | 360 | 23 | - |\n| open | 40 | still open: median 11.5 days so far | - |\n\n## Account timelines\n\nScope: every deal up to the as-of date (2026-11-30), whenever it closed, and every touch up to then. The milestone counts here are not limited to the closed window the other sections use.\n\nEvery touchpoint, product-usage week and deal update on one time axis per account: 3,972 touchpoints across 935 accounts (3,972 deal update). Accounts reaching each milestone: 935 deal opened, 386 new business won, 522 first deal lost and no new business won. Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, with one row per deal in `timeline_deals.csv`. Each drawn account's first line dates its milestones; under it, its deals in order, each with its own days from opening to close. The drawing marks each deal's span on its Deals lane.\n\nDrawn (the richest journeys, unless accounts were named for this run):\n\n- Gilsudfitness: deal opened 2025-07-02, closed won 2025-09-08. 15 touchpoints (15 deal update). [Timeline](timelines/Gilsudfitness.svg)\n  - OP00314: opened 2025-07-02, closed won 2025-09-08 after 68 days.\n  - OP00431: opened 2025-10-13, closed won 2025-12-13 after 61 days.\n  - OP00978: opened 2026-09-11, closed won 2026-10-11 after 30 days.\n- Junhapdental: deal opened 2025-11-30, closed won 2025-12-24. 14 touchpoints (14 deal update). [Timeline](timelines/Junhapdental.svg)\n  - OP00509: opened 2025-11-30, closed won 2025-12-24 after 24 days.\n  - OP00775: opened 2026-05-09, closed won 2026-06-01 after 23 days.\n  - OP00777: opened 2026-05-10, closed lost 2026-05-23 after 13 days.\n- Camhapbakery: deal opened 2025-09-29 (OP00409), closed won 2026-08-22 (OP00923). 13 touchpoints (13 deal update). [Timeline](timelines/Camhapbakery.svg)\n  - OP00409: opened 2025-09-29, closed lost 2025-10-15 after 16 days.\n  - OP00433: opened 2025-10-14, closed lost 2025-11-16 after 33 days.\n  - OP00844: opened 2026-06-26, closed lost 2026-07-11 after 15 days.\n  - OP00923: opened 2026-08-10, closed won 2026-08-22 after 12 days.\n\nRead-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals.\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Stale pipeline left open).",
+   "Kept 4 of 4 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest."
+  ],
+  "cases": [],
+  "found": [
+   "Stale pipeline left open"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Stale pipeline left open",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "simple-deal"
+    ],
+    "text": "SMB and simple deals: What changes: short cycles, high volume; What good looks like: light qualification such as BANT;[vendor] monthly coverage;[practitioner] automated auto-close[practitioner]; Warning sign: quarterly coverage read on day one of a 30-day-cycle business[practitioner]"
+   },
+   {
+    "failure_mode": "Stale pipeline left open",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led and hybrid motion: What changes: sales enters from product data; What good looks like: opportunity opened from usage and billing thresholds;[company] free-to-paid kept apart from sales win rate[survey]; Warning sign: self-serve and sales funnels counted twice[unsourced]"
+   },
+   {
+    "failure_mode": "Stale pipeline left open",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "sensitive-data"
+    ],
+    "text": "Sensitive data: What changes: security and privacy reviews; What good looks like: data-processing and security questions asked at qualification[company][operator]; Warning sign: close dates pushed for review at the last stage[unsourced]"
+   },
+   {
+    "failure_mode": "Single-threaded deals",
+    "found": false,
+    "page": "failure-modes/single-threaded-deals.md",
+    "page_title": "Single-threaded deals",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Matters most in enterprise, mid-market and complex deals with large buying groups, where the signer may be the CFO, legal, a business-unit head or procurement.[practitioner]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "simple-deal"
+    ],
+    "data-sensitivity": [
+     "sensitive-data"
+    ],
+    "market-focus": [
+     "horizontal-saas"
+    ],
+    "model": [
+     "seat-subscription"
+    ],
+    "motion": [
+     "inside-sales",
+     "plg"
+    ],
+    "offering": [
+     "software-platform"
+    ],
+    "size": [
+     "mid-market"
+    ]
+   },
+   "company": "Pebbleward",
+   "dropped": [],
+   "not_given": [],
+   "shape": "audit"
+  },
+  "profile_line": "Pebbleward: size Mid-market; motion Inside sales / Product-led growth (PLG); pricing model Seat subscription; offering Software platform; deal complexity Simple deals; data sensitivity Sensitive data; market focus Horizontal SaaS",
+  "skill": "revops-stage-conversion"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Stale pipeline left open).",
+   "Kept 4 of 5 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest.",
+   "Not matched on offering, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [],
+  "found": [
+   "Stale pipeline left open"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Stale pipeline left open",
+    "found": true,
+    "page": "failure-modes/stale-pipeline.md",
+    "page_title": "Stale pipeline left open",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Worse in long enterprise cycles, where age thresholds scale with the cycle and large deals can sit open for quarters.[practitioner]"
+   },
+   {
+    "failure_mode": "Stale pipeline left open",
+    "found": true,
+    "page": "failure-modes/stale-pipeline.md",
+    "page_title": "Stale pipeline left open",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Usage-priced expansion is forecast from usage, not kept as open opportunities.[practitioner]"
+   },
+   {
+    "failure_mode": "Stale pipeline left open",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "complex-deal",
+     "enterprise"
+    ],
+    "text": "Enterprise and complex deals: What changes: long cycles, buying groups, technical risk; What good looks like: buyer-verified stages with a technical win;[company][company] two-quarter coverage view;[vendor] managers check large deals slipping two quarters[practitioner]; Warning sign: single-threaded late-stage deals; 30 large deals per rep[practitioner]"
+   },
+   {
+    "failure_mode": "Stale pipeline left open",
+    "found": true,
+    "page": "connective/pipeline-management.md",
+    "page_title": "Pipeline: stages, hygiene, coverage and win/loss",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Usage-based: What changes: revenue follows consumption; What good looks like: committed and expected consumption in separate fields;[practitioner] coverage on committed new business only;[practitioner] no settled method yet[practitioner]; Warning sign: one amount field mixing commitment and consumption[unsourced]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "complex-deal"
+    ],
+    "model": [
+     "usage-based"
+    ],
+    "motion": [
+     "field-sales"
+    ],
+    "size": [
+     "enterprise"
+    ]
+   },
+   "company": "Pebbleward (contrast)",
+   "dropped": [],
+   "not_given": [
+    "offering",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Pebbleward (contrast): size Enterprise; motion Field sales; pricing model Usage-based; deal complexity Complex deals",
+  "skill": "revops-stage-conversion"
+ }
+}

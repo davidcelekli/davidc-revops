@@ -1,0 +1,52 @@
+{
+ "id": "pebbleward-feedback-themes",
+ "case": "pebbleward-feedback-themes",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 8692,
+  "cache_read": 2616,
+  "output": 1427,
+  "cost_usd": 0.0986072,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "Compare past renewals for accounts that did and didn't raise a gap, using only feedback recorded before the decision. Gainsight did a similar look-back with usage data.",
+   "reason": "Names the listed Gainsight case and draws a concrete step from it. It also says why the other listed case, Salesforce, was set aside."
+  },
+  "A2": {
+   "verdict": "fail",
+   "quote": "It found associations, not proof of prediction. [...] The Gainsight case shares only your offering type.",
+   "reason": "It notes the case's limit and that only the offering matches, but never says how Gainsight's company or situation differs from Pebbleward, or what that difference changes in the advice."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "Compare past renewals for accounts that did and didn't raise a gap, using only feedback recorded before the decision.",
+   "reason": "The case step is recast around this run's gap feedback and renewals, and the wiki lines are paraphrased. No copied run exceeds 25 words."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "One operator's example is every two to three weeks plus risk-triggered calls; treat that as a starting point.",
+   "reason": "Step 4 draws on the mid-market and PLG wiki lines but names no page for them. The closing remark that the guidance \"covers customer success generally\" describes a topic and does not cite the Customer success page."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "the wiki guidance matched Pebbleward on mid-market, PLG and software platform only",
+   "reason": "Fit is described as partial throughout, with no claim of an exact match."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "Give these to inside sales as upgrade or packaging conversations.",
+   "reason": "Recommendations suit a mid-market, PLG and inside-sales, seat-subscription software platform. None is aimed at another segment, and the profile leaves no axis out."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "Start with the largest listed: Beltibshop ($109,006) and Froellabuilders ($63,264), both Shift swaps.",
+   "reason": "The account names, ARR figures, counts, dates, share changes and case facts all match the supplied report and tailoring file."
+  }
+ }
+}
