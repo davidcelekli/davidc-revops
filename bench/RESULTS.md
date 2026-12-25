@@ -8,6 +8,12 @@ marketing-performance (48, MQL acceptance), lead-lifecycle (38 pipeline per SDR,
 territories, doc-extract and renewals (1 each). They are listed in `bench/ratchet.json`, and CI fails when any other
 check stops passing on the nine worlds it runs ([how the ratchet works](README.md#the-regression-ratchet-in-ci)).
 
+**Gate before the merge.** Pull requests #31 to #39 and #42, stacked, were gated against the previous baseline before they were
+merged. The gate reported "fail" for one reason only: the run took 21,493 seconds against a cap of 18,000 (skills
+7,008 s, grading 14,485 s, on a machine running other heavy jobs). Every quality measure passed: 0 checks regressed,
+2,165 known gaps now pass, 74,106 of 74,108 planted findings were found and decoys raised 0 false alarms
+(0 of 41,191). The merge was approved with the runtime overrun noted. The cap stays at 18,000 seconds.
+
 ## Round 3 (17 December 2026): 100 companies, all 19 skills
 
 Fifty more simulated companies joined the benchmark, and every skill is now tested on company data. The new companies cover 50 industries outside the first two rounds, from a 12-person firm to a group of 21,000, with 18 org shapes, 11 kinds of price list and 5 levels of RevOps maturity. All 100 companies together use 17 currencies.

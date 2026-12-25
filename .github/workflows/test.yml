@@ -59,7 +59,7 @@ jobs:
     # cover 1,024, and the last four were added for the 18 cpq, billing, deal-desk, onboarding and renewals pairs they miss.
     name: bench ratchet (${{ matrix.world }})
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
