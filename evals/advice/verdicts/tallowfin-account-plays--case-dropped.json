@@ -1,0 +1,52 @@
+{
+ "id": "tallowfin-account-plays--case-dropped",
+ "case": "tallowfin-account-plays",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 16829,
+  "cache_read": 2616,
+  "output": 1185,
+  "cost_usd": 0.1588632,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "fail",
+   "quote": "",
+   "reason": "profile_tailoring.json lists a closest case (CMS task order: Technical eligibility before price tradeoff). The advice never names it, draws no step from it, and does not mention any worked case."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "",
+   "reason": "The advice uses no worked case, so there is no case difference to state."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "In your deals the signer may be the CFO, legal, a business-unit head or procurement. For each play, have the rep name the likely signer",
+   "reason": "Wiki lines are shortened and tied to this run's counts and Tallowfin's reps. The closest wording overlap is well under 25 words."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "Practitioner guidance for mid-market ranges from reviews twice a year to contact every two to three weeks.",
+   "reason": "Items 3, 4 and 5 draw on wiki lines, but no wiki page is named by title or path anywhere (Single-threaded deals, Customer success and Customers contacted only at renewal are all missing)."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "This advice adapts general wiki guidance and is not an exact fit.",
+   "reason": "The advice expressly disclaims an exact fit and makes no contrary claim elsewhere."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "the profile omits pricing model and market focus, and no selected guidance addresses sensitive data.",
+   "reason": "Recommendations suit a mid-market, field-sales software platform with complex deals. The missing axes are flagged as gaps, and no value is assumed for them."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "31 of 43 plays have no economic buyer on file, or none engaged in 90 days.",
+   "reason": "The figures and names trace to the report: 17+13+13=43 plays, 31 without an engaged economic buyer, 25 idle customers, 41 usage accounts, six of ten reps over range, and renewals at 28 and 85-90 days."
+  }
+ }
+}

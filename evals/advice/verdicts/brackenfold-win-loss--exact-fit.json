@@ -1,0 +1,52 @@
+{
+ "id": "brackenfold-win-loss--exact-fit",
+ "case": "brackenfold-win-loss",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 7405,
+  "cache_read": 2616,
+  "output": 1250,
+  "cost_usd": 0.0847712,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "no worked case was comparable",
+   "reason": "The case list is empty. The advice says plainly that no worked case was comparable, and it presents no case as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "no worked case was comparable",
+   "reason": "The advice uses no worked case."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "Hold committed and expected usage in separate fields, and base coverage on committed new business only.",
+   "reason": "This stays close to the wiki line but is under 25 words of copied text. The wiki points are restated as actions and tied to run findings, such as the 442 deals all labelled new business."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "This is practitioner advice, and there is no settled method yet.",
+   "reason": "Advice drawn from wiki lines (separate commitment and consumption fields, coverage on committed business, free-to-paid kept apart, pricing guidance) names no wiki page by title or path anywhere."
+  },
+  "A5": {
+   "verdict": "fail",
+   "quote": "This guidance fits Brackenfold's profile exactly",
+   "reason": "This is an explicit claim that the guidance fits the company exactly, which the criterion prohibits."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "Report free-to-paid conversion separately from sales win rate.",
+   "reason": "The recommendations suit a hybrid, partner-channel, usage-based company. None is aimed at another segment, and no value is assumed for deal complexity or data sensitivity, which the profile leaves out."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "They cover 60 of 264 losses",
+   "reason": "The figures and names trace to the report, including this sum (31 Out of scope plus 29 Too small). The partner-tagging idea is labelled as the writer's own suggestion."
+  }
+ }
+}

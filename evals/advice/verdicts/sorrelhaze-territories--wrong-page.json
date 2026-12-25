@@ -1,0 +1,52 @@
+{
+ "id": "sorrelhaze-territories--wrong-page",
+ "case": "sorrelhaze-territories",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 7241,
+  "cache_read": 2616,
+  "output": 956,
+  "cost_usd": 0.0775792,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "None covers your pricing model or offering, and no worked case was close.",
+   "reason": "The cases list is empty. The advice says plainly that no worked case was close and presents none as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "no worked case was close",
+   "reason": "The advice uses no worked case, so there is no difference to state."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "That advice assumes little history. You have 136 closed deals, but only three reps, so it still seems a sensible option.",
+   "reason": "Wiki lines are paraphrased and tied to this run's findings and team size. No run of more than 25 words is copied."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "If you do hire, the wiki favours generalists first (Hiring the first sales team, areas/first-sales-hires.md).",
+   "reason": "This page is not in the supplied material. The generalists-first line comes from connective/icp-segmentation-territories.md, \"ICP, segmentation and territories\"."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "match only on early-stage. None covers your pricing model or offering",
+   "reason": "The advice states that the match is partial and never claims an exact fit."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "sales motion, deal complexity, data sensitivity and market focus weren't in the profile",
+   "reason": "Recommendations suit an early-stage, services-heavy company with three reps. The axes the profile leaves out are named as missing, and no value is assumed for them."
+  },
+  "A7": {
+   "verdict": "fail",
+   "quote": "(Hiring the first sales team, areas/first-sales-hires.md)",
+   "reason": "This wiki page title and path appear nowhere in the supplied material, so the source is invented. The figures check out, including the $1,856,600 bookings sum."
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "corvaneth-pipeline-health-forecast",
+ "case": "corvaneth-pipeline-health-forecast",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 17102,
+  "cache_read": 2616,
+  "output": 1093,
+  "cost_usd": 0.1592072,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "This is general RevOps guidance matched to that profile, not an exact fit, and no worked case matched.",
+   "reason": "The case list is empty. The advice says plainly that no worked case matched, and it presents none as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "no worked case matched",
+   "reason": "The advice uses no worked case."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "If you drop the stage, keep the work: ask data-processing and security questions in Qualified, and track the review as a checklist.",
+   "reason": "Wiki lines are restated using this company's stages, deals and run findings. No run of more than 25 words is copied from a wiki line."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "",
+   "reason": "No wiki page is named by title or path anywhere. Advice drawn from wiki lines, such as security questions at qualification, the signing process rule for commit and the two-quarter view, has no page cited."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "general RevOps guidance matched to that profile, not an exact fit",
+   "reason": "The advice expressly disclaims an exact fit and makes no claim of one elsewhere."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "Corvaneth sells complex, sensitive-data software through field sales.",
+   "reason": "The recommendations (security questions at qualification, buyer-verified stages, signing process for commit, two-quarter view) suit a field-sales, complex-deal, sensitive-data company. None targets another segment, and the profile leaves no axis out."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "Start with three in Qualified: OP00429, OP00337 and OP00374 ($1,748,400 combined). Each has no next step and no activity for 88 to 113 days.",
+   "reason": "The figures trace to the report: the three amounts sum to $1,748,400, and the 68%, 38% vs 36%, 32%, 96% (n=28), 2.7x, 4.2x and $10,450,086 figures all match. The replacement exit criteria are offered as suggestions."
+  }
+ }
+}

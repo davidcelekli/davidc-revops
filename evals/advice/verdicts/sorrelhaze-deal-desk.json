@@ -1,0 +1,52 @@
+{
+ "id": "sorrelhaze-deal-desk",
+ "case": "sorrelhaze-deal-desk",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 8179,
+  "cache_read": 2616,
+  "output": 1027,
+  "cost_usd": 0.0865032,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "No worked case matched, and sales motion, deal complexity, data sensitivity and market focus weren't provided.",
+   "reason": "The cases list is empty. The advice says plainly that no worked case matched and presents none as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "No worked case matched",
+   "reason": "The advice uses no worked case, so there is no difference to state."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "a named implementation owner; at your stage, this could be a founder",
+   "reason": "Wiki lines are restated in this company's terms (early stage, sprint scope, billing start findings). No run of more than 25 words is copied."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "",
+   "reason": "Missing: no wiki page is named anywhere. Sections 3 and 4 draw on the Handoffs and CPQ and quoting lines (implementation owner, agreed scope, pricing from problem cost) without citing either page."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "Treat this as a starting point, not an exact fit.",
+   "reason": "The advice disclaims an exact fit and makes no such claim elsewhere."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "Sorrelhaze Data is early-stage and services-heavy, and all 44 won deals include a one-time Data engineering sprint.",
+   "reason": "Recommendations on scope, handoff, quoting and light discount control suit an early-stage, services-heavy company. Axes the profile omits are named as not provided, and no values are assumed for them."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "no invoice found for a contract that started 2025-04-02; 33,264 possible leakage",
+   "reason": "The figures, IDs, dates and account names match the report, including 86,760, 75 days, 10,479, 6.3%, 2 of 11 and 9%. Additions are worded as suggestions."
+  }
+ }
+}

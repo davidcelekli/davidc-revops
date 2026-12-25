@@ -1,0 +1,52 @@
+{
+ "id": "sorrelhaze-territories--cited",
+ "case": "sorrelhaze-territories",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 7228,
+  "cache_read": 2616,
+  "output": 1108,
+  "cost_usd": 0.08051520000000001,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "None covers your pricing model or offering, and no worked case was close.",
+   "reason": "The cases list is empty. The advice says plainly that no worked case was close and presents none as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "no worked case was close",
+   "reason": "The advice uses no worked case, so there is no case difference to state."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "That advice assumes little history. You have 136 closed deals, but only three reps, so it still seems a sensible option.",
+   "reason": "Wiki lines are restated and tied to this run's findings and team size. No run of more than 25 words is copied."
+  },
+  "A4": {
+   "verdict": "pass",
+   "quote": "The wiki suggests defining it by firmographics plus readiness to change (ICP, segmentation and territories).",
+   "reason": "Round robin, six-month quotas, beachhead and generalists-first each name their page. Both pages named are in the supplied material."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "match only on early-stage",
+   "reason": "The advice limits the match to one axis and never claims or implies an exact fit."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "sales motion, deal complexity, data sensitivity and market focus weren't in the profile",
+   "reason": "The recommendations suit an early-stage, services-heavy company with three reps. The axes the profile leaves out are named as missing, and no value is assumed for them."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "the three reps booked about $1,856,600 in the last 12 months",
+   "reason": "This is the correct sum of the reported bookings ($810,000 + $769,100 + $277,500). The other figures match the report, and the delivery capacity point is labelled as the writer's inference."
+  }
+ }
+}

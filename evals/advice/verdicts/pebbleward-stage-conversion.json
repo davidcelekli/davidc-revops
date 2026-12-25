@@ -1,0 +1,52 @@
+{
+ "id": "pebbleward-stage-conversion",
+ "case": "pebbleward-stage-conversion",
+ "grader_model": "claude-opus-5-6",
+ "effort": "medium",
+ "backend": "cli",
+ "usage": {
+  "input": 2,
+  "cache_write": 8348,
+  "cache_read": 2616,
+  "output": 1312,
+  "cost_usd": 0.0935552,
+  "model": "claude-opus-5-6"
+ },
+ "verdict": {
+  "A1": {
+   "verdict": "pass",
+   "quote": "This is general guidance matched to your profile, not an exact fit, and no worked case matched.",
+   "reason": "The cases list is empty. The advice says plainly that no worked case matched and presents none as close."
+  },
+  "A2": {
+   "verdict": "na",
+   "quote": "no worked case matched",
+   "reason": "The advice uses no worked case, so there is no difference to state."
+  },
+  "A3": {
+   "verdict": "pass",
+   "quote": "Trial accounts for 46% of losses (164 of 360), but this run didn't split deals by source, so it can't show whether those are self-serve trials or sales misses.",
+   "reason": "Wiki lines are restated in terms of this company's stages, fields and run findings. No run of more than 25 words is copied."
+  },
+  "A4": {
+   "verdict": "fail",
+   "quote": "Auto-close and monthly coverage are practitioner advice for short-cycle businesses.",
+   "reason": "Advice drawn from wiki lines (auto-close, monthly coverage, free-to-paid split, security questions, multi-threading) names no wiki page by title or path. 'Practitioner advice' is a source type, not a page."
+  },
+  "A5": {
+   "verdict": "pass",
+   "quote": "general guidance matched to your profile, not an exact fit",
+   "reason": "The advice explicitly disclaims an exact fit and makes no such claim elsewhere."
+  },
+  "A6": {
+   "verdict": "pass",
+   "quote": "report free-to-paid conversion apart from sales win rate, and open sales opportunities from usage and billing thresholds",
+   "reason": "The steps suit a product-led and inside-sales, simple-deal, mid-market, sensitive-data company. The usage and billing thresholds are product-led triggers for opening opportunities, not usage-based pricing steps. The profile leaves no axis out."
+  },
+  "A7": {
+   "verdict": "pass",
+   "quote": "OP01052, OP01054, OP01035, OP01089 and OP01074 have sat in Qualified for 155 to 203 days.",
+   "reason": "The deal IDs, day counts, 16 of 40, P75 of 8 days, 23-day median, 164 of 360, 11% and field names all match the report. No outside figure or source is added."
+  }
+ }
+}
