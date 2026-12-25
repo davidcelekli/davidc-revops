@@ -2,7 +2,7 @@
 
 Written by `tools/check_tailoring_eval.py` from the keys in `evals/tailoring/keys/`. Checks T1 to T9 are described in that script and in `evals/tailoring/README.md`; a `c` suffix is the same check on the contrast profile. Failures are reported as they are; the keys are not edited to match.
 
-**888 checks pass, 0 fail; 0 skill runs not discriminating.**
+**984 checks pass, 0 fail; 0 skill runs not discriminating.**
 
 ## Brackenfold Freight (`brackenfold`)
 
@@ -154,6 +154,22 @@ Profile: Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner an
 | revops-account-plays | T7c | PASS | found first |
 | revops-account-plays | T8c | PASS | 0 closest of 11 in the pool |
 | revops-account-plays | T9c | PASS | every gap named |
+| revops-feedback-themes | T1 | PASS | untailored |
+| revops-feedback-themes | T2 | PASS | identical |
+| revops-feedback-themes | T3 | PASS | section under the title |
+| revops-feedback-themes | T4 | PASS | findings unchanged |
+| revops-feedback-themes | T5 | PASS | 3 lines, all fit |
+| revops-feedback-themes | T6 | PASS | 3 of 3 fitting wiki lines shown |
+| revops-feedback-themes | T7 | PASS | found first |
+| revops-feedback-themes | T8 | PASS | 2 closest of 5 in the pool |
+| revops-feedback-themes | T9 | PASS | every gap named |
+| revops-feedback-themes | T3c | PASS | section under the title |
+| revops-feedback-themes | T4c | PASS | findings unchanged |
+| revops-feedback-themes | T5c | PASS | 2 lines, all fit |
+| revops-feedback-themes | T6c | PASS | 2 of 2 fitting wiki lines shown |
+| revops-feedback-themes | T7c | PASS | found first |
+| revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
+| revops-feedback-themes | T9c | PASS | every gap named |
 
 ## Corvaneth Health (`corvaneth`)
 
@@ -305,6 +321,22 @@ Profile: Corvaneth Health: size Mid-market; motion Field sales; pricing model Se
 | revops-account-plays | T7c | PASS | found first |
 | revops-account-plays | T8c | PASS | 1 closest of 11 in the pool |
 | revops-account-plays | T9c | PASS | every gap named |
+| revops-feedback-themes | T1 | PASS | untailored |
+| revops-feedback-themes | T2 | PASS | identical |
+| revops-feedback-themes | T3 | PASS | section under the title |
+| revops-feedback-themes | T4 | PASS | findings unchanged |
+| revops-feedback-themes | T5 | PASS | 3 lines, all fit |
+| revops-feedback-themes | T6 | PASS | 3 of 3 fitting wiki lines shown |
+| revops-feedback-themes | T7 | PASS | found first |
+| revops-feedback-themes | T8 | PASS | 2 closest of 5 in the pool |
+| revops-feedback-themes | T9 | PASS | every gap named |
+| revops-feedback-themes | T3c | PASS | section under the title |
+| revops-feedback-themes | T4c | PASS | findings unchanged |
+| revops-feedback-themes | T5c | PASS | 3 lines, all fit |
+| revops-feedback-themes | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-feedback-themes | T7c | PASS | found first |
+| revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
+| revops-feedback-themes | T9c | PASS | every gap named |
 
 ## Pebbleward (`pebbleward`)
 
@@ -456,6 +488,22 @@ Profile: Pebbleward: size Mid-market; motion Inside sales / Product-led growth (
 | revops-account-plays | T7c | PASS | found first |
 | revops-account-plays | T8c | PASS | 2 closest of 11 in the pool |
 | revops-account-plays | T9c | PASS | every gap named |
+| revops-feedback-themes | T1 | PASS | untailored |
+| revops-feedback-themes | T2 | PASS | identical |
+| revops-feedback-themes | T3 | PASS | section under the title |
+| revops-feedback-themes | T4 | PASS | findings unchanged |
+| revops-feedback-themes | T5 | PASS | 3 lines, all fit |
+| revops-feedback-themes | T6 | PASS | 3 of 3 fitting wiki lines shown |
+| revops-feedback-themes | T7 | PASS | found first |
+| revops-feedback-themes | T8 | PASS | 2 closest of 5 in the pool |
+| revops-feedback-themes | T9 | PASS | every gap named |
+| revops-feedback-themes | T3c | PASS | section under the title |
+| revops-feedback-themes | T4c | PASS | findings unchanged |
+| revops-feedback-themes | T5c | PASS | 4 lines, all fit |
+| revops-feedback-themes | T6c | PASS | 4 of 4 fitting wiki lines shown |
+| revops-feedback-themes | T7c | PASS | found first |
+| revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
+| revops-feedback-themes | T9c | PASS | every gap named |
 
 ## Quillmesh (`quillmesh`)
 
@@ -607,6 +655,22 @@ Profile: Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing mo
 | revops-account-plays | T7c | PASS | found first |
 | revops-account-plays | T8c | PASS | 2 closest of 11 in the pool |
 | revops-account-plays | T9c | PASS | every gap named |
+| revops-feedback-themes | T1 | PASS | untailored |
+| revops-feedback-themes | T2 | PASS | identical |
+| revops-feedback-themes | T3 | PASS | section under the title |
+| revops-feedback-themes | T4 | PASS | findings unchanged |
+| revops-feedback-themes | T5 | PASS | 4 lines, all fit |
+| revops-feedback-themes | T6 | PASS | 4 of 4 fitting wiki lines shown |
+| revops-feedback-themes | T7 | PASS | found first |
+| revops-feedback-themes | T8 | PASS | 2 closest of 5 in the pool |
+| revops-feedback-themes | T9 | PASS | every gap named |
+| revops-feedback-themes | T3c | PASS | section under the title |
+| revops-feedback-themes | T4c | PASS | findings unchanged |
+| revops-feedback-themes | T5c | PASS | 3 lines, all fit |
+| revops-feedback-themes | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-feedback-themes | T7c | PASS | found first |
+| revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
+| revops-feedback-themes | T9c | PASS | every gap named |
 
 ## Sorrelhaze Data (`sorrelhaze`)
 
@@ -758,6 +822,22 @@ Profile: Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offeri
 | revops-account-plays | T7c | PASS | found first |
 | revops-account-plays | T8c | PASS | 2 closest of 11 in the pool |
 | revops-account-plays | T9c | PASS | every gap named |
+| revops-feedback-themes | T1 | PASS | untailored |
+| revops-feedback-themes | T2 | PASS | identical |
+| revops-feedback-themes | T3 | PASS | section under the title |
+| revops-feedback-themes | T4 | PASS | findings unchanged |
+| revops-feedback-themes | T5 | PASS | 1 lines, all fit |
+| revops-feedback-themes | T6 | PASS | 1 of 1 fitting wiki lines shown |
+| revops-feedback-themes | T7 | PASS | found first |
+| revops-feedback-themes | T8 | PASS | 0 closest of 5 in the pool |
+| revops-feedback-themes | T9 | PASS | every gap named |
+| revops-feedback-themes | T3c | PASS | section under the title |
+| revops-feedback-themes | T4c | PASS | findings unchanged |
+| revops-feedback-themes | T5c | PASS | 4 lines, all fit |
+| revops-feedback-themes | T6c | PASS | 4 of 5 fitting wiki lines shown |
+| revops-feedback-themes | T7c | PASS | found first |
+| revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
+| revops-feedback-themes | T9c | PASS | every gap named |
 
 ## Tallowfin (`tallowfin`)
 
@@ -909,10 +989,26 @@ Profile: Tallowfin: size Mid-market; motion Field sales; offering Software platf
 | revops-account-plays | T7c | PASS | found first |
 | revops-account-plays | T8c | PASS | 1 closest of 11 in the pool |
 | revops-account-plays | T9c | PASS | every gap named |
+| revops-feedback-themes | T1 | PASS | untailored |
+| revops-feedback-themes | T2 | PASS | identical |
+| revops-feedback-themes | T3 | PASS | section under the title |
+| revops-feedback-themes | T4 | PASS | findings unchanged |
+| revops-feedback-themes | T5 | PASS | 3 lines, all fit |
+| revops-feedback-themes | T6 | PASS | 3 of 3 fitting wiki lines shown |
+| revops-feedback-themes | T7 | PASS | found first |
+| revops-feedback-themes | T8 | PASS | 2 closest of 5 in the pool |
+| revops-feedback-themes | T9 | PASS | every gap named |
+| revops-feedback-themes | T3c | PASS | section under the title |
+| revops-feedback-themes | T4c | PASS | findings unchanged |
+| revops-feedback-themes | T5c | PASS | 3 lines, all fit |
+| revops-feedback-themes | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-feedback-themes | T7c | PASS | found first |
+| revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
+| revops-feedback-themes | T9c | PASS | every gap named |
 
 ## Worked cases called closest (coverage, not pass or fail)
 
-Runs with the company's own profile: 7 with two closest cases, 11 with one, 36 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, brackenfold/quota-capacity, brackenfold/stage-conversion, brackenfold/win-loss, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/quota-capacity, corvaneth/stage-conversion, corvaneth/territories, corvaneth/win-loss, pebbleward/account-plays, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/pipeline-health-forecast, pebbleward/quota-capacity, pebbleward/stage-conversion, pebbleward/territories, pebbleward/win-loss, quillmesh/pipeline-health-forecast, quillmesh/stage-conversion, quillmesh/win-loss, sorrelhaze/account-plays, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/icp-scoring, sorrelhaze/pipeline-health-forecast, sorrelhaze/quota-capacity, sorrelhaze/stage-conversion, sorrelhaze/territories, sorrelhaze/win-loss, tallowfin/icp-scoring, tallowfin/quota-capacity, tallowfin/stage-conversion, tallowfin/territories, tallowfin/win-loss.
+Runs with the company's own profile: 12 with two closest cases, 11 with one, 37 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, brackenfold/quota-capacity, brackenfold/stage-conversion, brackenfold/win-loss, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/quota-capacity, corvaneth/stage-conversion, corvaneth/territories, corvaneth/win-loss, pebbleward/account-plays, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/pipeline-health-forecast, pebbleward/quota-capacity, pebbleward/stage-conversion, pebbleward/territories, pebbleward/win-loss, quillmesh/pipeline-health-forecast, quillmesh/stage-conversion, quillmesh/win-loss, sorrelhaze/account-plays, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/feedback-themes, sorrelhaze/icp-scoring, sorrelhaze/pipeline-health-forecast, sorrelhaze/quota-capacity, sorrelhaze/stage-conversion, sorrelhaze/territories, sorrelhaze/win-loss, tallowfin/icp-scoring, tallowfin/quota-capacity, tallowfin/stage-conversion, tallowfin/territories, tallowfin/win-loss.
 
 ## Wiki answers (`wiki_query.py tailor`, every failure-mode page)
 
