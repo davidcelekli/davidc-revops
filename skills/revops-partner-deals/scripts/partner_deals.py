@@ -820,6 +820,7 @@ def analyse(regs, opps, books, cfg, as_of, notes, have):
                      f"waiting {bd} business days as of {as_of.isoformat()} (service level {cfg['sla_business_days']})")
                 propose("registration", r["id"], "status", r["status_raw"], "decide: approve or reject",
                         f"waiting {bd} business days", "PD-SLA-2")
+            bd = None   # no decision yet, so no business days to decision; the wait shows in PD-SLA-2
         if p is not None:
             start, expiry, basis, allowed = p
             over = r["extensions"] > cfg["max_extensions"] or (basis == "recorded" and expiry.date > allowed)
