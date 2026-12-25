@@ -82,6 +82,9 @@
   "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/sorrelhaze/deal-inspection/opportunities.csv --evidence evals/sorrelhaze/deal-inspection/evidence.csv --config evals/sorrelhaze/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/deal-inspection",
   "revops-billing-collections": "python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices evals/sorrelhaze/billing-collections/invoices.csv --payments evals/sorrelhaze/billing-collections/payments.csv --contracts evals/sorrelhaze/billing-collections/contracts.csv --deals evals/sorrelhaze/billing-collections/deals.csv --chases evals/sorrelhaze/billing-collections/chases.csv --finance evals/sorrelhaze/billing-collections/finance.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/billing-collections",
   "revops-renewals": "python3 skills/revops-renewals/scripts/renewals.py --contracts evals/sorrelhaze/renewals/contracts.csv --arr-movements evals/sorrelhaze/renewals/arr_movements.csv --signals evals/sorrelhaze/renewals/health_signals.csv --contacts evals/sorrelhaze/renewals/contacts.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/renewals",
+  "revops-lead-lifecycle": "python3 skills/revops-lead-lifecycle/scripts/lead_lifecycle.py --leads evals/sorrelhaze/lead-lifecycle/leads.csv --owners evals/sorrelhaze/lead-lifecycle/owners.csv --accounts evals/sorrelhaze/lead-lifecycle/accounts.csv --meetings evals/sorrelhaze/lead-lifecycle/meetings.csv --owner-history evals/sorrelhaze/lead-lifecycle/owner_history.csv --routing-rules evals/sorrelhaze/lead-lifecycle/routing_rules.json --config evals/sorrelhaze/lead-lifecycle/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/lead-lifecycle",
+  "revops-marketing-performance": "python3 skills/revops-marketing-performance/scripts/marketing_performance.py --opportunities evals/sorrelhaze/marketing-performance/opportunities.csv --history evals/sorrelhaze/marketing-performance/source_history.csv --spend evals/sorrelhaze/marketing-performance/spend.csv --revenue evals/sorrelhaze/marketing-performance/revenue.csv --config evals/sorrelhaze/marketing-performance/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/marketing-performance",
+  "revops-onboarding-support": "python3 skills/revops-onboarding-support/scripts/onboarding_support.py --deals evals/sorrelhaze/onboarding-support/deals.csv --provisioning evals/sorrelhaze/onboarding-support/provisioning.csv --onboarding evals/sorrelhaze/onboarding-support/onboarding.csv --handoff evals/sorrelhaze/onboarding-support/handoff.csv --tickets evals/sorrelhaze/onboarding-support/tickets.csv --accounts evals/sorrelhaze/onboarding-support/accounts.csv --config evals/sorrelhaze/onboarding-support/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/onboarding-support",
   "fallback:revops-crm-data-audit": "mkdir -p out/evals/sorrelhaze/utf8 && for f in opportunities accounts contacts; do iconv -f CP1252 -t UTF-8 evals/sorrelhaze/data-audit/$f.csv > out/evals/sorrelhaze/utf8/$f.csv; done && python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities out/evals/sorrelhaze/utf8/opportunities.csv --accounts out/evals/sorrelhaze/utf8/accounts.csv --contacts out/evals/sorrelhaze/utf8/contacts.csv --fields evals/sorrelhaze/data-audit/fields.csv --users evals/sorrelhaze/data-audit/users.csv --stages evals/sorrelhaze/data-audit/stages.csv --contact-roles evals/sorrelhaze/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/data-audit"
  },
  "planted": [
@@ -3441,6 +3444,1603 @@
      "path": "retention.headline.period",
      "op": "eq",
      "value": "2026-Q3"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-timing",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "every routable lead timed on both clocks",
+   "what": "88 routable leads (38 hand-raisers), each with tier, owner, account match, wall-clock minutes to assignment and business minutes to first touch. Product sign-ups are not routable and must not be listed.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/lead_timing.csv",
+     "expected": "expected_lead_lifecycle_timing.csv",
+     "key": "lead_id",
+     "columns": [
+      "tier",
+      "owner",
+      "team",
+      "owner_state",
+      "account",
+      "match",
+      "minutes_to_assign",
+      "assign_verdict",
+      "business_minutes_to_touch",
+      "touch_verdict"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-speed",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "slow speed to lead for hand-raisers, against the SLA",
+   "what": "12 leads past the first-touch SLA (late touches, a Saturday hand-raise answered Monday afternoon, automated sends only, untouched unassigned leads) and 2 hand-raiser(s) routed after more than 5 minutes. Boundary: L-0078 touched at exactly 60 business minutes and L-0057 assigned at exactly 5 minutes are inside; a Saturday hand-raise answered 09:40 Monday is 40 business minutes.",
+   "records": [
+    "L-0011",
+    "L-0018",
+    "L-0021",
+    "L-0026",
+    "L-0029",
+    "L-0030",
+    "L-0037",
+    "L-0047",
+    "L-0049",
+    "L-0058",
+    "L-0064",
+    "L-0068",
+    "L-0083",
+    "L-0085"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.n",
+     "op": "eq",
+     "value": 38
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.median_minutes",
+     "op": "eq",
+     "value": 2.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.p90_minutes",
+     "op": "eq",
+     "value": 3.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.n",
+     "op": "eq",
+     "value": 37
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.within_sla.numerator",
+     "op": "eq",
+     "value": 29
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.within_sla.denominator",
+     "op": "eq",
+     "value": 38
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.median_business_minutes",
+     "op": "eq",
+     "value": 39.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.p90_business_minutes",
+     "op": "eq",
+     "value": 310.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.n",
+     "op": "eq",
+     "value": 47
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.median_minutes",
+     "op": "eq",
+     "value": 2.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.p90_minutes",
+     "op": "eq",
+     "value": 3.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.n",
+     "op": "eq",
+     "value": 46
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.within_sla.numerator",
+     "op": "eq",
+     "value": 46
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.within_sla.denominator",
+     "op": "eq",
+     "value": 49
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.median_business_minutes",
+     "op": "eq",
+     "value": 50.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.p90_business_minutes",
+     "op": "eq",
+     "value": 101.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.within_sla.numerator",
+     "op": "eq",
+     "value": 36
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.within_sla.denominator",
+     "op": "eq",
+     "value": 38
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0078",
+      "L-0057",
+      "L-0010"
+     ],
+     "where": {
+      "check": "slow_first_touch"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0057"
+     ],
+     "where": {
+      "check": "slow_assignment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-unassigned",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "routable leads with no working owner",
+   "what": "3 of 88 routable leads sit with a queue, an integration user, nobody, or a rep who left (open leads judged now).",
+   "records": [
+    "L-0049",
+    "L-0064",
+    "L-0085"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.unassigned_lead_rate.numerator",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.unassigned_lead_rate.denominator",
+     "op": "eq",
+     "value": 88
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-owned",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "leads at owned or customer accounts routed to the wrong owner",
+   "what": "1 misrouted: 1 with an SDR (high), 0 with another AE (medium). Not misrouted: leads with the account's AE.",
+   "records": [
+    "L-0050"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0050"
+     ],
+     "where": {
+      "check": "owned_account_misrouted"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0050"
+     ],
+     "where": {
+      "check": "owned_account_misrouted",
+      "severity": "high"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0001",
+      "L-0016",
+      "L-0077"
+     ],
+     "where": {
+      "check": "owned_account_misrouted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-acceptance",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "MQLs never accepted or rejected; acceptance and rejection by month",
+   "what": "Acceptance 68/81; 6 MQLs past 24 hours with no decision, 1 rejected with no reason; 2026-09: 5/28 rejected, 2026-10: 4/29 rejected, 2026-11: 4/24 rejected. L-0088 is still inside its 24-hour window and is left out.",
+   "records": [
+    "L-0013",
+    "L-0034",
+    "L-0049",
+    "L-0061",
+    "L-0064",
+    "L-0080",
+    "L-0085"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.mql_acceptance_rate.numerator",
+     "op": "eq",
+     "value": 68
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.mql_acceptance_rate.denominator",
+     "op": "eq",
+     "value": 81
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-09"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 28
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-09"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 5
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-10"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 29
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-10"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-11"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 24
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-11"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0088"
+     ],
+     "where": {
+      "check": "mql_no_decision"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-disposition",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "accepted leads with no outcome by day 10",
+   "what": "Coverage 58/62, 55/62 counting only exits with a reason. 4 accepted leads have no SQL or exit by day 10 (late outcomes included), 3 exits have no reason, 2 nurture leads lack a reason or return date.",
+   "records": [
+    "L-0031",
+    "L-0033",
+    "L-0039",
+    "L-0054",
+    "L-0069",
+    "L-0070",
+    "L-0074"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage.numerator",
+     "op": "eq",
+     "value": 58
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage.denominator",
+     "op": "eq",
+     "value": 62
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage_with_reason.numerator",
+     "op": "eq",
+     "value": 55
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage_with_reason.denominator",
+     "op": "eq",
+     "value": 62
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-balance",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "lead distribution balance per team, month and tier",
+   "what": "Two SDRs, even: a small team gets a note, and the ratios are still worked out. 0 rep-months out of band overall, 0 more by tier.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/rep_balance.csv",
+     "expected": "expected_lead_lifecycle_balance.csv",
+     "key": [
+      "team",
+      "month",
+      "rep"
+     ],
+     "columns": [
+      "available_business_days",
+      "ramping_in_period",
+      "received",
+      "expected",
+      "ratio",
+      "hand_raiser",
+      "mql",
+      "verdict",
+      "hand_raiser_expected",
+      "hand_raiser_ratio",
+      "hand_raiser_verdict",
+      "mql_expected",
+      "mql_ratio",
+      "mql_verdict"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-reassign",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "lead reassignment rate",
+   "what": "2 of 88 routable leads changed owner outside a planned SDR-to-AE handoff, 1 with no reason. Queue-to-rep first assignments and SDR-to-AE handoffs are in the history and are not counted.",
+   "records": [
+    "L-0040"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_reassignment_rate.numerator",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_reassignment_rate.denominator",
+     "op": "eq",
+     "value": 88
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-handoff",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "SDR meetings the AE accepted within 8 working hours",
+   "what": "Conversion 4/5: 0 accepted late, 0 rejected with no reason, 0 with no decision after the window. No-shows are left out; M-007 is still inside its window and is left out.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.sdr_meeting_conversion_rate.numerator",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.sdr_meeting_conversion_rate.denominator",
+     "op": "eq",
+     "value": 5
+    },
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/sdr_handoffs.csv",
+     "expected": "expected_lead_lifecycle_handoffs.csv",
+     "key": "sdr",
+     "columns": [
+      "held",
+      "accepted_in_window",
+      "accepted_late",
+      "rejected",
+      "no_decision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-LL-findings",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "every finding in findings.csv, none missing and none extra",
+   "what": "exit_without_reason 3; mql_no_decision 6; no_disposition_by_day_n 4; nurture_without_path_back 2; owned_account_misrouted 1; reassigned_without_reason 1; rejected_without_reason 1; routed_outside_spec 4; slow_assignment 2; slow_first_touch 12; stage_holds_status 1; status_holds_stage 1; unassigned_lead 3; undefined_stage_value 1. Routing: leads whose owner differs from the first matching rule (unassigned and misrouted leads). Stage holds a status word, status holds a stage name, and an unknown stage value. No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/findings.csv",
+     "expected": "expected_lead_lifecycle_findings.csv",
+     "key": [
+      "check",
+      "subject"
+     ],
+     "columns": [
+      "severity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-MP-findings",
+   "skill": "revops-marketing-performance",
+   "pattern": "which findings fire",
+   "what": "Exactly these: credit-changed-after-creation, source-blank. No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "ids": [
+      "credit-changed-after-creation",
+      "source-blank"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "credit-changed-after-creation"
+     },
+     "field": "severity",
+     "op": "eq",
+     "value": "high"
+    },
+    {
+     "type": "json_list",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "source-blank"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": "2 of 78 opportunities"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-MP-sourced",
+   "skill": "revops-marketing-performance",
+   "pattern": "sourced pipeline share by sourced-by value at creation",
+   "what": "78 opportunities created 2025-11 to 2026-10: marketing 19, ae 26, customer 31, not recorded 2; also by quarter and segment. A changed or late-set value counts as it stood at creation.",
+   "records": [
+    "OP00118",
+    "OP00109"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/sourced_pipeline.csv",
+     "expected": "expected_marketing_performance_sourced.csv",
+     "key": [
+      "grain",
+      "period_or_segment",
+      "sourced_by"
+     ],
+     "columns": [
+      "opportunities",
+      "count_share",
+      "value",
+      "value_share",
+      "won_value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-MP-credit",
+   "skill": "revops-marketing-performance",
+   "pattern": "pipeline credit changed after creation",
+   "what": "OP00113 (won) moved from AE to Customer after the deal was won.",
+   "records": [
+    "OP00113"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "marketing-performance/credit_changes.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00113"
+     ],
+     "where": {
+      "kind": "changed after creation",
+      "flagged": "True",
+      "old": "AE",
+      "new": "Customer"
+     }
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "kind": "changed after creation"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "kind": "set late (blank at creation)"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "flagged": "True"
+     },
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-MP-channels",
+   "skill": "revops-marketing-performance",
+   "pattern": "channels ranked on win rate, won value and cycle, not lead count",
+   "what": "New business created in the period, by channel: Website rank 1, Founder network rank 2, Customer referral rank 3.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/channels.csv",
+     "expected": "expected_marketing_performance_channels.csv",
+     "key": "channel",
+     "columns": [
+      "rank",
+      "ranked",
+      "opportunities",
+      "pipeline",
+      "won",
+      "lost",
+      "avg_won_value",
+      "median_cycle_days"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-MP-payback",
+   "skill": "revops-marketing-performance",
+   "pattern": "CAC and CAC payback (new-customer ARR) on gross profit, S&M lagged a quarter",
+   "what": "Trailing four quarters: 21 new customers, 1,467,800 new ARR, 1,467,801 S&M (2025-07 to 2026-06), no gross margin, so no payback. Spend carries no segment, so no segment rows.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "new_customers": 3,
+      "new_customer_arr": 164000,
+      "sm_spend_lagged": 356772
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "blended_cac": 118924.0
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "cac_ratio": 2.175
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "new_customers": 5,
+      "new_customer_arr": 448500,
+      "sm_spend_lagged": 375902
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "blended_cac": 75180.4
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "cac_ratio": 0.838
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "new_customers": 7,
+      "new_customer_arr": 504300,
+      "sm_spend_lagged": 361382
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "blended_cac": 51626.0
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "cac_ratio": 0.717
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "new_customers": 6,
+      "new_customer_arr": 351000,
+      "sm_spend_lagged": 373745
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "blended_cac": 62290.83
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "cac_ratio": 1.065
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "new_customers": 21,
+      "new_customer_arr": 1467800,
+      "sm_spend_lagged": 1467801
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "blended_cac": 69895.29
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "cac_ratio": 1.0
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_rows",
+     "file": "marketing-performance/cac_payback.csv",
+     "key": "grain",
+     "ids": [
+      "trailing"
+     ],
+     "where": {
+      "payback_months": ""
+     }
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-MP-unit-economics",
+   "skill": "revops-marketing-performance",
+   "pattern": "magic number on net new ARR, gross margin and lifetime value",
+   "what": "Magic number 2025-Q4 0.43, 2026-Q1 0.36, 2026-Q2 0.40, 2026-Q3 0.39.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "numerator": 152339,
+      "denominator": 356772
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "value": 0.43
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "numerator": 136309,
+      "denominator": 375902
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "value": 0.36
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "numerator": 144387,
+      "denominator": 361382
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "value": 0.4
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "numerator": 145129,
+      "denominator": 373745
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "value": 0.39
+     },
+     "tol": 0.006
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-MP-spend-ratio",
+   "skill": "revops-marketing-performance",
+   "pattern": "marketing spend over revenue, trailing twelve months",
+   "what": "Marketing 738,395 and S&M 1,476,787 over revenue 12,306,600 (2025-11 to 2026-10): marketing 6.0% of revenue. Shown with benchmarks, not judged.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_spend",
+     "op": "eq",
+     "value": 738395
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.sm_spend",
+     "op": "eq",
+     "value": 1476787
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.denominator",
+     "op": "eq",
+     "value": 12306600
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_ratio",
+     "op": "gt",
+     "value": 0.05994
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_ratio",
+     "op": "lt",
+     "value": 0.06006
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-findings",
+   "skill": "revops-onboarding-support",
+   "pattern": "every onboarding and support finding, no more",
+   "what": "16 findings: exit_without_first_value 1, first_value_overdue 2, kickoff_late 2, no_handoff_record 1, no_success_criteria 1, onboarding_past_target 1, provisioned_late 1, sla_below_goal 1, sla_breach 4, top_tier_not_faster 1, won_without_provisioning 1. Every other check finds nothing.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/findings.csv",
+     "expected": "expected_onboarding_support_findings.csv",
+     "key": [
+      "code",
+      "subject"
+     ],
+     "columns": [
+      "severity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-provisioning",
+   "skill": "revops-onboarding-support",
+   "pattern": "won without provisioning, by service level and window",
+   "what": "won without provisioning: OP00130 (Casmerbank, owner Esk Veskwick) (1 of 3 deals past their service level in 90 days); OP00130 (custom) reached 10 business days on the last business day before the as-of date: won without provisioning. Time to provision and the due date of every deal are checked.",
+   "records": [
+    "OP00130"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/provisioning.csv",
+     "expected": "expected_onboarding_support_provisioning.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "start_ref",
+      "due_date",
+      "time_to_provision_bdays",
+      "status"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "won_without_provisioning"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00130"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_denominator",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_rate",
+     "op": "gte",
+     "value": 0.33333233333333334
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_rate",
+     "op": "lt",
+     "value": 0.3333343333333333
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-late",
+   "skill": "revops-onboarding-support",
+   "pattern": "provisioning late against its service level, kickoff before access, metering",
+   "what": "provisioned late: OP00119; OP00123 (custom) provisioned on business day 10: on time; OP00119 (custom) on business day 12.",
+   "records": [
+    "OP00119"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "provisioned_late"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00119"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "kickoff_before_access"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "metering_not_confirmed"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-onboarding",
+   "skill": "revops-onboarding-support",
+   "pattern": "time to value, onboarding past target, success plans",
+   "what": "first value overdue: OP00104, OP00111; OP00104 exits with no first value; OP00122 has baseline 'TBD'. Onboarding start, days to kickoff, time to value and duration are checked for every new customer (not for deals still waiting for access).",
+   "records": [
+    "OP00104",
+    "OP00111",
+    "OP00119",
+    "OP00122",
+    "OP00123"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/onboarding.csv",
+     "expected": "expected_onboarding_support_onboarding.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "onboarding_start",
+      "days_to_kickoff",
+      "success_plan",
+      "time_to_value_days",
+      "first_value_target_days",
+      "onboarding_days",
+      "onboarding_target_days",
+      "status"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "first_value_overdue"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00104",
+      "OP00111"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "onboarding_past_target"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00111"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "exit_without_first_value"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00104"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "first_value_is_go_live"
+     },
+     "count": 0
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "no_success_criteria"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00122"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "kickoff_late"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00119",
+      "OP00123"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-handoff",
+   "skill": "revops-onboarding-support",
+   "pattern": "handoff package completeness and CSM before close",
+   "what": "incomplete packages: none; no record: OP00113; CSM after close: none; OP00098: CSM assigned on the close date (on time).",
+   "records": [
+    "OP00113"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/handoff.csv",
+     "expected": "expected_onboarding_support_handoff.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "required",
+      "filled",
+      "completeness",
+      "missing",
+      "csm_before_close"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "handoff_incomplete"
+     },
+     "count": 0
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "no_handoff_record"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00113"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "csm_not_before_close"
+     },
+     "count": 0
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.deals",
+     "op": "eq",
+     "value": 11
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.complete",
+     "op": "eq",
+     "value": 10
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.no_record",
+     "op": "eq",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-breaches",
+   "skill": "revops-onboarding-support",
+   "pattern": "first-response breaches on each tier's clock",
+   "what": "10 breaches in the window; Enterprise breaches 1h or more late: T-96036, T-96038, T-96045, T-96067; T-96045 exactly 1.0h late: escalated (the method says >= 1h); T-96043 0.4h late: a breach, not escalated; T-96036 an automatic acknowledgement first, the human 2h late; T-96067 never answered, long past due.",
+   "records": [
+    "T-96030",
+    "T-96036",
+    "T-96038",
+    "T-96042",
+    "T-96043",
+    "T-96045",
+    "T-96051",
+    "T-96055",
+    "T-96056",
+    "T-96067"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/sla_breaches.csv",
+     "expected": "expected_onboarding_support_breaches.csv",
+     "key": [
+      "ticket_id"
+     ],
+     "columns": [
+      "tier",
+      "due_at",
+      "first_human_reply_at",
+      "hours_late",
+      "clock",
+      "auto_reply_first",
+      "escalate"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "sla_breach"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "T-96036",
+      "T-96038",
+      "T-96045",
+      "T-96067"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-not-breaches",
+   "skill": "revops-onboarding-support",
+   "pattern": "tickets that are not breaches",
+   "what": "T-96040 spam, unanswered.",
+   "records": [
+    "T-96040"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "onboarding-support/sla_breaches.csv",
+     "key": "ticket_id",
+     "ids": [
+      "T-96040"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.tickets_in_window",
+     "op": "eq",
+     "value": 46
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-tiers",
+   "skill": "revops-onboarding-support",
+   "pattern": "support by tier: share, response time, compliance",
+   "what": "Enterprise 14 tickets from 11 accounts, 30% of tickets on 24% of revenue, 9/14 in time; Mid-market 20 tickets from 22 accounts, 43% of tickets on 53% of revenue, 18/20 in time; SMB 12 tickets from 6 accounts, 26% of tickets on 23% of revenue, 9/12 in time. 0 of 46 tickets have no known account. Fires: sla_below_goal: Mid-market; top_tier_not_faster: Enterprise.",
+   "records": [
+    "Enterprise",
+    "Mid-market",
+    "SMB"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/support_tiers.csv",
+     "expected": "expected_onboarding_support_tiers.csv",
+     "key": [
+      "tier"
+     ],
+     "columns": [
+      "active_accounts",
+      "client_share",
+      "arr",
+      "revenue_share",
+      "tickets",
+      "ticket_share",
+      "tickets_per_account",
+      "tickets_per_10k_arr",
+      "target_hours",
+      "clock",
+      "frt_median_h",
+      "frt_p90_h",
+      "due",
+      "within",
+      "sla_compliance",
+      "breaches"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "sla_below_goal"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "Mid-market"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "ticket_share_over_revenue"
+     },
+     "count": 0
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "top_tier_not_faster"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "Enterprise"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "tickets_without_account"
+     },
+     "count": 0
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.due_in_window",
+     "op": "eq",
+     "value": 46
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.unlinked",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-OS-ai-csat",
+   "skill": "revops-onboarding-support",
+   "pattern": "AI automation rate and CSAT",
+   "what": "0 of 46 conversations resolved by AI with no person (0.0% automation rate; involvement 0.0%); CSAT 100.0% satisfied (4 or 5) of 21 responses.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.conversations",
+     "op": "eq",
+     "value": 46
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.ai_resolved",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.automation_rate",
+     "op": "gte",
+     "value": -1e-06
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.automation_rate",
+     "op": "lt",
+     "value": 1e-06
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.involvement_rate",
+     "op": "gte",
+     "value": -1e-06
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.involvement_rate",
+     "op": "lt",
+     "value": 1e-06
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.responses",
+     "op": "eq",
+     "value": 21
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.csat",
+     "op": "gte",
+     "value": 0.999999
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.csat",
+     "op": "lt",
+     "value": 1.000001
     }
    ]
   }

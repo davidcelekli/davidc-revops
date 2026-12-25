@@ -1,0 +1,16 @@
+code,subject,severity
+csm_not_before_close,OP00469,low
+csm_not_before_close,OP00483,low
+exit_without_first_value,OP00573,medium
+first_value_overdue,OP00573,high
+handoff_incomplete,OP00405,medium
+kickoff_late,OP00550,low
+kickoff_late,OP00653,low
+onboarding_past_target,OP00369,medium
+provisioned_late,OP00591,medium
+sla_below_goal,Mid-market,medium
+sla_breach,T-52177,high
+sla_breach,T-52262,high
+sla_breach,T-52315,high
+sla_breach,T-52474,high
+won_without_provisioning,OP00612,high

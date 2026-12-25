@@ -1,0 +1,41 @@
+{
+  "rules": [
+    {
+      "id": "R01",
+      "if": {
+        "open_opportunity": true
+      },
+      "assign": "opportunity_owner"
+    },
+    {
+      "id": "R02",
+      "if": {
+        "customer": true,
+        "intent": "Expansion"
+      },
+      "assign": "csm"
+    },
+    {
+      "id": "R03",
+      "if": {
+        "owned_account": true
+      },
+      "assign": "account_owner"
+    },
+    {
+      "id": "R04",
+      "if": {
+        "region": "US East"
+      },
+      "assign": "team:SMB Pod 1"
+    },
+    {
+      "id": "R05",
+      "if": {
+        "region": "US West"
+      },
+      "assign": "team:SMB Pod 2"
+    }
+  ],
+  "fallback": "queue:Inbound queue"
+}

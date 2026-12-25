@@ -1,0 +1,658 @@
+ticket_id,account,tier,created_at,first_response_at,first_response_by,first_human_response_at,resolved_at,channel,ai_involved,ai_resolved,status,type,requester_type,csat
+T-41000,Velrhoai,SMB,2026-07-23 19:48,2026-07-23 23:12,human,,2026-07-24 15:12,chat,no,no,solved,bug,customer,
+T-41001,Cynorbstack,SMB,2026-07-26 11:36,2026-07-27 07:12,human,,2026-07-28 04:12,chat,no,no,solved,how-to,customer,
+T-41002,Senpixai,Mid-market,2026-07-26 21:12,2026-07-27 00:48,human,,2026-07-27 18:48,email,no,no,solved,bug,customer,5
+T-41003,Bryrhocloud,Enterprise,2026-07-29 06:36,2026-07-29 08:12,human,,2026-07-30 02:12,email,no,no,solved,bug,customer,
+T-41004,Cynnabhq,SMB,2026-07-29 14:24,2026-07-29 23:36,human,,2026-07-30 20:36,chat,no,no,solved,how-to,customer,2
+T-41005,Quavelio,Enterprise,2026-07-29 19:36,2026-07-29 20:24,human,,2026-07-29 21:24,chat,no,no,solved,bug,customer,
+T-41006,Wexbryai,Mid-market,2026-07-30 09:36,2026-07-30 09:48,human,,2026-07-30 11:48,email,no,no,solved,bug,customer,
+T-41007,Velqualabs,SMB,2026-07-31 21:12,2026-08-03 16:00,human,,2026-08-04 20:00,chat,no,no,solved,how-to,customer,
+T-41008,Rhoquastack,Enterprise,2026-08-01 10:48,2026-08-03 01:36,human,,2026-08-03 18:36,email,no,no,solved,billing,customer,1
+T-41009,Quazetcloud,Enterprise,2026-08-03 12:00,2026-08-03 12:48,human,,2026-08-04 05:48,chat,no,no,solved,how-to,customer,
+T-41010,Drokailabs,Mid-market,2026-08-05 02:36,2026-08-05 06:48,human,,2026-08-05 09:48,chat,no,no,solved,question,customer,4
+T-41011,Cynpixops,Mid-market,2026-08-05 03:12,2026-08-05 04:36,human,,2026-08-05 14:36,chat,no,no,solved,billing,customer,
+T-41012,Senwexai,Mid-market,2026-08-06 17:12,2026-08-06 21:24,human,,2026-08-08 00:24,chat,no,no,solved,how-to,customer,
+T-41013,Kairhocloud,Enterprise,2026-08-08 06:48,2026-08-10 00:36,human,,2026-08-10 14:36,email,no,no,solved,billing,customer,
+T-41014,Nabtordev,SMB,2026-08-10 09:12,2026-08-10 21:24,human,,2026-08-11 18:24,phone,no,no,solved,question,customer,4
+T-41015,Wextorlabs,Mid-market,2026-08-10 11:12,2026-08-10 13:00,human,,2026-08-11 12:00,email,no,no,solved,bug,customer,
+T-41016,Zetrhoai,Mid-market,2026-08-12 20:12,2026-08-12 20:24,human,,2026-08-13 08:24,email,no,no,solved,billing,customer,
+T-41017,Bryvelbase,SMB,2026-08-13 04:36,2026-08-13 14:24,human,,2026-08-14 17:24,email,no,no,solved,question,customer,
+T-41018,Wexpixly,SMB,2026-08-17 10:24,2026-08-18 00:12,human,,2026-08-18 10:12,chat,no,no,solved,question,customer,4
+T-41019,Jaxtorhq,SMB,2026-08-17 13:24,2026-08-18 09:00,human,,2026-08-18 13:00,email,no,no,solved,question,customer,
+T-41020,Rhoquastack,Enterprise,2026-08-18 09:00,2026-08-18 09:24,human,,2026-08-19 13:24,email,no,no,solved,question,customer,
+T-41021,Qualumcloud,Enterprise,2026-08-19 12:36,2026-08-19 13:36,human,,2026-08-20 14:36,chat,no,no,solved,question,customer,3
+T-41022,Pixlumhq,Mid-market,2026-08-21 06:36,2026-08-21 11:00,human,,2026-08-22 11:00,chat,no,no,solved,question,customer,
+T-41023,Nabtordev,SMB,2026-08-21 07:00,2026-08-21 08:12,human,,2026-08-22 06:12,chat,no,no,solved,how-to,customer,4
+T-41024,Rhonabhq,Enterprise,2026-08-22 03:00,2026-08-24 01:00,human,,2026-08-24 21:00,email,no,no,solved,question,customer,
+T-41025,Bryrhocloud,Enterprise,2026-09-07 01:12,2026-09-07 02:24,human,,2026-09-08 08:24,email,no,no,solved,billing,customer,
+T-41026,,,2026-09-07 03:00,2026-09-07 05:12,human,,2026-09-07 21:12,chat,no,no,solved,question,customer,4
+T-41027,Orblumbase,,2026-09-07 09:00,2026-09-07 11:24,human,,2026-09-08 00:24,chat,no,no,solved,question,customer,4
+T-41028,Rhopixhq,Enterprise,2026-09-07 11:00,2026-09-07 11:24,human,,2026-09-08 04:24,chat,no,no,solved,question,customer,
+T-41029,Jaxtorstack,Mid-market,2026-09-07 15:00,2026-09-07 15:12,ai,2026-09-07 15:48,2026-09-08 07:48,phone,yes,no,solved,question,customer,4
+T-41030,Zetkaicloud,SMB,2026-09-07 15:00,2026-09-07 15:12,ai,2026-09-08 02:00,2026-09-08 04:00,email,yes,no,solved,question,customer,
+T-41031,Pixcynhq,SMB,2026-09-07 16:24,2026-09-07 16:24,auto,2026-09-08 11:48,2026-09-09 11:48,chat,no,no,solved,how-to,customer,
+T-41032,Mursenstack,Enterprise,2026-09-08 04:24,2026-09-08 06:00,human,,2026-09-08 17:00,phone,no,no,solved,question,customer,
+T-41033,Rhodrostack,Enterprise,2026-09-08 08:48,2026-09-08 08:48,auto,2026-09-08 10:48,2026-09-08 11:48,email,no,no,solved,question,customer,4
+T-41034,Rhozetops,Enterprise,2026-09-08 10:48,2026-09-08 11:00,ai,,2026-09-08 11:48,email,yes,yes,solved,question,customer,
+T-41035,Nablumly,SMB,2026-09-08 13:00,2026-09-08 22:12,human,,2026-09-09 00:12,email,no,no,solved,bug,customer,
+T-41036,Velwexcloud,SMB,2026-09-08 14:24,2026-09-09 05:48,human,,2026-09-09 21:48,email,no,no,solved,bug,customer,5
+T-41037,Senpixai,Mid-market,2026-09-08 15:00,2026-09-08 15:12,ai,2026-09-08 22:00,2026-09-09 08:00,email,yes,no,solved,billing,customer,
+T-41038,Wexixio,Enterprise,2026-09-08 17:24,2026-09-08 18:48,human,,2026-09-09 22:48,chat,no,no,solved,question,customer,4
+T-41039,Murbrystack,,2026-09-08 17:36,2026-09-08 23:24,human,,2026-09-09 14:24,chat,no,no,solved,question,customer,4
+T-41040,Quavelio,Enterprise,2026-09-08 17:48,2026-09-08 18:48,human,,2026-09-09 18:48,email,no,no,solved,bug,customer,
+T-41041,Lumsenio,Enterprise,2026-09-08 19:48,2026-09-08 19:48,auto,2026-09-08 22:12,2026-09-10 00:12,email,no,no,solved,billing,customer,
+T-41042,Quavelstack,Enterprise,2026-09-08 21:48,2026-09-08 22:12,human,,2026-09-09 18:12,email,no,no,solved,how-to,customer,2
+T-41043,Wexsenops,SMB,2026-09-08 22:12,2026-09-09 19:12,human,,2026-09-10 09:12,chat,no,no,solved,how-to,customer,
+T-41044,Cynjaxhq,,2026-09-09 00:00,2026-09-09 00:00,auto,2026-09-09 02:00,2026-09-09 22:00,chat,no,no,solved,question,customer,3
+T-41045,Quapixai,Enterprise,2026-09-09 05:12,2026-09-09 05:36,human,,2026-09-10 08:36,chat,no,no,solved,question,customer,5
+T-41046,Jaxwexhq,Mid-market,2026-09-09 06:12,2026-09-09 06:24,ai,2026-09-09 12:36,2026-09-10 01:36,chat,yes,no,solved,billing,customer,1
+T-41047,Fennablabs,SMB,2026-09-09 09:00,2026-09-09 09:00,auto,2026-09-09 22:24,2026-09-10 14:24,email,no,no,solved,question,customer,5
+T-41048,Ixtalstack,SMB,2026-09-09 10:12,2026-09-09 10:12,auto,2026-09-09 15:48,2026-09-10 13:48,email,no,no,solved,billing,customer,5
+T-41049,Jaxtorhq,SMB,2026-09-09 11:00,2026-09-10 01:36,human,,2026-09-10 20:36,email,no,no,solved,question,customer,
+T-41050,Orbkaicloud,SMB,2026-09-09 12:12,2026-09-09 12:12,auto,2026-09-09 23:36,2026-09-11 01:36,phone,no,no,solved,billing,customer,
+T-41051,Rhomurdev,SMB,2026-09-09 15:00,2026-09-09 15:00,auto,2026-09-10 05:12,2026-09-10 22:12,chat,no,no,solved,bug,customer,4
+T-41052,Nabtorcloud,Mid-market,2026-09-09 17:48,2026-09-09 20:24,human,,2026-09-09 21:24,chat,no,no,solved,question,customer,
+T-41053,Wexpixly,SMB,2026-09-09 20:00,2026-09-10 07:12,human,,2026-09-11 13:12,chat,no,no,solved,how-to,customer,
+T-41054,Lumsenio,Enterprise,2026-09-09 23:12,2026-09-09 23:12,auto,2026-09-10 01:36,2026-09-10 22:36,chat,no,no,solved,bug,customer,1
+T-41055,Rhodrostack,Enterprise,2026-09-09 23:24,2026-09-10 00:12,human,,2026-09-10 17:12,phone,no,no,solved,question,customer,
+T-41056,Cyntalops,SMB,2026-09-10 01:12,2026-09-10 04:00,human,,2026-09-10 18:00,email,no,no,solved,how-to,customer,4
+T-41057,Drolumai,Mid-market,2026-09-10 01:36,2026-09-10 07:00,human,,2026-09-11 03:00,email,no,no,solved,question,customer,5
+T-41058,Lumnabbase,SMB,2026-09-10 02:36,2026-09-10 12:12,human,,2026-09-11 16:12,email,no,no,solved,question,customer,5
+T-41059,Pixcynbase,SMB,2026-09-10 06:36,2026-09-10 19:24,human,,2026-09-11 10:24,chat,no,no,solved,bug,customer,
+T-41060,Zetrhodev,SMB,2026-09-10 08:12,2026-09-11 09:12,human,,2026-09-11 11:12,email,no,no,solved,bug,customer,5
+T-41061,Pixvelhq,SMB,2026-09-10 17:36,2026-09-10 17:48,ai,,2026-09-10 18:36,chat,yes,yes,solved,question,customer,2
+T-41062,Rholumai,SMB,2026-09-10 18:24,2026-09-10 18:36,ai,2026-09-11 18:00,2026-09-11 22:00,email,yes,no,solved,question,customer,5
+T-41063,Rhopixhq,Enterprise,2026-09-10 18:36,2026-09-10 18:36,auto,2026-09-10 19:24,2026-09-11 02:24,chat,no,no,solved,question,customer,5
+T-41064,Rhopixhq,Enterprise,2026-09-10 19:36,2026-09-10 20:24,human,,2026-09-11 12:24,email,no,no,solved,billing,customer,
+T-41065,Qualumcloud,Enterprise,2026-09-10 20:12,2026-09-10 22:12,human,,2026-09-11 16:12,chat,no,no,solved,question,customer,4
+T-41066,Ixqualy,SMB,2026-09-10 21:36,2026-09-10 21:48,ai,2026-09-11 02:48,2026-09-12 02:48,phone,yes,no,solved,question,customer,
+T-41067,Rholumai,SMB,2026-09-11 01:48,2026-09-11 02:00,ai,2026-09-11 10:36,2026-09-12 05:36,email,yes,no,solved,question,customer,
+T-41068,Fendrobase,SMB,2026-09-11 02:24,2026-09-11 06:36,human,,2026-09-11 23:36,phone,no,no,solved,how-to,customer,5
+T-41069,Senrhohq,SMB,2026-09-11 04:48,2026-09-11 14:12,human,,2026-09-12 14:12,email,no,no,solved,bug,customer,
+T-41070,Quavelio,,2026-09-11 05:00,2026-09-11 05:12,human,,2026-09-12 01:12,email,no,no,solved,bug,customer,
+T-41071,Rhodrostack,Enterprise,2026-09-11 07:12,2026-09-11 07:24,ai,2026-09-11 08:00,2026-09-11 23:00,phone,yes,no,solved,how-to,customer,5
+T-41072,Rhodrocloud,,2026-09-11 08:00,2026-09-11 09:48,human,,2026-09-12 02:48,email,no,no,solved,question,customer,4
+T-41073,Quavelstack,Enterprise,2026-09-11 10:00,2026-09-11 10:00,auto,2026-09-11 10:12,2026-09-11 11:12,email,no,no,solved,question,customer,5
+T-41074,Kaimurdev,Enterprise,2026-09-11 13:36,2026-09-11 13:48,ai,,2026-09-11 14:36,chat,yes,yes,solved,how-to,customer,
+T-41075,Quavelstack,Enterprise,2026-09-11 14:00,2026-09-11 14:12,human,,2026-09-11 22:12,chat,no,no,solved,bug,customer,
+T-41076,Quavelstack,Enterprise,2026-09-11 15:36,2026-09-11 18:12,human,,2026-09-13 00:12,chat,no,no,solved,how-to,customer,
+T-41077,Cynorbstack,SMB,2026-09-11 16:24,2026-09-11 21:00,human,,2026-09-11 22:00,chat,no,no,solved,bug,customer,2
+T-41078,Drojaxstack,Enterprise,2026-09-11 19:12,2026-09-11 21:24,human,,2026-09-12 21:24,chat,no,no,solved,question,customer,
+T-41079,,,2026-09-12 04:12,2026-09-12 06:12,human,,2026-09-12 07:12,email,no,no,solved,question,customer,
+T-41080,,,2026-09-12 05:48,2026-09-12 07:24,human,,2026-09-12 20:24,email,no,no,solved,how-to,customer,5
+T-41081,Qualumcloud,Enterprise,2026-09-12 09:36,2026-09-12 09:48,ai,2026-09-14 01:00,2026-09-14 12:00,chat,yes,no,solved,how-to,customer,
+T-41082,Rhopixhq,Enterprise,2026-09-12 17:00,2026-09-14 02:12,human,,2026-09-14 12:12,chat,no,no,solved,billing,customer,
+T-41083,Cynjaxhq,Enterprise,2026-09-13 13:48,2026-09-14 00:24,human,,2026-09-14 13:24,chat,no,no,solved,question,customer,
+T-41084,Murtally,Enterprise,2026-09-13 18:36,2026-09-14 02:12,human,,2026-09-14 13:12,chat,no,no,solved,bug,customer,
+T-41085,Kaimurdev,Enterprise,2026-09-13 20:00,2026-09-13 20:12,ai,,2026-09-13 21:00,chat,yes,yes,solved,billing,customer,
+T-41086,Brysenly,SMB,2026-09-14 11:00,2026-09-15 06:48,human,,2026-09-15 15:48,phone,no,no,solved,how-to,customer,4
+T-41087,Velzetio,,2026-09-14 13:12,2026-09-14 15:36,human,,2026-09-15 00:36,phone,no,no,solved,how-to,customer,
+T-41088,Qualumcloud,Enterprise,2026-09-14 13:48,2026-09-14 13:48,auto,2026-09-14 15:36,2026-09-14 20:36,chat,no,no,solved,bug,customer,5
+T-41089,,,2026-09-14 15:00,2026-09-14 16:12,human,,2026-09-14 18:12,email,no,no,solved,how-to,customer,5
+T-41090,Pixzetio,Enterprise,2026-09-14 15:48,2026-09-14 16:24,human,,2026-09-15 13:24,chat,no,no,solved,billing,customer,
+T-41091,Orblumbase,Enterprise,2026-09-14 16:36,2026-09-14 18:24,human,,2026-09-15 05:24,email,no,no,solved,question,customer,5
+T-41092,Lumvelai,Mid-market,2026-09-14 17:00,2026-09-14 18:00,human,,2026-09-14 23:00,phone,no,no,solved,how-to,customer,
+T-41093,Lumnabbase,SMB,2026-09-14 17:48,2026-09-15 12:48,human,,2026-09-16 17:48,chat,no,no,solved,bug,customer,
+T-41094,Quapixai,Enterprise,2026-09-14 18:12,2026-09-14 20:48,human,,2026-09-15 08:48,phone,no,no,solved,bug,customer,4
+T-41095,Rhodrostack,Enterprise,2026-09-14 18:12,2026-09-14 18:24,ai,2026-09-14 20:36,2026-09-15 05:36,phone,yes,no,solved,question,customer,4
+T-41096,Rhoquastack,Enterprise,2026-09-14 19:48,2026-09-14 20:24,human,,2026-09-15 15:24,chat,no,no,solved,billing,customer,4
+T-41097,Rhoquastack,Enterprise,2026-09-14 20:48,2026-09-14 22:36,human,,2026-09-15 13:36,email,no,no,solved,question,customer,5
+T-41098,Kaimurdev,Enterprise,2026-09-15 03:48,2026-09-15 05:36,human,,2026-09-16 08:36,chat,no,no,solved,question,customer,1
+T-41099,Torbryly,SMB,2026-09-15 04:00,2026-09-15 04:12,ai,,2026-09-15 05:00,chat,yes,yes,solved,bug,customer,
+T-41100,Drokailabs,Mid-market,2026-09-15 06:00,2026-09-15 12:12,human,,2026-09-16 15:12,chat,no,no,solved,question,customer,4
+T-41101,Mursenstack,,2026-09-15 07:12,2026-09-15 07:24,human,,2026-09-16 03:24,chat,no,no,solved,question,customer,5
+T-41102,Ixlumbase,Mid-market,2026-09-15 08:12,2026-09-15 10:24,human,,2026-09-16 11:24,email,no,no,solved,question,customer,
+T-41103,Mursenstack,,2026-09-15 09:24,2026-09-15 10:48,human,,2026-09-15 17:48,chat,no,no,solved,how-to,customer,
+T-41104,Qualumcloud,Enterprise,2026-09-15 10:24,2026-09-15 11:24,human,,2026-09-15 18:24,email,no,no,solved,question,customer,
+T-41105,Torwexdev,SMB,2026-09-15 12:24,2026-09-15 12:36,ai,,2026-09-15 13:24,email,yes,yes,solved,how-to,customer,
+T-41106,Fenbrydev,,2026-09-15 17:48,2026-09-15 18:00,ai,2026-09-16 03:00,2026-09-16 12:00,phone,yes,no,solved,billing,customer,
+T-41107,Pixixstack,Mid-market,2026-09-15 18:24,2026-09-15 18:36,ai,,2026-09-15 19:24,email,yes,yes,solved,bug,customer,4
+T-41108,Pixwexops,SMB,2026-09-15 21:12,2026-09-15 23:24,human,,2026-09-16 12:24,chat,no,no,solved,bug,customer,
+T-41109,Orbtalai,Mid-market,2026-09-16 02:12,2026-09-16 02:24,ai,2026-09-16 07:00,2026-09-17 13:00,chat,yes,no,solved,how-to,customer,5
+T-41110,Rhopixops,Enterprise,2026-09-16 13:12,2026-09-16 13:12,auto,2026-09-16 15:00,2026-09-17 18:00,email,no,no,solved,question,customer,
+T-41111,Rhoquastack,Enterprise,2026-09-16 13:24,2026-09-16 14:12,human,,2026-09-17 03:12,email,no,no,solved,question,customer,
+T-41112,Sennabio,SMB,2026-09-16 13:36,2026-09-16 21:12,human,,2026-09-17 23:12,email,no,no,solved,billing,customer,
+T-41113,,,2026-09-16 18:36,2026-09-17 02:24,human,,2026-09-17 22:24,email,no,no,solved,bug,customer,4
+T-41114,Quavelio,Enterprise,2026-09-16 21:24,2026-09-16 22:48,human,,2026-09-18 01:48,chat,no,no,solved,question,customer,
+T-41115,Wexixio,,2026-09-16 22:00,2026-09-16 23:24,human,,2026-09-17 16:24,email,no,no,solved,question,customer,
+T-41116,Kaisencloud,Mid-market,2026-09-16 22:12,2026-09-16 22:24,ai,,2026-09-16 23:12,phone,yes,yes,solved,bug,customer,2
+T-41117,Zetkaiai,SMB,2026-09-16 22:24,2026-09-16 22:24,auto,2026-09-17 17:48,2026-09-18 07:48,chat,no,no,solved,bug,customer,
+T-41118,Orblumbase,Enterprise,2026-09-17 05:12,2026-09-17 05:12,auto,2026-09-17 05:24,2026-09-18 00:24,email,no,no,solved,how-to,customer,
+T-41119,,,2026-09-17 16:48,2026-09-18 00:48,human,,2026-09-19 04:48,email,no,no,solved,question,customer,3
+T-41120,Mursenstack,Enterprise,2026-09-17 23:48,2026-09-18 00:00,ai,2026-09-18 02:24,2026-09-18 23:24,email,yes,no,solved,question,customer,4
+T-41121,Torwexdev,SMB,2026-09-18 01:00,2026-09-21 01:12,human,,2026-09-22 00:12,email,no,no,solved,question,customer,
+T-41122,Drozetcloud,SMB,2026-09-18 02:00,2026-09-18 02:12,ai,2026-09-18 09:36,2026-09-19 13:36,email,yes,no,solved,question,customer,4
+T-41123,Kaimurdev,Enterprise,2026-09-18 02:48,2026-09-18 03:00,ai,2026-09-18 03:36,2026-09-18 12:36,phone,yes,no,solved,bug,customer,
+T-41124,Kailumhq,Mid-market,2026-09-18 04:00,2026-09-18 05:24,human,,2026-09-18 22:24,email,no,no,solved,billing,customer,
+T-41125,Quatorlabs,Mid-market,2026-09-18 06:24,2026-09-18 06:36,ai,,2026-09-18 07:24,chat,yes,yes,solved,question,customer,
+T-41126,Quapixai,Enterprise,2026-09-18 10:36,2026-09-18 10:48,ai,,2026-09-18 11:36,email,yes,yes,solved,billing,customer,5
+T-41127,Talorbbase,SMB,2026-09-18 15:48,2026-09-21 02:36,human,,2026-09-21 22:36,email,no,no,solved,question,customer,
+T-41128,Lumnabhq,Mid-market,2026-09-18 16:48,2026-09-18 17:00,human,,2026-09-19 14:00,chat,no,no,solved,how-to,customer,4
+T-41129,Nabtorcloud,Mid-market,2026-09-18 18:24,2026-09-18 18:24,auto,2026-09-18 19:36,2026-09-18 22:36,phone,no,no,solved,question,customer,4
+T-41130,Wexnabhq,,2026-09-18 19:00,2026-09-21 01:24,human,,2026-09-22 03:24,phone,no,no,solved,bug,customer,5
+T-41131,,,2026-09-18 20:48,2026-09-18 22:00,human,,2026-09-20 03:00,chat,no,no,solved,billing,customer,4
+T-41132,,,2026-09-18 21:48,2026-09-19 01:36,human,,2026-09-19 17:36,chat,no,no,solved,question,customer,5
+T-41133,Zetlumhq,SMB,2026-09-18 22:36,2026-09-21 12:48,human,,2026-09-22 03:48,chat,no,no,solved,how-to,customer,1
+T-41134,Wexquahq,SMB,2026-09-18 23:12,2026-09-18 23:24,ai,2026-09-21 11:12,2026-09-22 17:12,email,yes,no,solved,how-to,customer,
+T-41135,Quavelstack,Enterprise,2026-09-19 06:24,2026-09-21 01:36,human,,2026-09-21 23:36,email,no,no,solved,question,customer,5
+T-41136,Murtally,Enterprise,2026-09-19 08:12,2026-09-21 02:24,human,,2026-09-22 06:24,email,no,no,solved,question,customer,
+T-41137,Quavelstack,Enterprise,2026-09-19 15:12,2026-09-21 02:36,human,,2026-09-21 18:36,email,no,no,solved,question,customer,4
+T-41138,Bryrhocloud,Enterprise,2026-09-20 12:48,2026-09-20 12:48,auto,2026-09-21 00:12,2026-09-21 03:12,email,no,no,solved,question,customer,1
+T-41139,Rhoquastack,Enterprise,2026-09-20 15:00,2026-09-21 01:48,human,,2026-09-21 12:48,chat,no,no,solved,question,customer,4
+T-41140,Bryrhocloud,Enterprise,2026-09-20 20:24,2026-09-21 01:12,human,,2026-09-21 07:12,email,no,no,solved,how-to,customer,
+T-41141,Rhoquastack,Enterprise,2026-09-20 21:48,2026-09-21 01:00,human,,2026-09-21 03:00,email,no,no,solved,question,customer,
+T-41142,Jaxtorhq,SMB,2026-09-21 00:24,2026-09-21 00:24,auto,2026-09-21 18:24,2026-09-22 04:24,chat,no,no,solved,bug,customer,5
+T-41143,Veltorcloud,SMB,2026-09-21 04:36,2026-09-21 05:00,human,,2026-09-21 22:00,email,no,no,solved,question,customer,5
+T-41144,Rhoquastack,Enterprise,2026-09-21 05:48,2026-09-21 06:00,ai,,2026-09-21 06:48,chat,yes,yes,solved,how-to,customer,3
+T-41145,Orbdroio,Mid-market,2026-09-21 10:36,2026-09-21 11:00,human,,2026-09-22 07:00,chat,no,no,solved,bug,customer,
+T-41146,Kaiixcloud,SMB,2026-09-21 14:12,2026-09-21 14:36,human,,2026-09-22 15:36,chat,no,no,solved,question,customer,1
+T-41147,Qualumcloud,Enterprise,2026-09-21 16:24,2026-09-21 18:48,human,,2026-09-22 10:48,chat,no,no,solved,how-to,customer,4
+T-41148,Pixorbbase,Mid-market,2026-09-21 17:00,2026-09-21 18:36,human,,2026-09-21 20:36,email,no,no,solved,question,customer,5
+T-41149,Orbkaicloud,SMB,2026-09-21 22:36,2026-09-22 12:24,human,,2026-09-22 22:24,email,no,no,solved,billing,customer,
+T-41150,Ixcynops,,2026-09-22 01:48,2026-09-22 02:00,ai,2026-09-22 21:00,2026-09-23 22:00,phone,yes,no,solved,how-to,customer,
+T-41151,Brysenly,SMB,2026-09-22 02:00,2026-09-22 07:24,human,,2026-09-23 01:24,chat,no,no,solved,bug,customer,
+T-41152,Rhoquastack,Enterprise,2026-09-22 02:00,2026-09-22 02:12,ai,2026-09-22 02:12,2026-09-22 04:12,phone,yes,no,solved,question,customer,
+T-41153,Rhomurdev,,2026-09-22 05:00,2026-09-22 07:00,human,,2026-09-22 14:00,chat,no,no,solved,question,customer,
+T-41154,Quavelio,Enterprise,2026-09-22 13:12,2026-09-22 15:24,human,,2026-09-23 05:24,chat,no,no,solved,bug,customer,
+T-41155,Quazetcloud,Enterprise,2026-09-22 13:48,2026-09-22 15:24,human,,2026-09-22 16:24,phone,no,no,solved,billing,customer,
+T-41156,,,2026-09-22 15:00,2026-09-22 18:24,human,,2026-09-23 12:24,email,no,no,solved,question,customer,
+T-41157,Quabryops,Mid-market,2026-09-22 18:48,2026-09-22 18:48,auto,2026-09-22 19:00,2026-09-23 13:00,email,no,no,solved,bug,customer,
+T-41158,Bryrhocloud,Enterprise,2026-09-22 21:36,2026-09-22 23:12,human,,2026-09-23 16:12,chat,no,no,solved,how-to,customer,1
+T-41159,,,2026-09-23 02:48,2026-09-23 09:48,human,,2026-09-24 13:48,email,no,no,solved,how-to,customer,5
+T-41160,Rhodrostack,Enterprise,2026-09-23 03:36,2026-09-23 03:36,auto,2026-09-23 04:48,2026-09-23 06:48,email,no,no,solved,bug,customer,5
+T-41161,Senpixdev,Enterprise,2026-09-23 06:00,2026-09-23 07:48,human,,2026-09-24 04:48,chat,no,no,solved,bug,customer,4
+T-41162,Quavelio,Enterprise,2026-09-23 06:36,2026-09-23 07:36,human,,2026-09-24 00:36,phone,no,no,solved,question,customer,5
+T-41163,,,2026-09-23 06:48,2026-09-23 08:00,human,,2026-09-23 17:00,chat,no,no,solved,question,customer,4
+T-41164,Torbryly,,2026-09-23 08:12,2026-09-23 22:12,human,,2026-09-24 04:12,chat,no,no,solved,question,customer,
+T-41165,,,2026-09-23 10:24,2026-09-23 15:12,human,,2026-09-24 19:12,phone,no,no,solved,question,customer,
+T-41166,Jaxvelstack,SMB,2026-09-23 11:24,2026-09-24 03:36,human,,2026-09-25 03:36,email,no,no,solved,question,customer,4
+T-41167,Kairhocloud,Enterprise,2026-09-23 17:24,2026-09-23 20:00,human,,2026-09-24 20:00,email,no,no,solved,question,customer,
+T-41168,Rhonabhq,Enterprise,2026-09-23 19:12,2026-09-23 19:48,human,,2026-09-24 22:48,phone,no,no,solved,question,customer,
+T-41169,Cynpixops,Mid-market,2026-09-23 19:24,2026-09-24 03:12,human,,2026-09-24 11:12,chat,no,no,solved,billing,customer,
+T-41170,Ixzetstack,Enterprise,2026-09-23 20:24,2026-09-23 20:36,ai,2026-09-23 21:36,2026-09-24 05:36,chat,yes,no,solved,billing,customer,1
+T-41171,Rhonabhq,Enterprise,2026-09-24 00:36,2026-09-24 00:48,human,,2026-09-25 02:48,chat,no,no,solved,question,customer,5
+T-41172,Rhopixops,Enterprise,2026-09-24 10:36,2026-09-24 10:48,human,,2026-09-24 20:48,email,no,no,solved,bug,customer,4
+T-41173,Pixnabai,SMB,2026-09-24 13:12,2026-09-24 13:12,auto,2026-09-25 03:48,2026-09-26 04:48,email,no,no,solved,question,customer,
+T-41174,Lumsenio,Enterprise,2026-09-24 14:48,2026-09-24 15:48,human,,2026-09-24 17:48,email,no,no,solved,billing,customer,
+T-41175,Wexixio,Enterprise,2026-09-24 15:12,2026-09-24 15:12,auto,2026-09-24 17:12,2026-09-24 22:12,phone,no,no,solved,billing,customer,4
+T-41176,Torbryly,,2026-09-24 21:36,2026-09-24 21:36,auto,2026-09-25 05:24,2026-09-25 08:24,chat,no,no,solved,how-to,customer,5
+T-41177,Rhonabhq,Enterprise,2026-09-24 22:00,2026-09-25 00:36,human,,2026-09-26 04:36,email,no,no,solved,question,customer,
+T-41178,Quapixai,Enterprise,2026-09-25 02:12,2026-09-25 02:24,human,,2026-09-25 06:24,email,no,no,solved,how-to,customer,4
+T-41179,Bryrhocloud,Enterprise,2026-09-25 03:36,2026-09-25 05:12,human,,2026-09-26 04:12,email,no,no,solved,billing,customer,4
+T-41180,Bryrhocloud,Enterprise,2026-09-25 11:36,2026-09-25 12:12,human,,2026-09-26 02:12,email,no,no,solved,question,customer,
+T-41181,Pixorbbase,Mid-market,2026-09-25 17:00,2026-09-25 22:24,human,,2026-09-27 00:24,phone,no,no,solved,billing,customer,5
+T-41182,Kaifenio,,2026-09-25 17:12,2026-09-25 23:48,human,,2026-09-26 16:48,email,no,no,solved,question,customer,2
+T-41183,Zetrhodev,SMB,2026-09-25 18:00,2026-09-28 14:12,human,,2026-09-29 01:12,chat,no,no,solved,how-to,customer,4
+T-41184,Rhonabhq,Enterprise,2026-09-26 13:12,2026-09-26 13:24,ai,,2026-09-26 14:12,email,yes,yes,solved,billing,customer,2
+T-41185,,,2026-09-26 16:36,2026-09-26 20:00,human,,2026-09-27 02:00,phone,no,no,solved,how-to,customer,
+T-41186,Ixzetstack,Enterprise,2026-09-27 07:00,2026-09-28 01:12,human,,2026-09-28 15:12,chat,no,no,solved,question,customer,5
+T-41187,Quavelstack,Enterprise,2026-09-27 07:48,2026-09-28 01:36,human,,2026-09-28 07:36,chat,no,no,solved,billing,customer,4
+T-41188,Qualumcloud,Enterprise,2026-09-27 11:00,2026-09-27 11:00,auto,2026-09-28 02:36,2026-09-28 12:36,chat,no,no,solved,how-to,customer,5
+T-41189,Quavelio,Enterprise,2026-09-27 19:48,2026-09-27 20:00,ai,,2026-09-27 20:48,email,yes,yes,solved,billing,customer,5
+T-41190,Rhoquastack,Enterprise,2026-09-27 21:48,2026-09-28 01:48,human,,2026-09-29 00:48,chat,no,no,solved,question,customer,5
+T-41191,Brytorio,Mid-market,2026-09-28 04:12,2026-09-28 10:12,human,,2026-09-29 15:12,email,no,no,solved,how-to,customer,2
+T-41192,Naborblabs,SMB,2026-09-28 07:24,2026-09-28 07:24,auto,2026-09-28 09:36,2026-09-28 19:36,phone,no,no,solved,how-to,customer,
+T-41193,,,2026-09-28 14:00,2026-09-28 18:24,human,,2026-09-29 19:24,phone,no,no,solved,bug,customer,4
+T-41194,Bryvelbase,SMB,2026-09-28 16:12,2026-09-29 12:00,human,,2026-09-30 01:00,email,no,no,solved,bug,customer,
+T-41195,Orbbrydev,SMB,2026-09-28 17:12,2026-09-29 17:12,human,,2026-09-29 21:12,chat,no,no,solved,question,customer,4
+T-41196,Pixsendev,Mid-market,2026-09-28 17:36,2026-09-28 18:24,human,,2026-09-29 22:24,chat,no,no,solved,how-to,customer,
+T-41197,Murtally,Enterprise,2026-09-28 18:12,2026-09-28 20:00,human,,2026-09-29 11:00,email,no,no,solved,question,customer,5
+T-41198,Talfenbase,SMB,2026-09-28 19:12,2026-09-29 17:00,human,,2026-09-30 02:00,phone,no,no,solved,billing,customer,
+T-41199,Orbkaicloud,SMB,2026-09-29 00:12,2026-09-29 03:00,human,,2026-09-30 08:00,chat,no,no,solved,bug,customer,
+T-41200,Rhodrostack,Enterprise,2026-09-29 05:00,2026-09-29 05:12,ai,2026-09-29 06:48,2026-09-29 20:48,chat,yes,no,solved,how-to,customer,5
+T-41201,Velbrycloud,,2026-09-29 09:12,2026-09-30 08:00,human,,2026-10-01 14:00,email,no,no,solved,how-to,customer,4
+T-41202,Bryjaxbase,SMB,2026-09-29 18:24,2026-09-29 22:00,human,,2026-09-30 08:00,chat,no,no,solved,question,customer,5
+T-41203,Drowexly,Mid-market,2026-09-29 18:36,2026-09-29 22:24,human,,2026-09-30 14:24,chat,no,no,solved,how-to,customer,5
+T-41204,Drobrylabs,Enterprise,2026-09-29 23:24,2026-09-29 23:24,auto,2026-09-29 23:36,2026-10-01 05:36,email,no,no,solved,question,customer,
+T-41205,Rhonabhq,Enterprise,2026-09-30 00:12,2026-09-30 00:12,auto,2026-09-30 01:36,2026-10-01 07:36,phone,no,no,solved,question,customer,
+T-41206,Bryjaxbase,SMB,2026-09-30 00:48,2026-09-30 13:24,human,,2026-10-01 07:24,email,no,no,solved,how-to,customer,
+T-41207,Tortalcloud,Mid-market,2026-09-30 01:12,2026-09-30 09:00,human,,2026-10-01 01:00,chat,no,no,solved,bug,customer,4
+T-41208,Kailumhq,Mid-market,2026-09-30 05:12,2026-09-30 05:24,ai,2026-09-30 13:24,2026-10-01 02:24,chat,yes,no,solved,billing,customer,5
+T-41209,Fenmurhq,Mid-market,2026-09-30 07:00,2026-09-30 12:12,human,,2026-10-01 14:12,phone,no,no,solved,how-to,customer,5
+T-41210,Taljaxdev,SMB,2026-09-30 07:00,2026-09-30 07:12,ai,,2026-09-30 08:00,email,yes,yes,solved,how-to,customer,5
+T-41211,Quazetcloud,Enterprise,2026-09-30 12:24,2026-09-30 12:48,human,,2026-09-30 17:48,email,no,no,solved,question,customer,
+T-41212,Wexpixly,SMB,2026-09-30 12:36,2026-09-30 15:36,human,,2026-10-01 01:36,email,no,no,solved,bug,customer,
+T-41213,Cyndroai,SMB,2026-09-30 14:24,2026-09-30 14:36,ai,,2026-09-30 15:24,email,yes,yes,solved,bug,customer,
+T-41214,Rhopixops,Enterprise,2026-09-30 15:36,2026-09-30 15:36,auto,2026-09-30 16:12,2026-10-01 22:12,email,no,no,solved,how-to,customer,5
+T-41215,Quavelstack,Enterprise,2026-09-30 16:48,2026-09-30 17:00,ai,2026-09-30 19:12,2026-10-01 07:12,email,yes,no,solved,billing,customer,3
+T-41216,Kaimurdev,Enterprise,2026-09-30 21:12,2026-09-30 21:48,human,,2026-10-01 00:48,email,no,no,solved,billing,customer,4
+T-41217,Wexzetdev,SMB,2026-09-30 22:48,2026-09-30 23:00,ai,2026-10-01 05:48,2026-10-01 12:48,email,yes,no,solved,how-to,customer,
+T-41218,Jaxdroops,SMB,2026-10-01 01:24,2026-10-01 01:24,auto,2026-10-01 15:24,2026-10-02 20:24,chat,no,no,solved,question,customer,1
+T-41219,Orbbrydev,,2026-10-01 01:24,2026-10-01 13:24,human,,2026-10-02 03:24,chat,no,no,solved,billing,customer,5
+T-41220,Pixorbai,SMB,2026-10-01 01:36,2026-10-01 01:48,ai,2026-10-01 02:24,2026-10-01 20:24,chat,yes,no,solved,question,customer,
+T-41221,Zetrhoai,Mid-market,2026-10-01 03:36,2026-10-01 03:36,auto,2026-10-01 07:12,2026-10-01 18:12,chat,no,no,solved,question,customer,5
+T-41222,Velfenhq,SMB,2026-10-01 04:36,2026-10-02 02:36,human,,2026-10-02 05:36,phone,no,no,solved,question,customer,2
+T-41223,Lumvelbase,,2026-10-01 07:24,2026-10-01 07:36,ai,,2026-10-01 08:24,chat,yes,yes,solved,question,customer,5
+T-41224,Murtally,Enterprise,2026-10-01 08:12,2026-10-01 09:00,human,,2026-10-02 10:00,chat,no,no,solved,bug,customer,1
+T-41225,Rhoquastack,Enterprise,2026-10-01 09:00,2026-10-01 09:00,auto,2026-10-01 09:48,2026-10-02 07:48,email,no,no,solved,bug,customer,4
+T-41226,Ixlumbase,Mid-market,2026-10-01 10:00,2026-10-02 13:00,human,,2026-10-03 16:00,chat,no,no,solved,question,customer,
+T-41227,Quavelio,Enterprise,2026-10-01 11:00,2026-10-01 22:00,human,,2026-10-02 11:00,phone,no,no,solved,question,customer,1
+T-41228,Zetlumio,SMB,2026-10-01 11:12,2026-10-02 07:36,human,,2026-10-02 10:36,chat,no,no,solved,how-to,customer,1
+T-41229,Rhotorstack,SMB,2026-10-01 11:48,2026-10-01 15:24,human,,2026-10-02 03:24,chat,no,no,solved,question,customer,
+T-41230,Zetpixio,Mid-market,2026-10-01 13:24,2026-10-01 13:24,auto,2026-10-01 13:48,2026-10-01 23:48,phone,no,no,solved,billing,customer,4
+T-41231,Kailumhq,Mid-market,2026-10-01 14:36,2026-10-01 18:00,human,,2026-10-02 08:00,email,no,no,solved,how-to,customer,
+T-41232,Drojaxstack,Enterprise,2026-10-01 15:00,2026-10-01 15:12,ai,,2026-10-01 16:00,phone,yes,yes,solved,how-to,customer,
+T-41233,,,2026-10-01 18:24,2026-10-01 23:24,human,,2026-10-02 19:24,chat,no,no,solved,how-to,customer,
+T-41234,Wexrholy,SMB,2026-10-01 20:00,2026-10-01 20:00,auto,2026-10-02 12:48,2026-10-02 14:48,email,no,no,solved,how-to,customer,5
+T-41235,Qualumcloud,Enterprise,2026-10-01 21:24,2026-10-01 22:24,human,,2026-10-02 02:24,email,no,no,solved,how-to,customer,
+T-41236,Quapixai,,2026-10-01 23:24,2026-10-01 23:36,ai,,2026-10-02 00:24,email,yes,yes,solved,how-to,customer,5
+T-41237,,,2026-10-01 23:48,2026-10-02 07:48,human,,2026-10-03 07:48,chat,no,no,solved,question,customer,
+T-41238,Orblumbase,Enterprise,2026-10-02 01:36,2026-10-02 01:48,ai,,2026-10-02 02:36,chat,yes,yes,solved,question,customer,
+T-41239,Pixzetio,Enterprise,2026-10-02 05:00,2026-10-02 05:12,ai,2026-10-02 07:24,2026-10-02 10:24,email,yes,no,solved,how-to,customer,
+T-41240,Kaidrodev,SMB,2026-10-02 09:00,2026-10-05 05:12,human,,2026-10-06 04:12,chat,no,no,solved,question,customer,
+T-41241,Fenvelcloud,Mid-market,2026-10-02 09:12,2026-10-02 09:24,ai,,2026-10-02 10:12,email,yes,yes,solved,question,customer,5
+T-41242,Bryjaxbase,,2026-10-02 09:36,2026-10-05 01:00,human,,2026-10-06 02:00,chat,no,no,solved,question,customer,5
+T-41243,Drotorcloud,SMB,2026-10-02 09:48,2026-10-02 21:48,human,,2026-10-03 20:48,chat,no,no,solved,billing,customer,5
+T-41244,,,2026-10-02 22:36,2026-10-03 03:24,human,,2026-10-04 08:24,email,no,no,solved,question,customer,5
+T-41245,Velzetbase,Enterprise,2026-10-03 00:00,2026-10-05 00:12,human,,2026-10-05 05:12,email,no,no,solved,bug,customer,5
+T-41246,Mursenstack,Enterprise,2026-10-03 02:48,2026-10-05 01:12,human,,2026-10-05 03:12,chat,no,no,solved,billing,customer,
+T-41247,Rhodrostack,Enterprise,2026-10-03 10:12,2026-10-05 00:12,human,,2026-10-05 15:12,phone,no,no,solved,question,customer,
+T-41248,Orblumbase,Enterprise,2026-10-03 17:48,2026-10-05 01:48,human,,2026-10-05 06:48,chat,no,no,solved,how-to,customer,4
+T-41249,Qualumcloud,Enterprise,2026-10-03 18:48,2026-10-03 19:00,ai,,2026-10-03 19:48,email,yes,yes,solved,question,customer,5
+T-41250,Murtally,Enterprise,2026-10-04 11:00,2026-10-05 02:00,human,,2026-10-05 11:00,email,no,no,solved,question,customer,5
+T-41251,Rhozetops,Enterprise,2026-10-04 12:36,2026-10-04 12:36,auto,2026-10-05 01:24,2026-10-05 12:24,chat,no,no,solved,how-to,customer,
+T-41252,Rhoquastack,Enterprise,2026-10-04 21:48,2026-10-05 00:24,human,,2026-10-05 23:24,email,no,no,solved,question,customer,5
+T-41253,Bryrhocloud,Enterprise,2026-10-04 23:36,2026-10-05 02:12,human,,2026-10-06 00:12,phone,no,no,solved,question,customer,
+T-41254,Rhopixhq,Enterprise,2026-10-05 04:36,2026-10-05 06:36,human,,2026-10-05 18:36,chat,no,no,solved,question,customer,5
+T-41255,Jaxmurlabs,SMB,2026-10-05 05:48,2026-10-05 18:36,human,,2026-10-06 01:36,phone,no,no,solved,bug,customer,1
+T-41256,Torixstack,,2026-10-05 07:12,2026-10-05 07:24,ai,2026-10-05 11:36,2026-10-05 14:36,chat,yes,no,solved,bug,customer,5
+T-41257,Senpixdev,Enterprise,2026-10-05 08:36,2026-10-05 10:12,human,,2026-10-06 06:12,phone,no,no,solved,question,customer,5
+T-41258,Veljaxbase,Mid-market,2026-10-05 13:48,2026-10-05 15:00,human,,2026-10-06 06:00,email,no,no,solved,how-to,customer,
+T-41259,Qualumcloud,Enterprise,2026-10-05 17:48,2026-10-05 19:12,human,,2026-10-06 13:12,email,no,no,solved,question,customer,
+T-41260,Veljaxops,SMB,2026-10-06 00:48,2026-10-06 04:36,human,,2026-10-07 04:36,email,no,no,solved,question,customer,5
+T-41261,Kaifenio,Mid-market,2026-10-06 01:36,2026-10-06 06:36,human,,2026-10-06 20:36,chat,no,no,solved,question,customer,4
+T-41262,Cynjaxhq,Enterprise,2026-10-06 05:24,2026-10-06 05:24,auto,2026-10-06 06:00,2026-10-06 07:00,email,no,no,solved,question,customer,
+T-41263,Lumnabbase,SMB,2026-10-06 08:36,2026-10-07 00:36,human,,2026-10-07 02:36,email,no,no,solved,billing,customer,
+T-41264,Rhopixops,Enterprise,2026-10-06 08:36,2026-10-06 08:48,ai,,2026-10-06 09:36,phone,yes,yes,solved,question,customer,4
+T-41265,Velzetio,Enterprise,2026-10-06 08:36,2026-10-06 09:48,human,,2026-10-06 19:48,chat,no,no,solved,question,customer,4
+T-41266,Kairhocloud,Enterprise,2026-10-06 10:24,2026-10-06 13:00,human,,2026-10-06 23:00,email,no,no,solved,question,customer,2
+T-41267,Pixnabai,SMB,2026-10-06 10:48,2026-10-07 03:00,human,,2026-10-08 08:00,email,no,no,solved,billing,customer,4
+T-41268,Zetkaicloud,SMB,2026-10-06 14:00,2026-10-06 17:24,human,,2026-10-06 19:24,chat,no,no,solved,question,customer,
+T-41269,Kaisenai,SMB,2026-10-06 15:36,2026-10-06 16:48,human,,2026-10-07 12:48,phone,no,no,solved,bug,customer,
+T-41270,Quavelio,Enterprise,2026-10-06 20:36,2026-10-06 22:24,human,,2026-10-07 02:24,phone,no,no,solved,how-to,customer,
+T-41271,,,2026-10-06 22:36,2026-10-06 23:00,human,,2026-10-08 05:00,phone,no,no,solved,bug,customer,
+T-41272,Zetpixio,Mid-market,2026-10-07 04:12,2026-10-07 05:24,human,,2026-10-07 12:24,chat,no,no,solved,question,customer,
+T-41273,Rhowexcloud,SMB,2026-10-07 09:48,2026-10-07 11:24,human,,2026-10-08 03:24,chat,no,no,solved,how-to,customer,5
+T-41274,Fennablabs,SMB,2026-10-07 13:12,2026-10-08 09:00,human,,2026-10-09 15:00,chat,no,no,solved,question,customer,
+T-41275,Lumnabbase,SMB,2026-10-07 16:36,2026-10-07 16:36,auto,2026-10-07 19:36,2026-10-08 22:36,email,no,no,solved,question,customer,4
+T-41276,Zetlumhq,,2026-10-08 00:48,2026-10-08 14:00,human,,2026-10-09 04:00,chat,no,no,solved,bug,customer,
+T-41277,Lumsenio,Enterprise,2026-10-08 01:12,2026-10-08 01:12,auto,2026-10-08 02:12,2026-10-08 20:12,chat,no,no,solved,question,customer,
+T-41278,Rhopixhq,Enterprise,2026-10-08 04:24,2026-10-08 06:12,human,,2026-10-09 01:12,phone,no,no,solved,question,customer,5
+T-41279,Taljaxdev,,2026-10-08 05:12,2026-10-08 13:48,human,,2026-10-09 08:48,chat,no,no,solved,bug,customer,4
+T-41280,Senpixai,Mid-market,2026-10-08 05:36,2026-10-08 05:48,ai,2026-10-08 09:36,2026-10-09 12:36,email,yes,no,solved,how-to,customer,1
+T-41281,Pixwexops,SMB,2026-10-08 05:48,2026-10-08 08:12,human,,2026-10-09 11:12,chat,no,no,solved,question,customer,5
+T-41282,Orblumbase,Enterprise,2026-10-08 08:24,2026-10-08 10:12,human,,2026-10-09 08:12,chat,no,no,solved,question,customer,4
+T-41283,Kaisencloud,Mid-market,2026-10-08 09:12,2026-10-08 09:24,ai,2026-10-08 11:48,2026-10-09 13:48,chat,yes,no,solved,bug,customer,4
+T-41284,Murtorlabs,Enterprise,2026-10-08 11:24,2026-10-08 11:24,auto,2026-10-08 13:36,2026-10-08 21:36,email,no,no,solved,question,customer,2
+T-41285,Murtally,Enterprise,2026-10-08 18:12,2026-10-08 19:24,human,,2026-10-10 01:24,email,no,no,solved,how-to,customer,2
+T-41286,Drobrylabs,Enterprise,2026-10-09 00:12,2026-10-09 00:24,ai,,2026-10-09 01:12,phone,yes,yes,solved,question,customer,
+T-41287,Wextorlabs,Mid-market,2026-10-09 02:36,2026-10-09 04:00,human,,2026-10-09 22:00,chat,no,no,solved,billing,customer,5
+T-41288,Wexixio,Enterprise,2026-10-09 03:00,2026-10-09 03:00,auto,2026-10-09 05:00,2026-10-10 10:00,chat,no,no,solved,question,customer,
+T-41289,Mursenstack,Enterprise,2026-10-09 04:00,2026-10-09 05:24,human,,2026-10-09 08:24,chat,no,no,solved,question,customer,5
+T-41290,Bryrholabs,Mid-market,2026-10-09 04:12,2026-10-09 04:12,auto,2026-10-09 08:00,2026-10-09 09:00,chat,no,no,solved,billing,customer,
+T-41291,Zetkaiai,SMB,2026-10-09 08:12,2026-10-09 13:24,human,,2026-10-10 07:24,chat,no,no,solved,bug,customer,4
+T-41292,Kaiixcloud,SMB,2026-10-09 08:24,2026-10-09 11:00,human,,2026-10-09 20:00,email,no,no,solved,billing,customer,
+T-41293,Dromurcloud,Mid-market,2026-10-09 08:36,2026-10-09 09:12,human,,2026-10-10 09:12,email,no,no,solved,bug,customer,1
+T-41294,Wexzetdev,SMB,2026-10-09 08:36,2026-10-09 08:48,ai,,2026-10-09 09:36,phone,yes,yes,solved,question,customer,5
+T-41295,Lumtally,Mid-market,2026-10-09 11:24,2026-10-09 11:24,auto,2026-10-09 19:36,2026-10-10 16:36,chat,no,no,solved,billing,customer,
+T-41296,,,2026-10-09 18:00,2026-10-09 23:12,human,,2026-10-11 04:12,chat,no,no,solved,billing,customer,5
+T-41297,Veltorcloud,,2026-10-09 18:12,2026-10-09 18:12,auto,2026-10-12 15:36,2026-10-13 08:36,phone,no,no,solved,question,customer,5
+T-41298,Rhotorstack,SMB,2026-10-09 18:36,2026-10-09 18:48,ai,2026-10-12 01:36,2026-10-13 03:36,chat,yes,no,solved,question,customer,
+T-41299,Pixzetio,Enterprise,2026-10-09 21:48,2026-10-09 23:00,human,,2026-10-11 01:00,chat,no,no,solved,bug,customer,3
+T-41300,,,2026-10-11 00:12,2026-10-11 05:12,human,,2026-10-11 23:12,email,no,no,solved,question,customer,3
+T-41301,,,2026-10-11 09:48,2026-10-11 14:12,human,,2026-10-12 15:12,chat,no,no,solved,question,customer,5
+T-41302,,,2026-10-11 15:24,2026-10-11 18:12,human,,2026-10-12 13:12,email,no,no,solved,billing,customer,2
+T-41303,Senpixdev,Enterprise,2026-10-12 05:24,2026-10-12 06:12,human,,2026-10-13 02:12,chat,no,no,solved,billing,customer,
+T-41304,Pixzetio,,2026-10-12 08:24,2026-10-12 08:48,human,,2026-10-13 09:48,email,no,no,solved,how-to,customer,4
+T-41305,Zetmurops,Mid-market,2026-10-12 09:24,2026-10-12 11:24,human,,2026-10-13 09:24,chat,no,no,solved,question,customer,
+T-41306,Bryrhocloud,Enterprise,2026-10-12 10:00,2026-10-12 11:36,human,,2026-10-13 14:36,email,no,no,solved,question,customer,4
+T-41307,Pixorbops,Mid-market,2026-10-12 15:00,2026-10-12 15:48,human,,2026-10-12 16:48,email,no,no,solved,how-to,customer,
+T-41308,Mursenstack,Enterprise,2026-10-12 16:36,2026-10-12 16:36,auto,2026-10-12 17:24,2026-10-12 19:24,chat,no,no,solved,question,customer,
+T-41309,Quavelstack,Enterprise,2026-10-12 20:12,2026-10-12 21:48,human,,2026-10-12 23:48,email,no,no,solved,bug,customer,5
+T-41310,Velzetio,Enterprise,2026-10-12 23:24,2026-10-13 00:24,human,,2026-10-13 12:24,chat,no,no,solved,billing,customer,3
+T-41311,Orblumbase,Enterprise,2026-10-13 02:24,2026-10-13 02:24,auto,2026-10-13 04:00,2026-10-13 23:00,chat,no,no,solved,how-to,customer,
+T-41312,Kaifenops,Mid-market,2026-10-13 02:48,2026-10-13 03:00,ai,2026-10-13 08:48,2026-10-14 13:48,chat,yes,no,solved,billing,customer,4
+T-41313,Velzetio,Enterprise,2026-10-13 06:00,2026-10-13 06:12,ai,,2026-10-13 07:00,email,yes,yes,solved,billing,customer,5
+T-41314,Bryrhocloud,,2026-10-13 08:48,2026-10-13 09:00,ai,2026-10-13 10:00,2026-10-14 14:00,email,yes,no,solved,question,customer,
+T-41315,Jaxrhostack,,2026-10-13 09:12,2026-10-13 12:36,human,,2026-10-13 22:36,chat,no,no,solved,how-to,customer,
+T-41316,Quavelio,SMB,2026-10-13 11:00,2026-10-13 21:00,human,,2026-10-14 00:00,chat,no,no,solved,question,customer,4
+T-41317,Kairhocloud,,2026-10-13 12:24,2026-10-13 13:24,human,,2026-10-13 17:24,email,no,no,solved,bug,customer,
+T-41318,Ixtalai,Mid-market,2026-10-13 12:36,2026-10-13 16:48,human,,2026-10-14 06:48,email,no,no,solved,billing,customer,
+T-41319,Talpixio,SMB,2026-10-13 13:36,2026-10-13 13:48,ai,2026-10-13 17:00,2026-10-14 06:00,email,yes,no,solved,question,customer,4
+T-41320,,,2026-10-13 14:12,2026-10-13 19:00,human,,2026-10-14 17:00,chat,no,no,solved,question,customer,
+T-41321,Cynkaiops,Mid-market,2026-10-13 19:12,2026-10-13 23:12,human,,2026-10-15 03:12,chat,no,no,solved,question,customer,5
+T-41322,Kaitorbase,SMB,2026-10-13 19:48,2026-10-14 04:36,human,,2026-10-14 10:36,email,no,no,solved,how-to,customer,
+T-41323,Rhopixhq,Enterprise,2026-10-14 02:24,2026-10-14 02:48,human,,2026-10-14 09:48,chat,no,no,solved,question,customer,4
+T-41324,Rhodrostack,Enterprise,2026-10-14 09:00,2026-10-14 09:00,auto,2026-10-14 19:00,2026-10-15 01:00,chat,no,no,solved,billing,customer,
+T-41325,Quavelio,Enterprise,2026-10-14 10:00,,,,2026-10-14 11:00,chat,no,no,closed,question,customer,
+T-41326,Torzetcloud,Mid-market,2026-10-14 10:36,2026-10-14 11:36,human,,2026-10-15 12:36,email,no,no,solved,billing,customer,3
+T-41327,Drojaxstack,Enterprise,2026-10-14 11:36,2026-10-14 12:36,human,,2026-10-14 20:36,email,no,no,solved,question,customer,
+T-41328,Pixvelhq,SMB,2026-10-14 15:48,2026-10-14 16:00,ai,2026-10-15 09:12,2026-10-16 08:12,chat,yes,no,solved,question,customer,
+T-41329,Velzetio,Enterprise,2026-10-14 16:12,2026-10-14 17:00,human,,2026-10-15 21:00,phone,no,no,solved,question,customer,1
+T-41330,Droquaai,SMB,2026-10-14 17:48,2026-10-15 10:24,human,,2026-10-16 02:24,chat,no,no,solved,billing,customer,5
+T-41331,Quaixdev,,2026-10-15 00:24,2026-10-15 00:36,ai,2026-10-15 08:36,2026-10-15 12:36,phone,yes,no,solved,question,customer,4
+T-41332,Lumsenio,Enterprise,2026-10-15 10:00,2026-10-15 18:24,human,,2026-10-16 07:24,chat,no,no,solved,question,customer,5
+T-41333,Murixai,Mid-market,2026-10-15 11:12,2026-10-15 14:36,human,,2026-10-16 13:36,chat,no,no,solved,how-to,customer,
+T-41334,Dromurlabs,Mid-market,2026-10-15 11:36,2026-10-15 16:24,human,,2026-10-16 22:24,phone,no,no,solved,bug,customer,
+T-41335,Orbcyndev,SMB,2026-10-15 14:24,2026-10-15 14:24,auto,2026-10-16 08:36,2026-10-16 16:36,chat,no,no,solved,how-to,customer,
+T-41336,Murcynhq,SMB,2026-10-15 14:48,2026-10-15 15:00,ai,2026-10-16 11:00,2026-10-17 11:00,email,yes,no,solved,bug,customer,
+T-41337,Quavelstack,Enterprise,2026-10-15 16:36,2026-10-15 16:36,auto,2026-10-15 16:48,2026-10-16 00:48,chat,no,no,solved,question,customer,5
+T-41338,Wextalio,,2026-10-15 19:36,2026-10-15 19:48,ai,2026-10-15 19:48,2026-10-16 10:48,phone,yes,no,solved,how-to,customer,
+T-41339,Pixorbai,SMB,2026-10-15 20:48,2026-10-15 21:00,human,,2026-10-16 13:00,chat,no,no,solved,billing,customer,
+T-41340,Quavelstack,Enterprise,2026-10-15 22:12,2026-10-16 00:12,human,,2026-10-16 05:12,phone,no,no,solved,question,customer,5
+T-41341,,,2026-10-16 00:24,2026-10-16 02:48,human,,2026-10-17 05:48,phone,no,no,solved,question,customer,5
+T-41342,Veldrobase,Mid-market,2026-10-16 05:12,2026-10-16 08:00,human,,2026-10-17 12:00,email,no,no,solved,bug,customer,5
+T-41343,Zetlumio,,2026-10-16 08:00,2026-10-19 04:24,human,,2026-10-20 05:24,chat,no,no,solved,bug,customer,
+T-41344,Cynjaxhq,,2026-10-16 10:24,2026-10-16 10:24,auto,2026-10-16 13:00,2026-10-17 01:00,phone,no,no,solved,question,customer,
+T-41345,Talorbbase,SMB,2026-10-16 11:12,2026-10-16 11:24,ai,,2026-10-16 12:12,chat,yes,yes,solved,question,customer,4
+T-41346,Quatorops,SMB,2026-10-16 12:12,2026-10-19 09:36,human,,2026-10-19 13:36,phone,no,no,solved,question,customer,
+T-41347,Murixdev,Mid-market,2026-10-16 12:24,2026-10-16 12:36,ai,2026-10-16 16:00,2026-10-17 03:00,email,yes,no,solved,bug,customer,5
+T-41348,Nabtorcloud,,2026-10-16 14:12,2026-10-16 14:36,human,,2026-10-17 16:36,phone,no,no,solved,billing,customer,
+T-41349,Rhonabhq,Enterprise,2026-10-16 20:36,2026-10-16 20:48,human,,2026-10-17 14:48,chat,no,no,solved,how-to,customer,4
+T-41350,,,2026-10-16 21:12,2026-10-16 22:00,human,,2026-10-17 22:00,email,no,no,solved,billing,customer,5
+T-41351,Murtorlabs,Enterprise,2026-10-16 22:24,2026-10-16 23:12,human,,2026-10-18 01:12,phone,no,no,solved,question,customer,
+T-41352,Senpixai,Mid-market,2026-10-16 23:48,2026-10-19 06:12,human,,2026-10-20 00:12,phone,no,no,solved,bug,customer,4
+T-41353,Rhodrostack,Enterprise,2026-10-17 07:00,2026-10-19 01:12,human,,2026-10-19 14:12,chat,no,no,solved,question,customer,5
+T-41354,Orblumbase,Enterprise,2026-10-17 08:12,2026-10-17 08:24,ai,2026-10-19 01:36,2026-10-20 02:36,chat,yes,no,solved,question,customer,
+T-41355,Quavelstack,Enterprise,2026-10-17 09:36,2026-10-17 09:36,auto,2026-10-19 00:36,2026-10-19 21:36,chat,no,no,solved,question,customer,5
+T-41356,Rhodrostack,Enterprise,2026-10-17 10:12,2026-10-19 00:24,human,,2026-10-19 21:24,email,no,no,solved,bug,customer,
+T-41357,Velzetio,Enterprise,2026-10-17 14:48,2026-10-17 15:00,ai,,2026-10-17 15:48,phone,yes,yes,solved,question,customer,
+T-41358,,,2026-10-17 18:12,2026-10-17 22:36,human,,2026-10-19 00:36,chat,no,no,solved,question,customer,
+T-41359,Rhoquastack,Enterprise,2026-10-18 03:48,2026-10-19 01:00,human,,2026-10-19 23:00,chat,no,no,solved,question,customer,4
+T-41360,Wexixio,Enterprise,2026-10-18 19:12,2026-10-19 00:24,human,,2026-10-19 19:24,chat,no,no,solved,billing,customer,5
+T-41361,Rhoquastack,Enterprise,2026-10-19 00:12,2026-10-19 00:24,human,,2026-10-19 04:24,email,no,no,solved,billing,customer,
+T-41362,Wexsenops,SMB,2026-10-19 00:48,2026-10-19 00:48,auto,2026-10-19 01:36,2026-10-19 12:36,chat,no,no,solved,question,customer,4
+T-41363,Zetlumio,SMB,2026-10-19 01:48,2026-10-19 10:36,human,,2026-10-20 00:36,chat,no,no,solved,how-to,customer,3
+T-41364,Mursenstack,Enterprise,2026-10-19 02:36,2026-10-19 02:36,auto,2026-10-19 04:24,2026-10-19 21:24,email,no,no,solved,how-to,customer,3
+T-41365,Cynjaxhq,Enterprise,2026-10-19 07:36,2026-10-19 07:48,ai,,2026-10-19 08:36,chat,yes,yes,solved,question,customer,2
+T-41366,Torzetcloud,Mid-market,2026-10-19 08:12,2026-10-19 08:24,ai,2026-10-19 10:00,2026-10-19 13:00,email,yes,no,solved,billing,customer,4
+T-41367,Taltorbase,Mid-market,2026-10-19 11:36,2026-10-19 18:36,human,,2026-10-20 07:36,email,no,no,solved,question,customer,5
+T-41368,Veldrocloud,SMB,2026-10-19 11:48,2026-10-19 11:48,auto,2026-10-20 02:48,2026-10-20 04:48,chat,no,no,solved,question,customer,
+T-41369,Lumvelbase,,2026-10-19 15:00,2026-10-19 15:12,ai,2026-10-20 08:48,2026-10-20 23:48,email,yes,no,solved,billing,customer,
+T-41370,Drobrylabs,Enterprise,2026-10-19 21:24,2026-10-19 21:36,ai,2026-10-19 21:36,2026-10-19 23:36,email,yes,no,solved,question,customer,4
+T-41371,Cynjaxhq,,2026-10-19 22:00,2026-10-19 23:00,human,,2026-10-20 06:00,email,no,no,solved,question,customer,
+T-41372,Orblumbase,Enterprise,2026-10-19 22:48,2026-10-19 23:00,ai,2026-10-20 01:12,2026-10-21 04:12,chat,yes,no,solved,bug,customer,
+T-41373,Cynorbstack,SMB,2026-10-20 00:24,2026-10-20 00:24,auto,2026-10-20 08:12,2026-10-20 18:12,email,no,no,solved,bug,customer,5
+T-41374,Wexfenai,SMB,2026-10-20 01:48,2026-10-20 01:48,auto,2026-10-20 16:12,2026-10-21 19:12,email,no,no,solved,how-to,customer,4
+T-41375,Cynorbstack,SMB,2026-10-20 02:12,2026-10-20 02:24,ai,2026-10-21 03:00,2026-10-21 04:00,email,yes,no,solved,bug,customer,5
+T-41376,Cynjaxhq,Enterprise,2026-10-20 03:36,2026-10-20 05:12,human,,2026-10-20 09:12,phone,no,no,solved,question,customer,4
+T-41377,Lumsenio,Enterprise,2026-10-20 04:24,2026-10-20 04:36,ai,,2026-10-20 05:24,email,yes,yes,solved,question,customer,4
+T-41378,Ixsenio,SMB,2026-10-20 04:36,2026-10-20 04:36,auto,2026-10-20 19:00,2026-10-21 14:00,email,no,no,solved,how-to,customer,4
+T-41379,Orbsenstack,Mid-market,2026-10-20 07:48,2026-10-20 08:00,ai,,2026-10-20 08:48,chat,yes,yes,solved,question,customer,1
+T-41380,Rhodrostack,Enterprise,2026-10-20 08:48,2026-10-20 08:48,auto,2026-10-20 10:48,2026-10-20 20:48,chat,no,no,solved,question,customer,4
+T-41381,Orbveldev,Mid-market,2026-10-20 11:24,2026-10-20 11:36,ai,,2026-10-20 12:24,chat,yes,yes,solved,bug,customer,
+T-41382,Qualumcloud,Enterprise,2026-10-20 19:24,2026-10-20 21:24,human,,2026-10-21 05:24,chat,no,no,solved,how-to,customer,
+T-41383,Drojaxstack,Enterprise,2026-10-20 21:00,2026-10-20 23:12,human,,2026-10-21 15:12,chat,no,no,solved,bug,customer,3
+T-41384,Kaidrodev,SMB,2026-10-20 22:00,2026-10-20 23:12,human,,2026-10-21 08:12,email,no,no,solved,question,customer,
+T-41385,Rhopixops,Enterprise,2026-10-20 22:48,2026-10-20 23:24,human,,2026-10-21 05:24,chat,no,no,solved,question,customer,5
+T-41386,Torkaiops,SMB,2026-10-20 23:00,2026-10-20 23:00,auto,2026-10-21 09:48,2026-10-22 00:48,email,no,no,solved,question,customer,
+T-41387,Kairhocloud,Enterprise,2026-10-21 02:00,2026-10-21 02:12,ai,,2026-10-21 03:00,email,yes,yes,solved,billing,customer,2
+T-41388,Ixzetstack,Enterprise,2026-10-21 06:48,2026-10-21 06:48,auto,2026-10-21 09:12,2026-10-21 17:12,email,no,no,solved,question,customer,4
+T-41389,Drowexly,Mid-market,2026-10-21 10:00,2026-10-21 10:12,ai,,2026-10-21 11:00,email,yes,yes,solved,question,customer,
+T-41390,Pixixstack,Mid-market,2026-10-21 10:48,2026-10-21 12:36,human,,2026-10-21 16:36,chat,no,no,solved,question,customer,5
+T-41391,Lumvelhq,Mid-market,2026-10-21 13:12,2026-10-21 13:12,auto,2026-10-21 16:48,2026-10-22 06:48,phone,no,no,solved,how-to,customer,
+T-41392,Rhoquastack,Enterprise,2026-10-21 14:24,2026-10-21 14:36,ai,2026-10-21 16:00,2026-10-22 16:00,email,yes,no,solved,question,customer,5
+T-41393,Taljaxdev,SMB,2026-10-21 23:12,2026-10-22 19:12,human,,2026-10-23 18:12,chat,no,no,solved,billing,customer,4
+T-41394,Tororbstack,SMB,2026-10-22 00:24,2026-10-22 00:24,auto,2026-10-22 01:12,2026-10-23 06:12,email,no,no,solved,question,customer,1
+T-41395,Nabtaldev,Mid-market,2026-10-22 04:12,2026-10-22 12:24,human,,2026-10-22 19:24,phone,no,no,solved,question,customer,
+T-41396,Rhozetops,Enterprise,2026-10-22 05:12,2026-10-22 05:24,human,,2026-10-23 02:24,email,no,no,solved,billing,customer,
+T-41397,,,2026-10-22 06:36,2026-10-22 07:24,human,,2026-10-23 11:24,phone,no,no,solved,how-to,customer,
+T-41398,Wexpixly,SMB,2026-10-22 08:24,2026-10-22 08:36,human,,2026-10-23 06:36,email,no,no,solved,question,customer,
+T-41399,Cynorbdev,SMB,2026-10-22 12:36,2026-10-23 03:00,human,,2026-10-24 06:00,email,no,no,solved,question,customer,
+T-41400,Drowexly,Mid-market,2026-10-22 13:12,2026-10-22 18:24,human,,2026-10-23 07:24,email,no,no,solved,how-to,customer,4
+T-41401,Kaiwexstack,Mid-market,2026-10-22 15:00,2026-10-22 16:48,human,,2026-10-23 13:48,phone,no,no,solved,question,customer,5
+T-41402,Wextorlabs,Mid-market,2026-10-22 15:36,2026-10-22 15:48,ai,2026-10-22 18:48,2026-10-23 08:48,email,yes,no,solved,bug,customer,5
+T-41403,Kairhocloud,Enterprise,2026-10-22 18:00,2026-10-22 18:12,human,,2026-10-23 22:12,chat,no,no,solved,bug,customer,
+T-41404,Velbrycloud,SMB,2026-10-22 19:48,2026-10-22 20:00,ai,2026-10-23 04:36,2026-10-24 08:36,phone,yes,no,solved,bug,customer,
+T-41405,,,2026-10-22 22:12,2026-10-23 03:48,human,,2026-10-24 05:48,email,no,no,solved,question,customer,4
+T-41406,Rhonabhq,Enterprise,2026-10-23 05:48,2026-10-23 06:00,ai,2026-10-23 07:48,2026-10-23 13:48,email,yes,no,solved,how-to,customer,
+T-41407,Wexzetdev,SMB,2026-10-23 08:24,2026-10-23 08:36,ai,2026-10-23 18:24,2026-10-23 22:24,phone,yes,no,solved,question,customer,
+T-41408,Veldrobase,Mid-market,2026-10-23 10:36,2026-10-23 18:36,human,,2026-10-24 22:36,email,no,no,solved,question,customer,
+T-41409,Ixsenio,SMB,2026-10-23 15:24,2026-10-23 18:00,human,,2026-10-23 22:00,chat,no,no,solved,question,customer,
+T-41410,Senwexai,,2026-10-23 16:00,2026-10-23 16:00,auto,2026-10-23 16:36,2026-10-24 02:36,email,no,no,solved,bug,customer,
+T-41411,Rhopixhq,Enterprise,2026-10-24 00:24,2026-10-26 02:00,human,,2026-10-27 01:00,chat,no,no,solved,bug,customer,4
+T-41412,Wexixio,Enterprise,2026-10-24 03:12,2026-10-26 00:24,human,,2026-10-26 23:24,chat,no,no,solved,question,customer,4
+T-41413,Velzetbase,Enterprise,2026-10-24 04:36,2026-10-26 00:36,human,,2026-10-26 08:36,email,no,no,solved,question,customer,4
+T-41414,Orblumbase,,2026-10-24 07:24,2026-10-26 02:12,human,,2026-10-26 22:12,phone,no,no,solved,question,customer,
+T-41415,Orblumbase,Enterprise,2026-10-24 10:12,2026-10-24 10:24,ai,2026-10-26 01:24,2026-10-26 09:24,email,yes,no,solved,question,customer,5
+T-41416,Cynjaxhq,Enterprise,2026-10-24 15:36,2026-10-26 02:00,human,,2026-10-27 08:00,phone,no,no,solved,question,customer,5
+T-41417,Kairhocloud,Enterprise,2026-10-24 16:24,2026-10-26 01:48,human,,2026-10-26 10:48,chat,no,no,solved,question,customer,5
+T-41418,Velzetio,Enterprise,2026-10-24 23:12,2026-10-26 01:36,human,,2026-10-26 19:36,email,no,no,solved,billing,customer,
+T-41419,,,2026-10-25 00:48,2026-10-25 07:36,human,,2026-10-25 15:36,chat,no,no,solved,how-to,customer,5
+T-41420,Murtorlabs,Enterprise,2026-10-25 19:12,2026-10-26 02:00,human,,2026-10-26 10:00,email,no,no,solved,question,customer,
+T-41421,Qualumcloud,Enterprise,2026-10-25 20:48,2026-10-25 21:00,ai,,2026-10-25 21:48,phone,yes,yes,solved,how-to,customer,
+T-41422,Quapixai,,2026-10-25 23:00,2026-10-25 23:12,ai,,2026-10-26 00:00,email,yes,yes,solved,question,customer,5
+T-41423,Rhozetops,Enterprise,2026-10-25 23:36,2026-10-25 23:48,ai,,2026-10-26 00:36,email,yes,yes,solved,question,customer,4
+T-41424,Rhopixops,Enterprise,2026-10-26 00:48,2026-10-26 01:00,human,,2026-10-26 21:00,email,no,no,solved,question,customer,
+T-41425,Velzetio,Enterprise,2026-10-26 02:00,2026-10-26 02:00,auto,2026-10-26 04:12,2026-10-27 02:12,email,no,no,solved,question,customer,3
+T-41426,Ixlumcloud,SMB,2026-10-26 02:36,2026-10-26 02:36,auto,2026-10-26 09:36,2026-10-26 22:36,chat,no,no,solved,bug,customer,2
+T-41427,Pixorbops,,2026-10-26 03:00,2026-10-26 03:12,ai,,2026-10-26 04:00,email,yes,yes,solved,question,customer,5
+T-41428,Orbkaicloud,SMB,2026-10-26 05:24,2026-10-26 05:36,ai,,2026-10-26 06:24,chat,yes,yes,solved,bug,customer,
+T-41429,Bryrhocloud,Enterprise,2026-10-26 11:12,2026-10-26 11:12,auto,2026-10-26 12:36,2026-10-27 10:36,chat,no,no,solved,bug,customer,
+T-41430,Jaxwexhq,Mid-market,2026-10-26 13:00,2026-10-26 14:36,human,,2026-10-27 09:36,email,no,no,solved,question,customer,
+T-41431,Kaisenai,SMB,2026-10-26 15:48,2026-10-26 19:36,human,,2026-10-27 15:36,email,no,no,solved,billing,customer,
+T-41432,Drobrylabs,Enterprise,2026-10-26 17:00,2026-10-26 19:12,human,,2026-10-26 21:12,email,no,no,solved,question,customer,
+T-41433,Jaxlumbase,Mid-market,2026-10-26 17:36,2026-10-26 17:36,auto,2026-10-26 22:12,2026-10-27 06:12,chat,no,no,solved,question,customer,4
+T-41434,Quacynstack,Mid-market,2026-10-26 18:48,2026-10-26 21:36,human,,2026-10-27 01:36,phone,no,no,solved,question,customer,5
+T-41435,,,2026-10-26 21:48,2026-10-27 01:48,human,,2026-10-27 19:48,email,no,no,solved,billing,customer,
+T-41436,Zetmurops,Mid-market,2026-10-27 02:48,2026-10-27 03:00,ai,2026-10-27 04:00,2026-10-27 15:00,phone,yes,no,solved,billing,customer,
+T-41437,Fenorbhq,,2026-10-27 10:36,2026-10-27 10:48,ai,2026-10-27 13:00,2026-10-28 04:00,email,yes,no,solved,how-to,customer,1
+T-41438,Rhonabhq,Enterprise,2026-10-27 11:00,2026-10-27 20:00,human,,2026-10-28 09:00,email,no,no,solved,how-to,customer,4
+T-41439,Lumvelhq,Mid-market,2026-10-27 13:00,2026-10-27 13:00,auto,2026-10-27 19:00,2026-10-28 12:00,chat,no,no,solved,billing,customer,
+T-41440,Zetrhodev,SMB,2026-10-27 13:24,2026-10-27 13:36,ai,2026-10-27 21:48,2026-10-27 22:48,phone,yes,no,solved,billing,customer,
+T-41441,Bryrhocloud,Enterprise,2026-10-27 14:00,2026-10-27 16:36,human,,2026-10-28 03:36,email,no,no,solved,question,customer,4
+T-41442,Naborblabs,SMB,2026-10-27 15:36,2026-10-27 15:48,ai,2026-10-28 11:12,2026-10-29 01:12,chat,yes,no,solved,billing,customer,
+T-41443,Kaisenly,SMB,2026-10-27 17:24,2026-10-27 22:00,human,,2026-10-28 07:00,email,no,no,solved,bug,customer,
+T-41444,Rhodrostack,Enterprise,2026-10-28 06:24,2026-10-28 06:36,ai,2026-10-28 07:24,2026-10-28 22:24,chat,yes,no,solved,how-to,customer,
+T-41445,Lumvelhq,Mid-market,2026-10-28 06:48,2026-10-28 07:00,ai,,2026-10-28 07:48,email,yes,yes,solved,bug,customer,5
+T-41446,,,2026-10-28 08:24,2026-10-28 10:24,human,,2026-10-29 01:24,chat,no,no,solved,bug,customer,
+T-41447,Pixzetio,Enterprise,2026-10-28 19:12,2026-10-28 19:48,human,,2026-10-29 18:48,phone,no,no,solved,question,customer,
+T-41448,,,2026-10-28 20:24,2026-10-28 21:36,human,,2026-10-29 12:36,email,no,no,solved,question,customer,5
+T-41449,Drozetio,Mid-market,2026-10-28 23:00,2026-10-28 23:00,auto,2026-10-29 03:24,2026-10-29 21:24,phone,no,no,solved,billing,customer,2
+T-41450,Wexrholy,SMB,2026-10-28 23:24,2026-10-29 14:48,human,,2026-10-30 16:48,email,no,no,solved,bug,customer,
+T-41451,Jaxrhostack,Mid-market,2026-10-29 00:24,2026-10-29 00:36,ai,,2026-10-29 01:24,email,yes,yes,solved,billing,customer,
+T-41452,Murnabdev,Mid-market,2026-10-29 01:36,2026-10-29 01:36,auto,2026-10-29 05:00,2026-10-30 00:00,email,no,no,solved,question,customer,
+T-41453,,,2026-10-29 03:36,2026-10-29 06:48,human,,2026-10-30 05:48,email,no,no,solved,bug,customer,
+T-41454,,,2026-10-29 03:48,2026-10-29 09:48,human,,2026-10-30 12:48,email,no,no,solved,billing,customer,5
+T-41455,,,2026-10-29 03:48,2026-10-29 09:48,human,,2026-10-30 03:48,phone,no,no,solved,bug,customer,
+T-41456,Ixzetstack,,2026-10-29 03:48,2026-10-29 04:00,ai,2026-10-29 04:36,2026-10-29 22:36,email,yes,no,solved,billing,customer,
+T-41457,Cynnabhq,SMB,2026-10-29 04:36,2026-10-29 12:24,human,,2026-10-30 16:24,email,no,no,solved,bug,customer,4
+T-41458,Murnabcloud,SMB,2026-10-29 05:24,2026-10-29 15:24,human,,2026-10-29 22:24,phone,no,no,solved,bug,customer,5
+T-41459,Velzetbase,Enterprise,2026-10-29 06:36,2026-10-29 06:48,ai,,2026-10-29 07:36,email,yes,yes,solved,question,customer,5
+T-41460,Rhodrostack,Enterprise,2026-10-29 07:24,2026-10-29 08:12,human,,2026-10-29 12:12,email,no,no,solved,question,customer,
+T-41461,Kairhocloud,Enterprise,2026-10-29 07:36,2026-10-29 08:00,human,,2026-10-30 04:00,chat,no,no,solved,bug,customer,
+T-41462,Bryrhocloud,Enterprise,2026-10-29 11:00,2026-10-29 11:12,ai,2026-10-30 00:00,2026-10-31 04:00,chat,yes,no,solved,question,customer,
+T-41463,Murnabcloud,,2026-10-29 14:00,2026-10-29 14:00,auto,2026-10-29 21:48,2026-10-30 18:48,email,no,no,solved,billing,customer,4
+T-41464,Ixtorlabs,SMB,2026-10-29 19:48,2026-10-29 21:00,human,,2026-10-30 04:00,email,no,no,solved,question,customer,4
+T-41465,Lumvelhq,Mid-market,2026-10-29 20:36,2026-10-30 02:24,human,,2026-10-31 05:24,email,no,no,solved,bug,customer,
+T-41466,Sennably,Mid-market,2026-10-29 22:48,2026-10-29 22:48,auto,2026-10-30 01:24,2026-10-31 01:24,phone,no,no,solved,question,customer,
+T-41467,,,2026-10-30 01:24,2026-10-30 01:48,human,,2026-10-30 06:48,email,no,no,solved,billing,customer,
+T-41468,Pixzetio,Enterprise,2026-10-30 02:12,2026-10-30 02:24,ai,,2026-10-30 03:12,email,yes,yes,solved,question,customer,5
+T-41469,Cynorbstack,,2026-10-30 02:48,2026-10-30 22:24,human,,2026-10-31 08:24,phone,no,no,solved,question,customer,5
+T-41470,Bryvelbase,SMB,2026-10-30 03:24,2026-11-02 03:36,human,,2026-11-03 00:36,phone,no,no,solved,question,customer,4
+T-41471,Velzetio,,2026-10-30 06:48,2026-10-30 09:12,human,,2026-10-30 23:12,email,no,no,solved,bug,customer,3
+T-41472,Drojaxstack,,2026-10-30 07:00,2026-10-30 09:24,human,,2026-10-30 15:24,email,no,no,solved,question,customer,
+T-41473,Taltorbase,Mid-market,2026-10-30 07:00,2026-10-30 14:36,human,,2026-10-30 22:36,email,no,no,solved,how-to,customer,4
+T-41474,Drotorcloud,SMB,2026-10-30 07:24,2026-10-30 07:36,ai,2026-11-02 06:36,2026-11-02 18:36,chat,yes,no,solved,billing,customer,5
+T-41475,Orbnabio,SMB,2026-10-30 10:00,2026-10-30 10:12,ai,2026-10-30 12:00,2026-10-31 09:00,phone,yes,no,solved,bug,customer,3
+T-41476,Talpixio,SMB,2026-10-30 11:48,2026-10-30 23:12,human,,2026-10-31 03:12,chat,no,no,solved,bug,customer,5
+T-41477,Talkaiio,SMB,2026-10-30 12:24,2026-11-02 08:24,human,,2026-11-02 10:24,chat,no,no,solved,how-to,customer,5
+T-41478,Cynjaxhq,Enterprise,2026-10-30 16:12,2026-10-30 16:48,human,,2026-10-31 00:48,phone,no,no,solved,billing,customer,
+T-41479,Orbixhq,Mid-market,2026-10-30 18:00,2026-10-30 20:36,human,,2026-10-31 06:36,email,no,no,solved,question,customer,
+T-41480,Quazetcloud,Enterprise,2026-10-31 01:12,2026-11-02 01:24,human,,2026-11-02 11:24,email,no,no,solved,question,customer,
+T-41481,Wexixio,Enterprise,2026-10-31 01:24,2026-11-02 01:12,human,,2026-11-02 04:12,chat,no,no,solved,billing,customer,2
+T-41482,Mursenstack,Enterprise,2026-10-31 09:12,2026-11-02 01:36,human,,2026-11-02 04:36,email,no,no,solved,billing,customer,2
+T-41483,Quavelio,Enterprise,2026-10-31 17:48,2026-10-31 18:00,ai,,2026-10-31 18:48,chat,yes,yes,solved,question,customer,
+T-41484,Drobrylabs,Enterprise,2026-11-01 03:48,2026-11-02 00:48,human,,2026-11-02 10:48,phone,no,no,solved,question,customer,5
+T-41485,Qualumcloud,Enterprise,2026-11-01 04:24,2026-11-02 00:24,human,,2026-11-03 03:24,chat,no,no,solved,billing,customer,
+T-41486,Pixzetio,Enterprise,2026-11-01 09:00,2026-11-01 09:12,ai,2026-11-02 01:00,2026-11-02 14:00,phone,yes,no,solved,bug,customer,
+T-41487,Rhopixops,Enterprise,2026-11-01 09:12,2026-11-02 02:00,human,,2026-11-02 05:00,email,no,no,solved,question,customer,
+T-41488,Velzetbase,Enterprise,2026-11-01 11:48,2026-11-02 01:00,human,,2026-11-03 04:00,email,no,no,solved,bug,customer,
+T-41489,Murtorlabs,Enterprise,2026-11-01 12:36,2026-11-01 12:36,auto,2026-11-02 01:12,2026-11-03 02:12,chat,no,no,solved,question,customer,
+T-41490,Velzetio,Enterprise,2026-11-02 05:48,2026-11-02 06:00,ai,2026-11-02 08:12,2026-11-03 06:12,email,yes,no,solved,how-to,customer,4
+T-41491,Zetkaicloud,SMB,2026-11-02 08:12,2026-11-02 08:24,ai,,2026-11-02 09:12,phone,yes,yes,solved,how-to,customer,
+T-41492,Taljaxdev,SMB,2026-11-02 11:00,2026-11-02 13:00,human,,2026-11-02 23:00,email,no,no,solved,bug,customer,
+T-41493,,,2026-11-02 12:12,2026-11-02 13:48,human,,2026-11-03 05:48,email,no,no,solved,question,customer,
+T-41494,Kairhocloud,Enterprise,2026-11-02 13:24,2026-11-02 14:24,human,,2026-11-02 23:24,phone,no,no,solved,question,customer,5
+T-41495,Orbbrydev,,2026-11-02 14:36,2026-11-02 16:24,human,,2026-11-03 13:24,chat,no,no,solved,question,customer,5
+T-41496,Senwexly,SMB,2026-11-02 20:24,2026-11-03 12:36,human,,2026-11-04 06:36,chat,no,no,solved,how-to,customer,5
+T-41497,Kainabcloud,SMB,2026-11-02 21:36,2026-11-03 00:12,human,,2026-11-03 07:12,phone,no,no,solved,billing,customer,4
+T-41498,,,2026-11-02 22:24,2026-11-03 03:00,human,,2026-11-03 23:00,email,no,no,solved,how-to,customer,
+T-41499,Kaisenly,SMB,2026-11-02 22:48,2026-11-03 01:48,human,,2026-11-03 06:48,email,no,no,solved,question,customer,
+T-41500,Orblumbase,Enterprise,2026-11-02 22:48,2026-11-02 23:24,human,,2026-11-03 16:24,chat,no,no,solved,bug,customer,5
+T-41501,Torbryly,SMB,2026-11-02 23:24,2026-11-02 23:24,auto,2026-11-03 06:12,2026-11-04 07:12,chat,no,no,solved,bug,customer,
+T-41502,Zetrhodev,SMB,2026-11-03 01:00,2026-11-03 01:12,human,,2026-11-03 16:12,chat,no,no,solved,how-to,customer,5
+T-41503,,,2026-11-03 04:24,2026-11-03 12:12,human,,2026-11-03 16:12,chat,no,no,solved,billing,customer,
+T-41504,Veltorcloud,SMB,2026-11-03 05:12,2026-11-04 01:24,human,,2026-11-04 15:24,chat,no,no,solved,bug,customer,
+T-41505,Kaidrostack,Mid-market,2026-11-03 09:48,2026-11-03 14:48,human,,2026-11-04 19:48,phone,no,no,solved,question,customer,5
+T-41506,Drolumlabs,Mid-market,2026-11-03 13:00,2026-11-03 13:12,ai,,2026-11-03 14:00,chat,yes,yes,solved,question,customer,
+T-41507,Drovelstack,Mid-market,2026-11-03 15:24,2026-11-03 16:00,human,,2026-11-04 22:00,email,no,no,solved,question,customer,
+T-41508,Quavelio,Enterprise,2026-11-03 16:48,2026-11-03 17:12,human,,2026-11-04 09:12,phone,no,no,solved,question,customer,
+T-41509,Rhoquastack,,2026-11-03 17:12,2026-11-03 19:12,human,,2026-11-04 06:12,email,no,no,solved,how-to,customer,3
+T-41510,Nabquabase,Mid-market,2026-11-03 22:00,2026-11-04 02:36,human,,2026-11-04 05:36,chat,no,no,solved,how-to,customer,
+T-41511,Pixvelhq,SMB,2026-11-03 23:24,2026-11-04 12:48,human,,2026-11-04 17:48,chat,no,no,solved,bug,customer,4
+T-41512,Wexnabhq,SMB,2026-11-04 01:00,2026-11-04 12:36,human,,2026-11-05 13:36,chat,no,no,solved,how-to,customer,
+T-41513,Pixsendev,Mid-market,2026-11-04 04:00,2026-11-04 05:00,human,,2026-11-05 01:00,chat,no,no,solved,bug,customer,4
+T-41514,Quapixai,Enterprise,2026-11-04 04:12,2026-11-04 04:24,ai,,2026-11-04 05:12,chat,yes,yes,solved,how-to,customer,
+T-41515,Ixqualy,SMB,2026-11-04 04:36,2026-11-04 17:36,human,,2026-11-05 19:36,email,no,no,solved,bug,customer,
+T-41516,Murtally,Enterprise,2026-11-04 08:36,2026-11-04 09:24,human,,2026-11-04 19:24,chat,no,no,solved,billing,customer,4
+T-41517,Rhomurops,Mid-market,2026-11-04 11:00,2026-11-04 11:36,human,,2026-11-05 14:36,chat,no,no,solved,billing,customer,
+T-41518,Rhopixhq,Enterprise,2026-11-04 14:12,2026-11-04 14:24,ai,2026-11-04 16:12,2026-11-05 13:12,chat,yes,no,solved,how-to,customer,5
+T-41519,Kaidrodev,SMB,2026-11-04 15:00,2026-11-05 15:24,human,,2026-11-05 17:24,chat,no,no,solved,question,customer,
+T-41520,Kaiwexstack,,2026-11-04 17:36,2026-11-04 20:12,human,,2026-11-04 23:12,email,no,no,solved,bug,customer,
+T-41521,Fendrobase,SMB,2026-11-04 18:48,2026-11-04 22:00,human,,2026-11-05 23:00,chat,no,no,solved,question,customer,
+T-41522,,,2026-11-04 21:36,2026-11-04 21:48,human,,2026-11-06 01:48,email,no,no,solved,bug,customer,
+T-41523,Wexpixly,SMB,2026-11-04 21:36,2026-11-05 03:12,human,,2026-11-05 12:12,phone,no,no,solved,question,customer,4
+T-41524,Wexixio,Enterprise,2026-11-05 03:24,2026-11-05 05:24,human,,2026-11-05 07:24,email,no,no,solved,question,customer,5
+T-41525,Drotorcloud,SMB,2026-11-05 04:48,2026-11-05 05:00,ai,2026-11-05 07:12,2026-11-05 16:12,phone,yes,no,solved,bug,customer,4
+T-41526,Torbryly,SMB,2026-11-05 06:12,2026-11-05 11:24,human,,2026-11-05 19:24,email,no,no,solved,question,customer,4
+T-41527,Kaifenops,Mid-market,2026-11-05 07:48,2026-11-05 08:00,ai,2026-11-05 14:12,2026-11-06 14:12,email,yes,no,solved,billing,customer,
+T-41528,Ixzetstack,Enterprise,2026-11-05 11:12,2026-11-05 13:36,human,,2026-11-06 05:36,email,no,no,solved,bug,customer,
+T-41529,Pixzetio,,2026-11-05 13:12,2026-11-05 13:36,human,,2026-11-06 06:36,email,no,no,solved,billing,customer,
+T-41530,Rhopixhq,Enterprise,2026-11-05 17:00,2026-11-05 19:36,human,,2026-11-06 14:36,chat,no,no,solved,how-to,customer,4
+T-41531,Velzetio,Enterprise,2026-11-05 20:00,2026-11-05 21:00,human,,2026-11-06 22:00,chat,no,no,solved,question,customer,
+T-41532,Bryixops,SMB,2026-11-05 22:00,2026-11-05 22:12,ai,2026-11-06 02:36,2026-11-06 13:36,email,yes,no,solved,bug,customer,4
+T-41533,Wextorlabs,Mid-market,2026-11-05 22:24,2026-11-05 22:36,ai,,2026-11-05 23:24,phone,yes,yes,solved,question,customer,
+T-41534,Ixtalstack,SMB,2026-11-06 01:48,2026-11-09 01:12,human,,2026-11-09 03:12,chat,no,no,solved,how-to,customer,4
+T-41535,Kainabcloud,SMB,2026-11-06 02:12,2026-11-06 11:36,human,,2026-11-07 00:36,phone,no,no,solved,billing,customer,5
+T-41536,Orbpixai,Mid-market,2026-11-06 05:12,2026-11-06 10:24,human,,2026-11-06 12:24,chat,no,no,solved,how-to,customer,
+T-41537,Velwexcloud,SMB,2026-11-06 06:24,2026-11-06 11:12,human,,2026-11-07 09:12,chat,no,no,solved,billing,customer,
+T-41538,Brydrolabs,Mid-market,2026-11-06 10:00,2026-11-06 10:00,auto,2026-11-06 15:24,2026-11-07 02:24,email,no,no,solved,how-to,customer,
+T-41539,Cynjaxhq,Enterprise,2026-11-06 11:00,2026-11-06 12:00,human,,2026-11-07 08:00,phone,no,no,solved,bug,customer,
+T-41540,Rhodrostack,Enterprise,2026-11-06 15:24,2026-11-06 17:12,human,,2026-11-07 13:12,email,no,no,solved,billing,customer,5
+T-41541,Ixtorlabs,,2026-11-06 21:00,2026-11-09 06:36,human,,2026-11-10 00:36,email,no,no,solved,question,customer,4
+T-41542,Bryrhocloud,Enterprise,2026-11-06 22:24,2026-11-09 00:36,human,,2026-11-09 11:36,email,no,no,solved,bug,customer,
+T-41543,,,2026-11-07 00:12,2026-11-07 07:48,human,,2026-11-08 13:48,chat,no,no,solved,how-to,customer,
+T-41544,Murtorlabs,Enterprise,2026-11-07 09:48,2026-11-09 01:00,human,,2026-11-10 06:00,email,no,no,solved,question,customer,
+T-41545,Rhopixops,Enterprise,2026-11-07 12:36,2026-11-07 12:48,ai,2026-11-09 02:36,2026-11-10 02:36,email,yes,no,solved,bug,customer,
+T-41546,Rhozetops,Enterprise,2026-11-07 12:48,2026-11-09 00:12,human,,2026-11-09 16:12,email,no,no,solved,question,customer,
+T-41547,Murtorlabs,Enterprise,2026-11-07 17:00,2026-11-07 17:00,auto,2026-11-09 01:12,2026-11-09 10:12,chat,no,no,solved,question,customer,
+T-41548,Rhonabhq,Enterprise,2026-11-07 23:36,2026-11-09 02:36,human,,2026-11-10 07:36,chat,no,no,solved,billing,customer,
+T-41549,Qualumcloud,Enterprise,2026-11-08 02:48,2026-11-08 02:48,auto,2026-11-09 00:36,2026-11-09 22:36,chat,no,no,solved,bug,customer,4
+T-41550,Murtorlabs,Enterprise,2026-11-08 12:12,2026-11-09 02:12,human,,2026-11-09 06:12,chat,no,no,solved,bug,customer,5
+T-41551,,,2026-11-08 15:00,2026-11-08 18:36,human,,2026-11-09 15:36,email,no,no,solved,how-to,customer,5
+T-41552,Rhopixhq,Enterprise,2026-11-08 18:36,2026-11-09 01:12,human,,2026-11-09 15:12,email,no,no,solved,question,customer,
+T-41553,Fendrobase,SMB,2026-11-09 00:48,2026-11-09 06:24,human,,2026-11-09 15:24,chat,no,no,solved,question,customer,5
+T-41554,Wexzetcloud,Mid-market,2026-11-09 02:00,2026-11-09 02:00,auto,2026-11-09 10:00,2026-11-10 16:00,email,no,no,solved,billing,customer,3
+T-41555,Velrhoai,SMB,2026-11-09 06:36,2026-11-09 06:36,auto,2026-11-09 12:00,2026-11-10 08:00,email,no,no,solved,bug,customer,
+T-41556,,,2026-11-09 12:12,2026-11-09 20:00,human,,2026-11-10 09:00,phone,no,no,solved,question,customer,4
+T-41557,Rhoquastack,Enterprise,2026-11-09 13:12,2026-11-09 14:36,human,,2026-11-10 18:36,chat,no,no,solved,question,customer,
+T-41558,Tortalcloud,Mid-market,2026-11-09 13:24,2026-11-09 16:48,human,,2026-11-09 20:48,chat,no,no,solved,billing,customer,4
+T-41559,Lumcynbase,Mid-market,2026-11-09 14:36,2026-11-09 19:00,human,,2026-11-10 21:00,chat,no,no,solved,bug,customer,
+T-41560,Velbrycloud,,2026-11-09 16:00,2026-11-09 18:00,human,,2026-11-10 19:00,phone,no,no,solved,question,customer,5
+T-41561,Torkaihq,Mid-market,2026-11-09 18:24,2026-11-09 18:48,human,,2026-11-09 21:48,chat,no,no,solved,billing,customer,2
+T-41562,Kairhoops,SMB,2026-11-09 21:48,2026-11-09 22:00,ai,2026-11-10 00:24,2026-11-10 05:24,phone,yes,no,solved,question,customer,3
+T-41563,Kaisenai,SMB,2026-11-09 22:48,2026-11-10 11:48,human,,2026-11-10 13:48,email,no,no,solved,question,customer,4
+T-41564,Rhopixops,Enterprise,2026-11-10 01:24,2026-11-10 03:24,human,,2026-11-10 09:24,chat,no,no,solved,how-to,customer,5
+T-41565,Orbsenstack,Mid-market,2026-11-10 03:12,2026-11-10 11:00,human,,2026-11-11 08:00,email,no,no,solved,billing,customer,4
+T-41566,Lumrhocloud,Mid-market,2026-11-10 05:00,2026-11-10 09:00,human,,2026-11-11 00:00,phone,no,no,solved,bug,customer,4
+T-41567,Quapixai,Enterprise,2026-11-10 06:24,2026-11-10 06:24,auto,2026-11-10 08:12,2026-11-11 07:12,chat,no,no,solved,billing,customer,
+T-41568,Brydrohq,SMB,2026-11-10 07:12,2026-11-10 07:12,auto,2026-11-11 07:36,2026-11-11 18:36,email,no,no,solved,question,customer,
+T-41569,Quazetcloud,Enterprise,2026-11-10 07:12,2026-11-10 07:48,human,,2026-11-11 10:48,chat,no,no,solved,billing,customer,5
+T-41570,Kaifenops,Mid-market,2026-11-10 11:36,2026-11-10 12:12,human,,2026-11-10 14:12,chat,no,no,solved,how-to,customer,
+T-41571,,,2026-11-10 12:24,2026-11-10 19:12,human,,2026-11-11 14:12,email,no,no,solved,billing,customer,
+T-41572,Mursenstack,Enterprise,2026-11-10 14:24,2026-11-10 14:24,auto,2026-11-10 16:24,2026-11-11 20:24,chat,no,no,solved,question,customer,4
+T-41573,Drovelstack,Mid-market,2026-11-10 18:36,2026-11-10 19:36,human,,2026-11-11 09:36,phone,no,no,solved,how-to,customer,
+T-41574,Wexnabhq,SMB,2026-11-10 19:00,2026-11-10 19:12,ai,,2026-11-10 20:00,chat,yes,yes,solved,billing,customer,4
+T-41575,Drotorcloud,SMB,2026-11-10 19:48,2026-11-11 02:00,human,,2026-11-11 11:00,phone,no,no,solved,bug,customer,5
+T-41576,Rhosenai,Mid-market,2026-11-10 22:48,2026-11-10 23:00,ai,,2026-11-10 23:48,email,yes,yes,solved,question,customer,4
+T-41577,Velzetbase,Enterprise,2026-11-11 03:00,,,,,chat,no,no,closed,spam,customer,
+T-41578,Rhopixops,,2026-11-11 18:24,2026-11-11 19:12,human,,2026-11-12 13:12,email,no,no,solved,question,customer,
+T-41579,Drorhoops,Mid-market,2026-11-11 20:48,2026-11-11 23:00,human,,2026-11-12 07:00,chat,no,no,solved,bug,customer,5
+T-41580,Senpixdev,,2026-11-12 03:48,2026-11-12 06:12,human,,2026-11-12 12:12,chat,no,no,solved,billing,customer,5
+T-41581,Velfenhq,SMB,2026-11-12 04:48,2026-11-12 05:00,ai,2026-11-12 06:24,2026-11-12 08:24,chat,yes,no,solved,question,customer,1
+T-41582,Murzetly,Mid-market,2026-11-12 08:48,2026-11-12 09:00,ai,,2026-11-12 09:48,phone,yes,yes,solved,billing,customer,
+T-41583,,,2026-11-12 13:12,2026-11-12 16:36,human,,2026-11-13 18:36,email,no,no,solved,bug,customer,5
+T-41584,Murnabcloud,SMB,2026-11-12 13:48,2026-11-12 14:00,ai,2026-11-12 22:48,2026-11-13 05:48,email,yes,no,solved,billing,customer,4
+T-41585,Ixcynops,SMB,2026-11-12 21:12,2026-11-12 21:24,ai,2026-11-13 19:12,2026-11-14 16:12,email,yes,no,solved,bug,customer,4
+T-41586,Wexrholy,SMB,2026-11-12 21:48,2026-11-12 23:12,human,,2026-11-13 23:12,email,no,no,solved,billing,customer,5
+T-41587,Ixtorlabs,SMB,2026-11-12 23:12,2026-11-12 23:24,ai,2026-11-13 03:36,2026-11-13 10:36,email,yes,no,solved,question,customer,4
+T-41588,Rhonabhq,Enterprise,2026-11-13 06:36,2026-11-13 08:36,human,,2026-11-13 15:36,phone,no,no,solved,billing,customer,
+T-41589,Rhozetops,Enterprise,2026-11-13 11:12,2026-11-13 11:24,ai,,2026-11-13 12:12,chat,yes,yes,solved,bug,customer,4
+T-41590,Velbrydev,SMB,2026-11-13 11:48,2026-11-13 18:36,human,,2026-11-15 00:36,email,no,no,solved,how-to,customer,1
+T-41591,,,2026-11-13 12:36,2026-11-13 20:00,human,,2026-11-14 16:00,phone,no,no,solved,how-to,customer,2
+T-41592,Drolumai,Mid-market,2026-11-13 12:36,2026-11-13 17:36,human,,2026-11-13 22:36,chat,no,no,solved,question,customer,
+T-41593,Nablumly,SMB,2026-11-13 13:00,2026-11-13 13:12,ai,,2026-11-13 14:00,email,yes,yes,solved,how-to,customer,
+T-41594,Rhodroops,,2026-11-13 18:24,2026-11-13 21:36,human,,2026-11-14 07:36,phone,no,no,solved,billing,customer,
+T-41595,Pixixcloud,SMB,2026-11-13 19:48,2026-11-16 08:12,human,,2026-11-17 12:12,chat,no,no,solved,how-to,customer,
+T-41596,Taltorbase,Mid-market,2026-11-13 21:24,2026-11-13 23:36,human,,2026-11-14 07:36,phone,no,no,solved,billing,customer,1
+T-41597,Senpixdev,,2026-11-14 02:48,2026-11-16 01:48,human,,2026-11-16 10:48,email,no,no,solved,how-to,customer,
+T-41598,Ixzetstack,Enterprise,2026-11-14 04:00,2026-11-16 00:24,human,,2026-11-16 20:24,email,no,no,solved,bug,customer,
+T-41599,Murtally,Enterprise,2026-11-14 11:48,2026-11-16 00:36,human,,2026-11-16 03:36,chat,no,no,solved,billing,customer,1
+T-41600,Drojaxstack,Enterprise,2026-11-14 13:12,2026-11-14 13:24,ai,2026-11-16 02:00,2026-11-17 08:00,chat,yes,no,solved,question,customer,5
+T-41601,Ixzetstack,Enterprise,2026-11-14 19:48,2026-11-14 19:48,auto,2026-11-16 02:24,2026-11-16 20:24,chat,no,no,solved,how-to,customer,
+T-41602,Lumsenio,Enterprise,2026-11-15 05:12,2026-11-16 02:00,human,,2026-11-16 21:00,chat,no,no,solved,question,customer,2
+T-41603,Orblumbase,Enterprise,2026-11-15 16:48,2026-11-16 02:12,human,,2026-11-17 03:12,email,no,no,solved,bug,customer,
+T-41604,Kaifenops,Mid-market,2026-11-16 00:12,2026-11-16 02:24,human,,2026-11-17 06:24,chat,no,no,solved,bug,customer,
+T-41605,Taltorbase,Mid-market,2026-11-16 05:00,2026-11-16 13:12,human,,2026-11-17 11:12,email,no,no,solved,bug,customer,3
+T-41606,Murtorlabs,Enterprise,2026-11-16 10:12,2026-11-16 11:36,human,,2026-11-17 12:36,chat,no,no,solved,billing,customer,
+T-41607,Bryjaxbase,,2026-11-16 10:24,2026-11-16 23:24,human,,2026-11-17 05:24,chat,no,no,solved,how-to,customer,4
+T-41608,Qualumcloud,Enterprise,2026-11-16 11:12,2026-11-16 11:12,auto,2026-11-16 12:36,2026-11-16 17:36,email,no,no,solved,question,customer,4
+T-41609,Rhopixhq,Enterprise,2026-11-16 11:48,2026-11-16 13:24,human,,2026-11-17 15:24,phone,no,no,solved,bug,customer,4
+T-41610,Zetrhodev,SMB,2026-11-16 13:12,2026-11-16 13:12,auto,2026-11-16 13:48,2026-11-17 14:48,chat,no,no,solved,how-to,customer,
+T-41611,Talpixio,SMB,2026-11-16 16:12,2026-11-16 16:12,auto,2026-11-16 19:48,2026-11-17 18:48,email,no,no,solved,bug,customer,
+T-41612,Bryixcloud,SMB,2026-11-16 16:48,2026-11-16 17:00,ai,2026-11-16 17:48,2026-11-17 13:48,chat,yes,no,solved,billing,customer,
+T-41613,Drotorcloud,SMB,2026-11-16 17:36,2026-11-16 18:24,human,,2026-11-17 06:24,chat,no,no,solved,question,customer,
+T-41614,Wexquahq,,2026-11-16 18:12,2026-11-16 18:12,auto,2026-11-17 12:24,2026-11-17 21:24,chat,no,no,solved,billing,customer,4
+T-41615,Bryrhocloud,Enterprise,2026-11-16 19:00,2026-11-16 19:00,auto,2026-11-16 20:00,2026-11-17 22:00,email,no,no,solved,question,customer,5
+T-41616,Brytorio,Mid-market,2026-11-16 22:36,2026-11-17 06:36,human,,2026-11-17 13:36,email,no,no,solved,how-to,customer,5
+T-41617,Veljaxops,SMB,2026-11-17 00:36,2026-11-17 00:48,ai,2026-11-17 16:00,2026-11-17 23:00,email,yes,no,solved,question,customer,5
+T-41618,Drojaxstack,,2026-11-17 00:48,2026-11-17 01:36,human,,2026-11-18 03:36,chat,no,no,solved,question,customer,
+T-41619,Ixtalstack,,2026-11-17 00:48,2026-11-17 19:24,human,,2026-11-18 02:24,phone,no,no,solved,bug,customer,
+T-41620,Kairhocloud,Enterprise,2026-11-17 02:48,2026-11-17 03:36,human,,2026-11-17 16:36,chat,no,no,solved,how-to,customer,
+T-41621,Mursenstack,Enterprise,2026-11-17 10:00,,,,,phone,no,no,open,question,customer,
+T-41622,,,2026-11-18 00:12,2026-11-18 01:36,human,,2026-11-18 22:36,chat,no,no,solved,question,customer,1
+T-41623,Wexixio,Enterprise,2026-11-18 00:24,2026-11-18 00:36,ai,2026-11-18 01:24,2026-11-19 01:24,phone,yes,no,solved,bug,customer,5
+T-41624,Kaiixcloud,SMB,2026-11-18 04:00,2026-11-18 04:12,ai,,2026-11-18 05:00,chat,yes,yes,solved,bug,customer,4
+T-41625,Murtally,Enterprise,2026-11-18 10:00,2026-11-18 10:00,auto,2026-11-18 10:12,2026-11-18 13:12,chat,no,no,solved,question,customer,5
+T-41626,,,2026-11-18 15:48,2026-11-18 19:00,human,,2026-11-19 15:00,email,no,no,solved,billing,customer,
+T-41627,Quavelstack,Enterprise,2026-11-18 17:24,2026-11-18 19:00,human,,2026-11-19 18:00,email,no,no,solved,question,customer,4
+T-41628,Wexpixly,SMB,2026-11-19 01:24,2026-11-19 16:48,human,,2026-11-20 22:48,email,no,no,solved,question,customer,5
+T-41629,Pixixstack,Mid-market,2026-11-19 04:24,2026-11-19 08:12,human,,2026-11-19 19:12,chat,no,no,solved,billing,customer,
+T-41630,Kairhocloud,Enterprise,2026-11-19 17:48,2026-11-19 19:12,human,,2026-11-19 23:12,email,no,no,solved,how-to,customer,
+T-41631,Torkaihq,Mid-market,2026-11-19 19:36,2026-11-19 20:12,human,,2026-11-20 03:12,email,no,no,solved,question,customer,
+T-41632,Murtorlabs,,2026-11-19 22:36,2026-11-19 23:48,human,,2026-11-20 17:48,email,no,no,solved,bug,customer,5
+T-41633,Kaimurdev,Enterprise,2026-11-20 08:36,2026-11-20 08:48,human,,2026-11-21 12:48,chat,no,no,solved,how-to,customer,
+T-41634,Ixqualy,SMB,2026-11-20 11:48,2026-11-20 12:00,ai,2026-11-23 08:48,2026-11-23 10:48,chat,yes,no,solved,billing,customer,
+T-41635,Zetrhoai,Mid-market,2026-11-20 14:24,2026-11-20 18:24,human,,2026-11-21 10:24,email,no,no,solved,how-to,customer,5
+T-41636,Velzetio,Enterprise,2026-11-20 14:36,2026-11-20 16:12,human,,2026-11-21 03:12,chat,no,no,solved,question,customer,4
+T-41637,Wexixio,Enterprise,2026-11-20 18:36,2026-11-20 19:24,human,,2026-11-21 13:24,email,no,no,solved,question,customer,
+T-41638,,,2026-11-20 23:24,2026-11-21 03:12,human,,2026-11-21 14:12,phone,no,no,solved,billing,customer,4
+T-41639,Rhozetops,Enterprise,2026-11-21 00:36,2026-11-21 00:36,auto,2026-11-23 00:36,2026-11-23 16:36,chat,no,no,solved,bug,customer,5
+T-41640,Rhoquastack,Enterprise,2026-11-21 01:36,2026-11-21 01:36,auto,2026-11-23 00:12,2026-11-23 22:12,chat,no,no,solved,question,customer,
+T-41641,Rhoquastack,Enterprise,2026-11-21 04:36,2026-11-23 01:00,human,,2026-11-23 12:00,email,no,no,solved,question,customer,
+T-41642,Quavelstack,Enterprise,2026-11-21 11:24,2026-11-23 01:48,human,,2026-11-24 01:48,chat,no,no,solved,how-to,customer,
+T-41643,Rhodrostack,Enterprise,2026-11-21 11:36,2026-11-21 11:48,ai,2026-11-23 01:00,2026-11-23 08:00,chat,yes,no,solved,billing,customer,
+T-41644,Quapixai,Enterprise,2026-11-21 14:24,2026-11-23 01:00,human,,2026-11-23 05:00,chat,no,no,solved,question,customer,
+T-41645,Velzetbase,,2026-11-21 15:24,2026-11-23 00:36,human,,2026-11-23 06:36,phone,no,no,solved,question,customer,
+T-41646,Pixzetio,Enterprise,2026-11-21 19:48,2026-11-23 00:24,human,,2026-11-23 18:24,email,no,no,solved,question,customer,
+T-41647,Drobrylabs,Enterprise,2026-11-21 22:36,2026-11-21 22:48,ai,,2026-11-21 23:36,phone,yes,yes,solved,how-to,customer,3
+T-41648,,,2026-11-22 04:00,2026-11-22 07:24,human,,2026-11-23 06:24,chat,no,no,solved,question,customer,
+T-41649,Orblumbase,Enterprise,2026-11-22 13:48,2026-11-22 13:48,auto,2026-11-23 01:48,2026-11-24 04:48,chat,no,no,solved,question,customer,
+T-41650,Orblumbase,Enterprise,2026-11-22 13:48,2026-11-23 00:12,human,,2026-11-23 23:12,chat,no,no,solved,question,customer,
+T-41651,Mursenstack,Enterprise,2026-11-23 05:00,2026-11-23 07:00,human,,2026-11-24 13:00,email,no,no,solved,billing,customer,
+T-41652,Lumsenio,Enterprise,2026-11-23 05:24,2026-11-23 07:48,human,,2026-11-24 13:48,chat,no,no,solved,question,customer,5
+T-41653,Cynjaxhq,Enterprise,2026-11-23 05:48,2026-11-23 06:00,ai,2026-11-23 08:12,2026-11-23 19:12,phone,yes,no,solved,how-to,customer,5
+T-41654,Drojaxstack,Enterprise,2026-11-23 09:48,2026-11-23 11:00,human,,2026-11-23 20:00,email,no,no,solved,how-to,customer,4
+T-41655,Rhopixhq,Enterprise,2026-11-23 23:24,2026-11-24 00:24,human,,2026-11-24 14:24,chat,no,no,solved,how-to,customer,
+T-41656,Torkaiops,SMB,2026-11-30 10:12,,,,,email,no,no,open,bug,customer,

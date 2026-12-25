@@ -1,0 +1,556 @@
+ticket_id,account,tier,created_at,first_response_at,first_response_by,first_human_response_at,resolved_at,channel,ai_involved,ai_resolved,status,type,requester_type,csat
+T-74000,Rivalagohaulage,Enterprise,2026-07-27 13:00,2026-07-27 13:12,human,,2026-07-28 00:12,email,no,no,solved,question,customer,
+T-74001,Oostwaldcargo,Mid-market,2026-07-28 11:12,2026-07-28 13:12,human,,2026-07-28 16:12,email,no,no,solved,question,customer,
+T-74002,Tessandshipping,Mid-market,2026-07-29 05:00,2026-07-29 08:48,human,,2026-07-29 16:48,email,no,no,solved,how-to,customer,
+T-74003,Rijfjordlines,Enterprise,2026-08-01 12:24,2026-08-03 01:00,human,,2026-08-04 05:00,chat,no,no,solved,billing,customer,
+T-74004,Sandvelspedition,Enterprise,2026-08-02 03:36,2026-08-03 01:00,human,,2026-08-03 05:00,email,no,no,solved,bug,customer,
+T-74005,Waldstadlogistik,Mid-market,2026-08-02 11:24,2026-08-03 04:12,human,,2026-08-04 07:12,email,no,no,solved,question,customer,
+T-74006,Stadmarcargo,Mid-market,2026-08-02 21:24,2026-08-03 00:12,human,,2026-08-04 04:12,email,no,no,solved,how-to,customer,4
+T-74007,Dornwaldlogistik,Mid-market,2026-08-03 04:12,2026-08-03 12:24,human,,2026-08-03 13:24,email,no,no,solved,question,customer,
+T-74008,Montstadlines,Enterprise,2026-08-03 17:12,2026-08-03 17:48,human,,2026-08-04 18:48,email,no,no,solved,question,customer,
+T-74009,Waldmontlogistik,Enterprise,2026-08-04 19:12,2026-08-04 20:36,human,,2026-08-05 10:36,phone,no,no,solved,question,customer,
+T-74010,Vrachteshaulage,Enterprise,2026-08-05 03:36,2026-08-05 03:48,human,,2026-08-05 16:48,chat,no,no,solved,question,customer,4
+T-74011,Kroondornhaulage,Enterprise,2026-08-05 15:36,2026-08-05 18:00,human,,2026-08-06 12:00,email,no,no,solved,how-to,customer,1
+T-74012,Stadrivashipping,,2026-08-05 22:00,2026-08-05 23:00,human,,2026-08-06 02:00,chat,no,no,solved,billing,customer,4
+T-74013,Sandmarspedition,,2026-08-07 19:36,2026-08-07 22:12,human,,2026-08-08 02:12,email,no,no,solved,question,customer,
+T-74014,Bergoostlines,Enterprise,2026-08-09 05:48,2026-08-10 01:00,human,,2026-08-10 14:00,email,no,no,solved,bug,customer,
+T-74015,Lagosandhaulage,Mid-market,2026-08-12 02:48,2026-08-12 06:00,human,,2026-08-13 03:00,email,no,no,solved,question,customer,
+T-74016,Kroondornhaulage,Enterprise,2026-08-12 14:00,2026-08-12 15:48,human,,2026-08-12 17:48,chat,no,no,solved,question,customer,2
+T-74017,Rijfjordfreight,Enterprise,2026-08-12 17:12,2026-08-12 19:00,human,,2026-08-13 01:00,chat,no,no,solved,billing,customer,1
+T-74018,Staddorncargo,Enterprise,2026-08-13 05:00,2026-08-13 06:48,human,,2026-08-13 23:48,email,no,no,solved,bug,customer,1
+T-74019,Velrivacargo,Mid-market,2026-08-15 13:12,2026-08-17 05:36,human,,2026-08-17 17:36,chat,no,no,solved,billing,customer,3
+T-74020,Oostrijhaulage,Enterprise,2026-08-17 09:48,2026-08-17 10:00,human,,2026-08-18 15:00,email,no,no,solved,billing,customer,2
+T-74021,Velholmcargo,Mid-market,2026-08-19 04:24,2026-08-19 05:48,human,,2026-08-19 09:48,chat,no,no,solved,question,customer,
+T-74022,Montlagolines,Enterprise,2026-08-20 08:36,2026-08-20 08:48,human,,2026-08-21 11:48,phone,no,no,solved,bug,customer,5
+T-74023,Dornholmhaulage,Enterprise,2026-08-22 01:48,2026-08-24 02:12,human,,2026-08-24 20:12,phone,no,no,solved,how-to,customer,4
+T-74024,Stadvelcargo,Enterprise,2026-08-22 17:00,2026-08-24 02:12,human,,2026-08-24 12:12,chat,no,no,solved,how-to,customer,
+T-74025,Dornportolines,Mid-market,2026-09-07 00:36,2026-09-07 00:36,auto,2026-09-07 06:12,2026-09-08 10:12,email,no,no,solved,how-to,customer,5
+T-74026,Lindteslogistik,Enterprise,2026-09-07 01:48,2026-09-07 01:48,auto,2026-09-07 02:12,2026-09-07 23:12,phone,no,no,solved,question,customer,1
+T-74027,Waldmontlogistik,,2026-09-07 03:36,2026-09-07 03:36,auto,2026-09-07 04:36,2026-09-08 00:36,email,no,no,solved,how-to,customer,5
+T-74028,Kroonwaldfreight,Enterprise,2026-09-07 10:12,2026-09-07 10:12,auto,2026-09-07 12:12,2026-09-08 09:12,chat,no,no,solved,question,customer,4
+T-74029,Kroonsandlines,,2026-09-07 11:00,2026-09-07 11:12,human,,2026-09-08 14:12,email,no,no,solved,billing,customer,5
+T-74030,Rivaoosthaulage,Enterprise,2026-09-07 11:24,2026-09-07 12:12,human,,2026-09-08 08:12,chat,no,no,solved,question,customer,5
+T-74031,,,2026-09-07 11:48,2026-09-07 14:36,human,,2026-09-08 09:36,email,no,no,solved,question,customer,
+T-74032,Rivarijhaulage,Mid-market,2026-09-07 12:00,2026-09-07 15:12,human,,2026-09-08 13:12,phone,no,no,solved,how-to,customer,
+T-74033,Rijlindlines,Enterprise,2026-09-07 13:24,2026-09-07 14:36,human,,2026-09-08 17:36,email,no,no,solved,bug,customer,5
+T-74034,Holmvellogistik,Enterprise,2026-09-07 14:48,2026-09-07 15:00,ai,2026-09-07 15:36,2026-09-08 07:36,email,yes,no,solved,question,customer,
+T-74035,Rijfjordlines,Enterprise,2026-09-08 05:12,2026-09-08 06:48,human,,2026-09-09 12:48,email,no,no,solved,bug,customer,4
+T-74036,Rijrivahaulage,Enterprise,2026-09-08 06:12,2026-09-08 06:24,ai,2026-09-08 07:36,2026-09-09 07:36,chat,yes,no,solved,billing,customer,
+T-74037,Rivalagofreight,Enterprise,2026-09-08 06:48,2026-09-08 07:00,human,,2026-09-08 15:00,phone,no,no,solved,bug,customer,
+T-74038,Sandoostlines,Enterprise,2026-09-08 12:12,2026-09-08 14:36,human,,2026-09-09 08:36,phone,no,no,solved,billing,customer,4
+T-74039,Oostrijhaulage,Enterprise,2026-09-08 21:12,2026-09-08 23:24,human,,2026-09-09 14:24,email,no,no,solved,bug,customer,
+T-74040,Montstadlogistik,Enterprise,2026-09-09 05:00,2026-09-09 05:12,ai,2026-09-09 07:36,2026-09-09 08:36,chat,yes,no,solved,bug,customer,1
+T-74041,Fjordstadfreight,Enterprise,2026-09-09 11:00,2026-09-09 11:12,ai,,2026-09-09 12:00,chat,yes,yes,solved,billing,customer,1
+T-74042,Dornsandlines,Enterprise,2026-09-09 13:24,2026-09-09 13:36,human,,2026-09-09 21:36,chat,no,no,solved,billing,customer,
+T-74043,Sandvelspedition,Enterprise,2026-09-09 16:12,2026-09-09 16:12,auto,2026-09-09 18:24,2026-09-10 19:24,email,no,no,solved,how-to,customer,3
+T-74044,Holmfjordhaulage,Enterprise,2026-09-09 17:36,2026-09-09 19:36,human,,2026-09-09 20:36,phone,no,no,solved,how-to,customer,2
+T-74045,Velwaldlines,Enterprise,2026-09-09 19:48,2026-09-09 21:00,human,,2026-09-10 01:00,email,no,no,solved,bug,customer,
+T-74046,Bergoostlines,Enterprise,2026-09-09 20:36,2026-09-09 20:36,auto,2026-09-09 22:00,2026-09-10 16:00,email,no,no,solved,question,customer,
+T-74047,Waldrijfreight,Enterprise,2026-09-09 22:12,2026-09-09 22:12,auto,2026-09-10 00:36,2026-09-11 03:36,phone,no,no,solved,bug,customer,
+T-74048,Fjordsandfreight,Enterprise,2026-09-09 22:24,2026-09-09 22:36,ai,,2026-09-09 23:24,chat,yes,yes,solved,billing,customer,1
+T-74049,Rijmontlogistik,Enterprise,2026-09-09 23:24,2026-09-10 00:00,human,,2026-09-10 19:00,chat,no,no,solved,question,customer,4
+T-74050,Brugstadlogistik,Enterprise,2026-09-10 01:24,2026-09-10 03:36,human,,2026-09-10 18:36,chat,no,no,solved,bug,customer,
+T-74051,Velfjordhaulage,Enterprise,2026-09-10 05:12,2026-09-10 07:36,human,,2026-09-11 13:36,chat,no,no,solved,billing,customer,5
+T-74052,Velwaldlines,Enterprise,2026-09-10 05:24,2026-09-10 07:12,human,,2026-09-11 00:12,chat,no,no,solved,how-to,customer,
+T-74053,Lagorivashipping,Enterprise,2026-09-10 07:36,2026-09-10 08:24,human,,2026-09-10 20:24,chat,no,no,solved,how-to,customer,
+T-74054,Kroonwaldhaulage,Enterprise,2026-09-10 11:48,2026-09-10 13:12,human,,2026-09-11 15:12,email,no,no,solved,bug,customer,5
+T-74055,Rivakroonfreight,Mid-market,2026-09-10 12:00,2026-09-10 16:12,human,,2026-09-11 21:12,chat,no,no,solved,how-to,customer,
+T-74056,Kroonmarshipping,Enterprise,2026-09-10 13:00,2026-09-10 13:12,human,,2026-09-11 00:12,phone,no,no,solved,bug,customer,2
+T-74057,Rijwaldhaulage,,2026-09-10 15:36,2026-09-10 17:36,human,,2026-09-11 07:36,email,no,no,solved,question,customer,5
+T-74058,Montrivafreight,,2026-09-10 16:48,2026-09-10 16:48,auto,2026-09-10 17:36,2026-09-11 20:36,chat,no,no,solved,billing,customer,4
+T-74059,Velsandhaulage,,2026-09-10 22:12,2026-09-10 22:24,ai,2026-09-14 02:48,2026-09-15 00:48,chat,yes,no,solved,bug,customer,
+T-74060,Staddorncargo,Enterprise,2026-09-11 00:36,2026-09-11 00:48,ai,2026-09-11 02:00,2026-09-12 08:00,phone,yes,no,solved,billing,customer,
+T-74061,Fjordsandfreight,Enterprise,2026-09-11 03:24,2026-09-11 05:24,human,,2026-09-11 06:24,email,no,no,solved,question,customer,5
+T-74062,Sandvelspedition,Enterprise,2026-09-11 06:12,2026-09-11 06:24,ai,,2026-09-11 07:12,chat,yes,yes,solved,question,customer,1
+T-74063,Rivalagofreight,Enterprise,2026-09-11 09:24,2026-09-11 09:36,ai,2026-09-11 11:36,2026-09-12 00:36,chat,yes,no,solved,billing,customer,4
+T-74064,Bergstadlogistik,Enterprise,2026-09-11 15:12,2026-09-11 15:48,human,,2026-09-12 07:48,chat,no,no,solved,bug,customer,
+T-74065,Velbrughaulage,Enterprise,2026-09-11 17:48,2026-09-11 20:24,human,,2026-09-12 15:24,email,no,no,solved,how-to,customer,5
+T-74066,Velbrugspedition,Mid-market,2026-09-11 21:24,2026-09-14 00:12,human,,2026-09-14 16:12,chat,no,no,solved,how-to,customer,5
+T-74067,Rivaoosthaulage,Enterprise,2026-09-12 03:48,2026-09-14 00:48,human,,2026-09-14 17:48,email,no,no,solved,question,customer,
+T-74068,Holmteslines,Enterprise,2026-09-12 09:24,2026-09-14 00:48,human,,2026-09-14 21:48,phone,no,no,solved,how-to,customer,5
+T-74069,Sandmarspedition,Enterprise,2026-09-12 10:24,2026-09-14 02:24,human,,2026-09-14 14:24,email,no,no,solved,bug,customer,2
+T-74070,Dornvelcargo,Enterprise,2026-09-12 23:00,2026-09-14 00:24,human,,2026-09-14 19:24,email,no,no,solved,bug,customer,5
+T-74071,Holmportohaulage,Enterprise,2026-09-12 23:36,2026-09-14 00:12,human,,2026-09-14 20:12,chat,no,no,solved,question,customer,
+T-74072,Fjordsandfreight,Enterprise,2026-09-13 00:24,2026-09-14 00:24,human,,2026-09-14 01:24,email,no,no,solved,question,customer,4
+T-74073,Portomontfreight,Enterprise,2026-09-13 03:24,2026-09-14 01:12,human,,2026-09-15 05:12,email,no,no,solved,bug,customer,2
+T-74074,Martesspedition,Enterprise,2026-09-13 08:36,2026-09-14 02:24,human,,2026-09-15 02:24,chat,no,no,solved,question,customer,
+T-74075,Rijlindfreight,Enterprise,2026-09-13 15:48,2026-09-14 01:48,human,,2026-09-14 17:48,phone,no,no,solved,question,customer,
+T-74076,,,2026-09-13 19:24,2026-09-14 01:12,human,,2026-09-14 23:12,phone,no,no,solved,question,customer,5
+T-74077,Dornlindlines,Enterprise,2026-09-13 21:24,2026-09-14 02:24,human,,2026-09-15 00:24,chat,no,no,solved,billing,customer,
+T-74078,,,2026-09-13 21:36,2026-09-14 05:36,human,,2026-09-14 22:36,phone,no,no,solved,question,customer,
+T-74079,Dornsandhaulage,Mid-market,2026-09-14 02:48,2026-09-14 04:36,human,,2026-09-15 08:36,chat,no,no,solved,question,customer,4
+T-74080,Montlagolines,Enterprise,2026-09-14 09:36,2026-09-14 09:48,ai,2026-09-14 10:24,2026-09-14 13:24,chat,yes,no,solved,question,customer,
+T-74081,Waldrijfreight,Enterprise,2026-09-14 13:00,2026-09-14 13:00,auto,2026-09-14 15:00,2026-09-15 13:00,chat,no,no,solved,question,customer,
+T-74082,Marberglines,Enterprise,2026-09-14 14:12,2026-09-14 16:12,human,,2026-09-15 00:12,phone,no,no,solved,billing,customer,
+T-74083,Portomarfreight,Enterprise,2026-09-14 18:48,2026-09-14 19:00,human,,2026-09-15 14:00,chat,no,no,solved,question,customer,
+T-74084,Lagorivashipping,Enterprise,2026-09-14 19:48,2026-09-14 22:24,human,,2026-09-15 00:24,email,no,no,solved,how-to,customer,
+T-74085,Rijlindfreight,Enterprise,2026-09-14 22:12,2026-09-14 23:48,human,,2026-09-15 02:48,chat,no,no,solved,question,customer,5
+T-74086,Sandmarspedition,Enterprise,2026-09-14 23:24,2026-09-15 01:48,human,,2026-09-15 13:48,email,no,no,solved,question,customer,
+T-74087,Stadvelshipping,Enterprise,2026-09-15 07:36,2026-09-15 09:00,human,,2026-09-15 22:00,email,no,no,solved,billing,customer,
+T-74088,Lagorivashipping,Enterprise,2026-09-15 08:12,2026-09-15 08:24,ai,,2026-09-15 09:12,phone,yes,yes,solved,bug,customer,5
+T-74089,Brugmontshipping,Enterprise,2026-09-15 12:36,2026-09-15 14:24,human,,2026-09-16 02:24,chat,no,no,solved,question,customer,
+T-74090,Marmontspedition,Enterprise,2026-09-15 12:48,2026-09-15 12:48,auto,2026-09-15 14:24,2026-09-16 02:24,chat,no,no,solved,how-to,customer,
+T-74091,Kroonwaldfreight,Enterprise,2026-09-15 16:48,2026-09-15 17:00,human,,2026-09-16 18:00,chat,no,no,solved,billing,customer,
+T-74092,Martesspedition,Enterprise,2026-09-15 19:12,2026-09-15 19:24,ai,,2026-09-15 20:12,email,yes,yes,solved,how-to,customer,3
+T-74093,Stadsandlines,,2026-09-15 20:36,2026-09-15 20:48,ai,2026-09-15 22:12,2026-09-16 11:12,phone,yes,no,solved,question,customer,
+T-74094,Tesdornfreight,Mid-market,2026-09-15 21:00,2026-09-16 00:00,human,,2026-09-16 15:00,chat,no,no,solved,question,customer,5
+T-74095,Marlagospedition,Enterprise,2026-09-16 00:24,2026-09-16 00:36,ai,2026-09-16 01:24,2026-09-17 03:24,chat,yes,no,solved,how-to,customer,4
+T-74096,Sandoostlines,Enterprise,2026-09-16 03:24,2026-09-16 04:24,human,,2026-09-16 13:24,email,no,no,solved,billing,customer,
+T-74097,Sandrivashipping,Mid-market,2026-09-16 07:36,2026-09-16 08:24,human,,2026-09-16 10:24,chat,no,no,solved,how-to,customer,
+T-74098,Stadvelcargo,Enterprise,2026-09-16 12:48,2026-09-16 13:00,ai,2026-09-16 13:00,2026-09-16 17:00,email,yes,no,solved,question,customer,
+T-74099,Sandwaldlines,Mid-market,2026-09-16 16:48,2026-09-16 16:48,auto,2026-09-16 22:00,2026-09-17 03:00,chat,no,no,solved,bug,customer,5
+T-74100,Oostrijhaulage,Enterprise,2026-09-16 18:00,2026-09-16 18:00,auto,2026-09-16 20:00,2026-09-17 07:00,email,no,no,solved,question,customer,
+T-74101,Waldvelcargo,Enterprise,2026-09-16 22:00,2026-09-17 00:24,human,,2026-09-17 07:24,chat,no,no,solved,bug,customer,
+T-74102,Marlindhaulage,Mid-market,2026-09-16 23:00,2026-09-17 02:00,human,,2026-09-17 21:00,phone,no,no,solved,question,customer,2
+T-74103,Stadsandlines,,2026-09-16 23:48,2026-09-17 01:12,human,,2026-09-18 00:12,phone,no,no,solved,question,customer,3
+T-74104,Sandmarspedition,Enterprise,2026-09-17 00:12,2026-09-17 01:00,human,,2026-09-17 07:00,chat,no,no,solved,question,customer,1
+T-74105,Dornvelcargo,Enterprise,2026-09-17 04:00,2026-09-17 04:12,ai,,2026-09-17 05:00,chat,yes,yes,solved,question,customer,5
+T-74106,Rivavelfreight,Enterprise,2026-09-17 05:24,2026-09-17 07:12,human,,2026-09-18 03:12,email,no,no,solved,bug,customer,2
+T-74107,Bergmarspedition,Mid-market,2026-09-17 06:00,2026-09-17 09:12,human,,2026-09-18 06:12,email,no,no,solved,bug,customer,5
+T-74108,Tesfjordcargo,Enterprise,2026-09-17 10:24,2026-09-17 10:24,auto,2026-09-17 12:00,2026-09-18 07:00,phone,no,no,solved,how-to,customer,3
+T-74109,Tessandfreight,Enterprise,2026-09-17 10:24,2026-09-17 11:00,human,,2026-09-18 07:00,chat,no,no,solved,bug,customer,
+T-74110,Velfjordhaulage,Enterprise,2026-09-17 11:00,2026-09-17 13:00,human,,2026-09-18 16:00,email,no,no,solved,question,customer,3
+T-74111,Rijlindfreight,Enterprise,2026-09-17 14:24,2026-09-17 14:24,auto,2026-09-17 15:12,2026-09-18 13:12,email,no,no,solved,bug,customer,4
+T-74112,Brugteslogistik,Mid-market,2026-09-17 15:48,2026-09-17 15:48,auto,2026-09-17 18:24,2026-09-18 14:24,chat,no,no,solved,question,customer,4
+T-74113,Montdornlines,Mid-market,2026-09-17 19:12,2026-09-17 19:24,ai,2026-09-18 01:12,2026-09-19 05:12,chat,yes,no,solved,question,customer,3
+T-74114,Bergstadlogistik,Enterprise,2026-09-18 00:24,2026-09-18 01:48,human,,2026-09-19 00:48,chat,no,no,solved,question,customer,3
+T-74115,Rivaoosthaulage,Enterprise,2026-09-18 13:24,2026-09-18 13:36,ai,2026-09-18 15:24,2026-09-19 00:24,email,yes,no,solved,question,customer,2
+T-74116,Waldvelcargo,Enterprise,2026-09-18 16:48,2026-09-18 19:12,human,,2026-09-20 00:12,email,no,no,solved,bug,customer,5
+T-74117,Marmontspedition,Enterprise,2026-09-18 20:12,2026-09-18 21:12,human,,2026-09-18 22:12,email,no,no,solved,billing,customer,
+T-74118,Rijwaldhaulage,Enterprise,2026-09-19 06:24,2026-09-21 01:12,human,,2026-09-22 05:12,phone,no,no,solved,billing,customer,5
+T-74119,Kroonmontcargo,Enterprise,2026-09-19 06:48,2026-09-21 02:00,human,,2026-09-21 07:00,chat,no,no,solved,question,customer,
+T-74120,Holmportohaulage,,2026-09-19 07:00,2026-09-21 02:00,human,,2026-09-21 04:00,chat,no,no,solved,how-to,customer,4
+T-74121,Veltesspedition,Enterprise,2026-09-19 10:48,2026-09-21 02:24,human,,2026-09-22 01:24,chat,no,no,solved,question,customer,4
+T-74122,Dornsandlines,Enterprise,2026-09-19 12:48,2026-09-19 13:00,ai,,2026-09-19 13:48,email,yes,yes,solved,question,customer,
+T-74123,Rijfjordfreight,Enterprise,2026-09-19 14:24,2026-09-21 01:00,human,,2026-09-21 15:00,phone,no,no,solved,question,customer,3
+T-74124,Montportofreight,,2026-09-19 14:48,2026-09-21 02:12,human,,2026-09-21 05:12,email,no,no,solved,how-to,customer,5
+T-74125,Marmontspedition,Enterprise,2026-09-19 20:36,2026-09-19 20:36,auto,2026-09-21 00:36,2026-09-21 22:36,email,no,no,solved,question,customer,5
+T-74126,Lagomarlines,Enterprise,2026-09-19 23:24,2026-09-19 23:36,ai,2026-09-21 01:24,2026-09-21 09:24,chat,yes,no,solved,how-to,customer,
+T-74127,Lagostadlines,Enterprise,2026-09-19 23:24,2026-09-21 00:24,human,,2026-09-21 12:24,phone,no,no,solved,question,customer,
+T-74128,Kroonsandlines,Enterprise,2026-09-20 00:12,2026-09-20 00:24,ai,,2026-09-20 01:12,phone,yes,yes,solved,bug,customer,4
+T-74129,Marlagospedition,Enterprise,2026-09-20 01:00,2026-09-21 00:12,human,,2026-09-22 05:12,chat,no,no,solved,question,customer,4
+T-74130,Rijmontlogistik,Enterprise,2026-09-20 08:48,2026-09-20 09:00,ai,,2026-09-20 09:48,chat,yes,yes,solved,bug,customer,
+T-74131,Dornsandlines,Enterprise,2026-09-20 13:24,2026-09-21 00:36,human,,2026-09-21 05:36,chat,no,no,solved,question,customer,4
+T-74132,,,2026-09-20 18:36,2026-09-20 20:00,human,,2026-09-21 13:00,chat,no,no,solved,question,customer,3
+T-74133,Rivalagofreight,Enterprise,2026-09-20 20:00,2026-09-20 20:12,ai,2026-09-21 00:24,2026-09-21 16:24,phone,yes,no,solved,bug,customer,3
+T-74134,Fjordbrughaulage,,2026-09-21 02:12,2026-09-21 02:12,auto,2026-09-21 03:12,2026-09-22 08:12,chat,no,no,solved,bug,customer,
+T-74135,Waldbergshipping,Enterprise,2026-09-21 11:24,2026-09-21 11:24,auto,2026-09-21 13:36,2026-09-22 04:36,email,no,no,solved,question,customer,
+T-74136,Portostadhaulage,Mid-market,2026-09-21 12:00,2026-09-21 18:12,human,,2026-09-22 07:12,phone,no,no,solved,billing,customer,
+T-74137,Veltesspedition,Enterprise,2026-09-21 15:12,2026-09-21 15:24,ai,,2026-09-21 16:12,chat,yes,yes,solved,how-to,customer,
+T-74138,Rivalagohaulage,Enterprise,2026-09-21 21:36,2026-09-21 22:24,human,,2026-09-22 18:24,chat,no,no,solved,bug,customer,
+T-74139,Waldbergshipping,Enterprise,2026-09-22 00:24,2026-09-22 03:00,human,,2026-09-23 00:00,email,no,no,solved,question,customer,
+T-74140,Rivamontlogistik,Mid-market,2026-09-22 05:36,2026-09-22 05:48,ai,,2026-09-22 06:36,email,yes,yes,solved,question,customer,
+T-74141,Bergstadlogistik,Enterprise,2026-09-22 08:24,2026-09-22 08:36,ai,,2026-09-22 09:24,email,yes,yes,solved,bug,customer,3
+T-74142,Martesspedition,Enterprise,2026-09-22 10:00,2026-09-22 12:00,human,,2026-09-22 19:00,chat,no,no,solved,how-to,customer,1
+T-74143,Montstadlines,Enterprise,2026-09-22 13:48,2026-09-22 15:12,human,,2026-09-22 18:12,email,no,no,solved,bug,customer,4
+T-74144,Rivadornhaulage,,2026-09-22 20:24,2026-09-22 21:24,human,,2026-09-23 08:24,chat,no,no,solved,question,customer,5
+T-74145,Lagorivashipping,Enterprise,2026-09-23 01:12,2026-09-23 01:24,ai,2026-09-23 01:48,2026-09-24 04:48,phone,yes,no,solved,billing,customer,
+T-74146,Waldmontlogistik,Enterprise,2026-09-23 04:24,2026-09-23 07:00,human,,2026-09-23 17:00,email,no,no,solved,bug,customer,2
+T-74147,Tessandfreight,Enterprise,2026-09-23 09:00,2026-09-23 17:24,human,,2026-09-24 17:24,phone,no,no,solved,billing,customer,
+T-74148,Stadsandlines,Enterprise,2026-09-24 04:12,2026-09-24 04:12,auto,2026-09-24 06:48,2026-09-24 13:48,chat,no,no,solved,question,customer,2
+T-74149,Brugmontshipping,Enterprise,2026-09-24 06:36,2026-09-24 06:48,ai,2026-09-24 08:00,2026-09-24 22:00,phone,yes,no,solved,bug,customer,5
+T-74150,Montportofreight,Enterprise,2026-09-24 17:36,2026-09-24 18:12,human,,2026-09-25 10:12,phone,no,no,solved,billing,customer,
+T-74151,Waldrijfreight,Enterprise,2026-09-24 20:12,2026-09-24 21:24,human,,2026-09-25 12:24,email,no,no,solved,question,customer,
+T-74152,Dorntesshipping,Enterprise,2026-09-24 20:24,2026-09-24 20:36,ai,2026-09-24 22:00,2026-09-25 04:00,phone,yes,no,solved,how-to,customer,5
+T-74153,Montportofreight,Enterprise,2026-09-24 23:24,2026-09-25 01:36,human,,2026-09-25 20:36,chat,no,no,solved,how-to,customer,
+T-74154,Tesfjordcargo,Enterprise,2026-09-25 01:48,2026-09-25 02:24,human,,2026-09-25 18:24,email,no,no,solved,billing,customer,4
+T-74155,Kroonwaldfreight,Enterprise,2026-09-25 04:00,2026-09-25 04:12,ai,,2026-09-25 05:00,chat,yes,yes,solved,billing,customer,5
+T-74156,Tessandfreight,Enterprise,2026-09-25 08:00,2026-09-25 08:12,ai,2026-09-25 08:48,2026-09-25 13:48,chat,yes,no,solved,question,customer,4
+T-74157,Rivalagohaulage,Enterprise,2026-09-25 08:24,2026-09-25 09:00,human,,2026-09-25 14:00,email,no,no,solved,question,customer,4
+T-74158,Holmwaldlines,,2026-09-25 11:48,2026-09-25 18:00,human,,2026-09-26 10:00,chat,no,no,solved,how-to,customer,1
+T-74159,Montrivafreight,Enterprise,2026-09-25 15:12,2026-09-25 17:48,human,,2026-09-26 18:48,chat,no,no,solved,question,customer,
+T-74160,Holmbrughaulage,Mid-market,2026-09-25 17:48,2026-09-25 18:00,ai,2026-09-25 23:24,2026-09-26 03:24,phone,yes,no,solved,bug,customer,
+T-74161,Kroonsandlines,Enterprise,2026-09-25 18:00,2026-09-25 18:00,auto,2026-09-25 20:24,2026-09-26 20:24,chat,no,no,solved,how-to,customer,4
+T-74162,Velbrughaulage,Enterprise,2026-09-26 00:48,2026-09-28 00:36,human,,2026-09-29 00:36,chat,no,no,solved,billing,customer,1
+T-74163,Dornkroonlines,Enterprise,2026-09-26 04:36,2026-09-28 00:36,human,,2026-09-29 00:36,email,no,no,solved,question,customer,4
+T-74164,Velteslines,Enterprise,2026-09-26 13:48,2026-09-28 01:12,human,,2026-09-28 20:12,phone,no,no,solved,bug,customer,2
+T-74165,Dornbrughaulage,Enterprise,2026-09-26 19:36,2026-09-28 01:12,human,,2026-09-28 17:12,email,no,no,solved,question,customer,
+T-74166,,,2026-09-26 21:00,2026-09-27 00:12,human,,2026-09-28 01:12,email,no,no,solved,question,customer,
+T-74167,Montlagolines,Enterprise,2026-09-26 22:00,2026-09-26 22:00,auto,2026-09-28 02:24,2026-09-28 17:24,phone,no,no,solved,bug,customer,
+T-74168,Vrachteshaulage,Enterprise,2026-09-26 22:12,2026-09-26 22:24,ai,,2026-09-26 23:12,chat,yes,yes,solved,how-to,customer,3
+T-74169,Montrivafreight,Enterprise,2026-09-27 06:00,2026-09-28 02:12,human,,2026-09-28 12:12,email,no,no,solved,how-to,customer,2
+T-74170,Dornlindlines,Enterprise,2026-09-27 21:36,2026-09-28 00:48,human,,2026-09-29 00:48,email,no,no,solved,bug,customer,
+T-74171,Sandkrooncargo,Enterprise,2026-09-28 03:24,2026-09-28 06:00,human,,2026-09-28 20:00,phone,no,no,solved,billing,customer,
+T-74172,Stadrivashipping,Enterprise,2026-09-28 09:24,2026-09-28 11:12,human,,2026-09-29 08:12,chat,no,no,solved,bug,customer,
+T-74173,Tesdornlines,,2026-09-28 09:24,2026-09-28 17:00,human,,2026-09-29 13:00,chat,no,no,solved,billing,customer,
+T-74174,Rijlindlines,Enterprise,2026-09-28 10:24,2026-09-28 10:24,auto,2026-09-28 11:36,2026-09-28 12:36,chat,no,no,solved,question,customer,
+T-74175,Rijmontlogistik,Enterprise,2026-09-28 13:24,2026-09-28 13:36,ai,2026-09-28 15:48,2026-09-29 14:48,email,yes,no,solved,how-to,customer,
+T-74176,Kroonsandlines,Enterprise,2026-09-28 13:48,2026-09-28 14:36,human,,2026-09-29 01:36,email,no,no,solved,question,customer,2
+T-74177,Fjordbrughaulage,Enterprise,2026-09-29 00:12,2026-09-29 01:12,human,,2026-09-29 03:12,email,no,no,solved,how-to,customer,
+T-74178,Kroondornhaulage,,2026-09-29 00:12,2026-09-29 02:24,human,,2026-09-29 21:24,chat,no,no,solved,question,customer,
+T-74179,Marlagospedition,Enterprise,2026-09-29 00:36,2026-09-29 00:36,auto,2026-09-29 03:12,2026-09-30 09:12,chat,no,no,solved,billing,customer,
+T-74180,Montrivafreight,Enterprise,2026-09-29 02:00,2026-09-29 04:24,human,,2026-09-30 03:24,phone,no,no,solved,question,customer,5
+T-74181,Oostsandlines,Enterprise,2026-09-29 02:12,2026-09-29 02:48,human,,2026-09-29 08:48,phone,no,no,solved,how-to,customer,4
+T-74182,Martesspedition,Enterprise,2026-09-29 05:00,2026-09-29 05:12,ai,,2026-09-29 06:00,chat,yes,yes,solved,question,customer,4
+T-74183,Rijtesspedition,Enterprise,2026-09-29 06:36,2026-09-29 06:48,ai,,2026-09-29 07:36,chat,yes,yes,solved,question,customer,
+T-74184,Holmfjordhaulage,Enterprise,2026-09-29 08:24,2026-09-29 09:24,human,,2026-09-29 11:24,email,no,no,solved,question,customer,5
+T-74185,Stadvelshipping,Enterprise,2026-09-29 09:12,2026-09-29 11:12,human,,2026-09-29 19:12,email,no,no,solved,question,customer,
+T-74186,Holmvrachlines,Mid-market,2026-09-29 13:00,2026-09-29 13:12,human,,2026-09-30 11:12,email,no,no,solved,how-to,customer,4
+T-74187,Portoteslines,Mid-market,2026-09-29 14:00,2026-09-29 14:12,ai,2026-09-29 18:24,2026-09-30 06:24,phone,yes,no,solved,bug,customer,
+T-74188,Montbrughaulage,Mid-market,2026-09-29 16:00,2026-09-29 16:00,auto,2026-09-30 00:00,2026-09-30 16:00,chat,no,no,solved,how-to,customer,
+T-74189,Marberglines,Enterprise,2026-09-29 21:48,2026-09-29 22:24,human,,2026-09-30 13:24,chat,no,no,solved,question,customer,
+T-74190,Brugstadlogistik,Enterprise,2026-09-30 01:00,2026-09-30 01:00,auto,2026-09-30 03:24,2026-09-30 05:24,phone,no,no,solved,question,customer,4
+T-74191,Montbrughaulage,Mid-market,2026-09-30 02:36,2026-09-30 07:48,human,,2026-09-30 18:48,email,no,no,solved,question,customer,4
+T-74192,Portomontfreight,Enterprise,2026-09-30 02:48,2026-09-30 04:00,human,,2026-09-30 20:00,chat,no,no,solved,question,customer,5
+T-74193,Rijoostcargo,Enterprise,2026-09-30 07:48,2026-09-30 08:00,ai,,2026-09-30 08:48,email,yes,yes,solved,bug,customer,
+T-74194,Kroonwaldfreight,Enterprise,2026-09-30 13:48,2026-09-30 14:24,human,,2026-10-01 12:24,chat,no,no,solved,question,customer,
+T-74195,Fjordbrughaulage,Enterprise,2026-09-30 16:12,2026-09-30 18:36,human,,2026-10-01 09:36,phone,no,no,solved,question,customer,4
+T-74196,Fjordsandfreight,Enterprise,2026-09-30 18:36,2026-09-30 18:48,ai,,2026-09-30 19:36,chat,yes,yes,solved,question,customer,3
+T-74197,Marportolines,Enterprise,2026-10-01 00:36,2026-10-01 00:48,ai,2026-10-01 02:24,2026-10-01 07:24,email,yes,no,solved,question,customer,5
+T-74198,Portovrachlines,Mid-market,2026-10-01 00:48,2026-10-01 00:48,auto,2026-10-02 04:48,2026-10-02 07:48,email,no,no,solved,question,customer,2
+T-74199,Staddorncargo,Enterprise,2026-10-01 01:48,2026-10-01 02:36,human,,2026-10-01 23:36,phone,no,no,solved,billing,customer,4
+T-74200,Dornlindcargo,Mid-market,2026-10-01 04:00,2026-10-01 04:00,auto,2026-10-01 11:36,2026-10-01 16:36,phone,no,no,solved,question,customer,
+T-74201,Bergbruglogistik,Mid-market,2026-10-01 05:00,2026-10-01 05:12,ai,2026-10-01 09:48,2026-10-02 13:48,email,yes,no,solved,question,customer,
+T-74202,Waldrijfreight,Enterprise,2026-10-01 17:48,2026-10-01 19:12,human,,2026-10-02 09:12,email,no,no,solved,billing,customer,
+T-74203,Veldornspedition,Mid-market,2026-10-02 00:24,2026-10-02 00:36,ai,,2026-10-02 01:24,email,yes,yes,solved,question,customer,
+T-74204,Stadvelcargo,Enterprise,2026-10-02 10:00,2026-10-02 10:12,ai,,2026-10-02 11:00,chat,yes,yes,solved,billing,customer,5
+T-74205,Stadvelcargo,Enterprise,2026-10-02 12:36,2026-10-02 14:36,human,,2026-10-03 09:36,email,no,no,solved,billing,customer,5
+T-74206,Fjordsandfreight,Enterprise,2026-10-02 13:24,2026-10-02 15:24,human,,2026-10-02 17:24,email,no,no,solved,question,customer,2
+T-74207,Marlagospedition,Enterprise,2026-10-02 21:24,2026-10-02 21:36,ai,,2026-10-02 22:24,chat,yes,yes,solved,how-to,customer,4
+T-74208,Holmkrooncargo,Enterprise,2026-10-02 23:12,2026-10-05 00:12,human,,2026-10-05 23:12,chat,no,no,solved,how-to,customer,5
+T-74209,Holmvellogistik,Enterprise,2026-10-03 00:48,2026-10-03 00:48,auto,2026-10-05 00:12,2026-10-05 04:12,phone,no,no,solved,question,customer,2
+T-74210,Bergstadlogistik,Enterprise,2026-10-03 03:24,2026-10-05 00:12,human,,2026-10-06 06:12,chat,no,no,solved,bug,customer,
+T-74211,Tesfjordcargo,Enterprise,2026-10-03 09:12,2026-10-05 00:36,human,,2026-10-05 15:36,chat,no,no,solved,question,customer,
+T-74212,Kroonwaldhaulage,Enterprise,2026-10-03 12:12,2026-10-03 12:24,ai,2026-10-05 00:36,2026-10-05 01:36,chat,yes,no,solved,question,customer,4
+T-74213,Montstadlogistik,Enterprise,2026-10-03 12:24,2026-10-03 12:36,ai,2026-10-05 01:12,2026-10-06 06:12,phone,yes,no,solved,bug,customer,5
+T-74214,Fjordstadfreight,Enterprise,2026-10-03 16:48,2026-10-05 02:24,human,,2026-10-05 11:24,email,no,no,solved,question,customer,4
+T-74215,Fjordstadfreight,Enterprise,2026-10-04 03:24,2026-10-05 02:00,human,,2026-10-06 01:00,chat,no,no,solved,how-to,customer,4
+T-74216,Dornsandlines,Enterprise,2026-10-04 04:24,2026-10-04 04:24,auto,2026-10-05 00:12,2026-10-05 02:12,chat,no,no,solved,how-to,customer,
+T-74217,,,2026-10-04 15:36,2026-10-04 21:36,human,,2026-10-05 08:36,chat,no,no,solved,billing,customer,
+T-74218,Velwaldlines,Enterprise,2026-10-04 17:12,2026-10-05 02:12,human,,2026-10-05 22:12,email,no,no,solved,bug,customer,
+T-74219,Marstadlogistik,Enterprise,2026-10-04 21:48,2026-10-04 22:00,ai,2026-10-05 01:12,2026-10-05 18:12,email,yes,no,solved,billing,customer,
+T-74220,Oostrijhaulage,Enterprise,2026-10-04 22:48,2026-10-04 23:00,ai,2026-10-05 01:24,2026-10-05 22:24,chat,yes,no,solved,how-to,customer,
+T-74221,Waldvelcargo,Enterprise,2026-10-05 02:00,2026-10-05 04:24,human,,2026-10-06 01:24,chat,no,no,solved,question,customer,
+T-74222,Sandkrooncargo,Enterprise,2026-10-05 03:36,2026-10-05 05:24,human,,2026-10-06 02:24,email,no,no,solved,question,customer,
+T-74223,Veltescargo,Mid-market,2026-10-05 04:36,2026-10-06 08:24,human,,2026-10-06 15:24,email,no,no,solved,question,customer,2
+T-74224,Holmvellogistik,Enterprise,2026-10-05 05:48,2026-10-05 07:00,human,,2026-10-06 04:00,email,no,no,solved,question,customer,
+T-74225,Lindmarcargo,Enterprise,2026-10-05 08:36,2026-10-05 10:24,human,,2026-10-06 07:24,chat,no,no,solved,question,customer,
+T-74226,Rijlindfreight,Enterprise,2026-10-05 17:48,2026-10-05 17:48,auto,2026-10-05 18:24,2026-10-05 20:24,chat,no,no,solved,billing,customer,
+T-74227,Dornholmhaulage,Enterprise,2026-10-05 18:12,2026-10-05 18:24,ai,2026-10-05 20:48,2026-10-07 02:48,chat,yes,no,solved,how-to,customer,3
+T-74228,Velwaldlines,Enterprise,2026-10-05 21:00,2026-10-05 22:12,human,,2026-10-06 04:12,phone,no,no,solved,how-to,customer,
+T-74229,Oostsandlines,Enterprise,2026-10-05 23:48,2026-10-06 00:00,ai,,2026-10-06 00:48,email,yes,yes,solved,question,customer,5
+T-74230,Fjordmarcargo,Enterprise,2026-10-06 00:24,2026-10-06 01:36,human,,2026-10-07 05:36,email,no,no,solved,question,customer,2
+T-74231,Brugmontshipping,Enterprise,2026-10-06 05:36,2026-10-06 08:12,human,,2026-10-06 23:12,chat,no,no,solved,how-to,customer,5
+T-74232,Sandmarspedition,Enterprise,2026-10-06 10:12,2026-10-06 10:24,ai,,2026-10-06 11:12,email,yes,yes,solved,question,customer,4
+T-74233,Rivaoosthaulage,Enterprise,2026-10-06 11:36,2026-10-06 11:48,ai,2026-10-06 12:24,2026-10-06 14:24,chat,yes,no,solved,billing,customer,5
+T-74234,Montlagofreight,Mid-market,2026-10-06 14:48,2026-10-06 15:00,ai,2026-10-06 19:36,2026-10-07 23:36,email,yes,no,solved,question,customer,
+T-74235,Rijfjordlines,Enterprise,2026-10-06 17:24,2026-10-06 17:36,ai,2026-10-06 18:24,2026-10-07 21:24,chat,yes,no,solved,billing,customer,4
+T-74236,Rijlindfreight,,2026-10-06 19:48,2026-10-06 21:36,human,,2026-10-07 22:36,phone,no,no,solved,bug,customer,
+T-74237,Kroonwaldfreight,Enterprise,2026-10-07 02:48,2026-10-07 03:00,human,,2026-10-07 12:00,phone,no,no,solved,question,customer,
+T-74238,Lagomarlines,Enterprise,2026-10-07 03:36,2026-10-07 04:48,human,,2026-10-08 02:48,chat,no,no,solved,question,customer,
+T-74239,Berglagologistik,Mid-market,2026-10-07 03:48,2026-10-08 08:48,human,,2026-10-08 10:48,phone,no,no,solved,billing,customer,4
+T-74240,Marmontspedition,Enterprise,2026-10-07 04:24,2026-10-07 04:36,ai,2026-10-07 05:12,2026-10-08 08:12,email,yes,no,solved,billing,customer,1
+T-74241,Vellagolines,Mid-market,2026-10-07 06:12,2026-10-07 08:00,human,,2026-10-08 03:00,chat,no,no,solved,how-to,customer,
+T-74242,Rijfjordlines,,2026-10-07 12:48,2026-10-07 14:00,human,,2026-10-07 17:00,email,no,no,solved,question,customer,4
+T-74243,Marvrachhaulage,,2026-10-07 15:24,2026-10-07 15:24,auto,2026-10-07 22:24,2026-10-09 00:24,email,no,no,solved,question,customer,3
+T-74244,Rivadornhaulage,Enterprise,2026-10-07 19:12,2026-10-07 19:24,ai,,2026-10-07 20:12,email,yes,yes,solved,bug,customer,3
+T-74245,Lagotesfreight,Enterprise,2026-10-07 23:12,2026-10-07 23:24,ai,2026-10-08 01:00,2026-10-08 03:00,chat,yes,no,solved,question,customer,
+T-74246,Rivakroonfreight,Mid-market,2026-10-08 00:12,2026-10-08 00:24,ai,2026-10-08 01:24,2026-10-08 12:24,email,yes,no,solved,bug,customer,
+T-74247,Oostvrachcargo,Mid-market,2026-10-08 02:48,2026-10-08 09:48,human,,2026-10-08 23:48,email,no,no,solved,billing,customer,
+T-74248,Rivadornhaulage,Enterprise,2026-10-08 03:12,2026-10-08 03:12,auto,2026-10-08 05:24,2026-10-09 11:24,phone,no,no,solved,billing,customer,
+T-74249,Fjordbrughaulage,Enterprise,2026-10-08 04:12,2026-10-08 05:36,human,,2026-10-08 09:36,email,no,no,solved,bug,customer,
+T-74250,,,2026-10-08 05:12,2026-10-08 11:48,human,,2026-10-09 13:48,email,no,no,solved,question,customer,
+T-74251,Dornkroonlines,Enterprise,2026-10-08 10:48,2026-10-08 11:00,human,,2026-10-08 19:00,chat,no,no,solved,question,customer,2
+T-74252,Kroondornhaulage,Enterprise,2026-10-08 19:12,2026-10-08 19:24,ai,2026-10-08 19:36,2026-10-10 01:36,chat,yes,no,solved,billing,customer,
+T-74253,Rivaoosthaulage,Enterprise,2026-10-09 03:24,2026-10-09 04:00,human,,2026-10-09 09:00,chat,no,no,solved,question,customer,
+T-74254,Brugstadlogistik,Enterprise,2026-10-09 04:12,2026-10-09 05:24,human,,2026-10-10 05:24,email,no,no,solved,question,customer,4
+T-74255,Velrivahaulage,Enterprise,2026-10-09 05:36,2026-10-09 08:00,human,,2026-10-10 03:00,email,no,no,solved,bug,customer,4
+T-74256,Rijoostcargo,Enterprise,2026-10-09 09:36,2026-10-09 11:36,human,,2026-10-09 15:36,chat,no,no,solved,question,customer,
+T-74257,Velteslines,Enterprise,2026-10-09 10:36,2026-10-09 10:36,auto,2026-10-09 11:00,2026-10-09 13:00,email,no,no,solved,how-to,customer,
+T-74258,Rivadornhaulage,Enterprise,2026-10-09 11:00,2026-10-09 11:48,human,,2026-10-09 16:48,phone,no,no,solved,question,customer,2
+T-74259,Rijfjordfreight,,2026-10-09 18:12,2026-10-09 18:24,ai,2026-10-09 20:48,2026-10-11 02:48,email,yes,no,solved,question,customer,
+T-74260,Dorntesshipping,Enterprise,2026-10-09 18:36,2026-10-09 20:36,human,,2026-10-11 00:36,phone,no,no,solved,billing,customer,5
+T-74261,Martesspedition,Enterprise,2026-10-09 19:12,2026-10-09 19:48,human,,2026-10-10 18:48,email,no,no,solved,bug,customer,
+T-74262,,,2026-10-09 21:12,2026-10-10 02:48,human,,2026-10-10 22:48,chat,no,no,solved,billing,customer,
+T-74263,Bergoostlines,Enterprise,2026-10-10 03:36,2026-10-12 01:24,human,,2026-10-12 10:24,chat,no,no,solved,bug,customer,1
+T-74264,Velrivahaulage,Enterprise,2026-10-10 12:48,2026-10-12 00:36,human,,2026-10-13 02:36,email,no,no,solved,bug,customer,
+T-74265,Montportofreight,Enterprise,2026-10-10 19:00,2026-10-12 02:24,human,,2026-10-12 16:24,email,no,no,solved,how-to,customer,
+T-74266,Rivalagofreight,Enterprise,2026-10-10 20:12,2026-10-10 20:12,auto,2026-10-12 01:00,2026-10-12 03:00,email,no,no,solved,billing,customer,4
+T-74267,Velteslines,,2026-10-10 21:24,2026-10-10 21:36,ai,,2026-10-10 22:24,chat,yes,yes,solved,question,customer,
+T-74268,,,2026-10-11 05:00,2026-10-11 06:36,human,,2026-10-11 11:36,chat,no,no,solved,how-to,customer,
+T-74269,Kroonwaldfreight,,2026-10-11 07:36,2026-10-12 02:24,human,,2026-10-13 00:24,chat,no,no,solved,question,customer,
+T-74270,Rivalagohaulage,Enterprise,2026-10-11 09:00,2026-10-12 01:24,human,,2026-10-13 03:24,phone,no,no,solved,billing,customer,2
+T-74271,Tesfjordcargo,,2026-10-11 10:12,2026-10-11 10:12,auto,2026-10-12 00:36,2026-10-12 13:36,chat,no,no,solved,bug,customer,
+T-74272,Montportofreight,Enterprise,2026-10-11 10:36,2026-10-11 10:48,ai,,2026-10-11 11:36,email,yes,yes,solved,bug,customer,1
+T-74273,Martesspedition,Enterprise,2026-10-11 10:48,2026-10-12 02:00,human,,2026-10-12 05:00,chat,no,no,solved,how-to,customer,
+T-74274,Oostsandlines,Enterprise,2026-10-11 11:12,2026-10-12 00:36,human,,2026-10-12 15:36,chat,no,no,solved,billing,customer,
+T-74275,Dornholmhaulage,Enterprise,2026-10-11 12:48,2026-10-11 13:00,ai,2026-10-12 00:12,2026-10-13 05:12,chat,yes,no,solved,how-to,customer,4
+T-74276,Rijlindfreight,Enterprise,2026-10-11 15:12,2026-10-11 15:24,ai,,2026-10-11 16:12,email,yes,yes,solved,question,customer,4
+T-74277,Marportolines,Enterprise,2026-10-11 19:00,2026-10-12 01:00,human,,2026-10-12 21:00,chat,no,no,solved,question,customer,4
+T-74278,Dornbrughaulage,Enterprise,2026-10-11 20:48,2026-10-12 01:48,human,,2026-10-12 22:48,phone,no,no,solved,question,customer,4
+T-74279,Waldmontlogistik,Enterprise,2026-10-12 00:00,2026-10-12 01:12,human,,2026-10-13 00:12,email,no,no,solved,bug,customer,5
+T-74280,Vrachteshaulage,Enterprise,2026-10-12 05:48,2026-10-12 08:24,human,,2026-10-13 03:24,chat,no,no,solved,question,customer,
+T-74281,Rijtesspedition,Enterprise,2026-10-12 09:24,2026-10-12 09:36,ai,,2026-10-12 10:24,chat,yes,yes,solved,billing,customer,5
+T-74282,Holmteslines,,2026-10-12 10:24,2026-10-12 11:24,human,,2026-10-12 23:24,chat,no,no,solved,question,customer,
+T-74283,Sandmarspedition,Enterprise,2026-10-12 10:36,2026-10-12 10:48,ai,2026-10-12 13:00,2026-10-13 03:00,email,yes,no,solved,how-to,customer,4
+T-74284,Marportolines,Enterprise,2026-10-12 16:24,2026-10-12 18:48,human,,2026-10-13 18:48,email,no,no,solved,question,customer,4
+T-74285,Rivakroonfreight,Mid-market,2026-10-12 20:36,2026-10-12 20:36,auto,2026-10-12 21:24,2026-10-13 18:24,chat,no,no,solved,bug,customer,4
+T-74286,Fjordstadlines,Mid-market,2026-10-13 00:36,2026-10-13 00:48,ai,2026-10-13 03:12,2026-10-13 06:12,chat,yes,no,solved,bug,customer,3
+T-74287,Montstadlines,Enterprise,2026-10-13 02:48,2026-10-13 03:00,ai,2026-10-13 04:36,2026-10-13 14:36,email,yes,no,solved,billing,customer,5
+T-74288,Kroonrivalines,Mid-market,2026-10-13 04:24,2026-10-13 05:48,human,,2026-10-14 00:48,email,no,no,solved,question,customer,2
+T-74289,Kroondornhaulage,Enterprise,2026-10-13 07:12,2026-10-13 08:24,human,,2026-10-14 06:24,email,no,no,solved,question,customer,
+T-74290,Montrivafreight,Enterprise,2026-10-13 08:24,2026-10-13 08:36,ai,,2026-10-13 09:24,email,yes,yes,solved,how-to,customer,1
+T-74291,Holmvellogistik,Enterprise,2026-10-13 08:36,2026-10-13 09:48,human,,2026-10-13 12:48,email,no,no,solved,billing,customer,2
+T-74292,Fjordbrughaulage,Enterprise,2026-10-13 12:00,2026-10-13 12:12,ai,,2026-10-13 13:00,chat,yes,yes,solved,how-to,customer,5
+T-74293,Kroonsandlines,Enterprise,2026-10-13 15:12,2026-10-13 15:24,ai,2026-10-13 16:24,2026-10-14 21:24,email,yes,no,solved,question,customer,5
+T-74294,Fjordstadfreight,Enterprise,2026-10-14 04:00,2026-10-14 04:00,auto,2026-10-14 06:12,2026-10-14 09:12,chat,no,no,solved,billing,customer,
+T-74295,Rivamontlogistik,,2026-10-14 08:12,2026-10-14 13:36,human,,2026-10-15 12:36,chat,no,no,solved,question,customer,5
+T-74296,Fjordbrughaulage,Enterprise,2026-10-14 08:48,2026-10-14 10:24,human,,2026-10-15 13:24,email,no,no,solved,billing,customer,5
+T-74297,Stadvelcargo,Enterprise,2026-10-14 08:48,2026-10-14 08:48,auto,2026-10-14 09:48,2026-10-15 10:48,chat,no,no,solved,how-to,customer,
+T-74298,Stadrivashipping,Enterprise,2026-10-14 09:00,2026-10-14 10:12,human,,2026-10-15 07:12,email,no,no,solved,how-to,customer,4
+T-74299,Kroonmarshipping,Enterprise,2026-10-14 10:00,2026-10-14 19:00,human,,2026-10-15 06:00,chat,no,no,solved,billing,customer,
+T-74300,Velfjordhaulage,Enterprise,2026-10-14 11:00,2026-10-14 13:12,human,,2026-10-14 17:12,email,no,no,solved,how-to,customer,2
+T-74301,Rijlindlines,Enterprise,2026-10-14 14:00,2026-10-14 14:00,auto,2026-10-14 15:12,2026-10-15 08:12,phone,no,no,solved,how-to,customer,3
+T-74302,Lagotesfreight,Enterprise,2026-10-14 16:48,2026-10-14 17:00,human,,2026-10-15 08:00,chat,no,no,solved,how-to,customer,
+T-74303,Marstadlogistik,Enterprise,2026-10-14 21:00,2026-10-14 23:12,human,,2026-10-15 04:12,chat,no,no,solved,bug,customer,1
+T-74304,Velportofreight,Enterprise,2026-10-14 23:24,2026-10-15 01:48,human,,2026-10-16 05:48,email,no,no,solved,question,customer,2
+T-74305,Oostsandlines,Enterprise,2026-10-15 08:12,2026-10-15 08:12,auto,2026-10-15 08:36,2026-10-15 11:36,chat,no,no,solved,how-to,customer,
+T-74306,Velmarlogistik,Mid-market,2026-10-15 18:36,2026-10-15 20:12,human,,2026-10-16 13:12,email,no,no,solved,question,customer,4
+T-74307,Kroonwaldhaulage,,2026-10-15 19:00,2026-10-15 21:12,human,,2026-10-17 00:12,email,no,no,solved,billing,customer,2
+T-74308,Velteslines,,2026-10-15 19:00,2026-10-15 19:12,human,,2026-10-16 09:12,email,no,no,solved,question,customer,5
+T-74309,Teslindtransport,Enterprise,2026-10-16 01:48,2026-10-16 02:00,human,,2026-10-16 08:00,chat,no,no,solved,billing,customer,2
+T-74310,Kroonlindcargo,Enterprise,2026-10-16 02:12,2026-10-16 03:36,human,,2026-10-16 16:36,email,no,no,solved,question,customer,
+T-74311,Oostrijhaulage,Enterprise,2026-10-16 02:48,2026-10-16 02:48,auto,2026-10-16 04:24,2026-10-17 04:24,chat,no,no,solved,question,customer,
+T-74312,Portoteslines,Mid-market,2026-10-16 04:12,2026-10-16 04:12,auto,2026-10-16 12:24,2026-10-17 11:24,email,no,no,solved,how-to,customer,
+T-74313,Waldvelspedition,Mid-market,2026-10-16 12:36,2026-10-16 16:48,human,,2026-10-16 23:48,email,no,no,solved,question,customer,5
+T-74314,Sandkrooncargo,Enterprise,2026-10-16 12:48,2026-10-16 13:00,ai,2026-10-16 14:36,2026-10-16 20:36,email,yes,no,solved,billing,customer,
+T-74315,Oostrijhaulage,Enterprise,2026-10-16 14:00,2026-10-16 14:00,auto,2026-10-16 15:24,2026-10-17 15:24,chat,no,no,solved,how-to,customer,
+T-74316,Teslindtransport,,2026-10-16 14:48,2026-10-16 15:00,ai,2026-10-16 16:36,2026-10-17 06:36,chat,yes,no,solved,bug,customer,4
+T-74317,Montlagolines,Enterprise,2026-10-16 17:24,2026-10-16 18:00,human,,2026-10-17 02:00,email,no,no,solved,question,customer,2
+T-74318,Montlagolines,,2026-10-16 22:00,2026-10-19 00:36,human,,2026-10-19 06:36,email,no,no,solved,billing,customer,
+T-74319,Brugmontshipping,Enterprise,2026-10-17 03:24,2026-10-19 00:48,human,,2026-10-20 00:48,email,no,no,solved,question,customer,
+T-74320,Stadvelshipping,Enterprise,2026-10-17 04:36,2026-10-17 04:48,ai,2026-10-19 02:00,2026-10-20 07:00,email,yes,no,solved,question,customer,
+T-74321,Fjordbrughaulage,Enterprise,2026-10-17 22:00,2026-10-17 22:12,ai,,2026-10-17 23:00,email,yes,yes,solved,question,customer,1
+T-74322,Rijtesspedition,Enterprise,2026-10-18 04:48,2026-10-19 02:36,human,,2026-10-19 13:36,email,no,no,solved,billing,customer,
+T-74323,Kroonlindcargo,Enterprise,2026-10-18 14:48,2026-10-18 14:48,auto,2026-10-19 02:12,2026-10-20 03:12,email,no,no,solved,question,customer,
+T-74324,Stadvelcargo,Enterprise,2026-10-18 21:48,2026-10-18 22:00,ai,2026-10-19 01:36,2026-10-20 03:36,chat,yes,no,solved,bug,customer,
+T-74325,Rijlindlines,Enterprise,2026-10-18 23:12,2026-10-19 02:12,human,,2026-10-20 04:12,email,no,no,solved,how-to,customer,4
+T-74326,Marlagospedition,Enterprise,2026-10-19 05:24,2026-10-19 06:00,human,,2026-10-19 08:00,chat,no,no,solved,how-to,customer,2
+T-74327,Holmvellogistik,Enterprise,2026-10-19 09:36,2026-10-19 09:36,auto,2026-10-19 10:36,2026-10-20 09:36,phone,no,no,solved,question,customer,1
+T-74328,Marlagospedition,Enterprise,2026-10-19 22:00,2026-10-19 23:00,human,,2026-10-20 20:00,email,no,no,solved,billing,customer,5
+T-74329,Dornholmhaulage,,2026-10-20 01:24,2026-10-20 01:36,ai,,2026-10-20 02:24,phone,yes,yes,solved,how-to,customer,
+T-74330,Marvrachshipping,Mid-market,2026-10-20 16:00,2026-10-20 16:12,ai,2026-10-20 23:24,2026-10-21 11:24,phone,yes,no,solved,billing,customer,
+T-74331,Sandoostlines,Enterprise,2026-10-20 17:12,2026-10-20 17:12,auto,2026-10-20 17:24,2026-10-21 08:24,email,no,no,solved,question,customer,
+T-74332,Sandmarspedition,Enterprise,2026-10-20 18:24,2026-10-20 18:36,ai,,2026-10-20 19:24,email,yes,yes,solved,question,customer,
+T-74333,Stadlagocargo,Mid-market,2026-10-20 21:00,2026-10-20 21:00,auto,2026-10-21 01:24,2026-10-21 11:24,chat,no,no,solved,bug,customer,1
+T-74334,Dornholmhaulage,Enterprise,2026-10-21 00:36,2026-10-21 02:12,human,,2026-10-21 15:12,chat,no,no,solved,bug,customer,
+T-74335,Montteshaulage,Mid-market,2026-10-21 02:00,2026-10-21 05:12,human,,2026-10-21 06:12,chat,no,no,solved,question,customer,
+T-74336,,,2026-10-21 04:00,2026-10-21 04:24,human,,2026-10-21 08:24,email,no,no,solved,how-to,customer,
+T-74337,Dornsandlines,Enterprise,2026-10-21 04:12,2026-10-21 05:48,human,,2026-10-21 08:48,email,no,no,solved,question,customer,2
+T-74338,Dornvelcargo,Enterprise,2026-10-21 10:24,2026-10-21 10:36,ai,2026-10-21 12:00,2026-10-22 14:00,chat,yes,no,solved,how-to,customer,5
+T-74339,Tessandfreight,Enterprise,2026-10-21 11:00,2026-10-21 11:24,human,,2026-10-22 12:24,chat,no,no,solved,billing,customer,
+T-74340,Marmontspedition,Enterprise,2026-10-21 12:24,2026-10-21 12:36,human,,2026-10-21 19:36,chat,no,no,solved,question,customer,
+T-74341,Velbrughaulage,,2026-10-22 06:36,2026-10-22 08:00,human,,2026-10-23 10:00,chat,no,no,solved,billing,customer,
+T-74342,Montstadlines,Enterprise,2026-10-22 13:12,2026-10-22 13:12,auto,2026-10-22 13:36,2026-10-23 19:36,chat,no,no,solved,billing,customer,
+T-74343,Teslindtransport,Enterprise,2026-10-22 20:00,2026-10-22 20:00,auto,2026-10-22 21:36,2026-10-22 23:36,chat,no,no,solved,how-to,customer,
+T-74344,Dornsandlines,Enterprise,2026-10-22 23:24,2026-10-23 00:00,human,,2026-10-24 04:00,chat,no,no,solved,how-to,customer,3
+T-74345,Velrivacargo,,2026-10-23 00:36,2026-10-23 00:36,auto,2026-10-23 07:12,2026-10-23 16:12,email,no,no,solved,how-to,customer,4
+T-74346,Montportofreight,,2026-10-23 01:00,2026-10-23 01:12,ai,,2026-10-23 02:00,email,yes,yes,solved,question,customer,5
+T-74347,Rijlindlines,Enterprise,2026-10-23 06:12,2026-10-23 06:24,ai,2026-10-23 06:24,2026-10-24 05:24,email,yes,no,solved,question,customer,
+T-74348,Rijwaldhaulage,Enterprise,2026-10-23 06:48,2026-10-23 07:00,ai,2026-10-23 09:00,2026-10-24 02:00,email,yes,no,solved,how-to,customer,
+T-74349,Lagorijspedition,Mid-market,2026-10-23 10:24,2026-10-23 10:24,auto,2026-10-23 18:00,2026-10-24 03:00,email,no,no,solved,how-to,customer,5
+T-74350,Velrivahaulage,Enterprise,2026-10-23 17:00,2026-10-23 19:24,human,,2026-10-24 13:24,chat,no,no,solved,how-to,customer,4
+T-74351,,,2026-10-23 18:24,2026-10-23 21:12,human,,2026-10-24 11:12,phone,no,no,solved,question,customer,
+T-74352,Marwaldtransport,Mid-market,2026-10-23 19:12,2026-10-23 21:36,human,,2026-10-25 02:36,chat,no,no,solved,billing,customer,4
+T-74353,Montbrugcargo,Enterprise,2026-10-23 19:12,2026-10-23 20:24,human,,2026-10-24 21:24,chat,no,no,solved,billing,customer,5
+T-74354,Dornlindlines,,2026-10-24 12:00,2026-10-26 00:24,human,,2026-10-27 04:24,email,no,no,solved,bug,customer,
+T-74355,Rivaoosthaulage,Enterprise,2026-10-24 16:48,2026-10-26 02:24,human,,2026-10-26 09:24,email,no,no,solved,billing,customer,1
+T-74356,Marstadlogistik,Enterprise,2026-10-24 17:36,2026-10-24 17:48,ai,2026-10-26 01:36,2026-10-27 00:36,phone,yes,no,solved,question,customer,2
+T-74357,Kroonlindcargo,Enterprise,2026-10-24 21:36,2026-10-24 21:48,ai,2026-10-26 02:00,2026-10-26 23:00,email,yes,no,solved,question,customer,
+T-74358,Waldvelcargo,Enterprise,2026-10-25 05:36,2026-10-26 02:00,human,,2026-10-26 06:00,chat,no,no,solved,question,customer,4
+T-74359,Marmontspedition,Enterprise,2026-10-25 22:24,2026-10-25 22:24,auto,2026-10-26 01:36,2026-10-27 02:36,chat,no,no,solved,how-to,customer,5
+T-74360,Holmfjordfreight,Mid-market,2026-10-26 01:00,2026-10-26 01:12,ai,,2026-10-26 02:00,chat,yes,yes,solved,question,customer,
+T-74361,Marlagospedition,Enterprise,2026-10-26 06:00,2026-10-26 06:00,auto,2026-10-26 07:36,2026-10-26 14:36,chat,no,no,solved,question,customer,
+T-74362,Stadrivashipping,Enterprise,2026-10-26 09:24,2026-10-26 09:36,ai,2026-10-26 11:24,2026-10-27 01:24,chat,yes,no,solved,bug,customer,5
+T-74363,Velfjordhaulage,Enterprise,2026-10-26 13:48,2026-10-26 14:00,ai,,2026-10-26 14:48,chat,yes,yes,solved,question,customer,3
+T-74364,Lindwaldcargo,Mid-market,2026-10-26 16:00,2026-10-26 18:00,human,,2026-10-27 11:00,phone,no,no,solved,how-to,customer,2
+T-74365,Brugtesfreight,Mid-market,2026-10-26 22:00,2026-10-27 03:00,human,,2026-10-27 16:00,email,no,no,solved,how-to,customer,
+T-74366,Portomontfreight,Enterprise,2026-10-26 22:24,2026-10-26 23:12,human,,2026-10-27 04:12,email,no,no,solved,billing,customer,3
+T-74367,Fjordbrughaulage,Enterprise,2026-10-27 02:00,2026-10-27 04:00,human,,2026-10-27 10:00,chat,no,no,solved,billing,customer,
+T-74368,Waldbergshipping,Enterprise,2026-10-27 03:00,2026-10-27 03:24,human,,2026-10-27 13:24,chat,no,no,solved,how-to,customer,
+T-74369,Lindmarcargo,Enterprise,2026-10-27 03:48,2026-10-27 04:00,ai,,2026-10-27 04:48,phone,yes,yes,solved,billing,customer,
+T-74370,Brugmontshipping,Enterprise,2026-10-27 10:00,2026-10-27 10:12,ai,2026-10-27 23:00,2026-10-28 20:00,chat,yes,no,solved,question,customer,
+T-74371,Vrachoostlines,Mid-market,2026-10-27 12:36,2026-10-27 12:36,auto,2026-10-28 13:12,2026-10-28 22:12,email,no,no,solved,question,customer,
+T-74372,Montlindfreight,Mid-market,2026-10-27 17:00,2026-10-27 17:12,ai,2026-10-27 17:12,2026-10-28 21:12,email,yes,no,solved,how-to,customer,
+T-74373,Montstadlogistik,Enterprise,2026-10-27 17:12,2026-10-27 17:12,auto,2026-10-27 18:12,2026-10-28 01:12,chat,no,no,solved,bug,customer,4
+T-74374,Lindteslogistik,Enterprise,2026-10-27 23:12,2026-10-27 23:24,ai,2026-10-27 23:48,2026-10-28 13:48,chat,yes,no,solved,question,customer,
+T-74375,Holmkrooncargo,Enterprise,2026-10-28 02:48,2026-10-28 04:12,human,,2026-10-29 10:12,email,no,no,solved,question,customer,2
+T-74376,Tesfjordcargo,Enterprise,2026-10-28 06:00,2026-10-28 06:12,ai,2026-10-28 08:36,2026-10-29 06:36,chat,yes,no,solved,how-to,customer,1
+T-74377,Rivadornhaulage,Enterprise,2026-10-28 07:36,2026-10-28 07:48,ai,,2026-10-28 08:36,chat,yes,yes,solved,bug,customer,
+T-74378,Holmkrooncargo,Enterprise,2026-10-28 09:12,2026-10-28 10:00,human,,2026-10-29 13:00,email,no,no,solved,billing,customer,
+T-74379,Montrivafreight,Enterprise,2026-10-28 11:48,2026-10-28 11:48,auto,2026-10-28 13:12,2026-10-29 11:12,chat,no,no,solved,question,customer,
+T-74380,Oostsandlines,Enterprise,2026-10-28 16:24,2026-10-28 17:00,human,,2026-10-29 07:00,chat,no,no,solved,how-to,customer,3
+T-74381,Tesfjordcargo,Enterprise,2026-10-28 20:24,2026-10-28 20:36,human,,2026-10-30 02:36,chat,no,no,solved,bug,customer,
+T-74382,Berglagologistik,Mid-market,2026-10-28 23:36,2026-10-28 23:48,ai,2026-10-30 00:12,2026-10-31 06:12,chat,yes,no,solved,bug,customer,
+T-74383,Velportofreight,Enterprise,2026-10-29 00:36,2026-10-29 00:48,ai,,2026-10-29 01:36,chat,yes,yes,solved,bug,customer,
+T-74384,Dornlindlines,Enterprise,2026-10-29 02:36,2026-10-29 04:36,human,,2026-10-29 20:36,email,no,no,solved,question,customer,5
+T-74385,Oostteshaulage,,2026-10-29 07:00,2026-10-29 11:24,human,,2026-10-30 14:24,phone,no,no,solved,question,customer,4
+T-74386,Dornfjordfreight,Mid-market,2026-10-29 10:36,2026-10-29 10:48,ai,2026-10-29 13:48,2026-10-30 11:48,phone,yes,no,solved,billing,customer,3
+T-74387,Kroonlindcargo,Enterprise,2026-10-29 11:00,2026-10-29 22:00,human,,2026-10-30 15:00,email,no,no,solved,question,customer,
+T-74388,Holmportohaulage,Enterprise,2026-10-29 13:00,2026-10-29 13:12,ai,,2026-10-29 14:00,chat,yes,yes,solved,how-to,customer,
+T-74389,Portomontfreight,Enterprise,2026-10-29 13:00,2026-10-29 15:24,human,,2026-10-30 04:24,chat,no,no,solved,question,customer,
+T-74390,Rijlindlines,Enterprise,2026-10-29 14:24,2026-10-29 17:00,human,,2026-10-30 11:00,chat,no,no,solved,bug,customer,
+T-74391,Rivalagofreight,,2026-10-29 15:00,2026-10-29 15:12,ai,,2026-10-29 16:00,chat,yes,yes,solved,how-to,customer,4
+T-74392,Lagorijfreight,Enterprise,2026-10-29 15:36,2026-10-29 16:36,human,,2026-10-29 23:36,email,no,no,solved,bug,customer,5
+T-74393,Sandoostlines,Enterprise,2026-10-29 17:00,2026-10-29 19:00,human,,2026-10-30 09:00,phone,no,no,solved,question,customer,
+T-74394,Fjordstadfreight,Enterprise,2026-10-29 19:24,2026-10-29 19:24,auto,2026-10-29 20:48,2026-10-31 01:48,email,no,no,solved,how-to,customer,2
+T-74395,,,2026-10-29 19:48,2026-10-29 20:24,human,,2026-10-30 07:24,chat,no,no,solved,billing,customer,4
+T-74396,,,2026-10-29 22:48,2026-10-30 05:36,human,,2026-10-30 17:36,chat,no,no,solved,how-to,customer,5
+T-74397,Lindmarcargo,,2026-10-30 01:12,2026-10-30 02:36,human,,2026-10-30 18:36,email,no,no,solved,billing,customer,4
+T-74398,Portomontfreight,Enterprise,2026-10-30 02:00,2026-10-30 03:48,human,,2026-10-30 22:48,phone,no,no,solved,question,customer,
+T-74399,Fjordmarcargo,Enterprise,2026-10-30 18:48,2026-10-30 19:12,human,,2026-10-31 17:12,phone,no,no,solved,billing,customer,
+T-74400,Rivaoosthaulage,Enterprise,2026-10-30 23:48,2026-11-02 01:12,human,,2026-11-02 10:12,chat,no,no,solved,how-to,customer,
+T-74401,Rijfjordlines,Enterprise,2026-10-31 03:24,2026-11-02 02:24,human,,2026-11-02 16:24,chat,no,no,solved,question,customer,
+T-74402,Kroonlagofreight,Enterprise,2026-10-31 05:36,2026-11-02 00:48,human,,2026-11-02 05:48,email,no,no,solved,billing,customer,4
+T-74403,Lagorijfreight,Enterprise,2026-10-31 09:36,2026-11-02 01:00,human,,2026-11-02 20:00,phone,no,no,solved,how-to,customer,
+T-74404,Brugstadlogistik,,2026-11-01 12:00,2026-11-01 12:12,ai,2026-11-02 01:00,2026-11-02 23:00,chat,yes,no,solved,question,customer,
+T-74405,Rijfjordlines,Enterprise,2026-11-01 13:00,2026-11-01 13:12,ai,,2026-11-01 14:00,phone,yes,yes,solved,bug,customer,2
+T-74406,Velteslines,,2026-11-01 19:00,2026-11-02 00:12,human,,2026-11-02 22:12,chat,no,no,solved,question,customer,2
+T-74407,Rijmontlogistik,Enterprise,2026-11-01 21:24,2026-11-02 01:24,human,,2026-11-03 00:24,email,no,no,solved,how-to,customer,3
+T-74408,Sandoostlines,Enterprise,2026-11-02 02:48,2026-11-02 04:48,human,,2026-11-03 06:48,email,no,no,solved,question,customer,
+T-74409,Velportofreight,Enterprise,2026-11-02 04:00,2026-11-02 04:12,ai,,2026-11-02 05:00,phone,yes,yes,solved,question,customer,5
+T-74410,Fjordoosthaulage,Mid-market,2026-11-02 07:48,2026-11-02 08:00,ai,2026-11-02 10:48,2026-11-02 17:48,phone,yes,no,solved,how-to,customer,4
+T-74411,Lagomarlines,Enterprise,2026-11-02 09:48,2026-11-02 10:00,ai,2026-11-02 12:24,2026-11-02 14:24,chat,yes,no,solved,question,customer,3
+T-74412,Kroonmarshipping,Enterprise,2026-11-02 10:36,2026-11-02 11:12,human,,2026-11-02 13:12,chat,no,no,solved,question,customer,
+T-74413,Veltesspedition,Enterprise,2026-11-02 10:48,2026-11-02 12:00,human,,2026-11-03 03:00,chat,no,no,solved,question,customer,5
+T-74414,Fjordbrughaulage,Enterprise,2026-11-02 11:24,2026-11-02 12:00,human,,2026-11-03 12:00,email,no,no,solved,billing,customer,4
+T-74415,Holmvellogistik,Enterprise,2026-11-02 20:48,2026-11-02 21:24,human,,2026-11-03 19:24,chat,no,no,solved,question,customer,
+T-74416,Lindmarcargo,Enterprise,2026-11-03 07:36,2026-11-03 08:12,human,,2026-11-04 14:12,phone,no,no,solved,how-to,customer,
+T-74417,Stadvelshipping,Enterprise,2026-11-03 12:36,2026-11-03 13:36,human,,2026-11-04 01:36,email,no,no,solved,how-to,customer,4
+T-74418,Vrachteshaulage,Enterprise,2026-11-03 13:36,2026-11-03 13:36,auto,2026-11-03 15:00,2026-11-03 23:00,chat,no,no,solved,question,customer,
+T-74419,Stadvelshipping,Enterprise,2026-11-03 13:48,2026-11-03 14:00,human,,2026-11-04 18:00,chat,no,no,solved,billing,customer,
+T-74420,Fjordstadfreight,Enterprise,2026-11-03 17:36,2026-11-03 18:48,human,,2026-11-04 21:48,chat,no,no,solved,how-to,customer,
+T-74421,Marmontspedition,Enterprise,2026-11-03 18:24,2026-11-03 18:36,ai,,2026-11-03 19:24,phone,yes,yes,solved,how-to,customer,
+T-74422,Rivadornhaulage,Enterprise,2026-11-03 19:36,2026-11-03 22:12,human,,2026-11-05 04:12,chat,no,no,solved,bug,customer,
+T-74423,Marlindhaulage,Mid-market,2026-11-03 20:24,2026-11-03 21:48,human,,2026-11-05 02:48,chat,no,no,solved,bug,customer,1
+T-74424,Brugtesfreight,Mid-market,2026-11-04 02:24,2026-11-04 02:24,auto,2026-11-04 07:00,2026-11-04 20:00,chat,no,no,solved,how-to,customer,
+T-74425,Marstadlogistik,Enterprise,2026-11-04 03:00,,,,,phone,no,no,closed,spam,customer,
+T-74426,Dornlindlines,Enterprise,2026-11-04 03:48,2026-11-04 04:12,human,,2026-11-05 01:12,chat,no,no,solved,billing,customer,2
+T-74427,Lindmarcargo,Enterprise,2026-11-04 04:24,2026-11-04 04:48,human,,2026-11-04 17:48,phone,no,no,solved,how-to,customer,
+T-74428,Dornkroonlines,Enterprise,2026-11-04 11:12,2026-11-04 13:48,human,,2026-11-05 09:48,chat,no,no,solved,bug,customer,4
+T-74429,Dornportolines,Mid-market,2026-11-04 12:12,2026-11-04 12:24,ai,,2026-11-04 13:12,email,yes,yes,solved,how-to,customer,4
+T-74430,Dornholmhaulage,Enterprise,2026-11-04 13:24,2026-11-04 15:36,human,,2026-11-05 00:36,chat,no,no,solved,how-to,customer,
+T-74431,Dornlindcargo,,2026-11-04 19:36,2026-11-04 20:00,human,,2026-11-05 14:00,chat,no,no,solved,how-to,customer,1
+T-74432,Montrivafreight,Enterprise,2026-11-05 03:36,2026-11-05 03:48,human,,2026-11-05 06:48,chat,no,no,solved,bug,customer,5
+T-74433,Dornkroonlines,Enterprise,2026-11-05 05:48,2026-11-05 07:24,human,,2026-11-05 21:24,chat,no,no,solved,question,customer,5
+T-74434,Holmfjordhaulage,Enterprise,2026-11-05 06:12,2026-11-05 06:48,human,,2026-11-06 01:48,phone,no,no,solved,question,customer,5
+T-74435,Sandbergshipping,Mid-market,2026-11-05 10:00,2026-11-06 13:00,human,,2026-11-06 16:00,phone,no,no,solved,bug,customer,
+T-74436,Sandoostlines,Enterprise,2026-11-05 12:36,2026-11-05 13:24,human,,2026-11-05 19:24,phone,no,no,solved,question,customer,
+T-74437,Rijlindlines,Enterprise,2026-11-05 13:24,2026-11-05 15:00,human,,2026-11-06 06:00,email,no,no,solved,how-to,customer,
+T-74438,Montrivafreight,Enterprise,2026-11-05 15:00,2026-11-05 16:36,human,,2026-11-05 21:36,chat,no,no,solved,question,customer,3
+T-74439,Lagorivashipping,Enterprise,2026-11-05 16:24,2026-11-05 16:36,ai,,2026-11-05 17:24,email,yes,yes,solved,billing,customer,
+T-74440,Dornholmhaulage,,2026-11-05 23:24,2026-11-05 23:48,human,,2026-11-06 18:48,phone,no,no,solved,question,customer,
+T-74441,Brugmontshipping,Enterprise,2026-11-06 00:12,2026-11-06 02:12,human,,2026-11-06 12:12,chat,no,no,solved,question,customer,4
+T-74442,Sandwaldlines,Mid-market,2026-11-06 03:36,2026-11-06 03:48,ai,2026-11-06 05:24,2026-11-06 11:24,email,yes,no,solved,question,customer,4
+T-74443,Rijwaldhaulage,Enterprise,2026-11-06 05:00,2026-11-06 06:12,human,,2026-11-06 12:12,phone,no,no,solved,question,customer,1
+T-74444,Bergstadlogistik,Enterprise,2026-11-06 06:24,2026-11-06 06:36,ai,2026-11-06 06:48,2026-11-07 05:48,email,yes,no,solved,question,customer,5
+T-74445,Bergstadlogistik,Enterprise,2026-11-06 10:00,2026-11-06 10:12,ai,2026-11-06 10:12,2026-11-07 11:12,chat,yes,no,solved,how-to,customer,
+T-74446,Dornbruglines,Mid-market,2026-11-06 16:00,2026-11-06 21:24,human,,2026-11-07 01:24,email,no,no,solved,bug,customer,
+T-74447,Holmvellogistik,Enterprise,2026-11-06 18:36,2026-11-06 18:48,ai,2026-11-06 19:48,2026-11-07 11:48,chat,yes,no,solved,question,customer,4
+T-74448,Stadvelcargo,Enterprise,2026-11-06 23:12,2026-11-06 23:24,ai,2026-11-09 00:12,2026-11-09 22:12,email,yes,no,solved,question,customer,
+T-74449,Stadrivashipping,Enterprise,2026-11-07 03:00,2026-11-07 03:12,ai,2026-11-09 00:24,2026-11-09 15:24,chat,yes,no,solved,billing,customer,
+T-74450,Montlagolines,Enterprise,2026-11-07 14:36,2026-11-07 14:48,ai,,2026-11-07 15:36,phone,yes,yes,solved,question,customer,
+T-74451,Stadrivashipping,Enterprise,2026-11-07 18:24,2026-11-09 00:12,human,,2026-11-09 16:12,chat,no,no,solved,billing,customer,2
+T-74452,Staddorncargo,Enterprise,2026-11-08 04:48,2026-11-08 04:48,auto,2026-11-09 01:12,2026-11-09 11:12,email,no,no,solved,question,customer,
+T-74453,Rijrivahaulage,Enterprise,2026-11-08 10:48,2026-11-08 11:00,ai,2026-11-09 01:36,2026-11-09 04:36,chat,yes,no,solved,question,customer,5
+T-74454,Waldvelcargo,Enterprise,2026-11-08 18:48,2026-11-08 19:00,ai,,2026-11-08 19:48,phone,yes,yes,solved,how-to,customer,
+T-74455,Dornkroonlines,Enterprise,2026-11-09 07:24,2026-11-09 07:36,ai,,2026-11-09 08:24,email,yes,yes,solved,question,customer,4
+T-74456,Fjordstadfreight,Enterprise,2026-11-09 08:36,2026-11-09 08:48,ai,,2026-11-09 09:36,email,yes,yes,solved,question,customer,
+T-74457,Kroonrivalines,Mid-market,2026-11-09 10:00,2026-11-09 12:36,human,,2026-11-10 11:36,chat,no,no,solved,billing,customer,
+T-74458,Stadrivashipping,Enterprise,2026-11-09 14:12,2026-11-09 16:12,human,,2026-11-10 10:12,email,no,no,solved,bug,customer,
+T-74459,Holmteslines,Enterprise,2026-11-09 19:24,2026-11-09 21:36,human,,2026-11-10 23:36,email,no,no,solved,question,customer,
+T-74460,Lagoholmlogistik,Mid-market,2026-11-09 19:48,2026-11-10 01:24,human,,2026-11-10 12:24,email,no,no,solved,billing,customer,3
+T-74461,Lagostadlines,,2026-11-09 22:36,2026-11-09 23:48,human,,2026-11-11 02:48,email,no,no,solved,question,customer,
+T-74462,Dornsandhaulage,Mid-market,2026-11-10 01:00,2026-11-10 01:12,ai,,2026-11-10 02:00,phone,yes,yes,solved,question,customer,5
+T-74463,Rijfjordlines,Enterprise,2026-11-10 01:00,2026-11-10 01:48,human,,2026-11-10 20:48,chat,no,no,solved,how-to,customer,
+T-74464,Kroondornhaulage,Enterprise,2026-11-10 05:48,2026-11-10 07:36,human,,2026-11-11 01:36,email,no,no,solved,bug,customer,2
+T-74465,Rijlindlines,Enterprise,2026-11-10 06:12,2026-11-10 06:12,auto,2026-11-10 07:00,2026-11-10 15:00,chat,no,no,solved,question,customer,
+T-74466,Lagomarlines,Enterprise,2026-11-10 09:48,2026-11-10 10:00,human,,2026-11-10 13:00,phone,no,no,solved,bug,customer,3
+T-74467,Marvrachhaulage,Mid-market,2026-11-10 10:12,2026-11-10 10:24,ai,,2026-11-10 11:12,chat,yes,yes,solved,question,customer,3
+T-74468,Dornlindlines,Enterprise,2026-11-10 17:36,2026-11-10 17:36,auto,2026-11-10 20:12,2026-11-11 05:12,phone,no,no,solved,question,customer,2
+T-74469,Holmkrooncargo,Enterprise,2026-11-10 21:48,2026-11-10 21:48,auto,2026-11-10 23:12,2026-11-12 01:12,phone,no,no,solved,billing,customer,1
+T-74470,Lagostadlines,Enterprise,2026-11-10 22:48,2026-11-10 23:00,ai,,2026-11-10 23:48,chat,yes,yes,solved,bug,customer,1
+T-74471,,,2026-11-11 00:12,2026-11-11 02:24,human,,2026-11-11 07:24,phone,no,no,solved,bug,customer,
+T-74472,Holmvrachlines,Mid-market,2026-11-11 11:12,2026-11-11 16:24,human,,2026-11-12 21:24,email,no,no,solved,question,customer,5
+T-74473,Brugvellines,Mid-market,2026-11-11 11:24,2026-11-11 11:36,ai,2026-11-11 17:48,2026-11-11 23:48,chat,yes,no,solved,question,customer,2
+T-74474,Fjordbrughaulage,Enterprise,2026-11-11 12:36,2026-11-11 12:48,ai,2026-11-11 14:12,2026-11-12 03:12,phone,yes,no,solved,billing,customer,
+T-74475,Dornholmhaulage,Enterprise,2026-11-11 18:36,2026-11-11 19:24,human,,2026-11-11 21:24,email,no,no,solved,question,customer,2
+T-74476,Holmkrooncargo,,2026-11-11 21:24,2026-11-11 21:36,ai,2026-11-11 22:48,2026-11-12 23:48,phone,yes,no,solved,bug,customer,5
+T-74477,Velbrughaulage,Enterprise,2026-11-11 22:36,2026-11-11 23:48,human,,2026-11-12 15:48,phone,no,no,solved,billing,customer,
+T-74478,Lagoholmlogistik,Mid-market,2026-11-12 04:00,2026-11-12 04:00,auto,2026-11-12 08:00,2026-11-12 16:00,chat,no,no,solved,question,customer,4
+T-74479,Kroonvelcargo,Mid-market,2026-11-12 10:12,2026-11-12 17:12,human,,2026-11-13 07:12,chat,no,no,solved,question,customer,5
+T-74480,Rijberglines,Enterprise,2026-11-12 12:48,2026-11-12 13:00,ai,2026-11-12 15:00,2026-11-13 16:00,email,yes,no,solved,billing,customer,5
+T-74481,Kroonwaldhaulage,Enterprise,2026-11-12 14:24,2026-11-12 15:12,human,,2026-11-13 18:12,email,no,no,solved,question,customer,
+T-74482,Dornfjordfreight,,2026-11-12 16:36,2026-11-13 22:24,human,,2026-11-14 20:24,chat,no,no,solved,bug,customer,
+T-74483,Dornbrughaulage,Enterprise,2026-11-12 19:00,2026-11-12 21:12,human,,2026-11-13 16:12,chat,no,no,solved,how-to,customer,5
+T-74484,Velwaldlines,Enterprise,2026-11-12 22:00,2026-11-12 23:48,human,,2026-11-13 02:48,chat,no,no,solved,question,customer,
+T-74485,Montbrugcargo,Enterprise,2026-11-13 03:36,2026-11-13 05:36,human,,2026-11-14 06:36,chat,no,no,solved,billing,customer,2
+T-74486,Montbrugcargo,Enterprise,2026-11-13 05:00,2026-11-13 05:12,ai,2026-11-13 05:12,2026-11-13 08:12,email,yes,no,solved,question,customer,
+T-74487,Kroonmarshipping,Enterprise,2026-11-13 10:12,2026-11-13 10:24,ai,2026-11-13 12:00,2026-11-14 10:00,email,yes,no,solved,bug,customer,
+T-74488,Lindmarcargo,Enterprise,2026-11-13 12:00,2026-11-13 12:12,ai,2026-11-13 12:12,2026-11-14 16:12,email,yes,no,solved,bug,customer,
+T-74489,Holmbrughaulage,Mid-market,2026-11-13 14:36,2026-11-13 15:12,human,,2026-11-14 21:12,chat,no,no,solved,bug,customer,
+T-74490,Sandvelspedition,Enterprise,2026-11-13 22:24,2026-11-13 22:36,ai,2026-11-16 00:36,2026-11-17 00:36,email,yes,no,solved,question,customer,
+T-74491,Stadsandlines,Enterprise,2026-11-14 01:12,2026-11-16 00:24,human,,2026-11-16 04:24,email,no,no,solved,billing,customer,5
+T-74492,Holmfjordhaulage,Enterprise,2026-11-14 05:48,2026-11-16 00:48,human,,2026-11-17 05:48,phone,no,no,solved,bug,customer,5
+T-74493,Montlagolines,Enterprise,2026-11-14 08:36,2026-11-16 00:48,human,,2026-11-17 01:48,email,no,no,solved,question,customer,5
+T-74494,Lagorijfreight,Enterprise,2026-11-14 09:12,2026-11-16 01:12,human,,2026-11-16 14:12,chat,no,no,solved,question,customer,
+T-74495,Dornsandlines,Enterprise,2026-11-14 16:24,2026-11-14 16:36,ai,2026-11-16 02:36,2026-11-17 07:36,phone,yes,no,solved,bug,customer,
+T-74496,Kroonlagofreight,Enterprise,2026-11-14 23:00,2026-11-16 00:12,human,,2026-11-16 20:12,chat,no,no,solved,question,customer,
+T-74497,Montstadlogistik,Enterprise,2026-11-15 05:48,2026-11-16 02:24,human,,2026-11-16 14:24,email,no,no,solved,question,customer,3
+T-74498,Brugstadlogistik,Enterprise,2026-11-15 17:48,2026-11-16 00:24,human,,2026-11-16 15:24,chat,no,no,solved,how-to,customer,4
+T-74499,Dornholmhaulage,,2026-11-15 20:12,2026-11-15 20:12,auto,2026-11-16 01:12,2026-11-17 06:12,chat,no,no,solved,billing,customer,
+T-74500,Dornbrughaulage,Enterprise,2026-11-16 00:48,2026-11-16 01:00,ai,,2026-11-16 01:48,chat,yes,yes,solved,billing,customer,
+T-74501,Lagostadcargo,Mid-market,2026-11-16 03:12,2026-11-16 03:24,ai,2026-11-16 05:24,2026-11-17 07:24,chat,yes,no,solved,question,customer,
+T-74502,Stadsandlines,Enterprise,2026-11-16 05:48,2026-11-16 07:12,human,,2026-11-17 05:12,email,no,no,solved,bug,customer,
+T-74503,Lindmarcargo,Enterprise,2026-11-16 08:36,2026-11-16 08:48,ai,,2026-11-16 09:36,phone,yes,yes,solved,how-to,customer,1
+T-74504,Dornvelcargo,Enterprise,2026-11-16 09:12,2026-11-16 09:24,ai,2026-11-16 11:24,2026-11-16 17:24,email,yes,no,solved,question,customer,
+T-74505,Marmontspedition,Enterprise,2026-11-16 14:24,2026-11-16 16:36,human,,2026-11-17 03:36,chat,no,no,solved,question,customer,5
+T-74506,,,2026-11-17 06:00,2026-11-17 08:00,human,,2026-11-18 08:00,email,no,no,solved,how-to,customer,4
+T-74507,Lagorijlogistik,Mid-market,2026-11-17 23:48,2026-11-18 03:36,human,,2026-11-18 18:36,chat,no,no,solved,how-to,customer,4
+T-74508,Velfjordhaulage,Enterprise,2026-11-18 09:12,2026-11-18 10:00,human,,2026-11-19 11:00,email,no,no,solved,billing,customer,2
+T-74509,Fjordsandfreight,Enterprise,2026-11-18 09:36,2026-11-18 11:24,human,,2026-11-19 12:24,email,no,no,solved,billing,customer,5
+T-74510,Rivamarhaulage,Mid-market,2026-11-18 09:48,2026-11-18 17:36,human,,2026-11-19 09:36,chat,no,no,solved,billing,customer,2
+T-74511,Sandmontlogistik,Mid-market,2026-11-18 11:24,2026-11-18 17:24,human,,2026-11-19 22:24,phone,no,no,solved,billing,customer,4
+T-74512,Lagorijspedition,Mid-market,2026-11-18 11:48,2026-11-18 17:36,human,,2026-11-18 22:36,phone,no,no,solved,billing,customer,
+T-74513,Dornholmhaulage,Enterprise,2026-11-18 15:48,2026-11-18 15:48,auto,2026-11-18 18:12,2026-11-19 11:12,email,no,no,solved,how-to,customer,
+T-74514,Brugmontshipping,Enterprise,2026-11-18 22:12,2026-11-18 23:12,human,,2026-11-20 05:12,email,no,no,solved,question,customer,5
+T-74515,Rijrivahaulage,Enterprise,2026-11-18 23:24,2026-11-19 01:36,human,,2026-11-20 05:36,email,no,no,solved,question,customer,5
+T-74516,Kroonsandlines,Enterprise,2026-11-19 07:48,2026-11-19 08:00,ai,,2026-11-19 08:48,email,yes,yes,solved,bug,customer,
+T-74517,Lindteslogistik,Enterprise,2026-11-19 10:00,,,,,email,no,no,open,how-to,customer,
+T-74518,Waldvelcargo,Enterprise,2026-11-19 14:00,2026-11-19 14:12,ai,,,chat,yes,no,open,how-to,customer,
+T-74519,Holmkrooncargo,Enterprise,2026-11-19 14:12,2026-11-19 15:00,human,,2026-11-19 19:00,chat,no,no,solved,question,customer,5
+T-74520,Stadsandlines,Enterprise,2026-11-20 00:36,2026-11-20 00:48,ai,2026-11-20 01:00,2026-11-20 11:00,chat,yes,no,solved,how-to,customer,5
+T-74521,Rijlagocargo,Mid-market,2026-11-20 05:48,2026-11-20 05:48,auto,2026-11-20 13:24,2026-11-20 20:24,email,no,no,solved,question,customer,5
+T-74522,Rijoostcargo,Enterprise,2026-11-20 06:48,2026-11-20 09:12,human,,2026-11-20 20:12,email,no,no,solved,billing,customer,
+T-74523,Sandmarspedition,Enterprise,2026-11-20 07:48,2026-11-20 08:00,ai,,2026-11-20 08:48,chat,yes,yes,solved,bug,customer,
+T-74524,Kroonlindcargo,Enterprise,2026-11-20 08:48,2026-11-20 09:00,ai,,2026-11-20 09:48,email,yes,yes,solved,bug,customer,
+T-74525,Montportofreight,Enterprise,2026-11-20 12:12,2026-11-20 12:48,human,,2026-11-21 06:48,email,no,no,solved,billing,customer,
+T-74526,Fjordoosthaulage,Mid-market,2026-11-20 14:48,2026-11-20 22:24,human,,2026-11-21 06:24,chat,no,no,solved,billing,customer,
+T-74527,Portomarfreight,Enterprise,2026-11-20 19:24,2026-11-20 20:48,human,,2026-11-21 04:48,email,no,no,solved,bug,customer,3
+T-74528,Velsandhaulage,Mid-market,2026-11-20 19:48,2026-11-23 02:00,human,,2026-11-24 01:00,chat,no,no,solved,bug,customer,
+T-74529,Kroondornhaulage,Enterprise,2026-11-21 01:12,2026-11-23 00:48,human,,2026-11-23 01:48,chat,no,no,solved,how-to,customer,
+T-74530,Waldmontlogistik,Enterprise,2026-11-21 02:12,2026-11-21 02:12,auto,2026-11-23 02:00,2026-11-24 04:00,chat,no,no,solved,bug,customer,5
+T-74531,Veltesspedition,Enterprise,2026-11-21 11:24,2026-11-23 00:24,human,,2026-11-23 17:24,chat,no,no,solved,how-to,customer,2
+T-74532,Montstadlogistik,Enterprise,2026-11-21 12:12,2026-11-23 02:36,human,,2026-11-24 08:36,email,no,no,solved,question,customer,
+T-74533,Rijlindlines,Enterprise,2026-11-21 13:24,2026-11-21 13:36,ai,,2026-11-21 14:24,chat,yes,yes,solved,bug,customer,
+T-74534,Lindteslogistik,Enterprise,2026-11-21 16:36,2026-11-23 02:36,human,,2026-11-23 20:36,email,no,no,solved,billing,customer,
+T-74535,Rivaoosthaulage,Enterprise,2026-11-21 21:48,2026-11-21 22:00,ai,2026-11-23 02:00,2026-11-24 04:00,chat,yes,no,solved,how-to,customer,
+T-74536,Marportolines,Enterprise,2026-11-21 23:00,2026-11-21 23:12,ai,2026-11-23 02:36,2026-11-23 10:36,phone,yes,no,solved,how-to,customer,4
+T-74537,Rivavelfreight,,2026-11-22 08:12,2026-11-23 02:00,human,,2026-11-23 23:00,chat,no,no,solved,billing,customer,
+T-74538,Dornbrughaulage,Enterprise,2026-11-22 10:00,2026-11-22 10:12,ai,2026-11-23 00:24,2026-11-24 03:24,chat,yes,no,solved,how-to,customer,2
+T-74539,Bergstadlogistik,Enterprise,2026-11-22 10:24,2026-11-23 01:12,human,,2026-11-23 16:12,email,no,no,solved,question,customer,5
+T-74540,Brugstadlogistik,Enterprise,2026-11-22 18:48,2026-11-22 19:00,ai,,2026-11-22 19:48,chat,yes,yes,solved,billing,customer,1
+T-74541,Portomarfreight,Enterprise,2026-11-22 20:24,2026-11-22 20:36,ai,,2026-11-22 21:24,email,yes,yes,solved,question,customer,1
+T-74542,Dornvelcargo,Enterprise,2026-11-22 21:24,2026-11-23 00:24,human,,2026-11-23 18:24,email,no,no,solved,question,customer,
+T-74543,Dornsandlines,Enterprise,2026-11-22 22:00,2026-11-23 00:48,human,,2026-11-23 03:48,email,no,no,solved,question,customer,5
+T-74544,Velkroonshipping,Mid-market,2026-11-23 04:48,2026-11-23 13:00,human,,2026-11-24 08:00,email,no,no,solved,billing,customer,
+T-74545,Sandvelspedition,Enterprise,2026-11-23 06:48,2026-11-23 07:00,ai,,2026-11-23 07:48,email,yes,yes,solved,question,customer,4
+T-74546,,,2026-11-23 09:36,2026-11-23 14:12,human,,2026-11-24 01:12,chat,no,no,solved,question,customer,
+T-74547,Brugvellines,Mid-market,2026-11-23 10:12,2026-11-23 17:12,human,,2026-11-24 20:12,email,no,no,solved,billing,customer,4
+T-74548,Waldrijlogistik,Mid-market,2026-11-23 12:12,2026-11-23 12:24,ai,,2026-11-23 13:12,email,yes,yes,solved,question,customer,5
+T-74549,Fjordbrughaulage,,2026-11-23 13:12,2026-11-23 13:36,human,,2026-11-23 18:36,email,no,no,solved,question,customer,4
+T-74550,Lagomarlines,Enterprise,2026-11-23 14:00,2026-11-23 15:00,human,,2026-11-24 00:00,phone,no,no,solved,question,customer,2
+T-74551,Rivasandlogistik,Mid-market,2026-11-23 15:48,2026-11-23 15:48,auto,2026-11-23 22:36,2026-11-24 19:36,email,no,no,solved,question,customer,
+T-74552,Bergstadlogistik,Enterprise,2026-11-23 21:24,2026-11-23 23:00,human,,2026-11-25 00:00,chat,no,no,solved,question,customer,
+T-74553,Rijfjordlines,Enterprise,2026-11-23 23:12,2026-11-23 23:12,auto,2026-11-24 00:48,2026-11-24 16:48,chat,no,no,solved,question,customer,
+T-74554,Bergbruglogistik,Mid-market,2026-11-30 10:12,,,,,chat,no,no,open,how-to,customer,

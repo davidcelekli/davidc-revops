@@ -110,6 +110,9 @@
   "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/corvaneth/deal-inspection/opportunities.csv --evidence evals/corvaneth/deal-inspection/evidence.csv --previous evals/corvaneth/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/corvaneth/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/corvaneth/deal-inspection",
   "revops-billing-collections": "python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices evals/corvaneth/billing-collections/invoices.csv --payments evals/corvaneth/billing-collections/payments.csv --contracts evals/corvaneth/billing-collections/contracts.csv --deals evals/corvaneth/billing-collections/deals.csv --chases evals/corvaneth/billing-collections/chases.csv --finance evals/corvaneth/billing-collections/finance.csv --as-of 2026-11-30 --out out/evals/corvaneth/billing-collections",
   "revops-renewals": "python3 skills/revops-renewals/scripts/renewals.py --contracts evals/corvaneth/renewals/contracts.csv --arr-movements evals/corvaneth/renewals/arr_movements.csv --signals evals/corvaneth/renewals/health_signals.csv --contacts evals/corvaneth/renewals/contacts.csv --as-of 2026-11-30 --out out/evals/corvaneth/renewals",
+  "revops-lead-lifecycle": "python3 skills/revops-lead-lifecycle/scripts/lead_lifecycle.py --leads evals/corvaneth/lead-lifecycle/leads.csv --owners evals/corvaneth/lead-lifecycle/owners.csv --accounts evals/corvaneth/lead-lifecycle/accounts.csv --meetings evals/corvaneth/lead-lifecycle/meetings.csv --owner-history evals/corvaneth/lead-lifecycle/owner_history.csv --routing-rules evals/corvaneth/lead-lifecycle/routing_rules.json --config evals/corvaneth/lead-lifecycle/config.json --as-of 2026-11-30 --out out/evals/corvaneth/lead-lifecycle",
+  "revops-marketing-performance": "python3 skills/revops-marketing-performance/scripts/marketing_performance.py --opportunities evals/corvaneth/marketing-performance/opportunities.csv --history evals/corvaneth/marketing-performance/source_history.csv --touches evals/corvaneth/marketing-performance/touches.csv --spend evals/corvaneth/marketing-performance/spend.csv --revenue evals/corvaneth/marketing-performance/revenue.csv --leads evals/corvaneth/marketing-performance/leads.csv --config evals/corvaneth/marketing-performance/config.json --as-of 2026-11-30 --out out/evals/corvaneth/marketing-performance",
+  "revops-onboarding-support": "python3 skills/revops-onboarding-support/scripts/onboarding_support.py --deals evals/corvaneth/onboarding-support/deals.csv --provisioning evals/corvaneth/onboarding-support/provisioning.csv --onboarding evals/corvaneth/onboarding-support/onboarding_milestones.csv --handoff evals/corvaneth/onboarding-support/handoff.csv --tickets evals/corvaneth/onboarding-support/tickets.csv --accounts evals/corvaneth/onboarding-support/accounts.csv --config evals/corvaneth/onboarding-support/config.json --as-of 2026-11-30 --out out/evals/corvaneth/onboarding-support",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/corvaneth/cpq/products.csv --rules evals/corvaneth/cpq/price_rules.csv --quote evals/corvaneth/cpq/quote_within_limit.json --out out/evals/corvaneth/cpq/within_limit",
   "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/corvaneth/cpq/within_limit/priced_quote.json --out out/evals/corvaneth/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/corvaneth/cpq/within_limit_doc/document.pdf --out out/evals/corvaneth/doc-extract"
  },
@@ -5948,6 +5951,2018 @@
      "path": "retention.headline.period",
      "op": "eq",
      "value": "2026-Q3"
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-timing",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "every routable lead timed on both clocks",
+   "what": "297 routable leads (108 hand-raisers), each with tier, owner, account match, wall-clock minutes to assignment and business minutes to first touch. Product sign-ups are not routable and must not be listed.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/lead_timing.csv",
+     "expected": "expected_lead_lifecycle_timing.csv",
+     "key": "lead_id",
+     "columns": [
+      "tier",
+      "owner",
+      "team",
+      "owner_state",
+      "account",
+      "match",
+      "minutes_to_assign",
+      "assign_verdict",
+      "business_minutes_to_touch",
+      "touch_verdict"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-speed",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "slow speed to lead for hand-raisers, against the SLA",
+   "what": "5 leads past the first-touch SLA (late touches, a Saturday hand-raise answered Monday afternoon, automated sends only, untouched unassigned leads) and 0 hand-raiser(s) routed after more than 5 minutes. Boundary: L-0232 touched at exactly 60 business minutes and L-0251 assigned at exactly 5 minutes are inside; a Saturday hand-raise answered 09:40 Monday is 40 business minutes.",
+   "records": [
+    "L-0085",
+    "L-0098",
+    "L-0141",
+    "L-0213",
+    "L-0265"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.n",
+     "op": "eq",
+     "value": 108
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.median_minutes",
+     "op": "eq",
+     "value": 2.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.p90_minutes",
+     "op": "eq",
+     "value": 3.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.n",
+     "op": "eq",
+     "value": 107
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.within_sla.numerator",
+     "op": "eq",
+     "value": 104
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.within_sla.denominator",
+     "op": "eq",
+     "value": 108
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.median_business_minutes",
+     "op": "eq",
+     "value": 32.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.p90_business_minutes",
+     "op": "eq",
+     "value": 48.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.n",
+     "op": "eq",
+     "value": 188
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.median_minutes",
+     "op": "eq",
+     "value": 2.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.p90_minutes",
+     "op": "eq",
+     "value": 3.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.n",
+     "op": "eq",
+     "value": 187
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.within_sla.numerator",
+     "op": "eq",
+     "value": 187
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.within_sla.denominator",
+     "op": "eq",
+     "value": 188
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.median_business_minutes",
+     "op": "eq",
+     "value": 58.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.p90_business_minutes",
+     "op": "eq",
+     "value": 102.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.within_sla.numerator",
+     "op": "eq",
+     "value": 108
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.within_sla.denominator",
+     "op": "eq",
+     "value": 108
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0232",
+      "L-0251",
+      "L-0198"
+     ],
+     "where": {
+      "check": "slow_first_touch"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0251"
+     ],
+     "where": {
+      "check": "slow_assignment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-unassigned",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "routable leads with no working owner",
+   "what": "1 of 297 routable leads sit with a queue, an integration user, nobody, or a rep who left (open leads judged now). The departed rep's 2 closed leads were assigned while they worked here and are not unassigned.",
+   "records": [
+    "L-0265"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.unassigned_lead_rate.numerator",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.unassigned_lead_rate.denominator",
+     "op": "eq",
+     "value": 297
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0001",
+      "L-0002"
+     ],
+     "where": {
+      "check": "unassigned_lead"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-owned",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "leads at owned or customer accounts routed to the wrong owner",
+   "what": "2 misrouted: 1 with an SDR (high), 1 with another AE (medium). Not misrouted: leads with the account's AE.",
+   "records": [
+    "L-0032",
+    "L-0059"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0032",
+      "L-0059"
+     ],
+     "where": {
+      "check": "owned_account_misrouted"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0032"
+     ],
+     "where": {
+      "check": "owned_account_misrouted",
+      "severity": "high"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0059"
+     ],
+     "where": {
+      "check": "owned_account_misrouted",
+      "severity": "medium"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0019",
+      "L-0049",
+      "L-0257",
+      "L-0263"
+     ],
+     "where": {
+      "check": "owned_account_misrouted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-acceptance",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "MQLs never accepted or rejected; acceptance and rejection by month",
+   "what": "Acceptance 187/289; 7 MQLs past 24 hours with no decision, 3 rejected with no reason; 2026-08: 0/2 rejected, 2026-09: 14/96 rejected, 2026-10: 43/94 rejected, 2026-11: 45/97 rejected. Rejection is above 30% in October and November, two months running, and acceptance is under 70%. L-0297 is still inside its 24-hour window and is left out.",
+   "records": [
+    "L-0003",
+    "L-0038",
+    "L-0041",
+    "L-0061",
+    "L-0133",
+    "L-0158",
+    "L-0181",
+    "L-0203",
+    "L-0265",
+    "L-0279"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.mql_acceptance_rate.numerator",
+     "op": "eq",
+     "value": 187
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.mql_acceptance_rate.denominator",
+     "op": "eq",
+     "value": 289
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-08"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-08"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-09"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 96
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-09"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 14
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-10"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 94
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-10"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 43
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-11"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 97
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-11"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 45
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0297"
+     ],
+     "where": {
+      "check": "mql_no_decision"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-disposition",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "accepted leads with no outcome by day 10",
+   "what": "Coverage 166/173, 162/173 counting only exits with a reason. 7 accepted leads have no SQL or exit by day 10 (late outcomes included), 4 exits have no reason, 2 nurture leads lack a reason or return date. Boundary: L-0270 was accepted exactly 10 days before the as-of moment (window closed, counted) and L-0268 one minute later (still open, left out).",
+   "records": [
+    "L-0034",
+    "L-0047",
+    "L-0064",
+    "L-0104",
+    "L-0111",
+    "L-0123",
+    "L-0126",
+    "L-0226",
+    "L-0240",
+    "L-0246",
+    "L-0270"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage.numerator",
+     "op": "eq",
+     "value": 166
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage.denominator",
+     "op": "eq",
+     "value": 173
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage_with_reason.numerator",
+     "op": "eq",
+     "value": 162
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage_with_reason.denominator",
+     "op": "eq",
+     "value": 173
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0268"
+     ],
+     "where": {
+      "check": "no_disposition_by_day_n"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-balance",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "lead distribution balance per team, month and tier",
+   "what": "Even: every rep within the band. 0 rep-months out of band overall, 0 more by tier.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/rep_balance.csv",
+     "expected": "expected_lead_lifecycle_balance.csv",
+     "key": [
+      "team",
+      "month",
+      "rep"
+     ],
+     "columns": [
+      "available_business_days",
+      "ramping_in_period",
+      "received",
+      "expected",
+      "ratio",
+      "hand_raiser",
+      "mql",
+      "verdict",
+      "hand_raiser_expected",
+      "hand_raiser_ratio",
+      "hand_raiser_verdict",
+      "mql_expected",
+      "mql_ratio",
+      "mql_verdict"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-reassign",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "lead reassignment rate",
+   "what": "2 of 297 routable leads changed owner outside a planned SDR-to-AE handoff, 0 with no reason. Queue-to-rep first assignments and SDR-to-AE handoffs are in the history and are not counted.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_reassignment_rate.numerator",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_reassignment_rate.denominator",
+     "op": "eq",
+     "value": 297
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-handoff",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "SDR meetings the AE accepted within 8 working hours",
+   "what": "Conversion 10/11: 0 accepted late, 0 rejected with no reason, 0 with no decision after the window. No-shows are left out; M-013 is still inside its window and is left out.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.sdr_meeting_conversion_rate.numerator",
+     "op": "eq",
+     "value": 10
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.sdr_meeting_conversion_rate.denominator",
+     "op": "eq",
+     "value": 11
+    },
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/sdr_handoffs.csv",
+     "expected": "expected_lead_lifecycle_handoffs.csv",
+     "key": "sdr",
+     "columns": [
+      "held",
+      "accepted_in_window",
+      "accepted_late",
+      "rejected",
+      "no_decision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-LL-findings",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "every finding in findings.csv, none missing and none extra",
+   "what": "exit_without_reason 4; low_mql_acceptance 1; mql_no_decision 7; no_disposition_by_day_n 7; nurture_without_path_back 2; owned_account_misrouted 2; rejected_without_reason 3; rejection_alarm 1; routed_outside_spec 5; slow_first_touch 5; unassigned_lead 1. Routing: leads whose owner differs from the first matching rule (unassigned and misrouted leads). No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/findings.csv",
+     "expected": "expected_lead_lifecycle_findings.csv",
+     "key": [
+      "check",
+      "subject"
+     ],
+     "columns": [
+      "severity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-findings",
+   "skill": "revops-marketing-performance",
+   "pattern": "which findings fire",
+   "what": "Exactly these: credit-changed-after-creation, score-bands-dont-separate, source-blank. No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "ids": [
+      "credit-changed-after-creation",
+      "score-bands-dont-separate",
+      "source-blank"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "credit-changed-after-creation"
+     },
+     "field": "severity",
+     "op": "eq",
+     "value": "medium"
+    },
+    {
+     "type": "json_list",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "source-blank"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": "4 of 207 opportunities"
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-sourced",
+   "skill": "revops-marketing-performance",
+   "pattern": "sourced pipeline share by sourced-by value at creation",
+   "what": "207 opportunities created 2025-11 to 2026-10: marketing 109, sdr 63, partner 31, not recorded 4; also by quarter and segment. A changed or late-set value counts as it stood at creation.",
+   "records": [
+    "OP00279",
+    "OP00388",
+    "OP00243",
+    "OP00322"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/sourced_pipeline.csv",
+     "expected": "expected_marketing_performance_sourced.csv",
+     "key": [
+      "grain",
+      "period_or_segment",
+      "sourced_by"
+     ],
+     "columns": [
+      "opportunities",
+      "count_share",
+      "value",
+      "value_share",
+      "won_value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-credit",
+   "skill": "revops-marketing-performance",
+   "pattern": "pipeline credit changed after creation",
+   "what": "OP00367 (open) moved from SDR to Marketing weeks after creation; not flagged: OP00385 (set within the grace day, a case or spacing difference, or a channel change).",
+   "records": [
+    "OP00367",
+    "OP00385"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "marketing-performance/credit_changes.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00367"
+     ],
+     "where": {
+      "kind": "changed after creation",
+      "flagged": "True",
+      "old": "SDR",
+      "new": "Marketing"
+     }
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "kind": "changed after creation"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "kind": "set late (blank at creation)"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "flagged": "True"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_absent",
+     "file": "marketing-performance/credit_changes.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00385"
+     ],
+     "where": {
+      "flagged": "True"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-channels",
+   "skill": "revops-marketing-performance",
+   "pattern": "channels ranked on win rate, won value and cycle, not lead count",
+   "what": "New business created in the period, by channel: Paid search rank 1, Events rank 2, Outbound rank 3, Partner referral rank 4, Organic rank 5; listed, not ranked (under 10 closed): Paid social. Most leads: Paid search.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/channels.csv",
+     "expected": "expected_marketing_performance_channels.csv",
+     "key": "channel",
+     "columns": [
+      "rank",
+      "ranked",
+      "leads",
+      "opportunities",
+      "pipeline",
+      "won",
+      "lost",
+      "avg_won_value",
+      "median_cycle_days"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-mql",
+   "skill": "revops-marketing-performance",
+   "pattern": "MQL acceptance by month, quarter and channel, and accepted to opportunity",
+   "what": "319 MQLs: 250 accepted, 54 rejected (82.2%); accepted MQLs older than 90 days linked to an opportunity: 143 of 226.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/mql_acceptance.csv",
+     "expected": "expected_marketing_performance_mql.csv",
+     "key": [
+      "grain",
+      "key"
+     ],
+     "columns": [
+      "mqls",
+      "accepted",
+      "rejected",
+      "inside_window",
+      "no_decision",
+      "acceptance_pct",
+      "small_sample",
+      "accepted_to_opp_pct",
+      "accepted_to_opp_n",
+      "accepted_inside_conversion_window"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "mql_acceptance.overall.x",
+     "op": "eq",
+     "value": 250
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "mql_acceptance.overall.n",
+     "op": "eq",
+     "value": 304
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-score",
+   "skill": "revops-marketing-performance",
+   "pattern": "lead score thirds against win rate",
+   "what": "117 closed opportunities linked to scored MQLs; the high third does not win most: the middle third wins more.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "score_bands.lines_up",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-influence",
+   "skill": "revops-marketing-performance",
+   "pattern": "influenced pipeline and the three credit models, beside sourced",
+   "what": "96 opportunities influenced (31,570,200 USD), counted beside sourced, never added to it. Top channel: first touch Events, last touch Webinar, linear Events. Touches outside the window join nothing.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/attribution.csv",
+     "expected": "expected_marketing_performance_attribution.csv",
+     "key": [
+      "dimension",
+      "name"
+     ],
+     "columns": [
+      "influenced_opps",
+      "influenced_value",
+      "influenced_won_value",
+      "first_touch_value",
+      "last_touch_value",
+      "linear_value"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.opps",
+     "op": "eq",
+     "value": 96
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.value",
+     "op": "eq",
+     "value": 31570200
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.won_value",
+     "op": "eq",
+     "value": 6625800
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.top_channel_by_model.first_touch_value",
+     "op": "eq",
+     "value": "Events"
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.top_channel_by_model.last_touch_value",
+     "op": "eq",
+     "value": "Webinar"
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.top_channel_by_model.linear_value",
+     "op": "eq",
+     "value": "Events"
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-payback",
+   "skill": "revops-marketing-performance",
+   "pattern": "CAC and CAC payback (new-customer ARR) on gross profit, S&M lagged a quarter",
+   "what": "Trailing four quarters: 61 new customers, 18,841,300 new ARR, 17,957,004 S&M (2025-07 to 2026-06), gross margin 0.7000. By segment: Enterprise 17.0 months; Mid-market 12.5 months.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "new_customers": 18,
+      "new_customer_arr": 5705300,
+      "sm_spend_lagged": 4698260
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "blended_cac": 261014.44
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "cac_ratio": 0.823
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "payback_months": 14.1
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "new_customers": 14,
+      "new_customer_arr": 4259400,
+      "sm_spend_lagged": 4633342
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "blended_cac": 330953.0
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "cac_ratio": 1.088
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "payback_months": 18.6
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "new_customers": 17,
+      "new_customer_arr": 5072200,
+      "sm_spend_lagged": 4243785
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "blended_cac": 249634.41
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "cac_ratio": 0.837
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "payback_months": 14.3
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "new_customers": 12,
+      "new_customer_arr": 3804400,
+      "sm_spend_lagged": 4381617
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "blended_cac": 365134.75
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "cac_ratio": 1.152
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "payback_months": 19.7
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "new_customers": 61,
+      "new_customer_arr": 18841300,
+      "sm_spend_lagged": 17957004
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "blended_cac": 294377.11
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "cac_ratio": 0.953
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "payback_months": 16.3
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "mid-market"
+     },
+     "expect": {
+      "new_customers": 30,
+      "new_customer_arr": 2770600,
+      "sm_spend_lagged": 2020228
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "mid-market"
+     },
+     "expect": {
+      "blended_cac": 67340.93
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "mid-market"
+     },
+     "expect": {
+      "cac_ratio": 0.729
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "mid-market"
+     },
+     "expect": {
+      "payback_months": 12.5
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "enterprise"
+     },
+     "expect": {
+      "new_customers": 31,
+      "new_customer_arr": 16070700,
+      "sm_spend_lagged": 15936776
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "enterprise"
+     },
+     "expect": {
+      "blended_cac": 514089.55
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "enterprise"
+     },
+     "expect": {
+      "cac_ratio": 0.992
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "enterprise"
+     },
+     "expect": {
+      "payback_months": 17.0
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "report_contains",
+     "file": "marketing-performance/report.md",
+     "text": "CAC payback (new-customer ARR)"
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-unit-economics",
+   "skill": "revops-marketing-performance",
+   "pattern": "magic number on net new ARR, gross margin and lifetime value",
+   "what": "Magic number 2025-Q4 0.53, 2026-Q1 0.46, 2026-Q2 0.45, 2026-Q3 0.50; trailing gross margin 0.7300.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "numerator": 2482740,
+      "denominator": 4698260
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "value": 0.53
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "numerator": 2120168,
+      "denominator": 4633342
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "value": 0.46
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "numerator": 1912171,
+      "denominator": 4243785
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "value": 0.45
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "numerator": 2212075,
+      "denominator": 4381617
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "value": 0.5
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "gross margin",
+      "basis": "total",
+      "scope": "trailing 4 quarters"
+     },
+     "expect": {
+      "numerator": 130610067,
+      "denominator": 178917900,
+      "value": 0.73
+     },
+     "tol": 6e-05
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-spend-ratio",
+   "skill": "revops-marketing-performance",
+   "pattern": "marketing spend over revenue, trailing twelve months",
+   "what": "Marketing 8,981,883 and S&M 17,963,767 over revenue 179,637,700 (2025-11 to 2026-10): marketing 5.0% of revenue. Shown with benchmarks, not judged.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_spend",
+     "op": "eq",
+     "value": 8981883
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.sm_spend",
+     "op": "eq",
+     "value": 17963767
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.denominator",
+     "op": "eq",
+     "value": 179637700
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_ratio",
+     "op": "gt",
+     "value": 0.04994
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_ratio",
+     "op": "lt",
+     "value": 0.05006
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-MP-edges",
+   "skill": "revops-marketing-performance",
+   "pattern": "records set on the edge of a rule",
+   "what": "channel Events: MQL acceptance exactly 70% (70 of 100): at the target, not below it, so no finding; channel Paid social: 29 decided MQLs, 14 accepted (48.3%): below the target but a small sample (under 30), so no finding; OP00363: only touch is 200+ days before creation, outside the 180-day lookback: not influenced; OP00384: only touch is 200+ days before creation, outside the 180-day lookback: not influenced; OP00245: only touch is after the close date: not influenced; channel Paid search: 10 closed new-business deals: ranked (10 is enough). The touch, PQA and payment cases are checked through the totals above.",
+   "records": [
+    "OP00363",
+    "OP00384",
+    "OP00245"
+   ],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/mql_acceptance.csv",
+     "where": {
+      "grain": "channel",
+      "key": "Events"
+     },
+     "expect": {
+      "accepted": 70,
+      "rejected": 30
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/mql_acceptance.csv",
+     "where": {
+      "grain": "channel",
+      "key": "Paid social"
+     },
+     "expect": {
+      "accepted": 14,
+      "rejected": 15
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "marketing-performance/channels.csv",
+     "key": "channel",
+     "ids": [
+      "Paid search"
+     ],
+     "where": {
+      "ranked": "True"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-findings",
+   "skill": "revops-onboarding-support",
+   "pattern": "every onboarding and support finding, no more",
+   "what": "15 findings: csm_not_before_close 1, first_value_is_go_live 1, first_value_overdue 1, kickoff_late 1, no_handoff_record 1, no_success_criteria 1, onboarding_past_target 1, provisioned_late 1, sla_breach 6, won_without_provisioning 1. Every other check finds nothing.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/findings.csv",
+     "expected": "expected_onboarding_support_findings.csv",
+     "key": [
+      "code",
+      "subject"
+     ],
+     "columns": [
+      "severity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-provisioning",
+   "skill": "revops-onboarding-support",
+   "pattern": "won without provisioning, by service level and window",
+   "what": "won without provisioning: OP00270 (Cytpathsciences, owner Zuri Orrinden) (1 of 10 deals past their service level in 90 days); OP00331 (custom) reaches 10 business days on the as-of date: within level; OP00270 (custom) reached 10 business days on the last business day before the as-of date: won without provisioning. Time to provision and the due date of every deal are checked.",
+   "records": [
+    "OP00270"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/provisioning.csv",
+     "expected": "expected_onboarding_support_provisioning.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "start_ref",
+      "due_date",
+      "time_to_provision_bdays",
+      "status"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "won_without_provisioning"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00270"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_denominator",
+     "op": "eq",
+     "value": 10
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_rate",
+     "op": "gte",
+     "value": 0.099999
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_rate",
+     "op": "lt",
+     "value": 0.100001
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-late",
+   "skill": "revops-onboarding-support",
+   "pattern": "provisioning late against its service level, kickoff before access, metering",
+   "what": "provisioned late: OP00319; OP00349 (custom) provisioned on business day 10: on time; OP00319 (custom) on business day 12; OP00287 kicked off on the day access arrived: not before access.",
+   "records": [
+    "OP00319"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "provisioned_late"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00319"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "kickoff_before_access"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "metering_not_confirmed"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-onboarding",
+   "skill": "revops-onboarding-support",
+   "pattern": "time to value, onboarding past target, success plans",
+   "what": "first value overdue: OP00250; OP00261 first value on the go-live date with a go-live event (a Check); OP00224 first value on the go-live date with a use-based event (no Check); OP00215 has no success measure; OP00272 kicked off 16-24 days in. Onboarding start, days to kickoff, time to value and duration are checked for every new customer (not for deals still waiting for access).",
+   "records": [
+    "OP00215",
+    "OP00250",
+    "OP00261",
+    "OP00272"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/onboarding.csv",
+     "expected": "expected_onboarding_support_onboarding.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "onboarding_start",
+      "days_to_kickoff",
+      "success_plan",
+      "time_to_value_days",
+      "first_value_target_days",
+      "onboarding_days",
+      "onboarding_target_days",
+      "status"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "first_value_overdue"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00250"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "onboarding_past_target"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00250"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "exit_without_first_value"
+     },
+     "count": 0
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "first_value_is_go_live"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00261"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "no_success_criteria"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00215"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "kickoff_late"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00272"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-handoff",
+   "skill": "revops-onboarding-support",
+   "pattern": "handoff package completeness and CSM before close",
+   "what": "incomplete packages: none; no record: OP00368; CSM after close: OP00314; OP00256: CSM assigned on the close date (on time); OP00298: an expansion with Part B blank (complete: Part A only).",
+   "records": [
+    "OP00368",
+    "OP00314"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/handoff.csv",
+     "expected": "expected_onboarding_support_handoff.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "required",
+      "filled",
+      "completeness",
+      "missing",
+      "csm_before_close"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "handoff_incomplete"
+     },
+     "count": 0
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "no_handoff_record"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00368"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "csm_not_before_close"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00314"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.deals",
+     "op": "eq",
+     "value": 34
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.complete",
+     "op": "eq",
+     "value": 33
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.no_record",
+     "op": "eq",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-breaches",
+   "skill": "revops-onboarding-support",
+   "pattern": "first-response breaches on each tier's clock",
+   "what": "8 breaches in the window; Enterprise breaches 1h or more late: T-63129, T-63135, T-63209, T-63231, T-63336, T-63371; T-63129 exactly 1.0h late: escalated (the method says >= 1h); T-63165 0.4h late: a breach, not escalated; T-63135 an automatic acknowledgement first, the human 2h late; T-63209 an AI reply in 12 minutes, the human 5h late (an AI reply does not count); T-63371 never answered, long past due; T-63231 its tier column says Mid-market, its account is Enterprise: judged on the account's target, 2h late; T-63171 a lower tier 3h late: listed and escalated, not a finding.",
+   "records": [
+    "T-63129",
+    "T-63135",
+    "T-63165",
+    "T-63171",
+    "T-63209",
+    "T-63231",
+    "T-63336",
+    "T-63371"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/sla_breaches.csv",
+     "expected": "expected_onboarding_support_breaches.csv",
+     "key": [
+      "ticket_id"
+     ],
+     "columns": [
+      "tier",
+      "due_at",
+      "first_human_reply_at",
+      "hours_late",
+      "clock",
+      "auto_reply_first",
+      "escalate"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "sla_breach"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "T-63129",
+      "T-63135",
+      "T-63209",
+      "T-63231",
+      "T-63336",
+      "T-63371"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-not-breaches",
+   "skill": "revops-onboarding-support",
+   "pattern": "tickets that are not breaches",
+   "what": "T-63175 raised by staff, unanswered; T-63266 closed by the customer before its due time, no reply; T-63399 unanswered, falls due after the as-of date; T-63202 type 'Duplicate charge' (stays in, answered in time).",
+   "records": [
+    "T-63175",
+    "T-63266",
+    "T-63399",
+    "T-63202"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "onboarding-support/sla_breaches.csv",
+     "key": "ticket_id",
+     "ids": [
+      "T-63175",
+      "T-63266",
+      "T-63399"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.tickets_in_window",
+     "op": "eq",
+     "value": 374
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-tiers",
+   "skill": "revops-onboarding-support",
+   "pattern": "support by tier: share, response time, compliance",
+   "what": "Enterprise 309 tickets from 48 accounts, 84% of tickets on 84% of revenue, 288/295 in time; Mid-market 57 tickets from 45 accounts, 16% of tickets on 16% of revenue, 52/53 in time. 8 of 374 tickets have no known account. Fires: none of the tier findings.",
+   "records": [
+    "Enterprise",
+    "Mid-market"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/support_tiers.csv",
+     "expected": "expected_onboarding_support_tiers.csv",
+     "key": [
+      "tier"
+     ],
+     "columns": [
+      "active_accounts",
+      "client_share",
+      "arr",
+      "revenue_share",
+      "tickets",
+      "ticket_share",
+      "tickets_per_account",
+      "tickets_per_10k_arr",
+      "target_hours",
+      "clock",
+      "frt_median_h",
+      "frt_p90_h",
+      "due",
+      "within",
+      "sla_compliance",
+      "breaches"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "sla_below_goal"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "ticket_share_over_revenue"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "top_tier_not_faster"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "tickets_without_account"
+     },
+     "count": 0
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.due_in_window",
+     "op": "eq",
+     "value": 348
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.unlinked",
+     "op": "eq",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-OS-ai-csat",
+   "skill": "revops-onboarding-support",
+   "pattern": "AI automation rate and CSAT",
+   "what": "16 of 374 conversations resolved by AI with no person (4.3% automation rate; involvement 8.3%); CSAT 90.0% satisfied (4 or 5) of 180 responses.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.conversations",
+     "op": "eq",
+     "value": 374
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.ai_resolved",
+     "op": "eq",
+     "value": 16
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.automation_rate",
+     "op": "gte",
+     "value": 0.0427797486631016
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.automation_rate",
+     "op": "lt",
+     "value": 0.0427817486631016
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.involvement_rate",
+     "op": "gte",
+     "value": 0.08288670053475936
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.involvement_rate",
+     "op": "lt",
+     "value": 0.08288870053475936
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.resolution_rate",
+     "op": "gte",
+     "value": 0.5161280322580645
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.resolution_rate",
+     "op": "lt",
+     "value": 0.5161300322580645
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.responses",
+     "op": "eq",
+     "value": 180
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.csat",
+     "op": "gte",
+     "value": 0.899999
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.csat",
+     "op": "lt",
+     "value": 0.900001
     }
    ]
   }
