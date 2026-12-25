@@ -1,0 +1,91 @@
+# Tailoring eval
+
+This eval checks that `--profile` tailoring picks wiki guidance and worked cases that fit the company. It covers
+the skills' "For a company like this" section and the wiki answers from `wiki_query.py tailor`.
+
+The other evals in `evals/` run every skill without a profile. They show the skills find what was planted.
+They don't show that a company's profile changes the output in the right way. This eval does that part.
+
+```
+python3 tools/check_tailoring_eval.py --results evals/tailoring/RESULTS.md
+python3 tools/check_tailoring_eval.py --mutants   # planted bugs must be caught
+```
+
+The skill outputs go to `out/tailoring/`, which git ignores. The eval is not part of CI, because the skills job
+already uses most of its time limit.
+
+## The keys
+
+`keys/<company>.json` holds three profiles for each of the six eval companies.
+
+- **Profile:** the company's own profile. It was written by hand from the company table in `evals/README.md`. An
+  axis that the table doesn't settle is left out, such as Quillmesh's data sensitivity or Tallowfin's pricing
+  model. Leaving one out also tests that the report names the gap.
+- **Contrast profile:** a profile on the other side of the company's main axes: size, motion, pricing model and
+  deal complexity.
+- **Null profile:** every segment is null, which the audit accepts.
+
+The keys were committed before any skill ran with them, and they are not edited to match the output.
+
+## What is checked
+
+Each skill in a company's eval commands that takes `--profile` runs four times: with no profile, with the
+company's profile, with the contrast profile and with the null profile. That is five skills (pipeline forecast,
+CRM data audit, ICP scoring, deal desk and territories) on six companies, so 30 runs to check, plus the wiki
+answers. The rules are stated in the checker. None of them calls the tailoring code's own ranking.
+
+| Check | Rule |
+|---|---|
+| T1 | Without a profile, there is no section and no `profile_tailoring.json`. |
+| T2 | With the null profile, every output file is identical to the run without one. |
+| T3 | The section sits under the report's title and names every segment the profile gives. |
+| T4 | Outside the section, `report.md` and every other output are byte for byte the same as the untailored run. Tailoring never changes a finding. |
+| T5 | Every wiki line shown names one of the profile's segments, comes from the skill's wiki guidance, and is printed in the report. |
+| T6 | When the guidance has any line for the profile's segments, some lines are shown. |
+| T7 | Lines for failure modes the run found come first. When the wiki has a fitting line for a found failure mode, the first line is one of those. |
+| T8 | Each case called closest shares an axis with the profile. No case left in the pool is at least as close on every axis and closer on one. This rule ignores the axis weights, so it holds whatever the weights are. |
+| T9 | Every axis the profile leaves out is named in "What was adapted". |
+| W5, W8 | The same as T5 and T8, for `wiki_query.py tailor` on all 75 failure-mode pages, with each company's profile and contrast profile. |
+
+T3 to T9 also run on the contrast profile; their names carry a `c` suffix. A skill whose two tailored runs show
+the same lines and cases is reported as NOT DISCRIMINATING, which is neither a pass nor a fail.
+
+## Mutants
+
+`--mutants` copies `skills/`, `tools/` and `evals/` to a temporary folder. It plants one bug in every copy of the
+helper, then runs the eval on two companies and two skills, and checks that the named check fails.
+
+| Mutant | Planted bug | Caught by |
+|---|---|---|
+| ignores-profile | tailoring sees no segments | T6 |
+| every-segment | tailoring sees every segment | T5 |
+| farthest-case | the farthest cases are called closest | T8 |
+| found-last | lines for failure modes not found come first | T7 |
+| drops-findings | the report body after the section is dropped | T4 |
+| null-tailors | a null profile still writes a section | T2 |
+| wiki-every-segment | wiki answers show lines for every size | W5 |
+
+The first run missed found-last. Only four lines are shown, so when all four came from failure modes the run had
+not found, the order check had nothing to compare. T7 now also requires a found failure mode's line to come
+first whenever the wiki has one that fits. With that change all seven mutants are caught.
+
+## Results
+
+[`RESULTS.md`](RESULTS.md) is the latest run: 504 checks pass and none fail, and every skill run gives different
+lines and cases for the two profiles.
+
+There is one coverage gap. This eval reports it but doesn't count it as a failure. In 17 of the 30 runs with
+the company's own profile, no worked case is called closest. A case qualifies only when its shared axes outweigh
+the ones that differ, and the wiki's cases are mostly about large or public companies. Against a mid-market or
+early-stage profile, a case can share deal complexity and data sensitivity and still lose on size. Two changes
+would close the gap: worked cases about smaller companies, or a matching rule that lets a case near in size
+still count.
+
+## What this eval does not cover
+
+- **The written advice.** The helper picks and orders the wiki's text, and the agent writes the final
+  adaptation (see each skill's SKILL.md). This eval proves the pieces fit the profile. It does not prove the
+  advice written from them is good.
+- **The other skills.** Only the five skills above take `--profile` in the eval commands. The other twelve that
+  take it, revops-cpq's `catalogue_check.ts`, and the audit's own case ranking in `run_audit.py` are not run here.
+  Their unit tests cover them.

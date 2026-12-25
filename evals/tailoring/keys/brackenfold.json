@@ -1,0 +1,36 @@
+{
+ "company": "brackenfold",
+ "from_table": "sales-led plus partner channel, committed-shipment usage pricing, ~300 staff, logistics only",
+ "profile": {
+  "company": "Brackenfold Freight",
+  "segments": {
+   "size": "mid-market",
+   "motion": [
+    "hybrid-motion",
+    "partner-channel"
+   ],
+   "pricing_model": "usage-based",
+   "offering": "software-platform",
+   "market_focus": "vertical-saas"
+  }
+ },
+ "contrast_profile": {
+  "company": "Brackenfold Freight (contrast)",
+  "segments": {
+   "size": "smb",
+   "motion": "plg",
+   "pricing_model": "seat-subscription",
+   "complexity": "simple-deal"
+  }
+ },
+ "null_profile": {
+  "company": "Brackenfold Freight",
+  "segments": {
+   "size": null,
+   "motion": [
+    null,
+    ""
+   ]
+  }
+ }
+}

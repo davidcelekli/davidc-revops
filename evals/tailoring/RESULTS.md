@@ -1,0 +1,554 @@
+# Tailoring eval results
+
+Written by `tools/check_tailoring_eval.py` from the keys in `evals/tailoring/keys/`. Checks T1 to T9 are described in that script and in `evals/tailoring/README.md`; a `c` suffix is the same check on the contrast profile. Failures are reported as they are; the keys are not edited to match.
+
+**504 checks pass, 0 fail; 0 skill runs not discriminating.**
+
+## Brackenfold Freight (`brackenfold`)
+
+Profile: Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner and channel; pricing model Usage-based; offering Software platform; market focus Vertical SaaS. Contrast: Brackenfold Freight (contrast): size Small business (SMB); motion Product-led growth (PLG); pricing model Seat subscription; deal complexity Simple deals.
+
+| Skill | Check | Result | Evidence |
+|---|---|---|---|
+| revops-pipeline-health-forecast | T1 | PASS | untailored |
+| revops-pipeline-health-forecast | T2 | PASS | identical |
+| revops-pipeline-health-forecast | T3 | PASS | section under the title |
+| revops-pipeline-health-forecast | T4 | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5 | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6 | PASS | 4 of 16 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7 | PASS | found first |
+| revops-pipeline-health-forecast | T8 | PASS | 0 closest of 2 in the pool |
+| revops-pipeline-health-forecast | T9 | PASS | every gap named |
+| revops-pipeline-health-forecast | T3c | PASS | section under the title |
+| revops-pipeline-health-forecast | T4c | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5c | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6c | PASS | 4 of 9 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7c | PASS | found first |
+| revops-pipeline-health-forecast | T8c | PASS | 0 closest of 2 in the pool |
+| revops-pipeline-health-forecast | T9c | PASS | every gap named |
+| revops-crm-data-audit | T1 | PASS | untailored |
+| revops-crm-data-audit | T2 | PASS | identical |
+| revops-crm-data-audit | T3 | PASS | section under the title |
+| revops-crm-data-audit | T4 | PASS | findings unchanged |
+| revops-crm-data-audit | T5 | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6 | PASS | 4 of 10 fitting wiki lines shown |
+| revops-crm-data-audit | T7 | PASS | found first |
+| revops-crm-data-audit | T8 | PASS | 0 closest of 2 in the pool |
+| revops-crm-data-audit | T9 | PASS | every gap named |
+| revops-crm-data-audit | T3c | PASS | section under the title |
+| revops-crm-data-audit | T4c | PASS | findings unchanged |
+| revops-crm-data-audit | T5c | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6c | PASS | 4 of 8 fitting wiki lines shown |
+| revops-crm-data-audit | T7c | PASS | found first |
+| revops-crm-data-audit | T8c | PASS | 0 closest of 2 in the pool |
+| revops-crm-data-audit | T9c | PASS | every gap named |
+| revops-icp-scoring | T1 | PASS | untailored |
+| revops-icp-scoring | T2 | PASS | identical |
+| revops-icp-scoring | T3 | PASS | section under the title |
+| revops-icp-scoring | T4 | PASS | findings unchanged |
+| revops-icp-scoring | T5 | PASS | 4 lines, all fit |
+| revops-icp-scoring | T6 | PASS | 4 of 5 fitting wiki lines shown |
+| revops-icp-scoring | T7 | PASS | found first |
+| revops-icp-scoring | T8 | PASS | 2 closest of 12 in the pool |
+| revops-icp-scoring | T9 | PASS | every gap named |
+| revops-icp-scoring | T3c | PASS | section under the title |
+| revops-icp-scoring | T4c | PASS | findings unchanged |
+| revops-icp-scoring | T5c | PASS | 1 lines, all fit |
+| revops-icp-scoring | T6c | PASS | 1 of 1 fitting wiki lines shown |
+| revops-icp-scoring | T7c | PASS | found first |
+| revops-icp-scoring | T8c | PASS | 0 closest of 12 in the pool |
+| revops-icp-scoring | T9c | PASS | every gap named |
+| revops-deal-desk | T1 | PASS | untailored |
+| revops-deal-desk | T2 | PASS | identical |
+| revops-deal-desk | T3 | PASS | section under the title |
+| revops-deal-desk | T4 | PASS | findings unchanged |
+| revops-deal-desk | T5 | PASS | 4 lines, all fit |
+| revops-deal-desk | T6 | PASS | 4 of 15 fitting wiki lines shown |
+| revops-deal-desk | T7 | PASS | found first |
+| revops-deal-desk | T8 | PASS | 2 closest of 4 in the pool |
+| revops-deal-desk | T9 | PASS | every gap named |
+| revops-deal-desk | T3c | PASS | section under the title |
+| revops-deal-desk | T4c | PASS | findings unchanged |
+| revops-deal-desk | T5c | PASS | 4 lines, all fit |
+| revops-deal-desk | T6c | PASS | 4 of 11 fitting wiki lines shown |
+| revops-deal-desk | T7c | PASS | found first |
+| revops-deal-desk | T8c | PASS | 1 closest of 4 in the pool |
+| revops-deal-desk | T9c | PASS | every gap named |
+| revops-territories | T1 | PASS | untailored |
+| revops-territories | T2 | PASS | identical |
+| revops-territories | T3 | PASS | section under the title |
+| revops-territories | T4 | PASS | findings unchanged |
+| revops-territories | T5 | PASS | 4 lines, all fit |
+| revops-territories | T6 | PASS | 4 of 5 fitting wiki lines shown |
+| revops-territories | T7 | PASS | found first |
+| revops-territories | T8 | PASS | 1 closest of 5 in the pool |
+| revops-territories | T9 | PASS | every gap named |
+| revops-territories | T3c | PASS | section under the title |
+| revops-territories | T4c | PASS | findings unchanged |
+| revops-territories | T5c | PASS | 4 lines, all fit |
+| revops-territories | T6c | PASS | 4 of 4 fitting wiki lines shown |
+| revops-territories | T7c | PASS | found first |
+| revops-territories | T8c | PASS | 0 closest of 5 in the pool |
+| revops-territories | T9c | PASS | every gap named |
+
+## Corvaneth Health (`corvaneth`)
+
+Profile: Corvaneth Health: size Mid-market; motion Field sales; pricing model Services-heavy; offering Software platform; deal complexity Complex deals; data sensitivity Sensitive data; market focus Vertical SaaS. Contrast: Corvaneth Health (contrast): size Small business (SMB); motion Product-led growth (PLG); pricing model Usage-based; deal complexity Simple deals.
+
+| Skill | Check | Result | Evidence |
+|---|---|---|---|
+| revops-pipeline-health-forecast | T1 | PASS | untailored |
+| revops-pipeline-health-forecast | T2 | PASS | identical |
+| revops-pipeline-health-forecast | T3 | PASS | section under the title |
+| revops-pipeline-health-forecast | T4 | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5 | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6 | PASS | 4 of 13 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7 | PASS | found first |
+| revops-pipeline-health-forecast | T8 | PASS | 0 closest of 2 in the pool |
+| revops-pipeline-health-forecast | T9 | PASS | every gap named |
+| revops-pipeline-health-forecast | T3c | PASS | section under the title |
+| revops-pipeline-health-forecast | T4c | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5c | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6c | PASS | 4 of 14 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7c | PASS | found first |
+| revops-pipeline-health-forecast | T8c | PASS | 0 closest of 2 in the pool |
+| revops-pipeline-health-forecast | T9c | PASS | every gap named |
+| revops-crm-data-audit | T1 | PASS | untailored |
+| revops-crm-data-audit | T2 | PASS | identical |
+| revops-crm-data-audit | T3 | PASS | section under the title |
+| revops-crm-data-audit | T4 | PASS | findings unchanged |
+| revops-crm-data-audit | T5 | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6 | PASS | 4 of 8 fitting wiki lines shown |
+| revops-crm-data-audit | T7 | PASS | found first |
+| revops-crm-data-audit | T8 | PASS | 1 closest of 3 in the pool |
+| revops-crm-data-audit | T9 | PASS | every gap named |
+| revops-crm-data-audit | T3c | PASS | section under the title |
+| revops-crm-data-audit | T4c | PASS | findings unchanged |
+| revops-crm-data-audit | T5c | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6c | PASS | 4 of 12 fitting wiki lines shown |
+| revops-crm-data-audit | T7c | PASS | found first |
+| revops-crm-data-audit | T8c | PASS | 0 closest of 3 in the pool |
+| revops-crm-data-audit | T9c | PASS | every gap named |
+| revops-icp-scoring | T1 | PASS | untailored |
+| revops-icp-scoring | T2 | PASS | identical |
+| revops-icp-scoring | T3 | PASS | section under the title |
+| revops-icp-scoring | T4 | PASS | findings unchanged |
+| revops-icp-scoring | T5 | PASS | 3 lines, all fit |
+| revops-icp-scoring | T6 | PASS | 3 of 3 fitting wiki lines shown |
+| revops-icp-scoring | T7 | PASS | found first |
+| revops-icp-scoring | T8 | PASS | 0 closest of 8 in the pool |
+| revops-icp-scoring | T9 | PASS | every gap named |
+| revops-icp-scoring | T3c | PASS | section under the title |
+| revops-icp-scoring | T4c | PASS | findings unchanged |
+| revops-icp-scoring | T5c | PASS | 3 lines, all fit |
+| revops-icp-scoring | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-icp-scoring | T7c | PASS | found first |
+| revops-icp-scoring | T8c | PASS | 1 closest of 8 in the pool |
+| revops-icp-scoring | T9c | PASS | every gap named |
+| revops-deal-desk | T1 | PASS | untailored |
+| revops-deal-desk | T2 | PASS | identical |
+| revops-deal-desk | T3 | PASS | section under the title |
+| revops-deal-desk | T4 | PASS | findings unchanged |
+| revops-deal-desk | T5 | PASS | 4 lines, all fit |
+| revops-deal-desk | T6 | PASS | 4 of 17 fitting wiki lines shown |
+| revops-deal-desk | T7 | PASS | found first |
+| revops-deal-desk | T8 | PASS | 2 closest of 5 in the pool |
+| revops-deal-desk | T9 | PASS | every gap named |
+| revops-deal-desk | T3c | PASS | section under the title |
+| revops-deal-desk | T4c | PASS | findings unchanged |
+| revops-deal-desk | T5c | PASS | 4 lines, all fit |
+| revops-deal-desk | T6c | PASS | 4 of 15 fitting wiki lines shown |
+| revops-deal-desk | T7c | PASS | found first |
+| revops-deal-desk | T8c | PASS | 1 closest of 5 in the pool |
+| revops-deal-desk | T9c | PASS | every gap named |
+| revops-territories | T1 | PASS | untailored |
+| revops-territories | T2 | PASS | identical |
+| revops-territories | T3 | PASS | section under the title |
+| revops-territories | T4 | PASS | findings unchanged |
+| revops-territories | T5 | PASS | 3 lines, all fit |
+| revops-territories | T6 | PASS | 3 of 3 fitting wiki lines shown |
+| revops-territories | T7 | PASS | found first |
+| revops-territories | T8 | PASS | 0 closest of 11 in the pool |
+| revops-territories | T9 | PASS | every gap named |
+| revops-territories | T3c | PASS | section under the title |
+| revops-territories | T4c | PASS | findings unchanged |
+| revops-territories | T5c | PASS | 4 lines, all fit |
+| revops-territories | T6c | PASS | 4 of 5 fitting wiki lines shown |
+| revops-territories | T7c | PASS | found first |
+| revops-territories | T8c | PASS | 1 closest of 11 in the pool |
+| revops-territories | T9c | PASS | every gap named |
+
+## Pebbleward (`pebbleward`)
+
+Profile: Pebbleward: size Mid-market; motion Inside sales / Product-led growth (PLG); pricing model Seat subscription; offering Software platform; deal complexity Simple deals; data sensitivity Sensitive data; market focus Horizontal SaaS. Contrast: Pebbleward (contrast): size Enterprise; motion Field sales; pricing model Usage-based; deal complexity Complex deals.
+
+| Skill | Check | Result | Evidence |
+|---|---|---|---|
+| revops-pipeline-health-forecast | T1 | PASS | untailored |
+| revops-pipeline-health-forecast | T2 | PASS | identical |
+| revops-pipeline-health-forecast | T3 | PASS | section under the title |
+| revops-pipeline-health-forecast | T4 | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5 | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6 | PASS | 4 of 12 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7 | PASS | found first |
+| revops-pipeline-health-forecast | T8 | PASS | 0 closest of 2 in the pool |
+| revops-pipeline-health-forecast | T9 | PASS | every gap named |
+| revops-pipeline-health-forecast | T3c | PASS | section under the title |
+| revops-pipeline-health-forecast | T4c | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5c | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6c | PASS | 4 of 20 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7c | PASS | found first |
+| revops-pipeline-health-forecast | T8c | PASS | 1 closest of 2 in the pool |
+| revops-pipeline-health-forecast | T9c | PASS | every gap named |
+| revops-crm-data-audit | T1 | PASS | untailored |
+| revops-crm-data-audit | T2 | PASS | identical |
+| revops-crm-data-audit | T3 | PASS | section under the title |
+| revops-crm-data-audit | T4 | PASS | findings unchanged |
+| revops-crm-data-audit | T5 | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6 | PASS | 4 of 12 fitting wiki lines shown |
+| revops-crm-data-audit | T7 | PASS | found first |
+| revops-crm-data-audit | T8 | PASS | 0 closest of 2 in the pool |
+| revops-crm-data-audit | T9 | PASS | every gap named |
+| revops-crm-data-audit | T3c | PASS | section under the title |
+| revops-crm-data-audit | T4c | PASS | findings unchanged |
+| revops-crm-data-audit | T5c | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6c | PASS | 4 of 13 fitting wiki lines shown |
+| revops-crm-data-audit | T7c | PASS | found first |
+| revops-crm-data-audit | T8c | PASS | 0 closest of 2 in the pool |
+| revops-crm-data-audit | T9c | PASS | every gap named |
+| revops-icp-scoring | T1 | PASS | untailored |
+| revops-icp-scoring | T2 | PASS | identical |
+| revops-icp-scoring | T3 | PASS | section under the title |
+| revops-icp-scoring | T4 | PASS | findings unchanged |
+| revops-icp-scoring | T5 | PASS | 2 lines, all fit |
+| revops-icp-scoring | T6 | PASS | 2 of 2 fitting wiki lines shown |
+| revops-icp-scoring | T7 | PASS | found first |
+| revops-icp-scoring | T8 | PASS | 0 closest of 7 in the pool |
+| revops-icp-scoring | T9 | PASS | every gap named |
+| revops-icp-scoring | T3c | PASS | section under the title |
+| revops-icp-scoring | T4c | PASS | findings unchanged |
+| revops-icp-scoring | T5c | PASS | 4 lines, all fit |
+| revops-icp-scoring | T6c | PASS | 4 of 5 fitting wiki lines shown |
+| revops-icp-scoring | T7c | PASS | found first |
+| revops-icp-scoring | T8c | PASS | 2 closest of 7 in the pool |
+| revops-icp-scoring | T9c | PASS | every gap named |
+| revops-deal-desk | T1 | PASS | untailored |
+| revops-deal-desk | T2 | PASS | identical |
+| revops-deal-desk | T3 | PASS | section under the title |
+| revops-deal-desk | T4 | PASS | findings unchanged |
+| revops-deal-desk | T5 | PASS | 4 lines, all fit |
+| revops-deal-desk | T6 | PASS | 4 of 20 fitting wiki lines shown |
+| revops-deal-desk | T7 | PASS | found first |
+| revops-deal-desk | T8 | PASS | 2 closest of 4 in the pool |
+| revops-deal-desk | T9 | PASS | every gap named |
+| revops-deal-desk | T3c | PASS | section under the title |
+| revops-deal-desk | T4c | PASS | findings unchanged |
+| revops-deal-desk | T5c | PASS | 4 lines, all fit |
+| revops-deal-desk | T6c | PASS | 4 of 17 fitting wiki lines shown |
+| revops-deal-desk | T7c | PASS | found first |
+| revops-deal-desk | T8c | PASS | 0 closest of 4 in the pool |
+| revops-deal-desk | T9c | PASS | every gap named |
+| revops-territories | T1 | PASS | untailored |
+| revops-territories | T2 | PASS | identical |
+| revops-territories | T3 | PASS | section under the title |
+| revops-territories | T4 | PASS | findings unchanged |
+| revops-territories | T5 | PASS | 4 lines, all fit |
+| revops-territories | T6 | PASS | 4 of 5 fitting wiki lines shown |
+| revops-territories | T7 | PASS | found first |
+| revops-territories | T8 | PASS | 0 closest of 2 in the pool |
+| revops-territories | T9 | PASS | every gap named |
+| revops-territories | T3c | PASS | section under the title |
+| revops-territories | T4c | PASS | findings unchanged |
+| revops-territories | T5c | PASS | 4 lines, all fit |
+| revops-territories | T6c | PASS | 4 of 6 fitting wiki lines shown |
+| revops-territories | T7c | PASS | found first |
+| revops-territories | T8c | PASS | 0 closest of 2 in the pool |
+| revops-territories | T9c | PASS | every gap named |
+
+## Quillmesh (`quillmesh`)
+
+Profile: Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing model Hybrid pricing; offering Software platform; deal complexity Simple deals; market focus Horizontal SaaS. Contrast: Quillmesh (contrast): size Enterprise; motion Field sales; pricing model Seat subscription; deal complexity Complex deals.
+
+| Skill | Check | Result | Evidence |
+|---|---|---|---|
+| revops-pipeline-health-forecast | T1 | PASS | untailored |
+| revops-pipeline-health-forecast | T2 | PASS | identical |
+| revops-pipeline-health-forecast | T3 | PASS | section under the title |
+| revops-pipeline-health-forecast | T4 | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5 | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6 | PASS | 4 of 10 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7 | PASS | found first |
+| revops-pipeline-health-forecast | T8 | PASS | 0 closest of 2 in the pool |
+| revops-pipeline-health-forecast | T9 | PASS | every gap named |
+| revops-pipeline-health-forecast | T3c | PASS | section under the title |
+| revops-pipeline-health-forecast | T4c | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5c | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6c | PASS | 4 of 14 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7c | PASS | found first |
+| revops-pipeline-health-forecast | T8c | PASS | 1 closest of 2 in the pool |
+| revops-pipeline-health-forecast | T9c | PASS | every gap named |
+| revops-crm-data-audit | T1 | PASS | untailored |
+| revops-crm-data-audit | T2 | PASS | identical |
+| revops-crm-data-audit | T3 | PASS | section under the title |
+| revops-crm-data-audit | T4 | PASS | findings unchanged |
+| revops-crm-data-audit | T5 | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6 | PASS | 4 of 12 fitting wiki lines shown |
+| revops-crm-data-audit | T7 | PASS | found first |
+| revops-crm-data-audit | T8 | PASS | 1 closest of 3 in the pool |
+| revops-crm-data-audit | T9 | PASS | every gap named |
+| revops-crm-data-audit | T3c | PASS | section under the title |
+| revops-crm-data-audit | T4c | PASS | findings unchanged |
+| revops-crm-data-audit | T5c | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6c | PASS | 4 of 9 fitting wiki lines shown |
+| revops-crm-data-audit | T7c | PASS | found first |
+| revops-crm-data-audit | T8c | PASS | 1 closest of 3 in the pool |
+| revops-crm-data-audit | T9c | PASS | every gap named |
+| revops-icp-scoring | T1 | PASS | untailored |
+| revops-icp-scoring | T2 | PASS | identical |
+| revops-icp-scoring | T3 | PASS | section under the title |
+| revops-icp-scoring | T4 | PASS | findings unchanged |
+| revops-icp-scoring | T5 | PASS | 2 lines, all fit |
+| revops-icp-scoring | T6 | PASS | 2 of 2 fitting wiki lines shown |
+| revops-icp-scoring | T7 | PASS | found first |
+| revops-icp-scoring | T8 | PASS | 1 closest of 8 in the pool |
+| revops-icp-scoring | T9 | PASS | every gap named |
+| revops-icp-scoring | T3c | PASS | section under the title |
+| revops-icp-scoring | T4c | PASS | findings unchanged |
+| revops-icp-scoring | T5c | PASS | 3 lines, all fit |
+| revops-icp-scoring | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-icp-scoring | T7c | PASS | found first |
+| revops-icp-scoring | T8c | PASS | 1 closest of 8 in the pool |
+| revops-icp-scoring | T9c | PASS | every gap named |
+| revops-deal-desk | T1 | PASS | untailored |
+| revops-deal-desk | T2 | PASS | identical |
+| revops-deal-desk | T3 | PASS | section under the title |
+| revops-deal-desk | T4 | PASS | findings unchanged |
+| revops-deal-desk | T5 | PASS | 4 lines, all fit |
+| revops-deal-desk | T6 | PASS | 4 of 17 fitting wiki lines shown |
+| revops-deal-desk | T7 | PASS | found first |
+| revops-deal-desk | T8 | PASS | 2 closest of 4 in the pool |
+| revops-deal-desk | T9 | PASS | every gap named |
+| revops-deal-desk | T3c | PASS | section under the title |
+| revops-deal-desk | T4c | PASS | findings unchanged |
+| revops-deal-desk | T5c | PASS | 4 lines, all fit |
+| revops-deal-desk | T6c | PASS | 4 of 13 fitting wiki lines shown |
+| revops-deal-desk | T7c | PASS | found first |
+| revops-deal-desk | T8c | PASS | 1 closest of 4 in the pool |
+| revops-deal-desk | T9c | PASS | every gap named |
+| revops-territories | T1 | PASS | untailored |
+| revops-territories | T2 | PASS | identical |
+| revops-territories | T3 | PASS | section under the title |
+| revops-territories | T4 | PASS | findings unchanged |
+| revops-territories | T5 | PASS | 4 lines, all fit |
+| revops-territories | T6 | PASS | 4 of 4 fitting wiki lines shown |
+| revops-territories | T7 | PASS | found first |
+| revops-territories | T8 | PASS | 1 closest of 11 in the pool |
+| revops-territories | T9 | PASS | every gap named |
+| revops-territories | T3c | PASS | section under the title |
+| revops-territories | T4c | PASS | findings unchanged |
+| revops-territories | T5c | PASS | 3 lines, all fit |
+| revops-territories | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-territories | T7c | PASS | found first |
+| revops-territories | T8c | PASS | 2 closest of 11 in the pool |
+| revops-territories | T9c | PASS | every gap named |
+
+## Sorrelhaze Data (`sorrelhaze`)
+
+Profile: Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offering Professional services. Contrast: Sorrelhaze Data (contrast): size Enterprise; motion Product-led growth (PLG); pricing model Usage-based; offering API product.
+
+| Skill | Check | Result | Evidence |
+|---|---|---|---|
+| revops-pipeline-health-forecast | T1 | PASS | untailored |
+| revops-pipeline-health-forecast | T2 | PASS | identical |
+| revops-pipeline-health-forecast | T3 | PASS | section under the title |
+| revops-pipeline-health-forecast | T4 | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5 | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6 | PASS | 4 of 8 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7 | PASS | found first |
+| revops-pipeline-health-forecast | T8 | PASS | 0 closest of 3 in the pool |
+| revops-pipeline-health-forecast | T9 | PASS | every gap named |
+| revops-pipeline-health-forecast | T3c | PASS | section under the title |
+| revops-pipeline-health-forecast | T4c | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5c | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6c | PASS | 4 of 20 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7c | PASS | found first |
+| revops-pipeline-health-forecast | T8c | PASS | 1 closest of 3 in the pool |
+| revops-pipeline-health-forecast | T9c | PASS | every gap named |
+| revops-crm-data-audit | T1 | PASS | untailored |
+| revops-crm-data-audit | T2 | PASS | identical |
+| revops-crm-data-audit | T3 | PASS | section under the title |
+| revops-crm-data-audit | T4 | PASS | findings unchanged |
+| revops-crm-data-audit | T5 | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6 | PASS | 4 of 6 fitting wiki lines shown |
+| revops-crm-data-audit | T7 | PASS | found first |
+| revops-crm-data-audit | T8 | PASS | 0 closest of 3 in the pool |
+| revops-crm-data-audit | T9 | PASS | every gap named |
+| revops-crm-data-audit | T3c | PASS | section under the title |
+| revops-crm-data-audit | T4c | PASS | findings unchanged |
+| revops-crm-data-audit | T5c | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6c | PASS | 4 of 19 fitting wiki lines shown |
+| revops-crm-data-audit | T7c | PASS | found first |
+| revops-crm-data-audit | T8c | PASS | 0 closest of 3 in the pool |
+| revops-crm-data-audit | T9c | PASS | every gap named |
+| revops-icp-scoring | T1 | PASS | untailored |
+| revops-icp-scoring | T2 | PASS | identical |
+| revops-icp-scoring | T3 | PASS | section under the title |
+| revops-icp-scoring | T4 | PASS | findings unchanged |
+| revops-icp-scoring | T5 | PASS | 1 lines, all fit |
+| revops-icp-scoring | T6 | PASS | 1 of 1 fitting wiki lines shown |
+| revops-icp-scoring | T7 | PASS | found first |
+| revops-icp-scoring | T8 | PASS | 0 closest of 7 in the pool |
+| revops-icp-scoring | T9 | PASS | every gap named |
+| revops-icp-scoring | T3c | PASS | section under the title |
+| revops-icp-scoring | T4c | PASS | findings unchanged |
+| revops-icp-scoring | T5c | PASS | 4 lines, all fit |
+| revops-icp-scoring | T6c | PASS | 4 of 5 fitting wiki lines shown |
+| revops-icp-scoring | T7c | PASS | found first |
+| revops-icp-scoring | T8c | PASS | 2 closest of 7 in the pool |
+| revops-icp-scoring | T9c | PASS | every gap named |
+| revops-deal-desk | T1 | PASS | untailored |
+| revops-deal-desk | T2 | PASS | identical |
+| revops-deal-desk | T3 | PASS | section under the title |
+| revops-deal-desk | T4 | PASS | findings unchanged |
+| revops-deal-desk | T5 | PASS | 4 lines, all fit |
+| revops-deal-desk | T6 | PASS | 4 of 5 fitting wiki lines shown |
+| revops-deal-desk | T7 | PASS | found first |
+| revops-deal-desk | T8 | PASS | 0 closest of 3 in the pool |
+| revops-deal-desk | T9 | PASS | every gap named |
+| revops-deal-desk | T3c | PASS | section under the title |
+| revops-deal-desk | T4c | PASS | findings unchanged |
+| revops-deal-desk | T5c | PASS | 4 lines, all fit |
+| revops-deal-desk | T6c | PASS | 4 of 23 fitting wiki lines shown |
+| revops-deal-desk | T7c | PASS | found first |
+| revops-deal-desk | T8c | PASS | 0 closest of 3 in the pool |
+| revops-deal-desk | T9c | PASS | every gap named |
+| revops-territories | T1 | PASS | untailored |
+| revops-territories | T2 | PASS | identical |
+| revops-territories | T3 | PASS | section under the title |
+| revops-territories | T4 | PASS | findings unchanged |
+| revops-territories | T5 | PASS | 2 lines, all fit |
+| revops-territories | T6 | PASS | 2 of 2 fitting wiki lines shown |
+| revops-territories | T7 | PASS | found first |
+| revops-territories | T8 | PASS | 0 closest of 11 in the pool |
+| revops-territories | T9 | PASS | every gap named |
+| revops-territories | T3c | PASS | section under the title |
+| revops-territories | T4c | PASS | findings unchanged |
+| revops-territories | T5c | PASS | 4 lines, all fit |
+| revops-territories | T6c | PASS | 4 of 6 fitting wiki lines shown |
+| revops-territories | T7c | PASS | found first |
+| revops-territories | T8c | PASS | 2 closest of 11 in the pool |
+| revops-territories | T9c | PASS | every gap named |
+
+## Tallowfin (`tallowfin`)
+
+Profile: Tallowfin: size Mid-market; motion Field sales; offering Software platform; deal complexity Complex deals; data sensitivity Sensitive data. Contrast: Tallowfin (contrast): size Small business (SMB); motion Product-led growth (PLG); pricing model Usage-based; deal complexity Simple deals.
+
+| Skill | Check | Result | Evidence |
+|---|---|---|---|
+| revops-pipeline-health-forecast | T1 | PASS | untailored |
+| revops-pipeline-health-forecast | T2 | PASS | identical |
+| revops-pipeline-health-forecast | T3 | PASS | section under the title |
+| revops-pipeline-health-forecast | T4 | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5 | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6 | PASS | 4 of 10 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7 | PASS | found first |
+| revops-pipeline-health-forecast | T8 | PASS | 1 closest of 4 in the pool |
+| revops-pipeline-health-forecast | T9 | PASS | every gap named |
+| revops-pipeline-health-forecast | T3c | PASS | section under the title |
+| revops-pipeline-health-forecast | T4c | PASS | findings unchanged |
+| revops-pipeline-health-forecast | T5c | PASS | 4 lines, all fit |
+| revops-pipeline-health-forecast | T6c | PASS | 4 of 14 fitting wiki lines shown |
+| revops-pipeline-health-forecast | T7c | PASS | found first |
+| revops-pipeline-health-forecast | T8c | PASS | 0 closest of 4 in the pool |
+| revops-pipeline-health-forecast | T9c | PASS | every gap named |
+| revops-crm-data-audit | T1 | PASS | untailored |
+| revops-crm-data-audit | T2 | PASS | identical |
+| revops-crm-data-audit | T3 | PASS | section under the title |
+| revops-crm-data-audit | T4 | PASS | findings unchanged |
+| revops-crm-data-audit | T5 | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6 | PASS | 4 of 6 fitting wiki lines shown |
+| revops-crm-data-audit | T7 | PASS | found first |
+| revops-crm-data-audit | T8 | PASS | 1 closest of 3 in the pool |
+| revops-crm-data-audit | T9 | PASS | every gap named |
+| revops-crm-data-audit | T3c | PASS | section under the title |
+| revops-crm-data-audit | T4c | PASS | findings unchanged |
+| revops-crm-data-audit | T5c | PASS | 4 lines, all fit |
+| revops-crm-data-audit | T6c | PASS | 4 of 12 fitting wiki lines shown |
+| revops-crm-data-audit | T7c | PASS | found first |
+| revops-crm-data-audit | T8c | PASS | 0 closest of 3 in the pool |
+| revops-crm-data-audit | T9c | PASS | every gap named |
+| revops-icp-scoring | T1 | PASS | untailored |
+| revops-icp-scoring | T2 | PASS | identical |
+| revops-icp-scoring | T3 | PASS | section under the title |
+| revops-icp-scoring | T4 | PASS | findings unchanged |
+| revops-icp-scoring | T5 | PASS | 2 lines, all fit |
+| revops-icp-scoring | T6 | PASS | 2 of 2 fitting wiki lines shown |
+| revops-icp-scoring | T7 | PASS | found first |
+| revops-icp-scoring | T8 | PASS | 0 closest of 7 in the pool |
+| revops-icp-scoring | T9 | PASS | every gap named |
+| revops-icp-scoring | T3c | PASS | section under the title |
+| revops-icp-scoring | T4c | PASS | findings unchanged |
+| revops-icp-scoring | T5c | PASS | 3 lines, all fit |
+| revops-icp-scoring | T6c | PASS | 3 of 3 fitting wiki lines shown |
+| revops-icp-scoring | T7c | PASS | found first |
+| revops-icp-scoring | T8c | PASS | 1 closest of 7 in the pool |
+| revops-icp-scoring | T9c | PASS | every gap named |
+| revops-deal-desk | T1 | PASS | untailored |
+| revops-deal-desk | T2 | PASS | identical |
+| revops-deal-desk | T3 | PASS | section under the title |
+| revops-deal-desk | T4 | PASS | findings unchanged |
+| revops-deal-desk | T5 | PASS | 4 lines, all fit |
+| revops-deal-desk | T6 | PASS | 4 of 16 fitting wiki lines shown |
+| revops-deal-desk | T7 | PASS | found first |
+| revops-deal-desk | T8 | PASS | 2 closest of 9 in the pool |
+| revops-deal-desk | T9 | PASS | every gap named |
+| revops-deal-desk | T3c | PASS | section under the title |
+| revops-deal-desk | T4c | PASS | findings unchanged |
+| revops-deal-desk | T5c | PASS | 4 lines, all fit |
+| revops-deal-desk | T6c | PASS | 4 of 15 fitting wiki lines shown |
+| revops-deal-desk | T7c | PASS | found first |
+| revops-deal-desk | T8c | PASS | 1 closest of 9 in the pool |
+| revops-deal-desk | T9c | PASS | every gap named |
+| revops-territories | T1 | PASS | untailored |
+| revops-territories | T2 | PASS | identical |
+| revops-territories | T3 | PASS | section under the title |
+| revops-territories | T4 | PASS | findings unchanged |
+| revops-territories | T5 | PASS | 2 lines, all fit |
+| revops-territories | T6 | PASS | 2 of 2 fitting wiki lines shown |
+| revops-territories | T7 | PASS | found first |
+| revops-territories | T8 | PASS | 0 closest of 4 in the pool |
+| revops-territories | T9 | PASS | every gap named |
+| revops-territories | T3c | PASS | section under the title |
+| revops-territories | T4c | PASS | findings unchanged |
+| revops-territories | T5c | PASS | 4 lines, all fit |
+| revops-territories | T6c | PASS | 4 of 5 fitting wiki lines shown |
+| revops-territories | T7c | PASS | found first |
+| revops-territories | T8c | PASS | 0 closest of 4 in the pool |
+| revops-territories | T9c | PASS | every gap named |
+
+## Worked cases called closest (coverage, not pass or fail)
+
+Runs with the company's own profile: 6 with two closest cases, 7 with one, 17 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/territories, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/pipeline-health-forecast, pebbleward/territories, quillmesh/pipeline-health-forecast, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/icp-scoring, sorrelhaze/pipeline-health-forecast, sorrelhaze/territories, tallowfin/icp-scoring, tallowfin/territories.
+
+## Wiki answers (`wiki_query.py tailor`, every failure-mode page)
+
+| Company | Profile | Pages | W5 lines fit | W8 cases fit |
+|---|---|---|---|---|
+| brackenfold | profile | 75 | PASS | PASS |
+| brackenfold | contrast | 75 | PASS | PASS |
+| brackenfold | answered differently | 75 | 75 of 75 pages | |
+| corvaneth | profile | 75 | PASS | PASS |
+| corvaneth | contrast | 75 | PASS | PASS |
+| corvaneth | answered differently | 75 | 75 of 75 pages | |
+| pebbleward | profile | 75 | PASS | PASS |
+| pebbleward | contrast | 75 | PASS | PASS |
+| pebbleward | answered differently | 75 | 75 of 75 pages | |
+| quillmesh | profile | 75 | PASS | PASS |
+| quillmesh | contrast | 75 | PASS | PASS |
+| quillmesh | answered differently | 75 | 75 of 75 pages | |
+| sorrelhaze | profile | 75 | PASS | PASS |
+| sorrelhaze | contrast | 75 | PASS | PASS |
+| sorrelhaze | answered differently | 75 | 75 of 75 pages | |
+| tallowfin | profile | 75 | PASS | PASS |
+| tallowfin | contrast | 75 | PASS | PASS |
+| tallowfin | answered differently | 75 | 75 of 75 pages | |
