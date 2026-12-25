@@ -19,6 +19,8 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | revops-dashboards | 0 |
 | revops-partner-deals | 0 |
 | revops-deal-inspection | 0 |
+| revops-billing-collections | 0 |
+| revops-renewals | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -96,6 +98,24 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | `brackenfold-DI-won` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present / none present |
 | `brackenfold-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 20 values in 10 rows of deal-inspection/reconciliation.csv match / 3/3 found in deal-inspection/deals.csv / none present |
 | `brackenfold-DI-asks` | revops-deal-inspection | PASS | asks = 244 / question = ["Read OP00729's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00741's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00785's evidence for Champion. Answer with a r |
+| `brackenfold-BC-ageing` | revops-billing-collections | PASS | 56 values in 14 rows of billing-collections/ar_ageing.csv match |
+| `brackenfold-BC-schedule` | revops-billing-collections | PASS | 164 values in 41 rows of billing-collections/contract_billing.csv match |
+| `brackenfold-BC-first-invoice` | revops-billing-collections | PASS | 62 values in 28 rows of billing-collections/first_invoice.csv match |
+| `brackenfold-BC-burn` | revops-billing-collections | PASS | 140 values in 28 rows of billing-collections/commitment_burn.csv match |
+| `brackenfold-BC-usage` | revops-billing-collections | PASS | 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / Unbilled usage: 1 rows, expected 1 / Underbilled usage: 0 rows, expected 0 / Billed above usage: 1 rows, expected 1 |
+| `brackenfold-BC-terms` | revops-billing-collections | PASS | usage_terms_missing = ["U-00443"] |
+| `brackenfold-BC-dso` | revops-billing-collections | PASS | 2026-10-31/EUR: dso_countback 31.17, dso_simple 31.08 |
+| `brackenfold-BC-dso-sample` | revops-billing-collections | PASS | 1/1 found in billing-collections/dso.csv |
+| `brackenfold-BC-findings` | revops-billing-collections | PASS | Not chased: 1 rows, expected 1 / No owner: 1 rows, expected 1 / Failed payment: 0 rows, expected 0 / Disputed: 0 rows, expected 0 / Unbilled usage: 1 rows, expected 1 / Underbilled usage: 0 rows, expected 0 / Billed above usage: 1 rows, expected 1 / Commitment used up: 1 rows, expected 1 / Early renewal: 1 rows, expected 1 / Slow burn: 1 rows, expected 1 / Schedule underbilled: 1 rows, expected 1  |
+| `brackenfold-RN-calendar` | revops-renewals | PASS | 1756 values in 269 rows of renewals/renewal_calendar.csv match / contracts = 269 / open = 237 / buckets = {"Past renewal": 0, "T-30": 16, "T-60": 15, "T-90": 20, "Later": 186} |
+| `brackenfold-RN-missed` | revops-renewals | PASS | missed_notice_windows = ["RN-0021", "RN-0022", "RN-0023", "RN-0024", "RN-0025", "RN-0026", "RN-0027", "RN-0028", "RN-0029", "RN-0030", "RN-0031", "RN-0032", "RN-0033", "RN-0034", "RN-0035", "RN-0036", "RN-0037", "RN-0038", " / missed_notice_windows = ["RN-0021", "RN-0022", "RN-0023", "RN-0024", "RN-0025", "RN-0026", "RN-0027", "RN-0028", "RN-0029", "RN-0030", "RN-0031", "RN-0032", "RN-0033", "RN-0 |
+| `brackenfold-RN-deadlines` | revops-renewals | PASS | notices_due_soon = ["RN-0054", "RN-0082", "RN-0055", "RN-0056", "RN-0057", "RN-0058", "RN-0059", "RN-0060", "RN-0063", "RN-0064", "RN-0065", "RN-0066", "RN-0085", "RN-0067", "RN-0086", "RN-0069", "RN-0087"] / notices_due_soon = ["RN-0054", "RN-0082", "RN-0055", "RN-0056", "RN-0057", "RN-0058", "RN-0059", "RN-0060", "RN-0063", "RN-0064", "RN-0065", "RN-0066", "RN-0085", "RN-0067", "RN-0086", "RN-00 |
+| `brackenfold-RN-byhand` | revops-renewals | PASS | traps.at_risk_if_business_days = ["RN-0106"] / traps.count_by_hand = ["RN-0102", "RN-0106"] / traps.count_by_hand = ["RN-0102", "RN-0106"] |
+| `brackenfold-RN-renewed` | revops-renewals | PASS | 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 29/29 found in renewals/renewal_calendar.csv |
+| `brackenfold-RN-uplift` | revops-renewals | PASS | 129 values in 237 rows of renewals/uplift.csv match |
+| `brackenfold-RN-usage` | revops-renewals | PASS | 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv |
+| `brackenfold-RN-atrisk` | revops-renewals | PASS | 346 values in 144 rows of renewals/at_risk.csv match |
+| `brackenfold-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 44560194, nrr_pct 87.3, grr_pct 75.8, logos_start 107, logos_churned 14 / quarter/2026-Q3: start 92488996, nrr_pct 105.0, grr_pct 96.9, logos_start 193, logos_churned 7 / retention.headline.period = "2026-Q3" |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -123,6 +143,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-dashboards | 0 |
 | revops-partner-deals | 0 |
 | revops-deal-inspection | 0 |
+| revops-billing-collections | 0 |
+| revops-renewals | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
 | revops-cpq (over limit) | 0 |
@@ -213,6 +235,23 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `corvaneth-DI-safety` | revops-deal-inspection | PASS | value = [1] |
 | `corvaneth-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 2 values in 1 rows of deal-inspection/reconciliation.csv match / none present |
 | `corvaneth-DI-asks` | revops-deal-inspection | PASS | asks = 166 / question = ["Read OP00259's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00273's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00324's evidence for Decision process. Answer  |
+| `corvaneth-BC-ageing` | revops-billing-collections | PASS | 44 values in 11 rows of billing-collections/ar_ageing.csv match |
+| `corvaneth-BC-ageing-edges` | revops-billing-collections | PASS | 1/1 found in billing-collections/ar_ageing.csv / 1/1 found in billing-collections/ar_ageing.csv |
+| `corvaneth-BC-schedule` | revops-billing-collections | PASS | 241 values in 61 rows of billing-collections/contract_billing.csv match |
+| `corvaneth-BC-first-invoice` | revops-billing-collections | PASS | 123 values in 61 rows of billing-collections/first_invoice.csv match |
+| `corvaneth-BC-terms-long` | revops-billing-collections | PASS | terms_days = [60] / terms_days = [90] / terms_days = [90] / terms_days = [60] / terms_days = [90] / terms_days = [90] / terms_days = [60] / terms_days = [60] / terms_days = [60] / terms_days = [90] / terms_days = [60] / terms_days = [60] / terms_days = [60] / terms_days = [90] / terms_days = [60] / terms_days = [90] / terms_days = [90] / terms_days = [60] / terms_days = [60] / terms_days = [90] /  |
+| `corvaneth-BC-recon` | revops-billing-collections | PASS | 1/1 found in billing-collections/bookings_billings_revenue.csv |
+| `corvaneth-BC-dso` | revops-billing-collections | PASS | 2026-10-31/USD: dso_countback 87.99, dso_simple 193.05 |
+| `corvaneth-BC-dso-sample` | revops-billing-collections | PASS | 1/1 found in billing-collections/dso.csv |
+| `corvaneth-BC-findings` | revops-billing-collections | PASS | Not chased: 1 rows, expected 1 / No owner: 0 rows, expected 0 / Failed payment: 0 rows, expected 0 / Disputed: 1 rows, expected 1 / Unbilled usage: 0 rows, expected 0 / Underbilled usage: 0 rows, expected 0 / Billed above usage: 0 rows, expected 0 / Commitment used up: 0 rows, expected 0 / Early renewal: 0 rows, expected 0 / Slow burn: 0 rows, expected 0 / Schedule underbilled: 1 rows, expected 1  |
+| `corvaneth-RN-calendar` | revops-renewals | PASS | 709 values in 111 rows of renewals/renewal_calendar.csv match / contracts = 111 / open = 93 / buckets = {"Past renewal": 1, "T-30": 9, "T-60": 9, "T-90": 6, "Later": 69} |
+| `corvaneth-RN-missed` | revops-renewals | PASS | missed_notice_windows = ["RN-0016", "RN-0017", "RN-0018", "RN-0019", "RN-0020", "RN-0021", "RN-0023", "RN-0024", "RN-0025", "RN-0027", "RN-0028", "RN-0030", "RN-0031", "RN-0032", "RN-0033", "RN-0035", "RN-0036", "RN-0041"] / missed_notice_windows = ["RN-0016", "RN-0017", "RN-0018", "RN-0019", "RN-0020", "RN-0021", "RN-0023", "RN-0024", "RN-0025", "RN-0027", "RN-0028", "RN-0030", "RN-0031", "RN-003 |
+| `corvaneth-RN-deadlines` | revops-renewals | PASS | notices_due_soon = ["RN-0022", "RN-0043", "RN-0037", "RN-0044", "RN-0048"] / notices_due_soon = ["RN-0022", "RN-0043", "RN-0037", "RN-0044", "RN-0048"] / notices_due_soon = ["RN-0022", "RN-0043", "RN-0037", "RN-0044", "RN-0048"] / notices_due_soon = ["RN-0022", "RN-0043", "RN-0037", "RN-0044", "RN-0048"] / notices_due_soon = ["RN-0022", "RN-0043", "RN-0037", "RN-0044", "RN-0048"] / traps.deadline_ |
+| `corvaneth-RN-byhand` | revops-renewals | PASS | traps.at_risk_if_business_days = ["RN-0069"] / traps.count_by_hand = ["RN-0026", "RN-0036", "RN-0052", "RN-0069"] / traps.count_by_hand = ["RN-0026", "RN-0036", "RN-0052", "RN-0069"] / traps.count_by_hand = ["RN-0026", "RN-0036", "RN-0052", "RN-0069"] / traps.count_by_hand = ["RN-0026", "RN-0036", "RN-0052", "RN-0069"] / 1/1 found in renewals/renewal_calendar.csv |
+| `corvaneth-RN-renewed` | revops-renewals | PASS | 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 14/14 found in renewals/renewal_calendar.csv |
+| `corvaneth-RN-uplift` | revops-renewals | PASS | 43 values in 94 rows of renewals/uplift.csv match |
+| `corvaneth-RN-atrisk` | revops-renewals | PASS | 133 values in 55 rows of renewals/at_risk.csv match |
+| `corvaneth-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 12897801, nrr_pct 95.3, grr_pct 75.8, logos_start 41, logos_churned 10 / quarter/2026-Q3: start 24696793, nrr_pct 106.2, grr_pct 95.7, logos_start 86, logos_churned 6 / retention.headline.period = "2026-Q3" |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -240,6 +279,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-dashboards | 0 |
 | revops-partner-deals | 0 |
 | revops-deal-inspection | 0 |
+| revops-billing-collections | 0 |
+| revops-renewals | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -309,6 +350,21 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `pebbleward-DI-won` | revops-deal-inspection | PASS | 2/2 found in deal-inspection/deals.csv / none present / none present |
 | `pebbleward-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 6 values in 3 rows of deal-inspection/reconciliation.csv match / none present |
 | `pebbleward-DI-asks` | revops-deal-inspection | PASS | asks = 63 / question = ["Read OP01009's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP01024's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP01031's evidence for Decision process. Answer w |
+| `pebbleward-BC-ageing` | revops-billing-collections | PASS | 44 values in 11 rows of billing-collections/ar_ageing.csv match |
+| `pebbleward-BC-schedule` | revops-billing-collections | PASS | 149 values in 38 rows of billing-collections/contract_billing.csv match |
+| `pebbleward-BC-first-invoice` | revops-billing-collections | PASS | 114 values in 38 rows of billing-collections/first_invoice.csv match |
+| `pebbleward-BC-double` | revops-billing-collections | PASS | contract_id = ["C-00599"] |
+| `pebbleward-BC-dso` | revops-billing-collections | PASS | 2026-10-31/USD: dso_countback 23.41, dso_simple 23.41 |
+| `pebbleward-BC-dso-sample` | revops-billing-collections | PASS | 1/1 found in billing-collections/dso.csv |
+| `pebbleward-BC-findings` | revops-billing-collections | PASS | Not chased: 1 rows, expected 1 / No owner: 0 rows, expected 0 / Failed payment: 3 rows, expected 3 / Disputed: 0 rows, expected 0 / Unbilled usage: 0 rows, expected 0 / Underbilled usage: 0 rows, expected 0 / Billed above usage: 0 rows, expected 0 / Commitment used up: 0 rows, expected 0 / Early renewal: 0 rows, expected 0 / Slow burn: 0 rows, expected 0 / Schedule underbilled: 1 rows, expected 1  |
+| `pebbleward-RN-calendar` | revops-renewals | PASS | 2467 values in 389 rows of renewals/renewal_calendar.csv match / contracts = 389 / open = 325 / buckets = {"Past renewal": 1, "T-30": 26, "T-60": 19, "T-90": 17, "Later": 261} |
+| `pebbleward-RN-missed` | revops-renewals | PASS | missed_notice_windows = ["RN-0042", "RN-0043", "RN-0044", "RN-0045", "RN-0046", "RN-0047", "RN-0049", "RN-0050", "RN-0051", "RN-0054", "RN-0055", "RN-0056", "RN-0057", "RN-0058", "RN-0059", "RN-0060", "RN-0061", "RN-0062", " / missed_notice_windows = ["RN-0042", "RN-0043", "RN-0044", "RN-0045", "RN-0046", "RN-0047", "RN-0049", "RN-0050", "RN-0051", "RN-0054", "RN-0055", "RN-0056", "RN-0057", "RN-0 |
+| `pebbleward-RN-deadlines` | revops-renewals | PASS | notices_due_soon = ["RN-0104", "RN-0097", "RN-0072", "RN-0073", "RN-0076", "RN-0077", "RN-0078", "RN-0079", "RN-0080", "RN-0081", "RN-0114"] / notices_due_soon = ["RN-0104", "RN-0097", "RN-0072", "RN-0073", "RN-0076", "RN-0077", "RN-0078", "RN-0079", "RN-0080", "RN-0081", "RN-0114"] / notices_due_soon = ["RN-0104", "RN-0097", "RN-0072", "RN-0073", "RN-0076", "RN-0077", "RN-0078", "RN-0079", "RN-00 |
+| `pebbleward-RN-byhand` | revops-renewals | PASS | traps.at_risk_if_business_days = ["RN-0201"] / traps.count_by_hand = ["RN-0122", "RN-0131", "RN-0201"] / traps.count_by_hand = ["RN-0122", "RN-0131", "RN-0201"] / traps.count_by_hand = ["RN-0122", "RN-0131", "RN-0201"] |
+| `pebbleward-RN-renewed` | revops-renewals | PASS | 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 60/60 found in renewals/renewal_calendar.csv |
+| `pebbleward-RN-uplift` | revops-renewals | PASS | 25 values in 326 rows of renewals/uplift.csv match |
+| `pebbleward-RN-atrisk` | revops-renewals | PASS | 449 values in 197 rows of renewals/at_risk.csv match |
+| `pebbleward-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 2123089, nrr_pct 90.4, grr_pct 76.2, logos_start 140, logos_churned 32 / quarter/2026-Q3: start 3543317, nrr_pct 92.3, grr_pct 92.1, logos_start 271, logos_churned 20 / retention.headline.period = "2026-Q3" |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -336,6 +392,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-dashboards | 0 |
 | revops-partner-deals | 0 |
 | revops-deal-inspection | 0 |
+| revops-billing-collections | 0 |
+| revops-renewals | 0 |
 | revops-cpq | 0 |
 | revops-cpq (over limit) | 0 |
 
@@ -416,6 +474,25 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `quillmesh-DI-safety` | revops-deal-inspection | PASS | value = [1] |
 | `quillmesh-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 12 values in 6 rows of deal-inspection/reconciliation.csv match / 1/1 found in deal-inspection/deals.csv / none present |
 | `quillmesh-DI-asks` | revops-deal-inspection | PASS | asks = 130 / question = ["Read OP00860's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00870's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00874's evidence for Decision process. Answer  |
+| `quillmesh-BC-ageing` | revops-billing-collections | PASS | 28 values in 7 rows of billing-collections/ar_ageing.csv match |
+| `quillmesh-BC-ageing-edges` | revops-billing-collections | PASS | 1/1 found in billing-collections/ar_ageing.csv |
+| `quillmesh-BC-schedule` | revops-billing-collections | PASS | 236 values in 59 rows of billing-collections/contract_billing.csv match |
+| `quillmesh-BC-first-invoice` | revops-billing-collections | PASS | 58 values in 30 rows of billing-collections/first_invoice.csv match |
+| `quillmesh-BC-burn` | revops-billing-collections | PASS | 146 values in 30 rows of billing-collections/commitment_burn.csv match |
+| `quillmesh-BC-usage` | revops-billing-collections | PASS | 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collections/usage_billing.csv / 1/1 found in billing-collecti |
+| `quillmesh-BC-double` | revops-billing-collections | PASS | contract_id = ["C-00413"] |
+| `quillmesh-BC-dso` | revops-billing-collections | PASS | 2026-10-31/USD: dso_countback 13.4, dso_simple 13.4 |
+| `quillmesh-BC-dso-sample` | revops-billing-collections | PASS | 1/1 found in billing-collections/dso.csv |
+| `quillmesh-BC-findings` | revops-billing-collections | PASS | Not chased: 1 rows, expected 1 / No owner: 0 rows, expected 0 / Failed payment: 2 rows, expected 2 / Disputed: 1 rows, expected 1 / Unbilled usage: 1 rows, expected 1 / Underbilled usage: 1 rows, expected 1 / Billed above usage: 0 rows, expected 0 / Commitment used up: 2 rows, expected 2 / Early renewal: 1 rows, expected 1 / Slow burn: 1 rows, expected 1 / Schedule underbilled: 0 rows, expected 0  |
+| `quillmesh-RN-calendar` | revops-renewals | PASS | 1993 values in 321 rows of renewals/renewal_calendar.csv match / contracts = 321 / open = 258 / buckets = {"Past renewal": 0, "T-30": 19, "T-60": 18, "T-90": 13, "Later": 206} |
+| `quillmesh-RN-missed` | revops-renewals | PASS | missed_notice_windows = ["RN-0051", "RN-0052", "RN-0053", "RN-0054", "RN-0055", "RN-0056", "RN-0057", "RN-0058", "RN-0059", "RN-0061", "RN-0062", "RN-0063", "RN-0064", "RN-0065", "RN-0066", "RN-0067", "RN-0068", "RN-0077", " / missed_notice_windows = ["RN-0051", "RN-0052", "RN-0053", "RN-0054", "RN-0055", "RN-0056", "RN-0057", "RN-0058", "RN-0059", "RN-0061", "RN-0062", "RN-0063", "RN-0064", "RN-0 |
+| `quillmesh-RN-deadlines` | revops-renewals | PASS | notices_due_soon = ["RN-0100", "RN-0069", "RN-0070", "RN-0071", "RN-0073", "RN-0074", "RN-0075", "RN-0078", "RN-0079", "RN-0080", "RN-0076", "RN-0081"] / notices_due_soon = ["RN-0100", "RN-0069", "RN-0070", "RN-0071", "RN-0073", "RN-0074", "RN-0075", "RN-0078", "RN-0079", "RN-0080", "RN-0076", "RN-0081"] / notices_due_soon = ["RN-0100", "RN-0069", "RN-0070", "RN-0071", "RN-0073", "RN-0074", "RN-00 |
+| `quillmesh-RN-byhand` | revops-renewals | PASS | traps.count_by_hand = ["RN-0113"] |
+| `quillmesh-RN-renewed` | revops-renewals | PASS | 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 60/60 found in renewals/renewal_calendar.csv |
+| `quillmesh-RN-uplift` | revops-renewals | PASS | 89 values in 258 rows of renewals/uplift.csv match |
+| `quillmesh-RN-usage` | revops-renewals | PASS | 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv / 1/1 found in renewals/usage_burn.csv |
+| `quillmesh-RN-atrisk` | revops-renewals | PASS | 365 values in 153 rows of renewals/at_risk.csv match |
+| `quillmesh-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 15591590, nrr_pct 101.1, grr_pct 77.4, logos_start 123, logos_churned 28 / quarter/2026-Q3: start 27692764, nrr_pct 102.5, grr_pct 94.5, logos_start 248, logos_churned 11 / retention.headline.period = "2026-Q3" |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -443,6 +520,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-dashboards | 0 |
 | revops-partner-deals | 0 |
 | revops-deal-inspection | 0 |
+| revops-billing-collections | 0 |
+| revops-renewals | 0 |
 
 | Finding | Skill | Result | Evidence |
 |---|---|---|---|
@@ -510,6 +589,21 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `sorrelhaze-DI-evidence` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present / 4/4 found in deal-inspection/deals.csv / none present |
 | `sorrelhaze-DI-won` | revops-deal-inspection | PASS | 1/1 found in deal-inspection/deals.csv / none present / none present |
 | `sorrelhaze-DI-asks` | revops-deal-inspection | PASS | asks = 47 / question = ["Read OP00134's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00136's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00137's evidence for Identified pain. Answer wi |
+| `sorrelhaze-BC-ageing` | revops-billing-collections | PASS | 12 values in 3 rows of billing-collections/ar_ageing.csv match |
+| `sorrelhaze-BC-ageing-edges` | revops-billing-collections | PASS | 1/1 found in billing-collections/ar_ageing.csv |
+| `sorrelhaze-BC-schedule` | revops-billing-collections | PASS | 109 values in 28 rows of billing-collections/contract_billing.csv match |
+| `sorrelhaze-BC-first-invoice` | revops-billing-collections | PASS | 70 values in 32 rows of billing-collections/first_invoice.csv match |
+| `sorrelhaze-BC-recon` | revops-billing-collections | PASS | 1/1 found in billing-collections/bookings_billings_revenue.csv |
+| `sorrelhaze-BC-dso-sample` | revops-billing-collections | PASS | 1/1 found in billing-collections/dso.csv |
+| `sorrelhaze-BC-findings` | revops-billing-collections | PASS | Not chased: 1 rows, expected 1 / No owner: 0 rows, expected 0 / Failed payment: 0 rows, expected 0 / Disputed: 1 rows, expected 1 / Unbilled usage: 0 rows, expected 0 / Underbilled usage: 0 rows, expected 0 / Billed above usage: 0 rows, expected 0 / Commitment used up: 0 rows, expected 0 / Early renewal: 0 rows, expected 0 / Slow burn: 0 rows, expected 0 / Schedule underbilled: 0 rows, expected 0  |
+| `sorrelhaze-RN-calendar` | revops-renewals | PASS | 245 values in 38 rows of renewals/renewal_calendar.csv match / contracts = 38 / open = 32 / buckets = {"Past renewal": 1, "T-30": 3, "T-60": 2, "T-90": 1, "Later": 26} |
+| `sorrelhaze-RN-missed` | revops-renewals | PASS | missed_notice_windows = ["RN-0004", "RN-0005", "RN-0006", "RN-0007", "RN-0014"] / missed_notice_windows = ["RN-0004", "RN-0005", "RN-0006", "RN-0007", "RN-0014"] / missed_notice_windows = ["RN-0004", "RN-0005", "RN-0006", "RN-0007", "RN-0014"] / missed_notice_windows = ["RN-0004", "RN-0005", "RN-0006", "RN-0007", "RN-0014"] / missed_notice_windows = ["RN-0004", "RN-0005", "RN-0006", "RN-0007", "RN |
+| `sorrelhaze-RN-deadlines` | revops-renewals | PASS | notices_due_soon = ["RN-0012", "RN-0016"] / notices_due_soon = ["RN-0012", "RN-0016"] / traps.deadline_close = ["RN-0012", "RN-0015", "RN-0018"] / traps.deadline_close = ["RN-0012", "RN-0015", "RN-0018"] / traps.deadline_close = ["RN-0012", "RN-0015", "RN-0018"] |
+| `sorrelhaze-RN-byhand` | revops-renewals | PASS | traps.at_risk_if_business_days = ["RN-0019"] / traps.count_by_hand = ["RN-0006", "RN-0015", "RN-0019", "RN-0021"] / traps.count_by_hand = ["RN-0006", "RN-0015", "RN-0019", "RN-0021"] / traps.count_by_hand = ["RN-0006", "RN-0015", "RN-0019", "RN-0021"] / traps.count_by_hand = ["RN-0006", "RN-0015", "RN-0019", "RN-0021"] |
+| `sorrelhaze-RN-renewed` | revops-renewals | PASS | 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 3/3 found in renewals/renewal_calendar.csv |
+| `sorrelhaze-RN-uplift` | revops-renewals | PASS | 17 values in 33 rows of renewals/uplift.csv match |
+| `sorrelhaze-RN-atrisk` | revops-renewals | PASS | 50 values in 18 rows of renewals/at_risk.csv match |
+| `sorrelhaze-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 762178, nrr_pct 108.5, grr_pct 96.8, logos_start 16, logos_churned 1 / quarter/2026-Q3: start 1425003, nrr_pct 95.4, grr_pct 95.4, logos_start 30, logos_churned 1 / retention.headline.period = "2026-Q3" |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -537,6 +631,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-dashboards | 0 |
 | revops-partner-deals | 0 |
 | revops-deal-inspection | 0 |
+| revops-billing-collections | 0 |
+| revops-renewals | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
 | revops-cpq (over limit) | 0 |
@@ -638,6 +734,23 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `tallowfin-DI-safety` | revops-deal-inspection | PASS | value = [1] |
 | `tallowfin-DI-bridge` | revops-deal-inspection | PASS | reconciliation.balanced = true / 8 values in 4 rows of deal-inspection/reconciliation.csv match / 1/1 found in deal-inspection/deals.csv / none present |
 | `tallowfin-DI-asks` | revops-deal-inspection | PASS | asks = 332 / question = ["Read OP00428's evidence for Champion. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00490's evidence for Decision criteria. Answer with a reading (confirmed, partial, missing or contradicted) and the exact words it rests on."] / question = ["Read OP00520's evidence for Decision process. Answer  |
+| `tallowfin-BC-ageing` | revops-billing-collections | PASS | 36 values in 9 rows of billing-collections/ar_ageing.csv match |
+| `tallowfin-BC-ageing-edges` | revops-billing-collections | PASS | 1/1 found in billing-collections/ar_ageing.csv / 1/1 found in billing-collections/ar_ageing.csv / 1/1 found in billing-collections/ar_ageing.csv |
+| `tallowfin-BC-schedule` | revops-billing-collections | PASS | 253 values in 64 rows of billing-collections/contract_billing.csv match |
+| `tallowfin-BC-first-invoice` | revops-billing-collections | PASS | 147 values in 64 rows of billing-collections/first_invoice.csv match |
+| `tallowfin-BC-terms-long` | revops-billing-collections | PASS | terms_days = [45] |
+| `tallowfin-BC-recon` | revops-billing-collections | PASS | 1/1 found in billing-collections/bookings_billings_revenue.csv |
+| `tallowfin-BC-dso` | revops-billing-collections | PASS | 2026-10-31/USD: dso_countback 36.61, dso_simple 48.72 |
+| `tallowfin-BC-dso-sample` | revops-billing-collections | PASS | 1/1 found in billing-collections/dso.csv |
+| `tallowfin-BC-findings` | revops-billing-collections | PASS | Not chased: 1 rows, expected 1 / No owner: 1 rows, expected 1 / Failed payment: 0 rows, expected 0 / Disputed: 1 rows, expected 1 / Unbilled usage: 0 rows, expected 0 / Underbilled usage: 0 rows, expected 0 / Billed above usage: 0 rows, expected 0 / Commitment used up: 0 rows, expected 0 / Early renewal: 0 rows, expected 0 / Slow burn: 0 rows, expected 0 / Schedule underbilled: 0 rows, expected 0  |
+| `tallowfin-RN-calendar` | revops-renewals | PASS | 1037 values in 160 rows of renewals/renewal_calendar.csv match / contracts = 160 / open = 138 / buckets = {"Past renewal": 1, "T-30": 7, "T-60": 4, "T-90": 10, "Later": 117} |
+| `tallowfin-RN-missed` | revops-renewals | PASS | missed_notice_windows = ["RN-0016", "RN-0017", "RN-0018", "RN-0019", "RN-0020", "RN-0022", "RN-0023", "RN-0024", "RN-0026", "RN-0027", "RN-0028", "RN-0032", "RN-0033", "RN-0034", "RN-0036", "RN-0038"] / missed_notice_windows = ["RN-0016", "RN-0017", "RN-0018", "RN-0019", "RN-0020", "RN-0022", "RN-0023", "RN-0024", "RN-0026", "RN-0027", "RN-0028", "RN-0032", "RN-0033", "RN-0034", "RN-0036", "RN-003 |
+| `tallowfin-RN-deadlines` | revops-renewals | PASS | notices_due_soon = ["RN-0044", "RN-0029", "RN-0030", "RN-0041", "RN-0031", "RN-0025"] / notices_due_soon = ["RN-0044", "RN-0029", "RN-0030", "RN-0041", "RN-0031", "RN-0025"] / notices_due_soon = ["RN-0044", "RN-0029", "RN-0030", "RN-0041", "RN-0031", "RN-0025"] / notices_due_soon = ["RN-0044", "RN-0029", "RN-0030", "RN-0041", "RN-0031", "RN-0025"] / notices_due_soon = ["RN-0044", "RN-0029", "RN-00 |
+| `tallowfin-RN-byhand` | revops-renewals | PASS | traps.at_risk_if_business_days = ["RN-0035"] / traps.count_by_hand = ["RN-0035", "RN-0060"] / traps.count_by_hand = ["RN-0035", "RN-0060"] / 1/1 found in renewals/renewal_calendar.csv |
+| `tallowfin-RN-renewed` | revops-renewals | PASS | 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 1/1 found in renewals/renewal_calendar.csv / 18/18 found in renewals/renewal_calendar.csv |
+| `tallowfin-RN-uplift` | revops-renewals | PASS | 84 values in 139 rows of renewals/uplift.csv match |
+| `tallowfin-RN-atrisk` | revops-renewals | PASS | 190 values in 82 rows of renewals/at_risk.csv match |
+| `tallowfin-RN-retention` | revops-renewals | PASS | trailing_12m/2026-Q3: start 5321249, nrr_pct 100.2, grr_pct 88.6, logos_start 55, logos_churned 7 / quarter/2026-Q3: start 10272775, nrr_pct 101.3, grr_pct 99.1, logos_start 108, logos_churned 1 / retention.headline.period = "2026-Q3" |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -653,6 +766,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | Skill | Pass | Fail | Not checked |
 |---|---|---|---|
 | revops-account-plays | 60 | 0 | 0 |
+| revops-billing-collections | 51 | 0 | 0 |
 | revops-contract-extract | 4 | 0 | 0 |
 | revops-cpq | 6 | 0 | 0 |
 | revops-crm-data-audit | 98 | 0 | 0 |
@@ -664,6 +778,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-partner-deals | 22 | 3 | 0 |
 | revops-pipeline-health-forecast | 31 | 0 | 0 |
 | revops-quota-capacity | 6 | 0 | 0 |
+| revops-renewals | 50 | 0 | 0 |
 | revops-stage-conversion | 12 | 0 | 0 |
 | revops-territories | 18 | 0 | 0 |
 | revops-win-loss | 19 | 0 | 0 |
