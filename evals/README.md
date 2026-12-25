@@ -220,15 +220,16 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 | revops-quota-capacity | 6 | 6 | 0 | 6 |
 | revops-account-plays | 60 | 60 | 0 | 6 |
 | revops-feedback-themes | 36 | 36 | 0 | 6 |
-| revops-partner-deals | 25 | 22 | 3 | 6 |
-| revops-deal-inspection | 68 | 58 | 10 | 6 |
+| revops-partner-deals | 25 | 25 | 0 | 6 |
+| revops-deal-inspection | 68 | 68 | 0 | 6 |
 | revops-billing-collections | 51 | 51 | 0 | 6 |
 | revops-renewals | 50 | 50 | 0 | 6 |
-| revops-lead-lifecycle | 60 | 59 | 1 | 6 |
+| revops-lead-lifecycle | 60 | 60 | 0 | 6 |
 | revops-marketing-performance | 64 | 64 | 0 | 6 |
 | revops-onboarding-support | 54 | 54 | 0 | 6 |
 
-723 of 737 findings pass. The 14 failures are listed under [Mismatches](#mismatches).
+All 737 findings pass. The 14 that failed on the first run of the new skills are under [Mismatches](#mismatches),
+items 3 to 5, with how each was settled.
 
 The win-loss, stage-conversion and quota-capacity findings were added on 25 December 2026. Their expected numbers are
 counted in `tools/make_eval_data.py` from the simulated deals and each skill's documented definitions, and were
@@ -262,14 +263,14 @@ from the skill's `references/method.md` and committed before the skill first ran
   with its exact evidence list, and the five metrics. The opportunities are the company's own deals, so most
   unplanted findings are "already in the pipeline" (PD-CON-3): a direct deal at the account was open when the partner
   registered. Dates are dates only, so the programme's time zone never decides a case. On the first run 22 of 25
-  passed; the 3 failures are one open question (Mismatches, item 4).
+  passed; the 3 failures were one open question, since settled (Mismatches, item 4). All 25 pass now.
 - **Deal inspection:** the first pass, without readings, so the checks test the deterministic part of the method:
   who counts as a buyer person, days since buyer words, pushes, dates, signed paper on wins, the commit bridge and the
   list of asks. With no reader nothing can be confirmed, so every open deal's evidence supports pipeline only. They
   don't test the reader's pass, keyword strength or commit deals closing outside the quarter. To name the bridge moves
   the key's author read a short block of the script's bridge code. The moves were still worked out from the method
-  page, but the bridge check is not fully independent. On the first run 58 of 68 passed; the 10 failures are one
-  skill gap (Mismatches, item 3).
+  page, but the bridge check is not fully independent. On the first run 58 of 68 passed; the 10 failures were one
+  skill gap, since fixed (Mismatches, item 3). All 68 pass now.
 - **Billing and collections:** every open invoice's balance, days past due, bucket and flag; every contract's billed
   vs schedule result; every won deal's time to first invoice; each usage contract's burn; planted usage months; DSO at
   2026-10-31; the month billings don't tie; and how many findings of each kind fire, zero included. Not covered: RPO,
@@ -283,8 +284,9 @@ from the skill's `references/method.md` and committed before the skill first ran
   showed were fixed (see What was corrected).
 - **Lead lifecycle:** the whole of `findings.csv`, `lead_timing.csv` and `rep_balance.csv`, the numerator and
   denominator of each rate, acceptance by month and the SDR handoff counts. Not covered: stage conversion,
-  reactivation, pipeline per SDR and the routing spec draft. 59 of 60 pass; the failure is one open question
-  (Mismatches, item 5), and one generator bug the first run showed was fixed.
+  reactivation, pipeline per SDR and the routing spec draft. 59 of 60 passed on the first run; the failure was one
+  open question, since settled (Mismatches, item 5), and one generator bug the first run showed was fixed. All 60
+  pass now.
 - **Marketing performance:** sourced share, channel rank, MQL acceptance by month, quarter and channel, influence
   with three credit models, CAC payback (new-customer ARR), magic number, spend ratio, the product-led funnel and
   the exact set of findings. Not covered: confidence intervals, the channel index value and rejection reasons. All 64
@@ -314,16 +316,24 @@ These are reported as they are. The answer keys were not changed to hide them.
    count in `corvaneth-DI-findings` and `pebbleward-DI-findings`). The method page counts distinct buyer people
    from "the authors of buyer-side items; the listed `people` on buyer-side items; the named buyer speakers in
    transcripts". The script's `signer_people` reads only the authors and transcript speakers, so a buyer email by
-   one person that lists a colleague counts 1, not 2, and the deal is called single-threaded. 10 findings fail
-   from this one gap, in four companies. Left as failures: the skill, not the key, is out of step with its page.
+   one person that lists a colleague counts 1, not 2, and the deal is called single-threaded. 10 findings failed
+   from this one gap, in four companies: the skill, not the key, was out of step with its page.
+   **Update, 25 December 2026:** `signer_people` now counts the listed people too, with a unit test, and all 10
+   pass. The key was not changed.
 4. **A pending registration's business days** (`brackenfold-`, `quillmesh-`, `tallowfin-PD-registrations`). The key
    expects `business_days_to_decision` blank for a registration still submitted, since there is no decision; the
-   script shows the business days waiting so far. The method page defines the count only up to a decision, so it
-   settles neither reading. Every other value in these tables matches. Left as failures.
+   script shows the business days waiting so far. Every other value in these tables matched. Left as failures at first.
+   **Update, 25 December 2026:** settled for the key. The method page defines the count as business days "from
+   `submitted_at` to the decision", and a pending registration has none, so the script now leaves it blank and the
+   method page says so; the wait still shows in PD-SLA-2. All 3 pass. The key was not changed.
 5. **Leads with no owner in the reassignment rate** (`sorrelhaze-LL-reassign`). The key divides by every
-   routable lead (88); the script leaves out the three leads with a blank owner (85). The method page says "routed
-   leads", which reads either way: the other companies' unassigned leads sit with a queue or an integration user
-   and pass. Left as a failure.
+   routable lead (88); the script leaves out the three leads with a blank owner (85). The method page said "routed
+   leads", which read either way: the other companies' unassigned leads sit with a queue or an integration user
+   and pass. Left as a failure at first.
+   **Update, 25 December 2026:** settled for the script. The wiki page's denominator is "leads routed in the
+   period", and the three leads have no owner and no owner history, so they were never routed. The key now divides
+   by 85, `tools/eval_lead_lifecycle.py` counts routed leads, and the method page defines them. This is the one key
+   change, made from the wiki page, not from the output.
 
 Fixed in the skills since the first run, and passing now:
 
@@ -369,7 +379,8 @@ fixed in the generator, and the key is regenerated from it:
 - The first run of lead-lifecycle found one bug in its generator, fixed there: its key matched personal email
   domains against two names instead of the thirteen its own config lists.
 
-None of the mismatches above came from changing a key after seeing the output.
+No mismatch above was cleared by changing a key to match the output. The one key change (item 5) follows the
+wiki's definition, which the script already met.
 
 ### Key changes, 11 December 2026
 

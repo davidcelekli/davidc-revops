@@ -7258,7 +7258,7 @@
    "id": "tallowfin-LL-reassign",
    "skill": "revops-lead-lifecycle",
    "pattern": "lead reassignment rate",
-   "what": "4 of 306 routable leads changed owner outside a planned SDR-to-AE handoff, 0 with no reason. Queue-to-rep first assignments and SDR-to-AE handoffs are in the history and are not counted.",
+   "what": "4 of 306 routed leads (routable, with an owner) changed owner outside a planned SDR-to-AE handoff, 0 with no reason. Queue-to-rep first assignments and SDR-to-AE handoffs are in the history and are not counted.",
    "records": [],
    "checks": [
     {
