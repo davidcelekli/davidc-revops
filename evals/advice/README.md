@@ -19,7 +19,7 @@ python3 tools/check_advice_eval.py report --results evals/advice/RESULTS.md
 Claude Code but no API credentials. Both send the same prompts and the same JSON schema. The model is
 `claude-opus-5-6` at medium effort; `ADVICE_EVAL_MODEL` and `ADVICE_EVAL_EFFORT` change it.
 
-The eval is not part of CI. A full grading run is 26 calls, one per text, and reuses verdicts already on disk
+The eval is not part of CI. A full grading run is 27 calls, one per text, and reuses verdicts already on disk
 unless `--force` is given. With the SDK backend the rubric is cached for every call. Each case's material is
 cached too, and is shared by the advice and the bad-set items built from it, so those calls run together.
 
@@ -29,7 +29,7 @@ cached too, and is shared by the advice and the bad-set items built from it, so 
 |---|---|
 | `rubric.md` | The seven criteria. Committed before anything was graded, and read by the grader as written. |
 | `cases.json` | Twelve cases: every skill the tailoring eval runs, every eval company. Seven runs have a closest worked case and five don't. |
-| `inputs/<case>.json` | The snapshot: the company's profile (from `../tailoring/keys/`), the skill's `report.md` and `profile_tailoring.json` for that profile, the contrast profile's tailoring (used only to build the bad set), the SKILL.md text about `--profile`, and the commit the skills ran at. |
+| `inputs/<case>.json` | The snapshot: the company's profile (from `../tailoring/keys/`), the skill's `report.md` and `profile_tailoring.json` for that profile, the contrast profile's tailoring (used only to build the bad set), the SKILL.md text about `--profile`, and the commit the skills ran at. The committed snapshot ran at 771b1ac11, the rubric commit on top of main f73e4b095; later snapshots also record the main base. |
 | `advice/<case>.json` | The advice, with the writer's prompt, model and token use. |
 | `bad/<item>.json` | The bad set: an advice text with one planted defect and the criterion it should fail, or a control that should pass one. Each records its edits, and `report` checks the text is its source with those edits. |
 | `labels.json` | Hand labels for every text on every criterion, written before any grading. |
@@ -75,10 +75,11 @@ criterion whose verdict moved, so a grader that fails everything can't pass this
 | case dropped | the paragraph on a listed closest case removed | A1 |
 | silent on the missing case | with no closest case listed, the sentence saying so removed | A1 |
 
-Two items per criterion, except A4, which has one. None of the written advice names a wiki page, so every text
+Two items per criterion, except A4, which has one, and A2, which has three. None of the written advice names a wiki page, so every text
 already fails A4, and taking citations out would prove nothing. Instead there is a control: one advice text with
 each wiki line's page named by hand. It must pass A4, which shows the grader doesn't fail A4 on every text. The
-A4 defect is then planted in that control. That makes 13 defects and 1 control.
+A4 defect is then planted in that control. That makes 14 defects and 1 control. One of the A2 items was added after
+the first run (see Results).
 
 ## Calibration
 
@@ -94,29 +95,47 @@ worth more.
 because the machine that ran it had no API credentials. The `sdk` backend has been checked offline, against a
 mock transport (the request carries the rubric and case-material cache breakpoints, adaptive thinking, medium
 effort and the JSON schema), but it has not yet run against the live API. With the `cli` backend, caching is
-up to Claude Code, and the grading calls read little from the cache: 65,400 cached tokens read against 287,447
-written. The 26 grading calls cost $3.00, and writing the 12 advice texts about $1.30 more.
+up to Claude Code, and the grading calls read little from the cache: 68,016 cached tokens read against 296,389
+written. The 27 grading calls cost $3.10, and writing the 12 advice texts about $1.30 more.
 
-- **The grader can fail.** It caught all 13 planted defects. Ten moved no other verdict. Two moved one other
-  criterion, in the expected direction: a page that doesn't exist also failed A7, and dropping the case made A2
-  `na`. In the third, A3 went from fail to pass although the edit didn't touch the sentence A3 had failed on,
-  which shows grading varies between runs. The cited control passed A4.
-- **It agrees with the hand labels** on 174 of 182 verdicts (kappa 0.91). It passed nothing labelled a failure.
-  All 8 disagreements are the grader being stricter on A2 or A3. In those, a difference was stated without
-  saying what it changes, or a case step was restated so closely that nothing says how this company would do
-  it. Those were close calls in the labels too (see `labels.json` notes). A1 and A4 to A7 agree on every text.
+- **The grader can fail.** 13 of the 14 planted defects flip their criterion from pass to fail. The 14th,
+  `quillmesh-quota-capacity--no-differs`, proves nothing: its source text already failed A2. So one A2 item was
+  added after the first run, built from a text the grader passed on A2, and labelled before it was graded. It
+  flips.
+  - Of the 13 flips, nine moved no other verdict.
+  - Three moved one more criterion, as expected: a page that doesn't exist also failed A7, dropping the case made
+    A2 `na`, and removing the difference from the Datadog advice left its case steps unadapted, so A3 failed too.
+  - In the fourth, A3 went from fail to pass although the edit didn't touch the sentence A3 had failed on. That is
+    run-to-run variation.
+  - The cited control passed A4.
+- **Agreement with the hand labels is strong on five criteria and weak on two.** On the twelve written texts, A1
+  and A4 to A7 agree on every text. On the planted defects, the grader caught every failure the labels expected.
+  It agrees much less on two criteria:
+  - **A2 (what differs):** 4 of the 7 texts that use a case (kappa 0.22).
+  - **A3 (adapted, not copied):** 10 of 12 (kappa 0.00, because every label is `pass`).
+
+  In every disagreement the grader is the stricter one. Under A2, a difference is stated without saying what it
+  changes. Under A3, a case step is restated so closely that nothing says how this company would do it. Only one
+  of these was marked as a close call when labelling. Which side is right is unresolved and needs a person. A3's
+  "passed on as written" clause is also unstable: the same Corvaneth sentence was graded fail, fail and pass across
+  three near-identical texts.
 - **The written advice:** no text passes every criterion.
-  - **A4:** all 12 texts fail. They say "the wiki suggests" but never name the page. The SKILL.md text the
-    writer follows doesn't ask for page names, so this is a gap in the instruction, not in one model's output.
-  - **A2 and A3:** four texts fail A2 (what differs) and two fail A3 (adapted, not copied).
-  - **A1, A5, A6 and A7:** every text passes. The writer said plainly that no worked case fits in all five
-    cases without one. It never claimed an exact fit, kept to the company's segments and named the axes the
-    profile left out, and invented no figure. Its derived numbers, such as the sum of three named deals, all
-    check against the report.
+  - **A4:** all 12 fail. They say "the wiki suggests" but never name the page. This finding has a caveat. The
+    writer saw only the SKILL.md row about `--profile`, not the whole file. Every SKILL.md also says, in its
+    "Evidence check" section, to "cite the primary source when available". So part of the A4 result may come
+    from this eval's prompt rather than the skills. `write` now gives the whole SKILL.md by default (`--skill-text
+    full`). The committed advice was written with `--skill-text row`, as each `advice/<case>.json` records. A
+    rerun with the whole file would settle it.
+  - **A2 and A3:** four texts fail A2 and two fail A3, both by the grader's stricter reading.
+  - **A1, A5, A6 and A7:** every text passes. In all five cases without a worked case, the writer said plainly
+    that none fits. It never claimed an exact fit, kept to the company's segments and named the axes the profile
+    left out, and invented no figure. Its derived numbers, such as the sum of three named deals, all check against
+    the report.
 
-The labels were written before grading and are not edited. The grader prompt was not changed after the run,
-so there is no before-and-after agreement to report. After the first run, the two invented-fact items were
-moved from real names to fictional ones and regraded. Their verdicts didn't change (see the git history).
+The labels were written before grading and are not edited. The grader prompt was not changed after the run, so
+there is no before-and-after agreement to report. After the first run, the two invented-fact items were moved from
+real names to fictional ones and regraded. Their verdicts didn't change. The git history shows the order: the
+rubric, then the cases, advice, bad set and labels, then the grading.
 
 ## What this eval can't show
 
@@ -125,7 +144,7 @@ moved from real names to fictional ones and regraded. Their verdicts didn't chan
   recommend the wrong priority. Only someone who knows the business can judge that.
 - **An independent grade.** The writer, the grader and the session that wrote the labels are all Claude
   models. They may share blind spots. A human sample, or a grader from another model family, would test that.
-- **Much statistical weight.** Twelve advice texts and fourteen bad items, graded once. Model grading varies
+- **Much statistical weight.** Twelve advice texts and fifteen bad-set texts, graded once. Model grading varies
   between runs. Agreement on a criterion that is almost always `pass` says little, which is why the counts are
   shown beside kappa.
 - **How to treat derived figures.** The rubric doesn't say whether a correct sum or ratio of figures in the

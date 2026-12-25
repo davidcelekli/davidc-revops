@@ -110,9 +110,14 @@ def command_for(cmd, out_dir, profile_path):
     return parts + ["--profile", profile_path]
 
 
-def git_head():
-    r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+def git_head(rev="HEAD"):
+    r = subprocess.run(["git", "rev-parse", "--short", rev], cwd=ROOT, capture_output=True, text=True)
     return r.stdout.strip()
+
+
+def main_base():
+    r = subprocess.run(["git", "merge-base", "HEAD", "origin/main"], cwd=ROOT, capture_output=True, text=True)
+    return git_head(r.stdout.strip()) if r.returncode == 0 else ""
 
 
 def snapshot(args):
@@ -135,7 +140,7 @@ def snapshot(args):
                 sys.exit("%s %s %s failed: %s" % (slug, skill, v, r.stderr[-400:]))
             got[v] = (read_text(os.path.join(ROOT, od, "report.md")),
                       load_json(os.path.join(ROOT, od, "profile_tailoring.json")))
-        rec = {"id": case["id"], "company": slug, "skill": skill, "source_commit": git_head(),
+        rec = {"id": case["id"], "company": slug, "skill": skill, "source_commit": git_head(), "main_base": main_base(),
                "profile": tkey["profile"], "skill_instruction": skill_instruction(skill),
                "report_md": got["profile"][0], "tailoring": got["profile"][1],
                "contrast_tailoring": got["contrast"][1]}
@@ -221,7 +226,13 @@ def call(backend, system, cached, tail, schema=None):
 
 # ---------------------------------------------------------------- write and grade
 
-def writer_task(inp):
+def writer_task(inp, skill_text="row"):
+    if skill_text == "full":
+        return ("The skill was %s. Its SKILL.md follows.\n\n<skill_md>\n%s\n</skill_md>\n\nWrite the final "
+                "adaptation for this company from the \"For a company like this\" section: the advice you would "
+                "put in front of the company's RevOps lead. Use markdown, start with the heading \"## For a company "
+                "like this: what to do\", and keep it under 350 words." % (
+                    inp["skill"], read_text(os.path.join(ROOT, "skills", inp["skill"], "SKILL.md"))))
     return ("The skill was %s. Its SKILL.md says this about the company profile:\n\n%s\n\nWrite the final "
             "adaptation for this company from the \"For a company like this\" section: the advice you would put "
             "in front of the company's RevOps lead. Use markdown, start with the heading \"## For a company "
@@ -238,9 +249,10 @@ def write(args):
             print("%-28s kept" % case["id"])
             continue
         inp = load_json(os.path.join(EVAL, "inputs", case["id"] + ".json"))
-        text, usage = call(args.backend, WRITER_SYSTEM, material(inp), writer_task(inp))
+        task = writer_task(inp, args.skill_text)
+        text, usage = call(args.backend, WRITER_SYSTEM, material(inp), task)
         dump_json({"id": case["id"], "writer_model": MODEL, "effort": EFFORT, "backend": args.backend,
-                   "writer_system": WRITER_SYSTEM, "writer_task": writer_task(inp), "usage": usage,
+                   "writer_system": WRITER_SYSTEM, "skill_text": args.skill_text, "writer_task": task, "usage": usage,
                    "text": text.strip()}, out)
         print("%-28s written" % case["id"])
 
@@ -267,7 +279,7 @@ def grade(args):
                 "with the JSON the schema asks for." % text)
         v, usage = call(args.backend, system, material(inp), tail, verdict_schema())
         check_verdict(v)
-        dump_json({"id": iid, "case": cid, "grader_model": MODEL, "effort": EFFORT, "backend": args.backend,
+        dump_json({"id": iid, "case": cid, "grader_model": usage.get("model") or MODEL, "effort": EFFORT, "backend": args.backend,
                    "usage": usage, "verdict": v}, out)
         print("%-40s %s" % (iid, " ".join("%s:%s" % (c, v[c]["verdict"]) for c in CRITERIA)), flush=True)
 
@@ -362,6 +374,8 @@ def report(args):
     missing = [i for i, _, _ in items() if i not in verdicts]
     backends = sorted({r["backend"] for r in verdicts.values()})
     models = sorted({r["grader_model"] for r in verdicts.values()})
+    if any(m != MODEL for m in models):
+        probs.append("some verdicts came from %s, not %s (a fallback?)" % (", ".join(m for m in models if m != MODEL), MODEL))
     writer = sorted({load_json(os.path.join(EVAL, "advice", g + ".json"))["writer_model"] for g in good})
 
     def v(iid, c):
@@ -380,7 +394,12 @@ def report(args):
     # 1. the bad set: each item must fail its one planted criterion; each control must pass its criterion
     defects = [b for b in bads if b.get("kind") != "control"]
     controls = [b for b in bads if b.get("kind") == "control"]
-    caught = [b for b in defects if v(b["id"], b["expected_fail"]) == "fail"]
+    def source(b):
+        return b.get("from_item") or b["base"]
+
+    # a defect is caught only when its criterion flips: not failed on the source text, failed on the item
+    caught = [b for b in defects if v(source(b), b["expected_fail"]) != "fail" and v(b["id"], b["expected_fail"]) == "fail"]
+    no_flip = [b for b in defects if v(source(b), b["expected_fail"]) == "fail"]
     held = [b for b in controls if v(b["id"], b["expected_pass"]) == "pass"]
     md += ["## Can the grader fail? The bad set", "",
            "Each item is one of the written advice texts with one planted defect. It is caught when the grader "
@@ -388,9 +407,12 @@ def report(args):
            "every written advice fails; it must pass that criterion. \"Also changed\" lists the other criteria "
            "whose verdict differs from the grader's verdict on the text the item was made from. \"Copied run\" is the "
            "code check described under the written advice below.", "",
-           "**%d of %d planted defects caught; %d of %d controls passed.**" % (
-               len(caught), len(defects), len(held), len(controls)), "",
-           "| Item | Defect | Criterion | Grader | Also changed | Copied run | Grader's reason |",
+           "**%d of %d planted defects caught; %d of %d controls passed.**%s" % (
+               len(caught), len(defects), len(held), len(controls),
+               " %d item%s prove%s nothing, because the grader already failed the source text on that criterion." % (
+                   len(no_flip), "" if len(no_flip) == 1 else "s", "s" if len(no_flip) == 1 else "") if no_flip else ""),
+           "",
+           "| Item | Defect | Criterion | Grader (source→item) | Also changed | Copied run | Grader's reason |",
            "|---|---|---|---|---|---|---|"]
     for b in defects + controls:
         crit = b.get("expected_fail") or b.get("expected_pass")
@@ -399,7 +421,9 @@ def report(args):
         if b.get("kind") == "control":
             res = "passed" if got == "pass" else "CONTROL FAILED (%s)" % got
         else:
-            res = "caught" if got == "fail" else "MISSED (%s)" % got
+            before = v(source(b), crit)
+            res = ("no flip: source already %s" % before if before == "fail" else
+                   "caught (%s→%s)" % (before, got) if got == "fail" else "MISSED (%s→%s)" % (before, got))
         also = [c for c in CRITERIA if c != crit and v(b["id"], c) != v(src, c)]
         reason = verdicts[b["id"]]["verdict"][crit]["reason"] if b["id"] in verdicts else ""
         run = longest_copied_run(b["text"], tailoring_texts(load_json(os.path.join(EVAL, "inputs", b["base"] + ".json"))))
@@ -410,24 +434,28 @@ def report(args):
     md.append("")
 
     # 2. calibration against the hand labels
+    def cal_table(ids):
+        rows = ["| Criterion | Texts | Both na | Applicable | Agree | Kappa | Label fail, grader fail | "
+                "Label fail, grader not | Label not, grader fail |", "|---|---|---|---|---|---|---|---|---|"]
+        for c in CRITERIA:
+            pairs = [(labels[i][c], v(i, c)) for i in ids if v(i, c)]
+            app = [(x, y) for x, y in pairs if not (x == "na" and y == "na")]
+            k = kappa(app)
+            rows.append("| %s %s | %d | %d | %d | %d | %s | %d | %d | %d |" % (
+                c, NAMES[c], len(pairs), len(pairs) - len(app), len(app), sum(x == y for x, y in app),
+                "n/a" if k is None else "%.2f" % k, sum(x == "fail" and y == "fail" for x, y in app),
+                sum(x == "fail" and y != "fail" for x, y in app), sum(x != "fail" and y == "fail" for x, y in app)))
+        return rows + [""]
+
+    originals = [g for g in good if g in labels]
     md += ["## Calibration against hand labels", "",
-           "`labels.json` was written before any grading. Agreement is per criterion, over every labelled text.", "",
-           "| Criterion | Labelled | Agree | Kappa | Label fail, grader fail | Label fail, grader not | "
-           "Label not, grader fail |", "|---|---|---|---|---|---|---|"]
-    all_pairs = []
-    for c in CRITERIA:
-        pairs = [(lab[c], v(i, c)) for i, lab in labels.items() if v(i, c)]
-        all_pairs += pairs
-        k = kappa(pairs)
-        md.append("| %s %s | %d | %d | %s | %d | %d | %d |" % (
-            c, NAMES[c], len(pairs), sum(a == b for a, b in pairs), "n/a" if k is None else "%.2f" % k,
-            sum(a == "fail" and b == "fail" for a, b in pairs), sum(a == "fail" and b != "fail" for a, b in pairs),
-            sum(a != "fail" and b == "fail" for a, b in pairs)))
-    k = kappa(all_pairs)
-    md += ["| all | %d | %d | %s | %d | %d | %d |" % (
-        len(all_pairs), sum(a == b for a, b in all_pairs), "n/a" if k is None else "%.2f" % k,
-        sum(a == "fail" and b == "fail" for a, b in all_pairs), sum(a == "fail" and b != "fail" for a, b in all_pairs),
-        sum(a != "fail" and b == "fail" for a, b in all_pairs)), ""]
+           "`labels.json` was written before any grading. Agreement is per criterion. A text where both the label "
+           "and the grader say `na` is left out of the agreement count, since it agrees by construction. Kappa is "
+           "\"n/a\" where only one label occurs. The first table is the twelve written advice texts; the second adds "
+           "the bad set, whose labels mostly repeat the label of the text each item was edited from, so it is not "
+           "an independent sample.", "",
+           "**The twelve written advice texts**", ""] + cal_table(originals) + [
+           "**Every labelled text, bad set included**", ""] + cal_table(list(labels))
     dis = [(i, c, labels[i][c], v(i, c)) for i in labels for c in CRITERIA if v(i, c) and labels[i][c] != v(i, c)]
     if dis:
         md += ["Disagreements:", "", "| Text | Criterion | Label | Grader | Grader's reason |", "|---|---|---|---|---|"]
@@ -479,6 +507,8 @@ def main(argv=None):
     ap.add_argument("--only")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--results")
+    ap.add_argument("--skill-text", choices=("full", "row"), default="full",
+                    help="write: give the writer the whole SKILL.md (default) or only its --profile row")
     args = ap.parse_args(argv)
     return {"snapshot": snapshot, "write": write, "grade": grade, "report": report}[args.step](args) or 0
 
