@@ -2,7 +2,7 @@
 
 Written by `tools/check_tailoring_eval.py` from the keys in `evals/tailoring/keys/`. Checks T1 to T9 are described in that script and in `evals/tailoring/README.md`; a `c` suffix is the same check on the contrast profile. Failures are reported as they are; the keys are not edited to match.
 
-**984 checks pass, 0 fail; 0 skill runs not discriminating.**
+**1176 checks pass, 0 fail; 0 skill runs not discriminating.**
 
 ## Brackenfold Freight (`brackenfold`)
 
@@ -170,6 +170,38 @@ Profile: Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner an
 | revops-feedback-themes | T7c | PASS | found first |
 | revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
 | revops-feedback-themes | T9c | PASS | every gap named |
+| revops-partner-deals | T1 | PASS | untailored |
+| revops-partner-deals | T2 | PASS | identical |
+| revops-partner-deals | T3 | PASS | section under the title |
+| revops-partner-deals | T4 | PASS | findings unchanged |
+| revops-partner-deals | T5 | PASS | 4 lines, all fit |
+| revops-partner-deals | T6 | PASS | 4 of 14 fitting wiki lines shown |
+| revops-partner-deals | T7 | PASS | found first |
+| revops-partner-deals | T8 | PASS | 2 closest of 12 in the pool |
+| revops-partner-deals | T9 | PASS | every gap named |
+| revops-partner-deals | T3c | PASS | section under the title |
+| revops-partner-deals | T4c | PASS | findings unchanged |
+| revops-partner-deals | T5c | PASS | 4 lines, all fit |
+| revops-partner-deals | T6c | PASS | 4 of 5 fitting wiki lines shown |
+| revops-partner-deals | T7c | PASS | found first |
+| revops-partner-deals | T8c | PASS | 0 closest of 12 in the pool |
+| revops-partner-deals | T9c | PASS | every gap named |
+| revops-deal-inspection | T1 | PASS | untailored |
+| revops-deal-inspection | T2 | PASS | identical |
+| revops-deal-inspection | T3 | PASS | section under the title |
+| revops-deal-inspection | T4 | PASS | findings unchanged |
+| revops-deal-inspection | T5 | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6 | PASS | 4 of 12 fitting wiki lines shown |
+| revops-deal-inspection | T7 | PASS | found first |
+| revops-deal-inspection | T8 | PASS | 2 closest of 10 in the pool |
+| revops-deal-inspection | T9 | PASS | every gap named |
+| revops-deal-inspection | T3c | PASS | section under the title |
+| revops-deal-inspection | T4c | PASS | findings unchanged |
+| revops-deal-inspection | T5c | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6c | PASS | 4 of 8 fitting wiki lines shown |
+| revops-deal-inspection | T7c | PASS | found first |
+| revops-deal-inspection | T8c | PASS | 0 closest of 10 in the pool |
+| revops-deal-inspection | T9c | PASS | every gap named |
 
 ## Corvaneth Health (`corvaneth`)
 
@@ -337,6 +369,38 @@ Profile: Corvaneth Health: size Mid-market; motion Field sales; pricing model Se
 | revops-feedback-themes | T7c | PASS | found first |
 | revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
 | revops-feedback-themes | T9c | PASS | every gap named |
+| revops-partner-deals | T1 | PASS | untailored |
+| revops-partner-deals | T2 | PASS | identical |
+| revops-partner-deals | T3 | PASS | section under the title |
+| revops-partner-deals | T4 | PASS | findings unchanged |
+| revops-partner-deals | T5 | PASS | 4 lines, all fit |
+| revops-partner-deals | T6 | PASS | 4 of 13 fitting wiki lines shown |
+| revops-partner-deals | T7 | PASS | found first |
+| revops-partner-deals | T8 | PASS | 2 closest of 11 in the pool |
+| revops-partner-deals | T9 | PASS | every gap named |
+| revops-partner-deals | T3c | PASS | section under the title |
+| revops-partner-deals | T4c | PASS | findings unchanged |
+| revops-partner-deals | T5c | PASS | 4 lines, all fit |
+| revops-partner-deals | T6c | PASS | 4 of 9 fitting wiki lines shown |
+| revops-partner-deals | T7c | PASS | found first |
+| revops-partner-deals | T8c | PASS | 0 closest of 11 in the pool |
+| revops-partner-deals | T9c | PASS | every gap named |
+| revops-deal-inspection | T1 | PASS | untailored |
+| revops-deal-inspection | T2 | PASS | identical |
+| revops-deal-inspection | T3 | PASS | section under the title |
+| revops-deal-inspection | T4 | PASS | findings unchanged |
+| revops-deal-inspection | T5 | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6 | PASS | 4 of 12 fitting wiki lines shown |
+| revops-deal-inspection | T7 | PASS | found first |
+| revops-deal-inspection | T8 | PASS | 2 closest of 9 in the pool |
+| revops-deal-inspection | T9 | PASS | every gap named |
+| revops-deal-inspection | T3c | PASS | section under the title |
+| revops-deal-inspection | T4c | PASS | findings unchanged |
+| revops-deal-inspection | T5c | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6c | PASS | 4 of 11 fitting wiki lines shown |
+| revops-deal-inspection | T7c | PASS | found first |
+| revops-deal-inspection | T8c | PASS | 0 closest of 9 in the pool |
+| revops-deal-inspection | T9c | PASS | every gap named |
 
 ## Pebbleward (`pebbleward`)
 
@@ -504,6 +568,38 @@ Profile: Pebbleward: size Mid-market; motion Inside sales / Product-led growth (
 | revops-feedback-themes | T7c | PASS | found first |
 | revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
 | revops-feedback-themes | T9c | PASS | every gap named |
+| revops-partner-deals | T1 | PASS | untailored |
+| revops-partner-deals | T2 | PASS | identical |
+| revops-partner-deals | T3 | PASS | section under the title |
+| revops-partner-deals | T4 | PASS | findings unchanged |
+| revops-partner-deals | T5 | PASS | 4 lines, all fit |
+| revops-partner-deals | T6 | PASS | 4 of 11 fitting wiki lines shown |
+| revops-partner-deals | T7 | PASS | found first |
+| revops-partner-deals | T8 | PASS | 0 closest of 9 in the pool |
+| revops-partner-deals | T9 | PASS | every gap named |
+| revops-partner-deals | T3c | PASS | section under the title |
+| revops-partner-deals | T4c | PASS | findings unchanged |
+| revops-partner-deals | T5c | PASS | 4 lines, all fit |
+| revops-partner-deals | T6c | PASS | 4 of 13 fitting wiki lines shown |
+| revops-partner-deals | T7c | PASS | found first |
+| revops-partner-deals | T8c | PASS | 2 closest of 9 in the pool |
+| revops-partner-deals | T9c | PASS | every gap named |
+| revops-deal-inspection | T1 | PASS | untailored |
+| revops-deal-inspection | T2 | PASS | identical |
+| revops-deal-inspection | T3 | PASS | section under the title |
+| revops-deal-inspection | T4 | PASS | findings unchanged |
+| revops-deal-inspection | T5 | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6 | PASS | 4 of 11 fitting wiki lines shown |
+| revops-deal-inspection | T7 | PASS | found first |
+| revops-deal-inspection | T8 | PASS | 2 closest of 9 in the pool |
+| revops-deal-inspection | T9 | PASS | every gap named |
+| revops-deal-inspection | T3c | PASS | section under the title |
+| revops-deal-inspection | T4c | PASS | findings unchanged |
+| revops-deal-inspection | T5c | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6c | PASS | 4 of 15 fitting wiki lines shown |
+| revops-deal-inspection | T7c | PASS | found first |
+| revops-deal-inspection | T8c | PASS | 2 closest of 9 in the pool |
+| revops-deal-inspection | T9c | PASS | every gap named |
 
 ## Quillmesh (`quillmesh`)
 
@@ -671,6 +767,38 @@ Profile: Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing mo
 | revops-feedback-themes | T7c | PASS | found first |
 | revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
 | revops-feedback-themes | T9c | PASS | every gap named |
+| revops-partner-deals | T1 | PASS | untailored |
+| revops-partner-deals | T2 | PASS | identical |
+| revops-partner-deals | T3 | PASS | section under the title |
+| revops-partner-deals | T4 | PASS | findings unchanged |
+| revops-partner-deals | T5 | PASS | 4 lines, all fit |
+| revops-partner-deals | T6 | PASS | 4 of 10 fitting wiki lines shown |
+| revops-partner-deals | T7 | PASS | found first |
+| revops-partner-deals | T8 | PASS | 1 closest of 11 in the pool |
+| revops-partner-deals | T9 | PASS | every gap named |
+| revops-partner-deals | T3c | PASS | section under the title |
+| revops-partner-deals | T4c | PASS | findings unchanged |
+| revops-partner-deals | T5c | PASS | 4 lines, all fit |
+| revops-partner-deals | T6c | PASS | 4 of 9 fitting wiki lines shown |
+| revops-partner-deals | T7c | PASS | found first |
+| revops-partner-deals | T8c | PASS | 2 closest of 11 in the pool |
+| revops-partner-deals | T9c | PASS | every gap named |
+| revops-deal-inspection | T1 | PASS | untailored |
+| revops-deal-inspection | T2 | PASS | identical |
+| revops-deal-inspection | T3 | PASS | section under the title |
+| revops-deal-inspection | T4 | PASS | findings unchanged |
+| revops-deal-inspection | T5 | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6 | PASS | 4 of 9 fitting wiki lines shown |
+| revops-deal-inspection | T7 | PASS | found first |
+| revops-deal-inspection | T8 | PASS | 2 closest of 10 in the pool |
+| revops-deal-inspection | T9 | PASS | every gap named |
+| revops-deal-inspection | T3c | PASS | section under the title |
+| revops-deal-inspection | T4c | PASS | findings unchanged |
+| revops-deal-inspection | T5c | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6c | PASS | 4 of 12 fitting wiki lines shown |
+| revops-deal-inspection | T7c | PASS | found first |
+| revops-deal-inspection | T8c | PASS | 2 closest of 10 in the pool |
+| revops-deal-inspection | T9c | PASS | every gap named |
 
 ## Sorrelhaze Data (`sorrelhaze`)
 
@@ -838,6 +966,38 @@ Profile: Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offeri
 | revops-feedback-themes | T7c | PASS | found first |
 | revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
 | revops-feedback-themes | T9c | PASS | every gap named |
+| revops-partner-deals | T1 | PASS | untailored |
+| revops-partner-deals | T2 | PASS | identical |
+| revops-partner-deals | T3 | PASS | section under the title |
+| revops-partner-deals | T4 | PASS | findings unchanged |
+| revops-partner-deals | T5 | PASS | 4 lines, all fit |
+| revops-partner-deals | T6 | PASS | 4 of 5 fitting wiki lines shown |
+| revops-partner-deals | T7 | PASS | found first |
+| revops-partner-deals | T8 | PASS | 0 closest of 1 in the pool |
+| revops-partner-deals | T9 | PASS | every gap named |
+| revops-partner-deals | T3c | PASS | section under the title |
+| revops-partner-deals | T4c | PASS | findings unchanged |
+| revops-partner-deals | T5c | PASS | 4 lines, all fit |
+| revops-partner-deals | T6c | PASS | 4 of 14 fitting wiki lines shown |
+| revops-partner-deals | T7c | PASS | found first |
+| revops-partner-deals | T8c | PASS | 0 closest of 1 in the pool |
+| revops-partner-deals | T9c | PASS | every gap named |
+| revops-deal-inspection | T1 | PASS | untailored |
+| revops-deal-inspection | T2 | PASS | identical |
+| revops-deal-inspection | T3 | PASS | section under the title |
+| revops-deal-inspection | T4 | PASS | findings unchanged |
+| revops-deal-inspection | T5 | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6 | PASS | 4 of 4 fitting wiki lines shown |
+| revops-deal-inspection | T7 | PASS | found first |
+| revops-deal-inspection | T8 | PASS | 0 closest of 9 in the pool |
+| revops-deal-inspection | T9 | PASS | every gap named |
+| revops-deal-inspection | T3c | PASS | section under the title |
+| revops-deal-inspection | T4c | PASS | findings unchanged |
+| revops-deal-inspection | T5c | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6c | PASS | 4 of 16 fitting wiki lines shown |
+| revops-deal-inspection | T7c | PASS | found first |
+| revops-deal-inspection | T8c | PASS | 1 closest of 9 in the pool |
+| revops-deal-inspection | T9c | PASS | every gap named |
 
 ## Tallowfin (`tallowfin`)
 
@@ -1005,10 +1165,42 @@ Profile: Tallowfin: size Mid-market; motion Field sales; offering Software platf
 | revops-feedback-themes | T7c | PASS | found first |
 | revops-feedback-themes | T8c | PASS | 0 closest of 5 in the pool |
 | revops-feedback-themes | T9c | PASS | every gap named |
+| revops-partner-deals | T1 | PASS | untailored |
+| revops-partner-deals | T2 | PASS | identical |
+| revops-partner-deals | T3 | PASS | section under the title |
+| revops-partner-deals | T4 | PASS | findings unchanged |
+| revops-partner-deals | T5 | PASS | 4 lines, all fit |
+| revops-partner-deals | T6 | PASS | 4 of 12 fitting wiki lines shown |
+| revops-partner-deals | T7 | PASS | found first |
+| revops-partner-deals | T8 | PASS | 2 closest of 12 in the pool |
+| revops-partner-deals | T9 | PASS | every gap named |
+| revops-partner-deals | T3c | PASS | section under the title |
+| revops-partner-deals | T4c | PASS | findings unchanged |
+| revops-partner-deals | T5c | PASS | 4 lines, all fit |
+| revops-partner-deals | T6c | PASS | 4 of 9 fitting wiki lines shown |
+| revops-partner-deals | T7c | PASS | found first |
+| revops-partner-deals | T8c | PASS | 0 closest of 12 in the pool |
+| revops-partner-deals | T9c | PASS | every gap named |
+| revops-deal-inspection | T1 | PASS | untailored |
+| revops-deal-inspection | T2 | PASS | identical |
+| revops-deal-inspection | T3 | PASS | section under the title |
+| revops-deal-inspection | T4 | PASS | findings unchanged |
+| revops-deal-inspection | T5 | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6 | PASS | 4 of 10 fitting wiki lines shown |
+| revops-deal-inspection | T7 | PASS | found first |
+| revops-deal-inspection | T8 | PASS | 2 closest of 10 in the pool |
+| revops-deal-inspection | T9 | PASS | every gap named |
+| revops-deal-inspection | T3c | PASS | section under the title |
+| revops-deal-inspection | T4c | PASS | findings unchanged |
+| revops-deal-inspection | T5c | PASS | 4 lines, all fit |
+| revops-deal-inspection | T6c | PASS | 4 of 11 fitting wiki lines shown |
+| revops-deal-inspection | T7c | PASS | found first |
+| revops-deal-inspection | T8c | PASS | 0 closest of 10 in the pool |
+| revops-deal-inspection | T9c | PASS | every gap named |
 
 ## Worked cases called closest (coverage, not pass or fail)
 
-Runs with the company's own profile: 12 with two closest cases, 11 with one, 37 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, brackenfold/quota-capacity, brackenfold/stage-conversion, brackenfold/win-loss, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/quota-capacity, corvaneth/stage-conversion, corvaneth/territories, corvaneth/win-loss, pebbleward/account-plays, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/pipeline-health-forecast, pebbleward/quota-capacity, pebbleward/stage-conversion, pebbleward/territories, pebbleward/win-loss, quillmesh/pipeline-health-forecast, quillmesh/stage-conversion, quillmesh/win-loss, sorrelhaze/account-plays, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/feedback-themes, sorrelhaze/icp-scoring, sorrelhaze/pipeline-health-forecast, sorrelhaze/quota-capacity, sorrelhaze/stage-conversion, sorrelhaze/territories, sorrelhaze/win-loss, tallowfin/icp-scoring, tallowfin/quota-capacity, tallowfin/stage-conversion, tallowfin/territories, tallowfin/win-loss.
+Runs with the company's own profile: 23 with two closest cases, 12 with one, 41 with none. A case is called closest only when its shared axes outweigh its differing ones, so none means no case in the pool fits, not a fault: brackenfold/crm-data-audit, brackenfold/pipeline-health-forecast, brackenfold/quota-capacity, brackenfold/stage-conversion, brackenfold/win-loss, corvaneth/icp-scoring, corvaneth/pipeline-health-forecast, corvaneth/quota-capacity, corvaneth/stage-conversion, corvaneth/territories, corvaneth/win-loss, pebbleward/account-plays, pebbleward/crm-data-audit, pebbleward/icp-scoring, pebbleward/partner-deals, pebbleward/pipeline-health-forecast, pebbleward/quota-capacity, pebbleward/stage-conversion, pebbleward/territories, pebbleward/win-loss, quillmesh/lead-lifecycle, quillmesh/pipeline-health-forecast, quillmesh/stage-conversion, quillmesh/win-loss, sorrelhaze/account-plays, sorrelhaze/crm-data-audit, sorrelhaze/deal-desk, sorrelhaze/deal-inspection, sorrelhaze/feedback-themes, sorrelhaze/icp-scoring, sorrelhaze/partner-deals, sorrelhaze/pipeline-health-forecast, sorrelhaze/quota-capacity, sorrelhaze/stage-conversion, sorrelhaze/territories, sorrelhaze/win-loss, tallowfin/icp-scoring, tallowfin/quota-capacity, tallowfin/stage-conversion, tallowfin/territories, tallowfin/win-loss.
 
 ## Wiki answers (`wiki_query.py tailor`, every failure-mode page)
 

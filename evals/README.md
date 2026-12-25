@@ -14,7 +14,7 @@ This is the pack's first test set, from before [`bench/`](../bench/README.md). T
 companies, the first 19 skills plus open scenarios for newer ones, frozen baselines and LLM-judge review), but grading it needs an outside
 evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
 and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
-The six companies check thirteen skills, listed under [Results](#results); the others are tested by their own suites and
+The six companies check fifteen skills, listed under [Results](#results); the others are tested by their own suites and
 by [`wiki/`](wiki/README.md).
 
 [`wiki/`](wiki/README.md) is a separate held-out set: 91 small cases, each with an answer key derived from the
@@ -55,6 +55,15 @@ evals/<company>/
                        themes.json, config.json
   expected_feedback_*.csv
                        the expected themes, accounts per theme, trend, links and unmatched items
+  partner-deals/       revops-partner-deals: registrations, opportunities (the company's deals created from
+                       September 2025, plus planted renewals), bookings, config.json
+  expected_partner_deals_*.csv
+                       the expected protection of every registration and the state of every opportunity
+  deal-inspection/     revops-deal-inspection: opportunities, evidence (emails, notes, order forms), previous
+                       (the last forecast call), config.json
+  expected_deal_inspection_*.csv
+                       every deal's expected stated vs evidenced category, buyer people and last buyer words;
+                       the commit bridge moves
   product_usage.csv    PLG companies only: weekly usage per free and paid workspace (no script reads it)
 ```
 
@@ -135,6 +144,8 @@ Exact record IDs and the check behind each finding are in each company's `ANSWER
 | Bookings credited to each rep, and attainment against quota | all | quota-capacity, over the 12 months to the as-of month's end |
 | The play for every account, its points, contact, headroom and week; held accounts at risk; 18 accounts set on the edge of a rule (a signal on day 90 or 91, a hold ending today, seat use of exactly 50%) | all | account-plays |
 | Requests grouped into themes and ranked by accounts and ARR; one account asking far more than the rest; repeats 14 and 15 days apart; gap, higher plan or already shipped; share per quarter; links to lost deals and renewals; a word inside another word ("lasso" and "sso") | all | feedback-themes |
+| Registrations lapsed before the booking or approved after it, and one booked on day 90 (covered) vs day 91; an open deal whose registration ends before its close; extensions past the limit; a second partner registering a protected account; two sourced registrations on one deal; source and registration disagreeing; partner discounts on a rejected registration, a flat renewal and a deal under the floor; approvals past the two-day service level (and a wait of exactly two days); a registration after the RFP (and one on the day); marketplace deals with no or a shared private offer; bookings missing, 4% short (0.5% is within) or joined only through the offer; a renewal moved from the incumbent; a note that reads like an instruction | all (most in Brackenfold, the partner-channel company; Sorrelhaze has one partner deal) | partner-deals |
+| Commit deals with no signer confirmed; buyer words 15+ days ago (14 is the edge); one buyer person (case duplicates, a name only in our own note, an author plus a listed person); a verbal yes on commit; wins with only a draft, an unsigned copy, a "we signed" email or a verbal yes; deals with no evidence; text that tries to instruct the tool; the commit bridge from the last call | all (bridge in all but Sorrelhaze) | deal-inspection |
 | A churn reason the reason map doesn't know | Quillmesh | icp-scoring: listed as unmapped |
 | Discounts bunched under the 20% line, under-approved deals, an unknown approver title, a rep at 1.5x+ the team, a quarter-end spike, free months hiding a 31% discount, MFN on 30% of enterprise deals, discounts with no expiry, stale list prices, recorded discount not matching the prices | Tallowfin (most), others partly | deal-desk |
 | Booked vs billed: no invoice, late billing start, missing uplift, duplicate invoice | all | deal-desk reconciliation |
@@ -183,8 +194,10 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 | revops-quota-capacity | 6 | 6 | 0 | 6 |
 | revops-account-plays | 60 | 60 | 0 | 6 |
 | revops-feedback-themes | 36 | 36 | 0 | 6 |
+| revops-partner-deals | 25 | 22 | 3 | 6 |
+| revops-deal-inspection | 68 | 58 | 10 | 6 |
 
-All 365 findings pass.
+445 of 458 findings pass. The 13 failures are listed under [Mismatches](#mismatches).
 
 The win-loss, stage-conversion and quota-capacity findings were added on 25 December 2026. Their expected numbers are
 counted in `tools/make_eval_data.py` from the simulated deals and each skill's documented definitions, and were
@@ -208,6 +221,25 @@ revenue, links and unmatched items were right for every company, and 28 of 36 fi
 money, not whether a theme map suits real customers' words. About one item in twenty means a theme without using its
 words, and is expected to go unmatched.
 
+The findings below were added on 25 December 2026 for skills that take `--profile`, because the tailoring eval
+(`evals/tailoring/`) only checks skills that have a command here. Each new skill's data
+and key come from its own module, `tools/eval_<skill>.py`, which `make_eval_data.py` calls after every other writer: it
+reads the finished company and draws from its own random stream, so no earlier file changed. Every key was worked out
+from the skill's `references/method.md` and committed before the skill first ran on this data.
+
+- **Partner deals:** every registration's protection on its reference date, every opportunity's state, every finding
+  with its exact evidence list, and the five metrics. The opportunities are the company's own deals, so most
+  unplanted findings are "already in the pipeline" (PD-CON-3): a direct deal at the account was open when the partner
+  registered. Dates are dates only, so the programme's time zone never decides a case. On the first run 22 of 25
+  passed; the 3 failures are one open question (Mismatches, item 4).
+- **Deal inspection:** the first pass, without readings, so the checks test the deterministic part of the method:
+  who counts as a buyer person, days since buyer words, pushes, dates, signed paper on wins, the commit bridge and the
+  list of asks. With no reader nothing can be confirmed, so every open deal's evidence supports pipeline only. They
+  don't test the reader's pass, keyword strength or commit deals closing outside the quarter. To name the bridge moves
+  the key's author read a short block of the script's bridge code. The moves were still worked out from the method
+  page, but the bridge check is not fully independent. On the first run 58 of 68 passed; the 10 failures are one
+  skill gap (Mismatches, item 3).
+
 ### Mismatches
 
 These are reported as they are. The answer keys were not changed to hide them.
@@ -224,6 +256,16 @@ These are reported as they are. The answer keys were not changed to hide them.
    reason, so the finding could not be checked.
    **Update, 25 December 2026:** `revops-win-loss` reads it, so the finding moved there as
    `corvaneth-WL-losttocompetitor` and passes.
+3. **Deal inspection does not count a buyer item's listed people** (`*-DI-thread`, `*-DI-deals`, and DI-THR-1's
+   count in `corvaneth-DI-findings` and `pebbleward-DI-findings`). The method page counts distinct buyer people
+   from "the authors of buyer-side items; the listed `people` on buyer-side items; the named buyer speakers in
+   transcripts". The script's `signer_people` reads only the authors and transcript speakers, so a buyer email by
+   one person that lists a colleague counts 1, not 2, and the deal is called single-threaded. 10 findings fail
+   from this one gap, in four companies. Left as failures: the skill, not the key, is out of step with its page.
+4. **A pending registration's business days** (`brackenfold-`, `quillmesh-`, `tallowfin-PD-registrations`). The key
+   expects `business_days_to_decision` blank for a registration still submitted, since there is no decision; the
+   script shows the business days waiting so far. The method page defines the count only up to a decision, so it
+   settles neither reading. Every other value in these tables matches. Left as failures.
 
 Fixed in the skills since the first run, and passing now:
 
@@ -310,7 +352,7 @@ over to six digits (2,329,955 became `2.32996e+06`) on 48 accounts. The skill is
 
 ## Size
 
-About 11.2 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
+About 12.0 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
 company; the seed is `--seed 2026`.
 
 ## Cross-skill consistency
