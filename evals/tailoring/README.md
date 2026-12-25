@@ -11,8 +11,21 @@ python3 tools/check_tailoring_eval.py --results evals/tailoring/RESULTS.md
 python3 tools/check_tailoring_eval.py --mutants   # planted bugs must be caught
 ```
 
-The skill outputs go to `out/tailoring/`, which git ignores. The eval is not part of CI, because the skills job
-already uses most of its time limit.
+The skill outputs go to `out/tailoring/`, which git ignores. The full eval is not part of CI, because the skills
+job already uses most of its time limit.
+
+## Keeping the results current
+
+The checker finds its skills in the eval commands, so a pull request that adds a skill with `--profile` to
+`evals/*/answer_key.json` makes `RESULTS.md` out of date. CI catches this without running any skill:
+
+```
+python3 tools/check_tailoring_eval.py --check-coverage
+```
+
+It fails when `RESULTS.md` lacks a company and skill pair that the eval commands now give, or still shows one they
+dropped, and it prints the command to rerun. Rerun the eval in that pull request and commit the new `RESULTS.md`.
+The counts live only in `RESULTS.md`, which the checker writes, so nothing else needs editing by hand.
 
 ## The keys
 
@@ -30,10 +43,8 @@ The keys were committed before any skill ran with them, and they are not edited 
 ## What is checked
 
 Each skill in a company's eval commands that takes `--profile` runs four times: with no profile, with the
-company's profile, with the contrast profile and with the null profile. That is ten skills (pipeline forecast,
-CRM data audit, ICP scoring, deal desk, territories, win-loss, stage conversion, quota capacity, account
-plays and feedback themes) on six companies, so 60 runs to check, plus the wiki answers. The checker finds them from the eval commands, so a
-skill added there is checked too. The rules are stated in the checker. None of them calls the tailoring code's own ranking.
+company's profile, with the contrast profile and with the null profile. `RESULTS.md` lists the skills each company covers, plus the
+wiki answers. The checker finds them from the eval commands, so a skill added there is checked too. The rules are stated in the checker. None of them calls the tailoring code's own ranking.
 
 | Check | Rule |
 |---|---|
@@ -72,21 +83,21 @@ first whenever the wiki has one that fits. With that change all seven mutants ar
 
 ## Results
 
-[`RESULTS.md`](RESULTS.md) is the latest run: 984 checks pass and none fail, and every skill run gives different
-lines and cases for the two profiles.
+[`RESULTS.md`](RESULTS.md) is the latest run. Its first lines give the counts: checks passed and failed, and how
+many skill runs failed to tell the two profiles apart.
 
-There is one coverage gap. This eval reports it but doesn't count it as a failure. In 37 of the 60 runs with
-the company's own profile, no worked case is called closest. A case qualifies only when its shared axes outweigh
-the ones that differ, and the wiki's cases are mostly about large or public companies. Against a mid-market or
-early-stage profile, a case can share deal complexity and data sensitivity and still lose on size. Two changes
-would close the gap: worked cases about smaller companies, or a matching rule that lets a case near in size
-still count.
+There is one coverage gap. This eval reports it but doesn't count it as a failure. In most runs with the
+company's own profile, no worked case is called closest; `RESULTS.md` gives the current count under "Worked cases
+called closest". In most of those runs the best case in the pool shares no axis with the company at all, because
+most case pages state no size, pricing model or motion for the company in the case (in December 2026, 20 of 60 stated none). A looser
+matching rule would not help. The gap closes with sourced facts: profile values from the cases' own sources, or
+worked cases about mid-market, small and early-stage companies.
 
 ## What this eval does not cover
 
 - **The written advice.** The helper picks and orders the wiki's text, and the agent writes the final
   adaptation (see each skill's SKILL.md). This eval proves the pieces fit the profile. It does not prove the
   advice written from them is good.
-- **The other skills.** Only the ten skills above take `--profile` in the eval commands. The other seven that
-  take it, revops-cpq's `catalogue_check.ts`, and the audit's own case ranking in `run_audit.py` are not run here.
+- **Skills without eval commands.** A skill that takes `--profile` but has no command in the eval answer keys
+  is not run here, nor are revops-cpq's `catalogue_check.ts` and the audit's own case ranking in `run_audit.py`.
   Their unit tests cover them.

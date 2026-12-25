@@ -45,6 +45,9 @@ jobs:
         if: matrix.python == '3.13'
         working-directory: bench
         run: python3 -m unittest discover -s tests -p 'test_c_*.py'
+      - name: Check the tailoring eval's results cover every skill that takes --profile in the eval commands
+        if: matrix.python == '3.13'
+        run: python3 tools/check_tailoring_eval.py --check-coverage
       - name: Check cross-skill metric comparison
         if: matrix.python == '3.13'
         run: python3 -m unittest -q tools/test_check_consistency.py

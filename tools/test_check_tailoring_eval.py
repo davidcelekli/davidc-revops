@@ -66,5 +66,51 @@ class ReportRules(unittest.TestCase):
         self.assertEqual(t.command_for(cmd, "o", "p.json")[-4:], ["--out", "o", "--profile", "p.json"])
 
 
+class CoverageCheck(unittest.TestCase):
+    RESULTS = ("# Tailoring eval results\n\n## Acme (`acme`)\n\n| Skill | Check | Result | Evidence |\n|---|---|---|---|\n"
+               "| revops-deal-desk | T1 | PASS | untailored |\n| revops-deal-desk | T2 | PASS | identical |\n\n"
+               "## Worked cases called closest (coverage, not pass or fail)\n\n| revops-not-a-row | x |\n")
+
+    def test_recorded_pairs_reads_each_company_section_only(self):
+        self.assertEqual(t.recorded_pairs(self.RESULTS), {("acme", "revops-deal-desk")})
+
+    def make_root(self, results, skills):
+        import json
+        import tempfile
+        root = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, root)
+        for d in ("evals/tailoring/keys", "evals/acme"):
+            os.makedirs(os.path.join(root, d))
+        with open(os.path.join(root, "evals/tailoring/keys/acme.json"), "w") as fh:
+            json.dump({"company": "acme"}, fh)
+        cmds = {}
+        for s in skills:
+            script = "skills/%s/scripts/run.py" % s
+            os.makedirs(os.path.join(root, os.path.dirname(script)))
+            with open(os.path.join(root, script), "w") as fh:
+                fh.write("run_main\n")
+            cmds[s] = "python3 %s --out out/x" % script
+        with open(os.path.join(root, "evals/acme/answer_key.json"), "w") as fh:
+            json.dump({"commands": cmds}, fh)
+        with open(os.path.join(root, t.RESULTS), "w") as fh:
+            fh.write(results)
+        return root
+
+    def test_check_coverage_passes_when_the_results_match(self):
+        ok, msg = t.check_coverage(self.make_root(self.RESULTS, ["revops-deal-desk"]))
+        self.assertTrue(ok, msg)
+
+    def test_check_coverage_fails_on_a_new_skill_and_names_the_rerun(self):
+        ok, msg = t.check_coverage(self.make_root(self.RESULTS, ["revops-deal-desk", "revops-renewals"]))
+        self.assertFalse(ok)
+        self.assertIn("acme/revops-renewals", msg)
+        self.assertIn(t.RERUN, msg)
+
+    def test_check_coverage_fails_on_a_dropped_skill(self):
+        ok, msg = t.check_coverage(self.make_root(self.RESULTS, []))
+        self.assertFalse(ok)
+        self.assertIn("no longer in the eval commands", msg)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -30,6 +30,7 @@ this proves selection and ordering, not the quality of the written advice.
     python3 tools/check_tailoring_eval.py [--only quillmesh,tallowfin] [--skills revops-deal-desk]
         [--skip-run] [--no-wiki] [--results evals/tailoring/RESULTS.md]
     python3 tools/check_tailoring_eval.py --mutants      # each planted bug must make a check fail
+    python3 tools/check_tailoring_eval.py --check-coverage   # CI: RESULTS.md covers what the eval commands give
 """
 
 import argparse
@@ -447,6 +448,53 @@ def run_mutants(only, skills):
     return results
 
 
+# ---------------------------------------------------------------- is RESULTS.md stale?
+
+RESULTS = os.path.join("evals", "tailoring", "RESULTS.md")
+RERUN = "python3 tools/check_tailoring_eval.py --results evals/tailoring/RESULTS.md"
+
+
+def covered_pairs(root=ROOT):
+    """{(company, skill)} the eval would run now: each tailoring key's company, times the skills in its eval
+    commands that take --profile."""
+    pairs = set()
+    for p in glob.glob(os.path.join(root, "evals", "tailoring", "keys", "*.json")):
+        slug = os.path.basename(p)[:-5]
+        ak = os.path.join(root, "evals", slug, "answer_key.json")
+        if os.path.isfile(ak):
+            pairs |= {(slug, s) for s in profiled_skills(root, load_json(ak))}
+    return pairs
+
+
+def recorded_pairs(text):
+    """{(company, skill)} that a RESULTS.md shows rows for."""
+    pairs, slug = set(), None
+    for line in text.splitlines():
+        if line.startswith("## ") and line.rstrip().endswith("`)") and "(`" in line:
+            slug = line.rsplit("(`", 1)[1][:-2]
+        elif line.startswith("## "):
+            slug = None
+        elif slug and line.startswith("| revops-"):
+            pairs.add((slug, line.split("|")[1].strip()))
+    return pairs
+
+
+def check_coverage(root=ROOT):
+    """(ok, message): RESULTS.md covers exactly the pairs the eval commands give now. Runs no skill."""
+    path = os.path.join(root, RESULTS)
+    have = recorded_pairs(read_text(path)) if os.path.isfile(path) else set()
+    want = covered_pairs(root)
+    missing, extra = sorted(want - have), sorted(have - want)
+    if not missing and not extra:
+        return True, "%s covers all %d company and skill pairs that take --profile" % (RESULTS, len(want))
+    bits = []
+    if missing:
+        bits.append("not in it yet: " + ", ".join("%s/%s" % p for p in missing))
+    if extra:
+        bits.append("no longer in the eval commands: " + ", ".join("%s/%s" % p for p in extra))
+    return False, "%s is stale (%s). Rerun: %s" % (RESULTS, "; ".join(bits), RERUN)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only")
@@ -455,7 +503,13 @@ def main(argv=None):
     ap.add_argument("--no-wiki", action="store_true")
     ap.add_argument("--results")
     ap.add_argument("--mutants", action="store_true")
+    ap.add_argument("--check-coverage", action="store_true",
+                    help="fail if RESULTS.md misses a company and skill pair the eval commands now give (runs no skill)")
     a = ap.parse_args(argv)
+    if a.check_coverage:
+        ok, msg = check_coverage()
+        print(msg)
+        return 0 if ok else 1
     if a.mutants:
         res = run_mutants(a.only or "quillmesh,tallowfin", a.skills)
         return 0 if all(ok for ok, _ in res.values()) else 1
