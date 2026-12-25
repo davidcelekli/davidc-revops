@@ -164,7 +164,8 @@ def write(world, out, key, mk):
             amt = int(round(cum)) - prev
             prev += amt
             m = max(start_m, min(mon(o["closed"] + days(1)), "2026-11"))
-            kind = "new" if m == start_m else "expansion"
+            # the first recurring win opens the account as new ARR, even when a services-only deal came first
+            kind = "new" if not mv or (mv[0][0] == m and mv[0][1] == "new") else "expansion"
             if mv and mv[-1][0] == m and mv[-1][1] == kind:
                 mv[-1] = (m, kind, mv[-1][2] + amt)
             else:
@@ -586,7 +587,7 @@ def write(world, out, key, mk):
                 flag = "Within cap"
             c["flag"] = flag
             row["flag"] = flag
-            row["uplift_pct"] = "?" if near_half(pct, 1) else r1(pct)
+            row["uplift_pct"] = round(pct, 6)   # the formula's value: method.md sets no rounding for it
             over = q - v * (1 + cap / 100)
             row["over_cap_amount"] = (round(over, 2) if abs(over - round(over)) < 1e-6 else "?") \
                 if flag == "Over cap" else "" if flag == "Within cap" else "?"
