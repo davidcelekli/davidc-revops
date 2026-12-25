@@ -1,0 +1,936 @@
+account_id,account,segment,owner,arr,is_customer,products_owned,seats_licensed,seats_used,edition,employees,renewal_date,health
+A0001,Belkipbakery,Mid-market,Rue Yarlworth,,no,,,,,956,,
+A0002,Lophapco,SMB,Yeso Elmridge,,no,,,,,11,,
+A0003,Camyewbakery,SMB,Fenn Stavworth,960,yes,Core seat,10,8,Starter,14,2027-11-01,Green
+A0004,Camyewclinic,Mid-market,Tove Quenden,,no,,,,,288,,
+A0005,Hapjunkitchen,SMB,Fenn Stavworth,,no,,,,,5,,
+A0006,Nestsudbuilders,Mid-market,Rue Yarlworth,,no,,,,,217,,
+A0007,Dunneststudio,SMB,Fenn Stavworth,,no,,,,,38,,
+A0008,Hapmunlaw,SMB,Nim Paskmore,,no,,,,,16,,
+A0009,Rookhapbakery,Mid-market,Yara Yarlholt,,no,,,,,113,,
+A0010,Gilkipclinic,SMB,Nim Paskmore,768,yes,Core seat,8,6,Plus,10,2027-11-24,Green
+A0011,Junkipco,Mid-market,Tove Quenden,,no,,,,,407,,
+A0012,Piptibshop,SMB,Fenn Stavworth,,no,,,,,57,,
+A0013,Frowobkitchen,Mid-market,Yara Yarlholt,20081,yes,Core seat; Payroll sync add-on,165,115,Starter,251,2027-07-16,Yellow
+A0014,Nestvimdental,SMB,Fenn Stavworth,,no,,,,,61,,
+A0015,Vimrookbakery,SMB,Fenn Stavworth,1728,yes,Core seat,18,12,Starter,29,2027-08-30,Red
+A0016,Ellasudstudio,Mid-market,Yara Yarlholt,13288,yes,Core seat,149,117,Plus,154,2027-08-02,Green
+A0017,Junwobfitness,SMB,Yeso Elmridge,,no,,,,,75,,
+A0018,Hapbelclinic,SMB,Cato Brinwick,,no,,,,,65,,
+A0019,Ellacambuilders,Mid-market,Rue Yarlworth,,no,,,,,318,,
+A0020,Lopzinkitchen,SMB,Oro Caldridge,,no,,,,,2,,
+A0021,Zinmunshop,SMB,Nim Paskmore,,no,,,,,4,,
+A0022,Ellabelco,SMB,Fenn Stavworth,,no,,,,,15,,
+A0023,Frojunbuilders,Mid-market,Yara Yarlholt,,no,,,,,538,,
+A0024,Pipsudshop,SMB,Yeso Elmridge,,no,,,,,5,,
+A0025,Cambeldental,SMB,Fenn Stavworth,,no,,,,,8,,
+A0026,Rookwobfitness,Mid-market,Yara Yarlholt,,no,,,,,120,,
+A0027,Rookdunstudio,SMB,Fenn Stavworth,1901,yes,Core seat; Payroll sync add-on,15,14,Plus,22,2027-04-21,Yellow
+A0028,Dunhapdental,SMB,Jem Paskworth,,no,,,,,4,,
+A0029,Hapcambuilders,SMB,Fenn Stavworth,5940,yes,Core seat; Payroll sync add-on,45,34,Plus,50,2027-08-25,Green
+A0030,Zinnestdental,SMB,Cato Brinwick,288,yes,Core seat,3,1,Plus,4,2027-08-08,Green
+A0031,Wobjundental,SMB,Tove Kellworth,,no,,,,,3,,
+A0032,Froneststudio,Mid-market,Yara Yarlholt,,no,,,,,426,,
+A0033,Munsudkitchen,SMB,Tove Kellworth,,no,,,,,91,,
+A0034,Loprookbakery,SMB,Tove Kellworth,,no,,,,,8,,
+A0035,Gillopco,Mid-market,Hollis Stavworth,,no,,,,,846,,
+A0036,Kiphapbuilders,Mid-market,Tove Quenden,,no,,,,,212,,
+A0037,Belpipfitness,SMB,Fenn Stavworth,2315,yes,Core seat,13,9,Plus,20,2027-02-24,Green
+A0038,Belwobshop,SMB,Oro Caldridge,3779,yes,Core seat,41,33,Starter,44,2027-11-15,Green
+A0039,Frocambakery,SMB,Bex Ashwick,3202,yes,Core seat,35,26,Starter,41,2027-10-24,Green
+A0040,Pipnestbuilders,SMB,Jem Paskworth,,no,,,,,22,,
+A0041,Tibwobshop,SMB,Yeso Elmridge,2516,yes,Core seat; Payroll sync add-on,20,15,Plus,23,2027-07-13,Green
+A0042,Wobsudshop,SMB,Cato Brinwick,,no,,,,,43,,
+A0043,Nestyewstudio,SMB,Jem Paskworth,5088,yes,Core seat,53,19,Plus,55,2027-02-12,Green
+A0044,Yewrooklaw,SMB,Oro Caldridge,,no,,,,,15,,
+A0045,Vimcamclinic,SMB,Yeso Elmridge,3758,yes,Core seat,42,31,Plus,56,2027-10-04,
+A0046,Nesthapbakery,SMB,Fenn Stavworth,,no,,,,,38,,
+A0047,Yewzinstudio,SMB,Nim Paskmore,,no,,,,,96,,
+A0048,Hapbelshop,SMB,Fenn Stavworth,7872,yes,Core seat,82,67,Starter,91,2027-08-10,Green
+A0049,Muntibfitness,SMB,Jem Paskworth,,no,,,,,10,,
+A0050,Yewellaco,Mid-market,Tove Quenden,12637,yes,Core seat,142,117,Starter,234,2027-11-13,Red
+A0051,Rookmunclinic,SMB,Fenn Stavworth,7319,yes,Core seat; Payroll sync add-on,58,54,Plus,91,2027-04-03,Green
+A0052,Pipbelkitchen,SMB,Cato Brinwick,,no,,,,,36,,
+A0053,Vimwoblaw,SMB,Yeso Elmridge,,no,,,,,8,,
+A0054,Yewsudbuilders,SMB,Nim Paskmore,,no,,,,,2,,
+A0055,Dunhapbuilders,SMB,Jem Paskworth,,no,,,,,2,,
+A0056,Wobyewclinic,SMB,Bex Ashwick,7881,yes,Core seat; Payroll sync add-on,68,15,Starter,76,2027-01-09,Green
+A0057,Dunjunkitchen,Mid-market,Tove Quenden,,no,,,,,368,,
+A0058,Wobyewdental,Mid-market,Yara Yarlholt,8082,yes,Core seat,96,80,Plus,140,2027-03-25,Green
+A0059,Lopdunbakery,Mid-market,Rue Yarlworth,14417,yes,Core seat,162,221,Starter,184,2027-02-08,Yellow
+A0060,Wobmunco,SMB,Oro Caldridge,,no,,,,,6,,
+A0061,Rooknestkitchen,SMB,Yeso Elmridge,,no,,,,,18,,
+A0062,Rookjunbuilders,SMB,Yeso Elmridge,,no,,,,,9,,
+A0063,Munbelshop,Mid-market,Hollis Stavworth,,no,,,,,794,,
+A0064,Rookmunbakery,Mid-market,Yara Yarlholt,,no,,,,,311,,
+A0065,Wobcamfitness,SMB,Jem Paskworth,4800,yes,Core seat,50,37,Starter,74,2027-09-09,Green
+A0066,Ellakipshop,Mid-market,Hollis Stavworth,20359,yes,Core seat,119,108,Plus,139,2027-08-25,Green
+A0067,Junvimclinic,SMB,Fenn Stavworth,1632,yes,Core seat,17,16,Starter,23,2027-03-13,Green
+A0068,Nestwoblaw,Mid-market,Rue Yarlworth,20247,yes,Core seat; Payroll sync add-on,94,76,Plus,130,2027-04-23,
+A0069,Zinsudfitness,SMB,Fenn Stavworth,792,yes,Core seat; Payroll sync add-on,6,2,Plus,7,2027-05-19,Yellow
+A0070,Lopmunlaw,Mid-market,Rue Yarlworth,,no,,,,,336,,
+A0071,Vimmunlaw,SMB,Fenn Stavworth,6441,yes,Core seat,71,46,Plus,75,2027-10-28,
+A0072,Pipsuddental,SMB,Fenn Stavworth,,no,,,,,11,,
+A0073,Gilpipbuilders,SMB,Oro Caldridge,2905,yes,Core seat; Payroll sync add-on,23,13,Plus,33,2027-08-24,Red
+A0074,Gilpiplaw,SMB,Fenn Stavworth,,no,,,,,15,,
+A0075,Yewdunlaw,SMB,Fenn Stavworth,,no,,,,,11,,
+A0076,Munpipfitness,SMB,Fenn Stavworth,,no,,,,,11,,
+A0077,Wobkiplaw,Mid-market,Rue Yarlworth,64416,yes,Core seat; Payroll sync add-on,488,325,Starter,803,2027-07-08,Green
+A0078,Junhapclinic,SMB,Fenn Stavworth,3766,yes,Core seat,42,23,Starter,51,2027-11-04,Green
+A0079,Tibmunlaw,Mid-market,Tove Quenden,14332,yes,Core seat,156,46,Plus,166,2027-10-10,Green
+A0080,Sudfrobakery,SMB,Cato Brinwick,,no,,,,,2,,
+A0081,Tibgilbakery,SMB,Bex Ashwick,,no,,,,,2,,
+A0082,Dunkipkitchen,SMB,Fenn Stavworth,,no,,,,,20,,
+A0083,Loptibstudio,SMB,Bex Ashwick,,no,,,,,4,,
+A0084,Dunjunfitness,SMB,Oro Caldridge,,no,,,,,91,,
+A0085,Loppipclinic,SMB,Fenn Stavworth,,no,,,,,3,,
+A0086,Frodunshop,SMB,Fenn Stavworth,1320,yes,Core seat; Payroll sync add-on,10,2,Starter,16,2027-08-07,Yellow
+A0087,Rookkipco,SMB,Fenn Stavworth,,no,,,,,3,,
+A0088,Dungilco,SMB,Fenn Stavworth,7449,yes,Core seat,81,80,Starter,90,2026-12-27,Green
+A0089,Sudmunbuilders,SMB,Fenn Stavworth,3432,yes,Core seat; Payroll sync add-on,26,15,Plus,33,2027-11-03,Green
+A0090,Wobrookbuilders,SMB,Tove Kellworth,,no,,,,,2,,
+A0091,Kipgilshop,Mid-market,Yara Yarlholt,84860,yes,Core seat; Payroll sync add-on,695,163,Plus,760,2027-09-05,Green
+A0092,Kipwobdental,SMB,Yeso Elmridge,,no,,,,,2,,
+A0093,Kipellabuilders,SMB,Fenn Stavworth,,no,,,,,2,,
+A0094,Mungilbuilders,SMB,Tove Kellworth,,no,,,,,37,,
+A0095,Frotibshop,SMB,Fenn Stavworth,,no,,,,,5,,
+A0096,Tiblopfitness,SMB,Yeso Elmridge,3168,yes,Core seat,33,19,Starter,37,2027-10-03,Red
+A0097,Rookcamdental,Mid-market,Tove Quenden,,no,,,,,311,,
+A0098,Vimellaclinic,SMB,Fenn Stavworth,,no,,,,,19,,
+A0099,Junrookkitchen,Mid-market,Hollis Stavworth,7008,yes,Core seat,73,68,Starter,118,2026-12-27,Green
+A0100,Ellazinbuilders,SMB,Nim Paskmore,6204,yes,Core seat; Payroll sync add-on,47,31,Starter,57,2027-03-09,Green
+A0101,Lopgilkitchen,SMB,Fenn Stavworth,288,yes,Core seat,3,2,Starter,3,2027-11-24,Green
+A0102,Lopsudfitness,SMB,Fenn Stavworth,,no,,,,,4,,
+A0103,Dunlopstudio,SMB,Cato Brinwick,,no,,,,,62,,
+A0104,Hapsudstudio,SMB,Nim Paskmore,,no,,,,,38,,
+A0105,Junnestkitchen,SMB,Fenn Stavworth,3868,yes,Core seat,43,30,Starter,54,2027-06-17,
+A0106,Belhapkitchen,SMB,Tove Kellworth,,no,,,,,64,,
+A0107,Munellakitchen,SMB,Cato Brinwick,,no,,,,,20,,
+A0108,Yewpipstudio,SMB,Cato Brinwick,,no,,,,,28,,
+A0109,Gilvimbakery,SMB,Fenn Stavworth,275,yes,Core seat,3,2,Starter,5,2027-11-15,
+A0110,Piploplaw,SMB,Bex Ashwick,,no,,,,,43,,
+A0111,Lopkipbuilders,SMB,Oro Caldridge,,no,,,,,23,,
+A0112,Beljunfitness,SMB,Tove Kellworth,,no,,,,,14,,
+A0113,Sudtibco,SMB,Fenn Stavworth,,no,,,,,5,,
+A0114,Rooknestfitness,Mid-market,Hollis Stavworth,,no,,,,,267,,
+A0115,Belnestco,SMB,Cato Brinwick,,no,,,,,69,,
+A0116,Sudellalaw,SMB,Fenn Stavworth,12057,yes,Core seat; Payroll sync add-on,57,46,Starter,71,2027-08-31,Green
+A0117,Yewzindental,SMB,Tove Kellworth,,no,,,,,76,,
+A0118,Vimpipstudio,SMB,Oro Caldridge,,no,,,,,2,,
+A0119,Gilloplaw,SMB,Yeso Elmridge,,no,,,,,4,,
+A0120,Haptibco,SMB,Tove Kellworth,1440,yes,Core seat,15,11,Plus,17,2026-12-03,Green
+A0121,Zinkipdental,SMB,Jem Paskworth,,no,,,,,5,,
+A0122,Kipjunclinic,Mid-market,Hollis Stavworth,,no,,,,,194,,
+A0123,Suddunkitchen,SMB,Nim Paskmore,,no,,,,,3,,
+A0124,Pipzinstudio,SMB,Fenn Stavworth,,no,,,,,9,,
+A0125,Tiblopbakery,SMB,Cato Brinwick,,no,,,,,5,,
+A0126,Suddunstudio,SMB,Cato Brinwick,5952,yes,Core seat,62,49,Starter,79,2027-04-17,Green
+A0127,Munwobclinic,SMB,Fenn Stavworth,6241,yes,Core seat; Payroll sync add-on,51,50,Starter,58,2027-09-21,Green
+A0128,Rookvimstudio,SMB,Fenn Stavworth,,no,,,,,4,,
+A0129,Froellashop,SMB,Oro Caldridge,,no,,,,,4,,
+A0130,Loprookstudio,SMB,Nim Paskmore,,no,,,,,2,,
+A0131,Yewtibco,SMB,Bex Ashwick,3099,yes,Core seat; Payroll sync add-on,25,11,Plus,35,2026-12-18,Green
+A0132,Haplopco,SMB,Jem Paskworth,,no,,,,,85,,
+A0133,Sudhapkitchen,SMB,Fenn Stavworth,5455,yes,Core seat,60,45,Plus,62,2027-10-03,Green
+A0134,Lopsudclinic,SMB,Tove Kellworth,1824,yes,Core seat,19,11,Starter,21,2027-01-04,Green
+A0135,Junsudstudio,Mid-market,Hollis Stavworth,,no,,,,,805,,
+A0136,Munlopclinic,SMB,Bex Ashwick,,no,,,,,5,,
+A0137,Tibellastudio,SMB,Nim Paskmore,,no,,,,,46,,
+A0138,Kiprookdental,SMB,Jem Paskworth,,no,,,,,12,,
+A0139,Belzinstudio,Mid-market,Rue Yarlworth,36864,yes,Core seat,384,314,Plus,410,2027-11-10,Yellow
+A0140,Pipdunbakery,SMB,Cato Brinwick,672,yes,Core seat,7,6,Starter,10,2027-11-30,Green
+A0141,Hapcamstudio,SMB,Yeso Elmridge,6624,yes,Core seat,69,57,Starter,73,2027-07-28,Green
+A0142,Hapsudco,SMB,Fenn Stavworth,,no,,,,,20,,
+A0143,Vimtibstudio,Mid-market,Yara Yarlholt,,no,,,,,270,,
+A0144,Dunrookco,SMB,Fenn Stavworth,,no,,,,,3,,
+A0145,Belellaclinic,SMB,Cato Brinwick,,no,,,,,3,,
+A0146,Yewcamfitness,SMB,Jem Paskworth,,no,,,,,2,,
+A0147,Hapjunstudio,SMB,Fenn Stavworth,,no,,,,,2,,
+A0148,Wobyewkitchen,Mid-market,Hollis Stavworth,,no,,,,,431,,
+A0149,Wobcamclinic,SMB,Fenn Stavworth,7296,yes,Core seat,76,56,Plus,93,2027-08-18,Green
+A0150,Sudjundental,SMB,Fenn Stavworth,,no,,,,,16,,
+A0151,Duncamshop,Mid-market,Tove Quenden,9289,yes,Core seat; Payroll sync add-on,73,43,Starter,104,2027-05-12,Green
+A0152,Kipfrolaw,SMB,Oro Caldridge,,no,,,,,9,,
+A0153,Vimbelbakery,SMB,Fenn Stavworth,,no,,,,,18,,
+A0154,Frodunkitchen,Mid-market,Hollis Stavworth,,no,,,,,484,,
+A0155,Munellashop,Mid-market,Rue Yarlworth,,no,,,,,165,,
+A0156,Yewnestkitchen,SMB,Bex Ashwick,,no,,,,,2,,
+A0157,Ellarooklaw,SMB,Yeso Elmridge,,no,,,,,93,,
+A0158,Ellapipkitchen,SMB,Oro Caldridge,,no,,,,,18,,
+A0159,Muncamshop,Mid-market,Rue Yarlworth,,no,,,,,141,,
+A0160,Vimkipfitness,Mid-market,Hollis Stavworth,,no,,,,,661,,
+A0161,Ellasudclinic,SMB,Yeso Elmridge,1440,yes,Core seat,15,11,Starter,17,2027-07-27,Green
+A0162,Sudlopbakery,SMB,Fenn Stavworth,,no,,,,,8,,
+A0163,Yewfrolaw,SMB,Nim Paskmore,,no,,,,,34,,
+A0164,Yewfroco,SMB,Cato Brinwick,7788,yes,Core seat; Payroll sync add-on,59,39,Plus,85,2027-11-02,Green
+A0165,Rookhapclinic,SMB,Nim Paskmore,,no,,,,,6,,
+A0166,Dunjunbuilders,SMB,Nim Paskmore,768,yes,Core seat,8,11,Starter,9,2027-09-23,Green
+A0167,Gilnestbakery,SMB,Bex Ashwick,,no,,,,,3,,
+A0168,Vimsudbuilders,Mid-market,Rue Yarlworth,28971,yes,Core seat; Payroll sync add-on,236,198,Plus,274,2027-03-11,Green
+A0169,Camdunbuilders,SMB,Tove Kellworth,,no,,,,,3,,
+A0170,Wobsudstudio,SMB,Nim Paskmore,7776,yes,Core seat,81,75,Starter,92,2027-06-20,Green
+A0171,Camvimshop,SMB,Bex Ashwick,,no,,,,,7,,
+A0172,Junzinclinic,SMB,Jem Paskworth,,no,,,,,6,,
+A0173,Yewrookfitness,SMB,Fenn Stavworth,,no,,,,,58,,
+A0174,Rookpipkitchen,SMB,Yeso Elmridge,,no,,,,,3,,
+A0175,Haplopdental,SMB,Fenn Stavworth,,no,,,,,2,,
+A0176,Pipmunshop,Mid-market,Hollis Stavworth,,no,,,,,166,,
+A0177,Campipbuilders,SMB,Cato Brinwick,,no,,,,,6,,
+A0178,Nestgilbuilders,Mid-market,Rue Yarlworth,,no,,,,,826,,
+A0179,Mundunstudio,SMB,Oro Caldridge,5774,yes,Core seat; Payroll sync add-on,46,30,Starter,52,2027-05-18,Green
+A0180,Rookzinclinic,SMB,Yeso Elmridge,,no,,,,,2,,
+A0181,Sudgilclinic,Mid-market,Hollis Stavworth,26672,yes,Core seat,294,266,Starter,367,2027-09-17,Green
+A0182,Belcamco,SMB,Fenn Stavworth,,no,,,,,35,,
+A0183,Woblopdental,SMB,Jem Paskworth,,no,,,,,11,,
+A0184,Wobpipstudio,SMB,Jem Paskworth,5547,yes,Core seat; Payroll sync add-on,44,32,Plus,57,2027-04-04,Green
+A0185,Fromunco,Mid-market,Tove Quenden,,no,,,,,505,,
+A0186,Kiplopbakery,SMB,Bex Ashwick,,no,,,,,6,,
+A0187,Munzinfitness,Mid-market,Hollis Stavworth,,no,,,,,152,,
+A0188,Hapzinbakery,Mid-market,Tove Quenden,,no,,,,,562,,
+A0189,Camdunlaw,SMB,Fenn Stavworth,288,yes,Core seat,3,2,Starter,2,2027-09-21,Green
+A0190,Tibfrofitness,Mid-market,Yara Yarlholt,,no,,,,,546,,
+A0191,Piprookkitchen,SMB,Fenn Stavworth,,no,,,,,15,,
+A0192,Hapwobclinic,SMB,Fenn Stavworth,3552,yes,Core seat,37,23,Starter,46,2027-08-05,
+A0193,Wobjunstudio,SMB,Fenn Stavworth,1056,yes,Core seat,11,6,Starter,15,2027-11-03,Green
+A0194,Mundunkitchen,Mid-market,Tove Quenden,,no,,,,,352,,
+A0195,Yewvimkitchen,SMB,Fenn Stavworth,3842,yes,Core seat; Payroll sync add-on,31,24,Starter,37,2027-07-03,Green
+A0196,Dungilfitness,Mid-market,Rue Yarlworth,,no,,,,,118,,
+A0197,Junrookdental,SMB,Fenn Stavworth,,no,,,,,3,,
+A0198,Tibdunstudio,Mid-market,Yara Yarlholt,,no,,,,,227,,
+A0199,Dunwobfitness,SMB,Bex Ashwick,,no,,,,,15,,
+A0200,Hapnestkitchen,SMB,Fenn Stavworth,,no,,,,,4,,
+A0201,Zinrookclinic,SMB,Nim Paskmore,4800,yes,Core seat,50,41,Starter,66,2027-07-26,
+A0202,Munfrostudio,SMB,Cato Brinwick,2976,yes,Core seat,31,26,Plus,50,2027-08-17,Green
+A0203,Zinkipbuilders,SMB,Jem Paskworth,6864,yes,Core seat; Payroll sync add-on,52,41,Plus,60,2027-04-11,Green
+A0204,Camwobbakery,SMB,Jem Paskworth,,no,,,,,4,,
+A0205,Ellamunclinic,SMB,Oro Caldridge,5420,yes,Core seat,59,50,Starter,89,2027-08-10,Yellow
+A0206,Wobpipclinic,Mid-market,Tove Quenden,10094,yes,Core seat; Payroll sync add-on,88,58,Starter,140,2027-02-10,Green
+A0207,Nestyewbuilders,SMB,Cato Brinwick,,no,,,,,22,,
+A0208,Frozinstudio,Mid-market,Hollis Stavworth,,no,,,,,516,,
+A0209,Sudrookstudio,SMB,Fenn Stavworth,,no,,,,,10,,
+A0210,Belgillaw,SMB,Cato Brinwick,,no,,,,,4,,
+A0211,Nestgillaw,SMB,Fenn Stavworth,1248,yes,Core seat,13,12,Starter,20,2027-05-04,Yellow
+A0212,Zindunlaw,Mid-market,Rue Yarlworth,38591,yes,Core seat,417,293,Starter,526,2027-01-06,Red
+A0213,Nestjunkitchen,SMB,Bex Ashwick,,no,,,,,4,,
+A0214,Junellabuilders,SMB,Tove Kellworth,,no,,,,,4,,
+A0215,Belhapbuilders,SMB,Tove Kellworth,768,yes,Core seat,100,80,Starter,10,2027-05-23,Green
+A0216,Happipbuilders,Mid-market,Yara Yarlholt,13344,yes,Core seat,139,193,Starter,178,2027-11-13,Green
+A0217,Dunhaplaw,SMB,Oro Caldridge,,no,,,,,2,,
+A0218,Vimhapbakery,SMB,Oro Caldridge,1869,yes,Core seat; Payroll sync add-on,15,9,Plus,19,2027-09-23,
+A0219,Gilvimshop,Mid-market,Rue Yarlworth,,no,,,,,158,,
+A0220,Rookcamlaw,SMB,Tove Kellworth,,no,,,,,5,,
+A0221,Dunsudshop,Mid-market,Tove Quenden,,no,,,,,379,,
+A0222,Kiprookshop,SMB,Oro Caldridge,,no,,,,,8,,
+A0223,Giljunbuilders,Mid-market,Hollis Stavworth,40685,yes,Core seat; Payroll sync add-on,330,79,Starter,371,2026-12-06,Green
+A0224,Woblopco,SMB,Fenn Stavworth,960,yes,Core seat,10,6,Starter,12,2027-08-03,Green
+A0225,Piplopfitness,SMB,Fenn Stavworth,,no,,,,,22,,
+A0226,Tibgilco,SMB,Yeso Elmridge,,no,,,,,14,,
+A0227,Kipfrokitchen,SMB,Yeso Elmridge,,no,,,,,5,,
+A0228,Camvimbakery,Mid-market,Rue Yarlworth,,no,,,,,428,,
+A0229,Rookjunshop,Mid-market,Tove Quenden,52453,yes,Core seat; Payroll sync add-on,100,80,Starter,268,2027-03-22,Green
+A0230,Rookhapbuilders,SMB,Tove Kellworth,,no,,,,,22,,
+A0231,Zingilbakery,SMB,Fenn Stavworth,,no,,,,,93,,
+A0232,Cammundental,SMB,Nim Paskmore,,no,,,,,89,,
+A0233,Yewvimshop,SMB,Oro Caldridge,,no,,,,,3,,
+A0234,Yewtibkitchen,SMB,Fenn Stavworth,,no,,,,,6,,
+A0235,Lopmundental,SMB,Fenn Stavworth,,no,,,,,2,,
+A0236,Pipkipfitness,SMB,Nim Paskmore,17079,yes,Core seat; Payroll sync add-on,100,80,Starter,83,2027-06-15,Green
+A0237,Yewgildental,SMB,Jem Paskworth,,no,,,,,2,,
+A0238,Nestdunclinic,Mid-market,Hollis Stavworth,,no,,,,,472,,
+A0239,Nestkipco,SMB,Bex Ashwick,4550,yes,Core seat,50,40,Plus,65,2027-09-10,Green
+A0240,Munkiplaw,SMB,Fenn Stavworth,,no,,,,,8,,
+A0241,Frorookkitchen,Mid-market,Yara Yarlholt,,no,,,,,799,,
+A0242,Ellayewkitchen,SMB,Yeso Elmridge,,no,,,,,90,,
+A0243,Pipyewclinic,SMB,Fenn Stavworth,454,yes,Core seat,5,3,Starter,9,2027-10-20,
+A0244,Fronestfitness,SMB,Yeso Elmridge,,no,,,,,10,,
+A0245,Hapkiplaw,SMB,Yeso Elmridge,,no,,,,,32,,
+A0246,Belellabuilders,SMB,Fenn Stavworth,576,yes,Core seat,6,8,Plus,7,2027-09-08,
+A0247,Hapdunclinic,SMB,Fenn Stavworth,1460,yes,Core seat; Payroll sync add-on,12,11,Starter,14,2027-07-07,Green
+A0248,Pipnestlaw,SMB,Oro Caldridge,6864,yes,Core seat; Payroll sync add-on,52,35,Plus,75,2027-02-08,Green
+A0249,Beldunclinic,SMB,Fenn Stavworth,,no,,,,,12,,
+A0250,Junmundental,SMB,Fenn Stavworth,,no,,,,,2,,
+A0251,Sudmunbakery,SMB,Bex Ashwick,2984,yes,Core seat,33,13,Starter,39,2027-07-15,Green
+A0252,Munjunstudio,SMB,Fenn Stavworth,,no,,,,,60,,
+A0253,Rooksudkitchen,Mid-market,Hollis Stavworth,7474,yes,Core seat,83,21,Starter,106,2026-12-23,Green
+A0254,Junmunlaw,SMB,Yeso Elmridge,,no,,,,,35,,
+A0255,Rookfrolaw,SMB,Cato Brinwick,,no,,,,,74,,
+A0256,Camfrostudio,Mid-market,Tove Quenden,40600,yes,Core seat,436,309,Starter,546,2027-01-20,Yellow
+A0257,Hapnestco,SMB,Nim Paskmore,1344,yes,Core seat,14,3,Starter,18,2027-02-27,Green
+A0258,Belyewlaw,SMB,Bex Ashwick,,no,,,,,16,,
+A0259,Junzinbuilders,SMB,Fenn Stavworth,,no,,,,,4,,
+A0260,Camhapbakery,SMB,Jem Paskworth,921,yes,Core seat,10,7,Starter,18,2027-08-23,Green
+A0261,Vimgilbuilders,SMB,Jem Paskworth,,no,,,,,34,,
+A0262,Zinhapclinic,SMB,Yeso Elmridge,8064,yes,Core seat,84,91,Plus,87,2027-02-01,Green
+A0263,Frowobclinic,SMB,Bex Ashwick,,no,,,,,2,,
+A0264,Kiprookbakery,Mid-market,Rue Yarlworth,6791,yes,Core seat,74,49,Plus,114,2027-08-03,Green
+A0265,Wobhapbakery,SMB,Tove Kellworth,,no,,,,,43,,
+A0266,Yewnestclinic,SMB,Fenn Stavworth,864,yes,Core seat,100,80,Starter,13,2027-10-25,Green
+A0267,Camkipbakery,SMB,Jem Paskworth,,no,,,,,24,,
+A0268,Vimtibdental,SMB,Oro Caldridge,,no,,,,,37,,
+A0269,Ellazinclinic,SMB,Oro Caldridge,,no,,,,,13,,
+A0270,Yewfrokitchen,Mid-market,Tove Quenden,,no,,,,,344,,
+A0271,Yewsudco,Mid-market,Yara Yarlholt,72033,yes,Core seat; Payroll sync add-on,562,437,Starter,826,2027-04-14,Red
+A0272,Rookfrobakery,SMB,Cato Brinwick,1650,yes,Core seat,18,12,Starter,24,2027-07-12,Green
+A0273,Nestjunco,SMB,Fenn Stavworth,,no,,,,,42,,
+A0274,Camtibbakery,Mid-market,Tove Quenden,,no,,,,,453,,
+A0275,Dunfrodental,SMB,Tove Kellworth,,no,,,,,2,,
+A0276,Wobrookkitchen,SMB,Yeso Elmridge,,no,,,,,2,,
+A0277,Sudwobco,Mid-market,Rue Yarlworth,,no,,,,,312,,
+A0278,Tibwobbuilders,SMB,Fenn Stavworth,1255,yes,Core seat,14,7,Starter,17,2027-08-12,Green
+A0279,Sudcambuilders,Mid-market,Yara Yarlholt,,no,,,,,872,,
+A0280,Juncamshop,Mid-market,Hollis Stavworth,,no,,,,,338,,
+A0281,Rooklopfitness,Mid-market,Hollis Stavworth,,no,,,,,349,,
+A0282,Juntibkitchen,Mid-market,Yara Yarlholt,13920,yes,Core seat,145,159,Starter,165,2027-06-10,Green
+A0283,Nestrookclinic,SMB,Yeso Elmridge,4512,yes,Core seat,47,41,Starter,67,2027-05-19,Green
+A0284,Pipwobstudio,SMB,Fenn Stavworth,288,yes,Core seat,3,1,Starter,4,2027-10-16,
+A0285,Loptibbakery,SMB,Fenn Stavworth,2112,yes,Core seat; Payroll sync add-on,16,13,Starter,20,2027-08-06,Yellow
+A0286,Sudwobdental,Mid-market,Yara Yarlholt,,no,,,,,525,,
+A0287,Wobkipfitness,Mid-market,Yara Yarlholt,,no,,,,,913,,
+A0288,Tibdunlaw,SMB,Fenn Stavworth,,no,,,,,2,,
+A0289,Sudcamlaw,SMB,Oro Caldridge,,no,,,,,17,,
+A0290,Vimdunshop,SMB,Fenn Stavworth,,no,,,,,2,,
+A0291,Kipjunfitness,SMB,Nim Paskmore,2640,yes,Core seat; Payroll sync add-on,20,11,Starter,23,2027-07-09,Yellow
+A0292,Tibgilfitness,Mid-market,Tove Quenden,22114,yes,Core seat,134,146,Plus,177,2027-01-02,Green
+A0293,Hapvimbakery,SMB,Fenn Stavworth,,no,,,,,3,,
+A0294,Frojunlaw,SMB,Nim Paskmore,3228,yes,Core seat,36,14,Plus,58,2027-03-15,Yellow
+A0295,Camrookfitness,SMB,Fenn Stavworth,,no,,,,,50,,
+A0296,Belvimco,Mid-market,Tove Quenden,52144,yes,Core seat,576,325,Starter,847,2027-11-15,Red
+A0297,Nestzinlaw,SMB,Nim Paskmore,,no,,,,,13,,
+A0298,Lopgilbakery,SMB,Fenn Stavworth,480,yes,Core seat,5,3,Plus,8,2027-08-05,Green
+A0299,Giltibclinic,Mid-market,Yara Yarlholt,,no,,,,,564,,
+A0300,Jungilshop,SMB,Fenn Stavworth,,no,,,,,16,,
+A0301,Cambelbuilders,SMB,Nim Paskmore,,no,,,,,2,,
+A0302,Vimmunstudio,SMB,Yeso Elmridge,,no,,,,,16,,
+A0303,Sudnestlaw,SMB,Cato Brinwick,,no,,,,,9,,
+A0304,Vimbelbuilders,SMB,Tove Kellworth,3360,yes,Core seat,35,28,Starter,45,2027-08-01,Green
+A0305,Junfroco,Mid-market,Hollis Stavworth,17288,yes,Core seat; Payroll sync add-on,149,140,Starter,169,2027-06-13,Green
+A0306,Lopsudbakery,Mid-market,Hollis Stavworth,47612,yes,Core seat,242,197,Plus,320,2027-02-16,Green
+A0307,Lopellakitchen,SMB,Oro Caldridge,,no,,,,,4,,
+A0308,Nestrookbakery,SMB,Yeso Elmridge,,no,,,,,6,,
+A0309,Gillopkitchen,SMB,Fenn Stavworth,,no,,,,,22,,
+A0310,Lopneststudio,SMB,Fenn Stavworth,,no,,,,,44,,
+A0311,Frorookdental,SMB,Jem Paskworth,288,yes,Core seat,3,4,Starter,2,2027-01-26,Green
+A0312,Dunjundental,SMB,Fenn Stavworth,,no,,,,,2,,
+A0313,Rookpipshop,SMB,Jem Paskworth,,no,,,,,38,,
+A0314,Belfroshop,SMB,Yeso Elmridge,,no,,,,,7,,
+A0315,Wobgilbuilders,SMB,Fenn Stavworth,,no,,,,,4,,
+A0316,Kipzinfitness,SMB,Jem Paskworth,,no,,,,,3,,
+A0317,Tibmundental,SMB,Cato Brinwick,,no,,,,,8,,
+A0318,Juntibbakery,SMB,Fenn Stavworth,8375,yes,Core seat; Payroll sync add-on,68,44,Plus,79,2027-07-02,
+A0319,Camlopstudio,Mid-market,Rue Yarlworth,13717,yes,Core seat,165,161,Plus,264,2027-04-10,Green
+A0320,Belwobstudio,SMB,Nim Paskmore,,no,,,,,52,,
+A0321,Nestjunfitness,SMB,Cato Brinwick,,no,,,,,34,,
+A0322,Nestpipstudio,SMB,Cato Brinwick,,no,,,,,3,,
+A0323,Nesttiblaw,Mid-market,Rue Yarlworth,18216,yes,Core seat; Payroll sync add-on,138,134,Plus,168,2027-08-27,Green
+A0324,Belnestdental,Mid-market,Tove Quenden,,no,,,,,227,,
+A0325,Rookcambakery,Mid-market,Rue Yarlworth,9792,yes,Core seat,102,72,Plus,148,2027-08-16,Green
+A0326,Rookloplaw,SMB,Oro Caldridge,,no,,,,,61,,
+A0327,Camtibkitchen,SMB,Nim Paskmore,5088,yes,Core seat,53,41,Starter,61,2027-02-05,
+A0328,Junrookbakery,Mid-market,Yara Yarlholt,,no,,,,,781,,
+A0329,Sudrookco,SMB,Fenn Stavworth,,no,,,,,4,,
+A0330,Nestfroco,SMB,Cato Brinwick,2244,yes,Core seat; Payroll sync add-on,17,14,Starter,18,2027-06-26,Green
+A0331,Camkipshop,SMB,Bex Ashwick,,no,,,,,3,,
+A0332,Vimyewbuilders,Mid-market,Tove Quenden,,no,,,,,610,,
+A0333,Zinfrolaw,SMB,Tove Kellworth,,no,,,,,39,,
+A0334,Frojunstudio,SMB,Cato Brinwick,672,yes,Core seat,7,2,Starter,11,2027-09-20,Green
+A0335,Duntibdental,SMB,Bex Ashwick,,no,,,,,9,,
+A0336,Kipcamclinic,SMB,Tove Kellworth,,no,,,,,3,,
+A0337,Nestyewshop,SMB,Cato Brinwick,,no,,,,,4,,
+A0338,Camgilclinic,SMB,Nim Paskmore,,no,,,,,17,,
+A0339,Vimfroclinic,SMB,Fenn Stavworth,2951,yes,Core seat; Payroll sync add-on,23,19,Starter,26,2027-04-21,Green
+A0340,Dunbelco,SMB,Fenn Stavworth,357,yes,Core seat,4,1,Plus,5,2027-04-19,Green
+A0341,Zinpipdental,SMB,Yeso Elmridge,,no,,,,,3,,
+A0342,Wobcamco,Mid-market,Hollis Stavworth,,no,,,,,163,,
+A0343,Camvimco,SMB,Fenn Stavworth,1887,yes,Core seat,10,4,Starter,13,2027-04-01,Green
+A0344,Junrookclinic,SMB,Cato Brinwick,11484,yes,Core seat; Payroll sync add-on,87,72,Plus,88,2027-06-23,Green
+A0345,Munbelclinic,SMB,Tove Kellworth,,no,,,,,50,,
+A0346,Lopkiplaw,SMB,Bex Ashwick,,no,,,,,4,,
+A0347,Belvimdental,SMB,Fenn Stavworth,,no,,,,,6,,
+A0348,Ellarookclinic,SMB,Fenn Stavworth,,no,,,,,12,,
+A0349,Frovimdental,SMB,Cato Brinwick,,no,,,,,13,,
+A0350,Juntiblaw,SMB,Tove Kellworth,,no,,,,,41,,
+A0351,Lopyewshop,SMB,Oro Caldridge,,no,,,,,6,,
+A0352,Cammunkitchen,SMB,Fenn Stavworth,,no,,,,,3,,
+A0353,Elladundental,Mid-market,Rue Yarlworth,15456,yes,Core seat,161,66,Starter,199,2027-11-14,Green
+A0354,Vimhapbuilders,SMB,Jem Paskworth,,no,,,,,63,,
+A0355,Munvimfitness,SMB,Nim Paskmore,,no,,,,,6,,
+A0356,Zinlopclinic,SMB,Jem Paskworth,,no,,,,,6,,
+A0357,Lopvimkitchen,SMB,Bex Ashwick,,no,,,,,2,,
+A0358,Rookbelbakery,Mid-market,Rue Yarlworth,,no,,,,,266,,
+A0359,Bellopco,SMB,Bex Ashwick,,no,,,,,8,,
+A0360,Belmunclinic,Mid-market,Rue Yarlworth,,no,,,,,259,,
+A0361,Pipsudbuilders,Mid-market,Tove Quenden,,no,,,,,316,,
+A0362,Yewfrodental,Mid-market,Rue Yarlworth,,no,,,,,309,,
+A0363,Hapkipstudio,SMB,Yeso Elmridge,,no,,,,,12,,
+A0364,Belwobbakery,SMB,Fenn Stavworth,3949,yes,Core seat; Payroll sync add-on,31,21,Starter,34,2027-05-25,Green
+A0365,Munbelstudio,Mid-market,Tove Quenden,6461,yes,Core seat,73,56,Starter,113,2027-09-20,Red
+A0366,Vimrookkitchen,SMB,Jem Paskworth,8736,yes,Core seat,91,76,Starter,92,2027-03-02,Green
+A0367,Ellazinstudio,SMB,Tove Kellworth,,no,,,,,2,,
+A0368,Gilellafitness,SMB,Oro Caldridge,,no,,,,,3,,
+A0369,Nestgilshop,SMB,Yeso Elmridge,1816,yes,Core seat,20,12,Plus,21,2027-02-02,Green
+A0370,Zincamstudio,Mid-market,Hollis Stavworth,,no,,,,,239,,
+A0371,Juntibfitness,SMB,Yeso Elmridge,,no,,,,,2,,
+A0372,Kipyewbuilders,SMB,Yeso Elmridge,,no,,,,,98,,
+A0373,Kipmunstudio,SMB,Fenn Stavworth,,no,,,,,6,,
+A0374,Duncamdental,SMB,Fenn Stavworth,,no,,,,,22,,
+A0375,Camnestbakery,SMB,Jem Paskworth,,no,,,,,17,,
+A0376,Wobsuddental,SMB,Bex Ashwick,480,yes,Core seat,5,4,Starter,6,2027-08-17,Green
+A0377,Nestwobfitness,SMB,Fenn Stavworth,,no,,,,,2,,
+A0378,Dunwobbakery,Mid-market,Rue Yarlworth,,no,,,,,725,,
+A0379,Wobrooklaw,Mid-market,Tove Quenden,,no,,,,,692,,
+A0380,Nestsudclinic,SMB,Oro Caldridge,,no,,,,,2,,
+A0381,Nestrooklaw,SMB,Cato Brinwick,2592,yes,Core seat,11,6,Plus,17,2027-11-17,Green
+A0382,Junwobbakery,SMB,Tove Kellworth,,no,,,,,8,,
+A0383,Vimfrobuilders,Mid-market,Yara Yarlholt,60128,yes,Core seat,362,255,Starter,434,2027-08-30,Yellow
+A0384,Zincamco,Mid-market,Rue Yarlworth,69346,yes,Core seat,747,456,Starter,883,2026-12-02,Green
+A0385,Piptibbakery,SMB,Fenn Stavworth,2112,yes,Core seat; Payroll sync add-on,16,15,Starter,21,2026-12-17,Green
+A0386,Duntibfitness,Mid-market,Tove Quenden,,no,,,,,780,,
+A0387,Munjunco,SMB,Nim Paskmore,,no,,,,,3,,
+A0388,Ellagilco,SMB,Nim Paskmore,3072,yes,Core seat,32,40,Starter,53,2027-07-07,Yellow
+A0389,Tibgilkitchen,SMB,Fenn Stavworth,,no,,,,,12,,
+A0390,Wobhapdental,SMB,Bex Ashwick,,no,,,,,18,,
+A0391,Ellavimkitchen,SMB,Fenn Stavworth,3168,yes,Core seat; Payroll sync add-on,24,34,Starter,38,2026-12-07,Green
+A0392,Rookfrostudio,Mid-market,Rue Yarlworth,,no,,,,,514,,
+A0393,Zinbelco,SMB,Bex Ashwick,768,yes,Core seat,100,49,Plus,11,2027-01-31,Green
+A0394,Camfroshop,SMB,Nim Paskmore,,no,,,,,75,,
+A0395,Hapwoblaw,SMB,Fenn Stavworth,,no,,,,,4,,
+A0396,Ellayewlaw,SMB,Nim Paskmore,,no,,,,,2,,
+A0397,Sudwobshop,Mid-market,Yara Yarlholt,,no,,,,,220,,
+A0398,Sudkipfitness,SMB,Oro Caldridge,,no,,,,,22,,
+A0399,Vimellastudio,SMB,Fenn Stavworth,,no,,,,,7,,
+A0400,Gildunbakery,SMB,Jem Paskworth,1632,yes,Core seat,17,9,Plus,23,2027-06-30,Green
+A0401,Wobbelbakery,SMB,Tove Kellworth,,no,,,,,6,,
+A0402,Duncamclinic,Mid-market,Tove Quenden,,no,,,,,973,,
+A0403,Muncamco,SMB,Yeso Elmridge,,no,,,,,4,,
+A0404,Nestjunbuilders,Mid-market,Tove Quenden,21690,yes,Core seat,260,209,Plus,321,2027-10-23,Green
+A0405,Wobfrostudio,Mid-market,Rue Yarlworth,25596,yes,Core seat; Payroll sync add-on,226,55,Starter,348,2027-09-17,Green
+A0406,Rookmunkitchen,Mid-market,Hollis Stavworth,169338,yes,Core seat,943,682,Starter,968,2027-06-05,Green
+A0407,Tiblopstudio,SMB,Bex Ashwick,,no,,,,,28,,
+A0408,Dunfrolaw,Mid-market,Rue Yarlworth,,no,,,,,106,,
+A0409,Kipfrodental,Mid-market,Tove Quenden,,no,,,,,753,,
+A0410,Belpipbuilders,SMB,Bex Ashwick,2060,yes,Core seat,23,13,Starter,24,2027-09-24,Green
+A0411,Tibrooklaw,Mid-market,Yara Yarlholt,,no,,,,,265,,
+A0412,Nestdunco,SMB,Tove Kellworth,,no,,,,,18,,
+A0413,Munfrodental,Mid-market,Tove Quenden,,no,,,,,644,,
+A0414,Hapyewkitchen,SMB,Fenn Stavworth,,no,,,,,16,,
+A0415,Vimellaco,SMB,Tove Kellworth,4224,yes,Core seat,44,39,Plus,62,2027-10-23,Green
+A0416,Nestfrofitness,SMB,Fenn Stavworth,,no,,,,,11,,
+A0417,Tibbelclinic,SMB,Jem Paskworth,,no,,,,,2,,
+A0418,Nestmunkitchen,Mid-market,Rue Yarlworth,,no,,,,,682,,
+A0419,Suddundental,SMB,Fenn Stavworth,3298,yes,Core seat; Payroll sync add-on,26,19,Starter,32,2027-09-16,Green
+A0420,Yewkipco,SMB,Cato Brinwick,4608,yes,Core seat,100,80,Starter,57,2027-05-29,Green
+A0421,Dunpipclinic,Mid-market,Tove Quenden,,no,,,,,670,,
+A0422,Zinpipfitness,SMB,Fenn Stavworth,,no,,,,,3,,
+A0423,Gildunlaw,SMB,Oro Caldridge,,no,,,,,5,,
+A0424,Yewvimlaw,SMB,Fenn Stavworth,5133,yes,Core seat,57,52,Plus,84,2027-08-22,Green
+A0425,Zingilclinic,SMB,Cato Brinwick,1536,yes,Core seat,16,9,Starter,23,2026-12-12,Green
+A0426,Elladunfitness,SMB,Fenn Stavworth,,no,,,,,2,,
+A0427,Munyewdental,SMB,Oro Caldridge,,no,,,,,12,,
+A0428,Junnestbuilders,SMB,Bex Ashwick,,no,,,,,2,,
+A0429,Nesttibkitchen,Mid-market,Hollis Stavworth,53877,yes,Core seat; Payroll sync add-on,431,500,Starter,573,2027-10-08,Red
+A0430,Tibhaplaw,SMB,Fenn Stavworth,,no,,,,,4,,
+A0431,Rookmunco,SMB,Tove Kellworth,,no,,,,,2,,
+A0432,Vimzinbuilders,Mid-market,Rue Yarlworth,,no,,,,,442,,
+A0433,Froyewbuilders,Mid-market,Yara Yarlholt,38741,yes,Core seat,433,379,Starter,652,2027-10-17,Green
+A0434,Zintibbakery,SMB,Nim Paskmore,,no,,,,,5,,
+A0435,Tibzinbakery,Mid-market,Rue Yarlworth,27840,yes,Core seat,290,192,Starter,329,2027-06-07,Green
+A0436,Dunzinstudio,SMB,Fenn Stavworth,,no,,,,,2,,
+A0437,Yewzinco,Mid-market,Tove Quenden,,no,,,,,796,,
+A0438,Pipnestshop,SMB,Nim Paskmore,768,yes,Core seat,8,5,Starter,12,2027-10-01,Yellow
+A0439,Piphapco,SMB,Nim Paskmore,1248,yes,Core seat,13,18,Starter,19,2027-11-07,Green
+A0440,Junpipfitness,SMB,Tove Kellworth,,no,,,,,79,,
+A0441,Munrookbakery,SMB,Yeso Elmridge,2016,yes,Core seat,21,13,Starter,25,2027-11-08,Green
+A0442,Ellawobbuilders,SMB,Fenn Stavworth,,no,,,,,4,,
+A0443,Rookmunlaw,SMB,Yeso Elmridge,636,yes,Core seat,7,4,Starter,8,2027-08-04,
+A0444,Frocamco,Mid-market,Hollis Stavworth,31715,yes,Core seat; Payroll sync add-on,284,274,Starter,401,2027-04-16,Green
+A0445,Vimhapfitness,Mid-market,Tove Quenden,,no,,,,,535,,
+A0446,Hapfrostudio,SMB,Fenn Stavworth,,no,,,,,95,,
+A0447,Kipcamfitness,Mid-market,Hollis Stavworth,,no,,,,,260,,
+A0448,Munyewbuilders,SMB,Jem Paskworth,,no,,,,,5,,
+A0449,Fropipdental,SMB,Bex Ashwick,1098,yes,Core seat; Payroll sync add-on,9,8,Starter,13,2027-05-22,Green
+A0450,Wobvimlaw,SMB,Fenn Stavworth,,no,,,,,6,,
+A0451,Sudvimstudio,Mid-market,Hollis Stavworth,,no,,,,,688,,
+A0452,Munbelbuilders,Mid-market,Rue Yarlworth,56290,yes,Core seat; Payroll sync add-on,100,100,Starter,569,2027-11-28,Green
+A0453,Gillopclinic,Mid-market,Yara Yarlholt,76686,yes,Core seat; Payroll sync add-on,333,268,Starter,357,2027-03-24,Green
+A0454,Happipfitness,SMB,Fenn Stavworth,,no,,,,,40,,
+A0455,Tibgilclinic,Mid-market,Tove Quenden,,no,,,,,241,,
+A0456,Dunnestbakery,SMB,Jem Paskworth,,no,,,,,12,,
+A0457,Camjunbuilders,SMB,Tove Kellworth,,no,,,,,9,,
+A0458,Junvimfitness,SMB,Fenn Stavworth,,no,,,,,15,,
+A0459,Nestmunclinic,SMB,Cato Brinwick,,no,,,,,5,,
+A0460,Dunpipdental,Mid-market,Hollis Stavworth,41884,yes,Core seat; Payroll sync add-on,100,80,Starter,530,2027-10-05,Green
+A0461,Sudcambakery,SMB,Fenn Stavworth,,no,,,,,6,,
+A0462,Belfrostudio,Mid-market,Hollis Stavworth,21139,yes,Core seat; Payroll sync add-on,186,174,Plus,227,2027-03-13,Green
+A0463,Sudneststudio,Mid-market,Tove Quenden,,no,,,,,196,,
+A0464,Yewtiblaw,SMB,Fenn Stavworth,,no,,,,,18,,
+A0465,Sudellafitness,SMB,Tove Kellworth,,no,,,,,28,,
+A0466,Tibdunkitchen,Mid-market,Rue Yarlworth,11118,yes,Core seat,100,50,Starter,176,2027-08-22,Green
+A0467,Gilrookco,SMB,Oro Caldridge,,no,,,,,6,,
+A0468,Vimjunfitness,Mid-market,Tove Quenden,11346,yes,Core seat,136,132,Starter,170,2026-12-24,Green
+A0469,Kipellastudio,Mid-market,Hollis Stavworth,32035,yes,Core seat,352,296,Plus,555,2027-03-27,Green
+A0470,Dunbelstudio,SMB,Bex Ashwick,,no,,,,,5,,
+A0471,Giltiblaw,SMB,Cato Brinwick,,no,,,,,12,,
+A0472,Hapsudbuilders,SMB,Fenn Stavworth,,no,,,,,2,,
+A0473,Sudvimdental,SMB,Fenn Stavworth,,no,,,,,3,,
+A0474,Belfroco,Mid-market,Hollis Stavworth,,no,,,,,111,,
+A0475,Munjunclinic,SMB,Fenn Stavworth,,no,,,,,12,,
+A0476,Campipfitness,SMB,Yeso Elmridge,4488,yes,Core seat; Payroll sync add-on,34,40,Plus,47,2027-04-14,Green
+A0477,Kiplopbuilders,SMB,Fenn Stavworth,,no,,,,,3,,
+A0478,Wobsudlaw,SMB,Tove Kellworth,,no,,,,,5,,
+A0479,Kipvimbakery,SMB,Oro Caldridge,,no,,,,,84,,
+A0480,Wobpipdental,SMB,Nim Paskmore,,no,,,,,6,,
+A0481,Kipvimkitchen,Mid-market,Rue Yarlworth,14496,yes,Core seat,151,111,Starter,235,2027-04-19,Green
+A0482,Ellazinlaw,SMB,Jem Paskworth,,no,,,,,52,,
+A0483,Rookwobkitchen,Mid-market,Tove Quenden,39579,yes,Core seat,440,310,Starter,580,2027-03-29,Yellow
+A0484,Pipjunco,SMB,Jem Paskworth,,no,,,,,77,,
+A0485,Pipyewstudio,Mid-market,Yara Yarlholt,,no,,,,,282,,
+A0486,Lopwobbuilders,Mid-market,Yara Yarlholt,10802,yes,Core seat,116,79,Plus,158,2027-01-17,Green
+A0487,Fropipco,SMB,Fenn Stavworth,6624,yes,Core seat,69,57,Starter,73,2026-12-18,Green
+A0488,Tibbelbuilders,SMB,Tove Kellworth,396,yes,Core seat; Payroll sync add-on,3,2,Plus,3,2027-01-26,Green
+A0489,Yewcamstudio,SMB,Fenn Stavworth,,no,,,,,46,,
+A0490,Beltibshop,Mid-market,Rue Yarlworth,109006,yes,Core seat,580,391,Plus,846,2026-12-07,Green
+A0491,Camsudco,SMB,Nim Paskmore,8316,yes,Core seat; Payroll sync add-on,63,34,Starter,70,2027-09-25,Green
+A0492,Zinfrokitchen,SMB,Oro Caldridge,,no,,,,,2,,
+A0493,Ellapipdental,Mid-market,Hollis Stavworth,,no,,,,,275,,
+A0494,Sudgilco,Mid-market,Tove Quenden,,no,,,,,262,,
+A0495,Yewsudclinic,SMB,Nim Paskmore,,no,,,,,2,,
+A0496,Belfrofitness,SMB,Jem Paskworth,,no,,,,,82,,
+A0497,Yewmunshop,Mid-market,Yara Yarlholt,,no,,,,,146,,
+A0498,Vimmunshop,SMB,Fenn Stavworth,,no,,,,,10,,
+A0499,Wobvimstudio,SMB,Yeso Elmridge,,no,,,,,3,,
+A0500,Giljunfitness,SMB,Fenn Stavworth,768,yes,Core seat,8,4,Starter,11,2027-06-23,
+A0501,Fronestclinic,SMB,Jem Paskworth,,no,,,,,2,,
+A0502,Campipkitchen,SMB,Fenn Stavworth,3143,yes,Core seat,34,19,Plus,52,2027-05-09,Green
+A0503,Kipzinlaw,Mid-market,Hollis Stavworth,,no,,,,,742,,
+A0504,Pipyewlaw,SMB,Nim Paskmore,,no,,,,,91,,
+A0505,Wobgilclinic,SMB,Fenn Stavworth,8285,yes,Core seat; Payroll sync add-on,66,53,Starter,67,2027-04-20,Green
+A0506,Piphapbuilders,SMB,Yeso Elmridge,,no,,,,,5,,
+A0507,Sudvimbuilders,SMB,Fenn Stavworth,,no,,,,,8,,
+A0508,Munjunkitchen,Mid-market,Tove Quenden,,no,,,,,143,,
+A0509,Fromunclinic,Mid-market,Tove Quenden,,no,,,,,158,,
+A0510,Lopcamdental,SMB,Fenn Stavworth,,no,,,,,23,,
+A0511,Ellalopkitchen,SMB,Tove Kellworth,1056,yes,Core seat,11,6,Starter,12,2027-11-26,Green
+A0512,Camtibdental,SMB,Fenn Stavworth,938,yes,Core seat,4,3,Starter,7,2027-06-03,Green
+A0513,Nestwobkitchen,SMB,Oro Caldridge,,no,,,,,14,,
+A0514,Dunrookstudio,SMB,Yeso Elmridge,,no,,,,,79,,
+A0515,Zinrookdental,SMB,Oro Caldridge,5808,yes,Core seat; Payroll sync add-on,44,26,Starter,49,2027-05-11,Green
+A0516,Frogilfitness,SMB,Cato Brinwick,,no,,,,,2,,
+A0517,Sudyewfitness,SMB,Fenn Stavworth,5148,yes,Core seat; Payroll sync add-on,39,21,Starter,57,2027-09-12,Green
+A0518,Jundunkitchen,SMB,Fenn Stavworth,,no,,,,,5,,
+A0519,Lopvimco,SMB,Nim Paskmore,,no,,,,,4,,
+A0520,Gilbelstudio,SMB,Fenn Stavworth,,no,,,,,20,,
+A0521,Rookgildental,Mid-market,Hollis Stavworth,15848,yes,Core seat,176,147,Plus,206,2027-09-13,Green
+A0522,Lopzindental,SMB,Yeso Elmridge,,no,,,,,15,,
+A0523,Camyewdental,SMB,Yeso Elmridge,,no,,,,,43,,
+A0524,Junyewco,Mid-market,Hollis Stavworth,,no,,,,,156,,
+A0525,Ellavimbuilders,SMB,Yeso Elmridge,,no,,,,,50,,
+A0526,Vimkipbakery,SMB,Fenn Stavworth,,no,,,,,64,,
+A0527,Yewlopfitness,Mid-market,Hollis Stavworth,11388,yes,Core seat,125,80,Plus,133,2026-12-10,Yellow
+A0528,Camwoblaw,SMB,Yeso Elmridge,960,yes,Core seat,10,6,Starter,12,2027-07-13,Yellow
+A0529,Pipbelbakery,Mid-market,Tove Quenden,7803,yes,Core seat,97,73,Starter,154,2027-09-29,
+A0530,Frogilbuilders,SMB,Fenn Stavworth,,no,,,,,53,,
+A0531,Sudlopco,Mid-market,Hollis Stavworth,,no,,,,,832,,
+A0532,Camdunfitness,SMB,Fenn Stavworth,,no,,,,,87,,
+A0533,Belzinclinic,SMB,Nim Paskmore,1824,yes,Core seat,19,18,Plus,22,2027-11-23,Green
+A0534,Camdundental,Mid-market,Hollis Stavworth,9082,yes,Core seat; Payroll sync add-on,80,59,Plus,102,2026-12-27,Green
+A0535,Munfrolaw,SMB,Bex Ashwick,,no,,,,,52,,
+A0536,Piphapdental,Mid-market,Rue Yarlworth,67859,yes,Core seat,748,991,Plus,918,2027-09-27,Green
+A0537,Beldunshop,SMB,Nim Paskmore,,no,,,,,7,,
+A0538,Frotibbuilders,SMB,Fenn Stavworth,,no,,,,,2,,
+A0539,Dunfrofitness,SMB,Oro Caldridge,,no,,,,,5,,
+A0540,Hapmunstudio,SMB,Fenn Stavworth,1440,yes,Core seat,15,12,Starter,22,2027-08-25,Red
+A0541,Wobmundental,SMB,Fenn Stavworth,,no,,,,,3,,
+A0542,Loppipbakery,SMB,Fenn Stavworth,,no,,,,,27,,
+A0543,Nesttibfitness,Mid-market,Tove Quenden,,no,,,,,491,,
+A0544,Vimgilkitchen,SMB,Fenn Stavworth,,no,,,,,7,,
+A0545,Pipcambuilders,SMB,Cato Brinwick,,no,,,,,22,,
+A0546,Belwobco,SMB,Fenn Stavworth,,no,,,,,79,,
+A0547,Fronestlaw,SMB,Fenn Stavworth,,no,,,,,9,,
+A0548,Tibvimfitness,Mid-market,Rue Yarlworth,,no,,,,,547,,
+A0549,Tibnestbuilders,SMB,Tove Kellworth,1152,yes,Core seat,12,5,Starter,13,2027-09-07,Green
+A0550,Sudzinbakery,SMB,Fenn Stavworth,3648,yes,Core seat,38,37,Plus,53,2027-08-20,Green
+A0551,Ellajunlaw,Mid-market,Yara Yarlholt,10368,yes,Core seat,108,82,Starter,118,2027-09-21,Green
+A0552,Munbelfitness,SMB,Nim Paskmore,,no,,,,,14,,
+A0553,Munvimshop,Mid-market,Tove Quenden,,no,,,,,277,,
+A0554,Tibkipkitchen,SMB,Fenn Stavworth,2581,yes,Core seat,29,27,Starter,32,2027-05-21,Green
+A0555,Fropipstudio,SMB,Fenn Stavworth,808,yes,Core seat,9,5,Starter,15,2027-11-14,Green
+A0556,Lophapclinic,SMB,Jem Paskworth,,no,,,,,6,,
+A0557,Frowobbuilders,SMB,Bex Ashwick,1356,yes,Core seat; Payroll sync add-on,11,8,Plus,17,2027-11-19,Green
+A0558,Yewkipstudio,SMB,Fenn Stavworth,722,yes,Core seat,8,6,Plus,11,2027-09-11,Green
+A0559,Pipbellaw,SMB,Cato Brinwick,,no,,,,,7,,
+A0560,Tibgillaw,SMB,Yeso Elmridge,3051,yes,Core seat,33,31,Starter,45,2027-06-29,Green
+A0561,Gilsudfitness,Mid-market,Rue Yarlworth,160639,yes,Core seat; Payroll sync add-on,100,130,Plus,638,2027-09-09,Red
+A0562,Sudellaclinic,SMB,Fenn Stavworth,354,yes,Core seat,4,2,Starter,5,2027-11-18,Green
+A0563,Pipmundental,SMB,Fenn Stavworth,369,yes,Core seat; Payroll sync add-on,3,2,Starter,3,2027-10-05,Green
+A0564,Ellamundental,SMB,Yeso Elmridge,,no,,,,,59,,
+A0565,Froyewbakery,SMB,Fenn Stavworth,,no,,,,,8,,
+A0566,Wobyewstudio,SMB,Fenn Stavworth,2016,yes,Core seat,21,13,Starter,25,2027-01-27,Green
+A0567,Kipzinclinic,SMB,Cato Brinwick,,no,,,,,95,,
+A0568,Rookfrodental,SMB,Nim Paskmore,,no,,,,,49,,
+A0569,Wobgilshop,SMB,Bex Ashwick,,no,,,,,53,,
+A0570,Belcambuilders,SMB,Tove Kellworth,,no,,,,,2,,
+A0571,Loppipco,SMB,Nim Paskmore,650,yes,Core seat,7,4,Plus,8,2027-05-24,Green
+A0572,Sudmunstudio,SMB,Jem Paskworth,,no,,,,,5,,
+A0573,Belyewbakery,SMB,Yeso Elmridge,,no,,,,,41,,
+A0574,Dunjunbakery,SMB,Jem Paskworth,,no,,,,,49,,
+A0575,Wobzinbakery,SMB,Yeso Elmridge,1385,yes,Core seat; Payroll sync add-on,11,6,Starter,13,2027-09-18,Red
+A0576,Zinbeldental,SMB,Yeso Elmridge,,no,,,,,2,,
+A0577,Loppiplaw,SMB,Bex Ashwick,,no,,,,,7,,
+A0578,Muncambuilders,SMB,Fenn Stavworth,2880,yes,Core seat,15,12,Plus,21,2027-05-20,Green
+A0579,Vimhapco,SMB,Jem Paskworth,,no,,,,,58,,
+A0580,Kipjunstudio,SMB,Fenn Stavworth,1848,yes,Core seat; Payroll sync add-on,14,11,Plus,18,2027-10-29,Green
+A0581,Gilhapbakery,Mid-market,Yara Yarlholt,69237,yes,Core seat; Payroll sync add-on,558,464,Starter,682,2026-12-05,Green
+A0582,Yewcamlaw,SMB,Oro Caldridge,1015,yes,Core seat,11,6,Starter,18,2026-12-08,Green
+A0583,Tibjunshop,SMB,Oro Caldridge,1623,yes,Core seat,100,101,Starter,20,2027-04-06,Green
+A0584,Junbelstudio,Mid-market,Tove Quenden,,no,,,,,249,,
+A0585,Vimelladental,SMB,Fenn Stavworth,,no,,,,,7,,
+A0586,Kipmunlaw,Mid-market,Rue Yarlworth,14734,yes,Core seat; Payroll sync add-on,119,115,Starter,122,2027-10-16,Green
+A0587,Gilcamlaw,SMB,Nim Paskmore,1728,yes,Core seat,18,11,Plus,20,2027-04-05,Green
+A0588,Sudrookbuilders,SMB,Tove Kellworth,,no,,,,,34,,
+A0589,Pipwobbakery,SMB,Jem Paskworth,,no,,,,,20,,
+A0590,Ellahapkitchen,SMB,Yeso Elmridge,,no,,,,,7,,
+A0591,Gilbelkitchen,SMB,Fenn Stavworth,,no,,,,,4,,
+A0592,Pipcamclinic,SMB,Fenn Stavworth,,no,,,,,2,,
+A0593,Ellasudfitness,Mid-market,Tove Quenden,,no,,,,,219,,
+A0594,Pipjunshop,Mid-market,Yara Yarlholt,,no,,,,,495,,
+A0595,Wobtibstudio,Mid-market,Tove Quenden,16765,yes,Core seat,185,152,Starter,265,2027-04-09,Green
+A0596,Nestsudstudio,SMB,Cato Brinwick,,no,,,,,55,,
+A0597,Junfroshop,SMB,Fenn Stavworth,,no,,,,,7,,
+A0598,Froellabakery,SMB,Oro Caldridge,,no,,,,,42,,
+A0599,Camyewco,Mid-market,Yara Yarlholt,,no,,,,,636,,
+A0600,Nestyewkitchen,SMB,Oro Caldridge,,no,,,,,27,,
+A0601,Kiphapbakery,SMB,Bex Ashwick,,no,,,,,74,,
+A0602,Juncamco,Mid-market,Rue Yarlworth,,no,,,,,706,,
+A0603,Loppipdental,SMB,Fenn Stavworth,3789,yes,Core seat; Payroll sync add-on,31,18,Plus,48,2027-04-10,Yellow
+A0604,Lopyewdental,SMB,Fenn Stavworth,714,yes,Core seat,8,5,Plus,13,2027-09-30,Green
+A0605,Hapcamlaw,SMB,Nim Paskmore,,no,,,,,3,,
+A0606,Dunlopshop,SMB,Cato Brinwick,363,yes,Core seat,4,2,Starter,5,2027-08-08,Yellow
+A0607,Vimellashop,SMB,Cato Brinwick,,no,,,,,58,,
+A0608,Nestfrostudio,SMB,Oro Caldridge,,no,,,,,11,,
+A0609,Lopmunbakery,Mid-market,Hollis Stavworth,,no,,,,,921,,
+A0610,Gilrooklaw,SMB,Fenn Stavworth,4035,yes,Core seat,45,39,Starter,64,2027-07-11,Red
+A0611,Vimpipco,SMB,Cato Brinwick,1584,yes,Core seat; Payroll sync add-on,12,7,Plus,20,2027-11-19,Green
+A0612,Junkipkitchen,SMB,Nim Paskmore,,no,,,,,11,,
+A0613,Rookjunstudio,Mid-market,Hollis Stavworth,21203,yes,Core seat,238,79,Plus,244,2026-12-23,Green
+A0614,Loppipfitness,SMB,Jem Paskworth,8160,yes,Core seat,85,82,Plus,89,2027-08-08,Green
+A0615,Yewwoblaw,SMB,Cato Brinwick,,no,,,,,6,,
+A0616,Piphapstudio,SMB,Fenn Stavworth,,no,,,,,41,,
+A0617,Vimcamlaw,SMB,Oro Caldridge,,no,,,,,41,,
+A0618,Ellapipbakery,Mid-market,Yara Yarlholt,,no,,,,,845,,
+A0619,Tibvimco,SMB,Jem Paskworth,1728,yes,Core seat,18,12,Plus,19,2027-10-20,Green
+A0620,Zinwobshop,SMB,Bex Ashwick,396,yes,Core seat; Payroll sync add-on,3,2,Starter,5,2027-08-01,Green
+A0621,Piprookshop,SMB,Fenn Stavworth,,no,,,,,3,,
+A0622,Dunfrobuilders,SMB,Fenn Stavworth,275,yes,Core seat,3,1,Plus,4,2027-10-25,Green
+A0623,Tibwobkitchen,SMB,Cato Brinwick,,no,,,,,3,,
+A0624,Pipzinfitness,SMB,Fenn Stavworth,,no,,,,,31,,
+A0625,Wobpipfitness,SMB,Fenn Stavworth,480,yes,Core seat,5,4,Starter,6,2027-10-15,Green
+A0626,Bellopshop,SMB,Fenn Stavworth,3552,yes,Core seat,37,28,Starter,45,2027-06-26,Green
+A0627,Froellafitness,SMB,Fenn Stavworth,,no,,,,,2,,
+A0628,Lopmunstudio,SMB,Nim Paskmore,288,yes,Core seat,3,2,Starter,2,2027-02-07,Red
+A0629,Juncamlaw,SMB,Fenn Stavworth,15456,yes,Core seat,66,78,Starter,97,2027-03-20,Green
+A0630,Pipzinbuilders,SMB,Bex Ashwick,7488,yes,Core seat,78,33,Plus,88,2027-11-25,Green
+A0631,Rooksudlaw,SMB,Bex Ashwick,,no,,,,,4,,
+A0632,Tibcamstudio,SMB,Tove Kellworth,,no,,,,,5,,
+A0633,Ellacamco,SMB,Fenn Stavworth,,no,,,,,4,,
+A0634,Nestlopco,SMB,Tove Kellworth,,no,,,,,6,,
+A0635,Suddunco,Mid-market,Yara Yarlholt,,no,,,,,110,,
+A0636,Yewmunbakery,SMB,Oro Caldridge,1632,yes,Core seat,17,9,Starter,25,2027-10-15,Green
+A0637,Ellamunstudio,SMB,Jem Paskworth,,no,,,,,2,,
+A0638,Munyewco,SMB,Bex Ashwick,,no,,,,,46,,
+A0639,Kipzinco,SMB,Bex Ashwick,,no,,,,,3,,
+A0640,Yewkipbuilders,Mid-market,Yara Yarlholt,,no,,,,,512,,
+A0641,Belvimbuilders,Mid-market,Tove Quenden,,no,,,,,136,,
+A0642,Sudkipstudio,Mid-market,Hollis Stavworth,,no,,,,,124,,
+A0643,Camsudstudio,SMB,Oro Caldridge,768,yes,Core seat,8,7,Starter,13,2027-07-29,Green
+A0644,Yewbellaw,Mid-market,Rue Yarlworth,6761,yes,Core seat,75,17,Plus,111,2027-11-06,Red
+A0645,Ellatibshop,SMB,Nim Paskmore,,no,,,,,18,,
+A0646,Ellarookdental,Mid-market,Yara Yarlholt,,no,,,,,454,,
+A0647,Frozinbuilders,SMB,Fenn Stavworth,4526,yes,Core seat,50,33,Starter,51,2027-04-26,Green
+A0648,Rookhapshop,SMB,Oro Caldridge,,no,,,,,67,,
+A0649,Nestcambuilders,SMB,Oro Caldridge,,no,,,,,7,,
+A0650,Vimrookfitness,SMB,Fenn Stavworth,,no,,,,,29,,
+A0651,Nestpipkitchen,Mid-market,Tove Quenden,10043,yes,Core seat,110,108,Starter,117,2027-09-25,Yellow
+A0652,Kipgilfitness,SMB,Fenn Stavworth,2220,yes,Core seat,25,23,Starter,40,2027-11-28,Green
+A0653,Wobtibfitness,SMB,Fenn Stavworth,960,yes,Core seat,10,8,Plus,17,2027-04-25,Green
+A0654,Yewgilbuilders,Mid-market,Yara Yarlholt,,no,,,,,106,,
+A0655,Rookkipshop,SMB,Cato Brinwick,,no,,,,,2,,
+A0656,Hapellastudio,SMB,Fenn Stavworth,,no,,,,,60,,
+A0657,Tibgildental,SMB,Jem Paskworth,,no,,,,,11,,
+A0658,Wobyewlaw,SMB,Oro Caldridge,1056,yes,Core seat; Payroll sync add-on,8,6,Plus,10,2026-12-25,Green
+A0659,Yewwobkitchen,SMB,Tove Kellworth,,no,,,,,23,,
+A0660,Belcambakery,Mid-market,Tove Quenden,,no,,,,,434,,
+A0661,Yewgillaw,Mid-market,Yara Yarlholt,,no,,,,,369,,
+A0662,Pipgilshop,SMB,Cato Brinwick,4356,yes,Core seat; Payroll sync add-on,33,26,Plus,40,2027-10-26,Green
+A0663,Dunhapstudio,SMB,Tove Kellworth,,no,,,,,3,,
+A0664,Dunjunshop,SMB,Fenn Stavworth,,no,,,,,3,,
+A0665,Lopfrokitchen,Mid-market,Yara Yarlholt,,no,,,,,138,,
+A0666,Vimzinshop,SMB,Bex Ashwick,,no,,,,,58,,
+A0667,Nestjunshop,SMB,Bex Ashwick,,no,,,,,55,,
+A0668,Zinnestbuilders,SMB,Nim Paskmore,,no,,,,,29,,
+A0669,Rookyewshop,Mid-market,Hollis Stavworth,16874,yes,Core seat,209,160,Starter,313,2027-09-07,Green
+A0670,Yewdunshop,Mid-market,Hollis Stavworth,,no,,,,,285,,
+A0671,Zinbelbuilders,Mid-market,Rue Yarlworth,66616,yes,Core seat; Payroll sync add-on,529,308,Plus,657,2027-08-11,Yellow
+A0672,Zinjunshop,SMB,Nim Paskmore,,no,,,,,7,,
+A0673,Piprookco,SMB,Jem Paskworth,,no,,,,,14,,
+A0674,Junkipshop,Mid-market,Hollis Stavworth,,no,,,,,177,,
+A0675,Vimtiblaw,SMB,Jem Paskworth,,no,,,,,7,,
+A0676,Rooknestshop,SMB,Fenn Stavworth,,no,,,,,12,,
+A0677,Fropiplaw,SMB,Nim Paskmore,3696,yes,Core seat; Payroll sync add-on,28,21,Starter,32,2027-09-07,
+A0678,Frolopshop,Mid-market,Rue Yarlworth,,no,,,,,283,,
+A0679,Munrooklaw,SMB,Cato Brinwick,,no,,,,,19,,
+A0680,Nestellaclinic,SMB,Fenn Stavworth,,no,,,,,8,,
+A0681,Rooksudshop,SMB,Tove Kellworth,,no,,,,,53,,
+A0682,Tibrookkitchen,SMB,Nim Paskmore,,no,,,,,10,,
+A0683,Gilwobbuilders,SMB,Bex Ashwick,,no,,,,,2,,
+A0684,Vimwobbuilders,Mid-market,Tove Quenden,,no,,,,,126,,
+A0685,Nestpipbakery,SMB,Nim Paskmore,,no,,,,,42,,
+A0686,Junlopco,Mid-market,Hollis Stavworth,,no,,,,,763,,
+A0687,Kiptibclinic,Mid-market,Rue Yarlworth,52800,yes,Core seat; Payroll sync add-on,400,280,Starter,467,2027-09-28,Red
+A0688,Dunvimdental,SMB,Yeso Elmridge,,no,,,,,5,,
+A0689,Frokipkitchen,SMB,Cato Brinwick,1202,yes,Core seat,13,18,Starter,14,2027-07-16,Green
+A0690,Sudbelbakery,Mid-market,Rue Yarlworth,41341,yes,Core seat,499,465,Starter,543,2027-05-10,Yellow
+A0691,Yewhapstudio,SMB,Yeso Elmridge,,no,,,,,30,,
+A0692,Vimsudkitchen,SMB,Cato Brinwick,,no,,,,,8,,
+A0693,Wobcamlaw,SMB,Nim Paskmore,,no,,,,,27,,
+A0694,Rooktibstudio,Mid-market,Tove Quenden,129964,yes,Core seat,587,408,Starter,911,2027-06-27,Green
+A0695,Zinjunclinic,SMB,Fenn Stavworth,,no,,,,,5,,
+A0696,Vimwobbakery,SMB,Tove Kellworth,,no,,,,,2,,
+A0697,Tibdunshop,SMB,Fenn Stavworth,,no,,,,,23,,
+A0698,Munpipstudio,SMB,Fenn Stavworth,,no,,,,,33,,
+A0699,Junhapdental,SMB,Bex Ashwick,11315,yes,Core seat,68,62,Starter,69,2026-12-25,Green
+A0700,Munpipclinic,SMB,Bex Ashwick,2592,yes,Core seat,27,20,Starter,38,2026-12-28,Green
+A0701,Tibwobstudio,Mid-market,Tove Quenden,45108,yes,Core seat,100,80,Starter,524,2027-01-20,Green
+A0702,Piptibclinic,Mid-market,Yara Yarlholt,,no,,,,,345,,
+A0703,Kiphapco,Mid-market,Hollis Stavworth,,no,,,,,593,,
+A0704,Sudkipbuilders,SMB,Jem Paskworth,3300,yes,Core seat; Payroll sync add-on,25,19,Plus,42,2027-01-07,Yellow
+A0705,Zincamdental,Mid-market,Hollis Stavworth,20212,yes,Core seat; Payroll sync add-on,175,186,Starter,265,2027-11-19,Yellow
+A0706,Camellabakery,Mid-market,Hollis Stavworth,32941,yes,Core seat,399,353,Plus,419,2027-09-16,Yellow
+A0707,Woblopbuilders,Mid-market,Yara Yarlholt,44348,yes,Core seat; Payroll sync add-on,364,209,Starter,588,2027-05-12,Green
+A0708,Ellanestlaw,SMB,Fenn Stavworth,,no,,,,,12,,
+A0709,Junpipbuilders,SMB,Fenn Stavworth,3436,yes,Core seat,41,30,Starter,53,2027-04-11,Green
+A0710,Lopdunshop,SMB,Fenn Stavworth,,no,,,,,35,,
+A0711,Hapgilclinic,SMB,Jem Paskworth,,no,,,,,91,,
+A0712,Juntibshop,SMB,Oro Caldridge,,no,,,,,15,,
+A0713,Hapnestlaw,SMB,Tove Kellworth,,no,,,,,48,,
+A0714,Junellastudio,SMB,Cato Brinwick,,no,,,,,11,,
+A0715,Zinpipbakery,SMB,Jem Paskworth,5412,yes,Core seat; Payroll sync add-on,41,35,Plus,66,2027-11-23,Green
+A0716,Vimsudclinic,SMB,Fenn Stavworth,,no,,,,,3,,
+A0717,Ellagilkitchen,SMB,Fenn Stavworth,,no,,,,,12,,
+A0718,Duntibclinic,SMB,Oro Caldridge,8433,yes,Core seat; Payroll sync add-on,66,48,Plus,93,2027-08-04,Green
+A0719,Junellashop,SMB,Bex Ashwick,,no,,,,,26,,
+A0720,Zinmunfitness,SMB,Fenn Stavworth,,no,,,,,9,,
+A0721,Pipdunbuilders,SMB,Cato Brinwick,,no,,,,,7,,
+A0722,Wobcamdental,SMB,Bex Ashwick,,no,,,,,8,,
+A0723,Vimkipshop,SMB,Jem Paskworth,,no,,,,,70,,
+A0724,Belsudbuilders,SMB,Jem Paskworth,,no,,,,,29,,
+A0725,Belnestfitness,Mid-market,Yara Yarlholt,13689,yes,Core seat,153,132,Plus,168,2027-01-18,Green
+A0726,Vimwobfitness,Mid-market,Rue Yarlworth,,no,,,,,370,,
+A0727,Wobkipbakery,SMB,Yeso Elmridge,,no,,,,,4,,
+A0728,Tibnestclinic,Mid-market,Yara Yarlholt,67950,yes,Core seat,808,737,Plus,943,2027-08-28,Green
+A0729,Vimsudstudio,Mid-market,Yara Yarlholt,,no,,,,,303,,
+A0730,Zinkiplaw,Mid-market,Yara Yarlholt,,no,,,,,127,,
+A0731,Sudkipco,SMB,Fenn Stavworth,,no,,,,,3,,
+A0732,Zinpipbuilders,SMB,Yeso Elmridge,,no,,,,,6,,
+A0733,Pipvimkitchen,SMB,Bex Ashwick,1007,yes,Core seat; Payroll sync add-on,8,4,Plus,11,2027-11-27,Green
+A0734,Frobelclinic,Mid-market,Yara Yarlholt,,no,,,,,388,,
+A0735,Dunnestclinic,SMB,Fenn Stavworth,,no,,,,,4,,
+A0736,Belhapstudio,Mid-market,Rue Yarlworth,,no,,,,,244,,
+A0737,Pipsudclinic,SMB,Fenn Stavworth,,no,,,,,6,,
+A0738,Vimgilshop,SMB,Oro Caldridge,3168,yes,Core seat,33,30,Starter,51,2027-07-23,Green
+A0739,Junhapbakery,SMB,Yeso Elmridge,5420,yes,Core seat,59,36,Starter,62,2027-01-07,Green
+A0740,Rookvimshop,Mid-market,Hollis Stavworth,,no,,,,,116,,
+A0741,Pipgilstudio,Mid-market,Hollis Stavworth,34127,yes,Core seat,368,339,Starter,546,2027-03-29,Green
+A0742,Lopfrolaw,SMB,Tove Kellworth,,no,,,,,8,,
+A0743,Yewkiplaw,SMB,Bex Ashwick,,no,,,,,19,,
+A0744,Tibbelco,SMB,Fenn Stavworth,5280,yes,Core seat; Payroll sync add-on,40,17,Plus,53,2027-08-28,Green
+A0745,Belfroclinic,SMB,Fenn Stavworth,,no,,,,,56,,
+A0746,Sudgilshop,SMB,Jem Paskworth,576,yes,Core seat,6,4,Plus,10,2027-01-20,Green
+A0747,Dunkiplaw,Mid-market,Hollis Stavworth,,no,,,,,451,,
+A0748,Yewdunbuilders,SMB,Oro Caldridge,,no,,,,,6,,
+A0749,Zinhapshop,SMB,Tove Kellworth,,no,,,,,11,,
+A0750,Lopcamshop,SMB,Cato Brinwick,3828,yes,Core seat; Payroll sync add-on,29,19,Plus,33,2027-09-29,Green
+A0751,Rookellaco,Mid-market,Hollis Stavworth,,no,,,,,143,,
+A0752,Belhapfitness,SMB,Tove Kellworth,3744,yes,Core seat,39,35,Starter,58,2027-02-14,Red
+A0753,Vimcamkitchen,SMB,Tove Kellworth,1584,yes,Core seat; Payroll sync add-on,12,9,Starter,19,2027-01-12,Green
+A0754,Gilellaco,Mid-market,Rue Yarlworth,13335,yes,Core seat,145,192,Starter,222,2027-10-21,Green
+A0755,Belpipbakery,SMB,Oro Caldridge,,no,,,,,5,,
+A0756,Tibcamlaw,SMB,Fenn Stavworth,,no,,,,,50,,
+A0757,Sudellashop,Mid-market,Tove Quenden,111104,yes,Core seat; Payroll sync add-on,886,873,Starter,933,2027-11-28,Green
+A0758,Vimjundental,SMB,Yeso Elmridge,396,yes,Core seat; Payroll sync add-on,3,2,Plus,2,2027-08-07,Yellow
+A0759,Tibkipclinic,SMB,Oro Caldridge,768,yes,Core seat,8,6,Starter,9,2027-04-18,Green
+A0760,Frovimkitchen,SMB,Tove Kellworth,6468,yes,Core seat; Payroll sync add-on,49,35,Starter,55,2026-12-18,Green
+A0761,Rookgilkitchen,SMB,Nim Paskmore,,no,,,,,3,,
+A0762,Kipcamshop,SMB,Cato Brinwick,,no,,,,,42,,
+A0763,Gilbelshop,SMB,Nim Paskmore,7104,yes,Core seat,74,57,Starter,86,2027-09-10,Green
+A0764,Zinrookbakery,SMB,Cato Brinwick,,no,,,,,77,,
+A0765,Vimnestdental,SMB,Fenn Stavworth,,no,,,,,51,,
+A0766,Junnestlaw,SMB,Fenn Stavworth,3840,yes,Core seat,40,45,Starter,47,2027-06-16,Green
+A0767,Wobnestco,SMB,Fenn Stavworth,5676,yes,Core seat; Payroll sync add-on,43,35,Plus,60,2027-01-31,Yellow
+A0768,Jundunbakery,SMB,Jem Paskworth,,no,,,,,3,,
+A0769,Kipelladental,SMB,Bex Ashwick,,no,,,,,20,,
+A0770,Kipellabakery,Mid-market,Tove Quenden,,no,,,,,119,,
+A0771,Dunellabakery,SMB,Fenn Stavworth,,no,,,,,14,,
+A0772,Zinnestshop,SMB,Yeso Elmridge,,no,,,,,34,,
+A0773,Nestyewdental,SMB,Oro Caldridge,3936,yes,Core seat,41,13,Starter,47,2027-08-25,Green
+A0774,Rooknestbuilders,SMB,Fenn Stavworth,,no,,,,,3,,
+A0775,Camsuddental,Mid-market,Yara Yarlholt,,no,,,,,171,,
+A0776,Muncamfitness,SMB,Nim Paskmore,,no,,,,,9,,
+A0777,Gilfrolaw,SMB,Jem Paskworth,,no,,,,,9,,
+A0778,Vimlopfitness,SMB,Oro Caldridge,,no,,,,,4,,
+A0779,Munsudclinic,SMB,Nim Paskmore,288,yes,Core seat,3,2,Starter,5,2027-08-02,Yellow
+A0780,Camrooklaw,SMB,Tove Kellworth,1152,yes,Core seat,12,6,Starter,20,2027-06-04,Green
+A0781,Ellarookbakery,SMB,Fenn Stavworth,,no,,,,,7,,
+A0782,Belmunfitness,Mid-market,Rue Yarlworth,,no,,,,,502,,
+A0783,Camelladental,SMB,Oro Caldridge,6992,yes,Core seat,79,20,Starter,87,2026-12-20,Green
+A0784,Frorookshop,SMB,Bex Ashwick,,no,,,,,3,,
+A0785,Junlopstudio,Mid-market,Yara Yarlholt,31882,yes,Core seat; Payroll sync add-on,249,143,Plus,317,2027-04-15,Green
+A0786,Loptibdental,SMB,Tove Kellworth,,no,,,,,7,,
+A0787,Junrookco,Mid-market,Tove Quenden,,no,,,,,425,,
+A0788,Dungilstudio,SMB,Fenn Stavworth,,no,,,,,11,,
+A0789,Pipjunfitness,SMB,Fenn Stavworth,,no,,,,,11,,
+A0790,Sudellakitchen,SMB,Nim Paskmore,,no,,,,,6,,
+A0791,Belvimkitchen,SMB,Fenn Stavworth,,no,,,,,57,,
+A0792,Ellawobkitchen,SMB,Fenn Stavworth,,no,,,,,54,,
+A0793,Dunmunfitness,SMB,Nim Paskmore,,no,,,,,4,,
+A0794,Wobelladental,SMB,Jem Paskworth,,no,,,,,12,,
+A0795,Mungilfitness,SMB,Fenn Stavworth,1638,yes,Core seat,20,8,Starter,23,2027-07-04,Green
+A0796,Yewjunco,SMB,Yeso Elmridge,,no,,,,,8,,
+A0797,Dunpipfitness,Mid-market,Rue Yarlworth,,no,,,,,483,,
+A0798,Tibzinbuilders,SMB,Cato Brinwick,,no,,,,,10,,
+A0799,Nestlopshop,Mid-market,Tove Quenden,28175,yes,Core seat; Payroll sync add-on,231,186,Starter,332,2026-12-18,Green
+A0800,Frohapdental,SMB,Tove Kellworth,,no,,,,,3,,
+A0801,Ellalopco,SMB,Fenn Stavworth,,no,,,,,35,,
+A0802,Hapcamclinic,SMB,Oro Caldridge,1056,yes,Core seat,11,7,Starter,16,2027-11-06,Green
+A0803,Munbeldental,SMB,Fenn Stavworth,,no,,,,,2,,
+A0804,Belgilbuilders,SMB,Oro Caldridge,274,yes,Core seat,3,1,Starter,2,2027-11-18,Green
+A0805,Frolopclinic,SMB,Tove Kellworth,,no,,,,,74,,
+A0806,Munneststudio,SMB,Bex Ashwick,2522,yes,Core seat,27,16,Starter,31,2027-11-20,Red
+A0807,Sudlopdental,SMB,Fenn Stavworth,,no,,,,,2,,
+A0808,Mungilco,SMB,Jem Paskworth,,no,,,,,5,,
+A0809,Sudnestbakery,SMB,Yeso Elmridge,1440,yes,Core seat,15,12,Plus,17,2027-10-30,Green
+A0810,Pipyewdental,Mid-market,Hollis Stavworth,25674,yes,Core seat,315,201,Starter,504,2027-10-15,Green
+A0811,Ellamunfitness,Mid-market,Yara Yarlholt,,no,,,,,213,,
+A0812,Belwoblaw,SMB,Yeso Elmridge,,no,,,,,3,,
+A0813,Belzinkitchen,SMB,Nim Paskmore,,no,,,,,16,,
+A0814,Junkipbuilders,SMB,Jem Paskworth,,no,,,,,6,,
+A0815,Ellahapdental,SMB,Fenn Stavworth,,no,,,,,17,,
+A0816,Junpipshop,SMB,Fenn Stavworth,,no,,,,,3,,
+A0817,Munfrobuilders,Mid-market,Rue Yarlworth,,no,,,,,229,,
+A0818,Gilvimdental,SMB,Jem Paskworth,396,yes,Core seat; Payroll sync add-on,3,2,Plus,2,2027-07-19,Green
+A0819,Nestwobclinic,SMB,Tove Kellworth,6720,yes,Core seat,70,40,Plus,88,2027-10-03,Green
+A0820,Junwobshop,Mid-market,Rue Yarlworth,41316,yes,Core seat; Payroll sync add-on,313,99,Starter,363,2027-09-26,Red
+A0821,Nestelladental,Mid-market,Hollis Stavworth,,no,,,,,642,,
+A0822,Nestzinco,SMB,Jem Paskworth,911,yes,Core seat,10,9,Plus,16,2027-07-13,Green
+A0823,Munfroco,SMB,Cato Brinwick,,no,,,,,2,,
+A0824,Ellagildental,SMB,Nim Paskmore,,no,,,,,13,,
+A0825,Kipmunshop,Mid-market,Hollis Stavworth,,no,,,,,332,,
+A0826,Gilnestshop,SMB,Fenn Stavworth,396,yes,Core seat; Payroll sync add-on,3,4,Starter,2,2027-09-18,Green
+A0827,Nestsudshop,SMB,Bex Ashwick,1102,yes,Core seat; Payroll sync add-on,9,6,Starter,10,2027-04-05,Green
+A0828,Kipgilclinic,SMB,Fenn Stavworth,3572,yes,Core seat; Payroll sync add-on,29,24,Starter,34,2027-08-19,Green
+A0829,Muncamdental,Mid-market,Tove Quenden,63993,yes,Core seat,716,692,Plus,840,2027-10-25,Green
+A0830,Hapcamshop,SMB,Tove Kellworth,,no,,,,,14,,
+A0831,Wobpipkitchen,SMB,Bex Ashwick,,no,,,,,95,,
+A0832,Piptibbuilders,SMB,Cato Brinwick,,no,,,,,49,,
+A0833,Pipmunbuilders,Mid-market,Yara Yarlholt,,no,,,,,725,,
+A0834,Munbelbakery,Mid-market,Rue Yarlworth,41370,yes,Core seat; Payroll sync add-on,359,327,Starter,593,2027-10-20,Green
+A0835,Tibelladental,SMB,Oro Caldridge,,no,,,,,78,,
+A0836,Gilnestco,SMB,Fenn Stavworth,,no,,,,,2,,
+A0837,Junmunclinic,SMB,Bex Ashwick,,no,,,,,22,,
+A0838,Dunyewkitchen,SMB,Yeso Elmridge,,no,,,,,20,,
+A0839,Tibrookstudio,Mid-market,Yara Yarlholt,,no,,,,,242,,
+A0840,Junyewshop,Mid-market,Rue Yarlworth,,no,,,,,394,,
+A0841,Wobzindental,SMB,Yeso Elmridge,1152,yes,Core seat,12,8,Starter,14,2027-03-29,
+A0842,Gilfrobakery,SMB,Fenn Stavworth,1452,yes,Core seat; Payroll sync add-on,11,14,Plus,15,2027-03-31,Green
+A0843,Lopbelco,SMB,Cato Brinwick,,no,,,,,16,,
+A0844,Ellahapco,SMB,Tove Kellworth,,no,,,,,69,,
+A0845,Ellanestshop,Mid-market,Yara Yarlholt,,no,,,,,698,,
+A0846,Kipsudbuilders,SMB,Nim Paskmore,2304,yes,Core seat,24,15,Starter,37,2027-01-23,Green
+A0847,Camsudfitness,SMB,Oro Caldridge,,no,,,,,23,,
+A0848,Ellayewfitness,Mid-market,Hollis Stavworth,18998,yes,Core seat; Payroll sync add-on,166,94,Plus,232,2027-07-27,Green
+A0849,Junzinshop,SMB,Cato Brinwick,1452,yes,Core seat; Payroll sync add-on,11,10,Starter,12,2027-07-19,Red
+A0850,Nestvimco,SMB,Bex Ashwick,8971,yes,Core seat; Payroll sync add-on,73,45,Starter,85,2027-02-14,Yellow
+A0851,Nestsudkitchen,SMB,Tove Kellworth,,no,,,,,85,,
+A0852,Dunlopbakery,Mid-market,Tove Quenden,,no,,,,,817,,
+A0853,Gildunclinic,SMB,Jem Paskworth,288,yes,Core seat,3,2,Plus,4,2027-11-24,Red
+A0854,Yewfrobuilders,SMB,Oro Caldridge,,no,,,,,56,,
+A0855,Duntibkitchen,SMB,Yeso Elmridge,,no,,,,,7,,
+A0856,Munvimbakery,Mid-market,Yara Yarlholt,,no,,,,,264,,
+A0857,Zinbellaw,SMB,Tove Kellworth,1440,yes,Core seat,15,10,Starter,24,2027-11-27,Green
+A0858,Dunpipshop,Mid-market,Hollis Stavworth,,no,,,,,711,,
+A0859,Ellazinkitchen,SMB,Yeso Elmridge,,no,,,,,2,,
+A0860,Camgildental,SMB,Oro Caldridge,,no,,,,,64,,
+A0861,Pipyewkitchen,SMB,Oro Caldridge,4224,yes,Core seat,44,25,Starter,54,2027-01-12,Yellow
+A0862,Junhapfitness,SMB,Fenn Stavworth,,no,,,,,33,,
+A0863,Piphapclinic,SMB,Fenn Stavworth,660,yes,Core seat; Payroll sync add-on,5,3,Plus,8,2027-07-23,Green
+A0864,Froellabuilders,Mid-market,Rue Yarlworth,63264,yes,Core seat,659,374,Starter,761,2026-12-03,Green
+A0865,Pipdunkitchen,SMB,Oro Caldridge,,no,,,,,17,,
+A0866,Tibrookfitness,Mid-market,Hollis Stavworth,20160,yes,Core seat,210,146,Starter,219,2027-03-29,Green
+A0867,Belgildental,SMB,Fenn Stavworth,,no,,,,,92,,
+A0868,Munhaplaw,Mid-market,Tove Quenden,17179,yes,Core seat; Payroll sync add-on,141,78,Starter,165,2027-03-21,Green
+A0869,Wobyewshop,SMB,Fenn Stavworth,2508,yes,Core seat; Payroll sync add-on,11,6,Starter,15,2027-09-17,Green
+A0870,Wobcambakery,SMB,Cato Brinwick,,no,,,,,4,,
+A0871,Pipellabakery,Mid-market,Rue Yarlworth,57960,yes,Core seat,652,635,Starter,794,2027-08-23,Green
+A0872,Nestbelfitness,SMB,Cato Brinwick,5952,yes,Core seat,62,34,Plus,91,2027-06-17,Green
+A0873,Vimlopstudio,Mid-market,Yara Yarlholt,,no,,,,,327,,
+A0874,Muntiblaw,SMB,Bex Ashwick,756,yes,Core seat,9,2,Plus,12,2027-07-19,Yellow
+A0875,Vimjunco,SMB,Cato Brinwick,,no,,,,,5,,
+A0876,Camjunlaw,SMB,Bex Ashwick,,no,,,,,5,,
+A0877,Hapgilbakery,SMB,Tove Kellworth,,no,,,,,5,,
+A0878,Frorooklaw,SMB,Bex Ashwick,,no,,,,,92,,
+A0879,Sudmunclinic,Mid-market,Yara Yarlholt,40435,yes,Core seat,450,301,Plus,475,2027-08-18,Green
+A0880,Munlopbakery,SMB,Fenn Stavworth,371,yes,Core seat; Payroll sync add-on,3,1,Starter,2,2027-01-29,Green
+A0881,Junnestfitness,SMB,Oro Caldridge,,no,,,,,8,,
+A0882,Yewellafitness,SMB,Fenn Stavworth,,no,,,,,28,,
+A0883,Vimpipfitness,SMB,Yeso Elmridge,3648,yes,Core seat,38,32,Plus,39,2027-05-26,Yellow
+A0884,Wobmunkitchen,SMB,Bex Ashwick,8085,yes,Core seat,88,77,Starter,91,2027-08-22,Green
+A0885,Camhapfitness,SMB,Yeso Elmridge,,no,,,,,58,,
+A0886,Rookzinfitness,SMB,Fenn Stavworth,3456,yes,Core seat,36,31,Plus,37,2027-08-11,Yellow
+A0887,Ellavimfitness,SMB,Cato Brinwick,,no,,,,,6,,
+A0888,Zinvimkitchen,Mid-market,Yara Yarlholt,20364,yes,Core seat,224,140,Plus,235,2027-08-10,Green
+A0889,Kipjunbuilders,SMB,Cato Brinwick,768,yes,Core seat,8,5,Starter,9,2027-09-24,Green
+A0890,Rookjunkitchen,Mid-market,Tove Quenden,,no,,,,,723,,
+A0891,Rookyewkitchen,SMB,Tove Kellworth,,no,,,,,33,,
+A0892,Belzindental,Mid-market,Yara Yarlholt,,no,,,,,336,,
+A0893,Camgilstudio,Mid-market,Rue Yarlworth,13085,yes,Core seat; Payroll sync add-on,115,84,Plus,139,2026-12-05,Green
+A0894,Belmundental,SMB,Jem Paskworth,,no,,,,,44,,
+A0895,Wobzinclinic,SMB,Tove Kellworth,,no,,,,,31,,
+A0896,Sudzinkitchen,SMB,Fenn Stavworth,2016,yes,Core seat,21,16,Plus,27,2027-02-01,Green
+A0897,Sudhapfitness,Mid-market,Tove Quenden,,no,,,,,109,,
+A0898,Nesthapbuilders,SMB,Fenn Stavworth,,no,,,,,16,,
+A0899,Vimcamfitness,SMB,Fenn Stavworth,,no,,,,,2,,
+A0900,Campipbakery,SMB,Fenn Stavworth,,no,,,,,15,,
+A0901,Nestyewco,SMB,Nim Paskmore,,no,,,,,64,,
+A0902,Sudlopkitchen,SMB,Tove Kellworth,960,yes,Core seat,10,8,Starter,16,2027-02-14,Green
+A0903,Vimkipstudio,SMB,Fenn Stavworth,,no,,,,,4,,
+A0904,Nestjundental,SMB,Fenn Stavworth,,no,,,,,18,,
+A0905,Zinbelkitchen,SMB,Yeso Elmridge,396,yes,Core seat; Payroll sync add-on,3,2,Starter,5,2027-05-22,Green
+A0906,Pipzinco,SMB,Fenn Stavworth,,no,,,,,7,,
+A0907,Ellagilclinic,SMB,Cato Brinwick,3036,yes,Core seat; Payroll sync add-on,12,9,Starter,18,2027-06-05,Green
+A0908,Zinnestkitchen,SMB,Jem Paskworth,3960,yes,Core seat; Payroll sync add-on,30,24,Starter,32,2027-07-29,Green
+A0909,Hapnestfitness,Mid-market,Rue Yarlworth,13705,yes,Core seat,154,137,Starter,156,2027-07-20,Green
+A0910,Hapyewstudio,SMB,Nim Paskmore,503,yes,Core seat,6,5,Starter,8,2027-05-04,Green
+A0911,Rookdundental,SMB,Tove Kellworth,,no,,,,,12,,
+A0912,Lopzinlaw,SMB,Tove Kellworth,1188,yes,Core seat; Payroll sync add-on,9,8,Plus,10,2027-07-24,Green
+A0913,Munnestfitness,SMB,Fenn Stavworth,5280,yes,Core seat,55,47,Starter,90,2027-04-17,Green
+A0914,Yewcambakery,SMB,Fenn Stavworth,4992,yes,Core seat,52,65,Plus,58,2027-09-17,Yellow
+A0915,Tibwobclinic,SMB,Nim Paskmore,,no,,,,,2,,
+A0916,Camjundental,SMB,Fenn Stavworth,,no,,,,,5,,
+A0917,Junnestclinic,Mid-market,Tove Quenden,,no,,,,,473,,
+A0918,Cambelco,Mid-market,Hollis Stavworth,,no,,,,,310,,
+A0919,Rooknestco,Mid-market,Yara Yarlholt,,no,,,,,198,,
+A0920,Junelladental,SMB,Nim Paskmore,,no,,,,,25,,
+A0921,Lopellastudio,SMB,Tove Kellworth,,no,,,,,26,,
+A0922,Zinellaco,SMB,Jem Paskworth,,no,,,,,2,,
+A0923,Gilhapstudio,SMB,Fenn Stavworth,6183,yes,Core seat; Payroll sync add-on,49,68,Plus,52,2027-04-11,Green
+A0924,Gilhapkitchen,SMB,Nim Paskmore,4032,yes,Core seat,42,31,Starter,56,2027-05-30,Green
+A0925,Sudbellaw,SMB,Nim Paskmore,,no,,,,,78,,
+A0926,Belpipclinic,Mid-market,Hollis Stavworth,,no,,,,,898,,
+A0927,Kipjunbakery,SMB,Fenn Stavworth,,no,,,,,8,,
+A0928,Junpipdental,SMB,Fenn Stavworth,,no,,,,,16,,
+A0929,Tibsuddental,SMB,Oro Caldridge,,no,,,,,5,,
+A0930,Lopbelbuilders,SMB,Oro Caldridge,,no,,,,,97,,
+A0931,Sudnestclinic,SMB,Bex Ashwick,1457,yes,Core seat; Payroll sync add-on,13,12,Plus,18,2027-03-10,Green
+A0932,Kipnestkitchen,SMB,Bex Ashwick,660,yes,Core seat; Payroll sync add-on,5,3,Plus,6,2027-01-14,Green
+A0933,Camvimstudio,SMB,Yeso Elmridge,7457,yes,Core seat,80,49,Starter,85,2027-09-05,Yellow
+A0934,Nestlopbuilders,Mid-market,Yara Yarlholt,31781,yes,Core seat,342,297,Plus,410,2027-07-01,Green
+A0935,Lopgildental,SMB,Oro Caldridge,655,yes,Core seat,7,6,Starter,11,2027-10-25,Green

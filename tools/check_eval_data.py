@@ -126,6 +126,35 @@ class Checker:
                 bad.append(f"{col} {got!r}, expected {want}")
         return not bad, f"{name}: " + ("; ".join(bad) if bad else ", ".join(f"{k} {v}" for k, v in c["expect"].items()))
 
+    def c_csv_table(self, c):
+        """Every row of an expected CSV (in evals/<company>/) against the output: the same keys, once each, and the
+        same `columns`. `only` keeps the expected rows to compare; an expected "?" is not compared."""
+        want = {r[c["key"]]: r for r in read_csv(os.path.join(self.eval, c["expected"])) if self._match(r, c.get("only"))}
+        got = {}
+        for r in self.file(c["file"]):
+            got.setdefault(r.get(c["key"]), []).append(r)
+        bad = [f"{k} missing" for k in want if k not in got] + [f"{k} not expected" for k in got if k not in want]
+        bad += [f"{k} listed {len(v)} times" for k, v in got.items() if len(v) > 1]
+        compared = 0
+        for k, w in want.items():
+            for col in c["columns"] if k in got else []:
+                if w[col] == "?":
+                    continue
+                compared += 1
+                a, b = w[col], got[k][0].get(col)
+                try:
+                    same = abs(float(a) - float(b)) <= 0.005
+                except (TypeError, ValueError):
+                    same = b is not None and norm(a) == norm(b)
+                if not same:
+                    bad.append(f"{k} {col} {b!r}, expected {a!r}")
+        return not bad and compared > 0, (f"{compared} values in {len(want)} rows of {c['file']}"
+                                          + (f"; {len(bad)} wrong: " + "; ".join(bad[:5]) if bad else " match"))
+
+    def c_csv_count(self, c):
+        n = sum(self._match(r, c["where"]) for r in self.file(c["file"]))
+        return n == c["count"], f"{'/'.join(c['where'].values())}: {n} rows, expected {c['count']}"
+
     def c_csv_absent(self, c):
         rows = self.file(c["file"])
         bad = [r.get(c["key"]) for r in rows if r.get(c["key"]) in c["ids"]
