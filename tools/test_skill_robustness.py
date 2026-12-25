@@ -172,6 +172,13 @@ class Mutation(unittest.TestCase):
             fh.write('def f(a):\n    return "x" + a + f"{a}"\n')
         self.assertFalse([c for c in M.candidates(self.path) if c[3] == "Add -> Sub"])
 
+    def test_the_copy_keeps_a_skill_s_own_bench_folder(self):
+        # partner-deals' tests read skills/revops-partner-deals/bench; only the repo's own bench/ and out/ are left out.
+        with tempfile.TemporaryDirectory() as t:
+            M.copy_repo(os.path.join(t, "r"))
+            self.assertTrue(os.path.isdir(os.path.join(t, "r", "skills", "revops-partner-deals", "bench")))
+            self.assertFalse(os.path.exists(os.path.join(t, "r", "bench")))
+
     def test_shared_helpers_and_tests_are_never_mutated(self):
         scripts = os.path.join(self.tmp.name, "scripts")
         os.makedirs(scripts)

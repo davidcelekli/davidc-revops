@@ -82,19 +82,24 @@ separately and don't count.
 
 ### Speed and memory (ashgrove, 1x / 10x / 100x)
 
-The slowest skills at 100x (about 800,000 input rows across all files):
+These numbers come from the first weekly run on a GitHub runner, after the icp-scoring and renewals fixes. The 100x
+run reads about 800,000 input rows across all files. The skills that read the scaled tables:
 
 | Run | 1x | 10x | 100x | Peak memory at 100x | Growth exponent |
 |---|---:|---:|---:|---:|---:|
-| pipeline-forecast | 3.7 s | 29.3 s | 365 s | 337 MB | 1.10 |
-| renewals (before the fix) | 2.6 s | 18.0 s | 417 s | 370 MB | 1.37 |
-| stage-conversion | 2.5 s | 32.4 s | 221 s | 314 MB | 0.83 |
-| crm-data-audit | 1.7 s | 18.6 s | 156 s | 455 MB | 0.92 |
-| deal-desk | 1.5 s | 13.6 s | 97 s | 166 MB | 0.85 |
-| icp-scoring (after the fix) | 1.5 s | 9.0 s | 79 s | | |
+| pipeline-forecast | 0.5 s | 2.7 s | 27.6 s | 278 MB | 1.01 |
+| deal-journeys | 0.4 s | 2.4 s | 23.1 s | 252 MB | 0.99 |
+| crm-data-audit | 0.3 s | 1.2 s | 13.5 s | 339 MB | 1.05 |
+| renewals | 0.3 s | 1.2 s | 12.5 s | 301 MB | 1.03 |
+| icp-scoring | 0.2 s | 1.1 s | 10.6 s | 90 MB | 0.99 |
+| deal-desk | 0.3 s | 0.9 s | 7.9 s | 116 MB | 0.93 |
 
-These times come from a heavily loaded machine. Read the ratios, not the absolute seconds. Skills that don't read
-the scaled tables (cpq, contract-extract, the dashboards over small summaries) stay flat.
+- **Before the fixes.** On a loaded local machine, icp-scoring timed out at 100x after 15 minutes, and renewals
+  took 417 s with an exponent of 1.37. Every skill now grows about linearly with its input.
+- **Flat skills.** Skills that don't read the scaled tables stay flat: cpq, contract-extract, territories and the
+  dashboards over small summaries.
+- **Expected refusals.** Two runs exit 1 at every size. They are bench cases where the skill should refuse its
+  input: claim-check's pack and contract-extract's DOC004.
 
 ### Mutation testing (15 mutants per skill, seed 1)
 
