@@ -31,7 +31,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from check_shared_copies import SHARED_NAMES  # noqa: E402
 
-COPY_SKIP = {".git", "bench", "out", "node_modules", "__pycache__"}
+COPY_SKIP = {".git", "node_modules", "__pycache__"}   # at any depth
+ROOT_SKIP = {"bench", "out"}   # only at the repo root: a skill may keep its own bench/ folder
 
 CMP_SWAP = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq,
             ast.NotEq: ast.Eq, ast.In: ast.NotIn, ast.NotIn: ast.In, ast.Is: ast.IsNot, ast.IsNot: ast.Is}
@@ -131,8 +132,9 @@ def run_suite(scripts_dir, timeout, env):
 
 
 def copy_repo(dest):
-    def ignore(_d, names):
-        return [n for n in names if n in COPY_SKIP]
+    def ignore(d, names):
+        top = os.path.realpath(d) == os.path.realpath(ROOT)
+        return [n for n in names if n in COPY_SKIP or (top and n in ROOT_SKIP)]
     shutil.copytree(ROOT, dest, ignore=ignore, symlinks=True)
 
 
