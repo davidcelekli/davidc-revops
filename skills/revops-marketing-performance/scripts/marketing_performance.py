@@ -296,6 +296,8 @@ def read_table(path, kind):
                     break
                 except UnicodeDecodeError:
                     continue
+                except csv.Error as e:
+                    raise InputError(f"{name}: not a readable CSV ({e}); a file with NUL bytes is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
             if data is None:
                 raise InputError(f"{name}: not UTF-8 or Windows-1252 text; save it as UTF-8 CSV")
     except OSError as e:
@@ -1114,7 +1116,8 @@ def compare_channels(pool, leads, start, end, cfg, money_ok):
         lost = [o for o in os_ if o["st"] == "lost"]
         closed = len(won) + len(lost)
         cyc = [(o["closed"] - o["created"]).days for o in won if o["closed"] and o["created"] and o["closed"] >= o["created"]]
-        acv = statistics.mean([o["amount_value"] for o in won if o["amount_value"] is not None]) if won and money_ok else None
+        won_amounts = [o["amount_value"] for o in won if o["amount_value"] is not None]
+        acv = statistics.mean(won_amounts) if won_amounts and money_ok else None   # every won amount unreadable: no average
         med = statistics.median(cyc) if cyc else None
         wr = len(won) / closed if closed else None
         idx = (wr * acv / max(med, 1)) if (wr is not None and acv is not None and med is not None) else None

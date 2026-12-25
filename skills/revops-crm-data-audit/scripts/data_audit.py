@@ -443,7 +443,10 @@ def read_csv_rows(path, heads=None):
                                  "and re-run")
             fallback += 1
     reader = csv.DictReader(io.StringIO("".join(lines), newline=""))
-    data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in reader]
+    try:
+        data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in reader]
+    except csv.Error as e:
+        raise InputError(f"{os.path.basename(path)}: not a readable CSV ({e}); a file with NUL bytes is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
     if heads is not None:
         heads.update({norm_header(h): h for h in reader.fieldnames or [] if h})
     if fallback:

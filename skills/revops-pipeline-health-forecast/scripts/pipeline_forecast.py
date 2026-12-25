@@ -1426,7 +1426,7 @@ def waterfall(start, end, outcomes, qs, qe):
     def in_scope(r):
         return r and r["status"] == "open" and r["close"] and qs <= r["close"] <= qe and r.get("category") != "omitted"
     w = Counter()
-    for oid in set(start) | set(end) | set(outcomes):
+    for oid in sorted(set(start) | set(end) | set(outcomes), key=str):  # fixed order: float sums must not vary by run
         s_row, e_row = start.get(oid), end.get(oid)
         s = s_row["amount"] if in_scope(s_row) else 0
         e = e_row["amount"] if in_scope(e_row) else 0
