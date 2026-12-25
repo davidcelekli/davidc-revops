@@ -287,6 +287,9 @@ def read_table(path, kind):
                     for r in raw[1:]]
         else:
             data = head = None
+            with open(path, "rb") as fh:   # Python 3.13's csv reads NUL bytes without an error
+                if b"\x00" in fh.read(4096):
+                    raise InputError(f"{name}: has NUL bytes, so it is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
             for enc in ("utf-8-sig", "cp1252"):
                 try:
                     with open(path, newline="", encoding=enc) as fh:

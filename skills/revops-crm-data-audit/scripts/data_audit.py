@@ -431,6 +431,8 @@ def read_csv_rows(path, heads=None):
         raw = fh.read()
     if raw.startswith(b"\xef\xbb\xbf"):
         raw = raw[3:]
+    if b"\x00" in raw[:4096]:   # Python 3.13's csv reads NUL bytes without an error
+        raise InputError(f"{os.path.basename(path)}: has NUL bytes, so it is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
     lines, fallback = [], 0
     for b in raw.splitlines(keepends=True):
         try:

@@ -175,6 +175,9 @@ def read_table(path, kind):
         data = [{head[i]: ("" if v is None else str(v)) for i, v in enumerate(r) if i < len(head)}
                 for r in rows[1:] if any(v not in (None, "") for v in r)]
     else:
+        with open(path, "rb") as fh:   # Python 3.13's csv reads NUL bytes without an error
+            if b"\x00" in fh.read(4096):
+                raise InputError(f"{path}: has NUL bytes, so it is usually saved as UTF-16 (\"Unicode text\"): save it as CSV UTF-8")
         for enc in ("utf-8-sig", "cp1252"):   # Excel on Windows saves CSV as Windows-1252
             try:
                 with open(path, newline="", encoding=enc) as fh:
