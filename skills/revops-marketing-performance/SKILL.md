@@ -151,6 +151,10 @@ Use a randomized holdout when feasible. If using difference-in-differences, insp
 
 When an incrementality test depends on attribution or spend linkage, assign the reconciled baseline to a named functional lead and tie it to the launch cutoff. Name who reviews mature outcomes against the guardrail and who can hold, scale or stop spend.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 `marketing-report/`: `report.md`, `marketing_summary.json` (every finding with id, severity, metric, definition,

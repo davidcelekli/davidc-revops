@@ -238,6 +238,10 @@ Check control operation separately from control design. Sample complete intake, 
 
 For a bid or quote with independent commercial, technical and eligibility checks, give each required artifact an accountable lead and deadline. Name the bid decision owner explicitly, including who decides to proceed once inputs clear and who stops the bid when a requirement remains unresolved.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 Hand back the `deal-desk-report/` folder and a summary in chat:

@@ -180,6 +180,10 @@ When auditing enrichment or leased assets, pair effective dates and source confi
 
 Report the eligible population and coverage before interpreting defect-rate changes. For an automation-caused incident, preserve the timeline, identify the affected records, assign remediation and retest recurrence after rollout.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 Hand back the `data-audit/` folder and a summary in chat:

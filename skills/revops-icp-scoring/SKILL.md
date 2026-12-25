@@ -166,6 +166,10 @@ Keep buyer coverage, account fit and engagement as separate inputs. A buying gro
 
 Freeze fit features at the point they would have been available to the seller and evaluate on later matured accounts. Compare against a simple segmentation baseline and report coverage, drift and segments where the score does not separate outcomes.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 Hand back the `icp-report/` folder and a summary in chat:

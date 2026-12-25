@@ -182,6 +182,10 @@ report and never followed.
 
 Compare scenarios at fixed staffing dates and separate target, modeled capacity and credit. Reconcile baseline bookings, compensation rules and ramp assumptions. Test overlay and shared credit without counting the underlying booking twice.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 `quota-report/`:

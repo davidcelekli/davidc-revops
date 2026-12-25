@@ -214,6 +214,10 @@ Prioritize review for fields where call-based extraction can mistake a possibili
 
 For consequential updates, check recorded evidence, reviewer authority and rollback before a write. Track approval and correction by field and escalate recurring errors. This is a local application of NIST AI RMF principles.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 - **`report.md`**:

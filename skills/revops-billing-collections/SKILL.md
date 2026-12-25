@@ -164,6 +164,10 @@ Trace each payment to one invoice balance using entity, currency and value date.
 
 If an invoice hinges on entity mapping, a credit disposition or a disputed usage rate, name the accountable role that signs off each blocking input and when it is due. Assign the first baseline and follow-up review as well as the invoice release or continued hold decision.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 `billing-report/`: `report.md`, `findings.csv` (id, kind, subject, currency, amount, evidence, definition,

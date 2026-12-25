@@ -146,6 +146,10 @@ For mixed inbound, outbound and outsourced teams, replay an inbound event on an 
 
 Test routing changes on an eligible, bounded cohort. Pair faster routing with sales acceptance and suppression of duplicate contact. Time and classify assignment, acknowledgement and qualifying response separately.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 `lead-lifecycle-report/`: `report.md`, `findings.csv` (id, check, severity, subject, metric, definition,

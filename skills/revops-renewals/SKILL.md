@@ -229,6 +229,10 @@ Carry the customer’s onboarding success measures into business reviews and ren
 
 Use the Brier score only for numeric probabilities on mature outcomes, then compare to a base-rate forecast and report calibration by band and coverage. Measure effects of intervention separately. Distinguish payment recovery, resumed pauses and reactivation of fully canceled customers.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 `renewals-report/`: `report.md` (missed notice windows, notices due soon, accounts needing action,
