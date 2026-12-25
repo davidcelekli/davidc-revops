@@ -39,6 +39,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
+      - name: Install openpyxl, so the Excel-input tests run instead of skipping
+        run: python -m pip install openpyxl==3.1.5
       - name: Run every skill's tests and the shared-copy check
         run: tools/run_tests.sh
       - name: Check benchmark smoke and case integrity
