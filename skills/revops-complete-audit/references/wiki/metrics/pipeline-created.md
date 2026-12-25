@@ -58,7 +58,7 @@ Open data on pipeline created is thin; most published figures are conversion rat
 | Cohort | Value | Date and sample | Source | Evidence type |
 |---|---|---|---|---|
 | Stage-2 opportunity to close | 10–25% typical (16% in his worked funnel), so about $4–10 of stage-2 pipeline per $1 won (multiple computed here) | 2022, one practitioner's experience | Kellogg[^kzero] | practitioner |
-| Timing of conversion | about 8% of stage-2 ARR converts in the current quarter, about 9% more in the next; varies by week of quarter | 2022, one practitioner's data | Kellogg[^kzero] | practitioner |
+| Timing of conversion (illustration) | Kellogg's example of what a consistent stage-2 definition lets you say: 8% of stage-2 ARR converts in the current quarter, 9% more in the next; varies by week of quarter | 2022, illustrative example, no dataset | Kellogg[^kzero] | practitioner |
 | Deals created inside the quarter | 5 of 56 deals closed in one quarter were created after its week 3; 25 more were pulled in from later quarters | 2017, one company | Kellogg[^ktri17] | practitioner |
 | Pipeline per SDR | median $4.6M a year ($384K a month) | published 2025-12, 54 B2B SaaS companies | HockeyStack[^hockey] | vendor |
 | Target-setting buffer | goals adding to 110 opportunities against a need of 100 when relying on a new source | 2021, one practitioner | Kellogg[^kfour] | practitioner |
@@ -68,7 +68,7 @@ Pipeline per SDR from other surveys is on [Pipeline per SDR](pipeline-per-sdr.md
 ## What good looks like
 
 - Value and count are reported together by source, segment and deal type, so one large deal can't hide a fall in volume.[^kzero][^kfour]
-- Opportunities are created at $0 and get a value once it has been discussed with the customer, at the latest by stage 3.[^kzero]
+- Opportunities are created at $0 and get a value only once it has been discussed with the customer.[^kzero]
 - Each period's figure is dated by created date, and the qualified-stage value is stamped, as GitLab does.[^gitlabstages]
 - A pace line by source is watched through the period, not only at the end.[^workato]
 - **By company type:** velocity businesses with cycles near 25 days track pipeline by month rather than quarter;[^kprog] enterprise cycles average 19 weeks and reach 24 weeks for $100K+ deals,[^iconiq] so pipeline created this quarter mostly supports next quarter's bookings.[^unsourced] Expansion and renewal pipeline is reported apart from new business.[^gitlabstages]

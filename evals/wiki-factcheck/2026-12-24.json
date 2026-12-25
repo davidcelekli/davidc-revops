@@ -1,0 +1,1599 @@
+[
+ {
+  "id": "FC001",
+  "page": "cases/public-m4-forecast-benchmarks.md",
+  "claim": "- **What carries over:** Compare any forecasting method with a simple benchmark on the same horizon and under the same evaluation rules, as M4 did across 100,000 time series.[^public-record]",
+  "sources": [
+   "/sources/m4-forecast-benchmarks.md"
+  ],
+  "verdict": "supported",
+  "evidence": "ScienceDirect returned 403 to a direct fetch. RePEc abstract: point forecasts and prediction intervals on a much larger set of series. Search-index excerpts of the paper's full text (ResearchGate, ScienceDirect) show 100,000 series, benchmarks such as Naive 2 and Comb, and relative accuracy measures. The full paper was not read end to end.",
+  "fix": null,
+  "checked": "https://www.sciencedirect.com/science/article/pii/S0169207019301128 (403; search excerpt) ; https://econpapers.repec.org/RePEc:eee:intfor:v:36:y:2020:i:1:p:54-74 ; https://www.researchgate.net/publication/334578434_The_M4_Competition_100000_time_series_and_61_forecasting_methods (search excerpt)"
+ },
+ {
+  "id": "FC002",
+  "page": "areas/renewals-expansion.md",
+  "claim": "Expansion's share of new ARR grows with scale: 15% under $1M ARR, 34% at $5–20M and 60% above $50M in one VC-published, self-reported survey; the firm's own blog calls the same figures a share of total revenue, so the base is unconfirmed (see [Expansion rate](../metrics/expansion-rate.md)).[^highalpha] Larger commitments often earn deeper discounts.",
+  "sources": [
+   "/sources/high-alpha-2025.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Report chart: expansion as % of net new ARR is 15 (<$1M), 23, 34 ($5-20M), 40, 60 (>$50M); survey of 800+. The blog calls expansion a share of total revenue but gives only 23%, 34% and 40%; no 15% or 60% (over $50M it says expansion surpasses new-customer revenue).",
+  "fix": "Expansion's share of new ARR grows with scale: 15% under $1M ARR, 34% at $5–20M and 60% above $50M in one VC-published, self-reported survey; the firm's own blog calls the middle-band figures (23%, 34%, 40%) a share of total revenue, so the base is unconfirmed (see [Expansion rate](../metrics/expansion-rate.md)).[^highalpha] Larger commitments often earn deeper discounts.",
+  "checked": "https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf"
+ },
+ {
+  "id": "FC003",
+  "page": "connective/gtm-planning-quotas.md",
+  "claim": "- Quotas are not changed to make a re-forecast fit.[^a16zcomp]",
+  "sources": [
+   "/sources/a16z-sales-comp-2015.md"
+  ],
+  "verdict": "error",
+  "evidence": "The article never mentions quotas, forecasts or re-forecasting (full text searched). It says never to change a comp plan already put forth, e.g. by clawing back commissions mid-year. Alternative: keep the original sentence and replace the footnote with [^unsourced].",
+  "fix": "- Comp plans already announced are not changed mid-year.[^a16zcomp]",
+  "checked": "https://a16z.com/sales-compensation-beware-you-get-what-you-ask-for/"
+ },
+ {
+  "id": "FC004",
+  "page": "failure-modes/plan-not-reforecast.md",
+  "claim": "- Quotas change only through written relief rules, not to make a forecast fit.[^a16zcomp]",
+  "sources": [
+   "/sources/a16z-sales-comp-2015.md"
+  ],
+  "verdict": "error",
+  "evidence": "No quotas, forecasts or relief rules anywhere in the article; it only says never to change an announced comp plan. 'Written relief rules' is unsupported. The same attribution appears at line 55 of the page. Alternative: keep the sentence with [^unsourced]. Line 55 of the page cites a16z for the written relief rule too.",
+  "fix": "- Do not change announced comp plans mid-year.[^a16zcomp]",
+  "checked": "https://a16z.com/sales-compensation-beware-you-get-what-you-ask-for/"
+ },
+ {
+  "id": "FC005",
+  "page": "metrics/accounts-per-rep.md",
+  "claim": "| LinkedIn account directors | 5 to 60+ accounts | 2023 paper | [^li] | company |",
+  "sources": [
+   "/sources/linkedin-account-prioritizer-2023.md"
+  ],
+  "verdict": "supported",
+  "evidence": "2023 arXiv paper (KDD '23): depending on account size, an account director can have 5 to 60+ accounts.",
+  "fix": null,
+  "checked": "https://arxiv.org/pdf/2306.07464"
+ },
+ {
+  "id": "FC006",
+  "page": "cases/public-peninsula-performance-lead-allocation.md",
+  "claim": "Peninsula Business Services sells through field salespeople supported by telesales staff, paid commission on new business, and allocates premier leads and company seminars to its sellers.[^tarbuck] The claimant was a long-serving field salesman; he resigned on 7 July 2014 and brought claims including constructive unfair dismissal.[^tarbuck]",
+  "sources": [
+   "/sources/tarbuck-v-peninsula-2017.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Judgment: claimant started 4 January 1999 as a salesman (field sales), resigned 7 July 2014; claims include constructive unfair dismissal; commission on new business; telesales support, premier leads and company seminars allocated.",
+  "fix": null,
+  "checked": "https://assets.publishing.service.gov.uk/media/5a09aa4aed915d0adcdf46a6/Mr_L_Tarbuck_v_Peninsula_Business_Services_Ltd_24040562017_Judgment_and_Reasons.pdf"
+ },
+ {
+  "id": "FC007",
+  "page": "metrics/net-promoter-score.md",
+  "claim": "- **Report beside it:** number of responses, response rate, and whether a third party ran the survey; reported scores often leave these out.[^bain3]",
+  "sources": [
+   "/sources/bain-net-promoter-3-0-2021.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Bain: reports omit how many were surveyed, response rates and whether a third party ran the research. Read from Bain's web version, which links to a fuller HBR article not read.",
+  "fix": null,
+  "checked": "https://bain.com/insights/net-promoter-3-0"
+ },
+ {
+  "id": "FC008",
+  "page": "metrics/net-promoter-score.md",
+  "claim": "- NPS is not tied to frontline bonuses, which led staff to chase scores; surveys are anonymous or run by a third party to limit coaching and response bias.[^bain3]",
+  "sources": [
+   "/sources/bain-net-promoter-3-0-2021.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Bain: linking scores to frontline bonuses made staff care more about scores; mentions missing third-party double-blind research and biases of non-anonymised surveys. The anonymity/third-party remedy is a fair inference rather than a stated rule.",
+  "fix": null,
+  "checked": "https://bain.com/insights/net-promoter-3-0"
+ },
+ {
+  "id": "FC009",
+  "page": "cases/public-duolingo-streak-revival.md",
+  "claim": "In 2017 its data team defined a resurrected user as one inactive for 30 days or more who then returns, and found that on a given day roughly 5% of users came back after 30 or more days away.[^duoblog]",
+  "sources": [
+   "/sources/duolingo-resurrected-users-2017.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Post of 30 August 2017 (author Conor Walsh, helped by Analytics and Learning teams): inactive 30+ days then returns; about 5% of daily users (DAU) are resurrected on a given day. It does not say a 'data team' defined this.",
+  "fix": "In 2017 Duolingo defined a resurrected user as one inactive for 30 days or more who then returns, and found that on a given day roughly 5% of daily active users were returning after 30 or more days away.[^duoblog]",
+  "checked": "https://blog.duolingo.com/back-from-the-brink-what-duolingo-learned-about-its-resurrected-users"
+ },
+ {
+  "id": "FC010",
+  "page": "metrics/marketing-roi.md",
+  "claim": "- The attribution window is longer than the sales cycle: ICONIQ's 2026 survey puts the average B2B software cycle at 19 weeks and up to 24 for deals of $100K or more, against marketers who expect results within two weeks.[^iconiq26][^b2bi]",
+  "sources": [
+   "/sources/linkedin-b2b-institute-95-5.md",
+   "/sources/iconiq-gtm-2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "ICONIQ report PDF (linked from the page): average cycle 19 weeks in H2 2025 (25 in H1 2025, 23 in 2024); $100K+ ACV 24 weeks. LinkedIn: 96% of B2B marketers expected the main campaign effect within two weeks.",
+  "fix": null,
+  "checked": "https://cdn.prod.website-files.com/65d0d38fc4ec8ce8a8921654/69c36701128b86b93599945d_ICONIQ_Analytics%20_The_State_of_GTM_in_2026.pdf ; https://business.linkedin.com/it/it/advertise/resources/b2b-institute/b2b-research/trends/95-5-rule"
+ },
+ {
+  "id": "FC011",
+  "page": "metrics/average-contract-value.md",
+  "claim": "- **Multi-year contracts.** Use the yearly value, not the total: a 36-month $6,000 contract is $2,000 of ACV.[^cmacv] Total contract value covers the whole term and sometimes includes one-time fees.[^stripeacv]",
+  "sources": [
+   "/sources/chartmogul-acv-guide-2020.md",
+   "/sources/stripe-acv-guide-2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "ChartMogul: 36-month $6,000 contract gives ACV $2,000. Stripe: TCV covers the full duration, sometimes including one-time fees.",
+  "fix": null,
+  "checked": "https://chartmogul.com/blog/annual-contract-value/ ; https://stripe.com/resources/more/annual-contract-value-acv-in-saas"
+ },
+ {
+  "id": "FC012",
+  "page": "metrics/expansion-rate.md",
+  "claim": "**Where sources disagree.** High Alpha's 15–60% (2025) and the 19% from 2017 measure different bases and years and cannot be compared directly; High Alpha's own blog describes the same band figures as a share of total revenue rather than of net new ARR.[^highalpha][^highalphablog][^chartmogulexp]",
+  "sources": [
+   "/sources/chartmogul-expansion-refresher-2018.md",
+   "/sources/high-alpha-2025.md",
+   "/sources/high-alpha-expansion-revenue-2026.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Report: 15-60% of net new ARR. ChartMogul (2018): median 19% of ARR from upsells/expansion, 2017 survey. High Alpha blog gives only 23%, 34% and 40% as shares of total revenue, not the 15% or 60% ends.",
+  "fix": "**Where sources disagree.** High Alpha's 15–60% (2025) and the 19% from 2017 measure different bases and years and cannot be compared directly; High Alpha's own blog describes the 23%, 34% and 40% band figures as a share of total revenue rather than of net new ARR.[^highalpha][^highalphablog][^chartmogulexp]",
+  "checked": "https://chartmogul.com/blog/saas-metrics-refresher-expansion/ ; https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf ; https://www.highalpha.com/blog/how-expansion-revenue-drives-sustainable-saas-growth"
+ },
+ {
+  "id": "FC013",
+  "page": "cases/public-merrill-lynch-account-distribution.md",
+  "claim": "- Merrill Lynch agreed in August 2013 to settle for $160 million.[^nbc] The court approved the settlement on 6 December 2013; its programmatic relief included changes to the distribution of accounts, coaching for African American advisors and a business development fund, for three years.[^chc]",
+  "sources": [
+   "/sources/clearinghouse-mcreynolds-merrill-settlement.md",
+   "/sources/nbc-merrill-160m-settlement-2013.md"
+  ],
+  "verdict": "supported",
+  "evidence": "NBC (28 August 2013): $160 million settlement. Clearinghouse: approved 6 December 2013; account distribution changes, coaching for African American advisors, business development fund; three years.",
+  "fix": null,
+  "checked": "https://clearinghouse.net/case/10706/ ; https://www.nbcnews.com/businessmain/merrill-lynch-agrees-settle-racial-bias-suit-160-million-8C11022530"
+ },
+ {
+  "id": "FC014",
+  "page": "metrics/net-promoter-score.md",
+  "claim": "- In B2B, several roles per account answer and the score is shown per account and by role, weighted by revenue when prioritising.[^cgauge]",
+  "sources": [
+   "/sources/customergauge-b2b-nps-benchmarks-2026.md"
+  ],
+  "verdict": "error",
+  "evidence": "The post says to survey several layers of decision-makers and users, treat non-response as a signal, tie account-level NPS to revenue and prioritise by revenue. It never says to show the score by role. Alternative: keep 'by role' as the wiki's own advice marked [^unsourced].",
+  "fix": "- In B2B, several roles per account answer and the score is shown per account, weighted by revenue when prioritising.[^cgauge]",
+  "checked": "https://customergauge.com/blog/b2b-nps-benchmarks-tying-revenue-to-your-experience-program"
+ },
+ {
+  "id": "FC015",
+  "page": "metrics/net-promoter-score.md",
+  "claim": "**Where sources disagree.** The two vendor datasets differ in who is counted (survey-tool customers against self-reported CX programmes), so a B2B median of 44 and sector averages of 34–65 are not comparable.[^survicate][^cgauge]",
+  "sources": [
+   "/sources/customergauge-b2b-nps-benchmarks-2026.md",
+   "/sources/survicate-nps-benchmarks-2026.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Survicate: B2B median 44 (survey-tool paid customers). CustomerGauge: self-reported B2B programmes; 65 is healthcare's 2026-survey figure (63 blended), 34 is telecoms' blended figure (54 in 2026). The 34-65 range mixes two bases, as the source's own summary does.",
+  "fix": "**Where sources disagree.** The two vendor datasets differ in who is counted (survey-tool customers against self-reported CX programmes), so a B2B median of 44 and sector figures from 34 (telecoms, blended) to 65 (healthcare, 2026 survey) are not comparable.[^survicate][^cgauge]",
+  "checked": "https://customergauge.com/blog/b2b-nps-benchmarks-tying-revenue-to-your-experience-program ; https://survicate.com/nps-benchmarks/"
+ },
+ {
+  "id": "FC016",
+  "page": "metrics/net-promoter-score.md",
+  "claim": "Relationship NPS on a fixed cycle (annual, six-monthly or quarterly), avoiding peak sales periods and the days after a specific purchase; transactional NPS after defined touchpoints such as onboarding or a support contact.[^qualtrics] In B2B, survey several layers of decision-makers and users in each account and treat a missing answer from a key stakeholder as a signal in itself.[^cgauge] Store responses on the contact and the account so they can be split by segment, tier and role.[^unsourced]",
+  "sources": [
+   "/sources/customergauge-b2b-nps-benchmarks-2026.md",
+   "/sources/qualtrics-relational-transactional-nps-2021.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Qualtrics: relational surveys annually, six-monthly or quarterly, avoiding peak sales and just after a purchase; transactional after onboarding, support contact etc. CustomerGauge: survey multiple layers; non-response is itself a signal.",
+  "fix": null,
+  "checked": "https://customergauge.com/blog/b2b-nps-benchmarks-tying-revenue-to-your-experience-program ; https://www.qualtrics.com/articles/customer-experience/transactional-vs-relational-nps/"
+ },
+ {
+  "id": "FC017",
+  "page": "cases/public-uipath-late-procurement-error.md",
+  "claim": "On 29 May 2024 it reported its first quarter of fiscal 2025, lowered its outlook and announced a change of CEO.[^uipath]",
+  "sources": [
+   "/sources/uipath-q1-fy2025-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Press release dated 29 May 2024: Q1 fiscal 2025 results, financial outlook, Enslin resigning and Dines returning as CEO. Call transcript: revised, lower guidance.",
+  "fix": null,
+  "checked": "https://d1io3yog0oux5.cloudfront.net/_7b4e204ac424a6b1b360d44a120294d2/uipath/db/1195/13787/webcast_transcript/UiPath+-+1Q+2025+-+Transcript.pdf ; https://d1io3yog0oux5.cloudfront.net/_30ed6d4c631297ef5e5f425d1fcae3df/uipath/news/2024-05-29_UiPath_Reports_First_Quarter_Fiscal_2025_343.pdf"
+ },
+ {
+  "id": "FC018",
+  "page": "failure-modes/comp-change-without-required-steps.md",
+  "claim": "A Dutch appeal court held that raising a sales-target threshold from 75% to 85% changed the level of pay, not the system, so no consent was needed; the duty to discuss targets first still applied.[^kpn]",
+  "sources": [
+   "/sources/kpn-works-council-2009-target-threshold.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Summary proceedings. Threshold for one target (new mobile subscriptions) went 75% to 85%; the court held the council had not shown this changed a remuneration system, so no consent right. A collective-agreement duty to discuss targets first did not imply consent. The court did not find it 'changed the level of pay'. Read through a search excerpt of the judgment and SBI Formaat's reproduction; direct fetch returned 403. The Alexandria Rechtspraak open-data snapshot did not hold this ECLI.",
+  "fix": "- Common snag: assuming every change needs works-council consent. A Dutch appeal court, in summary proceedings, held that the works council had not shown that raising one sales target's threshold from 75% to 85% changed the pay system, so it had no consent right; a collective-agreement duty to discuss targets with the council first did not create one.[^kpn]",
+  "checked": "data.rechtspraak.nl (403); https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:GHSGR:2009:BJ1417 (search excerpt); https://www.sbiformaat.nl/jurisprudentie/uitspraak-verhoging-ondergrens-bonus/"
+ },
+ {
+  "id": "FC019",
+  "page": "cases/public-air-canada-chatbot-liability.md",
+  "claim": "On 11 November 2022 a customer whose grandmother had just died asked it about bereavement fares before booking flights between Vancouver and Toronto.[^crt]",
+  "sources": [
+   "/sources/bccrt-moffatt-v-air-canada-2024.md"
+  ],
+  "verdict": "unavailable",
+  "evidence": "The tribunal decision returned 403 on both URLs, so the original was not read. Secondary accounts agree: McMillan gives 11 November 2022 for the death and the website visit that day; CBS News gives a Vancouver-Toronto trip. No contradiction found.",
+  "fix": null,
+  "checked": "https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do (403); https://mcmillan.ca/insights/a-word-of-caution-company-liable-for-misrepresentations-made-by-chatbot/ (search excerpt); https://www.cbsnews.com/news/aircanada-chatbot-discount-customer"
+ },
+ {
+  "id": "FC020",
+  "page": "cases/public-arca-territory-balance.md",
+  "claim": "The authors put it at up to 30 percent off target in one place and 20–25 percent in another, with some territories up to 25 percent off.[^arca]",
+  "sources": [
+   "/sources/lopez-perez-rios-mercado-arca-territory-2013.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Article: imbalances of up to 30% off target; 20-25% imbalance in customers and demand; previous design had territories up to 25% off.",
+  "fix": null,
+  "checked": "DOI leads to INFORMS; read a university-hosted copy of the published article: https://courses.ie.bilkent.edu.tr/ie479/wp-content/uploads/sites/16/2020/03/Embotelladoras-ARCA-Uses-Operations-Research-to-Improve-Territory-Design-Plans.pdf"
+ },
+ {
+  "id": "FC021",
+  "page": "cases/public-arca-territory-balance.md",
+  "claim": "- A mixed-integer model built 50 territories balanced on both customer count and demand, within 5 percent of target, while keeping compactness and staying close to the existing plan.[^arca]",
+  "sources": [
+   "/sources/lopez-perez-rios-mercado-arca-territory-2013.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Article: 50-territory, 5,000-unit instance balanced on customers and demand, all within 5%; compactness kept and differences from the existing plan penalised. Elsewhere it says 'within 10 percent (in some cases, within 5 percent)', so 5% is the illustrated instance.",
+  "fix": null,
+  "checked": "DOI leads to INFORMS; read a university-hosted copy of the published article: https://courses.ie.bilkent.edu.tr/ie479/wp-content/uploads/sites/16/2020/03/Embotelladoras-ARCA-Uses-Operations-Research-to-Improve-Territory-Design-Plans.pdf"
+ },
+ {
+  "id": "FC022",
+  "page": "cases/public-arca-territory-balance.md",
+  "claim": "- Territories drawn for convenience (here, compactness) drift out of balance on workload, and the people in them notice first.[^arca] The same pattern shows up in sales forces: ZS reported more than half the territories it studied at least 15% off the ideal workload.[^zs]",
+  "sources": [
+   "/sources/lopez-perez-rios-mercado-arca-territory-2013.md",
+   "/sources/sellingpower-zs-territory-balance.md"
+  ],
+  "verdict": "error",
+  "evidence": "ARCA paper pp.210, 213-214: hand-drawn designs weighted compactness, were up to 30% (elsewhere 20-25%) off target; some salesmen/drivers finished early, others very late, causing dissatisfaction. It does not say workers noticed it first, nor that territories drifted over time. ZS half checks out: 56% of territories significantly out of balance, at least 15% above or below ideal workload.",
+  "fix": "- Territories drawn for convenience (here, compactness) came out badly unbalanced on customers and demand, and the people in them ended shifts very early or very late, which caused dissatisfaction.[^arca] The same pattern shows up in sales forces: ZS reported more than half the territories it studied at least 15% off the ideal workload.[^zs]",
+  "checked": "https://courses.ie.bilkent.edu.tr/ie479/wp-content/uploads/sites/16/2020/03/Embotelladoras-ARCA-Uses-Operations-Research-to-Improve-Territory-Design-Plans.pdf (full-text copy; publisher returned 403) ; https://www.sellingpower.com/2010/02/02/5587/territorial-dominance-perfect-balance"
+ },
+ {
+  "id": "FC023",
+  "page": "failure-modes/comp-change-without-required-steps.md",
+  "claim": "- **European Union:** variable pay counts as pay under the pay transparency directive; pay-setting criteria must be accessible, objective and gender-neutral, and national laws were due by 7 June 2026.[^eupt]",
+  "sources": [
+   "/sources/eu-pay-transparency-directive-2023-970.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Art. 3(1)(a) pay includes complementary or variable components; art. 6(1) pay-setting criteria easily accessible, objective, gender neutral; art. 34(1) transposition by 7 June 2026.",
+  "fix": null,
+  "checked": "https://publications.europa.eu/resource/celex/32023L0970 (Publications Office copy of the same act)"
+ },
+ {
+  "id": "FC024",
+  "page": "cases/public-unity-runtime-fee.md",
+  "claim": "On 12 September 2023 it announced a Runtime Fee charged per game install, to take effect on 1 January 2024.[^gwo]",
+  "sources": [
+   "/sources/gameworldobserver-unity-runtime-fee-2023.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Report dated 12 September 2023: Runtime Fee per install, effective 1 January 2024.",
+  "fix": null,
+  "checked": "https://gameworldobserver.com/2023/09/12/unity-runtime-fee-explained-game-installs-changes-plans"
+ },
+ {
+  "id": "FC025",
+  "page": "cases/public-unity-runtime-fee.md",
+  "claim": "- The change added a new meter: a game owed the fee once it passed both a revenue and a lifetime install threshold ($200k and 200k installs on Personal and Plus; $1 million and 1 million installs on Pro and Enterprise).[^gwo]",
+  "sources": [
+   "/sources/gameworldobserver-unity-runtime-fee-2023.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Personal/Plus: $200k 12-month revenue and 200k lifetime installs; Pro/Enterprise: $1M and 1M; both must be met.",
+  "fix": null,
+  "checked": "https://gameworldobserver.com/2023/09/12/unity-runtime-fee-explained-game-installs-changes-plans"
+ },
+ {
+  "id": "FC026",
+  "page": "templates/reference-programme-policy.md",
+  "claim": "| Discount or credit in exchange for being a reference | allowed only if written into the contract; one consultant advises discounting only in exchange for something, such as a two-year reference.[^abel] If that customer is later quoted in public, the discount is a material connection to disclose[^ftc255] |",
+  "sources": [
+   "/sources/lenny-abel-founder-led-2024.md",
+   "/sources/ftc-endorsement-guides-16-cfr-255.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Transcript 01:00:54: discount is fine in exchange for something such as a design partner or a two-year reference, not just to close (she also allows a buffer for small business). 16 CFR 255.5(a) names free or discounted products as connections to disclose clearly when material and not reasonably expected by the audience. 'Only if written into the contract' is the template's own rule. The duty is conditional, so the claim's unconditional wording is slightly too strong.",
+  "fix": "| Discount or credit in exchange for being a reference | allowed only if written into the contract; one consultant advises discounting only in exchange for something, such as a two-year reference.[^abel] If that customer is later quoted in public, the discount can be a material connection that must be disclosed[^ftc255] |",
+  "checked": "https://github.com/ChatPRD/lennys-podcast-transcripts/blob/main/episodes/jen-abel/transcript.md ; https://www.law.cornell.edu/cfr/text/16/255.5 (eCFR redirected to a block page)"
+ },
+ {
+  "id": "FC027",
+  "page": "cases/public-gitlab-lead-ownership-rules.md",
+  "claim": "- Treat lead share as a setting that changes with ramp month, and keep it in step with quota.[^mr120463]",
+  "sources": [
+   "/sources/gitlab-mr-sdr-routing-levels-2023.md"
+  ],
+  "verdict": "minor",
+  "evidence": "MR 120463 (merged 27 Feb 2023) diff: lead share changes by ramp month but runs ahead of quota: month 1 50% leads on 25% quota; month 2 100% leads on 50% quota; month 3 100% on 75%. 'In step with' can read as proportional, which is what the change moved away from. The advice itself is the wiki's.",
+  "fix": "- Treat lead share as a setting that changes with ramp month, and set it month by month alongside quota (GitLab's lead share runs ahead of quota).[^mr120463]",
+  "checked": "https://gitlab.com/gitlab-com/www-gitlab-com/-/merge_requests/120463 (and its API diff)"
+ },
+ {
+  "id": "FC028",
+  "page": "cases/public-gitlab-win-rate-definition.md",
+  "claim": "In mid-2019 its sales page defined win rate as closed won opportunities against all closed opportunities, won and lost, in a period, with a target of over 30%.[^gl25811]",
+  "sources": [
+   "/sources/gitlab-mr-win-rate-sales-assisted-2019.md"
+  ],
+  "verdict": "supported",
+  "evidence": "MR 25811 (merged 11 July 2019) pre-change text: closed won vs all closed (lost and won) in a period; target over 30%.",
+  "fix": null,
+  "checked": "https://gitlab.com/gitlab-com/www-gitlab-com/-/merge_requests/25811 (and its API diff)"
+ },
+ {
+  "id": "FC029",
+  "page": "cases/public-gitlab-win-rate-definition.md",
+  "claim": "- The first definition counted every closed opportunity, whether or not sales was involved.[^gl25811]",
+  "sources": [
+   "/sources/gitlab-mr-win-rate-sales-assisted-2019.md"
+  ],
+  "verdict": "minor",
+  "evidence": "MR 25811 shows only the wording in force before the change (all closed opportunities, later narrowed to sales-assisted). Nothing shows it was the first definition.",
+  "fix": "- The earlier definition counted every closed opportunity, whether or not sales was involved.[^gl25811]",
+  "checked": "https://gitlab.com/gitlab-com/www-gitlab-com/-/merge_requests/25811"
+ },
+ {
+  "id": "FC030",
+  "page": "cases/public-gitlab-win-rate-definition.md",
+  "claim": "- A rate measured against opportunities created needed its own name, to keep it apart from win rate.[^gl33634]",
+  "sources": [
+   "/sources/gitlab-mr-close-rate-2019.md"
+  ],
+  "verdict": "supported",
+  "evidence": "MR 33634 title: adding Close Rate to differentiate from Win Rate; close rate measured against created sales-assisted opportunities.",
+  "fix": null,
+  "checked": "https://gitlab.com/gitlab-com/www-gitlab-com/-/merge_requests/33634 (and its API diff)"
+ },
+ {
+  "id": "FC031",
+  "page": "templates/buyer-signing-authority-checklist.md",
+  "claim": "- One public company, as a buyer, routes purchases through a request that can take from 5 days to more than 3 weeks, with separate legal, security and privacy reviews.[^gitproc]",
+  "sources": [
+   "/sources/gitlab-procurement.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Requests take 5 days to 3+ weeks; separate Legal (3-21 days), Security and Privacy (4-14 days) reviews, the latter two when criteria apply.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/finance/procurement/"
+ },
+ {
+  "id": "FC032",
+  "page": "cases/public-gitlab-lead-ownership-rules.md",
+  "claim": "- **What carries over:** Write down, by lead status, where each lead goes when its owner leaves or changes role, and tie a new SDR's lead share to the ramp schedule and quota month by month.[^gitllc][^mr120463]",
+  "sources": [
+   "/sources/gitlab-handbook-lead-lifecycle.md",
+   "/sources/gitlab-mr-sdr-routing-levels-2023.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Lead lifecycle page reassigns leads by status when an owner leaves or changes role; MR 120463 sets lead share and quota by ramp month. 'What carries over' is the wiki's recommendation.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/marketing/marketing-operations/lead-lifecycle/ ; https://gitlab.com/gitlab-com/www-gitlab-com/-/merge_requests/120463"
+ },
+ {
+  "id": "FC033",
+  "page": "templates/booking-rules.md",
+  "claim": "| Lock after period end | closed deals lock on day ___ of the next month (one company uses the 5th)[^gitorder] |",
+  "sources": [
+   "/sources/gitlab-order-processing.md"
+  ],
+  "verdict": "supported",
+  "evidence": "'Locked Bookings': Closed Won and Closed Lost opportunities lock on the fifth day of the next month.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/sales/field-operations/order-processing/"
+ },
+ {
+  "id": "FC034",
+  "page": "stages/contract-to-cash.md",
+  "claim": "**The chain, for every company.** Give each link after signature an owner and a check: order management checks the booking against the signed paper (GitLab targets 95% approved by finance without rejection),[^glkpi] the CRM passes provisioning and billing parameters downstream without manual retyping (operator practice; MGI Research names manual quote-to-contract and system handoffs as causes of revenue leakage),[^operator][^mgi] and finance gets what the five steps of IFRS 15 and ASC 606 need: the contract, each distinct promise, the price with its variable parts, and delivery dates.[^ifrs15] Whether renewal commissions match first-year ones sets how long the first commission is spread.[^trg57]",
+  "sources": [
+   "/sources/gitlab-deal-desk-kpis.md",
+   "/sources/ifrs15-standard-page.md",
+   "/sources/mgi-revenue-leakage-2025.md",
+   "/sources/fasb-trg-57-commissions-2016.md"
+  ],
+  "verdict": "minor",
+  "evidence": "GitLab KPI: 95% approval-accuracy target (approved without rejection); MGI: manual quote-to-contract data transfer and system integration gaps; IFRS: five steps (step 4, allocation by relative stand-alone selling price, is not spelled out in the claim). FASB memo 57 tests whether the renewal commission is 'commensurate' (reasonably proportional to contract value), not whether it matches; a US GAAP (ASC 340-40) test.",
+  "fix": "**The chain, for every company.** Give each link after signature an owner and a check: order management checks the booking against the signed paper (GitLab targets 95% approved by finance without rejection),[^glkpi] the CRM passes provisioning and billing parameters downstream without manual retyping (operator practice; MGI Research names manual quote-to-contract and system handoffs as causes of revenue leakage),[^operator][^mgi] and finance gets what the five steps of IFRS 15 and ASC 606 need: the contract, each distinct promise, the price with its variable parts, and delivery dates.[^ifrs15] Under US GAAP, whether renewal commissions are commensurate with first-year ones helps set how long the first commission is spread.[^trg57]",
+  "checked": "https://handbook.gitlab.com/handbook/sales/field-operations/sales-operations/deal-desk-order-mgmt-kpis/ ; https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/ ; https://mgiresearch.com/research/revenue-leakage/ ; https://storage.fasb.org/TRG_Memo_57_Commissions.pdf"
+ },
+ {
+  "id": "FC035",
+  "page": "templates/customer-communication-rule.md",
+  "claim": "- **Roadmap promises.** Under IFRS 15 the promises in a contract can include ones implied by an entity's specific statements, if they create a valid expectation at the time of contracting.[^ifrs15eu] One company requires approval from several stakeholders, including executives, before any deal depends on a future product or feature.[^gitdd]",
+  "sources": [
+   "/sources/gitlab-deal-desk.md",
+   "/sources/eu-ifrs15-regulation-2016-1905.md"
+  ],
+  "verdict": "supported",
+  "evidence": "IFRS 15 para 24: promises implied by specific statements count if they create a valid expectation at contract inception. Deal Desk page: deals contingent on a future product or feature need approval from several stakeholders including executives.",
+  "fix": null,
+  "checked": "https://publications.europa.eu/resource/celex/32016R1905 ; https://handbook.gitlab.com/handbook/sales/field-operations/sales-operations/deal-desk/"
+ },
+ {
+  "id": "FC036",
+  "page": "metrics/net-promoter-score.md",
+  "claim": "- **Not a CS success measure on its own.** One practitioner calls NPS of little use as a customer success metric and measures renewals instead.[^lemkin13] For service interactions, see the effort and satisfaction evidence on the [CSAT page](../metrics/customer-satisfaction-score.md).[^dixon]",
+  "sources": [
+   "/sources/dixon-freeman-toman-hbr-2010-effort.md",
+   "/sources/saastr-csm-hire-early-2013.md"
+  ],
+  "verdict": "supported",
+  "evidence": "SaaStr calls NPS almost worthless for Customer Success and measures CS on renewal rates. The Dixon footnote is only a pointer with no figure; HBR's open page shows only the intro, and secondary reports of the article confirm it compares CSAT, NPS and Customer Effort Score in service interactions (original body not read).",
+  "fix": null,
+  "checked": "https://www.saastr.com/customer-success-managers-hire-early-and-no-squishy-goals-its-all-about-the-numbers/ ; https://hbr.org/2010/07/stop-trying-to-delight-your-customers (partial)"
+ },
+ {
+  "id": "FC037",
+  "page": "failure-modes/lost-deals-never-reopened.md",
+  "claim": "But the record is closed with only a reason, so no one owns the account and no date says when to look again. 40–60% of deals in one study of over 2.5 million sales conversations ended with buyers who never decided,[^jolt] so the pool of losses whose reason may expire is large.",
+  "sources": [
+   "/sources/hbr-dixon-mckenna-indecision-2022.md"
+  ],
+  "verdict": "supported",
+  "evidence": "HBR: study of over 2.5 million recorded sales conversations; 40% to 60% of deals lost to customers who express intent to buy but do not act. The 'so the pool is large' inference is the wiki's.",
+  "fix": null,
+  "checked": "https://hbr.org/2022/06/stop-losing-sales-to-customer-indecision"
+ },
+ {
+  "id": "FC038",
+  "page": "metrics/average-revenue-per-account.md",
+  "claim": "ChartMogul computes it as total monthly recurring revenue (MRR) divided by the number of paying subscribers, and treats ARPU and ARPC as the same metric.[^cmarpa] It shows the price point a company sells at, which goes with a sales model: one investor maps $100K+ a year to field sales, $10K+ to inside sales and $1K+ to no-touch selling.[^janz]",
+  "sources": [
+   "/sources/chartmogul-arpa-help.md",
+   "/sources/janz-five-ways-100m-2014.md"
+  ],
+  "verdict": "supported",
+  "evidence": "ChartMogul: average MRR per paying subscriber, also called ARPU or ARPC. Janz: $100k+ a year enterprise field sales, $10k+ inside sales, $1k+ no-touch.",
+  "fix": null,
+  "checked": "https://help.chartmogul.com/hc/en-us/articles/203359301 ; https://christophjanz.blogspot.com/2014/10/five-ways-to-build-100-million-business.html"
+ },
+ {
+  "id": "FC039",
+  "page": "metrics/cost-per-opportunity.md",
+  "claim": "| B2B software, ICONIQ 2026 survey | About $8.5K–8.9K, similar with or without AI | 150+ GTM executives, January 2026; read by a vendor, not checked against the report | Intempt[^intempt] | vendor |",
+  "sources": [
+   "/sources/intempt-iconiq-gtm-2026-costs.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Intempt: cost per opportunity about $8.5K-8.9K with and without AI fully embedded; ICONIQ surveyed GTM executives at more than 150 B2B software companies, January 2026. 150+ counts companies, not executives. ICONIQ report itself not checked (the row says so).",
+  "fix": "| B2B software, ICONIQ 2026 survey | About $8.5K–8.9K, similar with or without AI | GTM executives at 150+ B2B software companies, January 2026; read by a vendor, not checked against the report | Intempt[^intempt] | vendor |",
+  "checked": "https://intempt.com/blog/gtm-team-without-hiring"
+ },
+ {
+  "id": "FC040",
+  "page": "failure-modes/comp-change-without-required-steps.md",
+  "claim": "- California or New York sellers have no signed copy of the current plan.[^ca2751][^ny191]",
+  "sources": [
+   "/sources/ca-labor-code-2751.md",
+   "/sources/ny-labor-law-191-commission.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Cal. Lab. Code 2751: signed copy to each employee and signed receipt. NY 191(1)(c): terms in writing signed by both.",
+  "fix": null,
+  "checked": "https://codes.findlaw.com/ca/labor-code/lab-sect-2751/ (official site returned 403) ; https://www.nysenate.gov/legislation/laws/LAB/191"
+ },
+ {
+  "id": "FC041",
+  "page": "metrics/signed-plan-acknowledgement-rate.md",
+  "claim": "- Treating a plan that lapsed unsigned as void: in California, an expired contract's terms are presumed to continue until a new one supersedes it.[^ca2751]",
+  "sources": [
+   "/sources/ca-labor-code-2751.md"
+  ],
+  "verdict": "supported",
+  "evidence": "2751: if work continues under an expired contract, its terms are presumed to remain in force until superseded or employment ends.",
+  "fix": null,
+  "checked": "https://codes.findlaw.com/ca/labor-code/lab-sect-2751/ (official site returned 403)"
+ },
+ {
+  "id": "FC042",
+  "page": "metrics/marketing-roi.md",
+  "claim": "- **ROAS for contrast:** sales attributable to ads ÷ cost of ads.[^roas] A ROAS of 300% at a 40% margin is an ROI of 20%: (3 × 0.4 − 1) ÷ 1 (worked example).[^unsourced]",
+  "sources": [
+   "/sources/masb-dictionary-roas.md"
+  ],
+  "verdict": "supported",
+  "evidence": "MASB: ROAS compares sales generated by advertising to advertising cost. Worked example arithmetic (3 x 0.4 - 1 = 0.2) is correct and marked unsourced.",
+  "fix": null,
+  "checked": "https://marketing-dictionary.org/r/return-on-ad-spend/"
+ },
+ {
+  "id": "FC043",
+  "page": "cases/public-mongodb-usage-comp.md",
+  "claim": "- **What carries over:** Each crediting rule on a usage product had a side effect: crediting on commitments inflated them, and crediting on run rate led to renewals pulled forward and clawbacks.[^gill] The ARR definition for usage revenue, with its look-back window, needs to be written down.[^mdb10k]",
+  "sources": [
+   "/sources/gill-mongodb-usage-comp-2026.md",
+   "/sources/mongodb-10k-fy2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Gill: commit crediting pushed premature/oversized commitments; run-rate stage brought pulled-forward renewals and clawbacks. 10-K: ARR annualises prior 90 days (direct-sales Atlas) or 30 days (self-serve) of usage; 'write it down' is the wiki's own advice.",
+  "fix": null,
+  "checked": [
+   "https://meghangill.substack.com/p/the-sales-compensation-problem-every",
+   "https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm"
+  ]
+ },
+ {
+  "id": "FC044",
+  "page": "metrics/cost-per-lead.md",
+  "claim": "| Same, by LinkedIn format | Lead forms $193; landing pages $346 | same | Metadata[^metadata] | vendor |",
+  "sources": [
+   "/sources/metadata-b2b-benchmark-2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Report: LinkedIn lead forms $193 per lead, landing pages $346; vendor data for 2025.",
+  "fix": null,
+  "checked": [
+   "https://metadata.io/md/benchmark-report-2026.md"
+  ]
+ },
+ {
+  "id": "FC045",
+  "page": "areas/renewals-expansion.md",
+  "claim": "One product-led company's published ladder runs from 20% at $25,000–59,000 a year to 40% at $500,000–999,000, plus 2.5% for each extra year paid upfront.[^phrules] Expansion pricing follows the same rules as new business; see [CPQ and quoting](cpq-quoting.md).",
+  "sources": [
+   "/sources/posthog-contract-rules.md"
+  ],
+  "verdict": "supported",
+  "evidence": "PostHog: 20% at $25-59k up to 40% at $500-999k per contract year; +2.5% per extra year paid upfront. Source also caps that at +5% and terms at 36 months (not stated in claim).",
+  "fix": null,
+  "checked": [
+   "https://posthog.com/handbook/growth/sales/contract-rules"
+  ]
+ },
+ {
+  "id": "FC046",
+  "page": "metrics/average-revenue-per-account.md",
+  "claim": "- **By company type:** freemium software with many small customers sits near $11K a year (HubSpot);[^hubspot] self-serve developer tools in the hundreds of dollars (Cursor estimate);[^cursor] enterprise field sales above $100K a year.[^janz] Customer counts these price points imply are on [Customer count](customer-count.md).",
+  "sources": [
+   "/sources/sacra-cursor-100m-2025.md",
+   "/sources/hubs-10k-2025.md",
+   "/sources/janz-five-ways-100m-2014.md"
+  ],
+  "verdict": "supported",
+  "evidence": "HubSpot 10-K: average subscription revenue per customer $11,414 in 2025. Sacra: about $276 ACV. Janz: $100k+ per year goes with enterprise field sales. 'Self-serve developer tools' generalises from one Cursor estimate.",
+  "fix": null,
+  "checked": [
+   "https://sacra.com/research/cursor-at-100m-arr/",
+   "https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm",
+   "https://christophjanz.blogspot.com/2014/10/five-ways-to-build-100-million-business.html"
+  ]
+ },
+ {
+  "id": "FC047",
+  "page": "metrics/average-revenue-per-account.md",
+  "claim": "| AI coding tool, mostly individual developers | about 360,000 customers paying $20–40 a month; about $276 average ACV | 2025-02, third-party estimate | Sacra[^cursor] | practitioner |",
+  "sources": [
+   "/sources/sacra-cursor-100m-2025.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Sacra (Feb 2025): roughly 360,000 mostly individual developers paying $20-40/month, average ACV $276.",
+  "fix": null,
+  "checked": [
+   "https://sacra.com/research/cursor-at-100m-arr/"
+  ]
+ },
+ {
+  "id": "FC048",
+  "page": "failure-modes/bulk-sender-rules-unmet.md",
+  "claim": "Falling open rates on one domain; spam rates near Google's 0.30% ceiling; templates without an unsubscribe link or postal address.[^goog]",
+  "sources": [
+   "/sources/google-email-sender-guidelines.md"
+  ],
+  "verdict": "error",
+  "evidence": "Google page says Google doesn't track open rates and low open rates aren't necessarily a deliverability indicator; it does not mention postal addresses. It does require one-click unsubscribe plus a visible link, and spam rate below 0.30%. Postal address is an FTC CAN-SPAM requirement (checked).",
+  "fix": "Spam rates near Google's 0.30% ceiling; marketing mail without one-click unsubscribe and a visible unsubscribe link[^goog], or without a postal address.[^ftc]",
+  "checked": [
+   "https://support.google.com/a/answer/81126",
+   "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+  ]
+ },
+ {
+  "id": "FC049",
+  "page": "failure-modes/bulk-sender-rules-unmet.md",
+  "claim": "- The spam rate below 0.10%, never 0.30%.[^goog]",
+  "sources": [
+   "/sources/google-email-sender-guidelines.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Google: keep spam rate below 0.10% and avoid ever reaching 0.30% or higher.",
+  "fix": null,
+  "checked": [
+   "https://support.google.com/a/answer/81126"
+  ]
+ },
+ {
+  "id": "FC050",
+  "page": "metrics/net-promoter-score.md",
+  "claim": "| SaaS companies, median | 33 (29 in 2025; 33 in 2021) | 2026; 76 companies, 387 surveys | Survicate[^survicate] | vendor |",
+  "sources": [
+   "/sources/survicate-nps-benchmarks-2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Survicate: SaaS median 33 in 2026 (76 companies, 387 surveys), 29 in 2025, 33 in 2021.",
+  "fix": null,
+  "checked": [
+   "https://survicate.com/nps-benchmarks/"
+  ]
+ },
+ {
+  "id": "FC051",
+  "page": "metrics/net-promoter-score.md",
+  "claim": "| B2B companies, median | 44 (39 in 2025, 36 in 2021); B2C 47 | Jan–Sep 2026; 156 B2B of 265 companies, 969 surveys, 30+ responses each | Survicate[^survicate] | vendor |",
+  "sources": [
+   "/sources/survicate-nps-benchmarks-2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Survicate: B2B 44/39/36 (2026/2025/2021), B2C 47; surveys Jan-Sep 2026; B2B 156 + B2C 109 = 265 companies, 593 + 376 = 969 surveys; 30+ responses each.",
+  "fix": null,
+  "checked": [
+   "https://survicate.com/nps-benchmarks/"
+  ]
+ },
+ {
+  "id": "FC052",
+  "page": "failure-modes/pricing-change-surprises-customers.md",
+  "claim": "- Public criticism and threats to switch supplier in the days after an announcement, before any invoice, as Unity met in 2023.[^tc]",
+  "sources": [
+   "/sources/techcrunch-unity-u-turn-2023.md"
+  ],
+  "verdict": "supported",
+  "evidence": "TechCrunch: near-unanimous criticism and many threats to leave, about a week after the announcement. The article does not itself say 'before any invoice'; it shows the fee was not yet owed.",
+  "fix": null,
+  "checked": [
+   "https://techcrunch.com/2023/09/22/unity-u-turns-on-controversial-runtime-fee-and-begs-forgiveness/"
+  ]
+ },
+ {
+  "id": "FC053",
+  "page": "cases/public-unity-runtime-fee.md",
+  "claim": "- On 12 September 2024 Unity's CEO cancelled the Runtime Fee for games customers and returned them to seat-based subscriptions.[^cancel] He wrote that Unity cannot pursue its mission in conflict with its customers, and that price increases need not take a novel and controversial new form.[^cancel]",
+  "sources": [
+   "/sources/unity-cancels-runtime-fee-2024.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Unity, 12 Sep 2024 (Matt Bromberg, CEO): Runtime Fee cancelled for games customers, back to seat subscriptions; can't pursue mission in conflict with customers; increases needn't come in a novel, controversial form.",
+  "fix": null,
+  "checked": [
+   "https://unity.com/blog/unity-is-canceling-the-runtime-fee"
+  ]
+ },
+ {
+  "id": "FC054",
+  "page": "metrics/accounts-per-rep.md",
+  "claim": "| $1M+ ACV | 2-6 accounts | practitioner blueprint | [^wbd] | practitioner |",
+  "sources": [
+   "/sources/winning-by-design-target-account-list.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Winning by Design PDF: $1M+ ACV: 2-6 accounts per rep.",
+  "fix": null,
+  "checked": [
+   "https://uploads-ssl.webflow.com/60a58e1ddb9acea876a196cb/616efdbbe912d33c1a8a04fd_ROM%20Blueprint%20-%20Calculating%20Your%20Target%20Account%20List.pdf"
+  ]
+ },
+ {
+  "id": "FC055",
+  "page": "metrics/plays-per-rep-week.md",
+  "claim": "Reps have roughly 1,500 selling hours a year, so a list longer than the week allows isn't a plan.[^wbd]",
+  "sources": [
+   "/sources/winning-by-design-target-account-list.md"
+  ],
+  "verdict": "supported",
+  "evidence": "PDF: reps have roughly 1,500 selling hours per year. The 'list longer than the week' conclusion is the wiki's inference; the PDF uses the figure to size account books.",
+  "fix": null,
+  "checked": [
+   "https://uploads-ssl.webflow.com/60a58e1ddb9acea876a196cb/616efdbbe912d33c1a8a04fd_ROM%20Blueprint%20-%20Calculating%20Your%20Target%20Account%20List.pdf"
+  ]
+ },
+ {
+  "id": "FC056",
+  "page": "metrics/accounts-per-rep.md",
+  "claim": "| $50K-$500K ACV | 20-50 accounts | practitioner blueprint | [^wbd] | practitioner |",
+  "sources": [
+   "/sources/winning-by-design-target-account-list.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Winning by Design PDF: $50K-$500K ACV: 20-50 accounts per rep.",
+  "fix": null,
+  "checked": [
+   "https://uploads-ssl.webflow.com/60a58e1ddb9acea876a196cb/616efdbbe912d33c1a8a04fd_ROM%20Blueprint%20-%20Calculating%20Your%20Target%20Account%20List.pdf"
+  ]
+ },
+ {
+  "id": "FC057",
+  "page": "connective/gtm-planning-quotas.md",
+  "claim": "- **Netherlands:** changing a remuneration system needs the works council's consent (mandatory from 50 workers); without it or court permission the decision can be void.[^wor27] Without a written change clause a seller need not accept unless the proposal is reasonable and acceptance can reasonably be required; with one, the employer needs a weighty interest.[^stoof][^bw613]",
+  "sources": [
+   "/sources/bw-7-613-unilateral-change.md",
+   "/sources/hr-2008-stoof-mammoet.md",
+   "/sources/wor-27-consent-right.md"
+  ],
+  "verdict": "minor",
+  "evidence": "WOR art 27(1)(c), (4), (5): consent or court permission needed for a remuneration system, else void if the council invokes nullity in writing within one month; art 2: 50+ persons. BW 7:613: weighty interest. HR 2008 r.o. 3.3.2 also requires that changed circumstances gave the employer good reason to propose the change; the claim omits this. The case concerned a role change, not commission. Read from unofficial copies (official sites refused).",
+  "fix": "Without a written change clause a seller need not accept unless changed circumstances give the employer reason to propose a change, the proposal is reasonable and acceptance can reasonably be required; with one, the employer needs a weighty interest.[^stoof][^bw613]",
+  "checked": [
+   "https://wetten-overheid.nl/rechtspraak/ECLI:NL:HR:2008:BD1847",
+   "https://maxius.nl/burgerlijk-wetboek-boek-7/artikel613",
+   "https://maxius.nl/wet-op-de-ondernemingsraden/artikel27",
+   "https://maxius.nl/wet-op-de-ondernemingsraden/artikel2"
+  ]
+ },
+ {
+  "id": "FC058",
+  "page": "templates/comp-plan-change-checklist.md",
+  "claim": "With one, a weighty interest; without one, agreement or a reasonable proposal | [^bw613][^stoof] | ___ |",
+  "sources": [
+   "/sources/bw-7-613-unilateral-change.md",
+   "/sources/hr-2008-stoof-mammoet.md"
+  ],
+  "verdict": "error",
+  "evidence": "HR 2008: a reasonable proposal alone does not bind the employee; there must be reason to propose it (changed circumstances), the proposal must be reasonable AND acceptance must reasonably be required. 'Agreement or a reasonable proposal' drops the last test. BW 7:613 part is correct.",
+  "fix": "With one, a weighty interest; without one, agreement, or a reasonable proposal prompted by changed circumstances whose acceptance can reasonably be required",
+  "checked": [
+   "https://wetten-overheid.nl/rechtspraak/ECLI:NL:HR:2008:BD1847",
+   "https://maxius.nl/burgerlijk-wetboek-boek-7/artikel613"
+  ]
+ },
+ {
+  "id": "FC059",
+  "page": "metrics/collection-effectiveness-index.md",
+  "claim": "- **Formula:** (beginning total receivables + credit sales in the month − ending total receivables) ÷ (beginning total receivables + credit sales in the month − ending current receivables) × 100.[^accttools][^versapay]",
+  "sources": [
+   "/sources/accountingtools-cei-2026.md",
+   "/sources/versapay-cei-2023.md"
+  ],
+  "verdict": "supported",
+  "evidence": "AccountingTools gives exactly this formula; Versapay's description and worked example match it.",
+  "fix": null,
+  "checked": [
+   "https://www.accountingtools.com/articles/collection-effectiveness-index",
+   "https://www.versapay.com/resources/collection-effectiveness-index-cei"
+  ]
+ },
+ {
+  "id": "FC060",
+  "page": "templates/mfn-clause-review.md",
+  "claim": "How one works, from the US federal schedule clause: the seller and the contracting officer agree a \"basis of award\" customer and the Government's price relationship to it; any price cut to that customer, a lower price list, or better discounts than the documents show triggers a matching reduction for government buyers, which must be reported within 15 calendar days.[^gsar] Sales to federal agencies and documented billing errors are carved out.[^gsar]",
+  "sources": [
+   "/sources/gsar-552-238-81-price-reductions.md"
+  ],
+  "verdict": "minor",
+  "evidence": "GSAR 552.238-81: a change in the basis-of-award customer's pricing is a reduction only if it disturbs the Government's price relationship (paras a, c(1)). Lower pricelist, better discounts than documented, 15-day notice and the carve-outs are correct (there are further carve-outs).",
+  "fix": "How one works, from the US federal schedule clause: the seller and the contracting officer agree a \"basis of award\" customer and the Government's price relationship to it; a price cut to that customer that disturbs the relationship, a lower price list, or better discounts than the documents show triggers a matching reduction for government buyers, which must be reported within 15 calendar days.[^gsar]",
+  "checked": [
+   "https://www.acquisition.gov/gsam/552.238-81"
+  ]
+ },
+ {
+  "id": "FC061",
+  "page": "metrics/collection-effectiveness-index.md",
+  "claim": "| Rule of thumb | close to 100% | undated; trade-credit insurer; different denominator | Allianz Trade[^allianz] | vendor |",
+  "sources": [
+   "/sources/allianz-trade-cei.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Allianz Trade: ideally close to 100%; denominator is beginning receivables + credit sales, without ending current receivables.",
+  "fix": null,
+  "checked": [
+   "https://www.allianz-trade.com/en_US/insights/collection-effectiveness-index.html"
+  ]
+ },
+ {
+  "id": "FC062",
+  "page": "cases/public-bag-late-targets.md",
+  "claim": "- The initiative lies with the employer alone: the employee had no duty to chase targets, so his damages weren't reduced for not asking.[^bag25]",
+  "sources": [
+   "/sources/bag-10-azr-57-24-late-targets.md"
+  ],
+  "verdict": "supported",
+  "evidence": "BAG Rn. 61/63: initiative burden lies with the employer alone; employee breaches no duty by not asking for targets; no contributory fault deducted.",
+  "fix": null,
+  "checked": [
+   "https://www.bundesarbeitsgericht.de/entscheidung/10-azr-57-24/"
+  ]
+ },
+ {
+  "id": "FC063",
+  "page": "connective/gtm-planning-quotas.md",
+  "claim": "- Structure changes are agreed before the effective date; targets are issued at the period start.[^cass98][^cass11][^bag25]",
+  "sources": [
+   "/sources/bag-10-azr-57-24-late-targets.md",
+   "/sources/cass-soc-2011-08-44977-objectives.md",
+   "/sources/cass-soc-1998-95-40275-commission.md"
+  ],
+  "verdict": "supported",
+  "evidence": "1998: contractual pay mode cannot change without consent; 2011: unilaterally set objectives may change if achievable and communicated at start of period; BAG: targets set too late give damages. 'Agreed before the effective date' is the wiki's practice inference. French rulings read on juricaf.org (Legifrance returned 403).",
+  "fix": null,
+  "checked": [
+   "https://www.bundesarbeitsgericht.de/entscheidung/10-azr-57-24/",
+   "https://juricaf.org/arret/FRANCE-COURDECASSATION-20110302-0844977",
+   "https://juricaf.org/arret/FRANCE-COURDECASSATION-19980128-9540275"
+  ]
+ },
+ {
+  "id": "FC064",
+  "page": "failure-modes/comp-change-without-required-steps.md",
+  "claim": "- **Issue targets at the start of the period,** every period.[^bag25][^cass11] In France, objectives the employer sets alone and doesn't communicate at the start of the period cost the maximum variable pay.[^cass24]",
+  "sources": [
+   "/sources/bag-10-azr-57-24-late-targets.md",
+   "/sources/cass-soc-2011-08-44977-objectives.md",
+   "/sources/cass-soc-2024-22-22709-objectives.md"
+  ],
+  "verdict": "supported",
+  "evidence": "BAG 10 AZR 57/24: targets first binding 15 Oct 2019, about three quarters into the period, gave damages. Cass. soc. 22-22.709 as reproduced: unilateral objectives must be achievable and communicated at period start, else maximum variable is paid. Legifrance (cass11) returned 403; its rule was checked in secondary commentary only (Soulier Avocats and search summaries), which match. 'Issue targets every period' is the wiki's advice.",
+  "fix": null,
+  "checked": "https://www.bundesarbeitsgericht.de/entscheidung/10-azr-57-24/ ; https://www.legisocial.fr/actualites-sociales/6533-prime-objectifs-informations-n-portees-connaissance-salarie-exercice-maximale-due.html ; http://soulierbunch.com/en/target-based-variable-remuneration-a-reversal-of-case-law-favorable-to-companies"
+ },
+ {
+  "id": "FC065",
+  "page": "metrics/arr-growth-rate.md",
+  "claim": "| ten fastest AI startups (\"Supernovas\") | About $40M ARR in year one, $125M in year two | 2025 | Bessemer[^bvpai] | practitioner |",
+  "sources": [
+   "/sources/bvp-state-of-ai-2025.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Figures match (about $40M year one, $125M year two). Bessemer studied 20 high-growth AI startups and named 10 of them Supernovas; it does not call them the ten fastest AI startups.",
+  "fix": "| ten AI startups Bessemer classes as \"Supernovas\" (averages) | About $40M ARR in year one, $125M in year two | 2025 | Bessemer[^bvpai] | practitioner |",
+  "checked": "https://www.bvp.com/atlas/the-state-of-ai-2025"
+ },
+ {
+  "id": "FC066",
+  "page": "cases/public-snowflake-consumption-model.md",
+  "claim": "- **What carries over:** In a consumption model, forecast revenue from observed usage and revise it often, keep contracted backlog apart from timing, and check that the pay plan still rewards new-logo selling.[^snowcall][^snow10k][^degnan]",
+  "sources": [
+   "/sources/captivateiq-degnan-snowflake-comp-2026.md",
+   "/sources/snowflake-10k-fy2026.md",
+   "/sources/snowflake-q1-fy2026-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Call transcript: forecast on observed customer behaviour, revised quarterly. 10-K: revenue recognised on consumption, timing flexible, comp plans must incentivise properly. Degnan: new-logo focus was devalued pre-IPO, pipeline dried up.",
+  "fix": null,
+  "checked": "https://s26.q4cdn.com/463892824/files/doc_financials/2026/q1/CORRECTED-TRANSCRIPT_-Snowflake-Inc-SNOW-US-Q1-2026-Earnings-Call-21-May-2025-5_00-PM-ET.pdf ; https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm ; https://www.captivateiq.com/multiplier/stories/chris-degnan-on-the-comp-mistakes-fast-growing-companies-make"
+ },
+ {
+  "id": "FC067",
+  "page": "metrics/collection-effectiveness-index.md",
+  "claim": "The Credit Research Foundation computes a quarterly version using a month of average sales (quarterly credit sales ÷ 3), so its figures are not monthly CEI.[^crfdef]",
+  "sources": [
+   "/sources/crf-nsdtr-definitions.md"
+  ],
+  "verdict": "supported",
+  "evidence": "CRF formula uses beginning total receivables plus quarterly credit sales/3.",
+  "fix": null,
+  "checked": "https://www.crfonline.org/tools/directions-formulas-and-definitions-for-completion-of-the-nsdtr/"
+ },
+ {
+  "id": "FC068",
+  "page": "metrics/collection-effectiveness-index.md",
+  "claim": "| same, prior quarter | 79.35 | Q2 2026; same | Credit Research Foundation[^crfq3] | survey |",
+  "sources": [
+   "/sources/crf-nsdtr-results-q3-2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Third Quarter 2026 summary: CEI last quarter 79.35 (Q2 2026 by inference from the column label).",
+  "fix": null,
+  "checked": "https://www.crfonline.org/tools/national-summary-of-domestic-trade-receivables-results-summary/"
+ },
+ {
+  "id": "FC069",
+  "page": "cases/public-rbs-natwest-unowned-sales-guide.md",
+  "claim": "It was introduced in late December 2012.[^fca]",
+  "sources": [
+   "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Para 4.42: the Suitable Advice Guide was introduced for the first time in late December 2012.",
+  "fix": null,
+  "checked": "https://www.fca.org.uk/publication/final-notices/rbs-natwest.pdf"
+ },
+ {
+  "id": "FC070",
+  "page": "cases/public-rbs-natwest-unowned-sales-guide.md",
+  "claim": "In August 2011 the product unit had a reference to its accountability for designing end-to-end sales processes removed from a controls document.[^fca] The two units were still debating ownership in August 2012.[^fca]",
+  "sources": [
+   "/sources/fca-rbs-natwest-mortgage-final-notice-2014.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Paras 4.36 and 4.38: Products had the accountability reference removed (notice sent 1 Aug, approved 24 Aug 2011); ownership still debated in August 2012.",
+  "fix": null,
+  "checked": "https://www.fca.org.uk/publication/final-notices/rbs-natwest.pdf"
+ },
+ {
+  "id": "FC071",
+  "page": "metrics/cost-per-lead.md",
+  "claim": "| B2B SaaS | Paid $311; organic $193; blended $249 (from $237) | Updated 2026-12; agency data 2022–2026, 30 industries; company count not stated | First Page Sage[^fps] | vendor |",
+  "sources": [
+   "/sources/firstpagesage-cost-per-lead-2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "B2B SaaS paid $311, organic $193, blended $249 from $237; updated 11 Dec 2026; data Jan 2022 to Dec 2026, 30 industries; no company count.",
+  "fix": null,
+  "checked": "https://www.firstpagesage.com/reporting/average-cost-per-lead/"
+ },
+ {
+  "id": "FC072",
+  "page": "cases/public-okta-capacity-reforecast.md",
+  "claim": "- **What was specific to this case:** Okta was combining its own and Auth0's sales teams after an acquisition, had started the year with a very aggressive hiring plan, and cut its full-year billings outlook by about $140 million.[^okta22]",
+  "sources": [
+   "/sources/okta-q2-fy2023-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Okta and Auth0 sales teams combined; CEO called the hiring plan coming into the year very aggressive; full-year calculated billings outlook cut by about $140M.",
+  "fix": null,
+  "checked": "https://www.fool.com/earnings/call-transcripts/2022/08/31/okta-okta-q2-2023-earnings-call-transcript/"
+ },
+ {
+  "id": "FC073",
+  "page": "cases/public-okta-capacity-reforecast.md",
+  "claim": "- **What carries over:** A capacity plan rests on hires landing and sellers staying, so when attrition or integration breaks that assumption the outlook should be redone at once rather than after a quarter's results.[^okta22]",
+  "sources": [
+   "/sources/okta-q2-fy2023-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Premise holds: the call ties the outlook cut to integration problems and attrition that lowered capacity. The 'redo at once rather than after a quarter' timing is the wiki's own advice (same treatment as FC066/075/084): the call gives no timing advice and does not show Okta should have acted earlier; it cites learnings over two quarters.",
+  "fix": null,
+  "checked": "https://www.fool.com/earnings/call-transcripts/2022/08/31/okta-okta-q2-2023-earnings-call-transcript/"
+ },
+ {
+  "id": "FC074",
+  "page": "cases/public-okta-capacity-reforecast.md",
+  "claim": "- Re-forecast as soon as a capacity assumption breaks, as a new named version, rather than waiting for the quarter.[^okta22]",
+  "sources": [
+   "/sources/okta-q2-fy2023-call.md"
+  ],
+  "verdict": "error",
+  "evidence": "The Okta call reports a mid-year outlook cut and its causes. It says nothing about plan versions or naming them, so the 'as a new named version' practice is wrongly footnoted to Okta. The timing advice is the wiki's own.",
+  "fix": "- Re-forecast as soon as a capacity assumption breaks, rather than waiting for the quarter.[^okta22] (If the named-version clause is kept, give it its own source, e.g. the [^kaemingk]/[^wdversion] sources used in connective/gtm-planning-quotas.md, and define them on this page.)",
+  "checked": "https://www.fool.com/earnings/call-transcripts/2022/08/31/okta-okta-q2-2023-earnings-call-transcript/"
+ },
+ {
+  "id": "FC075",
+  "page": "connective/gtm-planning-quotas.md",
+  "claim": "See [Plan kept after its assumptions broke](../failure-modes/plan-not-reforecast.md).[^okta22]",
+  "sources": [
+   "/sources/okta-q2-fy2023-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Citation supports the Okta example described just above: outlook cut after capacity and integration assumptions broke. The link sentence itself states no fact.",
+  "fix": null,
+  "checked": "https://www.fool.com/earnings/call-transcripts/2022/08/31/okta-okta-q2-2023-earnings-call-transcript/"
+ },
+ {
+  "id": "FC076",
+  "page": "failure-modes/plan-not-reforecast.md",
+  "claim": "Okta is a public example: in August 2022 it cut its full-year billings outlook by about $140 million, and its CFO put more than half of the cut down to sales integration after a merger and part to attrition that left a lower-than-expected capacity build as the year went on.[^okta22]",
+  "sources": [
+   "/sources/okta-q2-fy2023-call.md"
+  ],
+  "verdict": "minor",
+  "evidence": "About $140M cut; over half from sales integration, secondary part attrition giving lower-than-expected capacity build. Integration followed Okta's acquisition of Auth0, not a merger.",
+  "fix": "Okta is a public example: in August 2022 it cut its full-year billings outlook by about $140 million, and its CFO put more than half of the cut down to integrating the sales teams after an acquisition and part to attrition that left a lower-than-expected capacity build as the year went on.[^okta22]",
+  "checked": "https://www.fool.com/earnings/call-transcripts/2022/08/31/okta-okta-q2-2023-earnings-call-transcript/"
+ },
+ {
+  "id": "FC077",
+  "page": "templates/reforecast-trigger-matrix.md",
+  "claim": "- Tie each trigger to an assumption the plan actually made; Okta's 2022 outlook cut came from capacity built more slowly than planned after attrition and a sales-team merger.[^okta22]",
+  "sources": [
+   "/sources/okta-q2-fy2023-call.md"
+  ],
+  "verdict": "error",
+  "evidence": "CFO's weighting: over half of the headwind was sales-integration challenges; a secondary part was heightened attrition, and only that part is tied to the lower-than-expected capacity build; a smaller part was macro conservatism. The claim attributes the whole cut to slow capacity build.",
+  "fix": "- Tie each trigger to an assumption the plan actually made; Okta put over half of its 2022 outlook cut down to sales-team integration problems and part to attrition that left capacity lower than planned.[^okta22]",
+  "checked": "https://www.fool.com/earnings/call-transcripts/2022/08/31/okta-okta-q2-2023-earnings-call-transcript/"
+ },
+ {
+  "id": "FC078",
+  "page": "cases/public-dynatrace-account-resegmentation.md",
+  "claim": "Customer success was aligned to the new segmentation, and the mid-market moved toward partners and inside sales.[^dt24]",
+  "sources": [
+   "/sources/dynatrace-q4-fy2024-call.md"
+  ],
+  "verdict": "minor",
+  "evidence": "CEO: customer success aligned to segmentation; mid-market strategy is partners. CFO: an inside sales motion serves the bottom end of the pyramid (already existed, gaining capacity). The call does not say the mid-market moved to inside sales.",
+  "fix": "Customer success was aligned to the new segmentation, the mid-market was to be driven mainly through partners, and inside sales capacity was added at the bottom of the coverage pyramid.[^dt24]",
+  "checked": "https://www.fool.com/earnings/call-transcripts/2024/05/15/dynatrace-dt-q4-2024-earnings-call-transcript/"
+ },
+ {
+  "id": "FC079",
+  "page": "cases/public-dynatrace-account-resegmentation.md",
+  "claim": "Net new ARR in the first quarter was $46 million in constant currency, up 23% year on year, and full-year guidance was held.[^dt25] The calls read here don't show the longer-run result.",
+  "sources": [
+   "/sources/dynatrace-q1-fy2025-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Q1 FY2025 net new ARR $46M constant currency, up 23%; full-year guidance maintained.",
+  "fix": null,
+  "checked": "https://www.fool.com/earnings/call-transcripts/2024/08/07/dynatrace-dt-q1-2025-earnings-call-transcript/"
+ },
+ {
+  "id": "FC080",
+  "page": "cases/public-blackline-security-review-slips.md",
+  "claim": "- The CEO said enterprise cycles, usually 9 months to a year, had lengthened by about 40–45 days on average, which he called an approximate figure.[^blq2]",
+  "sources": [
+   "/sources/fool-blackline-q2-2026-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "CEO: enterprise cycles 9 months to a year, stretched about 40-45 days, imprecise figure. Checked on raw transcript text; speaker of the cycle figure is CEO Owen Ryan, and the $8M slipped 'for similar reasons' after spend re-evaluation and build-vs-buy.",
+  "fix": null,
+  "checked": "https://www.fool.com/earnings/call-transcripts/2026/08/11/blackline-bl-q2-2026-earnings-call-transcript/"
+ },
+ {
+  "id": "FC081",
+  "page": "cases/public-blackline-security-review-slips.md",
+  "claim": "- About $8 million of opportunities expected to close in the quarter slipped for these combined reasons.[^blq2]",
+  "sources": [
+   "/sources/fool-blackline-q2-2026-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "About $8M expected to close in Q2 slipped on longer evaluations involving security, risk and compliance. Checked on raw transcript text; speaker of the cycle figure is CEO Owen Ryan, and the $8M slipped 'for similar reasons' after spend re-evaluation and build-vs-buy.",
+  "fix": null,
+  "checked": "https://www.fool.com/earnings/call-transcripts/2026/08/11/blackline-bl-q2-2026-earnings-call-transcript/"
+ },
+ {
+  "id": "FC082",
+  "page": "cases/public-blackline-security-review-slips.md",
+  "claim": "It was still being finished at the call.[^blq2]",
+  "sources": [
+   "/sources/fool-blackline-q2-2026-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Five-year eight-figure sovereign cloud deal: terms still being worked through at the call. Checked on raw transcript text; speaker of the cycle figure is CEO Owen Ryan, and the $8M slipped 'for similar reasons' after spend re-evaluation and build-vs-buy.",
+  "fix": null,
+  "checked": "https://www.fool.com/earnings/call-transcripts/2026/08/11/blackline-bl-q2-2026-earnings-call-transcript/"
+ },
+ {
+  "id": "FC083",
+  "page": "cases/public-blackline-security-review-slips.md",
+  "claim": "- **What was specific to this case:** BlackLine sold financial close and accounting software into large enterprise pursuits with 9-to-12-month cycles, and the new questions were about its AI governance model and AI agents, while regulators had not finalised AI guidance.[^blq2]",
+  "sources": [
+   "/sources/fool-blackline-q2-2026-call.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Enterprise cycles 9 months to a year; buyers probing AI governance model; many regulators have not finalised AI guidance. The source says 'many regulators'; the claim says 'regulators' (negligible). Checked on raw transcript text.",
+  "fix": null,
+  "checked": "https://www.fool.com/earnings/call-transcripts/2026/08/11/blackline-bl-q2-2026-earnings-call-transcript/"
+ },
+ {
+  "id": "FC084",
+  "page": "connective/gtm-planning-quotas.md",
+  "claim": "- A country-by-country checklist runs with the plan calendar, starting from the country with the longest process.[^betrvg][^wor27]",
+  "sources": [
+   "/sources/betrvg-87-codetermination.md",
+   "/sources/wor-27-consent-right.md"
+  ],
+  "verdict": "supported",
+  "evidence": "BetrVG s.87 co-determination with conciliation board; WOR art. 27 consent for remuneration systems. The checklist is a recommendation resting on these. Official wetten.overheid.nl blocked the fetch with a browser check; art. 27 checked on unofficial mirror wetten-overheid.nl.",
+  "fix": null,
+  "checked": "https://www.gesetze-im-internet.de/betrvg/__87.html ; https://wetten-overheid.nl/wet/BWBR0002747/artikel/27"
+ },
+ {
+  "id": "FC085",
+  "page": "failure-modes/comp-change-without-required-steps.md",
+  "claim": "- **By company type:** a single-country US company mostly needs signed plans in states that require them; a company with sellers in Germany, the Netherlands or France plans months ahead for works councils and consent.[^betrvg][^wor27][^cass98]",
+  "sources": [
+   "/sources/betrvg-87-codetermination.md",
+   "/sources/cass-soc-1998-95-40275-commission.md",
+   "/sources/wor-27-consent-right.md"
+  ],
+  "verdict": "error",
+  "evidence": "BetrVG 87(1) no. 10-11 gives works councils co-determination over pay structure and performance pay; WOR 27(1)(c) requires works council consent for remuneration systems; Cass. soc. 95-40.275 requires the employee's agreement to change the pay mode. None gives any lead time, so 'months ahead' is added timing. None of the three footnotes covers the US-states clause; the page cites [^ca2751][^ny191] just above.",
+  "fix": "- **By company type:** a single-country US company mostly needs signed plans in states that require them;[^ca2751][^ny191] a company with sellers in Germany, the Netherlands or France plans ahead for works councils and consent.[^betrvg][^wor27][^cass98]",
+  "checked": "https://www.gesetze-im-internet.de/betrvg/__87.html; https://www.legifrance.gouv.fr/juri/id/JURITEXT000007038632; https://wetten.overheid.nl/jci1.3:c:BWBR0002747&hoofdstuk=IVA&artikel=27"
+ },
+ {
+  "id": "FC086",
+  "page": "areas/sdr-bdr.md",
+  "claim": "- **0 — None:** no SDR function; founders or AEs prospect ad hoc.[^gu]",
+  "sources": [
+   "/sources/growth-unhinged-state-of-gtm-2026.md"
+  ],
+  "verdict": "error",
+  "evidence": "The report covers GTM motions, channels, AI search and signals; founder-led sales is the top motion up to $1M ARR (44%). It says nothing about companies with no SDR function or about founders or AEs prospecting ad hoc; the only SDR mention is that AI SDRs have not lived up to early hype. The free text was read; a paid bonus section is a custom benchmark.",
+  "fix": "- **0 — None:** no SDR function; founders or AEs prospect ad hoc.[^unsourced]",
+  "checked": "https://www.growthunhinged.com/p/2026-state-of-b2b-gtm-report"
+ },
+ {
+  "id": "FC087",
+  "page": "cases/public-marvell-quarter-end-pull-ins.md",
+  "claim": "- The same pattern shows up in deal data: in one enterprise software study, deals pulled into a quarter were discounted 6.2 points more on average.[^larkinwp]",
+  "sources": [
+   "/sources/larkin-hbs-wp-2013.md"
+  ],
+  "verdict": "supported",
+  "evidence": "The working paper estimates that the average 'pulled' deal is discounted 6.2 percentage points more than a deal where the rep is indifferent about closing quarter (stated in two places).",
+  "fix": null,
+  "checked": "https://www.hbs.edu/ris/Publication%20Files/13-073_cbb24c28-9e84-47d9-8a32-f01b73cfda13.pdf"
+ },
+ {
+  "id": "FC088",
+  "page": "segments/professional-services.md",
+  "claim": "Benchmarkit's 30% median describes the services lines of B2B software companies.[^bmkit]",
+  "sources": [
+   "/sources/benchmarkit-2025.md"
+  ],
+  "verdict": "supported",
+  "evidence": "The Benchmarkit 2025 B2B SaaS report (583 participants) gives a median gross margin of 30% for professional services revenue.",
+  "fix": null,
+  "checked": "https://www.hibob.com/wp-content/uploads/2025-SaaS-Performance-Metrics-Benchmarks.pdf"
+ },
+ {
+  "id": "FC089",
+  "page": "cases/public-wells-fargo-unattainable-sales-goals.md",
+  "claim": "The Community Bank eliminated product sales goals for its employees in 2016.[^wfsof]",
+  "sources": [
+   "/sources/doj-wells-fargo-statement-of-facts-2020.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Paragraph 18 says gaming lasted through 2016, when the Community Bank eliminated product sales goals for its employees.",
+  "fix": null,
+  "checked": "https://www.justice.gov/opa/press-release/file/1251346/dl"
+ },
+ {
+  "id": "FC090",
+  "page": "cases/public-wells-fargo-unattainable-sales-goals.md",
+  "claim": "In October 2012 the group risk officer asked why leadership was building a plan it knew was not attainable.[^wfsof]",
+  "sources": [
+   "/sources/doj-wells-fargo-statement-of-facts-2020.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Paragraph 23: in an October 2012 email chain, the Community Bank's group risk officer wondered why Executive A (the unit's head, not 'leadership' generally) was putting together a plan 'that we know' isn't attainable.",
+  "fix": "In October 2012 the Community Bank's group risk officer questioned why its head was putting together a plan \"that we know isn't attainable\".[^wfsof]",
+  "checked": "https://www.justice.gov/opa/press-release/file/1251346/dl"
+ },
+ {
+  "id": "FC091",
+  "page": "cases/public-wells-fargo-unattainable-sales-goals.md",
+  "claim": "- From about 2002 to 2013 leadership approved sales plans calling for aggressive annual growth in basic products such as checking accounts and debit cards.[^wfsof]",
+  "sources": [
+   "/sources/doj-wells-fargo-statement-of-facts-2020.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Paragraph 13: from at least 2002 to about 2013 Community Bank leadership approved sales plans calling for aggressive annual growth in basic products, including checking and savings accounts and debit cards.",
+  "fix": null,
+  "checked": "https://www.justice.gov/opa/press-release/file/1251346/dl"
+ },
+ {
+  "id": "FC092",
+  "page": "metrics/pipeline-created.md",
+  "claim": "- Opportunities are created at $0 and get a value once it has been discussed with the customer, at the latest by stage 3.[^kzero]",
+  "sources": [
+   "/sources/kellblog-zero-dollar-opportunities-2022.md"
+  ],
+  "verdict": "error",
+  "evidence": "Kellogg advises $0 and entering a value only once it has been discussed with the customer. He does not set stage 3 as a deadline: he raises a possible rule that values be validated by stage 3 only to say you would not know whether that had happened.",
+  "fix": "- Opportunities are created at $0 and get a value only once it has been discussed with the customer.[^kzero]",
+  "checked": "https://www.kellblog.com/why-you-should-always-create-sales-opportunities-at-zero-dollar-value/"
+ },
+ {
+  "id": "FC093",
+  "page": "metrics/pipeline-created.md",
+  "claim": "| Timing of conversion | about 8% of stage-2 ARR converts in the current quarter, about 9% more in the next; varies by week of quarter | 2022, one practitioner's data | Kellogg[^kzero] | practitioner |",
+  "sources": [
+   "/sources/kellblog-zero-dollar-opportunities-2022.md"
+  ],
+  "verdict": "error",
+  "evidence": "The 8% and 9% of stage-2 ARR appear verbatim, but inside an example of the kind of statement that consistent stage definitions would let a company make, not as reported data; no dataset or period is given. Footnote 3 says conversion rates vary by week of quarter. The wiki Source page restates the example as his experience.",
+  "fix": "| Timing of conversion (illustration) | Kellogg's example of what a consistent stage-2 definition lets you say: 8% of stage-2 ARR converts in the current quarter, 9% more in the next; varies by week of quarter | 2022, illustrative example, no dataset | Kellogg[^kzero] | practitioner |",
+  "checked": "https://www.kellblog.com/why-you-should-always-create-sales-opportunities-at-zero-dollar-value/"
+ },
+ {
+  "id": "FC094",
+  "page": "cases/public-jackson-water-unbilled.md",
+  "claim": "At the end of 2012 the City of Jackson signed a $90 million performance contract (reported as the January 2013 contract) with Siemens that included new water meters and a new automated water and sewer billing system.[^mfp]",
+  "sources": [
+   "/sources/mfp-jackson-siemens-settlement-2020.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Contract of about $90M, described as the January 2013 contract, signed by the mayor on 28 December 2012, including new water meters and a new automated water-sewer billing system.",
+  "fix": null,
+  "checked": "https://www.mississippifreepress.org/the-siemens-settlement-explained/"
+ },
+ {
+  "id": "FC095",
+  "page": "metrics/marketing-roi.md",
+  "claim": "| Marketers with budgets of $1M+ | 84% extremely or very confident in their ROI measurement (69% a year before); only 38% measure traditional and digital together | Dec 2023 fieldwork; nearly 2,000 marketers | Nielsen[^nielsen] | vendor |",
+  "sources": [
+   "/sources/nielsen-annual-marketing-report-2024.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Nielsen release: nearly 2,000 marketers with budgets of $1M+, December 2023 responses; 84% extremely or very confident in ROI measurement, up from 69% in 2023; only 38% measure traditional and digital marketing together.",
+  "fix": null,
+  "checked": "https://www.nielsen.com/news-center/2024/nielsen-releases-its-2024-annual-marketing-report-surveying-global-marketers-on-roi-strategies/"
+ },
+ {
+  "id": "FC096",
+  "page": "templates/comp-plan-change-checklist.md",
+  "claim": "| New York | Written plan signed by both, covering calculation, draw reconciliation and termination; kept 3 years | [^ny191] | ___ |",
+  "sources": [
+   "/sources/ny-labor-law-191-commission.md"
+  ],
+  "verdict": "supported",
+  "evidence": "LAB 191(1)(c): terms in writing signed by employer and salesperson, kept at least three years, describing calculation, recoverable-draw reconciliation frequency and payment on termination.",
+  "fix": null,
+  "checked": "https://www.nysenate.gov/legislation/laws/LAB/191"
+ },
+ {
+  "id": "FC097",
+  "page": "metrics/expansion-rate.md",
+  "claim": "- **Window:** trailing 12 months, reported monthly or quarterly.[^saascap]",
+  "sources": [
+   "/sources/saas-capital-retention-2025.md"
+  ],
+  "verdict": "error",
+  "evidence": "The report computes net retention as December 2024 MRR from December 2023 customers over December 2023 MRR (an annual, 12-month cohort comparison). It says nothing about reporting it monthly or quarterly.",
+  "fix": "- **Window:** 12 months, comparing the same customers' recurring revenue with a year earlier.[^saascap]",
+  "checked": "https://www.saas-capital.com/wp-content/uploads/2025/09/RB32WS1-2025-B2B-SaaS-Retention-Benchmarks.pdf"
+ },
+ {
+  "id": "FC098",
+  "page": "metrics/arr-growth-rate.md",
+  "claim": "| ICONIQ's fastest-growing cohort (\"Pacesetters\") | About 900% growth below $10M ARR, 115% above $100M | 2026, secondary write-up of a gated report | SaaStr on ICONIQ[^pacesetter] | practitioner |",
+  "sources": [
+   "/sources/saastr-iconiq-pacesetter-2026.md"
+  ],
+  "verdict": "minor",
+  "evidence": "SaaStr and ICONIQ's own table: these are Pacesetter medians of YoY ARR or revenue growth, 900% under $10M and 115% at $100M+; the claim omits 'median'. ICONIQ's index page shows the table openly; whether its downloadable report is gated was not verified.",
+  "fix": "| ICONIQ's fastest-growing cohort (\"Pacesetters\") | Median about 900% growth below $10M ARR, 115% above $100M | 2026, secondary write-up of ICONIQ's index | SaaStr on ICONIQ[^pacesetter] | practitioner |",
+  "checked": "https://www.saastr.com/whats-truly-great-now-in-b2b-ai-per-iconiq-115-growth-at-100m-55-gross-margins-and-655k-in-revenue-per-employee/; https://www.iconiq.com/growth/insights/the-iconiq-pacesetter-index"
+ },
+ {
+  "id": "FC099",
+  "page": "cases/public-salesforce-ai-agents-first-year.md",
+  "claim": "- **What carries over:** Clean the lead data and help content before judging an AI agent, steer it with goals instead of block lists, and review handed-off conversations for missing knowledge.[^sf1][^sfsup]",
+  "sources": [
+   "/sources/salesforce-agentforce-first-year-2025.md",
+   "/sources/salesforce-agentforce-support-lessons-2025.md"
+  ],
+  "verdict": "supported",
+  "evidence": "First-year post: data cleanup cut the SDR agent's 'I don't know' rate from 30% to under 10%; competitor block list replaced with goal-based guidance; outdated help content caused wrong answers. Support post: handoffs to humans are reviewed to find sticking points and knowledge gaps.",
+  "fix": null,
+  "checked": "https://www.salesforce.com/news/stories/first-year-agentforce-customer-zero/; https://www.salesforce.com/news/stories/agentforce-customer-support-lessons-learned/"
+ },
+ {
+  "id": "FC100",
+  "page": "metrics/arr-growth-rate.md",
+  "claim": "- **By company type:** under $50M ARR, ICONIQ's data shows growth above 100% and above $100M about a third of that.[^iconiq] AI-native companies grow about three times faster than other SaaS in one survey, and faster in every band.[^poyar] Usage-priced companies' ARR moves with recent consumption, so their growth swings more from quarter to quarter.[^mongodb][^bentley]",
+  "sources": [
+   "/sources/bentley-10k-2025.md",
+   "/sources/iconiq-gtm-2026.md",
+   "/sources/mongodb-10q-q3-fy27.md",
+   "/sources/poyar-saas-benchmarks-2025.md"
+  ],
+  "verdict": "minor",
+  "evidence": "ICONIQ chart: 111% under $50M and 33% at $100M+ (H2 2025). Poyar: AI-native grow about three times faster, in every band. MongoDB annualises 90 or 30 days of Atlas usage, and says Atlas revenue varies with usage, including seasonally, and may be less predictable; Bentley gives only the annualised-consumption mechanism. The comparison ('swings more') and its extension to all usage-priced companies go beyond these two filings.",
+  "fix": "- **By company type:** under $50M ARR, ICONIQ's data shows growth above 100% and above $100M about a third of that.[^iconiq] AI-native companies grow about three times faster than other SaaS in one survey, and faster in every band.[^poyar] Where ARR annualises recent consumption, it moves with usage, so growth can vary from quarter to quarter.[^mongodb][^bentley]",
+  "checked": "https://www.sec.gov/Archives/edgar/data/1031308/000103130826000007/bsy-20251231.htm; https://www.iconiq.com/growth/reports/state-of-go-to-market-2026; https://www.sec.gov/Archives/edgar/data/1441816/000162828026076464/mdb-20261031.htm; https://kylepoyar.substack.com/p/2025-saas-benchmarks-report"
+ },
+ {
+  "id": "FC101",
+  "page": "metrics/arr-growth-rate.md",
+  "claim": "| Bentley Systems | Constant currency ARR growth rate | ARR at spot rates; growth compares current and prior ARR at the current year's budget exchange rates | 11.5% at constant currency; total revenue up 11.0% (10.1% at constant currency) | 2025[^bentley] |",
+  "sources": [
+   "/sources/bentley-10k-2025.md"
+  ],
+  "verdict": "supported",
+  "evidence": "10-K: ARR at spot rates; constant currency ARR growth translates current and prior ARR at current-year budget rates; 11.5% constant currency ARR growth, total revenue up 11.0% (10.1% constant currency) in 2025.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1031308/000103130826000007/bsy-20251231.htm"
+ },
+ {
+  "id": "FC102",
+  "page": "metrics/bad-debt-rate.md",
+  "claim": "| Salesforce | Enterprise, sales-led | Allowance for credit losses (policy only) | From loss history, ageing of past-due billings and delinquent-account risk, adjusted for current conditions and forecasts; bad debt expense only up to revenue recognised, any excess against unearned revenue | not disclosed | fiscal 2026[^salesforce] |",
+  "sources": [
+   "/sources/salesforce-10k-fy2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Allowance for estimated credit losses based on loss history, days past due, delinquency risk and current and forecast conditions; charged to bad debt expense up to revenue recognised, excess against unearned revenue. No allowance amount found in the 10-K text.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm; https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/R27.htm"
+ },
+ {
+  "id": "FC103",
+  "page": "segments/transactional.md",
+  "claim": "About half of Etsy marketplace buyers purchased once in 2025, so applying a monthly subscription churn rule to that pattern would obscure frequency.[^etsy]",
+  "sources": [
+   "/sources/etsy-10k-fy25.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Etsy 10-K: approximately half of the buyer base made a purchase on Etsy once during the year (2025), measured in purchase days. The churn point is the wiki's own inference.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1370637/000137063726000019/etsy-20251231.htm"
+ },
+ {
+  "id": "FC104",
+  "page": "metrics/bad-debt-rate.md",
+  "claim": "| HubSpot | SMB and mid-market, freemium | Allowance for doubtful accounts roll-forward | Charged to statement of operations $24.9M; deductions $24.2M; closing allowance $6.8M; revenue $3,131M | 0.80% / 0.77% of revenue (computed) | 2025[^hubspot] |",
+  "sources": [
+   "/sources/hubs-10k-2025.md"
+  ],
+  "verdict": "supported",
+  "evidence": "R49 (allowance for doubtful accounts, $000): charged 24,947, deductions 24,210, ending 6,825. Revenue 3,131,266, giving 0.80% and 0.77%.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm; https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/R49.htm; https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/R4.htm"
+ },
+ {
+  "id": "FC105",
+  "page": "metrics/arr-growth-rate.md",
+  "claim": "- **Usage annualisation.** ARR built from 30 or 90 days of usage swings with consumption, so a quiet quarter shows as slower growth.[^mongodb]",
+  "sources": [
+   "/sources/mongodb-10q-q3-fy27.md"
+  ],
+  "verdict": "supported",
+  "evidence": "10-Q: ARR annualises the prior 90 days of usage for direct Atlas customers and 30 days for self-serve (plus contractual commitments), and Atlas usage fluctuates, including seasonally. 'A quiet quarter shows as slower growth' follows from that definition; the filing does not say it in those words.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026076464/mdb-20261031.htm"
+ },
+ {
+  "id": "FC106",
+  "page": "segments/professional-services.md",
+  "claim": "| Accenture | Consulting and managed services | $80.6B new bookings and $69.7B revenue (FY2025) | [^accenture] |",
+  "sources": [
+   "/sources/accenture-10k-fy25.md"
+  ],
+  "verdict": "supported",
+  "evidence": "10-K: new bookings $80.6B, revenues $69.7B for FY2025; work is consulting and managed services.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1467373/000146737325000217/acn-20250831.htm"
+ },
+ {
+  "id": "FC107",
+  "page": "metrics/customer-count.md",
+  "claim": "- Free users are tracked separately as a source of paying customers, not mixed into the count; Zoom traced 55% of its largest customers to free hosts.[^zooms1][^datadog]",
+  "sources": [
+   "/sources/datadog-10k-2025.md",
+   "/sources/zoom-s1-2019.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Datadog 10-K excludes free trial/tier users from customer count. Zoom S-1: 55% of its 344 customers contributing over $100,000 revenue in FY2019 started with at least one free host; 'largest customers' drops the threshold.",
+  "fix": "- Free users are tracked separately as a source of paying customers, not mixed into the count; Zoom traced 55% of its customers contributing over $100,000 in revenue (fiscal 2019) to at least one free host.[^zooms1][^datadog]",
+  "checked": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm ; https://www.sec.gov/Archives/edgar/data/0001585521/000119312519083351/d642624ds1.htm"
+ },
+ {
+  "id": "FC108",
+  "page": "failure-modes/plan-not-reforecast.md",
+  "claim": "- **Treat a go-to-market redesign as an assumption with its own trigger.** Elastic redrew its sales segments at the start of fiscal 2025; account handovers slowed deals, it showed only two months in, and the revenue outlook was cut in August 2024.[^elastic] C3.ai withdrew its full-year guidance after reorganising sales and services.[^c3ai]",
+  "sources": [
+   "/sources/c3ai-fy2026-guidance-withdrawn.md",
+   "/sources/elastic-fy2025-guidance.md"
+  ],
+  "verdict": "supported",
+  "evidence": "C3.ai withdrew FY26 guidance after restructuring sales and services. Elastic release cut the outlook on 29 Aug 2024 citing segmentation changes; prior range $1.468-1.480B (May 2024, seen via search summary). Call transcript (third party): handovers slowed deals; visible in July, two months after the 1 May start.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1577526/000157752625000021/ex991-fy26xq1earnings.htm ; https://www.sec.gov/Archives/edgar/data/1707753/000170775324000034/a25q1erex991.htm; https://au.investing.com/news/transcripts/earnings-call-elastic-reports-growth-amid-sales-execution-challenges-93CH-3553482"
+ },
+ {
+  "id": "FC109",
+  "page": "metrics/bad-debt-rate.md",
+  "claim": "- **Provision is not write-off.** Zoom's fiscal 2025 write-offs ($30.9M) ran well above its provision ($22.2M) as the allowance fell; quote one or the other, never a mix.[^zoom10k]",
+  "sources": [
+   "/sources/zm-10k-fy2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "R42: FY2025 write-offs $30,852k, provision $22,198k; allowance fell $25,916k to $17,262k.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm; https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/R42.htm"
+ },
+ {
+  "id": "FC110",
+  "page": "metrics/bad-debt-rate.md",
+  "claim": "- **Credits counted as bad debt.** Dispute credits and refunds reduce revenue; Zoom reserves them against deferred revenue, apart from credit losses.[^zoom10k]",
+  "sources": [
+   "/sources/zm-10k-fy2026.md"
+  ],
+  "verdict": "error",
+  "evidence": "R27: service-level credits are variable consideration (revenue section), no material refunds reported; 'other reserves' reduce receivables with offset to deferred revenue, apart from the credit-loss allowance. It does not say those reserves cover dispute credits or refunds (unsupported specificity, not contradiction).",
+  "fix": "- **Credits counted as bad debt.** Service credits are variable consideration that affects revenue, not credit losses; Zoom also keeps reserves other than its credit-loss allowance as reductions of receivables against deferred revenue.[^zoom10k]",
+  "checked": "https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/zm-20260131.htm; https://www.sec.gov/Archives/edgar/data/1585521/000158552126000030/R27.htm"
+ },
+ {
+  "id": "FC111",
+  "page": "cases/public-inspire-launch-before-contracting.md",
+  "claim": "- In August 2025 the company cut its full-year revenue guidance to $900–910 million, from $940–955 million, saying the launch was going slower than expected.[^insprel]",
+  "sources": [
+   "/sources/inspire-q2-2025-results-release.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Release: FY2025 revenue guidance $900-910M from $940-955M; launch progressing slower than expected. Dated 4 Aug 2025.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1609550/000160955025000030/insp2025-q2pressreleaseex9.htm"
+ },
+ {
+  "id": "FC112",
+  "page": "failure-modes/product-launched-before-quoting-ready.md",
+  "claim": "- Customers who want the new product but can't yet order it, because contracting or onboarding steps are unfinished, as Inspire's centres couldn't in 2025.[^insq2]",
+  "sources": [
+   "/sources/inspire-q2-2025-10q.md"
+  ],
+  "verdict": "supported",
+  "evidence": "10-Q: physicians and centres had to meet training, contracting and onboarding criteria before buying Inspire V; patients delayed therapy.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1609550/000160955025000032/insp-20250630.htm"
+ },
+ {
+  "id": "FC113",
+  "page": "metrics/customer-count.md",
+  "claim": "| Consumption-priced data platform | 733 of 13,328 customers above $1M trailing product revenue held about 68% of product revenue | 2026-01-31 | Snowflake 10-K[^snowflake] | filing |",
+  "sources": [
+   "/sources/snowflake-10k-fy2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "10-K: 13,328 customers; 733 above $1M trailing 12-month product revenue, about 68% of product revenue, at 31 Jan 2026.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+ },
+ {
+  "id": "FC114",
+  "page": "metrics/customer-count.md",
+  "claim": "| Snowflake | Total customers | Each account with at least one capacity contract, including end customers through resellers; one organisation may count as several; on-demand-only users excluded | 13,328 (10,996) | 2026-01-31[^snowflake] |",
+  "sources": [
+   "/sources/snowflake-10k-fy2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "10-K: accounts with at least one capacity contract incl. reseller end-customers; one organisation may count as multiple; on-demand only excluded; 13,328 (10,996).",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+ },
+ {
+  "id": "FC115",
+  "page": "metrics/customer-count.md",
+  "claim": "- **By company type:** freemium and product-led companies count customers in the hundreds of thousands (HubSpot, Atlassian);[^hubspot][^atlassian] enterprise and consumption companies watch a short list above a high threshold ($1M at Snowflake, $5M ACV at ServiceNow).[^snowflake][^servicenow] At $100K a year, $100M ARR needs about 1,000 customers; at $1K, about 100,000.[^janz]",
+  "sources": [
+   "/sources/atlassian-10k-fy2026.md",
+   "/sources/hubs-10k-2025.md",
+   "/sources/janz-five-ways-100m-2014.md",
+   "/sources/servicenow-10k-fy2025.md",
+   "/sources/snowflake-10k-fy2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "HubSpot 288,706 customers; Atlassian over 350,000; Snowflake $1M threshold; ServiceNow $5M ACV; Janz: 1,000 at $100K and 100,000 at $1K for $100M.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm ; https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm ; https://christophjanz.blogspot.com/2014/10/five-ways-to-build-100-million-business.html ; https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm ; https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+ },
+ {
+  "id": "FC116",
+  "page": "metrics/customer-count.md",
+  "claim": "| Product-led collaboration software | more than 350,000 customers; 57,334 above $10K Cloud ARR held the majority of Cloud revenue | 2026-06-30 | Atlassian 10-K[^atlassian] | filing |",
+  "sources": [
+   "/sources/atlassian-10k-fy2026.md"
+  ],
+  "verdict": "supported",
+  "evidence": "10-K: more than 350,000 customers; 57,334 above $10K Cloud ARR at 30 Jun 2026, majority of Cloud revenue.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm"
+ },
+ {
+  "id": "FC117",
+  "page": "cases/public-elastic-segmentation-reforecast.md",
+  "claim": "- **What was specific to this case:** Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in Europe.[^elastic]",
+  "sources": [
+   "/sources/elastic-fy2025-guidance.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Call transcript: CFO says the magnitude was much larger; Americas had the largest territory changes; budget constraints delayed deals in EMEA (not just Europe), and the CFO called it too early to tie to the macro. FY2025 revenue $1.483B per search summary of the Q4 FY25 release.",
+  "fix": "- **What was specific to this case:** Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in EMEA.[^elastic]",
+  "checked": "https://www.sec.gov/Archives/edgar/data/1707753/000170775324000034/a25q1erex991.htm; https://au.investing.com/news/transcripts/earnings-call-elastic-reports-growth-amid-sales-execution-challenges-93CH-3553482"
+ },
+ {
+  "id": "FC118",
+  "page": "metrics/gross-renewal-rate.md",
+  "claim": "| Clarivate | Information services | Annual renewal rate | Value renewed, including downgrades, ÷ value up for renewal; upgrades and price rises out; open renewals out of both sides | 92.5% | 2025[^clarivate] |",
+  "sources": [
+   "/sources/clarivate-10k-fy2025.md"
+  ],
+  "verdict": "supported",
+  "evidence": "10-K: renewed value incl. downgrades over value up for renewal; open renewals excluded; upgrades and pricing not reflected; 92.5% in 2025.",
+  "fix": null,
+  "checked": "https://www.sec.gov/Archives/edgar/data/1764046/000176404626000019/clvt-20251231.htm"
+ },
+ {
+  "id": "FC119",
+  "page": "cases/public-synchronoss-side-letters.md",
+  "claim": "Synchronoss recognised $5.25 million of licence revenue in the quarter.[^order]",
+  "sources": [
+   "/sources/sec-synchronoss-bandini-order-2022.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Order: licence agreement totalled $6.15M; 10-Q for quarter ended 30 June 2016 recognised $5.25M revenue for it, with about $900,000 allocated to maintenance (the rest of the $6.15M).",
+  "fix": null,
+  "checked": "https://www.sec.gov/files/litigation/admin/2022/34-95051.pdf"
+ },
+ {
+  "id": "FC120",
+  "page": "cases/public-xl-fleet-stale-pipeline.md",
+  "claim": "The order says the SEC considered remedial acts and cooperation, but it doesn't describe them or any change to how pipeline was kept.[^sec] By December 2022 the company, renamed Spruce Power, had sold or ceased the XL Fleet business.[^sec]",
+  "sources": [
+   "/sources/sec-spruce-power-xl-fleet-order-2023.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Order para 27 mentions remedial acts and cooperation without describing them; para says by December 2022 XL Fleet operations were sold or ceased; renamed Spruce Power Nov 2022.",
+  "fix": null,
+  "checked": "https://www.sec.gov/files/litigation/admin/2023/33-11247.pdf"
+ },
+ {
+  "id": "FC121",
+  "page": "cases/public-marvell-quarter-end-pull-ins.md",
+  "claim": "One multi-million dollar pull-in was won for $75,000 of free parts.[^marvell]",
+  "sources": [
+   "/sources/sec-marvell-pull-ins-order-2019.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Order para 9: a multi-million dollar pull-in was agreed in exchange for $75,000 in free parts.",
+  "fix": null,
+  "checked": "https://www.sec.gov/litigation/admin/2019/33-10684.pdf"
+ },
+ {
+  "id": "FC122",
+  "page": "cases/public-marvell-quarter-end-pull-ins.md",
+  "claim": "Marvell announced an internal investigation on 11 September 2015, and its auditor resigned soon after.[^marvell] The order describes no new target-setting or discount controls.[^marvell]",
+  "sources": [
+   "/sources/sec-marvell-pull-ins-order-2019.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Order para 22: investigation announced 11 Sep 2015; auditor resigned shortly after; no target or discount controls described.",
+  "fix": null,
+  "checked": "https://www.sec.gov/litigation/admin/2019/33-10684.pdf"
+ },
+ {
+  "id": "FC123",
+  "page": "failure-modes/early-discounting.md",
+  "claim": "Neither shows when in a deal price was raised, and both companies settled without admitting or denying the findings.[^hp][^marvell] At [HP](../cases/public-hp-quarter-end-discount-pattern.md), quarter-end discounts to distributors from early 2015 created a pattern of lower sales in the first two months of each quarter and an expectation of larger discounts in the third, at lower margins.[^hp] At [Marvell](../cases/public-marvell-quarter-end-pull-ins.md), rebates, discounted prices, free products and extended payment terms pulled sales forward; pull-ins grew from $24 million in Q4 FY2015 to $64 million and then $77 million in the next two quarters.[^marvell]",
+  "sources": [
+   "/sources/sec-hp-pull-ins-order-2020.md",
+   "/sources/sec-marvell-pull-ins-order-2019.md"
+  ],
+  "verdict": "supported",
+  "evidence": "HP order: quarter-end discounts from early 2015, lower sales first two months, larger discounts expected in third, lower margins. Marvell: incentives listed; pull-ins $24M, $64M, $77M. Both without admitting or denying.",
+  "fix": null,
+  "checked": "https://www.sec.gov/litigation/admin/2020/33-10868.pdf ; https://www.sec.gov/litigation/admin/2019/33-10684.pdf"
+ },
+ {
+  "id": "FC124",
+  "page": "cases/public-computer-associates-unsigned-contracts.md",
+  "claim": "- The SEC alleged that from 1998 to 2000 the company routinely kept its books open after quarter end, to record revenue from contracts executed after the quarter ended and so meet Wall Street's quarterly estimates.[^litrel]",
+  "sources": [
+   "/sources/sec-computer-associates-litrel-2004.md"
+  ],
+  "verdict": "supported",
+  "evidence": "LR-18891: SEC alleged 1998-2000 books routinely kept open to record revenue from contracts executed after quarter end to meet Wall Street estimates.",
+  "fix": null,
+  "checked": "https://www.sec.gov/litigation/litreleases/lr-18891"
+ },
+ {
+  "id": "FC125",
+  "page": "metrics/expansion-rate.md",
+  "claim": "| IT buyers meeting price increases at renewal | 79% in the past 12 months | 2026; buyer-side vendor's index, sample not stated | Zylo[^zylo] | vendor |",
+  "sources": [
+   "/sources/zylo-saas-pricing-trends-2026.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Zylo post: 2026 SaaS Management Index found 79% of IT leaders met price increases at renewal in past 12 months; no sample size given.",
+  "fix": "| IT leaders meeting price increases at renewal | 79% in the past 12 months | 2026; buyer-side vendor's index, sample not stated | Zylo[^zylo] | vendor |",
+  "checked": "https://www.zylo.com/blog/saas-pricing-trends"
+ }
+]

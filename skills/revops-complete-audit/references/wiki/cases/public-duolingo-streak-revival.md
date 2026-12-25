@@ -20,7 +20,7 @@ This is a public case from a consumer app, not a B2B sales team. It is here beca
 
 ## Situation
 
-Duolingo's users build "streaks" of consecutive days of practice. Many lapse. In 2017 its data team defined a resurrected user as one inactive for 30 days or more who then returns, and found that on a given day roughly 5% of users came back after 30 or more days away.[^duoblog]
+Duolingo's users build "streaks" of consecutive days of practice. Many lapse. In 2017 Duolingo defined a resurrected user as one inactive for 30 days or more who then returns, and found that on a given day roughly 5% of daily active users were returning after 30 or more days away.[^duoblog]
 
 ## What was wrong
 

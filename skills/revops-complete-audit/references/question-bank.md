@@ -96,7 +96,7 @@ Maturity rubric:
 
 | Level | What an auditor can observe |
 |---|---|
-| 0 None | no SDR function; founders or AEs prospect ad hoc.[gu: survey] |
+| 0 None | no SDR function; founders or AEs prospect ad hoc.[unsourced] |
 | 1 Activity-driven | SDRs exist and are measured on calls and emails sent; meetings are handed over with no written criteria.[unsourced] |
 | 2 Defined | written qualification criteria, tiered response targets, AE acceptance with a deadline, and territory alignment.[gitsla: company][gitsdr: company][bridge: survey] |
 | 3 Pipeline-based | quota and pay count converted meetings or pipeline; conversion at each step is reported; ramp and attrition are in the capacity plan.[bridge: survey][gitsdr: company][operator: operator] |

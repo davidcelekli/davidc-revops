@@ -60,7 +60,7 @@ All values below are defaults to adapt, not benchmarks.
 
 | Item | Rule |
 |---|---|
-| Discount or credit in exchange for being a reference | allowed only if written into the contract; one consultant advises discounting only in exchange for something, such as a two-year reference.[^abel] If that customer is later quoted in public, the discount is a material connection to disclose[^ftc255] |
+| Discount or credit in exchange for being a reference | allowed only if written into the contract; one consultant advises discounting only in exchange for something, such as a two-year reference.[^abel] If that customer is later quoted in public, the discount can be a material connection that must be disclosed[^ftc255] |
 | Free product, payment or prizes linked to a public review, quote or post | disclose it clearly in the endorsement[^ftc255] |
 | Discount conditional on a positive review | never[^ftcfaq] |
 | Employees endorsing the product in public | disclose the relationship[^ftc255] |

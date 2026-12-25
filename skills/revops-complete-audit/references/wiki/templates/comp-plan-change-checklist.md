@@ -55,7 +55,7 @@ List what must happen in each country where sellers work before a new or changed
 | Germany | Targets agreed or set at the period start; late or missing targets turn into damages claims | [^bag20][^bag25] | ___ |
 | Netherlands | 50+ workers: works council consent to the change of remuneration system (in writing, with reasons), unless a collective agreement covers it; otherwise court permission | [^wor27] | ___ |
 | Netherlands | Is it a change of system (consent) or only of the level, such as a target threshold (consult under the collective agreement)? | [^kpn] | ___ |
-| Netherlands | Written change clause in contracts? With one, a weighty interest; without one, agreement or a reasonable proposal | [^bw613][^stoof] | ___ |
+| Netherlands | Written change clause in contracts? With one, a weighty interest; without one, agreement, or a reasonable proposal prompted by changed circumstances whose acceptance can reasonably be required | [^bw613][^stoof] | ___ |
 | France | Commission formula in the contract? Then each seller's agreement (in writing, as proof) | [^cass98] | ___ |
 | France | Objectives left to the employer: achievable and communicated at the period start | [^cass11] | ___ |
 | France | Objectives not communicated at the period start: the maximum variable pay is owed | [^cass24] | ___ |

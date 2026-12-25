@@ -92,7 +92,7 @@ The threshold's basis differs by filer, so the counts don't compare directly.
 - A written definition names what counts as paying, how subscriptions are merged into one customer, and whether partner-sold customers are included, as HubSpot's does.[^hubspot]
 - The count is shown with a revenue-band split and the share of ARR above the threshold, as Datadog reports.[^datadog][^datadogq]
 - Prior periods are restated when acquisitions, spin-offs or a definition change move the count.[^servicenow][^snowflake]
-- Free users are tracked separately as a source of paying customers, not mixed into the count; Zoom traced 55% of its largest customers to free hosts.[^zooms1][^datadog]
+- Free users are tracked separately as a source of paying customers, not mixed into the count; Zoom traced 55% of its customers contributing over $100,000 in revenue (fiscal 2019) to at least one free host.[^zooms1][^datadog]
 - **By company type:** freemium and product-led companies count customers in the hundreds of thousands (HubSpot, Atlassian);[^hubspot][^atlassian] enterprise and consumption companies watch a short list above a high threshold ($1M at Snowflake, $5M ACV at ServiceNow).[^snowflake][^servicenow] At $100K a year, $100M ARR needs about 1,000 customers; at $1K, about 100,000.[^janz]
 
 ## Pitfalls

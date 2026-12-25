@@ -28,7 +28,7 @@ GitLab publishes its company handbook, including the definitions of its sales me
 
 ## What was wrong
 
-- The first definition counted every closed opportunity, whether or not sales was involved.[^gl25811]
+- The earlier definition counted every closed opportunity, whether or not sales was involved.[^gl25811]
 - A rate measured against opportunities created needed its own name, to keep it apart from win rate.[^gl33634]
 - Measured by period on closed deals only, the rate read high for recent months, because wins close faster than losses.[^gl49711]
 - In 2021 the professional services team needed a quarterly win rate and wrote down its own rules, tracking it outside the CRM because its managers lacked the control they needed there.[^gl93503]

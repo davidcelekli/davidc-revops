@@ -407,13 +407,13 @@ The plan is a set of assumptions: hires landing by a date, attrition within an a
 - **Target, plan and forecast are separate.** Forecast monthly and decide each month whether the plan needs revising;[^kaemingk] Beyond Budgeting keeps targets, forecasts and resource allocation as separate processes.[^bogsnes]
 - **Versions.** Lock the approved plan as the plan of record and give each re-forecast its own name.[^kaemingk][^wdversion] GitLab re-forecasts formally each quarter against a board-approved annual plan.[^glfpa]
 - **A sales redesign is an assumption too.** Elastic's new segments slowed deals as accounts changed hands; it cut its outlook two months in, then raised it twice; see [the Elastic case](../cases/public-elastic-segmentation-reforecast.md).[^elastic]
-- **Re-forecast the number, not the quotas.** Quotas change only through the plan's written relief rule; changing sellers' plans mid-year costs trust and can carry legal duties (next subsection).[^a16zcomp]
+- **Re-forecast the number, not the quotas.** Quotas change only through the plan's written relief rule;[^cichelli] changing sellers' plans mid-year costs trust and can carry legal duties (next subsection).[^a16zcomp]
 
 **What good looks like:**
 - The plan lists its assumptions and the trigger and band that watch each one.[^gartnerfc]
 - A trigger needs consecutive month-ends or a minimum size before it fires.[^gartnerfc]
 - The plan of record is locked and named; each re-forecast is a new named version.[^kaemingk][^wdversion]
-- Quotas are not changed to make a re-forecast fit.[^a16zcomp]
+- Quotas are not changed to make a re-forecast fit; relief follows rules written in advance.[^cichelli] Announced comp plans are not changed mid-year.[^a16zcomp]
 - **By company type:** seasonal businesses phase by their own history; usage-priced companies track committed and consumed revenue apart; early-stage teams watch hires and ramp rather than a monthly pace.[^unsourced]
 
 **Common issues, root causes and fixes:**
@@ -432,7 +432,7 @@ The plan is a set of assumptions: hires landing by a date, attrition within an a
 A commission plan change is an announcement in some places and a negotiation in others. The rules depend on where each seller works; this is what to check, not legal advice.
 
 - **Germany:** where a works council exists, it co-determines pay structure, including introducing and changing remuneration methods, and a conciliation board decides on deadlock.[^betrvg] For commission paid in points per deal, setting the points per deal is co-determined.[^bag84] In practice, works agreements on sales commission commonly let targets change mid-year by mutual agreement and send disputes to a joint committee.[^hbs09] Failing to agree required targets, or setting them too late to motivate, gives a damages claim.[^bag20][^bag25] See [the 2025 late-targets case](../cases/public-bag-late-targets.md).
-- **Netherlands:** changing a remuneration system needs the works council's consent (mandatory from 50 workers); without it or court permission the decision can be void.[^wor27] Without a written change clause a seller need not accept unless the proposal is reasonable and acceptance can reasonably be required; with one, the employer needs a weighty interest.[^stoof][^bw613]
+- **Netherlands:** changing a remuneration system needs the works council's consent (mandatory from 50 workers); without it or court permission the decision can be void.[^wor27] Without a written change clause a seller need not accept unless changed circumstances give the employer reason to propose a change, the proposal is reasonable and acceptance can reasonably be required; with one, the employer needs a weighty interest.[^stoof][^bw613]
 - **France:** a contractual commission scale can't be changed without the seller's agreement;[^cass98] objectives left to the employer can be reset if achievable and communicated at the start of the period.[^cass11] Whether the works council must be consulted first is for counsel.[^l2312]
 - **What the plan says, and how decisions are made:** in the US, discretion clauses defeated IBM sellers' contract claims, but slides promising uncapped earnings let fraud claims proceed ([the IBM case](../cases/public-ibm-uncapped-commissions.md));[^fessler] an English court replaced a commission split the employer couldn't explain.[^niksun]
 - **United Kingdom:** the pay calculation method is a written particular, and changes are notified in writing within a month;[^era96] a 2025 act makes dismissal for refusing a change to a pay measure automatically unfair once in force.[^era25]

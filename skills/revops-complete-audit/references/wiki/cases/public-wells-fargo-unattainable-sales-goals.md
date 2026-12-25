@@ -28,7 +28,7 @@ The Community Bank was Wells Fargo's largest unit, contributing more than half o
 
 - From about 2002 to 2013 leadership approved sales plans calling for aggressive annual growth in basic products such as checking accounts and debit cards.[^wfsof]
 - By about 2010, given existing product penetration, shifting demand, the economy and regulation, parts of the bank saw the plans as far too high to meet by selling products customers wanted. The gap between plan and market opportunity widened from 2010.[^wfsof]
-- By 2012 regional executives were regularly objecting that the goals were too high. In October 2012 the group risk officer asked why leadership was building a plan it knew was not attainable.[^wfsof]
+- By 2012 regional executives were regularly objecting that the goals were too high. In October 2012 the Community Bank's group risk officer questioned why its head was putting together a plan "that we know isn't attainable".[^wfsof]
 - Senior staff suggested in 2012 stopping incentive payments for accounts that never funded and debit cards never used; leadership did not fundamentally change the sales model.[^wfsof]
 - Plans were still raised nearly every year through 2013. From 2012 goals were regularly lowered during the year as unachievable, and employees still largely missed the lowered goals.[^wfsof]
 

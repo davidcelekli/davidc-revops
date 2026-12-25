@@ -1,5 +1,9 @@
 # Wiki update log
 
+## 2026-12-24 (fact-check of pages added since 2026-12-11)
+
+* **Update**: an independent fact-check of 125 claims, sampled from the 576 numeric, sourced claims added since the last check, found 14 errors (11.2%, against 5.7% on 2026-12-11) and 21 minor wording issues; all are fixed. Most errors added a detail the source doesn't give rather than a wrong figure: Okta's 2022 outlook cut is now put down mainly to sales-team integration after the Auth0 acquisition, as its CFO said; the quota relief rule now cites WorldatWork rather than an a16z post on comp plans; Kellogg's 8% and 9% stage-2 conversion figures are an illustration, not data; Google's bulk-sender page no longer stands behind open rates. Results and method: `evals/wiki-factcheck/`.
+
 ## 2026-12-24 (duplicate check)
 
 * **Update**: merged two Source pages that described the same PostHog CRM handbook page into [one](sources/posthog-crm-handbook.md); the pages that cited the second now cite it. The wiki check now fails on two Source pages for one document, two pages of a type with the same title, and a relation stated twice on a page.

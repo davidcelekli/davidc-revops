@@ -52,7 +52,7 @@ The outlook was raised in November 2024, with the CEO crediting solid sales exec
 ## How it transfers
 
 - **What carries over:** A territory or segment redesign should be treated as a plan assumption, with deal progression on moved accounts tracked from the first month and a re-forecast that changes the number and the spend together.[^elastic]
-- **What was specific to this case:** Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in Europe.[^elastic]
+- **What was specific to this case:** Elastic is a listed company with revenue of about $1.48 billion, and its redesign was much larger than earlier ones, with the biggest territory changes in the Americas; some of the guidance cut was also put down to budget pressure in EMEA.[^elastic]
 - **For a smaller or differently priced company:** Run the same check by hand when a smaller company reassigns accounts after hiring its second or third rep: list every moved account with its open deals, and in the first four weeks confirm each one has had a touch from its new owner and that its stage has not stalled.
 
 [^elastic]: Elastic, 8-K results releases 2024-05-30, 2024-08-29, 2024-11-21, 2025-02-27 and 2025-05-29, with the 2024-08-29 earnings call (third-party transcript).

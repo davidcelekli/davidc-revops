@@ -34,7 +34,7 @@ Who asks for it, from public filings:
 
 None of the filings read for this page quantifies what an MFN clause cost the company.
 
-How one works, from the US federal schedule clause: the seller and the contracting officer agree a "basis of award" customer and the Government's price relationship to it; any price cut to that customer, a lower price list, or better discounts than the documents show triggers a matching reduction for government buyers, which must be reported within 15 calendar days.[^gsar] Sales to federal agencies and documented billing errors are carved out.[^gsar]
+How one works, from the US federal schedule clause: the seller and the contracting officer agree a "basis of award" customer and the Government's price relationship to it; a price cut to that customer that disturbs that relationship, a lower price list, or better discounts than the documents show triggers a matching reduction for government buyers, which must be reported within 15 calendar days.[^gsar] Sales to federal agencies and documented billing errors are carved out.[^gsar]
 
 Competition law can limit these clauses. UK guidance treats a wide retail parity (MFN) clause as a hardcore restriction that removes the block exemption, but does not treat wide parity in upstream business-to-business markets as hardcore; other parity clauses are exempt when both parties' market shares are 30% or below.[^cma] Rules differ in other countries; ask counsel.
 

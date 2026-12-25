@@ -47,7 +47,7 @@ As reported by the authors and the company:[^arca]
 
 ## Lessons
 
-- Territories drawn for convenience (here, compactness) drift out of balance on workload, and the people in them notice first.[^arca] The same pattern shows up in sales forces: ZS reported more than half the territories it studied at least 15% off the ideal workload.[^zs]
+- Territories drawn for convenience (here, compactness) came out badly unbalanced on customers and demand, and the people in them ended shifts very early or very late, which caused dissatisfaction.[^arca] The same pattern shows up in sales forces: ZS reported more than half the territories it studied at least 15% off the ideal workload.[^zs]
 - Showing the spread, territory by territory, against a stated tolerance is what moved management to accept a redesign.[^arca]
 - **Check to apply:** for each team, compute every territory's account count, demand or potential, and workload as a share of the team average, and list those more than 15% above or below; then ask when territories were last re-cut and on what measure.
 - **Evidence boundary:** one company's self-reported results, without a control group, in route sales and delivery. It balances on customer count and demand, not on account potential, and the paper is inconsistent on some figures (imbalance, planning time, start date).
