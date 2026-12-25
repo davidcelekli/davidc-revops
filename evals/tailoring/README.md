@@ -30,9 +30,10 @@ The keys were committed before any skill ran with them, and they are not edited 
 ## What is checked
 
 Each skill in a company's eval commands that takes `--profile` runs four times: with no profile, with the
-company's profile, with the contrast profile and with the null profile. That is five skills (pipeline forecast,
-CRM data audit, ICP scoring, deal desk and territories) on six companies, so 30 runs to check, plus the wiki
-answers. The rules are stated in the checker. None of them calls the tailoring code's own ranking.
+company's profile, with the contrast profile and with the null profile. That is eight skills (pipeline forecast,
+CRM data audit, ICP scoring, deal desk, territories, win-loss, stage conversion and quota capacity) on six
+companies, so 48 runs to check, plus the wiki answers. The checker finds them from the eval commands, so a
+skill added there is checked too. The rules are stated in the checker. None of them calls the tailoring code's own ranking.
 
 | Check | Rule |
 |---|---|
@@ -71,10 +72,10 @@ first whenever the wiki has one that fits. With that change all seven mutants ar
 
 ## Results
 
-[`RESULTS.md`](RESULTS.md) is the latest run: 504 checks pass and none fail, and every skill run gives different
+[`RESULTS.md`](RESULTS.md) is the latest run: 792 checks pass and none fail, and every skill run gives different
 lines and cases for the two profiles.
 
-There is one coverage gap. This eval reports it but doesn't count it as a failure. In 17 of the 30 runs with
+There is one coverage gap. This eval reports it but doesn't count it as a failure. In 34 of the 48 runs with
 the company's own profile, no worked case is called closest. A case qualifies only when its shared axes outweigh
 the ones that differ, and the wiki's cases are mostly about large or public companies. Against a mid-market or
 early-stage profile, a case can share deal complexity and data sensitivity and still lose on size. Two changes
@@ -86,6 +87,6 @@ still count.
 - **The written advice.** The helper picks and orders the wiki's text, and the agent writes the final
   adaptation (see each skill's SKILL.md). This eval proves the pieces fit the profile. It does not prove the
   advice written from them is good.
-- **The other skills.** Only the five skills above take `--profile` in the eval commands. The other twelve that
+- **The other skills.** Only the eight skills above take `--profile` in the eval commands. The other nine that
   take it, revops-cpq's `catalogue_check.ts`, and the audit's own case ranking in `run_audit.py` are not run here.
   Their unit tests cover them.
