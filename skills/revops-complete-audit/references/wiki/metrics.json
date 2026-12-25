@@ -1159,6 +1159,37 @@
    "computed_by": []
   },
   {
+   "id": "revops.delivery-customer-success.feature_gate_share",
+   "slug": "feature-gate-share",
+   "path": "/metrics/feature-gate-share.md",
+   "title": "Feature gate share",
+   "synonyms": [
+    "gated request share"
+   ],
+   "description": "Share of accounts raising feedback whose request is for a feature on a higher plan than theirs.",
+   "hint": "Distinct accounts asking for a feature their plan lacks but another plan includes, over distinct accounts in any feedback theme; needs each account's plan and the plan entitlements.",
+   "spec": {
+    "kind": "ratio",
+    "unit": "percent",
+    "aggregation": "ratio_of_counts",
+    "window": "stated",
+    "cohort": "active_at_date",
+    "grain": "account",
+    "excludes": [
+     "duplicates"
+    ],
+    "splits": [
+     "segment",
+     "tier"
+    ],
+    "direction": "context"
+   },
+   "additivity": "non_additive",
+   "computed_by": [
+    "revops-feedback-themes"
+   ]
+  },
+  {
    "id": "revops.delivery-customer-success.first_response_time",
    "slug": "first-response-time",
    "path": "/metrics/first-response-time.md",
@@ -2497,6 +2528,39 @@
    },
    "additivity": "non_additive",
    "computed_by": []
+  },
+  {
+   "id": "revops.delivery-customer-success.revenue_at_risk_by_feedback_theme",
+   "slug": "revenue-at-risk-by-feedback-theme",
+   "path": "/metrics/revenue-at-risk-by-feedback-theme.md",
+   "title": "Revenue at risk by feedback theme",
+   "synonyms": [
+    "revenue behind a feature request",
+    "feedback theme ARR"
+   ],
+   "description": "ARR, and ARR renewing soon, of the distinct accounts that raised each customer feedback theme; each account once per theme, never summed across themes.",
+   "hint": "Sum ARR over distinct accounts raising the theme, each once; an account in several themes counts in each, so never add themes together. Exposure, not a churn forecast.",
+   "spec": {
+    "kind": "amount",
+    "unit": "currency",
+    "aggregation": "sum",
+    "window": "stated",
+    "cohort": "active_at_date",
+    "grain": "account",
+    "excludes": [
+     "duplicates"
+    ],
+    "splits": [
+     "segment",
+     "tier",
+     "source"
+    ],
+    "direction": "context"
+   },
+   "additivity": "additive",
+   "computed_by": [
+    "revops-feedback-themes"
+   ]
   },
   {
    "id": "revops.revops-operating-system.rule_of_40",

@@ -6,7 +6,7 @@ Every finding cites the wiki page it comes from. Brackets after a statement give
 
 ## Summary
 
-- 292 questions planned for this profile, 15 answered, 277 planned but unanswered.
+- 293 questions planned for this profile, 15 answered, 278 planned but unanswered.
 - 13 failure modes found: 8 high, 5 medium.
 - First 30 days: **#1 Stale pipeline left open**, `references/wiki/failure-modes/stale-pipeline.md`.
 - First 30 days: **#8 Discounting before value is agreed**, `references/wiki/failure-modes/early-discounting.md`.
@@ -19,7 +19,7 @@ This report says what is wrong and in what order to look at it. It can't settle 
 - **Where the evidence disagrees.** This report's checks of answers against each other and against the levels found nothing that speaks against what comes first (#1, #2, #3, #8). They did find a clash on #6, the level of Deal desk against #6 and the level of Marketing: see "Levels and answers to check" below.
 - **What it is worth.** The order comes from severity and effort, not from what a finding costs, so #8 (medium severity) starts in the first 30 days while #2, #4, #5, #6, #7, #9, #13 (high) wait. The answers under #1, #9, #11, #12, #13 already hold a number to start from. Change the order once the plan's first step has put a figure and a deadline beside each.
 - **How you will know it worked.** Each fix has a first proof: a share that can be counted today and should move once the fix is in place. 14 metrics prove the fixes over time. Write down a target for each, and today's value where it can be read, before anything changes. There is no agreed figure yet for Opportunity stage conversion, Forecast accuracy, Health score churn lift and PQA conversion to opportunity, so a number heard today is an estimate: the plan says what each needs first and when it starts.
-- **How much it rests on.** 15 of 292 planned questions were answered, and 11 of 13 findings rest on a single answer (#1, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13). Ask a second person, or check the records, before spending money on one of those.
+- **How much it rests on.** 15 of 293 planned questions were answered, and 11 of 13 findings rest on a single answer (#1, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13). Ask a second person, or check the records, before spending money on one of those.
 - **Whether it applies here.** The wiki describes #5 for another kind of company. Confirm the fix fits this one.
 
 | # | Finding | Starts | Who answers for it | First proof (count it by day 7) | Then the outcome | Rests on |
@@ -405,7 +405,7 @@ Why #3, #10, #11, #12 start before #13 (high): #13 takes longer (effort L). If t
 
 ## Planned but not answered
 
-277 questions were not answered. What they cover is not assessed, which is not the same as healthy.
+278 questions were not answered. What they cover is not assessed, which is not the same as healthy.
 
 | Topic | Questions open |
 |---|---|
@@ -423,7 +423,7 @@ Why #3, #10, #11, #12 start before #13 (high): #13 takes longer (effort L). If t
 | Closed-won handoff | 6 |
 | Finance and revenue recognition | 8 |
 | Customer success | 11 |
-| Customer support | 9 |
+| Customer support | 10 |
 | Product delivery, onboarding and implementation | 12 |
 | Renewals and expansion | 11 |
 | Data model | 11 |

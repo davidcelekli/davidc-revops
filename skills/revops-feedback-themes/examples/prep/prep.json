@@ -1,0 +1,142 @@
+{
+  "skill": "revops-feedback-themes",
+  "files": {
+    "feedback": {
+      "file": "feedback.csv",
+      "rows": 126,
+      "fields": {
+        "account": "account",
+        "date": "date",
+        "domain": "account_domain",
+        "id": "id",
+        "label": "label",
+        "product_area": "product_area",
+        "source": "source",
+        "text": "text"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "source": {
+          "Product portal": 36,
+          "Gong": 31,
+          "Zendesk": 30,
+          "NPS survey": 29
+        },
+        "label": {
+          "dark-mode": 35,
+          "salesforce-sync": 33,
+          "sso": 18,
+          "bulk-edit": 7,
+          "audit-log": 5
+        },
+        "product_area": {
+          "UI": 35,
+          "Integrations": 34,
+          "Admin": 23,
+          "Records": 7
+        }
+      }
+    },
+    "accounts": {
+      "file": "accounts.csv",
+      "rows": 60,
+      "fields": {
+        "account": "account",
+        "arr": "arr",
+        "currency": "currency",
+        "domain": "account_domain",
+        "plan": "plan",
+        "renewal": "renewal_date",
+        "segment": "segment"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "currency": {
+          "USD": 58,
+          "EUR": 2
+        },
+        "segment": {
+          "Enterprise": 20,
+          "Mid-market": 20,
+          "SMB": 20
+        },
+        "plan": {
+          "Enterprise": 20,
+          "Pro": 20,
+          "Starter": 20
+        }
+      }
+    },
+    "lost": {
+      "file": "lost_deals.csv",
+      "rows": 6,
+      "fields": {
+        "account": "account",
+        "amount": "amount",
+        "close": "close_date",
+        "currency": "currency",
+        "detail": "loss_detail",
+        "id": "deal_id",
+        "reason": "loss_reason"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "id": {
+          "OPP-L01": 1,
+          "OPP-L02": 1,
+          "OPP-L03": 1,
+          "OPP-L04": 1,
+          "OPP-L05": 1,
+          "OPP-L06": 1
+        },
+        "account": {
+          "Fernhollow": 1,
+          "Greyfriars": 1,
+          "Hollowmere": 1,
+          "Ivybridge": 1,
+          "Kilnworth": 1,
+          "Northbeam": 1
+        },
+        "reason": {
+          "Product fit": 3,
+          "Missing feature": 1,
+          "No decision": 1,
+          "Price": 1
+        },
+        "detail": {
+          "Bidirectional Salesforce sync": 1,
+          "Expansion to the EMEA team did not go ahead": 1,
+          "Needed two-way Salesforce sync": 1,
+          "Project paused": 1,
+          "Required SSO on the Pro plan": 1,
+          "Went with a cheaper tool": 1
+        },
+        "close": {
+          "2026-10-14": 1,
+          "2026-11-03": 1,
+          "2026-11-21": 1,
+          "2026-12-05": 1,
+          "2026-12-08": 1,
+          "2026-12-12": 1
+        }
+      }
+    }
+  },
+  "proposed_config": {
+    "source_values": {
+      "Product portal": "request",
+      "Gong": "call",
+      "Zendesk": "ticket",
+      "NPS survey": "survey"
+    }
+  },
+  "to_confirm": [
+    "the theme map (`--themes`): which labels belong together, and keywords for unlabelled items",
+    "the plan order, lowest to highest (`plan_order`), so a gated feature names the plan that has it: Enterprise, Pro, Starter",
+    "which loss reasons mean product fit (`product_loss_reasons`): Product fit, Missing feature, No decision, Price",
+    "how soon counts as renewing soon (`renewal_window_days`, default 180), your home currency and rates for other currencies (`home_currency`, `fx_to_home`)"
+  ]
+}

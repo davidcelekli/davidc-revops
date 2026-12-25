@@ -1404,6 +1404,11 @@
     }
    ]
   },
+  "failure-modes/feature-requests-ranked-by-mentions.md": {
+   "status": "not_testable",
+   "reason": "Found by the feedback themes skill, which was added after the simulated worlds were built: it is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys; the audit asks SUP-Q11.",
+   "skill_gap": true
+  },
   "failure-modes/fixed-coverage-rule.md": {
    "status": "tested",
    "grades": "flag",
@@ -1489,6 +1494,11 @@
      "cited": true
     }
    ]
+  },
+  "failure-modes/gated-or-shipped-features-logged-as-gaps.md": {
+   "status": "not_testable",
+   "reason": "Found by the feedback themes skill, which was added after the simulated worlds were built: it is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys; the audit asks SUP-Q11.",
+   "skill_gap": true
   },
   "failure-modes/health-score-not-validated.md": {
    "status": "tested",
@@ -3182,6 +3192,11 @@
    "status": "not_testable",
    "reason": "Added on 2026-12-23, after the 100 simulated companies and their answer keys were built, so no bench check grades it. No skill computes it yet."
   },
+  "metrics/feature-gate-share.md": {
+   "status": "not_testable",
+   "reason": "Computed by the feedback themes skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
+   "skill_gap": true
+  },
   "metrics/first-response-time.md": {
    "status": "tested",
    "grades": "value",
@@ -3697,6 +3712,11 @@
      "cited": true
     }
    ]
+  },
+  "metrics/revenue-at-risk-by-feedback-theme.md": {
+   "status": "not_testable",
+   "reason": "Computed by the feedback themes skill, which was added after the simulated worlds were built: its value is checked by the skill's own tests and the bench's open scenarios, not yet by the world keys.",
+   "skill_gap": true
   },
   "metrics/rule-of-40.md": {
    "status": "tested",
@@ -4487,6 +4507,14 @@
    ],
    "reason": "A form to fill in; the audit hands it over with the findings it fixes."
   },
+  "templates/booking-rules.md": {
+   "status": "not_testable",
+   "reason": "A form to fill in, added on 2026-12-23 after the 100 simulated companies and their answer keys were built, so no bench check cites it yet."
+  },
+  "templates/buyer-signing-authority-checklist.md": {
+   "status": "not_testable",
+   "reason": "A form to fill in, added on 2026-12-23 after the 100 simulated companies and their answer keys were built, so no bench check cites it yet."
+  },
   "templates/closed-won-handoff-package.md": {
    "status": "tested",
    "grades": "flag",
@@ -4512,6 +4540,10 @@
   "templates/comp-plan-change-checklist.md": {
    "status": "not_testable",
    "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. The audit hands it over with the finding it fixes. The bench will grade it when the companies are next generated."
+  },
+  "templates/customer-communication-rule.md": {
+   "status": "not_testable",
+   "reason": "A form to fill in, added on 2026-12-23 after the 100 simulated companies and their answer keys were built, so no bench check cites it yet."
   },
   "templates/customer-health-score-spec.md": {
    "status": "tested",
@@ -4675,6 +4707,10 @@
    "status": "not_testable",
    "reason": "Added on 2026-12-18, after the 100 simulated companies and their keys were built, so no bench check grades it yet. The audit hands it over with the finding it fixes. The bench will grade it when the companies are next generated."
   },
+  "templates/mfn-clause-review.md": {
+   "status": "not_testable",
+   "reason": "A form to fill in, added on 2026-12-23 after the 100 simulated companies and their answer keys were built, so no bench check cites it yet."
+  },
   "templates/month-end-lookback-and-qbr-agenda.md": {
    "status": "audit_interview",
    "grades": "citation",
@@ -4716,6 +4752,10 @@
     }
    ],
    "reason": "A form to fill in; the audit hands it over with the findings it fixes."
+  },
+  "templates/reference-programme-policy.md": {
+   "status": "not_testable",
+   "reason": "A form to fill in, added on 2026-12-23 after the 100 simulated companies and their answer keys were built, so no bench check cites it yet."
   },
   "templates/reforecast-trigger-matrix.md": {
    "status": "not_testable",

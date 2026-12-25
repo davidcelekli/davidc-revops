@@ -83,6 +83,9 @@ SPEC = {
         "sends.csv": ["row"], "outbound_compliance_summary.json": []}, "")},
     "account-plays": {"main": ("../skills/revops-account-plays/examples", {
         "plays.csv": ["account_id"], "account_plays_summary.json": []}, "")},
+    "feedback-themes": {"main": ("../skills/revops-feedback-themes/examples", {
+        "themes.csv": ["theme"], "theme_accounts.csv": ["theme", "account_key"], "connections.csv": ["kind", "theme", "id"],
+        "unmatched.csv": ["id"], "feedback_themes_summary.json": []}, "")},
 }
 
 

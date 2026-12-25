@@ -1514,6 +1514,17 @@
       ]
     },
     {
+      "path": "/failure-modes/feature-requests-ranked-by-mentions.md",
+      "type": "Failure Mode",
+      "title": "Feature requests ranked by mentions",
+      "description": "Customer requests in tickets, calls and lost deals are counted as mentions with no account or revenue behind them, so the loudest customer sets the list.",
+      "status": "draft",
+      "tags": [
+        "customer-success",
+        "product-feedback"
+      ]
+    },
+    {
       "path": "/failure-modes/fixed-coverage-rule.md",
       "type": "Failure Mode",
       "title": "Fixed coverage rule",
@@ -1556,6 +1567,18 @@
       "tags": [
         "forecasting",
         "sales"
+      ]
+    },
+    {
+      "path": "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+      "type": "Failure Mode",
+      "title": "Gated or shipped features logged as gaps",
+      "description": "Requests for features that sit on a higher plan, or that already shipped, are logged as product gaps, so packaging and adoption problems go to engineering.",
+      "status": "draft",
+      "tags": [
+        "customer-success",
+        "product-feedback",
+        "pricing"
       ]
     },
     {
@@ -2805,6 +2828,22 @@
       ]
     },
     {
+      "path": "/metrics/feature-gate-share.md",
+      "type": "Metric",
+      "title": "Feature gate share",
+      "description": "Share of accounts raising feedback whose request is for a feature on a higher plan than theirs.",
+      "status": "draft",
+      "tags": [
+        "customer-success",
+        "product-feedback",
+        "pricing"
+      ],
+      "id": "revops.delivery-customer-success.feature_gate_share",
+      "synonyms": [
+        "gated request share"
+      ]
+    },
+    {
       "path": "/metrics/first-response-time.md",
       "type": "Metric",
       "title": "First response time",
@@ -3480,6 +3519,22 @@
       "synonyms": [
         "ramp time",
         "time to productivity"
+      ]
+    },
+    {
+      "path": "/metrics/revenue-at-risk-by-feedback-theme.md",
+      "type": "Metric",
+      "title": "Revenue at risk by feedback theme",
+      "description": "ARR, and ARR renewing soon, of the distinct accounts that raised each customer feedback theme; each account once per theme, never summed across themes.",
+      "status": "draft",
+      "tags": [
+        "customer-success",
+        "product-feedback"
+      ],
+      "id": "revops.delivery-customer-success.revenue_at_risk_by_feedback_theme",
+      "synonyms": [
+        "revenue behind a feature request",
+        "feedback theme ARR"
       ]
     },
     {
@@ -6452,6 +6507,17 @@
       ]
     },
     {
+      "path": "/sources/featurebase-revenue-prioritization.md",
+      "type": "Source",
+      "title": "Featurebase help: prioritizing requests using customer and company data",
+      "description": "A feedback tool's documentation of how revenue behind a feature request is totalled: each company's monthly spend, once (live page, updated 2026-10-14).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "product-feedback"
+      ]
+    },
+    {
       "path": "/sources/feld-rule-of-40-2015.md",
       "type": "Source",
       "title": "The Rule of 40% For a Healthy SaaS Company",
@@ -7253,6 +7319,18 @@
       "tags": [
         "source",
         "customer-success"
+      ]
+    },
+    {
+      "path": "/sources/gitlab-customer-issues-prioritization.md",
+      "type": "Source",
+      "title": "GitLab Handbook: customer issues prioritization framework",
+      "description": "How a public company's customer-facing teams label customer requests for product: blocker, retention, fast follow, per product and plan (live page).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "customer-success",
+        "product-feedback"
       ]
     },
     {
@@ -9621,6 +9699,18 @@
       "tags": [
         "source",
         "lead-lifecycle"
+      ]
+    },
+    {
+      "path": "/sources/pendo-feature-adoption-2019.md",
+      "type": "Source",
+      "title": "Pendo: 2019 Feature Adoption Report announcement",
+      "description": "A product-analytics vendor's estimate of R&D public cloud software companies spent on unadopted or underutilized features (press release, 2019).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "product-feedback",
+        "adoption"
       ]
     },
     {
@@ -15133,6 +15223,18 @@
     {
       "from": "/areas/customer-support.md",
       "to": "/failure-modes/context-lost-at-cs-handoff.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/customer-support.md",
+      "to": "/failure-modes/feature-requests-ranked-by-mentions.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/areas/customer-support.md",
+      "to": "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
       "rel": "link",
       "note": ""
     },
@@ -31085,6 +31187,42 @@
       "note": ""
     },
     {
+      "from": "/failure-modes/feature-requests-ranked-by-mentions.md",
+      "to": "/sources/featurebase-revenue-prioritization.md",
+      "rel": "cites",
+      "note": "fbrev"
+    },
+    {
+      "from": "/failure-modes/feature-requests-ranked-by-mentions.md",
+      "to": "/sources/gitlab-customer-issues-prioritization.md",
+      "rel": "cites",
+      "note": "glcip"
+    },
+    {
+      "from": "/failure-modes/feature-requests-ranked-by-mentions.md",
+      "to": "/metrics/revenue-at-risk-by-feedback-theme.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/feature-requests-ranked-by-mentions.md",
+      "to": "/areas/customer-success.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/feature-requests-ranked-by-mentions.md",
+      "to": "/areas/customer-support.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/feature-requests-ranked-by-mentions.md",
+      "to": "/metrics/revenue-at-risk-by-feedback-theme.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
       "from": "/failure-modes/fixed-coverage-rule.md",
       "to": "/sources/ebsta-benchmarks-2024.md",
       "rel": "cites",
@@ -31537,6 +31675,36 @@
     {
       "from": "/failure-modes/forecast-without-category-rules.md",
       "to": "/metrics/forecast-category-conversion.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+      "to": "/sources/gitlab-customer-issues-prioritization.md",
+      "rel": "cites",
+      "note": "glcip"
+    },
+    {
+      "from": "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+      "to": "/sources/pendo-feature-adoption-2019.md",
+      "rel": "cites",
+      "note": "pendo"
+    },
+    {
+      "from": "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+      "to": "/metrics/feature-gate-share.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+      "to": "/areas/customer-success.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+      "to": "/metrics/feature-gate-share.md",
       "rel": "signalled_by",
       "note": ""
     },
@@ -40403,6 +40571,30 @@
       "note": "board and all-hands deck metric, next to GRR and NRR"
     },
     {
+      "from": "/metrics/feature-gate-share.md",
+      "to": "/sources/gitlab-customer-issues-prioritization.md",
+      "rel": "cites",
+      "note": "glcip"
+    },
+    {
+      "from": "/metrics/feature-gate-share.md",
+      "to": "/sources/pendo-feature-adoption-2019.md",
+      "rel": "cites",
+      "note": "pendo"
+    },
+    {
+      "from": "/metrics/feature-gate-share.md",
+      "to": "/areas/customer-success.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/feature-gate-share.md",
+      "to": "/roles/customer-success-operations.md",
+      "rel": "owned_by",
+      "note": ""
+    },
+    {
       "from": "/metrics/first-response-time.md",
       "to": "/sources/brynjolfsson-li-raymond-genai-at-work-2023.md",
       "rel": "cites",
@@ -43887,6 +44079,36 @@
       "to": "/roles/revops-analyst.md",
       "rel": "owned_by",
       "note": "measured from hiring cohorts for the capacity model"
+    },
+    {
+      "from": "/metrics/revenue-at-risk-by-feedback-theme.md",
+      "to": "/sources/featurebase-revenue-prioritization.md",
+      "rel": "cites",
+      "note": "fbrev"
+    },
+    {
+      "from": "/metrics/revenue-at-risk-by-feedback-theme.md",
+      "to": "/sources/gitlab-customer-issues-prioritization.md",
+      "rel": "cites",
+      "note": "glcip"
+    },
+    {
+      "from": "/metrics/revenue-at-risk-by-feedback-theme.md",
+      "to": "/areas/customer-success.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/revenue-at-risk-by-feedback-theme.md",
+      "to": "/areas/customer-support.md",
+      "rel": "measures",
+      "note": ""
+    },
+    {
+      "from": "/metrics/revenue-at-risk-by-feedback-theme.md",
+      "to": "/roles/customer-success-operations.md",
+      "rel": "owned_by",
+      "note": ""
     },
     {
       "from": "/metrics/rule-of-40.md",

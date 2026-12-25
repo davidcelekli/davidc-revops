@@ -1,0 +1,674 @@
+[
+ {
+  "id": "FT001",
+  "page": "sources/featurebase-revenue-prioritization.md",
+  "claim": "title",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "The article was renamed; the old slug redirects to the new title.",
+  "fix": "Title and resource URL updated.",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT002",
+  "page": "sources/featurebase-revenue-prioritization.md",
+  "claim": "x-revops-published: undated",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Page metadata gives a publication date of 2024-07-01, modified 2026-10-14.",
+  "fix": "Date set; description notes the update.",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT003",
+  "page": "sources/featurebase-revenue-prioritization.md",
+  "claim": "description",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Each associated company is counted once; revenue is monthly spend.",
+  "fix": "Description now says monthly spend.",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT004",
+  "page": "sources/featurebase-revenue-prioritization.md",
+  "claim": "What it is",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Matches the article's subtitle.",
+  "fix": null,
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT005",
+  "page": "sources/featurebase-revenue-prioritization.md",
+  "claim": "Request-level total counts each company once (quote)",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Quote matches word for word.",
+  "fix": null,
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT006",
+  "page": "sources/featurebase-revenue-prioritization.md",
+  "claim": "Teammates who are requesters add no revenue.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Stated directly.",
+  "fix": null,
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT007",
+  "page": "sources/featurebase-revenue-prioritization.md",
+  "claim": "Revenue reflects the existing customer relationship, alongside open CRM opportunities.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Revenue is the existing relationship; the opportunity total is a separate figure of explicitly linked open deals.",
+  "fix": "Reworded; added the source's note that adding revenue across requests can double-count.",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT008",
+  "page": "sources/featurebase-revenue-prioritization.md",
+  "claim": "Limits: one product's feature",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Source says revenue does not measure revenue the request will create or retain.",
+  "fix": null,
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT009",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Feedback tools that total revenue count each company once.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "Generalises one vendor's feature to all feedback tools.",
+  "fix": "Now: one feedback tool's request revenue total.",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT010",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Signal: ranked list is a count of tickets or votes.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "The source does not describe this symptom.",
+  "fix": "Marked [^unsourced].",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT011",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "How to check: top five requests, distinct accounts and ARR.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "No top-five step and no ARR (monthly spend) in the source.",
+  "fix": "Sourced part kept (order by requesters and revenue, check breadth); top-five step Marked [^unsourced].",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT012",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Total revenue per request over distinct companies, each once.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "How the total is built.",
+  "fix": null,
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT013",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "How to verify the fix: revenue at risk per theme, side by side.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "No themes or verification step in the source.",
+  "fix": "Marked [^unsourced].",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT014",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "A request's revenue counts each company once.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Example of three requesters from one company counted once.",
+  "fix": null,
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT015",
+  "page": "metrics/revenue-at-risk-by-feedback-theme.md",
+  "claim": "Definition: ARR of customers per theme; a company counts once.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Source works per request and in monthly spend; supports only counting once.",
+  "fix": "Footnote now scoped to counting once, as one tool does for a request.",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT016",
+  "page": "metrics/revenue-at-risk-by-feedback-theme.md",
+  "claim": "Formula: sum of ARR over distinct accounts per theme as of run date.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "ARR, themes and run date are not in the source.",
+  "fix": "Footnote dropped; it is the wiki's own definition. Source footnote moved to the no-summing-across lines, which its FAQ supports.",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT017",
+  "page": "metrics/revenue-at-risk-by-feedback-theme.md",
+  "claim": "Every theme shows its accounts and revenue beside its mention count.",
+  "sources": [
+   "/sources/featurebase-revenue-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Source shows companies and revenue per request; side by side is not stated.",
+  "fix": "Reworded to 'as well as'.",
+  "checked": "https://help.featurebase.app/en/articles/9492051-prioritizing-requests-using-customer-and-company-data (redirect from the old slug; dateModified 2026-10-14)"
+ },
+ {
+  "id": "FT018",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "What it is",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Customer-facing teams add labels for product teams.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT019",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "Feedback arrives through multiple channels",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Four channels listed; quote exact.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT020",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "Labels per product and plan; Blocker quote",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Labels are product-scoped; quote exact.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT021",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "Each label links the CRM record and names segment or tier",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "The comment links the record; segment or tier only when relevant.",
+  "fix": "Reworded.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT022",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "Retention quote",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Quote exact.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT023",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "Labels as input to planning (quote)",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Quote exact.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT024",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "Bot reminder after 5 business days",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Trigger is no milestone or planning label; relevant team members are reminded.",
+  "fix": "Reworded; modified date recorded.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT025",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "Limits: no outcome evidence",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "No outcome data given.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT026",
+  "page": "sources/gitlab-customer-issues-prioritization.md",
+  "claim": "Limits: no revenue aggregation",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "No aggregation method; revenue kept out of issues.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT027",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Requests reach product through several channels.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Source says CSM interactions and direct customer issues.",
+  "fix": "Reworded.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT028",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Signal: no link to the CRM account.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Source requires the CRM link.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT029",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Fix: link record and note segment or tier.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Segment or tier only when relevant.",
+  "fix": "Reworded.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT030",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Fix: ranking as input to planning.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Said of labels, not rankings.",
+  "fix": "Reworded to labels and rankings.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT031",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Good: each request names its account, tier and CRM record.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "Source says never to name customers in the issue.",
+  "fix": "Now links the record without naming the customer.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT032",
+  "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+  "claim": "Segment: enterprise feedback mostly through account teams.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "Not in the source.",
+  "fix": "Claim Marked [^unsourced]. Sourced sentence on who labels added.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT033",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Requests depend on the plan; labels per product and plan.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Framing is the page's own.",
+  "fix": "Now: labels are scoped to a product or plan (SKU).",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT034",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Signal: requests logged without the plan.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Labels carry the SKU.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT035",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "How to check: entitlements, release notes, gate share.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "Not in the source.",
+  "fix": "Marked [^unsourced].",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT036",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Fix: record the plan with every request.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Labels carry the SKU.",
+  "fix": "Reworded to plan (SKU).",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT037",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Verify: gated requests reach the account team.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "Source routes labelled issues to product.",
+  "fix": "Marked [^unsourced].",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT038",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Good: plan on every request; backlog holds only capabilities no plan has.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "Backlog clause not in the source.",
+  "fix": "Split; backlog clause Marked [^unsourced].",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT039",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Segment: one request can block on one plan, which is why labels are per plan.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "The causal 'which is why' is invented.",
+  "fix": "Split; reasoning Marked [^unsourced].",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT040",
+  "page": "metrics/feature-gate-share.md",
+  "claim": "Definition: labels per product and plan.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Framing is the page's own.",
+  "fix": "Reworded.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT041",
+  "page": "metrics/feature-gate-share.md",
+  "claim": "Numerator definition",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "Source defines no metric.",
+  "fix": "Marked [^unsourced].",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT042",
+  "page": "metrics/feature-gate-share.md",
+  "claim": "Measured before packaging or pricing changes.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "No timing in the source.",
+  "fix": "Marked [^unsourced].",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT043",
+  "page": "metrics/feature-gate-share.md",
+  "claim": "Gated requests go to the account team.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "Not in the source.",
+  "fix": "Marked [^unsourced].",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT044",
+  "page": "metrics/revenue-at-risk-by-feedback-theme.md",
+  "claim": "Measured before roadmap and QBRs, from feedback linked to CRM.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "error",
+  "evidence": "CRM link supported; timing not.",
+  "fix": "Timing Marked [^unsourced].",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT045",
+  "page": "metrics/revenue-at-risk-by-feedback-theme.md",
+  "claim": "Read as input to planning, not a strict order.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Said of labels.",
+  "fix": "Reworded as an analogy to labels.",
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT046",
+  "page": "metrics/revenue-at-risk-by-feedback-theme.md",
+  "claim": "A request during renewal is not by itself churn risk.",
+  "sources": [
+   "/sources/gitlab-customer-issues-prioritization.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Retention needs an explicit cannot-continue.",
+  "fix": null,
+  "checked": "https://handbook.gitlab.com/handbook/product/product-processes/customer-issues-prioritization-framework/ (last modified 2026-04-09)"
+ },
+ {
+  "id": "FT047",
+  "page": "sources/pendo-feature-adoption-2019.md",
+  "claim": "description",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Drops 'up to' and the public-cloud scope.",
+  "fix": "Reworded.",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT048",
+  "page": "sources/pendo-feature-adoption-2019.md",
+  "claim": "x-revops-published: 2019-02-05",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Dateline Feb 5, 2019.",
+  "fix": null,
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT049",
+  "page": "sources/pendo-feature-adoption-2019.md",
+  "claim": "What it is: built from customers' usage data",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "minor",
+  "evidence": "The release does not state the method; it also announces four analytics features.",
+  "fix": "Reworded.",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT050",
+  "page": "sources/pendo-feature-adoption-2019.md",
+  "claim": "$29.5 billion quote",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Verbatim; the quote ran 16 words.",
+  "fix": "Shortened to a short quote.",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT051",
+  "page": "sources/pendo-feature-adoption-2019.md",
+  "claim": "'need to be improved, promoted, or retired'",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "minor",
+  "evidence": "Verbatim, but product copy for Pendo's analytics, not a finding.",
+  "fix": "Context added.",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT052",
+  "page": "sources/pendo-feature-adoption-2019.md",
+  "claim": "Limits: 80% figure in the report, not the release",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "supported",
+  "evidence": "Release has only the 80/20 rule and 80% of daily use.",
+  "fix": "Added the release's different 80%.",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT053",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Unused features are a known, large cost.",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "minor",
+  "evidence": "An estimate, not known; scope and 'up to' dropped.",
+  "fix": "Now states the estimate with its scope.",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT054",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Signal: requested features appear in price list or release notes.",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "error",
+  "evidence": "Not in the release.",
+  "fix": "Marked [^unsourced].",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT055",
+  "page": "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+  "claim": "Fix: routing to account team and enablement, with the quote.",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "error",
+  "evidence": "Routing not in the release; quote describes Pendo's product.",
+  "fix": "Routing Marked [^unsourced]. Quote kept separately with context.",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ },
+ {
+  "id": "FT056",
+  "page": "metrics/feature-gate-share.md",
+  "claim": "On-plan requests handled as adoption, since unused features cost.",
+  "sources": [
+   "/sources/pendo-feature-adoption-2019.md"
+  ],
+  "verdict": "error",
+  "evidence": "Cost supported; handling advice not.",
+  "fix": "Advice Marked [^unsourced]. Cost stated with its scope.",
+  "checked": "https://www.prnewswire.com/news-releases/pendo-data-suggests-29-5-billion-in-global-cloud-rd-investment-squandered-when-software-features-go-unused-300789477.html"
+ }
+]

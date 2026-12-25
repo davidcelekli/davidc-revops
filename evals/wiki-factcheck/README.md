@@ -31,3 +31,17 @@ a figure, a date or a name and at least one footnote to a Source page.
 15 words) and the fix.
 
 Because the error rate rose, new pages should be checked the same way before they're accepted as stable.
+
+## 2026-12-24, feedback themes pages
+
+- **Scope:** every sourced claim on the seven pages added with the feedback themes skill: three source pages, two
+  failure modes and two metrics. All claims were checked, not a sample.
+- **Method:** as above, with three independent checkers, one per source, each reading the live original.
+- **Result:** 56 claims: 20 supported, 18 minor, 18 errors, 0 unavailable.
+  - The source summaries held up; their findings were wording, a renamed article and missing dates.
+  - The errors were almost all advice or measurement steps footnoted to a source that doesn't give them: routing
+    gated requests to the account team, when to measure, a top-five check, and a cause for per-plan labels.
+  - Every finding was fixed before the pages were merged. Advice no source supports is now marked `[^unsourced]`.
+- **Limits:** the Pendo report itself was not read; only its press release, which is the page's source.
+
+`2026-12-24-feedback-themes.json` holds each claim, its verdict, the evidence and the fix.

@@ -27,6 +27,7 @@ or a CSV import file with `--execute` after writing a rollback file. The other s
 | [`revops-call-notes-to-crm`](skills/revops-call-notes-to-crm/SKILL.md) | What did the call change: which CRM fields are missing or out of date, each with the sentence it came from? | ready |
 | [`revops-account-plays`](skills/revops-account-plays/SKILL.md) | Which play should each account in a book get this week (protect, expand or new-logo), why, with whom, and what blocks it? | ready |
 | [`revops-renewals`](skills/revops-renewals/SKILL.md) | Which renewals and notice deadlines are coming, where is uplift owed or capped, which accounts are at risk, how is retention trending? | ready |
+| [`revops-feedback-themes`](skills/revops-feedback-themes/SKILL.md) | Which customer requests have the most accounts and ARR behind them, which are already on a higher plan or already shipped, and which tie to lost deals and renewals due soon? | ready |
 | [`revops-stage-conversion`](skills/revops-stage-conversion/SKILL.md) | How do deals really move: where they stall or die, conversion by deal type, and how contacts, touchpoints and gaps between them relate to winning? | ready |
 | [`revops-board-deck-check`](skills/revops-board-deck-check/SKILL.md) | Is every number in this QBR or board deck true, and can we build one where every number traces to the data? | ready |
 | [`revops-outbound-compliance`](skills/revops-outbound-compliance/SKILL.md) | Before an outbound send: does each contact have a consent basis their country accepts, are opt-outs honoured in time, do templates and sending domains meet the rules, and does it avoid accounts someone else owns? Not legal advice. | ready |
@@ -438,6 +439,7 @@ revops-deal-desk              pricing discipline on the deals that close
 revops-partner-deals          partner registrations and credit that follow the programme's rules
 revops-billing-collections    invoice what was sold, collect it, and bill the usage
 revops-onboarding-support     provision, onboard to first value, and meet support targets
+revops-feedback-themes        which customer requests matter, counted by account and ARR, not by mentions
 revops-dashboards             any of the above, or your own exports, as one page
 revops-cpq                    price the quote, edit templates and the catalogue, make the order form, record the signatures
 revops-contract-extract            read the signed paper back, with citations, to check the CRM

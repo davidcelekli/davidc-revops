@@ -1,0 +1,355 @@
+{
+  "skill": "revops-feedback-themes",
+  "as_of": "2026-12-31",
+  "home_currency": "USD",
+  "items": 126,
+  "items_after_duplicates": 124,
+  "themes": 5,
+  "unmatched": 27,
+  "inputs": {
+    "accounts": true,
+    "lost": true,
+    "entitlements": true,
+    "releases": true
+  },
+  "rules": {
+    "renewal_window_days": 180,
+    "duplicate_window_days": 14,
+    "unmatched_max_share": 0.25,
+    "concentration_share": 0.5,
+    "concentration_min_items": 5,
+    "single_source_min_items": 5,
+    "trend_min_accounts": 30,
+    "shift_min_points": 0.1,
+    "alpha": 0.05
+  },
+  "defaults_used": [
+    "alpha",
+    "concentration_min_items",
+    "concentration_share",
+    "duplicate_window_days",
+    "fiscal_year_start_month",
+    "renewal_window_days",
+    "shift_min_points",
+    "single_source_min_items",
+    "trend_min_accounts",
+    "unmatched_max_share"
+  ],
+  "metrics": {
+    "feedback_match_rate": 0.7823,
+    "feature_gate_share": 0.2188,
+    "revenue_at_risk_by_theme": [
+      {
+        "theme": "Salesforce two-way sync",
+        "arr": 1131520.0,
+        "arr_renewing": 966920.0,
+        "other_currencies": ""
+      },
+      {
+        "theme": "Audit log export",
+        "arr": 201000.0,
+        "arr_renewing": 118000.0,
+        "other_currencies": ""
+      },
+      {
+        "theme": "SSO and SCIM",
+        "arr": 163000.0,
+        "arr_renewing": 107000.0,
+        "other_currencies": ""
+      },
+      {
+        "theme": "Dark mode",
+        "arr": 92000.0,
+        "arr_renewing": 57000.0,
+        "other_currencies": ""
+      },
+      {
+        "theme": "Bulk edit",
+        "arr": 45000.0,
+        "arr_renewing": 45000.0,
+        "other_currencies": ""
+      }
+    ]
+  },
+  "theme_rows": [
+    {
+      "theme": "Salesforce two-way sync",
+      "feature": "Salesforce two-way sync",
+      "class": "gap",
+      "accounts": 14,
+      "items": 33,
+      "sources": "call 8; request 12; survey 8; ticket 5",
+      "source_count": 4,
+      "segments": "Enterprise 8; SMB 6",
+      "top_account": "larchfield.example",
+      "top_account_share": 0.1515,
+      "arr": 1131520.0,
+      "arr_other_currencies": "",
+      "arr_renewing": 966920.0,
+      "arr_renewing_other": "",
+      "lost_deals": 3,
+      "lost_amount": 188000.0,
+      "lost_other_currencies": "",
+      "plan_with_feature": "",
+      "released": "",
+      "accounts_by_status": "missing 14",
+      "evidence": "FB-0008; FB-0007; FB-0092",
+      "rank": 1,
+      "trend": "shift up"
+    },
+    {
+      "theme": "Audit log export",
+      "feature": "Audit log export",
+      "class": "shipped",
+      "accounts": 5,
+      "items": 5,
+      "sources": "call 2; survey 2; ticket 1",
+      "source_count": 3,
+      "segments": "Mid-market 5",
+      "top_account": "harrowgate.example",
+      "top_account_share": 0.2,
+      "arr": 201000.0,
+      "arr_other_currencies": "",
+      "arr_renewing": 118000.0,
+      "arr_renewing_other": "",
+      "lost_deals": 0,
+      "lost_amount": 0.0,
+      "lost_other_currencies": "",
+      "plan_with_feature": "Pro",
+      "released": "2026-08-12",
+      "accounts_by_status": "included 5",
+      "evidence": "FB-0072; FB-0074; FB-0075",
+      "rank": 2,
+      "trend": "no clear change"
+    },
+    {
+      "theme": "SSO and SCIM",
+      "feature": "SSO",
+      "class": "gated",
+      "accounts": 7,
+      "items": 17,
+      "sources": "call 6; request 3; survey 1; ticket 7",
+      "source_count": 4,
+      "segments": "SMB 5; Mid-market 2",
+      "top_account": "marrowby.example",
+      "top_account_share": 0.3529,
+      "arr": 163000.0,
+      "arr_other_currencies": "",
+      "arr_renewing": 107000.0,
+      "arr_renewing_other": "",
+      "lost_deals": 1,
+      "lost_amount": 52000.0,
+      "lost_other_currencies": "",
+      "plan_with_feature": "Enterprise",
+      "released": "",
+      "accounts_by_status": "gated 7",
+      "evidence": "FB-0064; FB-0061; FB-0077",
+      "rank": 3,
+      "trend": "no clear change"
+    },
+    {
+      "theme": "Dark mode",
+      "feature": "Dark mode",
+      "class": "gap",
+      "accounts": 3,
+      "items": 35,
+      "sources": "call 8; request 13; survey 4; ticket 10",
+      "source_count": 4,
+      "segments": "Mid-market 2; SMB 1",
+      "top_account": "zephyrmills.example",
+      "top_account_share": 0.8857,
+      "arr": 92000.0,
+      "arr_other_currencies": "",
+      "arr_renewing": 57000.0,
+      "arr_renewing_other": "",
+      "lost_deals": 0,
+      "lost_amount": 0.0,
+      "lost_other_currencies": "",
+      "plan_with_feature": "",
+      "released": "",
+      "accounts_by_status": "missing 3",
+      "evidence": "FB-0051; FB-0047; FB-0054",
+      "rank": 4,
+      "trend": "no clear change"
+    },
+    {
+      "theme": "Bulk edit",
+      "feature": "Bulk edit",
+      "class": "gap",
+      "accounts": 3,
+      "items": 7,
+      "sources": "call 2; request 1; survey 2; ticket 2",
+      "source_count": 4,
+      "segments": "SMB 2",
+      "top_account": "saltmere.example",
+      "top_account_share": 0.5714,
+      "arr": 45000.0,
+      "arr_other_currencies": "",
+      "arr_renewing": 45000.0,
+      "arr_renewing_other": "",
+      "lost_deals": 0,
+      "lost_amount": 0.0,
+      "lost_other_currencies": "",
+      "plan_with_feature": "",
+      "released": "2027-04-01",
+      "accounts_by_status": "missing 3",
+      "evidence": "FB-0067; FB-0125; FB-0068",
+      "rank": 5,
+      "trend": "no clear change"
+    }
+  ],
+  "overlaps": [],
+  "findings": [
+    {
+      "id": "FT-4-1",
+      "severity": "high",
+      "text": "1 theme(s) ask for features on a higher plan (7 account(s) not on it): packaging or expansion, not product gaps",
+      "metric": "feature-gate-share",
+      "definition": "distinct accounts asking for a feature their plan lacks but another plan includes",
+      "value": 7,
+      "threshold": "0",
+      "source": "references/method.md#ft-4-gap-gated-or-shipped",
+      "evidence": [
+        "SSO and SCIM"
+      ]
+    },
+    {
+      "id": "FT-6-2",
+      "severity": "high",
+      "text": "15 account(s) renewing within 180 days raised a product gap theme: ask each whether it blocks the renewal; a request is not by itself churn risk ($1,068,920)",
+      "metric": "revenue-at-risk-by-feedback-theme",
+      "definition": "ARR of accounts renewing in the window that raised a gap theme",
+      "value": 1068920.0,
+      "threshold": 180,
+      "source": "references/method.md#ft-6-where-it-connects",
+      "evidence": [
+        "cobaltreach.example",
+        "ironvale.example",
+        "islingtonworks.example",
+        "lanterne.example",
+        "larchfield.example",
+        "oakhurstdata.example",
+        "orchardine.example",
+        "ravensby.example",
+        "saltmere.example",
+        "umberleigh.example",
+        "underhill.example",
+        "vexmoor.example",
+        "wrenfield.example",
+        "yarrowdale.example",
+        "zephyrmills.example"
+      ]
+    },
+    {
+      "id": "FT-1-3",
+      "severity": "medium",
+      "text": "2 theme(s) mostly come from one account: ranked by accounts, not mentions",
+      "metric": "",
+      "definition": "share of a theme's items from its loudest account",
+      "value": 2,
+      "threshold": 0.5,
+      "source": "references/method.md#ft-1-can-the-feedback-data-be-trusted",
+      "evidence": [
+        "Dark mode",
+        "Bulk edit"
+      ]
+    },
+    {
+      "id": "FT-3-1",
+      "severity": "medium",
+      "text": "the most-mentioned theme (Dark mode, 35 items, $92,000) is not the one with the most ARR behind it (Salesforce two-way sync, $1,131,520)",
+      "metric": "revenue-at-risk-by-feedback-theme",
+      "definition": "ARR of distinct accounts raising each theme",
+      "value": 1131520.0,
+      "threshold": "",
+      "source": "references/method.md#ft-3-revenue-at-risk",
+      "evidence": [
+        "Dark mode",
+        "Salesforce two-way sync"
+      ]
+    },
+    {
+      "id": "FT-4-2",
+      "severity": "medium",
+      "text": "1 theme(s) ask for features the accounts already have (5 account(s)): adoption or enablement, not product gaps",
+      "metric": "",
+      "definition": "accounts asking after the feature was released, or on a plan that includes it",
+      "value": 5,
+      "threshold": "0",
+      "source": "references/method.md#ft-4-gap-gated-or-shipped",
+      "evidence": [
+        "Audit log export"
+      ]
+    },
+    {
+      "id": "FT-6-1",
+      "severity": "medium",
+      "text": "3 product-fit loss(es) wait on a product gap theme",
+      "metric": "",
+      "definition": "lost deals with a product-fit reason tied to a gap theme",
+      "value": 3,
+      "threshold": "0",
+      "source": "references/method.md#ft-6-where-it-connects",
+      "evidence": [
+        "OPP-L01",
+        "OPP-L02",
+        "OPP-L06"
+      ]
+    },
+    {
+      "id": "FT-1-2",
+      "severity": "review",
+      "text": "2 item(s) repeat the same account's words from another source within the window, counted once",
+      "metric": "",
+      "definition": "same account, same text, different source, within duplicate_window_days",
+      "value": 2,
+      "threshold": 14,
+      "source": "references/method.md#ft-1-can-the-feedback-data-be-trusted",
+      "evidence": [
+        "FB-0122",
+        "FB-0123"
+      ]
+    },
+    {
+      "id": "FT-1-5",
+      "severity": "review",
+      "text": "1 account(s) in the feedback are not in the account list: their ARR is not counted",
+      "metric": "",
+      "definition": "feedback accounts with no account row",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#ft-1-can-the-feedback-data-be-trusted",
+      "evidence": [
+        "moorgateanalytics.example"
+      ]
+    },
+    {
+      "id": "FT-5-1",
+      "severity": "review",
+      "text": "1 theme(s) changed share between quarters",
+      "metric": "",
+      "definition": "change in the share of accounts raising a theme, last two complete quarters",
+      "value": 1,
+      "threshold": 0.1,
+      "source": "references/method.md#ft-5-what-is-changing",
+      "evidence": [
+        "Salesforce two-way sync"
+      ]
+    },
+    {
+      "id": "FT-SEC-1",
+      "severity": "review",
+      "text": "1 cell(s) hold hidden characters or text that reads like an instruction: read as data, never followed",
+      "metric": "",
+      "definition": "input cells with instruction-like text or hidden characters",
+      "value": 1,
+      "threshold": "0",
+      "source": "references/method.md#text-in-the-files-is-data",
+      "evidence": [
+        "FB-0126"
+      ]
+    }
+  ],
+  "not_assessed": {},
+  "notes": []
+}

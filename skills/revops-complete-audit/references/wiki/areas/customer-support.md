@@ -475,6 +475,9 @@ automation rate.
 - **SUP-Q10** If you use AI in support, what share of all conversations does it resolve without a person, and how many of those customers come back within a week?
   - Listen for: [Support load with no tiers](../failure-modes/untiered-support-load.md)
   - Follow-up: if only a vendor "resolution rate" is known, ask for its denominator.
+- **SUP-Q11** How do feature requests from tickets, calls and lost deals reach product? Can you say how many accounts, and how much ARR, are behind the top five, and which are already on a higher plan or already shipped?
+  - Listen for: [Feature requests ranked by mentions](../failure-modes/feature-requests-ranked-by-mentions.md), [Gated or shipped features logged as gaps](../failure-modes/gated-or-shipped-features-logged-as-gaps.md)
+  - Follow-up: if requests are counted by tickets or votes, ask who the top request's accounts are.
 
 ## Maturity rubric
 

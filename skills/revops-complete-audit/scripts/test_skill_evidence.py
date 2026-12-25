@@ -511,6 +511,56 @@ class OutboundAndPartnerModes(unittest.TestCase):
             self.assertEqual(ans[q]["heard"], [], q)
 
 
+FT_MODES = {"feature-requests-ranked-by-mentions": ("FT-1-3", "FT-3-1"),
+            "gated-or-shipped-features-logged-as-gaps": ("FT-4-1", "FT-4-2")}
+
+
+class FeedbackThemeModes(unittest.TestCase):
+    """The feedback-themes findings reach their two wiki failure modes, heard at SUP-Q11, from the committed example."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.ev = os.path.join(self.tmp, "ev")
+        shutil.copytree(os.path.join(ROOT, "..", "revops-feedback-themes", "examples"),
+                        os.path.join(self.ev, "revops-feedback-themes"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def _report(self):
+        out = os.path.join(self.tmp, "out")
+        code, _ = run(["--profile", os.path.join(EX, "profile.json"), "--evidence", self.ev, "--out", out,
+                       "--as-of", "2026-12-31"])
+        self.assertEqual(code, 0)
+        return json.loads(read(os.path.join(out, "report.json")))
+
+    def test_example_output_raises_each_mode_at_sup_q11(self):
+        found = {os.path.basename(f["path"])[:-3]: f for f in self._report()["findings"]}
+        for mode in FT_MODES:
+            self.assertIn(mode, found)
+            self.assertEqual({h["id"] for h in found[mode]["heard_in"]}, {"SUP-Q11"}, mode)
+            self.assertTrue(found[mode]["skill_evidence"], mode)
+
+    def test_each_mode_is_raised_only_by_its_own_checks(self):
+        reg = run_audit.load_json(se.DEFAULT_REGISTRY, "registry")
+        hits = se.hits_by_failure_mode(se.collect(reg, self.ev))
+        for mode, checks in FT_MODES.items():
+            self.assertTrue(hits.get(mode), mode)
+            self.assertEqual({h["check"] for h in hits[mode]}, set(checks), mode)
+
+    def test_clean_output_settles_the_question_with_nothing_heard(self):
+        path = os.path.join(self.ev, "revops-feedback-themes", "feedback_themes_summary.json")
+        data = json.loads(read(path))
+        data["findings"] = []
+        write(path, json.dumps(data))
+        found = {os.path.basename(f["path"])[:-3] for f in self._report()["findings"]}
+        self.assertFalse(found & set(FT_MODES))
+        reg = run_audit.load_json(se.DEFAULT_REGISTRY, "registry")
+        ans, _ = se.answers_from_evidence(KIT.q, se.collect(reg, self.ev))
+        self.assertIn("SUP-Q11", ans)
+        self.assertEqual(ans["SUP-Q11"]["heard"], [])
+
+
 def _snapshot(root):
     out = []
     for name in ("revops-billing-collections", "revops-onboarding-support"):

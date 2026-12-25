@@ -1946,6 +1946,124 @@
      }
     }
    }
+  },
+  "feedback-themes": {
+   "main": {
+    "example_dir": "skills/revops-feedback-themes/examples",
+    "note": "",
+    "files": {
+     "themes.csv": {
+      "format": "csv",
+      "id_columns": [
+       "theme"
+      ],
+      "columns": [
+       "rank",
+       "theme",
+       "feature",
+       "class",
+       "accounts",
+       "items",
+       "sources",
+       "segments",
+       "top_account",
+       "top_account_share",
+       "arr",
+       "arr_other_currencies",
+       "arr_renewing",
+       "arr_renewing_other",
+       "lost_deals",
+       "lost_amount",
+       "lost_other_currencies",
+       "plan_with_feature",
+       "released",
+       "accounts_by_status",
+       "trend",
+       "evidence"
+      ]
+     },
+     "theme_accounts.csv": {
+      "format": "csv",
+      "id_columns": [
+       "theme",
+       "account_key"
+      ],
+      "columns": [
+       "theme",
+       "account_key",
+       "account",
+       "items",
+       "sources",
+       "arr",
+       "currency",
+       "plan",
+       "segment",
+       "renewal_date",
+       "renewing_in_window",
+       "feature_status",
+       "last_item",
+       "item_ids"
+      ]
+     },
+     "connections.csv": {
+      "format": "csv",
+      "id_columns": [
+       "kind",
+       "theme",
+       "id"
+      ],
+      "columns": [
+       "kind",
+       "theme",
+       "class",
+       "id",
+       "account",
+       "amount",
+       "currency",
+       "date",
+       "product_fit",
+       "how"
+      ]
+     },
+     "unmatched.csv": {
+      "format": "csv",
+      "id_columns": [
+       "id"
+      ],
+      "columns": [
+       "id",
+       "account",
+       "date",
+       "source",
+       "label",
+       "product_area",
+       "why"
+      ]
+     },
+     "feedback_themes_summary.json": {
+      "format": "json",
+      "id_columns": [],
+      "keys": [
+       "as_of",
+       "defaults_used",
+       "findings",
+       "home_currency",
+       "inputs",
+       "items",
+       "items_after_duplicates",
+       "metrics",
+       "not_assessed",
+       "notes",
+       "overlaps",
+       "rules",
+       "skill",
+       "theme_rows",
+       "themes",
+       "unmatched"
+      ]
+     }
+    }
+   }
   }
  }
 }
