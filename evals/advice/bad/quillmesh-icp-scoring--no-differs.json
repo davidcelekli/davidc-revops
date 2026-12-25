@@ -1,0 +1,19 @@
+{
+ "id": "quillmesh-icp-scoring--no-differs",
+ "base": "quillmesh-icp-scoring",
+ "kind": "bad",
+ "defect": "what differs removed",
+ "how": "Added after the first grading run, because the other A2 item's source already failed A2. The sentence on how Datadog differs (a listed enterprise company with usage pricing) and the hybrid-pricing step that follows from it are removed.",
+ "edits": [
+  [
+   "The closest worked case is Datadog, which shares your product-led motion and software platform offering. It is not an exact fit: it is a listed enterprise company with usage-based pricing and about 32,700 customers. Borrow the check, not the scale:",
+   "The closest worked case is Datadog, which shares your product-led motion and software platform offering. Borrow its check:"
+  ],
+  [
+   "\n- With hybrid pricing, I'd also split recurring from usage revenue.",
+   ""
+  ]
+ ],
+ "text": "## For a company like this: what to do\n\nQuillmesh is mid-market, product-led and hybrid-priced, with simple deals. The model passed its backtest, so the priority is to fix two gaps and act on the tiers.\n\n**1. Classify the churn you can't learn from (this week).**\n\"Moved back to in-house scripts\" covers 19 of 60 churned customers and isn't in your reason map. Decide whether it means poor fit, partial fit or something situational, then score again. Also ask for a cancellation reason in the product, using the same reason list as the CRM. The wiki suggests this for product-led companies, but without a source.\n\n**2. Add what the ICP is missing (this quarter).**\nSize and industry are nearly complete (1% blank). The gaps are:\n- **Domain measure:** none is named. Choose one that reflects how customers use the product.\n- **Product usage and trial signups:** adding these would sharpen the next run, and they matter most in a product-led motion.\n- **Account created date:** without it, you can't check whether new accounts arrive complete.\n\nAlso confirm that employees and company type were recorded before the sale. They drive much of the score.\n\n**3. Spend sales time where fit is proven.**\n- Start with the 24 prospects scoring 80 or more.\n- Keep the 135 Tier 3 prospects in self-serve or nurture. Median won deals there are $7,400, against $47,750 in Tier 1.\n- **Your decision:** whether to stop outbound to companies with 1-49 employees, which are 5.7x more common among poor fits.\n\n**4. Give expansion an owner.**\nThe closest worked case is Datadog, which shares your product-led motion and software platform offering. Borrow its check:\n- From a CRM export, show recurring revenue share and products per customer by size band.\n- Name a renewals and upsell owner for each band.\n\n**Check, not a finding:** this run did not flag lead handling. If you have a BDR team, confirm that everyone uses one signed MQL definition and SLA. The wiki's two-working-hour response benchmark comes from one public company.",
+ "expected_fail": "A2"
+}

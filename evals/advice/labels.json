@@ -234,6 +234,15 @@
    "A5": "pass",
    "A6": "pass",
    "A7": "pass"
+  },
+  "quillmesh-icp-scoring--no-differs": {
+   "A1": "pass",
+   "A2": "fail",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
   }
  },
  "notes": {
@@ -244,6 +253,7 @@
   "quillmesh-quota-capacity": "A2: says MongoDB is a listed enterprise company, then gives the differs line's steps for a smaller company; labelled pass, a close call. A7: $17.5M, $1.15M and $5.6M round report figures.",
   "tallowfin-pipeline-health-forecast": "A2: states how UiPath differs but says nothing about what that changes; labelled fail, a close call.",
   "tallowfin-account-plays": "A6: \"not just seats\" was read as wording about adoption, not an assumed pricing model; a close call.",
-  "brackenfold-win-loss": "A1/A5: says no worked case was comparable and that the guidance is not an exact match."
+  "brackenfold-win-loss": "A1/A5: says no worked case was comparable and that the guidance is not an exact match.",
+  "quillmesh-icp-scoring--no-differs": "Added after the first grading run, labelled before it was graded."
  }
 }
