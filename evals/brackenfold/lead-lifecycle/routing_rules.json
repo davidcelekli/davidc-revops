@@ -1,0 +1,49 @@
+{
+  "rules": [
+    {
+      "id": "R01",
+      "if": {
+        "open_opportunity": true
+      },
+      "assign": "opportunity_owner"
+    },
+    {
+      "id": "R02",
+      "if": {
+        "customer": true,
+        "intent": "Expansion"
+      },
+      "assign": "csm"
+    },
+    {
+      "id": "R03",
+      "if": {
+        "owned_account": true
+      },
+      "assign": "account_owner"
+    },
+    {
+      "id": "R04",
+      "if": {
+        "region": "DACH"
+      },
+      "assign": "team:SDR DACH"
+    },
+    {
+      "id": "R05",
+      "if": {
+        "region": "Benelux"
+      },
+      "assign": "team:SDR Benelux"
+    },
+    {
+      "id": "R06",
+      "if": {
+        "region": "Benelux",
+        "hand_raiser": true
+      },
+      "assign": "owner:Elin Yarlley"
+    }
+  ],
+  "fallback": "queue:Inbound queue"
+}

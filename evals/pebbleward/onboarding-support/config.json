@@ -1,0 +1,17 @@
+{
+  "timezone": "UTC",
+  "holidays": [
+    "2026-11-26"
+  ],
+  "support_targets": {
+    "Mid-market": 12,
+    "SMB": 48
+  },
+  "support_clock": "weekdays",
+  "first_value_target_days": {
+    "default": 21
+  },
+  "onboarding_target_days": {
+    "default": 35
+  }
+}

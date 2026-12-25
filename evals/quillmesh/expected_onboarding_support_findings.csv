@@ -1,0 +1,22 @@
+code,subject,severity
+csm_not_before_close,OP00641,low
+first_value_is_go_live,OP00676,check
+first_value_overdue,OP00760,high
+handoff_incomplete,OP00943,medium
+kickoff_before_access,OP00833,medium
+metering_not_confirmed,OP00782,medium
+metering_not_confirmed,OP00877,medium
+no_handoff_record,OP00800,high
+no_success_criteria,OP00817,medium
+onboarding_past_target,OP00760,medium
+provisioned_late,OP00833,medium
+sla_breach,T-41227,high
+sla_breach,T-41316,high
+sla_breach,T-41324,high
+sla_breach,T-41438,high
+sla_breach,T-41462,high
+sla_breach,T-41621,high
+ticket_share_over_revenue,SMB,medium
+tickets_without_account,all tickets,medium
+won_without_provisioning,OP00864,high
+won_without_provisioning,OP00915,high

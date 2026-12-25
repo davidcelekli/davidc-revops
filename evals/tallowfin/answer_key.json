@@ -145,6 +145,9 @@
   "revops-deal-inspection": "python3 skills/revops-deal-inspection/scripts/deal_inspection.py --opportunities evals/tallowfin/deal-inspection/opportunities.csv --evidence evals/tallowfin/deal-inspection/evidence.csv --previous evals/tallowfin/deal-inspection/previous.csv --previous-date 2026-11-23 --config evals/tallowfin/deal-inspection/config.json --as-of 2026-11-30 --out out/evals/tallowfin/deal-inspection",
   "revops-billing-collections": "python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices evals/tallowfin/billing-collections/invoices.csv --payments evals/tallowfin/billing-collections/payments.csv --contracts evals/tallowfin/billing-collections/contracts.csv --deals evals/tallowfin/billing-collections/deals.csv --chases evals/tallowfin/billing-collections/chases.csv --finance evals/tallowfin/billing-collections/finance.csv --as-of 2026-11-30 --out out/evals/tallowfin/billing-collections",
   "revops-renewals": "python3 skills/revops-renewals/scripts/renewals.py --contracts evals/tallowfin/renewals/contracts.csv --arr-movements evals/tallowfin/renewals/arr_movements.csv --signals evals/tallowfin/renewals/health_signals.csv --contacts evals/tallowfin/renewals/contacts.csv --as-of 2026-11-30 --out out/evals/tallowfin/renewals",
+  "revops-lead-lifecycle": "python3 skills/revops-lead-lifecycle/scripts/lead_lifecycle.py --leads evals/tallowfin/lead-lifecycle/leads.csv --owners evals/tallowfin/lead-lifecycle/owners.csv --accounts evals/tallowfin/lead-lifecycle/accounts.csv --meetings evals/tallowfin/lead-lifecycle/meetings.csv --owner-history evals/tallowfin/lead-lifecycle/owner_history.csv --routing-rules evals/tallowfin/lead-lifecycle/routing_rules.json --config evals/tallowfin/lead-lifecycle/config.json --as-of 2026-11-30 --out out/evals/tallowfin/lead-lifecycle",
+  "revops-marketing-performance": "python3 skills/revops-marketing-performance/scripts/marketing_performance.py --opportunities evals/tallowfin/marketing-performance/opportunities.csv --history evals/tallowfin/marketing-performance/source_history.csv --touches evals/tallowfin/marketing-performance/touches.csv --spend evals/tallowfin/marketing-performance/spend.csv --revenue evals/tallowfin/marketing-performance/revenue.csv --customer-revenue evals/tallowfin/marketing-performance/customer_revenue.csv --leads evals/tallowfin/marketing-performance/leads.csv --config evals/tallowfin/marketing-performance/config.json --as-of 2026-11-30 --out out/evals/tallowfin/marketing-performance",
+  "revops-onboarding-support": "python3 skills/revops-onboarding-support/scripts/onboarding_support.py --deals evals/tallowfin/onboarding-support/deals.csv --provisioning evals/tallowfin/onboarding-support/provisioning.csv --onboarding evals/tallowfin/onboarding-support/onboarding.csv --handoff evals/tallowfin/onboarding-support/handoff.csv --tickets evals/tallowfin/onboarding-support/tickets.csv --accounts evals/tallowfin/onboarding-support/accounts.csv --config evals/tallowfin/onboarding-support/config.json --as-of 2026-11-30 --out out/evals/tallowfin/onboarding-support",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/tallowfin/cpq/products.csv --rules evals/tallowfin/cpq/price_rules.csv --quote evals/tallowfin/cpq/quote_within_limit.json --out out/evals/tallowfin/cpq/within_limit",
   "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/tallowfin/cpq/within_limit/priced_quote.json --out out/evals/tallowfin/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/tallowfin/cpq/within_limit_doc/document.pdf --out out/evals/tallowfin/doc-extract"
  },
@@ -6741,6 +6744,2090 @@
      "path": "retention.headline.period",
      "op": "eq",
      "value": "2026-Q3"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-timing",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "every routable lead timed on both clocks",
+   "what": "306 routable leads (125 hand-raisers), each with tier, owner, account match, wall-clock minutes to assignment and business minutes to first touch. Product sign-ups are not routable and must not be listed.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/lead_timing.csv",
+     "expected": "expected_lead_lifecycle_timing.csv",
+     "key": "lead_id",
+     "columns": [
+      "tier",
+      "owner",
+      "team",
+      "owner_state",
+      "account",
+      "match",
+      "minutes_to_assign",
+      "assign_verdict",
+      "business_minutes_to_touch",
+      "touch_verdict"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-speed",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "slow speed to lead for hand-raisers, against the SLA",
+   "what": "5 leads past the first-touch SLA (late touches, a Saturday hand-raise answered Monday afternoon, automated sends only, untouched unassigned leads) and 1 hand-raiser(s) routed after more than 5 minutes. Boundary: L-0206 touched at exactly 60 business minutes and L-0185 assigned at exactly 5 minutes are inside; a Saturday hand-raise answered 09:40 Monday is 40 business minutes; a hand-raise at 16:30 the day before Thanksgiving answered 09:20 the day after is 50.",
+   "records": [
+    "L-0070",
+    "L-0160",
+    "L-0214",
+    "L-0223",
+    "L-0294",
+    "L-0298"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.n",
+     "op": "eq",
+     "value": 125
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.median_minutes",
+     "op": "eq",
+     "value": 2.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.p90_minutes",
+     "op": "eq",
+     "value": 3.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.n",
+     "op": "eq",
+     "value": 125
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.within_sla.numerator",
+     "op": "eq",
+     "value": 122
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.within_sla.denominator",
+     "op": "eq",
+     "value": 125
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.median_business_minutes",
+     "op": "eq",
+     "value": 26.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.hand_raiser.p90_business_minutes",
+     "op": "eq",
+     "value": 47.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.n",
+     "op": "eq",
+     "value": 179
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.median_minutes",
+     "op": "eq",
+     "value": 2.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.mql.p90_minutes",
+     "op": "eq",
+     "value": 3.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.n",
+     "op": "eq",
+     "value": 178
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.within_sla.numerator",
+     "op": "eq",
+     "value": 178
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.within_sla.denominator",
+     "op": "eq",
+     "value": 180
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_first_touch.mql.p90_business_minutes",
+     "op": "eq",
+     "value": 103.0
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.within_sla.numerator",
+     "op": "eq",
+     "value": 124
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.time_to_assignment.hand_raiser.within_sla.denominator",
+     "op": "eq",
+     "value": 125
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0206",
+      "L-0185",
+      "L-0069",
+      "L-0302"
+     ],
+     "where": {
+      "check": "slow_first_touch"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0185"
+     ],
+     "where": {
+      "check": "slow_assignment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-unassigned",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "routable leads with no working owner",
+   "what": "2 of 306 routable leads sit with a queue, an integration user, nobody, or a rep who left (open leads judged now). The departed rep's 3 closed leads were assigned while they worked here and are not unassigned.",
+   "records": [
+    "L-0160",
+    "L-0223"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.unassigned_lead_rate.numerator",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.unassigned_lead_rate.denominator",
+     "op": "eq",
+     "value": 306
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0001",
+      "L-0002",
+      "L-0003"
+     ],
+     "where": {
+      "check": "unassigned_lead"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-owned",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "leads at owned or customer accounts routed to the wrong owner",
+   "what": "5 misrouted: 3 with an SDR (high), 2 with another AE (medium); one expansion lead at a customer sent to the AE instead of the CSM. Not misrouted: leads with the account's AE, an expansion lead with the CSM.",
+   "records": [
+    "L-0016",
+    "L-0087",
+    "L-0135",
+    "L-0161",
+    "L-0258"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0016",
+      "L-0087",
+      "L-0135",
+      "L-0161",
+      "L-0258"
+     ],
+     "where": {
+      "check": "owned_account_misrouted"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0087",
+      "L-0135",
+      "L-0258"
+     ],
+     "where": {
+      "check": "owned_account_misrouted",
+      "severity": "high"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0016",
+      "L-0161"
+     ],
+     "where": {
+      "check": "owned_account_misrouted",
+      "severity": "medium"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0026",
+      "L-0060",
+      "L-0083",
+      "L-0099",
+      "L-0132",
+      "L-0235",
+      "L-0167"
+     ],
+     "where": {
+      "check": "owned_account_misrouted"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-acceptance",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "MQLs never accepted or rejected; acceptance and rejection by month",
+   "what": "Acceptance 255/301; 4 MQLs past 24 hours with no decision, 1 rejected with no reason; 2026-08: 0/3 rejected, 2026-09: 16/102 rejected, 2026-10: 15/99 rejected, 2026-11: 15/97 rejected. L-0306 is still inside its 24-hour window and is left out.",
+   "records": [
+    "L-0014",
+    "L-0147",
+    "L-0160",
+    "L-0201",
+    "L-0223"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.mql_acceptance_rate.numerator",
+     "op": "eq",
+     "value": 255
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.mql_acceptance_rate.denominator",
+     "op": "eq",
+     "value": 301
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-08"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 3
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-08"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 0
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-09"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 102
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-09"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 16
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-10"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 99
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-10"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 15
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-11"
+     },
+     "field": "decided",
+     "op": "eq",
+     "value": 97
+    },
+    {
+     "type": "json_list",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "acceptance.by_month",
+     "match": {
+      "month": "2026-11"
+     },
+     "field": "rejected",
+     "op": "eq",
+     "value": 15
+    },
+    {
+     "type": "csv_absent",
+     "file": "lead-lifecycle/findings.csv",
+     "key": "subject",
+     "ids": [
+      "L-0306"
+     ],
+     "where": {
+      "check": "mql_no_decision"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-disposition",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "accepted leads with no outcome by day 10",
+   "what": "Coverage 229/231, 227/231 counting only exits with a reason. 2 accepted leads have no SQL or exit by day 10 (late outcomes included), 2 exits have no reason, 1 nurture leads lack a reason or return date.",
+   "records": [
+    "L-0013",
+    "L-0052",
+    "L-0141",
+    "L-0259"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage.numerator",
+     "op": "eq",
+     "value": 229
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage.denominator",
+     "op": "eq",
+     "value": 231
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage_with_reason.numerator",
+     "op": "eq",
+     "value": 227
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_disposition_coverage_with_reason.denominator",
+     "op": "eq",
+     "value": 231
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-balance",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "lead distribution balance per team, month and tier",
+   "what": "One SDR North America rep is on leave 12-16 October (their expected share drops) and still gets a lead on 14 October. 0 rep-months out of band overall, 0 more by tier, 1 lead assigned during leave.",
+   "records": [
+    "L-0145"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/rep_balance.csv",
+     "expected": "expected_lead_lifecycle_balance.csv",
+     "key": [
+      "team",
+      "month",
+      "rep"
+     ],
+     "columns": [
+      "available_business_days",
+      "ramping_in_period",
+      "received",
+      "expected",
+      "ratio",
+      "hand_raiser",
+      "mql",
+      "verdict",
+      "hand_raiser_expected",
+      "hand_raiser_ratio",
+      "hand_raiser_verdict",
+      "mql_expected",
+      "mql_ratio",
+      "mql_verdict"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-reassign",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "lead reassignment rate",
+   "what": "4 of 306 routable leads changed owner outside a planned SDR-to-AE handoff, 0 with no reason. Queue-to-rep first assignments and SDR-to-AE handoffs are in the history and are not counted.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_reassignment_rate.numerator",
+     "op": "eq",
+     "value": 4
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.lead_reassignment_rate.denominator",
+     "op": "eq",
+     "value": 306
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-handoff",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "SDR meetings the AE accepted within 8 working hours, with one AE rejecting many",
+   "what": "Conversion 15/22: 1 accepted late, 2 rejected with no reason, 1 with no decision after the window. No-shows are left out; M-023 is still inside its window and is left out.",
+   "records": [
+    "M-003",
+    "M-018",
+    "M-019",
+    "M-022"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.sdr_meeting_conversion_rate.numerator",
+     "op": "eq",
+     "value": 15
+    },
+    {
+     "type": "json",
+     "file": "lead-lifecycle/lead_lifecycle_summary.json",
+     "path": "metrics.sdr_meeting_conversion_rate.denominator",
+     "op": "eq",
+     "value": 22
+    },
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/sdr_handoffs.csv",
+     "expected": "expected_lead_lifecycle_handoffs.csv",
+     "key": "sdr",
+     "columns": [
+      "held",
+      "accepted_in_window",
+      "accepted_late",
+      "rejected",
+      "no_decision"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-LL-findings",
+   "skill": "revops-lead-lifecycle",
+   "pattern": "every finding in findings.csv, none missing and none extra",
+   "what": "assigned_during_leave 1; exit_without_reason 2; handoff_accepted_late 1; handoff_rejected_without_reason 2; handoff_without_decision 1; mql_no_decision 4; no_disposition_by_day_n 2; nurture_without_path_back 1; owned_account_misrouted 5; rejected_without_reason 1; routed_outside_spec 10; slow_assignment 1; slow_first_touch 5; unassigned_lead 2. Routing: leads whose owner differs from the first matching rule (unassigned and misrouted leads). No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "lead-lifecycle/findings.csv",
+     "expected": "expected_lead_lifecycle_findings.csv",
+     "key": [
+      "check",
+      "subject"
+     ],
+     "columns": [
+      "severity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-findings",
+   "skill": "revops-marketing-performance",
+   "pattern": "which findings fire",
+   "what": "Exactly these: accepted-not-qualified, credit-set-late, payback-over-target:enterprise, source-blank, source-field-mixes-channel. No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "ids": [
+      "accepted-not-qualified",
+      "credit-set-late",
+      "payback-over-target:enterprise",
+      "source-blank",
+      "source-field-mixes-channel"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "source-blank"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": "7 of 414 opportunities"
+    },
+    {
+     "type": "json_list",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "source-field-mixes-channel"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": "2 of 414 opportunities"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-sourced",
+   "skill": "revops-marketing-performance",
+   "pattern": "sourced pipeline share by sourced-by value at creation",
+   "what": "414 opportunities created 2025-11 to 2026-10: marketing 160, sdr 161, partner 84, not mapped 2, not recorded 7; also by quarter and segment. A changed or late-set value counts as it stood at creation.",
+   "records": [
+    "OP00576",
+    "OP00332",
+    "OP00699",
+    "OP00446",
+    "OP00644",
+    "OP00538",
+    "OP00417",
+    "OP00404"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/sourced_pipeline.csv",
+     "expected": "expected_marketing_performance_sourced.csv",
+     "key": [
+      "grain",
+      "period_or_segment",
+      "sourced_by"
+     ],
+     "columns": [
+      "opportunities",
+      "count_share",
+      "value",
+      "value_share",
+      "won_value"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-credit",
+   "skill": "revops-marketing-performance",
+   "pattern": "pipeline credit changed after creation",
+   "what": "OP00408 blank at creation, set two days later; not flagged: OP00485 (set within the grace day, a case or spacing difference, or a channel change).",
+   "records": [
+    "OP00408",
+    "OP00485"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "marketing-performance/credit_changes.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00408"
+     ],
+     "where": {
+      "kind": "set late (blank at creation)",
+      "flagged": "True"
+     }
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "kind": "changed after creation"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "kind": "set late (blank at creation)"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "marketing-performance/credit_changes.csv",
+     "where": {
+      "flagged": "True"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_absent",
+     "file": "marketing-performance/credit_changes.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00485"
+     ],
+     "where": {
+      "flagged": "True"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-channels",
+   "skill": "revops-marketing-performance",
+   "pattern": "channels ranked on win rate, won value and cycle, not lead count",
+   "what": "New business created in the period, by channel: Organic rank 1, Outbound rank 2, Events rank 3, Partner referral rank 4, Paid search rank 5, Paid social rank 6. Most leads: Organic.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/channels.csv",
+     "expected": "expected_marketing_performance_channels.csv",
+     "key": "channel",
+     "columns": [
+      "rank",
+      "ranked",
+      "leads",
+      "opportunities",
+      "pipeline",
+      "won",
+      "lost",
+      "avg_won_value",
+      "median_cycle_days"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-mql",
+   "skill": "revops-marketing-performance",
+   "pattern": "MQL acceptance by month, quarter and channel, and accepted to opportunity",
+   "what": "980 MQLs: 824 accepted, 142 rejected (85.3%); accepted MQLs older than 90 days linked to an opportunity: 277 of 726.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/mql_acceptance.csv",
+     "expected": "expected_marketing_performance_mql.csv",
+     "key": [
+      "grain",
+      "key"
+     ],
+     "columns": [
+      "mqls",
+      "accepted",
+      "rejected",
+      "inside_window",
+      "no_decision",
+      "acceptance_pct",
+      "small_sample",
+      "accepted_to_opp_pct",
+      "accepted_to_opp_n",
+      "accepted_inside_conversion_window"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "mql_acceptance.overall.x",
+     "op": "eq",
+     "value": 824
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "mql_acceptance.overall.n",
+     "op": "eq",
+     "value": 966
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-score",
+   "skill": "revops-marketing-performance",
+   "pattern": "lead score thirds against win rate",
+   "what": "245 closed opportunities linked to scored MQLs; the high third wins most.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "score_bands.lines_up",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-influence",
+   "skill": "revops-marketing-performance",
+   "pattern": "influenced pipeline and the three credit models, beside sourced",
+   "what": "168 opportunities influenced (14,766,500 USD), counted beside sourced, never added to it. Top channel: first touch Paid search, last touch Webinar, linear Paid search. Touches outside the window join nothing.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "marketing-performance/attribution.csv",
+     "expected": "expected_marketing_performance_attribution.csv",
+     "key": [
+      "dimension",
+      "name"
+     ],
+     "columns": [
+      "influenced_opps",
+      "influenced_value",
+      "influenced_won_value",
+      "first_touch_value",
+      "last_touch_value",
+      "linear_value"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.opps",
+     "op": "eq",
+     "value": 168
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.value",
+     "op": "eq",
+     "value": 14766500
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.won_value",
+     "op": "eq",
+     "value": 3609300
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.top_channel_by_model.first_touch_value",
+     "op": "eq",
+     "value": "Paid search"
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.top_channel_by_model.last_touch_value",
+     "op": "eq",
+     "value": "Webinar"
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "influence.top_channel_by_model.linear_value",
+     "op": "eq",
+     "value": "Paid search"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-payback",
+   "skill": "revops-marketing-performance",
+   "pattern": "CAC and CAC payback (new-customer ARR) on gross profit, S&M lagged a quarter",
+   "what": "Trailing four quarters: 87 new customers, 7,807,000 new ARR, 10,375,411 S&M (2025-07 to 2026-06), gross margin 0.7200. By segment: Enterprise 29.0 months; Mid-market 14.0 months; over target: Enterprise.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "new_customers": 16,
+      "new_customer_arr": 1329600,
+      "sm_spend_lagged": 2689294
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "blended_cac": 168080.88
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "cac_ratio": 2.023
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "payback_months": 33.7
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "new_customers": 16,
+      "new_customer_arr": 1406600,
+      "sm_spend_lagged": 2670170
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "blended_cac": 166885.62
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "cac_ratio": 1.898
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "payback_months": 31.6
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "new_customers": 27,
+      "new_customer_arr": 2552200,
+      "sm_spend_lagged": 2384802
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "blended_cac": 88326.0
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "cac_ratio": 0.934
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "payback_months": 15.6
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "new_customers": 28,
+      "new_customer_arr": 2518600,
+      "sm_spend_lagged": 2631145
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "blended_cac": 93969.46
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "cac_ratio": 1.045
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "quarter",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "payback_months": 17.4
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "new_customers": 87,
+      "new_customer_arr": 7807000,
+      "sm_spend_lagged": 10375411
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "blended_cac": 119257.6
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "cac_ratio": 1.329
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "trailing"
+     },
+     "expect": {
+      "payback_months": 22.1
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "mid-market"
+     },
+     "expect": {
+      "new_customers": 48,
+      "new_customer_arr": 3565300,
+      "sm_spend_lagged": 2994852
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "mid-market"
+     },
+     "expect": {
+      "blended_cac": 62392.75
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "mid-market"
+     },
+     "expect": {
+      "cac_ratio": 0.84
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "mid-market"
+     },
+     "expect": {
+      "payback_months": 14.0
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "enterprise"
+     },
+     "expect": {
+      "new_customers": 39,
+      "new_customer_arr": 4241700,
+      "sm_spend_lagged": 7380559
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "enterprise"
+     },
+     "expect": {
+      "blended_cac": 189245.1
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "enterprise"
+     },
+     "expect": {
+      "cac_ratio": 1.74
+     },
+     "tol": 0.0006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/cac_payback.csv",
+     "where": {
+      "grain": "segment",
+      "segment": "enterprise"
+     },
+     "expect": {
+      "payback_months": 29.0
+     },
+     "tol": 0.06
+    },
+    {
+     "type": "report_contains",
+     "file": "marketing-performance/report.md",
+     "text": "CAC payback (new-customer ARR)"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-unit-economics",
+   "skill": "revops-marketing-performance",
+   "pattern": "magic number on net new ARR, gross margin and lifetime value",
+   "what": "Magic number 2025-Q4 0.62, 2026-Q1 0.56, 2026-Q2 0.56, 2026-Q3 0.65; trailing gross margin 0.7200; 12-month gross profit per customer 2025-Q2 61,419.84 (12 customers), 2025-Q3 83,399.25 (14 customers).",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "numerator": 1676678,
+      "denominator": 2689294
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2025-Q4"
+     },
+     "expect": {
+      "value": 0.62
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "numerator": 1483240,
+      "denominator": 2670170
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q1"
+     },
+     "expect": {
+      "value": 0.56
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "numerator": 1332245,
+      "denominator": 2384802
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q2"
+     },
+     "expect": {
+      "value": 0.56
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "numerator": 1698108,
+      "denominator": 2631145
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "magic number",
+      "scope": "2026-Q3"
+     },
+     "expect": {
+      "value": 0.65
+     },
+     "tol": 0.006
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "gross margin",
+      "basis": "total",
+      "scope": "trailing 4 quarters"
+     },
+     "expect": {
+      "numerator": 40923216,
+      "denominator": 56837800,
+      "value": 0.72
+     },
+     "tol": 6e-05
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "lifetime value",
+      "basis": "12-month cohort",
+      "scope": "2025-Q2"
+     },
+     "expect": {
+      "customers": 12
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "lifetime value",
+      "basis": "12-month cohort",
+      "scope": "2025-Q2"
+     },
+     "expect": {
+      "numerator": 737038.08,
+      "value": 61419.84
+     },
+     "tol": 0.011
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "lifetime value",
+      "basis": "12-month cohort",
+      "scope": "2025-Q3"
+     },
+     "expect": {
+      "customers": 14
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "marketing-performance/unit_economics.csv",
+     "where": {
+      "measure": "lifetime value",
+      "basis": "12-month cohort",
+      "scope": "2025-Q3"
+     },
+     "expect": {
+      "numerator": 1167589.44,
+      "value": 83399.25
+     },
+     "tol": 0.011
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-spend-ratio",
+   "skill": "revops-marketing-performance",
+   "pattern": "marketing spend over revenue, trailing twelve months",
+   "what": "Marketing 5,161,843 and S&M 10,323,679 over revenue 57,354,300 (2025-11 to 2026-10): marketing 9.0% of revenue. Shown with benchmarks, not judged.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_spend",
+     "op": "eq",
+     "value": 5161843
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.sm_spend",
+     "op": "eq",
+     "value": 10323679
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.denominator",
+     "op": "eq",
+     "value": 57354300
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_ratio",
+     "op": "gt",
+     "value": 0.089939
+    },
+    {
+     "type": "json",
+     "file": "marketing-performance/marketing_summary.json",
+     "path": "spend_ratio.marketing_ratio",
+     "op": "lt",
+     "value": 0.090059
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-MP-edges",
+   "skill": "revops-marketing-performance",
+   "pattern": "records set on the edge of a rule",
+   "what": "OP00408: sourced-by first filled two days after creation: set late, flagged; OP00485: sourced-by filled one day after creation: inside the one-day grace, set at creation, not flagged; OP00495: only touch is 200+ days before creation, outside the 180-day lookback: not influenced; OP00649: only touch is 200+ days before creation, outside the 180-day lookback: not influenced; OP00479: only touch is after the close date: not influenced; channel Paid social: 10 closed new-business deals: ranked (10 is enough). The touch, PQA and payment cases are checked through the totals above.",
+   "records": [
+    "OP00408",
+    "OP00485",
+    "OP00495",
+    "OP00649",
+    "OP00479"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "marketing-performance/credit_changes.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00408"
+     ],
+     "where": {
+      "kind": "set late (blank at creation)",
+      "flagged": "True"
+     }
+    },
+    {
+     "type": "csv_absent",
+     "file": "marketing-performance/credit_changes.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00485"
+     ],
+     "where": {
+      "flagged": "True"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "marketing-performance/channels.csv",
+     "key": "channel",
+     "ids": [
+      "Paid social"
+     ],
+     "where": {
+      "ranked": "True"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-findings",
+   "skill": "revops-onboarding-support",
+   "pattern": "every onboarding and support finding, no more",
+   "what": "15 findings: csm_not_before_close 2, exit_without_first_value 1, first_value_overdue 1, handoff_incomplete 1, kickoff_late 2, onboarding_past_target 1, provisioned_late 1, sla_below_goal 1, sla_breach 4, won_without_provisioning 1. Every other check finds nothing.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/findings.csv",
+     "expected": "expected_onboarding_support_findings.csv",
+     "key": [
+      "code",
+      "subject"
+     ],
+     "columns": [
+      "severity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-provisioning",
+   "skill": "revops-onboarding-support",
+   "pattern": "won without provisioning, by service level and window",
+   "what": "won without provisioning: OP00612 (Venhalretail, owner Aster Quenley) (1 of 14 deals past their service level in 90 days); OP00618 starts on a Saturday: due the next business day, the as-of date, so not yet past its level; OP00630 (custom) reaches 10 business days on the as-of date: within level; OP00612 (custom) reached 10 business days on the last business day before the as-of date: won without provisioning. Time to provision and the due date of every deal are checked.",
+   "records": [
+    "OP00612"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/provisioning.csv",
+     "expected": "expected_onboarding_support_provisioning.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "start_ref",
+      "due_date",
+      "time_to_provision_bdays",
+      "status"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "won_without_provisioning"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00612"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_denominator",
+     "op": "eq",
+     "value": 14
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_rate",
+     "op": "gte",
+     "value": 0.07142757142857142
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "provisioning.wwp_rate",
+     "op": "lt",
+     "value": 0.07142957142857143
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-late",
+   "skill": "revops-onboarding-support",
+   "pattern": "provisioning late against its service level, kickoff before access, metering",
+   "what": "provisioned late: OP00591; OP00653 (custom) provisioned on business day 10: on time; OP00591 (custom) on business day 12.",
+   "records": [
+    "OP00591"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "provisioned_late"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00591"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "kickoff_before_access"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "metering_not_confirmed"
+     },
+     "count": 0
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-onboarding",
+   "skill": "revops-onboarding-support",
+   "pattern": "time to value, onboarding past target, success plans",
+   "what": "first value overdue: OP00573; OP00473 open exactly its onboarding target: not past target; OP00369 open one day past its target; OP00573 exits with no first value; OP00550 kicked off 16-24 days in. Onboarding start, days to kickoff, time to value and duration are checked for every new customer (not for deals still waiting for access).",
+   "records": [
+    "OP00369",
+    "OP00550",
+    "OP00573",
+    "OP00653"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/onboarding.csv",
+     "expected": "expected_onboarding_support_onboarding.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "onboarding_start",
+      "days_to_kickoff",
+      "success_plan",
+      "time_to_value_days",
+      "first_value_target_days",
+      "onboarding_days",
+      "onboarding_target_days",
+      "status"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "first_value_overdue"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00573"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "onboarding_past_target"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00369"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "exit_without_first_value"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00573"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "first_value_is_go_live"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "no_success_criteria"
+     },
+     "count": 0
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "kickoff_late"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00550",
+      "OP00653"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-handoff",
+   "skill": "revops-onboarding-support",
+   "pattern": "handoff package completeness and CSM before close",
+   "what": "incomplete packages: OP00405; no record: none; CSM after close: OP00469, OP00483; OP00471: CSM assigned on the close date (on time); OP00566: 'None' and 'n/a' as answers (complete); OP00405: non-standard terms with no approval.",
+   "records": [
+    "OP00405",
+    "OP00469",
+    "OP00483"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/handoff.csv",
+     "expected": "expected_onboarding_support_handoff.csv",
+     "key": [
+      "deal_id"
+     ],
+     "columns": [
+      "required",
+      "filled",
+      "completeness",
+      "missing",
+      "csm_before_close"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "handoff_incomplete"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00405"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "no_handoff_record"
+     },
+     "count": 0
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "csm_not_before_close"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "OP00469",
+      "OP00483"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.deals",
+     "op": "eq",
+     "value": 53
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.complete",
+     "op": "eq",
+     "value": 52
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "handoff.no_record",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-breaches",
+   "skill": "revops-onboarding-support",
+   "pattern": "first-response breaches on each tier's clock",
+   "what": "29 breaches in the window; Enterprise breaches 1h or more late: T-52177, T-52262, T-52315, T-52474; T-52315 exactly 1.0h late: escalated (the method says >= 1h); T-52351 0.4h late: a breach, not escalated; T-52177 an automatic acknowledgement first, the human 2h late; T-52474 never answered, long past due; T-52438 a lower tier 3h late: listed and escalated, not a finding.",
+   "records": [
+    "T-52027",
+    "T-52093",
+    "T-52115",
+    "T-52119",
+    "T-52120",
+    "T-52159",
+    "T-52169",
+    "T-52170",
+    "T-52177",
+    "T-52183",
+    "T-52186",
+    "T-52221",
+    "T-52262",
+    "T-52270",
+    "T-52276",
+    "T-52278",
+    "T-52283",
+    "T-52287",
+    "T-52315",
+    "T-52324",
+    "T-52351",
+    "T-52369",
+    "T-52388",
+    "T-52392",
+    "T-52414",
+    "T-52438",
+    "T-52468",
+    "T-52474",
+    "T-52475"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/sla_breaches.csv",
+     "expected": "expected_onboarding_support_breaches.csv",
+     "key": [
+      "ticket_id"
+     ],
+     "columns": [
+      "tier",
+      "due_at",
+      "first_human_reply_at",
+      "hours_late",
+      "clock",
+      "auto_reply_first",
+      "escalate"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "sla_breach"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "T-52177",
+      "T-52262",
+      "T-52315",
+      "T-52474"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-not-breaches",
+   "skill": "revops-onboarding-support",
+   "pattern": "tickets that are not breaches",
+   "what": "T-52224 raised by staff, unanswered; T-52493 unanswered, falls due after the as-of date; T-52002 a repeated ticket id whose second row is unanswered; T-52103 type 'Duplicate charge' (stays in, answered in time).",
+   "records": [
+    "T-52224",
+    "T-52493",
+    "T-52002",
+    "T-52103"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "onboarding-support/sla_breaches.csv",
+     "key": "ticket_id",
+     "ids": [
+      "T-52224",
+      "T-52493",
+      "T-52002"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.tickets_in_window",
+     "op": "eq",
+     "value": 468
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-tiers",
+   "skill": "revops-onboarding-support",
+   "pattern": "support by tier: share, response time, compliance",
+   "what": "Enterprise 265 tickets from 65 accounts, 58% of tickets on 57% of revenue, 252/257 in time; Mid-market 194 tickets from 73 accounts, 42% of tickets on 43% of revenue, 160/184 in time. 9 of 468 tickets have no known account. Fires: sla_below_goal: Mid-market.",
+   "records": [
+    "Enterprise",
+    "Mid-market"
+   ],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "onboarding-support/support_tiers.csv",
+     "expected": "expected_onboarding_support_tiers.csv",
+     "key": [
+      "tier"
+     ],
+     "columns": [
+      "active_accounts",
+      "client_share",
+      "arr",
+      "revenue_share",
+      "tickets",
+      "ticket_share",
+      "tickets_per_account",
+      "tickets_per_10k_arr",
+      "target_hours",
+      "clock",
+      "frt_median_h",
+      "frt_p90_h",
+      "due",
+      "within",
+      "sla_compliance",
+      "breaches"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "findings_by_check",
+     "match": {
+      "owner": "sla_below_goal"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": [
+      "Mid-market"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "ticket_share_over_revenue"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "top_tier_not_faster"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "onboarding-support/findings.csv",
+     "where": {
+      "code": "tickets_without_account"
+     },
+     "count": 0
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.due_in_window",
+     "op": "eq",
+     "value": 441
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.unlinked",
+     "op": "eq",
+     "value": 9
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-OS-ai-csat",
+   "skill": "revops-onboarding-support",
+   "pattern": "AI automation rate and CSAT",
+   "what": "17 of 468 conversations resolved by AI with no person (3.6% automation rate; involvement 9.8%); CSAT 86.2% satisfied (4 or 5) of 239 responses.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.conversations",
+     "op": "eq",
+     "value": 468
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.ai_resolved",
+     "op": "eq",
+     "value": 17
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.automation_rate",
+     "op": "gte",
+     "value": 0.03632378632478633
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.automation_rate",
+     "op": "lt",
+     "value": 0.03632578632478633
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.involvement_rate",
+     "op": "gte",
+     "value": 0.09828959829059829
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.involvement_rate",
+     "op": "lt",
+     "value": 0.09829159829059829
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.resolution_rate",
+     "op": "gte",
+     "value": 0.36956421739130435
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.ai.resolution_rate",
+     "op": "lt",
+     "value": 0.3695662173913043
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.responses",
+     "op": "eq",
+     "value": 239
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.csat",
+     "op": "gte",
+     "value": 0.8619236861924686
+    },
+    {
+     "type": "json",
+     "file": "onboarding-support/onboarding_support_summary.json",
+     "path": "support.csat.csat",
+     "op": "lt",
+     "value": 0.8619256861924687
     }
    ]
   }

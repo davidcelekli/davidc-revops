@@ -1,0 +1,49 @@
+{
+  "timezone": "UTC",
+  "business_hours": {
+    "start": "09:00",
+    "end": "17:00",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "holidays": [],
+  "sla": {
+    "hand_raiser": {
+      "assign_minutes": 5,
+      "touch_business_minutes": 60
+    },
+    "mql": {
+      "assign_minutes": null,
+      "touch_business_minutes": 120
+    }
+  },
+  "accept_window_hours": 24,
+  "acceptance_target": 0.7,
+  "disposition_days": 10,
+  "handoff_accept_business_hours": 8,
+  "ramp_months": 3,
+  "balance_band": [
+    0.8,
+    1.25
+  ],
+  "personal_domains": [
+    "gmail.com",
+    "googlemail.com",
+    "outlook.com",
+    "hotmail.com",
+    "live.com",
+    "yahoo.com",
+    "icloud.com",
+    "me.com",
+    "aol.com",
+    "proton.me",
+    "protonmail.com",
+    "gmx.com",
+    "mail.com"
+  ]
+}

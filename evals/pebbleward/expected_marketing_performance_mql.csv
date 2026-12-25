@@ -1,0 +1,25 @@
+grain,key,mqls,accepted,rejected,inside_window,no_decision,acceptance_pct,small_sample,accepted_to_opp_pct,accepted_to_opp_n,accepted_inside_conversion_window
+all,,410,315,81,0,14,79.5,False,75.8,277,38
+quarter,2025-Q4,50,45,1,0,4,97.8,False,77.8,45,0
+quarter,2026-Q1,104,92,8,0,4,92.0,False,76.1,92,0
+quarter,2026-Q2,99,89,7,0,3,92.7,False,75.3,89,0
+quarter,2026-Q3,126,71,52,0,3,57.7,False,74.5,51,20
+quarter,2026-Q4,31,18,13,0,0,58.1,False,,0,18
+month,2025-11,23,21,1,0,1,95.5,True,81.0,21,0
+month,2025-12,27,24,0,0,3,100.0,True,75.0,24,0
+month,2026-01,34,31,3,0,0,91.2,False,74.2,31,0
+month,2026-02,35,30,2,0,3,?,False,80.0,30,0
+month,2026-03,35,31,3,0,1,91.2,False,74.2,31,0
+month,2026-04,37,33,3,0,1,91.7,False,75.8,33,0
+month,2026-05,40,35,3,0,2,92.1,False,77.1,35,0
+month,2026-06,22,21,1,0,0,95.5,True,71.4,21,0
+month,2026-07,44,25,18,0,1,58.1,False,76.0,25,0
+month,2026-08,45,26,19,0,0,57.8,False,73.1,26,0
+month,2026-09,37,20,15,0,2,57.1,False,,0,20
+month,2026-10,31,18,13,0,0,58.1,False,,0,18
+channel,Organic,32,25,5,0,2,83.3,False,77.3,22,3
+channel,Outbound,42,33,7,0,2,82.5,False,76.7,30,3
+channel,Paid search,35,26,6,0,3,?,False,76.0,25,1
+channel,Paid social,26,17,5,0,4,77.3,True,80.0,15,2
+channel,Partner referral,31,26,4,0,1,86.7,False,76.0,25,1
+channel,Product,244,188,54,0,2,77.7,False,75.0,160,28
