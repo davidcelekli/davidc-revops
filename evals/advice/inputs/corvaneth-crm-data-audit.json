@@ -1,0 +1,206 @@
+{
+ "id": "corvaneth-crm-data-audit",
+ "company": "corvaneth",
+ "skill": "revops-crm-data-audit",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Corvaneth Health",
+  "segments": {
+   "size": "mid-market",
+   "motion": "field-sales",
+   "pricing_model": "services-heavy",
+   "offering": "software-platform",
+   "complexity": "complex-deal",
+   "data_sensitivity": "sensitive-data",
+   "market_focus": "vertical-saas"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# CRM data audit\n\n## For a company like this\n\nProfile: Corvaneth Health: size Mid-market; motion Field sales; pricing model Services-heavy; offering Software platform; deal complexity Complex deals; data sensitivity Sensitive data; market focus Vertical SaaS.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Account hierarchy missing (Mid-market; found in this run): Most serious in enterprise and mid-market, where one group buys through many teams, and in partner-led sales, where a partner and its customers must be told apart.\n- Account hierarchy missing (Mid-market; found in this run; wiki page Data model): Mid-market, Enterprise: What changes: several buying units per group[operator]; What good looks like: grandparent, parent, child; spend bands at parent level[operator][filing]; Warning sign: a catch-all account over 10,000 children[standard]\n- Account hierarchy missing (Services-heavy; found in this run; wiki page Data model): Services-heavy: What changes: delivery projects after the deal; What good looks like: a custom delivery object linked to the deal[operator]; services out of ARR[practitioner]; Warning sign: services fees in ARR[practitioner]\n- Account hierarchy missing (Software platform; found in this run; wiki page Data model): Software platform: What changes: modules and add-ons; What good looks like: product-level line items[practitioner]; Warning sign: add-ons with no product detail\n\nClosest worked case for Stage requirements that aren't enforced: Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024) (automation software, Software platform, Complex deals, listed company, 2024). Why it applies: Shares the company's offering (Software platform), deal complexity (Complex deals). Ask, for each commit deal, who signs, what the paper path is and whether there is time to finish it in the quarter, and inspect the deal size as well as the close date.[company][filing] What differs: UiPath relied on large multi-year expansion deals at existing customers and reported the miss on an earnings call, cutting guidance the same day it announced a change of CEO.[filing]\n\nWhat was adapted: Led with the wiki failure modes this run found (Account hierarchy missing, Stale pipeline left open, Stage requirements that aren't enforced, Loss reasons nobody can learn from and 2 more). Kept 4 of 8 wiki lines that name this company's segments; left out lines that name only other segments. Picked the closest worked case by shared profile axes (size and pricing model weigh most). The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\nData as of 2026-11-30 (the date given for this run). Read-only: nothing was changed in the CRM. Merges are proposals for you to review and apply.\n\n## Data readiness\n\n| Input | Rows | Duplicate IDs | Dates | Columns not found | Columns not recognised (ignored) |\n|---|---|---|---|---|---|\n| Opportunities | 431 | 0 | 2024-07-01 to 2027-05-10 | status | competitor, forecast_category, lead_source, legacy_region, partner_tier, type |\n| Accounts | 283 | 0 | 2023-05-28 to 2026-10-02 | size_band | industry |\n| Contacts | 836 | 0 | 2023-06-10 to 2024-12-26 | lead_source, name, signup_date | do_not_call, email_opt_out, title |\n| Field list | 35 | 0 | 2023-02-01 to 2024-03-15 | definition, fill_count, fill_rate | - |\n| Users | 8 | 0 | - | - | - |\n| Stage settings | 10 | 0 | - | - | - |\n| Contact roles | 816 | 0 | - | - | - |\n| Field-owner notes | not supplied | - | - | - | - |\n| Trusted source | not supplied | - | - | - | - |\n\nA column that isn't recognised is ignored. If it holds something the audit needs (an owner, a stage, an amount), rename it in the export to the standard name (owner, stage, amount, close_date and so on) and run the audit again.\n\nStage order from: stage settings (order).\n\n## Scorecard\n\nEach score is the share of records that pass every check in that dimension. Scores are for tracking over time; there is no published standard to compare them with.\n\nChecks run: 94% of the record checks that apply (opportunity: 14 of 14; account: 6 of 7; contact: 12 of 13).\n\n| Measure | Score | Records | Failing |\n|---|---|---|---|\n| **Overall: records with no issues** | **91%** | 1550 | 133 |\n| **Pipeline-weighted: open pipeline on clean deals** | **64%** | see below | see below |\n| Completeness | 95% | 1550 | 84 |\n| Uniqueness | 99% | 1550 | 14 |\n| Validity | 99.5% | 1550 | 7 |\n| Timeliness | 97% | 916 | 25 |\n| Integrity | 99% | 1199 | 9 |\n| Accuracy | not assessed | - | needs a trusted source file to compare against |\n| Usage | 94% | 35 | - |\n\nThe pipeline-weighted score counts open deals only. Deals with no amount carry no weight, so they show up in the overall score and the zero-amount check instead. Of 30,403,300 open pipeline, 11,031,600 is on deals with at least one issue. The export states no currency, so amounts are plain numbers.\n\n## Change since last run\n\nFirst run: no earlier audit was given to compare with, so there is nothing to compare.\n\n### Notes on the data\n\n- 79 of 226 closed-lost deals (35%) have no real loss reason (blank or a placeholder such as Other or N/A). Win/loss analysis and ICP scoring depend on these.\n- No stage history export, so time in stage wasn't compared with the 75th percentile of won deals' time in that stage (RevOps wiki, stale pipeline). Add a stage history export to check it. Stale deals here are judged on last activity, on days in stage against other open deals at that stage, and on the deal's whole age against how long won deals took to close, whichever the export allows.\n- Stage use is measured from each deal's current stage. Stage history would show stages deals skip, which current stage can't.\n\n## Top issues\n\n| Check | Records | Issues | Open amount affected | Worst severity |\n|---|---|---|---|---|\n| Stale deals | 18 | 18 | 6,140,200 | medium |\n| Orphan records and inactive owners | 8 | 8 | 3,494,700 | high |\n| Close date pushed repeatedly | 7 | 7 | 1,969,900 | medium |\n| Likely duplicate deals | 2 | 2 | 1,474,200 | high |\n| Duplicate accounts | 8 | 8 | 1,257,600 | high |\n| No next step where one is required | 3 | 3 | 1,190,700 | high |\n| Picklist values outside the list or misspelt | 4 | 7 | 909,300 | medium |\n| Open deals with a past close date | 3 | 3 | 486,200 | high |\n| Closed-lost deals with no real loss reason | 79 | 79 | 0 | medium |\n| Duplicate contacts | 4 | 4 | 0 | medium |\n| Too many, unused or activity-named stages | 4 | 4 | 0 | low |\n| Unused and underused fields | 3 | 3 | 0 | low |\n\nRecords counts each record once, as the fix plan does. Issues counts every issue, and one record can carry more than one issue: two problems on one record, or a record ID repeated in the export.\n\nEvery issue is in `issues.csv` (emails show the domain only).\n\n## Duplicates\n\nProposed for merging in `merge_proposals.csv`: 4 account groups, 2 contact groups and 1 likely duplicate deal group. `merge_rollback.csv` keeps every original value by record ID, including the deals and contacts a merge would move, so a merge can be undone. Its `field` column holds your export's own headers. Email addresses, phone numbers and contact details in notes are masked there: restore those cells from your original export by record ID and field. The file still holds personal data (names, titles), so keep it local and delete it once the merges are done.\n\n0 account groups are marked **review, don't merge** because their records disagree on customer status, type or size: check them before any merge. The `keep_fields` column lists opt-out, do-not-call and consent values that the merged record must keep. `match_evidence` says which fields matched and how, and `confidence` rates the match (high, medium, low); read the low ones first.\n\n4 cells in merge_rollback.csv are masked (marked `yes` in its `masked` column); take these from your original export when you roll back: K00449: email; K00796: email; K90001: email; K90002: email.\n\n- A004: keep A0249 (Mabarabio), merge A9281. Same domain mabarabio.example and country us and matching names. Open pipeline 1,163,800.\n- A002: keep A0147 (Plexbioresearch), merge A9280. Same domain plexbioresearch.example and country us and matching names. Open pipeline 93,800.\n- A001: keep A0054 (Biocelresearch), merge A9282. Same name after removing legal suffixes (one record has no domain). Open pipeline 0.\n- A003: keep A0190 (Dyncelbio), merge A9283. Same name after removing legal suffixes (one record has no domain). Open pipeline 0.\n\n## Duplicate record rate\n\nSurplus copies (records in a duplicate group, minus one survivor per group) as a share of records. The new-record rate shows whether matching on entry works.\n\n| Object | Records | Groups | Surplus copies | Rate | Created in the last 30 days | Surplus among them | New-record rate |\n|---|---|---|---|---|---|---|---|\n| account | 283 | 4 | 4 | 1.4% | 0 | 0 | - |\n| contact | 836 | 2 | 2 | 0.2% | 0 | 0 | - |\n| opportunity | 431 | 1 | 1 | 0.2% | 21 | 1 | 4.8% |\n\n## Required fields by stage\n\nOpen deals in each stage with every field required at that stage filled (a placeholder such as TBD counts as blank), next step and amount included.\n\n| Stage | Order | Open deals | Complete | Share |\n|---|---|---|---|---|\n| Discovery | 1 | 35 | 35 | 100% |\n| Qualified | 2 | 19 | 19 | 100% |\n| Demo held | 3 | 5 | 4 | 80% |\n| Proposal | 4 | 9 | 8 | 89% |\n| Security review | 5 | 1 | 1 | 100% |\n| Negotiation | 6 | 3 | 3 | 100% |\n| Legal review | 7 | 2 | 1 | 50% |\n| Contract Sent | 8 | 3 | 3 | 100% |\n| Contract sent | 8 | 3 | 3 | 100% |\n\n## Stages\n\nCounts all 80 open deals, each created in the last 365 days.\n\n| Stage | Order | Probability | Open deals | Share |\n|---|---|---|---|---|\n| Discovery | 1 | 5% | 35 | 43.8% |\n| Qualified | 2 | 15% | 19 | 23.7% |\n| Demo held | 3 | 25% | 5 | 6.2% |\n| Proposal | 4 | 40% | 9 | 11.3% |\n| Security review | 5 | 50% | 1 | 1.3% |\n| Negotiation | 6 | 65% | 3 | 3.7% |\n| Legal review | 7 | 60% | 2 | 2.5% |\n| Contract sent | 8 | 90% | 6 | 7.5% |\n\n## Fix plan\n\nRanked by open amount affected × stage weight ÷ effort (S=1, M=2, L=3). Fixes with no open amount follow, worst severity first. Full list: `fix_plan.csv`.\n\n| # | Fix | Records | Open amount | Effort | Owner | Success measure |\n|---|---|---|---|---|---|---|\n| 1 | Managers review stale deals with each rep: re-engage, re-date or close | 18 | 6,140,200 | S | sales managers | stale deals: 18 → under 5 |\n| 2 | Review deals pushed 3+ times in the forecast call; close or re-qualify them | 7 | 1,969,900 | S | sales managers | close date pushed repeatedly: 7 → 0 |\n| 3 | Reassign records owned by inactive users; link deals and contacts to their real accounts (never a catch-all account) | 8 | 3,494,700 | S | sales managers and RevOps | orphan records and inactive owners: 8 → 0 |\n| 4 | Add a next step and date to every open deal from Demo held | 3 | 1,190,700 | S | reps, chased by sales managers | no next step where one is required: 3 → 0 |\n| 5 | Map variant values to the allowed list and restrict the picklists | 4 | 909,300 | M | CRM admin | picklist values outside the list or misspelt: 4 → 0 |\n| 6 | Update the close date or close the deal, for every open deal with a past date | 3 | 486,200 | S | reps, chased by sales managers | open deals with a past close date: 3 → 0 |\n| 7 | Review the account merge proposals, largest open pipeline first, and merge in the CRM | 8 | 1,257,600 | M | RevOps | duplicate accounts: 8 → 0 |\n| 8 | Check each likely duplicate deal with its owner; close the copy and move its contacts and activity | 2 | 1,474,200 | S | sales managers | likely duplicate deals: 2 → 0 |\n| 9 | Make the loss reason a required picklist when a deal is closed lost, and fill the gaps | 79 | 0 | S | reps, chased by sales managers | closed-lost deals with no real loss reason: 79 → under 10 |\n| 10 | Merge contacts that share an email address (see merge_proposals.csv) | 4 | 0 | S | RevOps | duplicate contacts: 4 → 0 |\n| 11 | Find current addresses for hard-bounced contacts, or archive them | 1 | 0 | S | marketing ops | hard-bounced contact emails: 1 → 0 |\n| 12 | Correct or remove malformed contact emails, then validate the email field on entry | 1 | 0 | S | RevOps | malformed contact emails: 1 → 0 |\n\n## Prevention rules\n\n`prevention_rules.md` lists the validation rules, the fields to require at each stage, the scheduled sweeps and the field owners. `data_dictionary_draft.csv` has one row per field to finish by hand.\n\n## Recommendation candidates\n\n- **this week:** Reassign the 5 records owned by inactive users. Why: nobody is working them, and open deals among them go unforecast. Measure: records owned by inactive users: 0. Owner: sales managers and RevOps. Effort: S.\n- **this week:** Reps update or close the 3 open deals with a past close date. Why: they carry 486,200 of open pipeline that the forecast still counts. Measure: open deals with a past close date, checked every Monday. Owner: sales managers. Effort: S.\n- **this week:** Review and apply the 4 account merge proposals, largest pipeline first. Why: 2 duplicate groups hold open pipeline, which splits activity and double-counts accounts. Measure: duplicate account groups: 4 → 0. Owner: RevOps. Effort: M.\n- **this quarter:** Schedule a weekly stale-deal sweep: auto-close early-stage deals inactive for 90 days, with a manager override, and warn on later stages first **(decision for you)**. Why: 18 open deals (6,140,200) show no recent activity, have sat far longer than usual in their stage or have been open far longer than won deals took to close. Measure: stale open deals and their share of pipeline. Owner: RevOps. Effort: M.\n- **this quarter:** Add a push counter that increments on each close-date push; review 3+ in the forecast call. Why: 7 deals have been pushed 3 or more times. Measure: deals pushed 3+ times. Owner: RevOps. Effort: S.\n- **this quarter:** Enforce a next step and next-step date from Demo held **(decision for you)**. Why: 3 open deals from Demo held have neither. Measure: share of open deals from Demo held with a dated next step. Owner: RevOps. Effort: S.\n- **this quarter:** Clean and restrict the picklists with variant or placeholder values. Why: 4 records or fields use values outside the list, case variants or too many Other/Unknown values. Measure: values outside the allowed lists: 0; placeholder share under 20%. Owner: CRM admin. Effort: M.\n- **this quarter:** Check the 2 likely duplicate deals with their owners. Why: they hold 1,474,200 of open pipeline that may be counted twice. Measure: likely duplicate deals: 0. Owner: sales managers. Effort: S.\n- **this quarter:** Redesign stages: merge or retire rarely used ones and name each for a buyer outcome **(decision for you)**. Why: Contract sent: named for a seller activity; Demo held: named for a seller activity; Legal review: probability 60% is lower than an earlier stage's (Negotiation at 65%); Security review: holds 1 of 80 open deals created in the last 365 days (1.2%). Measure: open stages at 8 or fewer, each with written exit criteria. Owner: RevOps and sales leader. Effort: L.\n- **this quarter:** Retire or repurpose 3 unused and underused fields: account.parent_id, opportunity.legacy_region, opportunity.partner_tier **(decision for you)**. Why: fields nobody fills clutter layouts and confuse reports. Measure: fields under 5% filled (excluding new fields). Owner: CRM admin. Effort: M.\n- **this quarter:** Name an owner and source system for every important field. Why: 1 fields have no owner or source system. Measure: important fields with a named owner: all. Owner: RevOps lead. Effort: S.\n- **this quarter:** Require a loss reason from a fixed list when a deal is closed lost **(decision for you)**. Why: 79 of 226 closed-lost deals (35%) have none or a placeholder, above the 20% line; win/loss analysis and ICP scoring depend on them. Measure: share of closed-lost deals with a real loss reason. Owner: RevOps. Effort: S.\n- **this quarter:** Clean contact records: fix malformed and bounced emails, replace role mailboxes, delete test records, check contacts whose email domain differs from their account's. Why: 1 malformed contact emails, 1 role mailboxes stored as contacts, 1 test or junk contact records, 1 hard-bounced contact emails, 1 contact email domain differs from the account's. Measure: contact hygiene issues: 0. Owner: RevOps. Effort: S.\n- **this quarter:** Archive the 1 contacts with no activity in 365+ days, after a review of archive_proposals.csv **(decision for you)**. Why: they clutter lists and campaigns and no one is working them. Measure: contacts with no activity in a year. Owner: RevOps. Effort: S.\n- **this quarter:** Turn on a duplicate rule that matches contacts on exact email. Why: 4 contacts share an email with another contact. Measure: contacts sharing an email: 0. Owner: CRM admin. Effort: S.\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Account hierarchy missing, Stale pipeline left open, Stage requirements that aren't enforced, Loss reasons nobody can learn from and 2 more).",
+   "Kept 4 of 8 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked case by shared profile axes (size and pricing model weigh most)."
+  ],
+  "cases": [
+   {
+    "case_profile": "automation software, Software platform, Complex deals, listed company, 2024",
+    "differs": "UiPath relied on large multi-year expansion deals at existing customers and reported the miss on an earnings call, cutting guidance the same day it announced a change of CEO.[filing]",
+    "failure_mode": "Stage requirements that aren't enforced",
+    "match": 3,
+    "path": "cases/public-uipath-late-procurement-error.md",
+    "title": "Public case: UiPath cuts guidance after large deals shrink, slip and hit a late procurement error (2024)",
+    "why": "Shares the company's offering (Software platform), deal complexity (Complex deals). Ask, for each commit deal, who signs, what the paper path is and whether there is time to finish it in the quarter, and inspect the deal size as well as the close date.[company][filing]"
+   }
+  ],
+  "found": [
+   "Account hierarchy missing",
+   "Stale pipeline left open",
+   "Stage requirements that aren't enforced",
+   "Loss reasons nobody can learn from",
+   "Stages describe seller activity, not buyer progress",
+   "Undocumented CRM fields"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Account hierarchy missing",
+    "found": true,
+    "page": "failure-modes/account-hierarchy-missing.md",
+    "page_title": "Account hierarchy missing",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Most serious in enterprise and mid-market, where one group buys through many teams, and in partner-led sales, where a partner and its customers must be told apart."
+   },
+   {
+    "failure_mode": "Account hierarchy missing",
+    "found": true,
+    "page": "connective/data-model.md",
+    "page_title": "Data model",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Mid-market, Enterprise: What changes: several buying units per group[operator]; What good looks like: grandparent, parent, child; spend bands at parent level[operator][filing]; Warning sign: a catch-all account over 10,000 children[standard]"
+   },
+   {
+    "failure_mode": "Account hierarchy missing",
+    "found": true,
+    "page": "connective/data-model.md",
+    "page_title": "Data model",
+    "segments": [
+     "services-heavy"
+    ],
+    "text": "Services-heavy: What changes: delivery projects after the deal; What good looks like: a custom delivery object linked to the deal[operator]; services out of ARR[practitioner]; Warning sign: services fees in ARR[practitioner]"
+   },
+   {
+    "failure_mode": "Account hierarchy missing",
+    "found": true,
+    "page": "connective/data-model.md",
+    "page_title": "Data model",
+    "segments": [
+     "software-platform"
+    ],
+    "text": "Software platform: What changes: modules and add-ons; What good looks like: product-level line items[practitioner]; Warning sign: add-ons with no product detail"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "complex-deal"
+    ],
+    "data-sensitivity": [
+     "sensitive-data"
+    ],
+    "market-focus": [
+     "vertical-saas"
+    ],
+    "model": [
+     "services-heavy"
+    ],
+    "motion": [
+     "field-sales"
+    ],
+    "offering": [
+     "software-platform"
+    ],
+    "size": [
+     "mid-market"
+    ]
+   },
+   "company": "Corvaneth Health",
+   "dropped": [],
+   "not_given": [],
+   "shape": "audit"
+  },
+  "profile_line": "Corvaneth Health: size Mid-market; motion Field sales; pricing model Services-heavy; offering Software platform; deal complexity Complex deals; data sensitivity Sensitive data; market focus Vertical SaaS",
+  "skill": "revops-crm-data-audit"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Account hierarchy missing, Stale pipeline left open, Stage requirements that aren't enforced, Loss reasons nobody can learn from and 2 more).",
+   "Kept 4 of 12 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest.",
+   "Not matched on offering, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [],
+  "found": [
+   "Account hierarchy missing",
+   "Stale pipeline left open",
+   "Stage requirements that aren't enforced",
+   "Loss reasons nobody can learn from",
+   "Stages describe seller activity, not buyer progress",
+   "Undocumented CRM fields"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Account hierarchy missing",
+    "found": true,
+    "page": "failure-modes/account-hierarchy-missing.md",
+    "page_title": "Account hierarchy missing",
+    "segments": [
+     "plg"
+    ],
+    "text": "In product-led companies the same problem shows as users and workspaces never grouped under one company."
+   },
+   {
+    "failure_mode": "Stale pipeline left open",
+    "found": true,
+    "page": "failure-modes/stale-pipeline.md",
+    "page_title": "Stale pipeline left open",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Usage-priced expansion is forecast from usage, not kept as open opportunities.[practitioner]"
+   },
+   {
+    "failure_mode": "Loss reasons nobody can learn from",
+    "found": true,
+    "page": "failure-modes/unreliable-loss-reasons.md",
+    "page_title": "Loss reasons nobody can learn from",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led companies also capture cancellation reasons in the product.[unsourced]"
+   },
+   {
+    "failure_mode": "Account hierarchy missing",
+    "found": true,
+    "page": "connective/data-model.md",
+    "page_title": "Data model",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led: What changes: users and workspaces, not form leads; What good looks like: sign-ups create contacts and match to accounts automatically[company]; Warning sign: users never grouped under companies"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "simple-deal"
+    ],
+    "model": [
+     "usage-based"
+    ],
+    "motion": [
+     "plg"
+    ],
+    "size": [
+     "smb"
+    ]
+   },
+   "company": "Corvaneth Health (contrast)",
+   "dropped": [],
+   "not_given": [
+    "offering",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Corvaneth Health (contrast): size Small business (SMB); motion Product-led growth (PLG); pricing model Usage-based; deal complexity Simple deals",
+  "skill": "revops-crm-data-audit"
+ }
+}

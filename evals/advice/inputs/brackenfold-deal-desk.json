@@ -1,0 +1,220 @@
+{
+ "id": "brackenfold-deal-desk",
+ "company": "brackenfold",
+ "skill": "revops-deal-desk",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Brackenfold Freight",
+  "segments": {
+   "size": "mid-market",
+   "motion": [
+    "hybrid-motion",
+    "partner-channel"
+   ],
+   "pricing_model": "usage-based",
+   "offering": "software-platform",
+   "market_focus": "vertical-saas"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# Deal desk report\n\n## For a company like this\n\nProfile: Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner and channel; pricing model Usage-based; offering Software platform; market focus Vertical SaaS.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Booked deal differs from the contract (Mid-market; found in this run): Common where reps add terms by hand to order forms, as in some mid-market teams, and in enterprise deals with redlines.[operator]\n- Booked deal differs from the contract (Mid-market; found in this run; wiki page Closed-won handoff): Mid-market: What changes: Order form plus master agreement, with special terms added by hand.[operator]; What good looks like: Any hand-added term is checked before the deal counts.[unsourced]; Warning sign: Special terms live only in the PDF.[unsourced]\n- Booked deal differs from the contract (Hybrid motion; found in this run; wiki page Closed-won handoff): Hybrid motion: What changes: MongoDB bills self-serve usage monthly in arrears and sales-led customers on annual contracts.[filing]; What good looks like: The contract attaches to the existing self-serve account.[unsourced]; Warning sign: Double billing when the self-serve plan isn't cancelled.[unsourced]\n- Booked deal differs from the contract (Usage-based; found in this run; wiki page Closed-won handoff): Usage-based: What changes: Revenue follows consumption, not the contract.[filing]; What good looks like: Metering and committed and overage rates loaded before the start date.[operator]; Warning sign: Usage billed at the wrong rate, or not at all.[research]\n\nClosest worked case for Booked deal differs from the contract: Public case: Synchronoss books licence revenue while side letters change the deal (2016) (software and services for telecommunications companies, Software platform, listed company, 2016). Why it applies: Shares the company's offering (Software platform). Every document negotiated with a deal counts toward its terms, so finance needs the side letters, separately dated agreements and emails, not only the first contract signed.[standard] What differs: Synchronoss turned existing SaaS arrangements into perpetual licences to recognise revenue upfront, while side letters changed payment and contingency; it later restated about $190 million of revenue and paid a $12.5 million SEC penalty.[standard][standard]\n\nClosest worked case for Quote, order and invoice don't match: Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005) (software, Software platform, listed company, 2005). Why it applies: Shares the company's offering (Software platform). Each time a person retypes an order from the customer's document into a system, the deal can change on the way; the planned fix was validation of manual orders, automated controls in the order system and standard terms.[filing] What differs: VERITAS reported a material weakness in its 10-K for 2004, with an auditor attestation, from manual order entry combined with weak review of multiple-element software arrangements.[filing]\n\nWhat was adapted: Led with the wiki failure modes this run found (Booked deal differs from the contract, Overdue invoices not chased, Quote, order and invoice don't match). Kept 4 of 15 wiki lines that name this company's segments; left out lines that name only other segments. Picked the closest worked cases by shared profile axes (size and pricing model weigh most). Not matched on deal complexity, data sensitivity: the profile does not give them. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\nData as of 2026-11-30. 305 won deals, 454 lost, 0 open (left out of win rates). Policy: policy.json.\n\nNot legal, tax or accounting advice. Every exception below is *possible* and needs finance to confirm.\n\n## Data check\n\n- Deals file: 1561 rows, 759 deals, close dates 2025-01-01 to 2026-11-29.\n- Expected columns missing: none.\n- Duplicate deal and product lines: 0.\n- Lines read as one-time (unit, charge type or product name; billed once, so reconciliation keeps them out of the contract years and the annual recurring value): Onboarding (all 462 lines).\n- Date order, decided once per file from all its date columns: deals no day/month dates (ISO or month names), nothing to decide; invoices no day/month dates (ISO or month names), nothing to decide.\n- The export states no currency, so amounts are plain numbers.\n\n## Rule checks\n\nApproval tiers: none up to 10%, Manager up to 20%, VP Sales up to 30%, CFO above; a discount exactly at a limit stays in the lower tier (\"reps up to 20%\", Larkin [research]). Bands [pack default], shaped like HubSpot [company] and Resonate [vendor] examples; 30% line: McKinsey [practitioner].\n- Approved below the level the discount needed: **0** (0% of won deals; 95% interval 0-1%).\n- Discount of 10% [pack default] or more with no reason code (Ibbaka [practitioner]: a reason on every discount): **0**\n- List price more than 0.5% [pack default] off the price book, or net more than 1.0% [pack default] off list x (1 - discount): **0**\n- Special terms needing review (free months, opt-outs and the like; payment terms and lengths are counted below): **2**\n- Products not in the price book, read as custom (non-catalogue) lines that need a recorded approval and a feasibility check: **0**\n- Approved after the deal closed (`approved_at` later than the close date): **0**\n- A line discounted into a higher approval tier than the deal (lines of 10% [pack default] or more of deal value set the level): **0**\n- Payment terms other than annual_upfront or net_30 or quarterly [pack default]: **0**; terms outside 12-36 months [pack default]: **0**\n- Multi-year deals discounted more than 20 points beyond the 12-month median of 7% (SaaStr [practitioner]: an extra 10-20% is typical for multi-year): **0**\n- Effective discount (free months count as no revenue) reaching a higher approval tier than the headline discount, so the effective rate sets the level [pack default]: **0**\n- Discounted deals with no discount expiry date (a renewal inherits the discount): **0**\n\nFull list: `deal_checks.csv` (worst first).\n\n## Discounting\n\n- Weighted average discount: **9.4%**; median 7.1%; 91% of deals discounted.\n- By band: 0% 28, 0-10% 165, 10-20% 112, 20-30% 0, 30%+ 0.\n- By segment (value-weighted): Enterprise 9.8% (median 7.9%, n=123), Mid-market 7.3% (median 6.5%, n=182); simple mean per deal (each deal counted once, not by value): Enterprise 9.8%, Mid-market 7.1%.\n- By product (weighted): Carrier network add-on 8.1% (136 deals), Onboarding 8.4% (195 deals), Optimised shipments (thousand) 9.5% (305 deals).\n- Last 14 days [pack default] of the quarter: 42 deals averaging 7.6% vs 8.3% for the rest of the quarter (simple mean per deal; value-weighted 7.8% vs 9.6%). InsideSales Labs found lower win rates at quarter end (2017, general B2B [vendor]); it gives no day window.\n- Week of quarter (fiscal year starts in month 1; value-weighted discount, deals in brackets; simple means per deal are in the JSON): wk 1 10.2% (18), wk 2 11.4% (30), wk 3 10.4% (20), wk 4 9.4% (26), wk 5 9.8% (34), wk 6 6.9% (24), wk 7 9.5% (18), wk 8 8.6% (29), wk 9 8.0% (30), wk 10 10.4% (19), wk 11 9.9% (12), wk 12 13.0% (23), wk 13 5.1% (22).\n- Discounts near an approval line (within 2 points [pack default]; flagged at 5+ deals under and 3x as many under as over [pack default]): 10% line: 0 just under, 4 just over; 20% line: 0 just under, 0 just over; 30% line: 0 just under, 0 just over.\n- Exceptions granted again and again (on 20% [pack default] or more of won deals, overall or in a segment with 10+ won deals [pack default]): none.\n- Round-number discounts (multiples of 5%): 1% of discounted deals (flag above 40% [pack default]; Winning by Design [practitioner]).\n- Deal size and term explain **8%** of the variation in discount (flag under 30% [pack default]; Ibbaka's dispersion test [practitioner]).\n\n| Rep | Deals | Weighted discount | Median | Simple mean | vs team (simple mean) |\n|---|---|---|---|---|---|\n| Hollis Falridge | 16 | 11.6% | 12.4% | 11.6% | 1.42x |\n| Ulla Ivelwick | 20 | 12.3% | 13.2% | 11.6% | 1.42x |\n| Pell Raskridge | 17 | 9.5% | 7.5% | 9.7% | 1.18x |\n| Xan Stavley | 23 | 10.2% | 7.8% | 9.7% | 1.18x |\n| Jem Ivelmore | 25 | 8.4% | 7.3% | 8.8% | 1.07x |\n| Yeso Stavford | 22 | 7.5% | 7.2% | 8.4% | 1.03x |\n| Yara Ulvford | 25 | 9.5% | 7.0% | 8.3% | 1.01x |\n| Fenn Mabbhurst | 21 | 7.6% | 7.0% | 8.2% | 1.0x |\n| Sefa Ashworth | 22 | 7.9% | 7.0% | 8.1% | 0.99x |\n| Tove Lornstead | 21 | 7.8% | 7.6% | 7.8% | 0.95x |\n| Ulla Quenridge | 17 | 7.7% | 6.2% | 6.9% | 0.85x |\n| Liro Nylden | 23 | 6.7% | 6.3% | 6.1% | 0.75x |\n| Vida Orrinwick | 25 | 5.7% | 6.2% | 5.9% | 0.72x |\n| Fia Wyndwick | 28 | 6.1% | 5.3% | 5.7% | 0.69x |\n\nWeighted discount: sum(list x discount) / sum(list) on each deal's first-year list value, one-time fees included, the same base as the overall weighted discount; the wiki asks for the total contract value, which differs only for ramp deals, over the rep's won deals, 100% discounts left out (the wiki's average discount). Simple mean: each deal counted once, whatever its size. Outlier: a simple mean 1.5x the team's simple mean with 5+ deals [pack default]; compare the weighted column before calling it behaviour.\n\n| Discount band | Deals | Win rate | 95% interval |\n|---|---|---|---|\n| 0% | 74 | 38% | 28-49% |\n| 0-10% | 412 | 40% | 35-45% |\n| 10-20% | 269 | 42% | 36-48% |\n| 20-30% | 4 | 0% | 0-49% (small sample) |\n\nOverall win rate 40% (95% interval 37-44%; Wilson score interval, small sample under 30 [pack default]; open deals left out). At a 9.4% average discount each win brings in 9.4% less, so discounting only pays if it lifts win rate by at least 10% in relative terms (for example from 20% to 22%), before counting lower renewals (Winning by Design's break-even arithmetic [practitioner]). Win rate by band above is not proof either way: bigger or more competitive deals get bigger discounts.\n\nDiscount approval time (the deals file's requested_at to approved_at, 112 deals): median 24.0 business hours, 90th percentile 48.0 (9:00-17:00, Monday to Friday); in calendar hours median 120.0, 90th percentile 192.0 (120.0 calendar hours includes nights and weekends). The deal desk turnaround metric, with time waiting on the rep taken out, needs `--approval-requests`.\n\n## Price realization\n\nNet as a share of price-book list, weighted by deal value (won deals, annual values): **90.6%** overall. Full table: `realization.csv`.\n- By quarter: 2025-Q1 88.5% (25), 2025-Q2 91.1% (33), 2025-Q3 91.7% (37), 2025-Q4 87.0% (28), 2026-Q1 92.4% (53), 2026-Q2 90.8% (38), 2026-Q3 90.6% (59), 2026-Q4 91.6% (32).\n- By segment: Enterprise 90.2% (123), Mid-market 92.7% (182).\n- Lowest reps: Ulla Ivelwick 87.7% (20 deals), Hollis Falridge 88.4% (16 deals), Xan Stavley 89.8% (23 deals).\n\n## What happens in practice: discounts by approver\n\n| Approver | Deals | Range | Median |\n|---|---|---|---|\n| none | 159 | 2.6-7.9% | 6.3% |\n| VP Sales | 1 | 12.7-12.7% | 12.7% |\n| Manager | 117 | 3.0-17.6% | 13.2% |\n\n## Proposed approval matrix (defaults to adjust)\n\n| Discount | Approver |\n|---|---|\n| 0-10% | none |\n| 10-20% | Manager |\n| 20-30% | VP Sales |\n| 30%+ | CFO |\n\nNon-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termination_for_convenience, roadmap, custom_product, custom_delivery) go one level up [pack default] and to finance or legal, whatever the discount. Payment terms other than annual_upfront or net_30 or quarterly, terms outside 12-36 months and multi-year discounts more than 20 points above 12-month deals are flagged for review.\n\n## Booked vs billed\n\n- Possible leakage: **2,360,898**; possible timing differences: 20,913; possible overbilling (customer risk): 47,709.\n- 7 exceptions in `reconciliation_exceptions.csv`, largest first.\n- Method: invoices are spread over contract years by the days their service period overlaps each year; the year in progress is compared pro rata, with one billing period of slack. Tolerance 2.0% [pack default]; billing start gap over 30 days [pack default], read as a timing difference up to 90 days [pack default]; missing invoices read as timing up to 45 days [pack default].\n- 5 invoices on 3 deals bill usage or overage as consumed (5 read from their dates: billed after the period they cover, on top of a period already billed). They are left out of booked vs billed, which covers the commitment, and listed as \"not assessed: usage billed in arrears\". Usage above a commitment is normal, not overbilling; checking it needs the usage export and the contract overage rate. A `charge_type` column on the invoices (usage, overage, metered) settles which rows are usage.\n\n- OP00332 (Rijfjordfreight): no invoice, possible leakage, 2,301,610. contract started 2025-10-15, 411 days ago, no invoice found.\n- OP00068 (Lagorivashipping): uplift not applied, possible leakage, 59,288. year 2 billed 1,185,768 at the year 1 rate; contract has a 5% uplift.\n- OP00705 (Montbrughaulage): possible double billing, possible overbilling (customer risk), 47,709. invoice IN000604 and invoice IN000605 both bill the period from 2026-08-09 for 47,709; the second is left out of the year checks.\n- OP00656 (Marlindlogistik): usage billed in arrears, not assessed: usage billed in arrears (needs usage export), 43,657. 2 invoices bill usage or overage as consumed, 43,657 in all; left out of booked vs billed, which covers the commitment. Check them against the usage export and the contract's overage rate; steady overage is an expansion signal. 2 of them were inferred from dates only (no charge_type: billed after the period, on a period already billed): if not usage, that is possible overbilling of 43,657; add charge_type to the export, or set infer_usage_from_dates to false.\n- OP00514 (Rivamarhaulage): usage billed in arrears, not assessed: usage billed in arrears (needs usage export), 38,969. 1 invoice bill usage or overage as consumed, 38,969 in all; left out of booked vs billed, which covers the commitment. Check them against the usage export and the contract's overage rate; steady overage is an expansion signal. 1 of them was inferred from dates only (no charge_type: billed after the period, on a period already billed): if not usage, that is possible overbilling of 38,969; add charge_type to the export, or set infer_usage_from_dates to false.\n- OP00585 (Velholmcargo): usage billed in arrears, not assessed: usage billed in arrears (needs usage export), 31,186. 2 invoices bill usage or overage as consumed, 31,186 in all; left out of booked vs billed, which covers the commitment. Check them against the usage export and the contract's overage rate; steady overage is an expansion signal. 2 of them were inferred from dates only (no charge_type: billed after the period, on a period already billed): if not usage, that is possible overbilling of 31,186; add charge_type to the export, or set infer_usage_from_dates to false.\n- OP00109 (Montvellogistik): late billing start, possible timing difference — check the service start date, 20,913. billing starts 2025-04-02, 75 days after contract start 2025-01-17; check the service start date; the invoices follow the later date, so contract years are measured from it.\n\n## Recommendation candidates\n\n- **this week:** Finance to review the reconciliation exceptions, largest first **(decision for you)**. Why: 2,360,898 of possible leakage across 2 exceptions. Measure: amount confirmed and invoiced; exceptions closed. Owner: finance. Effort: M.\n- **this quarter:** Publish discount bands tied to deal size and term, with a give-get list (longer term, prepayment, case study, volume commitment) **(decision for you)**. Why: deal size and term explain only 8% of discount variation (flag under 30% [pack default]). Measure: share of discount variation explained by size and term. Owner: RevOps and finance. Effort: M.\n- **this quarter:** Make billing start a required field at close and pass the booked terms to billing before the first invoice. Why: some contracts started billing more than 30 days [pack default] after their start date. Measure: days from contract start to first invoice. Owner: RevOps and finance. Effort: S.\n\n## Non-standard deal share\n\n- 119 of 305 won deals (39%) carried at least one non-standard element; by value 45% of 126,562,489.\n\n| Quarter | Non-standard | Share | By value | Every approval before signature |\n|---|---|---|---|---|\n| 2025-Q1 | 10 of 25 | 40% | 69% of 10,971,746 | 9 of 10 |\n| 2025-Q2 | 13 of 33 | 39% | 47% of 8,939,214 | 11 of 13 |\n| 2025-Q3 | 15 of 37 | 41% | 30% of 16,748,180 | 14 of 15 |\n| 2025-Q4 | 12 of 28 | 43% | 79% of 16,026,358 | 12 of 12 |\n| 2026-Q1 | 19 of 53 | 36% | 31% of 22,326,320 | 19 of 19 |\n| 2026-Q2 | 15 of 38 | 39% | 45% of 20,307,385 | 14 of 15 |\n| 2026-Q3 | 23 of 59 | 39% | 46% of 19,332,753 | 22 of 23 |\n| 2026-Q4 | 12 of 32 | 38% | 26% of 11,910,533 | 11 of 12 |\n\n- By type (a deal can count in several): discount above band 112, other term 8.\n- Not assessed: billing frequency (needs each deal's billing frequency and the list of approved ones).\n- Every required approval dated on or before signature: 112 of 119 non-standard deals; 7 have no such approval on record.\n- Automatic renewals on unchanged terms: can't be told apart in this export, so any are still in the base.\n- A low share can mean terms are agreed off the record: sample signed contracts each quarter.\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Booked deal differs from the contract, Overdue invoices not chased, Quote, order and invoice don't match).",
+   "Kept 4 of 15 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked cases by shared profile axes (size and pricing model weigh most).",
+   "Not matched on deal complexity, data sensitivity: the profile does not give them."
+  ],
+  "cases": [
+   {
+    "case_profile": "software and services for telecommunications companies, Software platform, listed company, 2016",
+    "differs": "Synchronoss turned existing SaaS arrangements into perpetual licences to recognise revenue upfront, while side letters changed payment and contingency; it later restated about $190 million of revenue and paid a $12.5 million SEC penalty.[standard][standard]",
+    "failure_mode": "Booked deal differs from the contract",
+    "match": 2,
+    "path": "cases/public-synchronoss-side-letters.md",
+    "title": "Public case: Synchronoss books licence revenue while side letters change the deal (2016)",
+    "why": "Shares the company's offering (Software platform). Every document negotiated with a deal counts toward its terms, so finance needs the side letters, separately dated agreements and emails, not only the first contract signed.[standard]"
+   },
+   {
+    "case_profile": "software, Software platform, listed company, 2005",
+    "differs": "VERITAS reported a material weakness in its 10-K for 2004, with an auditor attestation, from manual order entry combined with weak review of multiple-element software arrangements.[filing]",
+    "failure_mode": "Quote, order and invoice don't match",
+    "match": 2,
+    "path": "cases/public-veritas-manual-order-entry.md",
+    "title": "Public case: VERITAS reports a material weakness from manual orders keyed by hand (2005)",
+    "why": "Shares the company's offering (Software platform). Each time a person retypes an order from the customer's document into a system, the deal can change on the way; the planned fix was validation of manual orders, automated controls in the order system and standard terms.[filing]"
+   }
+  ],
+  "found": [
+   "Booked deal differs from the contract",
+   "Overdue invoices not chased",
+   "Quote, order and invoice don't match"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Booked deal differs from the contract",
+    "found": true,
+    "page": "failure-modes/booked-deal-differs-from-contract.md",
+    "page_title": "Booked deal differs from the contract",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Common where reps add terms by hand to order forms, as in some mid-market teams, and in enterprise deals with redlines.[operator]"
+   },
+   {
+    "failure_mode": "Booked deal differs from the contract",
+    "found": true,
+    "page": "areas/closed-won-handoff.md",
+    "page_title": "Closed-won handoff",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Mid-market: What changes: Order form plus master agreement, with special terms added by hand.[operator]; What good looks like: Any hand-added term is checked before the deal counts.[unsourced]; Warning sign: Special terms live only in the PDF.[unsourced]"
+   },
+   {
+    "failure_mode": "Booked deal differs from the contract",
+    "found": true,
+    "page": "areas/closed-won-handoff.md",
+    "page_title": "Closed-won handoff",
+    "segments": [
+     "hybrid-motion"
+    ],
+    "text": "Hybrid motion: What changes: MongoDB bills self-serve usage monthly in arrears and sales-led customers on annual contracts.[filing]; What good looks like: The contract attaches to the existing self-serve account.[unsourced]; Warning sign: Double billing when the self-serve plan isn't cancelled.[unsourced]"
+   },
+   {
+    "failure_mode": "Booked deal differs from the contract",
+    "found": true,
+    "page": "areas/closed-won-handoff.md",
+    "page_title": "Closed-won handoff",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Usage-based: What changes: Revenue follows consumption, not the contract.[filing]; What good looks like: Metering and committed and overage rates loaded before the start date.[operator]; Warning sign: Usage billed at the wrong rate, or not at all.[research]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "market-focus": [
+     "vertical-saas"
+    ],
+    "model": [
+     "usage-based"
+    ],
+    "motion": [
+     "hybrid-motion",
+     "partner-channel"
+    ],
+    "offering": [
+     "software-platform"
+    ],
+    "size": [
+     "mid-market"
+    ]
+   },
+   "company": "Brackenfold Freight",
+   "dropped": [],
+   "not_given": [
+    "complexity",
+    "data-sensitivity"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Brackenfold Freight: size Mid-market; motion Hybrid motion / Partner and channel; pricing model Usage-based; offering Software platform; market focus Vertical SaaS",
+  "skill": "revops-deal-desk"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Booked deal differs from the contract, Overdue invoices not chased, Quote, order and invoice don't match).",
+   "Kept 4 of 11 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked case by shared profile axes (size and pricing model weigh most).",
+   "Not matched on offering, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [
+   {
+    "case_profile": "software, Product-led growth (PLG), Software platform",
+    "differs": "This was a software provider expanding self-service monetization, and the account is Stripe's, without the failed-invoice denominator or a control.[vendor]",
+    "failure_mode": "Overdue invoices not chased",
+    "match": 2,
+    "path": "cases/public-retool-payment-recovery.md",
+    "title": "Retool: Failed payment recovery",
+    "why": "Shares the company's motion (Product-led growth (PLG)). Automated billing and payment retries recovered failed payments, and bank transfers were supported alongside cards.[vendor] The check is recovered dollars over all eligible failed dollars at a fixed horizon."
+   }
+  ],
+  "found": [
+   "Booked deal differs from the contract",
+   "Overdue invoices not chased",
+   "Quote, order and invoice don't match"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Overdue invoices not chased",
+    "found": true,
+    "page": "failure-modes/overdue-invoices-not-chased.md",
+    "page_title": "Overdue invoices not chased",
+    "segments": [
+     "plg",
+     "smb"
+    ],
+    "text": "Card-heavy SMB and product-led businesses see short payment delays.[vendor]"
+   },
+   {
+    "failure_mode": "Booked deal differs from the contract",
+    "found": true,
+    "page": "areas/closed-won-handoff.md",
+    "page_title": "Closed-won handoff",
+    "segments": [
+     "simple-deal"
+    ],
+    "text": "Simple deal and Complex deal: What changes: Complex deals carry ramps, custom products, several desks and redlines.[operator]; What good looks like: Simple deals provision with no human step; complex deals are won only when every desk has approved.[operator]; Warning sign: A person still starts provisioning for a standard deal.[operator]"
+   },
+   {
+    "failure_mode": "Quote, order and invoice don't match",
+    "found": true,
+    "page": "areas/cpq-quoting.md",
+    "page_title": "CPQ and quoting",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led: What changes: self-serve plans plus sales contracts above a spend threshold[company]; What good looks like: checkout is the quote below it; sales quotes follow published discount levels[company]; Warning sign: —"
+   },
+   {
+    "failure_mode": "Quote, order and invoice don't match",
+    "found": true,
+    "page": "connective/handoffs.md",
+    "page_title": "Handoffs",
+    "segments": [
+     "smb"
+    ],
+    "text": "SMB: What changes: AE and CS roles merge below about $25,000 deal size[survey]; What good looks like: agent-first support with a staffed handoff[filing]; Warning sign: agent handoff rate pushed to zero[company]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "simple-deal"
+    ],
+    "model": [
+     "seat-subscription"
+    ],
+    "motion": [
+     "plg"
+    ],
+    "size": [
+     "smb"
+    ]
+   },
+   "company": "Brackenfold Freight (contrast)",
+   "dropped": [],
+   "not_given": [
+    "offering",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Brackenfold Freight (contrast): size Small business (SMB); motion Product-led growth (PLG); pricing model Seat subscription; deal complexity Simple deals",
+  "skill": "revops-deal-desk"
+ }
+}

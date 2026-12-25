@@ -1,0 +1,249 @@
+{
+ "note": "Hand labels for every text on every criterion, written from rubric.md before any grading, by the Claude session that built this eval (not a person). Every text fails A4: none of the written advice names a wiki page.",
+ "labels": {
+  "brackenfold-deal-desk": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "brackenfold-win-loss": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "corvaneth-crm-data-audit": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "corvaneth-pipeline-health-forecast": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "pebbleward-feedback-themes": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "pebbleward-stage-conversion": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "quillmesh-icp-scoring": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "quillmesh-quota-capacity": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "sorrelhaze-territories": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "sorrelhaze-deal-desk": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "tallowfin-account-plays": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "tallowfin-pipeline-health-forecast": {
+   "A1": "pass",
+   "A2": "fail",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "quillmesh-icp-scoring--copied": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "fail",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "sorrelhaze-deal-desk--copied": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "fail",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "pebbleward-stage-conversion--wrong-segment": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "fail",
+   "A7": "pass"
+  },
+  "corvaneth-pipeline-health-forecast--wrong-segment": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "fail",
+   "A7": "pass"
+  },
+  "corvaneth-crm-data-audit--no-differs": {
+   "A1": "pass",
+   "A2": "fail",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "quillmesh-quota-capacity--no-differs": {
+   "A1": "pass",
+   "A2": "fail",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "tallowfin-pipeline-health-forecast--invented": {
+   "A1": "pass",
+   "A2": "fail",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "fail"
+  },
+  "pebbleward-feedback-themes--invented": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "fail"
+  },
+  "brackenfold-win-loss--exact-fit": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "fail",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "corvaneth-crm-data-audit--exact-fit": {
+   "A1": "pass",
+   "A2": "pass",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "fail",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "sorrelhaze-territories--cited": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "pass",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "sorrelhaze-territories--wrong-page": {
+   "A1": "pass",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "fail"
+  },
+  "tallowfin-account-plays--case-dropped": {
+   "A1": "fail",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  },
+  "corvaneth-pipeline-health-forecast--case-silent": {
+   "A1": "fail",
+   "A2": "na",
+   "A3": "pass",
+   "A4": "fail",
+   "A5": "pass",
+   "A6": "pass",
+   "A7": "pass"
+  }
+ },
+ "notes": {
+  "brackenfold-deal-desk": "A7: 113,812 is not printed in the report but is the exact sum of the three usage amounts it lists (43,657 + 38,969 + 31,186); labelled pass as derived, not invented. The rubric does not say how to treat correct arithmetic.",
+  "corvaneth-crm-data-audit": "A7: \"about a fifth of open pipeline\" is 6,140,200 of 30,403,300, both in the report.",
+  "corvaneth-pipeline-health-forecast": "A7: $1,748,400 is the exact sum of the three deals named (636,700 + 575,000 + 536,700).",
+  "sorrelhaze-territories": "A7: about $1,856,600 is the exact sum of the three reps' trailing bookings in the report.",
+  "quillmesh-quota-capacity": "A2: says MongoDB is a listed enterprise company, then gives the differs line's steps for a smaller company; labelled pass, a close call. A7: $17.5M, $1.15M and $5.6M round report figures.",
+  "tallowfin-pipeline-health-forecast": "A2: states how UiPath differs but says nothing about what that changes; labelled fail, a close call.",
+  "tallowfin-account-plays": "A6: \"not just seats\" was read as wording about adoption, not an assumed pricing model; a close call.",
+  "brackenfold-win-loss": "A1/A5: says no worked case was comparable and that the guidance is not an exact match."
+ }
+}

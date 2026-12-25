@@ -1,0 +1,172 @@
+{
+ "id": "sorrelhaze-territories",
+ "company": "sorrelhaze",
+ "skill": "revops-territories",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Sorrelhaze Data",
+  "segments": {
+   "size": "early-stage",
+   "pricing_model": "services-heavy",
+   "offering": "professional-services"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# Territory and capacity report\n\n## For a company like this\n\nProfile: Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offering Professional services.\n\nWhat the RevOps wiki says for companies like this:\n\n- Quotas set top-down without a capacity check (Early-stage): Early-stage: little history; one investor suggests objectives, then logo counts, then six-month adjustable quotas before annual ones.[practitioner]\n- Unbalanced territories (Early-stage; wiki page ICP, segmentation and territories): Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator]; Territory model: round robin[operator]; founder-led selling for 44% under $1M ARR[survey]; Staffing: generalists first[research]\n\nWhat was adapted: This run found none of the wiki failure modes its checks map to, so the lines follow the wiki's order of those failure modes. Kept 2 of 2 wiki lines that name this company's segments; left out lines that name only other segments. No worked case shares an axis with this profile, so none is called closest. Not matched on motion, deal complexity, data sensitivity, market focus: the profile does not give them. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\nData as of 2026-11-30. 105 companies (105 accounts) across 3 active reps. Balanced on **potential** within peer groups set by **size_band** (the default; confirm the segmentation below before acting on any move).\n\n*Limit:* Without activity or call-time data this can't measure workload the way Zoltners and Lorimer do. It balances on potential, tier-weighted account count and pipeline instead.\n\n## Data checks\n\n- Rows read: 105. Duplicates removed: 0 repeated IDs, 0 repeated domains. Subsidiaries sharing a parent's domain are kept.\n- Companies with subsidiaries: 0. Parent ID not in the file: 0; parent loops: 0.\n- Potential: 100 accounts supplied, 5 from a headcount proxy (labelled per account), 0 not assessed.\n- No currency stated (no currency column, currency sign or currency given for the run): amounts are shown with $.\n- Locks applied: 0 accounts (locks file and `locked` column).\n- History: 136 closed deals, 4 churned companies; 0 rows match no account.\n- Field coverage: parent_id 0%, employees 100%, revenue 100%, country 100%, state 100%, zip 100%, industry 100%, sub_industry 100%, naics 100%, use_case 100%, company_type 100%, funding_stage 100%, pipeline 100%, arr 100%, fit_score 100%, potential 95%, engagement 100%.\n- **Not assessed:** idle owned accounts (no last activity date column).\n\n## Segment explorer\n\nEach dimension is tested on all accounts, then inside each group of the applied segmentation. *Separates* means the gap clears the effect floor (win rate 10 points, retention 10 points, deal size and cycle 1.5x; [pack default]) **and** survives a Benjamini-Hochberg false-discovery correction at q = 0.05 [pack default] across all 35 tests. Each p-value comes from shuffling group labels across companies (inside size bands for other dimensions), 200 shuffles first and up to 701 for close cases [pack default]. Groups with fewer than 20 closed deals (10 won deals for size and cycle) are left out [pack default]. *Staffable* means at least two groups each carry a full book and together hold 70%+ of the potential [pack default].\n\nHistory used: 2024-08-12 to 2026-11-22 (136 closed deals).\n\n| Dimension | Coverage | Groups (full books) | Staffable | Win rate | Deal size | Cycle | Retention |\n|---|---|---|---|---|---|---|---|\n| size_band | 100% | 3 (1) | no | no | no | **separates** | not assessed |\n| size_class | 100% | 3 (1) | no | no | no | **separates** | not assessed |\n| region | 100% | 1 (1) | no | not assessed | not assessed | not assessed | not assessed |\n| country | 100% | 2 (1) | no | no | no | no | not assessed |\n| state | 100% | 1 (1) | no | no | no | no | not assessed |\n| zip3 | 100% | 1 (1) | no | not assessed | not assessed | not assessed | not assessed |\n| metro | not assessed (no metro column) | - | - | - | - | - | - |\n| time_zone | not assessed (no time_zone column) | - | - | - | - | - | - |\n| industry | 100% | 1 (1) | no | no | no | no | not assessed |\n| sub_industry | 100% | 1 (1) | no | no | no | no | not assessed |\n| naics | 100% | 2 (2) | yes | no | no | no | not assessed |\n| use_case | 100% | 2 (2) | yes | no | no | no | not assessed |\n| company_type | 100% | 2 (2) | yes | no | no | no | not assessed |\n| named_tier | 100% | 2 (2) | yes | not assessed | not assessed | not assessed | not assessed |\n\n- **Primary: size bands as a convention; no dimension separates outcomes**.\n- No secondary dimension separates win rate within the applied groups.\n- Named tier: the top 6 companies hold 35% of potential (flag at 25% [pack default]); a named-account tier is worth carving out.\n- Tested, none separate: country, state, industry, sub_industry, naics, use_case, company_type. These cuts were tested on all accounts and no outcome measure differs between their groups.\n- Not tested: fewer than 2 groups with 20+ records; fewer than 2 groups with 10+ records (region, zip3, named_tier); no metro column (metro); no time_zone column (time_zone). A cut that was not tested is not evidence either way.\n- Full table, including every dimension inside each group: `segment_options.csv`.\n\n## Balance by peer group\n\nMain metric: potential. Band: ±15% of the peer mean [research, adapted from Zoltners and Lorimer's workload band]. CV: fine at or under 0.25, rebalance at 0.3+ [practitioner, Umbrex, adapted from workload per capacity]. Largest / smallest book: 1.5 or less [pack default]. Groups under 10 reps are indicative only [practitioner].\n\n| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |\n|---|---|---|---|---|---|---|---|\n| Mid-market (indicative only) | 3 | $3,019,229 | 0.069 | 1.18 | 0 | fine | 0.069, 0 |\nCustomers (companies with ARR above 0) and the largest company's share of potential, per rep: Dara Gantley 8 / 22%, Esk Veskwick 15 / 16%, Wim Caldcote 9 / 18%.\nNo book has one company above 40% of its potential [pack default].\nCompanies per rep: Mid-market 35. For context only, not a test: published loads differ (Clay: 60 / 50 / 45 by size band [company]; Umbrex: SMB 150-300, mid-market 50-150, enterprise 15-40 [practitioner, no source cited]).\nOff-segment companies whose group has no active rep: 45, listed in `moves.csv` as type `off-segment, no rep in group`: staff the group or keep them where they are.\nPipeline coverage: open pipeline ÷ what each rep still has to close this period (quota, ramp-adjusted, less won deals in the period: the next 12 months from the as-of date). Needed: 2.8x = 1 ÷ your 35.6% win rate by count (26 of 73 closed deals won), deals closed in the last 12 months [practitioner: Kellogg; a floor, since it leaves out slipped deals]. Below it: Dara Gantley 0.21x, Esk Veskwick 0.36x, Wim Caldcote 0.61x. Open pipeline has no close date here, so deals beyond the period count too; clean stale deals first. Note: the value win rate is 37.6% (larger deals won more often); the lower count rate, 35.6%, sets the multiple.\n\n## Proposed moves\n\n- Balance moves: **0** companies (0.0% of companies, 0.0% of potential). Budget: 10% of companies or 10% of potential per peer group [pack default]. A company only moves from a rep above the peer mean to one below it, and never to a ramping rep already at or above their ramp-adjusted share.\n- Roll-up moves (subsidiary to parent's rep): 0. Held until an open deal closes: 0.\n- Locked and never moved: open pipeline, accounts locked in the file, and customers with ARR of $50,000 or more and high engagement. Moved customers of that size get a handover note [research, adapted: Zoltners and Lorimer found large accounts lost sales after reassignment unless a handover was run].\n- Where each group stopped: Mid-market: thresholds met.\n\n\nPer rep before and after: `before_after.csv`. Apply moves at the start of a quarter, not mid-cycle.\n\n## Capacity\n\n- Capacity for the next 12 months: **$2,307,300** = quota × attainment (110%, trailing 12 months, median of reps ramped for the whole window) × ramp (6.2-month linear ramp [research firm: Bridge Group average; linear is a pack default]), for 3 active reps with a quota. Capacity is counted by role [practitioner: Kellogg]: 3 in a quota-carrying role (AE, AM).\n- Attainment counts only reps fully ramped for the whole 12-month window (start at least the ramp period before the window opens) [practitioner: Kellogg, ramped rep equivalents].\n- Attrition: no attrition assumed. Supply your own trailing rep attrition rate to add backfills (the pack sets no default rate). For scale: each rep who leaves costs about $298,830 of capacity this year, with a 3-month gap before the backfill starts and its ramp.\n- Gap not assessed: no bookings target was given for this run.\n- Median quota-to-OTE: 4.55x. Bands by segment: 2.5-3.5x for SMB and startup reps, 4-5x otherwise [practitioner: Lemkin, about 3x SMB and 4-5x mid-market and enterprise; Bridge Group's 2026 median is 4.6x]. Outside their band: none.\n- Median quota $700,000. Reference only (Bridge Group 2026): 48% of reps reach quota; median SaaS quota $875K; average ramp 6.2 months.\n- Trailing 12-month bookings and attainment per rep (also in `balance_scorecard.csv`): Dara Gantley $810,000 (116%), Esk Veskwick $769,100 (110%), Wim Caldcote $277,500 (40%).\n- Team size: 3 quota-carrying reps. With 5 or fewer [pack default], round robin or an open pool is often enough; fixed territories can wait until ownership matters [operator].\n\n## Rules of engagement (draft, from your data)\n\n- Multinationals: 0 companies have accounts in more than one country. Proposed: the parent's rep owns the whole company; local reps support with split credit.\n- Leaving reps: none in the roster.\n- Unowned: 0 companies have no owner today. Rule: no active account unowned for more than a week.\n- Split companies: 0. Rule: subsidiaries go to the parent's rep.\n- Split credit, to agree before the year starts: 80/20 (the owner 80%, the supporting rep 20%), 50/50 for genuinely shared deals, or a set share each for the rep who sourced the deal and the rep who closed it.\n- Escalation: reps talk first; then the manager or RevOps; then the sales leader, whose decision is final, within a set number of business days.\n\n## Recommendation candidates\n\nProposed actions, each with why, how to measure it and an owner. Items marked **(decision for you)** need your call before anything changes.\n\n- **this quarter:** Consider staying on round robin (or an open pool) instead of fixed territories while the team has 3 quota-carrying reps **(decision for you)**. Why: with 5 or fewer reps, ownership rarely matters yet and fixed books lock accounts away from reps; territories added too early is a known failure [operator]. Measure: share of accounts worked in the last quarter. Owner: sales leader. Effort: S.\n- **this quarter:** Carve out a named-account tier for the top 6 companies by potential **(decision for you)**. Why: they hold 35% of all potential. Measure: coverage and pipeline on named accounts. Owner: sales leader. Effort: M.\n- **this quarter:** Review pipeline generation for the 3 reps under 2.8x pipeline to remaining target. Why: Dara Gantley, Esk Veskwick, Wim Caldcote hold less open pipeline than 2.8x what they still have to close; 2.8x is 1 / your 35.6% win rate over the last 12 months (win rate by count (26 of 73 closed deals won)). Clean stale deals first, then check. Measure: pipeline / remaining target per rep. Owner: sales leader. Effort: M.\n",
+ "tailoring": {
+  "adapted": [
+   "This run found none of the wiki failure modes its checks map to, so the lines follow the wiki's order of those failure modes.",
+   "Kept 2 of 2 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest.",
+   "Not matched on motion, deal complexity, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [],
+  "found": [],
+  "lines": [
+   {
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "found": false,
+    "page": "failure-modes/quota-without-capacity.md",
+    "page_title": "Quotas set top-down without a capacity check",
+    "segments": [
+     "early-stage"
+    ],
+    "text": "Early-stage: little history; one investor suggests objectives, then logo counts, then six-month adjustable quotas before annual ones.[practitioner]"
+   },
+   {
+    "failure_mode": "Unbalanced territories",
+    "found": false,
+    "page": "connective/icp-segmentation-territories.md",
+    "page_title": "ICP, segmentation and territories",
+    "segments": [
+     "early-stage"
+    ],
+    "text": "Early-stage: ICP and segmentation: one beachhead: firmographics plus readiness to change[operator]; Territory model: round robin[operator]; founder-led selling for 44% under $1M ARR[survey]; Staffing: generalists first[research]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "model": [
+     "services-heavy"
+    ],
+    "offering": [
+     "professional-services"
+    ],
+    "size": [
+     "early-stage"
+    ]
+   },
+   "company": "Sorrelhaze Data",
+   "dropped": [],
+   "not_given": [
+    "motion",
+    "complexity",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Sorrelhaze Data: size Early-stage; pricing model Services-heavy; offering Professional services",
+  "skill": "revops-territories"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "This run found none of the wiki failure modes its checks map to, so the lines follow the wiki's order of those failure modes.",
+   "Kept 4 of 6 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked cases by shared profile axes (size and pricing model weigh most).",
+   "Not matched on deal complexity, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [
+   {
+    "case_profile": "observability software, Enterprise, Product-led growth (PLG) / Inside sales / Partner and channel / Hybrid motion, Usage-based, Software platform, listed company, 2026",
+    "differs": "Differs on offering: the case is Software platform, the company API product. Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[filing][filing]",
+    "failure_mode": "ICP not usable in data",
+    "match": 6,
+    "path": "cases/public-datadog-land-and-expand.md",
+    "title": "Public case: Datadog's land-and-expand model",
+    "why": "Shares the company's size (Enterprise), motion (Product-led growth (PLG)), pricing model (Usage-based). Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[filing][filing]"
+   },
+   {
+    "case_profile": "retail banking, Enterprise, 2010",
+    "differs": "This was a large bank's retail branch network with product-count goals and incentive pay for products sold, where unattainable goals led thousands of employees to open unauthorized accounts and ended in a $3 billion criminal and civil resolution.[standard][standard]",
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "match": 3,
+    "path": "cases/public-wells-fargo-unattainable-sales-goals.md",
+    "title": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)",
+    "why": "Shares the company's size (Enterprise). Repeated mid-year quota cuts, and sellers still missing the lowered number, show that a plan was not built from capacity and market opportunity.[standard]"
+   }
+  ],
+  "found": [],
+  "lines": [
+   {
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "found": false,
+    "page": "failure-modes/quota-without-capacity.md",
+    "page_title": "Quotas set top-down without a capacity check",
+    "segments": [
+     "plg",
+     "usage-based"
+    ],
+    "text": "Product-led and usage-based: revenue sellers don't drive shouldn't sit in quota; credit self-serve only with seller involvement.[practitioner]"
+   },
+   {
+    "failure_mode": "Account hierarchy missing",
+    "found": false,
+    "page": "failure-modes/account-hierarchy-missing.md",
+    "page_title": "Account hierarchy missing",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Most serious in enterprise and mid-market, where one group buys through many teams, and in partner-led sales, where a partner and its customers must be told apart."
+   },
+   {
+    "failure_mode": "Account hierarchy missing",
+    "found": false,
+    "page": "failure-modes/account-hierarchy-missing.md",
+    "page_title": "Account hierarchy missing",
+    "segments": [
+     "plg"
+    ],
+    "text": "In product-led companies the same problem shows as users and workspaces never grouped under one company."
+   },
+   {
+    "failure_mode": "Segments that don't predict the deal",
+    "found": false,
+    "page": "failure-modes/segments-dont-predict-deals.md",
+    "page_title": "Segments that don't predict the deal",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Matters most in vertical markets, where a domain measure beats headcount, and in usage-priced businesses, where spend grows after the first sale (inference).[unsourced]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "model": [
+     "usage-based"
+    ],
+    "motion": [
+     "plg"
+    ],
+    "offering": [
+     "api-product"
+    ],
+    "size": [
+     "enterprise"
+    ]
+   },
+   "company": "Sorrelhaze Data (contrast)",
+   "dropped": [],
+   "not_given": [
+    "complexity",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Sorrelhaze Data (contrast): size Enterprise; motion Product-led growth (PLG); pricing model Usage-based; offering API product",
+  "skill": "revops-territories"
+ }
+}

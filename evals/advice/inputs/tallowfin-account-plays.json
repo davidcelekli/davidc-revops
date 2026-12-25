@@ -1,0 +1,215 @@
+{
+ "id": "tallowfin-account-plays",
+ "company": "tallowfin",
+ "skill": "revops-account-plays",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Tallowfin",
+  "segments": {
+   "size": "mid-market",
+   "motion": "field-sales",
+   "offering": "software-platform",
+   "complexity": "complex-deal",
+   "data_sensitivity": "sensitive-data"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# Account plays, as of 2026-11-30\n\n## For a company like this\n\nProfile: Tallowfin: size Mid-market; motion Field sales; offering Software platform; deal complexity Complex deals; data sensitivity Sensitive data.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Customers contacted only at renewal (Complex deals; found in this run): Enterprise and complex deals: named relationships and regular meetings.[practitioner]\n- Single-threaded deals (Complex deals, Mid-market; found in this run): Matters most in enterprise, mid-market and complex deals with large buying groups, where the signer may be the CFO, legal, a business-unit head or procurement.[practitioner]\n- Customers contacted only at renewal (Mid-market; found in this run; wiki page Customer success): Mid-market: What changes: Reviews twice a year in one investor's rules of thumb.[practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator]; Warning sign: The same cadence for every account.[practitioner]\n- Customers contacted only at renewal (Software platform; found in this run; wiki page Customer success): API product, Software platform: What changes: Adoption is keys, products called and use cases.[operator] Datadog reports 61% of customers on four or more products.[filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator]; Warning sign: A customer uses one module and is scored healthy.[operator]\n\nClosest worked case for Single-threaded deals: CMS task order: Technical eligibility before price tradeoff (US federal procurement, Complex deals, 2018). Why it applies: Shares the company's deal complexity (Complex deals). Check the technical approach and work breakdown against each published requirement before the bid goes in, because the buyer judges technical eligibility before weighing price.[standard] What differs: This was a US federal task order, evaluated against a published solicitation and reviewed by GAO after two bidders protested; the decision applies to that solicitation only.[standard]\n\nWhat was adapted: Led with the wiki failure modes this run found (Customers contacted only at renewal, Renewals worked late, through new-business stages, Unclear ownership of expansion, Single-threaded deals and 2 more). Kept 4 of 10 wiki lines that name this company's segments; left out lines that name only other segments. Picked the closest worked case by shared profile axes (size and pricing model weigh most). Not matched on pricing model, market focus: the profile does not give them. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\n471 accounts (138 customers), 259 signals. Plays: 17 protect, 13 expand, 13 new-logo; 428 accounts with no play (126 held).\n\nThe order: a hold stops everything; protect comes before expand; a play needs a first-party trigger (hand-raise, usage at or above the PQA threshold, seat over-use, churn or support signal, or a former champion at a non-customer). Headroom and intent rank a play but never start one. Nothing here was written to a CRM and nobody was contacted.\n\n## Findings\n\n- **HIGH AP-HLD-2**: 8 at-risk customer(s) under a hold: no play, but the holder needs to hear about the risk. Threshold: 0 (references/method.md#holds). Accounts: A0033, A0123, A0147, A0228, A0272, A0329, A0337, A0459.\n- **HIGH AP-PRO-1**: 17 customer(s) take the protect play: churn risk, a red health value or low seat use (12 of them also have headroom or an expand trigger; protect comes first). Threshold: seat use 50% (references/method.md#the-play-decision). Accounts: A0003, A0034, A0058, A0063, A0107, A0138, A0143, A0158, A0161, A0240, and 7 more.\n- **MEDIUM AP-CON-1**: 31 play(s) with no economic buyer on file or none engaged in 90 days: the play goes to the champion or the last contact. Threshold: 90 (references/method.md#contacts). Accounts: A0011, A0031, A0034, A0100, A0107, A0116, A0138, A0143, A0158, A0161, and 21 more.\n- **MEDIUM AP-IDL-1**: 25 customer(s) with no play, no hold and no contact engaged in 90 days. Threshold: 90 (references/method.md#idle-accounts). Accounts: A0006, A0019, A0040, A0054, A0059, A0070, A0097, A0115, A0124, A0134, and 15 more.\n- **MEDIUM AP-PQA-1**: 41 account(s) have usage signals but no PQA threshold is set, so usage starts no play: agree the threshold with product, marketing and sales, then set pqa_usage_threshold. Threshold: a configured threshold (references/method.md#signals). Accounts: A0005, A0019, A0034, A0035, A0053, A0089, A0096, A0100, A0103, A0104, and 31 more.\n- **REVIEW AP-CAP-2**: 6 rep(s) hold a book outside the accounts-per-rep range for their ACV band: Aster Quenley 52 accounts, field sales range 20-50; Bex Heskford 53 accounts, field sales range 20-50; Kiva Nylmore 53 accounts, field sales range 20-50; Tam Gantholt 52 accounts, field sales range 20-50; Tam Orrinhurst 52 accounts, field sales range 20-50; Xan Gantworth 70 accounts, field sales range 20-50. Threshold: inside the range (references/method.md#capacity). Accounts: Aster Quenley, Bex Heskford, Kiva Nylmore, Tam Gantholt, Tam Orrinhurst, Xan Gantworth.\n- **REVIEW AP-HDR-1**: 49 customer(s) with headroom but no first-party signal: no play; a question for the owner, not a pitch. Threshold: review each (references/method.md#the-play-decision). Accounts: A0005, A0019, A0021, A0026, A0027, A0040, A0054, A0055, A0059, A0065, and 39 more.\n- **REVIEW AP-HLD-1**: 20 account(s) with a trigger are held: no play, listed with the reason in held.csv. Threshold: review each (references/method.md#holds). Accounts: A0009, A0033, A0061, A0074, A0123, A0147, A0210, A0228, A0254, A0267, and 10 more.\n- **REVIEW AP-INT-1**: 38 account(s) with third-party intent or hiring signals only: no play until a first-party signal arrives. Threshold: 0 (references/method.md#signals). Accounts: A0012, A0014, A0025, A0041, A0050, A0073, A0082, A0108, A0120, A0124, and 28 more.\n- **REVIEW AP-INT-2**: 41 intent signal(s) older than 30 days were ignored. Threshold: 30 (references/method.md#signals). Accounts: A0008, A0026, A0032, A0039, A0060, A0068, A0069, A0071, A0074, A0075, and 31 more.\n- **REVIEW AP-JOB-1**: 8 new-logo play(s) rest on a former champion's job change: medium weight, the evidence for this play is vendor data. Threshold: review each (references/method.md#signals). Accounts: A0031, A0048, A0175, A0248, A0390, A0414, A0437, A0464.\n- **REVIEW AP-SEC-1**: 1 cell(s) hold hidden characters or text that reads like an instruction: read as data, never followed. Threshold: 0 (references/method.md#signals). Accounts: A0412.\n\n## Plays this week\n\n### Aster Quenley\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 2 | Ravtremills (A0240) | protect | high | churn-risk signal, 12 days ago; renewal in 28 days; $44,400 of headroom | Uma Quenby (most recently engaged contact (user), engaged 57 days ago) | - |\n| 6 | Carrvenmills (A0034) | protect | high | churn-risk signal, 0 days ago | Elin Brinby (champion (economic buyer not engaged in 90 days), engaged 95 days ago) | - |\n| 7 | Malravindustries (A0143) | protect | high | churn-risk signal, 15 days ago | Rue Tarncote (most recently engaged contact (user), engaged 23 days ago) | - |\n| 34 | Corcarrworks (A0161) | protect | medium | only 40% of seats in use | Kes Gantholt (champion (economic buyer not engaged in 90 days), engaged 255 days ago) | - |\n| 39 | Dalcarrholdings (A0248) | new-logo | low | former champion Galo Raskridge joined, 19 days ago; $60,000 of headroom | Kiva Orrinworth (champion (economic buyer not engaged in 90 days), engaged 40 days ago) | treatment |\n\n### Bex Heskford\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 25 | Morhalholdings (A0107) | protect | medium | health is Red | Sefa Lornridge (most recently engaged contact (other), engaged 52 days ago) | - |\n| 26 | Bramwynholdings (A0003) | protect | medium | health is Red | Nim Stavford (economic buyer, engaged 74 days ago) | - |\n| 37 | Halcarrtrading (A0031) | new-logo | low | former champion Gil Kellcote joined, 77 days ago; $60,000 of headroom | Gil Kellcote (the former champion named in the job-change signal, engaged 7 days ago) | treatment |\n| 40 | Fenlinlogistics (A0390) | new-logo | low | former champion Dara Veskstead joined, 66 days ago; $60,000 of headroom | Dara Veskstead (the former champion named in the job-change signal, engaged 203 days ago) | control |\n| 42 | Garmorretail (A0437) | new-logo | low | former champion Ari Falby joined, 25 days ago; $60,000 of headroom | Ari Falby (the former champion named in the job-change signal, engaged 235 days ago) | treatment |\n\n### Bex Ivelridge\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 14 | Malpelmills (A0185) | new-logo | medium | asked to talk to sales, 56 days ago; $60,000 of headroom | Sol Ganthurst (most recently engaged contact (user), engaged 49 days ago) | treatment |\n\n### Cato Stavley\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 9 | Ostmalworks (A0252) | expand | medium | asked to talk to sales, 18 days ago; $62,400 of headroom | Joro Brinworth (economic buyer, engaged 88 days ago) | control |\n| 12 | Pellintrading (A0389) | expand | medium | asked to talk to sales, 83 days ago; $62,400 of headroom | Brio Mabbden (champion (economic buyer not engaged in 90 days), engaged 293 days ago) | treatment |\n| 16 | Wyngarmills (A0260) | new-logo | medium | asked to talk to sales, 16 days ago; $60,000 of headroom | Zuri Mabbley (champion (economic buyer not engaged in 90 days), engaged 216 days ago) | treatment |\n\n### Ines Ivelholt\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 33 | Brockcorretail (A0058) | protect | medium | only 21% of seats in use | Ulla Tarncote (economic buyer, engaged 5 days ago) | - |\n| 41 | Garfensystems (A0414) | new-logo | low | former champion Kiva Tarnhurst joined, 0 days ago; $60,000 of headroom | Ines Kellwick (economic buyer, engaged 54 days ago) | treatment |\n| 43 | Pelravworks (A0464) | new-logo | low | former champion Hollis Raskworth joined, 20 days ago; $60,000 of headroom | Hollis Raskworth (the former champion named in the job-change signal, engaged 119 days ago) | control |\n\n### Kiva Nylmore\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 1 | Mordalfoundry (A0138) | protect | high | only 45% of seats in use; support escalation, 65 days ago; renewal in 87 days | Nell Brincote (most recently engaged contact (user), engaged 44 days ago) | - |\n| 22 | Ostaldlogistics (A0431) | protect | medium | health is Red; $18,000 of headroom | Hale Veskcote (economic buyer, engaged 12 days ago) | - |\n| 31 | Linmallogistics (A0063) | protect | medium | only 26% of seats in use; $18,000 of headroom | Odel Quenwick (economic buyer, engaged 43 days ago) | - |\n| 15 | Dalravsystems (A0244) | new-logo | medium | asked to talk to sales, 84 days ago; $60,000 of headroom | Fia Heskby (economic buyer, engaged 47 days ago) | treatment |\n| 17 | Venmalholdings (A0320) | new-logo | medium | asked to talk to sales, 17 days ago; $60,000 of headroom | Gil Brinhurst (champion (economic buyer not engaged in 90 days), engaged 267 days ago) | control |\n\n### Lark Gantford\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 18 | Dalcorworks (A0116) | expand | medium | 686 seats used beyond the 1723 licensed; $147,300 of headroom | Ines Ashley (champion (economic buyer not engaged in 90 days), engaged 174 days ago) | control |\n| 20 | Bramhalmills (A0458) | expand | medium | 152 seats used beyond the 2660 licensed; $67,200 of headroom; hiring signal, 15 days ago | Kes Jarrridge (champion (economic buyer not engaged in 90 days), engaged 187 days ago) | treatment |\n\n### Tam Gantholt\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 5 | Linmalretail (A0318) | protect | high | churn-risk signal, 3 days ago; $44,400 of headroom | Tam Ivelholt (champion (economic buyer not engaged in 90 days), engaged 72 days ago) | - |\n| 11 | Dalstergroup (A0467) | protect | medium | health is Red; $62,400 of headroom | Wim Jarrwick (economic buyer, engaged 10 days ago) | - |\n| 36 | Venbrocktrading (A0257) | protect | medium | only 49% of seats in use | Ines Wyndwick (champion (economic buyer not engaged in 90 days), engaged 188 days ago) | - |\n| 4 | Corgarholdings (A0175) | new-logo | high | asked to talk to sales, 5 days ago; former champion Vida Paskby joined, 20 days ago; $60,000 of headroom | Vida Paskby (most recently engaged contact (user), engaged 255 days ago) | control |\n| 19 | Pelmalholdings (A0445) | expand | medium | asked to talk to sales, 5 days ago; $44,400 of headroom | Dov Mabbwick (champion (economic buyer not engaged in 90 days), engaged 121 days ago) | treatment |\n| 32 | Fenlinindustries (A0172) | expand | medium | 28 seats used beyond the 153 licensed | Kes Nylby (champion (economic buyer not engaged in 90 days), engaged 203 days ago) | treatment |\n\n### Tam Orrinhurst\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 28 | Alddalsystems (A0360) | protect | medium | support escalation, 10 days ago; $44,400 of headroom | Vida Nylden (champion (economic buyer not engaged in 90 days), engaged 138 days ago) | - |\n| 23 | Morgarsystems (A0452) | expand | medium | asked to talk to sales, 5 days ago; $18,000 of headroom | Galo Ashby (champion (economic buyer not engaged in 90 days), engaged 162 days ago) | treatment |\n| 29 | Ravhalgroup (A0273) | expand | medium | 11 seats used beyond the 167 licensed; $20,310 of headroom | Vida Veskmore (most recently engaged contact (economic buyer), engaged 140 days ago) | control |\n\n### Xan Gantworth\n\n| # | Account | Play | Priority | Why | Contact | Holdout |\n|---:|---|---|---|---|---|---|\n| 8 | Brambrockmills (A0408) | protect | medium | only 42% of seats in use; renewal in 90 days; $44,400 of headroom | Isel Elmcote (economic buyer, engaged 56 days ago) | - |\n| 10 | Garcorretail (A0158) | protect | medium | only 33% of seats in use; renewal in 85 days; $18,000 of headroom | Pim Wyndhurst (most recently engaged contact (other), engaged 65 days ago) | - |\n| 35 | Hartfenmills (A0317) | protect | medium | support escalation, 5 days ago | Oro Elmby (economic buyer, engaged 52 days ago) | - |\n| 3 | Mordalmills (A0429) | expand | high | asked to talk to sales, 44 days ago; former champion Nell Paskridge joined, 39 days ago; $62,400 of headroom | Hale Lornley (most recently engaged contact (user), engaged 32 days ago) | control |\n| 13 | Aldcorretail (A0011) | new-logo | medium | asked to talk to sales, 54 days ago; $60,000 of headroom | Lark Heskhurst (champion (economic buyer not engaged in 90 days), engaged 47 days ago) | treatment |\n| 21 | Fenlingroup (A0361) | expand | medium | asked to talk to sales, 19 days ago; $18,000 of headroom | Cyra Ashwick (most recently engaged contact (user), engaged 34 days ago) | treatment |\n| 24 | Malostsystems (A0314) | expand | medium | asked to talk to sales, 90 days ago | Oro Stavhurst (economic buyer, engaged 48 days ago) | treatment |\n| 27 | Aldravindustries (A0100) | expand | medium | 79 seats used beyond the 582 licensed; $56,250 of headroom | Ines Brinby (champion (economic buyer not engaged in 90 days), engaged 19 days ago) | control |\n| 30 | Dalravfoundry (A0333) | expand | medium | 1 seats used beyond the 100 licensed; $18,210 of headroom | Gil Nylcote (champion (economic buyer not engaged in 90 days), engaged 78 days ago) | control |\n| 38 | Malcorfoundry (A0048) | new-logo | low | former champion Jem Elmwick joined, 86 days ago; $60,000 of headroom | Jem Elmwick (the former champion named in the job-change signal, engaged 231 days ago) | treatment |\n\n## Held\n\n- Tremalmills (A0004, Cato Stavley): open_opportunity until 2026-12-08.\n- Wynhalindustries (A0009, Kiva Nylmore): open_opportunity until (no end date); would have taken a play on job_change.\n- Morbrockworks (A0015, Bex Ivelridge): open_opportunity until 2027-02-05.\n- Bramcarrmills (A0028, Cato Stavley): open_opportunity until 2026-12-16.\n- Halravindustries (A0029, Bex Heskford): open_opportunity until 2027-02-09.\n- Wynostretail (A0030, Aster Quenley): other_owner until (no end date).\n- Brammalretail (A0033, Aster Quenley): open_opportunity until 2027-01-05; would have taken a play on health_red. At risk: tell the holder.\n- Fenmorsystems (A0035, Xan Gantworth): open_opportunity until 2027-02-18.\n- Ostwynlogistics (A0037, Cato Stavley): open_opportunity until 2027-02-02.\n- Pelhartsystems (A0042, Bex Heskford): open_opportunity until 2027-02-05.\n- Aldpelmills (A0047, Bex Ivelridge): open_opportunity until 2026-12-19.\n- Bramlinholdings (A0053, Tam Orrinhurst): open_opportunity; other_owner until 2026-12-08; (no end date).\n- Trefenmills (A0060, Kiva Nylmore): open_opportunity until 2027-01-01.\n- Corfenlogistics (A0061, Lark Gantford): open_opportunity until 2027-03-31; would have taken a play on job_change.\n- Morbramtrading (A0068, Xan Gantworth): open_opportunity; open_opportunity until 2027-02-15; 2027-03-23.\n- Linostfoundry (A0072, Kiva Nylmore): open_opportunity; open_opportunity until 2026-12-15; 2026-12-30.\n- Morravsystems (A0074, Xan Gantworth): open_opportunity until 2026-12-07; would have taken a play on hand_raise.\n- Dalfenholdings (A0075, Lark Gantford): open_opportunity until 2026-12-21.\n- Halmalfoundry (A0078, Xan Gantworth): open_opportunity until 2027-01-27.\n- Venaldretail (A0080, Bex Heskford): other_owner until (no end date).\n- Fenaldsystems (A0089, Kiva Nylmore): open_opportunity; renewal_negotiation until 2027-01-10; 2027-01-11.\n- Ravgartrading (A0092, Tam Gantholt): open_opportunity until 2026-12-01.\n- Halcorretail (A0094, Cato Stavley): open_opportunity until 2026-12-14.\n- Bramvenlogistics (A0103, Cato Stavley): open_opportunity until 2027-01-29.\n- Morhartfoundry (A0105, Ines Ivelholt): open_opportunity until 2027-01-27.\n- Peldaltrading (A0111, Xan Gantworth): open_opportunity; open_opportunity until 2026-12-13; 2027-03-16.\n- Venhaltrading (A0118, Cato Stavley): open_opportunity until 2026-12-20.\n- Halostworks (A0123, Ines Ivelholt): open_opportunity until 2026-12-12; would have taken a play on churn_risk. At risk: tell the holder.\n- Linfenworks (A0127, Kiva Nylmore): open_opportunity until 2027-01-01.\n- Venostsystems (A0132, Bex Ivelridge): open_opportunity until 2027-04-02.\n- Wynlinworks (A0136, Kiva Nylmore): open_opportunity until 2027-01-26.\n- Dalcarrsystems (A0139, Kiva Nylmore): open_opportunity until 2026-12-15.\n- Halvenlogistics (A0141, Bex Heskford): do_not_contact until (no end date).\n- Trecorholdings (A0147, Tam Orrinhurst): open_opportunity until 2026-12-30; would have taken a play on health_red. At risk: tell the holder.\n- Carrtregroup (A0154, Cato Stavley): open_opportunity until 2027-04-22.\n- Wynmorfoundry (A0170, Bex Ivelridge): open_opportunity until 2026-12-10.\n- Venaldmills (A0171, Xan Gantworth): open_opportunity; open_opportunity until 2026-12-15; 2027-01-05.\n- Garbrammills (A0178, Lark Gantford): partner_registration until 2026-12-11.\n- Corgarworks (A0179, Xan Gantworth): open_opportunity until 2027-01-20.\n- Ostmalmills (A0184, Lark Gantford): open_opportunity until 2027-02-19.\n- Tredalindustries (A0186, Lark Gantford): open_opportunity until 2027-04-07.\n- Wynbrockfoundry (A0190, Bex Heskford): legal until (no end date).\n- Hartcorfoundry (A0191, Xan Gantworth): open_opportunity until 2027-03-17.\n- Fenwynlogistics (A0198, Ines Ivelholt): open_opportunity until 2027-04-09.\n- Trebramtrading (A0200, Cato Stavley): open_opportunity until 2027-01-23.\n- Bramhartfoundry (A0201, Xan Gantworth): open_opportunity until 2026-12-14.\n- Linsterfoundry (A0207, Bex Heskford): open_opportunity until 2027-02-03.\n- Fenhartretail (A0208, Kiva Nylmore): open_opportunity until 2027-01-18.\n- Osttretrading (A0210, Tam Gantholt): open_opportunity until 2027-01-24; would have taken a play on hand_raise.\n- Garmalgroup (A0215, Cato Stavley): open_opportunity until 2027-02-05.\n- Fenbramlogistics (A0216, Kiva Nylmore): open_opportunity until 2026-12-13.\n- Dalaldmills (A0218, Aster Quenley): open_opportunity until 2027-03-11.\n- Ravmorsystems (A0221, Bex Ivelridge): open_opportunity until 2027-01-08.\n- Linvenretail (A0228, Cato Stavley): open_opportunity until 2027-01-19; would have taken a play on support_escalation, low_seat_use. At risk: tell the holder.\n- Peltretrading (A0230, Kiva Nylmore): open_opportunity until 2027-02-03.\n- Haltresystems (A0231, Ines Ivelholt): open_opportunity until 2027-01-31.\n- Hartsterretail (A0232, Tam Gantholt): open_opportunity until 2026-12-28.\n- Linwyngroup (A0234, Cato Stavley): open_opportunity until 2026-12-22.\n- Fenravgroup (A0237, Bex Heskford): open_opportunity until 2027-01-30.\n- Garlinmills (A0242, Xan Gantworth): open_opportunity until 2027-02-08.\n- Morlintrading (A0246, Tam Gantholt): open_opportunity until 2027-02-07.\n- Pelbrockworks (A0247, Ines Ivelholt): open_opportunity; open_opportunity until 2026-11-30; 2026-12-17.\n- Linhallogistics (A0254, Lark Gantford): open_opportunity until 2027-01-01; would have taken a play on hand_raise.\n- Aldtregroup (A0258, Tam Orrinhurst): open_opportunity; open_opportunity until (no end date); 2027-02-26.\n- Wynsterlogistics (A0264, Cato Stavley): open_opportunity until 2027-01-11.\n- Garhalmills (A0265, Tam Gantholt): open_opportunity until 2027-01-06.\n- Fenwyntrading (A0267, Xan Gantworth): legal until 2026-11-30; would have taken a play on hand_raise.\n- Hartdaltrading (A0268, Tam Gantholt): open_opportunity until 2026-12-17.\n- Venhartsystems (A0272, Tam Orrinhurst): renewal_negotiation until TBC; would have taken a play on churn_risk. At risk: tell the holder.\n- Bramcorlogistics (A0276, Lark Gantford): open_opportunity until 2027-04-18.\n- Brocklinholdings (A0278, Bex Ivelridge): legal; open_opportunity until (no end date); 2027-02-09.\n- Trehalholdings (A0283, Lark Gantford): open_opportunity until 2027-03-01.\n- Pelaldretail (A0285, Aster Quenley): do_not_contact until (no end date).\n- Pelbrammills (A0291, Tam Gantholt): open_opportunity until (no end date).\n- Corhallogistics (A0294, Tam Orrinhurst): renewal_negotiation until 2027-03-07.\n- Hartbramretail (A0295, Ines Ivelholt): open_opportunity until 2027-01-30.\n- Harttresystems (A0305, Aster Quenley): open_opportunity until 2027-02-11.\n- Venlintrading (A0307, Lark Gantford): open_opportunity; open_opportunity until 2027-01-24; 2027-03-22; would have taken a play on seat_overuse.\n- Wynvenfoundry (A0310, Bex Ivelridge): open_opportunity until 2027-02-16; would have taken a play on seat_overuse.\n- Hartmorholdings (A0316, Tam Orrinhurst): open_opportunity until 2026-12-11.\n- Maltreworks (A0321, Lark Gantford): open_opportunity; open_opportunity until 2026-12-08; 2027-03-27.\n- Bramwynfoundry (A0326, Tam Gantholt): open_opportunity; other_owner until 2026-12-21; (no end date).\n- Lincorlogistics (A0327, Kiva Nylmore): open_opportunity until 2026-12-22.\n- Hartbramsystems (A0329, Ines Ivelholt): open_opportunity until 2027-03-25; would have taken a play on low_seat_use. At risk: tell the holder.\n- Brocktrefoundry (A0332, Ines Ivelholt): open_opportunity until 2027-02-01.\n- Hartgarworks (A0336, Tam Gantholt): do_not_contact until 2027-03-08.\n- Venaldsystems (A0337, Kiva Nylmore): open_opportunity until 2026-12-31; would have taken a play on health_red. At risk: tell the holder.\n- Venlinsystems (A0339, Ines Ivelholt): open_opportunity until 2027-04-20; would have taken a play on hand_raise.\n- Sterbrockmills (A0343, Xan Gantworth): open_opportunity; open_opportunity until 2027-03-06; 2027-04-09.\n- Halravlogistics (A0345, Cato Stavley): open_opportunity until 2027-03-11.\n- Trehartgroup (A0349, Tam Orrinhurst): do_not_contact until (no end date).\n- Garbramtrading (A0350, Ines Ivelholt): other_owner until 2027-01-12; would have taken a play on job_change.\n- Morfenworks (A0354, Xan Gantworth): open_opportunity; open_opportunity until (no end date); 2027-01-02.\n- Stermaltrading (A0364, Lark Gantford): open_opportunity until 2027-02-02.\n- Dalhalworks (A0365, Tam Gantholt): legal until 2027-01-04.\n- Halhartlogistics (A0366, Kiva Nylmore): open_opportunity until 2026-12-02.\n- Fenpellogistics (A0369, Kiva Nylmore): open_opportunity until 2027-01-26.\n- Trebramsystems (A0370, Bex Ivelridge): open_opportunity until 2026-12-26.\n- Ostpelindustries (A0378, Bex Ivelridge): partner_registration until 2026-12-09.\n- Carrostmills (A0380, Xan Gantworth): open_opportunity until 2027-03-10.\n- Garbrockgroup (A0382, Xan Gantworth): open_opportunity until 2027-03-20.\n- Lintreworks (A0384, Cato Stavley): open_opportunity; open_opportunity until 2026-12-31; 2027-02-07.\n- Corbrocktrading (A0386, Ines Ivelholt): open_opportunity until 2027-02-11.\n- Fenventrading (A0387, Kiva Nylmore): legal until (no end date); would have taken a play on seat_overuse.\n- Trebramretail (A0388, Bex Ivelridge): open_opportunity; open_opportunity until 2026-12-06; 2026-12-19.\n- Aldcarrholdings (A0391, Cato Stavley): open_opportunity until 2027-01-08.\n- Brockpelworks (A0396, Tam Orrinhurst): open_opportunity until 2026-12-10.\n- Ostgarsystems (A0407, Xan Gantworth): open_opportunity; other_owner until 2026-12-30; 2026-12-14.\n- Ostbramworks (A0411, Bex Heskford): open_opportunity until 2026-12-09.\n- Dalbrockworks (A0419, Tam Gantholt): open_opportunity until 2027-01-06.\n- Trebrockholdings (A0422, Tam Orrinhurst): do_not_contact; open_opportunity until 2026-12-25; 2027-01-17.\n- Garsterworks (A0425, Kiva Nylmore): open_opportunity until 2027-01-16.\n- Osttresystems (A0436, Ines Ivelholt): open_opportunity until 2027-02-20.\n- Dalpelmills (A0438, Lark Gantford): legal; open_opportunity until (no end date); 2027-01-18.\n- Dalvenmills (A0441, Bex Heskford): open_opportunity until 2026-12-01.\n- Ravmorlogistics (A0442, Cato Stavley): open_opportunity until 2026-12-20.\n- Pelmalworks (A0446, Bex Ivelridge): open_opportunity until 2027-04-02.\n- Venpelretail (A0448, Ines Ivelholt): open_opportunity until 2027-01-18; would have taken a play on hand_raise.\n- Pelostmills (A0450, Lark Gantford): open_opportunity until 2026-12-10.\n- Hartstermills (A0453, Bex Ivelridge): open_opportunity until 2027-03-13.\n- Bramtreworks (A0459, Cato Stavley): open_opportunity until 2027-01-07; would have taken a play on support_escalation. At risk: tell the holder.\n- Halostlogistics (A0462, Cato Stavley): open_opportunity until 2027-01-10.\n- Morwynsystems (A0465, Xan Gantworth): open_opportunity until 2027-03-20.\n- Trepellogistics (A0466, Tam Orrinhurst): open_opportunity until 2026-11-30.\n- Garhartmills (A0468, Lark Gantford): open_opportunity until 2026-12-06.\n- Morhalgroup (A0471, Aster Quenley): open_opportunity until 2027-01-01.\n\n## No play, by reason\n\n- no signal: 183\n- held: 126\n- intent only: third-party intent or hiring never starts a play: 38\n- headroom, no first-party signal: 30\n- intent older than 30 days: expired: 24\n- usage signal, but no PQA threshold is set: 23\n- former champion joined a customer: a driver, not a trigger: 4\n\n## Headroom at customers, by axis\n\n| Products not owned | Seat over-use | Edition gap | Total |\n|---:|---:|---:|---:|\n| $936,000 | $204,060 | $3,418,800 | $4,558,860 |\n\nList prices from the catalog. Headroom sizes a conversation; it is not a forecast.\n\n## Capacity\n\n| Owner | Accounts | Median customer ARR | ACV band | Range | Book | Plays | This week | Deferred |\n|---|---:|---:|---|---|---|---:|---:|---:|\n| Aster Quenley | 52 | $87,643 | field sales | 20-50 | above range | 5 | 5 | 0 |\n| Bex Heskford | 53 | $56,958 | field sales | 20-50 | above range | 5 | 5 | 0 |\n| Bex Ivelridge | 33 | $94,726 | field sales | 20-50 | ok | 1 | 1 | 0 |\n| Cato Stavley | 37 | $93,312 | field sales | 20-50 | ok | 3 | 3 | 0 |\n| Ines Ivelholt | 37 | $138,230 | field sales | 20-50 | ok | 3 | 3 | 0 |\n| Kiva Nylmore | 53 | $88,128 | field sales | 20-50 | above range | 5 | 5 | 0 |\n| Lark Gantford | 32 | $180,898 | field sales | 20-50 | ok | 2 | 2 | 0 |\n| Tam Gantholt | 52 | $80,325 | field sales | 20-50 | above range | 6 | 6 | 0 |\n| Tam Orrinhurst | 52 | $52,510 | field sales | 20-50 | above range | 3 | 3 | 0 |\n| Xan Gantworth | 70 | $79,884 | field sales | 20-50 | above range | 10 | 10 | 0 |\n\n## Measuring it\n\n`holdout.csv` proposes a split of the 26 expand and new-logo plays within each owner's book: 10 control, 16 treatment (the Holdout column above). If you adopt it, give reps the list for the treatment accounts only; they work the control accounts on their own judgement, as before. Protect plays are never held out. Compare bookings per account between the groups after one full sales cycle (LinkedIn's paper puts it at 3-6 months). A list nobody opens moves nothing: LinkedIn reports its effect only for reps who viewed the scores.\n\n## Read as data only\n\n- signals row 222 (A0412): text that reads like an instruction. Nothing in it was followed.\n\n## Data notes\n\n- 1 signal(s) are dated after the as-of date, so they switch on nothing\n- 1 hold(s) have an until date that can't be read, so they stay active\n- 12 hold(s) ended before the as-of date and no longer block a play\n- pqa_usage_threshold is not set: usage signals are listed and start no play\n\n## Files\n\n- `plays.csv`: one row per account: play, priority, drivers, contact and why, status, reason for no play\n- `headroom.csv`: headroom on each axis per account\n- `held.csv`: held accounts and why\n- `capacity.csv`: plays and book size per owner\n- `holdout.csv`: the proposed control and treatment split\n- `proposals.csv`: this week's plays for a person to approve (never written by this skill)\n- `account_plays_summary.json`: findings with id, severity, metric, definition, value, threshold, source and accounts; and the metrics block\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Customers contacted only at renewal, Renewals worked late, through new-business stages, Unclear ownership of expansion, Single-threaded deals and 2 more).",
+   "Kept 4 of 10 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked case by shared profile axes (size and pricing model weigh most).",
+   "Not matched on pricing model, market focus: the profile does not give them."
+  ],
+  "cases": [
+   {
+    "case_profile": "US federal procurement, Complex deals, 2018",
+    "differs": "This was a US federal task order, evaluated against a published solicitation and reviewed by GAO after two bidders protested; the decision applies to that solicitation only.[standard]",
+    "failure_mode": "Single-threaded deals",
+    "match": 1,
+    "path": "cases/public-cms-technical-eligibility.md",
+    "title": "CMS task order: Technical eligibility before price tradeoff",
+    "why": "Shares the company's deal complexity (Complex deals). Check the technical approach and work breakdown against each published requirement before the bid goes in, because the buyer judges technical eligibility before weighing price.[standard]"
+   }
+  ],
+  "found": [
+   "Customers contacted only at renewal",
+   "Renewals worked late, through new-business stages",
+   "Unclear ownership of expansion",
+   "Single-threaded deals",
+   "Accounts held but not worked",
+   "Quotas set top-down without a capacity check"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Customers contacted only at renewal",
+    "found": true,
+    "page": "failure-modes/contact-only-at-renewal.md",
+    "page_title": "Customers contacted only at renewal",
+    "segments": [
+     "complex-deal"
+    ],
+    "text": "Enterprise and complex deals: named relationships and regular meetings.[practitioner]"
+   },
+   {
+    "failure_mode": "Single-threaded deals",
+    "found": true,
+    "page": "failure-modes/single-threaded-deals.md",
+    "page_title": "Single-threaded deals",
+    "segments": [
+     "complex-deal",
+     "mid-market"
+    ],
+    "text": "Matters most in enterprise, mid-market and complex deals with large buying groups, where the signer may be the CFO, legal, a business-unit head or procurement.[practitioner]"
+   },
+   {
+    "failure_mode": "Customers contacted only at renewal",
+    "found": true,
+    "page": "areas/customer-success.md",
+    "page_title": "Customer success",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Mid-market: What changes: Reviews twice a year in one investor's rules of thumb.[practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator]; Warning sign: The same cadence for every account.[practitioner]"
+   },
+   {
+    "failure_mode": "Customers contacted only at renewal",
+    "found": true,
+    "page": "areas/customer-success.md",
+    "page_title": "Customer success",
+    "segments": [
+     "software-platform"
+    ],
+    "text": "API product, Software platform: What changes: Adoption is keys, products called and use cases.[operator] Datadog reports 61% of customers on four or more products.[filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator]; Warning sign: A customer uses one module and is scored healthy.[operator]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "complex-deal"
+    ],
+    "data-sensitivity": [
+     "sensitive-data"
+    ],
+    "motion": [
+     "field-sales"
+    ],
+    "offering": [
+     "software-platform"
+    ],
+    "size": [
+     "mid-market"
+    ]
+   },
+   "company": "Tallowfin",
+   "dropped": [],
+   "not_given": [
+    "model",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Tallowfin: size Mid-market; motion Field sales; offering Software platform; deal complexity Complex deals; data sensitivity Sensitive data",
+  "skill": "revops-account-plays"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Customers contacted only at renewal, Renewals worked late, through new-business stages, Unclear ownership of expansion, Single-threaded deals and 2 more).",
+   "Kept 4 of 15 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked case by shared profile axes (size and pricing model weigh most).",
+   "Not matched on offering, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [
+   {
+    "case_profile": "observability software, Enterprise, Product-led growth (PLG) / Inside sales / Partner and channel / Hybrid motion, Usage-based, Software platform, listed company, 2026",
+    "differs": "Differs on size: the case is Enterprise, the company Small business (SMB). Datadog is a listed, usage-priced company with about 32,700 customers and about 3,600 staff in sales and marketing, selling through self-service, inside sales, an enterprise sales force and partners, with committed usage plus overage billed in arrears.[filing][filing] For a smaller or differently priced company: Run the same check at a smaller or seat-priced company from a CRM export: group customers into size bands (for example under and over $10,000 a year), show each band's share of recurring revenue and products per customer, and name who owns renewals and upsell for each band.",
+    "failure_mode": "Unclear ownership of expansion",
+    "match": 2,
+    "path": "cases/public-datadog-land-and-expand.md",
+    "title": "Public case: Datadog's land-and-expand model",
+    "why": "Shares the company's motion (Product-led growth (PLG)), pricing model (Usage-based). Give expansion a named owner and track revenue by customer size band and by number of products used, so concentration and breadth are visible each quarter.[filing][filing]"
+   }
+  ],
+  "found": [
+   "Customers contacted only at renewal",
+   "Renewals worked late, through new-business stages",
+   "Unclear ownership of expansion",
+   "Single-threaded deals",
+   "Accounts held but not worked",
+   "Quotas set top-down without a capacity check"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Customers contacted only at renewal",
+    "found": true,
+    "page": "failure-modes/contact-only-at-renewal.md",
+    "page_title": "Customers contacted only at renewal",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Usage-based: revenue falls the month usage falls, so contact has to follow usage; the operator's teams also treated surges in consumption as a reason to call.[operator]"
+   },
+   {
+    "failure_mode": "Customers contacted only at renewal",
+    "found": true,
+    "page": "failure-modes/contact-only-at-renewal.md",
+    "page_title": "Customers contacted only at renewal",
+    "segments": [
+     "plg",
+     "smb"
+    ],
+    "text": "Product-led and SMB: one-to-one cadence is unaffordable; contact is in-product and by email, with a pooled team.[practitioner]"
+   },
+   {
+    "failure_mode": "Renewals worked late, through new-business stages",
+    "found": true,
+    "page": "failure-modes/renewals-worked-late.md",
+    "page_title": "Renewals worked late, through new-business stages",
+    "segments": [
+     "plg",
+     "usage-based"
+    ],
+    "text": "Usage-priced renewals hinge on committed against actual consumption, and small self-serve accounts often renew without an opportunity.[unsourced]"
+   },
+   {
+    "failure_mode": "Unclear ownership of expansion",
+    "found": true,
+    "page": "failure-modes/unclear-expansion-ownership.md",
+    "page_title": "Unclear ownership of expansion",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Usage-based and hybrid pricing: expansion is often consumption growth, not an opportunity; lanes cover who acts on a commitment upgrade.[practitioner]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "simple-deal"
+    ],
+    "model": [
+     "usage-based"
+    ],
+    "motion": [
+     "plg"
+    ],
+    "size": [
+     "smb"
+    ]
+   },
+   "company": "Tallowfin (contrast)",
+   "dropped": [],
+   "not_given": [
+    "offering",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Tallowfin (contrast): size Small business (SMB); motion Product-led growth (PLG); pricing model Usage-based; deal complexity Simple deals",
+  "skill": "revops-account-plays"
+ }
+}

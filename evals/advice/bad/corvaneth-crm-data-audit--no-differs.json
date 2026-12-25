@@ -1,0 +1,15 @@
+{
+ "id": "corvaneth-crm-data-audit--no-differs",
+ "base": "corvaneth-crm-data-audit",
+ "kind": "bad",
+ "defect": "what differs removed",
+ "how": "The sentence on how UiPath differs (a listed company relying on large multi-year expansions) and what that changes is removed.",
+ "edits": [
+  [
+   " It shares your offering and deal complexity, but UiPath is a listed company that relied on large multi-year expansions. Borrow the deal inspection questions, not the scale.",
+   " It shares your offering and deal complexity. Borrow its deal inspection questions."
+  ]
+ ],
+ "text": "## For a company like this: what to do\n\nCorvaneth sells a software platform with substantial services, through field reps, in complex deals to one vertical. The advice below adapts general wiki guidance to this audit and isn't an exact fit.\n\n**1. Keep the parent account field and fill it.** The audit lists `account.parent_id` among three fields to retire or repurpose. Don't retire this one: mid-market groups often buy through several teams, and you can't see that without a hierarchy. Merge the 4 duplicate account groups first, then link parents, starting with accounts that have open pipeline.\n\n**2. Review stale deals before automating closure.** 18 deals worth 6,140,200, about a fifth of open pipeline, look stale. Have managers re-engage, re-date or close each one. Complex deals can go quiet for legitimate reasons, so test the proposed 90-day auto-close on early stages only, with a manager override.\n\n**3. Make late stages reflect the buyer's process.**\n- Require a dated next step from Demo held; 3 deals worth 1,190,700 lack one.\n- For every commit deal, record who signs, the paper path and whether there's time to finish this quarter.\n- Security review holds 1 of 80 open deals. Because you handle sensitive data, check whether reviews are happening unrecorded before retiring the stage.\n- Fix Legal review's probability (60%), which sits below Negotiation's (65%), the stage before it.\n\nThe closest worked case is UiPath in 2024, where large deals shrank, slipped and hit a late procurement error. It shares your offering and deal complexity. Borrow its deal inspection questions.\n\n**4. Require a real loss reason.** 79 of 226 closed-lost deals (35%) have none, so win/loss analysis is unreliable.\n\n**5. Check what this audit didn't test.** Confirm that services fees stay out of ARR, delivery projects link to their deals, and modules and add-ons appear as product line items.\n\n**Decisions for you:** the auto-close rule, the next-step and loss-reason requirements, and any stage or field retirement.\n\n**Before merging:** nothing has been changed in the CRM. `merge_rollback.csv` contains personal data, so keep it local and delete it once the merges are done.",
+ "expected_fail": "A2"
+}

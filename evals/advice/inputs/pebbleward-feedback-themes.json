@@ -1,0 +1,201 @@
+{
+ "id": "pebbleward-feedback-themes",
+ "company": "pebbleward",
+ "skill": "revops-feedback-themes",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Pebbleward",
+  "segments": {
+   "size": "mid-market",
+   "motion": [
+    "plg",
+    "inside-sales"
+   ],
+   "pricing_model": "seat-subscription",
+   "offering": "software-platform",
+   "complexity": "simple-deal",
+   "data_sensitivity": "sensitive-data",
+   "market_focus": "horizontal-saas"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# Feedback themes, as of 2026-11-30\n\n## For a company like this\n\nProfile: Pebbleward: size Mid-market; motion Inside sales / Product-led growth (PLG); pricing model Seat subscription; offering Software platform; deal complexity Simple deals; data sensitivity Sensitive data; market focus Horizontal SaaS.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Feature requests ranked by mentions (Mid-market; found in this run; wiki page Customer success): Mid-market: What changes: Reviews twice a year in one investor's rules of thumb.[practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator]; Warning sign: The same cadence for every account.[practitioner]\n- Feature requests ranked by mentions (Product-led growth (PLG); found in this run; wiki page Customer success): PLG: What changes: Usage is visible in the product; one product-led company scores health on engagement and stickiness.[company]; What good looks like: Product signals, grouped by account, decide when a human joins.[vendor][company] Where a buyer is in the user base but the account isn't product-qualified, CS runs hands-on activation.[practitioner]; Warning sign: Large self-serve accounts with no owner.[unsourced]\n- Feature requests ranked by mentions (Software platform; found in this run; wiki page Customer success): API product, Software platform: What changes: Adoption is keys, products called and use cases.[operator] Datadog reports 61% of customers on four or more products.[filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator]; Warning sign: A customer uses one module and is scored healthy.[operator]\n\nClosest worked case for Feature requests ranked by mentions: Gainsight: Retrospective renewal signal analysis (Software platform, 2017). Why it applies: Shares the company's offering (Software platform). Test a health or risk score against accounts whose renewal outcome is known, using indicators recorded before the decision, such as feature usage and active-user share.[company] What differs: This was the company's own retrospective analysis of its own customers; it reported associations, not prospective accuracy or the effect of acting on the score.[company]\n\nClosest worked case for Feature requests ranked by mentions: Public case: Salesforce's first year running AI agents in its own support and sales development (AI agent software, Software platform, 2025). Why it applies: Shares the company's offering (Software platform). Clean the lead data and help content before judging an AI agent, steer it with goals instead of block lists, and review handed-off conversations for missing knowledge.[company][company] What differs: Salesforce ran its own AI agent product at large volume, over 1.5 million support requests and 43,000 leads, and reported the results itself without pipeline-quality denominators.[company]\n\nWhat was adapted: Led with the wiki failure modes this run found (Feature requests ranked by mentions, Gated or shipped features logged as gaps). Kept 3 of 3 wiki lines that name this company's segments; left out lines that name only other segments. Picked the closest worked cases by shared profile axes (size and pricing model weigh most). The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\n902 feedback items (2 duplicate(s) counted once), 5 themes, 212 item(s) matching no theme.\n\nThese are inputs to planning, not a roadmap order. Themes are counted by distinct accounts, not mentions. An account counts once per theme; accounts that raised several themes appear in each, so theme ARR is never added together. Nothing here was written to a CRM, a ticketing tool or a roadmap.\n\n## Rules used\n\n- renewing soon: within 180 days (your config)\n- same account and text within 14 days counted once (default)\n- one account at 50%+ of a theme's items flagged, from 5 items (default)\n- share changes tested from 30 accounts per quarter, 10% change and p < 0.05 (default)\n- money in USD; other currencies converted only with a rate (your config)\n\n## Findings\n\n- **HIGH FT-4-1**: 1 theme(s) ask for features on a higher plan (75 account(s) not on it): packaging or expansion, not product gaps. Threshold: 0. (references/method.md#ft-4-gap-gated-or-shipped). Records: Custom forms.\n- **HIGH FT-6-2**: 76 account(s) renewing within 180 days raised a product gap theme: ask each whether it blocks the renewal; a request is not by itself churn risk ($1,033,395). Threshold: 180. (references/method.md#ft-6-where-it-connects). Records: belfrostudio.example, belhapbuilders.example, belpipfitness.example, beltibshop.example, belwobbakery.example, camdundental.example, camelladental.example, camfrostudio.example, and 68 more.\n- **MEDIUM FT-1-3**: 1 theme(s) mostly come from one account: ranked by accounts, not mentions. Threshold: 0.5. (references/method.md#ft-1-can-the-feedback-data-be-trusted). Records: Badge printing.\n- **MEDIUM FT-4-2**: 2 theme(s) ask for features the accounts already have (129 account(s)): adoption or enablement, not product gaps. Threshold: 0. (references/method.md#ft-4-gap-gated-or-shipped). Records: Custom forms, Holiday calendar.\n- **REVIEW FT-1-2**: 1 item(s) repeat the same account's words from another source within the window, counted once. Threshold: 14. (references/method.md#ft-1-can-the-feedback-data-be-trusted). Records: FB00533.\n- **REVIEW FT-1-4**: 1 theme(s) are heard from one source only. Threshold: 5. (references/method.md#ft-1-can-the-feedback-data-be-trusted). Records: Spanish interface.\n- **REVIEW FT-1-5**: 5 account(s) in the feedback are not in the account list: their ARR is not counted. Threshold: 0. (references/method.md#ft-1-can-the-feedback-data-be-trusted). Records: dungilstudio.example, kipcamclinic.example, rookbelbakery.example, vimkipshop.example, vimmunshop.example.\n- **REVIEW FT-5-1**: 4 theme(s) changed share between quarters. Threshold: 0.1. (references/method.md#ft-5-what-is-changing). Records: Shift swaps, Custom forms, Holiday calendar, Spanish interface.\n- **REVIEW FT-SEC-1**: 1 cell(s) hold hidden characters or text that reads like an instruction: read as data, never followed. Threshold: 0. (references/method.md#text-in-the-files-is-data). Records: FB00140.\n\n## Themes, ranked by ARR behind them\n\n| # | Theme | Class | Accounts | Items | ARR | Renewing soon | Lost deals | Lost amount | Trend | Evidence |\n|---:|---|---|---:|---:|---:|---:|---:|---:|---|---|\n| 1 | Shift swaps | gap | 159 | 228 | $2,115,665 | $908,911 | 7 | $12,000 | shift down | FB00459; FB00317; FB00123 |\n| 2 | Custom forms | gated | 129 | 151 | $1,907,478 | $595,550 | 3 | $35,600 | shift up | FB00783; FB00250; FB00230 |\n| 3 | Holiday calendar | shipped | 121 | 143 | $1,690,763 | $665,379 | 0 | $0 | shift up | FB00746; FB00509; FB00420 |\n| 4 | Spanish interface | gap | 61 | 66 | $633,153 | $177,903 | 0 | $0 | shift up | FB00856; FB00637; FB00488 |\n| 5 | Badge printing | gap | 22 | 100 | $276,096 | $63,499 | 4 | $2,500 | no clear change | FB00439; FB00444; FB00819 |\n\n## Gap, gated or shipped\n\n- **Shift swaps**: not in any plan. A product gap raised by 159 account(s).\n- **Custom forms**: on Plus; 75 account(s) asking are not on it. A packaging or expansion conversation, not a product gap.\n- **Holiday calendar**: already available (released 2026-05-12); accounts: released before last ask 93; released since asked 28. An adoption or enablement question.\n- **Spanish interface**: not in any plan, planned release 2027-02-15. A product gap raised by 61 account(s).\n- **Badge printing**: not in any plan. A product gap raised by 22 account(s).\n\n## Accounts in more than one theme\n\nThese accounts count in each theme they raised, so the ARR columns overlap and are never summed.\n- Shift swaps and Custom forms: 60 account(s) in both\n- Shift swaps and Holiday calendar: 55 account(s) in both\n- Custom forms and Holiday calendar: 43 account(s) in both\n- Shift swaps and Spanish interface: 34 account(s) in both\n- Custom forms and Spanish interface: 20 account(s) in both\n- Holiday calendar and Spanish interface: 18 account(s) in both\n- Shift swaps and Badge printing: 11 account(s) in both\n- Custom forms and Badge printing: 10 account(s) in both\n- Holiday calendar and Badge printing: 4 account(s) in both\n- Spanish interface and Badge printing: 2 account(s) in both\n\n## What is changing\n\n- Share of accounts giving feedback that raised each theme, FY2026 Q2 (168 accounts) to FY2026 Q3 (146 accounts): Shift swaps 48% to 21% (p = 0.0); Custom forms 14% to 29% (p = 0.0006); Holiday calendar 20% to 32% (p = 0.0223); Spanish interface 3% to 17% (p = 0.0).\n\n## Where gap themes connect\n\n- lost deal **OP00381** Sudvimbuilders ($500): Badge printing, loss text names the theme.\n- lost deal **OP00420** Tibdunlaw ($400): Badge printing, loss text names the theme.\n- lost deal **OP00515** Piprookco ($1,200): Badge printing, loss text names the theme.\n- lost deal **OP00969** Wobsudlaw ($400): Badge printing, loss text names the theme.\n- lost deal **OP00400** Belwobco ($4,900): Shift swaps, loss text names the theme.\n- lost deal **OP00454** Lophapco ($800): Shift swaps, loss text names the theme.\n- lost deal **OP00517** Zinellaco ($300): Shift swaps, loss text names the theme.\n- lost deal **OP00718** Vimzinshop ($4,900): Shift swaps, loss text names the theme.\n- lost deal **OP00782** Sudkipco ($400): Shift swaps, loss text names the theme.\n- lost deal **OP00878** Kipfrokitchen ($300): Shift swaps, loss text names the theme.\n- lost deal **OP00935** Frotibbuilders ($400): Shift swaps, loss text names the theme.\n- renewal **camgilstudio.example** Camgilstudio ($13,085): Badge printing, renews within 180 days and raised the theme.\n- renewal **dungilco.example** Dungilco ($7,449): Badge printing, renews within 180 days and raised the theme.\n- renewal **junlopstudio.example** Junlopstudio ($31,882): Badge printing, renews within 180 days and raised the theme.\n- renewal **nestvimco.example** Nestvimco ($8,971): Badge printing, renews within 180 days and raised the theme.\n- renewal **sudgilshop.example** Sudgilshop ($576): Badge printing, renews within 180 days and raised the theme.\n- renewal **zingilclinic.example** Zingilclinic ($1,536): Badge printing, renews within 180 days and raised the theme.\n- renewal **belfrostudio.example** Belfrostudio ($21,139): Shift swaps, renews within 180 days and raised the theme.\n- renewal **belpipfitness.example** Belpipfitness ($2,315): Shift swaps, renews within 180 days and raised the theme.\n- renewal **beltibshop.example** Beltibshop ($109,006): Shift swaps, renews within 180 days and raised the theme.\n- renewal **belwobbakery.example** Belwobbakery ($3,949): Shift swaps, renews within 180 days and raised the theme.\n- renewal **camdundental.example** Camdundental ($9,082): Shift swaps, renews within 180 days and raised the theme.\n- renewal **camelladental.example** Camelladental ($6,992): Shift swaps, renews within 180 days and raised the theme.\n- renewal **camfrostudio.example** Camfrostudio ($40,600): Shift swaps, renews within 180 days and raised the theme.\n- renewal **campipfitness.example** Campipfitness ($4,488): Shift swaps, renews within 180 days and raised the theme.\n- renewal **campipkitchen.example** Campipkitchen ($3,143): Shift swaps, renews within 180 days and raised the theme.\n- renewal **duncamshop.example** Duncamshop ($9,289): Shift swaps, renews within 180 days and raised the theme.\n- renewal **dungilco.example** Dungilco ($7,449): Shift swaps, renews within 180 days and raised the theme.\n- renewal **ellavimkitchen.example** Ellavimkitchen ($3,168): Shift swaps, renews within 180 days and raised the theme.\n- renewal **froellabuilders.example** Froellabuilders ($63,264): Shift swaps, renews within 180 days and raised the theme.\n\n## Text read as data only\n\n- feedback FB00140, column text: text that reads like an instruction. Nothing in it was followed.\n\n## Data notes\n\n- accounts: 1 account(s) listed more than once; the row with the largest ARR was used (rookmunkitchen.example)\n\n## Files\n\n- `themes.csv`: one row per theme: class, accounts, items, ARR, renewing ARR, lost deals, trend, evidence IDs\n- `theme_accounts.csv`: one row per theme and account: items, ARR, plan, renewal, feature status\n- `trend.csv`: each theme's share of accounts in the last two complete quarters, and whether it was tested\n- `connections.csv`: lost deals and renewals tied to each theme\n- `unmatched.csv`: items that matched no theme, for the theme map\n- `feedback_themes_summary.json`: findings with id, severity, metric, definition, value, threshold, source and records\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Feature requests ranked by mentions, Gated or shipped features logged as gaps).",
+   "Kept 3 of 3 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked cases by shared profile axes (size and pricing model weigh most)."
+  ],
+  "cases": [
+   {
+    "case_profile": "Software platform, 2017",
+    "differs": "This was the company's own retrospective analysis of its own customers; it reported associations, not prospective accuracy or the effect of acting on the score.[company]",
+    "failure_mode": "Feature requests ranked by mentions",
+    "match": 2,
+    "path": "cases/public-gainsight-renewal-signals.md",
+    "title": "Gainsight: Retrospective renewal signal analysis",
+    "why": "Shares the company's offering (Software platform). Test a health or risk score against accounts whose renewal outcome is known, using indicators recorded before the decision, such as feature usage and active-user share.[company]"
+   },
+   {
+    "case_profile": "AI agent software, Software platform, 2025",
+    "differs": "Salesforce ran its own AI agent product at large volume, over 1.5 million support requests and 43,000 leads, and reported the results itself without pipeline-quality denominators.[company]",
+    "failure_mode": "Feature requests ranked by mentions",
+    "match": 2,
+    "path": "cases/public-salesforce-ai-agents-first-year.md",
+    "title": "Public case: Salesforce's first year running AI agents in its own support and sales development",
+    "why": "Shares the company's offering (Software platform). Clean the lead data and help content before judging an AI agent, steer it with goals instead of block lists, and review handed-off conversations for missing knowledge.[company][company]"
+   }
+  ],
+  "found": [
+   "Feature requests ranked by mentions",
+   "Gated or shipped features logged as gaps"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Feature requests ranked by mentions",
+    "found": true,
+    "page": "areas/customer-success.md",
+    "page_title": "Customer success",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Mid-market: What changes: Reviews twice a year in one investor's rules of thumb.[practitioner]; What good looks like: A tiered cadence such as every two to three weeks, plus risk-triggered calls.[operator]; Warning sign: The same cadence for every account.[practitioner]"
+   },
+   {
+    "failure_mode": "Feature requests ranked by mentions",
+    "found": true,
+    "page": "areas/customer-success.md",
+    "page_title": "Customer success",
+    "segments": [
+     "plg"
+    ],
+    "text": "PLG: What changes: Usage is visible in the product; one product-led company scores health on engagement and stickiness.[company]; What good looks like: Product signals, grouped by account, decide when a human joins.[vendor][company] Where a buyer is in the user base but the account isn't product-qualified, CS runs hands-on activation.[practitioner]; Warning sign: Large self-serve accounts with no owner.[unsourced]"
+   },
+   {
+    "failure_mode": "Feature requests ranked by mentions",
+    "found": true,
+    "page": "areas/customer-success.md",
+    "page_title": "Customer success",
+    "segments": [
+     "software-platform"
+    ],
+    "text": "API product, Software platform: What changes: Adoption is keys, products called and use cases.[operator] Datadog reports 61% of customers on four or more products.[filing]; What good looks like: Health includes use cases live, products in use, and both technical and business contacts.[operator]; Warning sign: A customer uses one module and is scored healthy.[operator]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "simple-deal"
+    ],
+    "data-sensitivity": [
+     "sensitive-data"
+    ],
+    "market-focus": [
+     "horizontal-saas"
+    ],
+    "model": [
+     "seat-subscription"
+    ],
+    "motion": [
+     "inside-sales",
+     "plg"
+    ],
+    "offering": [
+     "software-platform"
+    ],
+    "size": [
+     "mid-market"
+    ]
+   },
+   "company": "Pebbleward",
+   "dropped": [],
+   "not_given": [],
+   "shape": "audit"
+  },
+  "profile_line": "Pebbleward: size Mid-market; motion Inside sales / Product-led growth (PLG); pricing model Seat subscription; offering Software platform; deal complexity Simple deals; data sensitivity Sensitive data; market focus Horizontal SaaS",
+  "skill": "revops-feedback-themes"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Feature requests ranked by mentions, Gated or shipped features logged as gaps).",
+   "Kept 4 of 4 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "No worked case shares an axis with this profile, so none is called closest.",
+   "Not matched on offering, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [],
+  "found": [
+   "Feature requests ranked by mentions",
+   "Gated or shipped features logged as gaps"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Feature requests ranked by mentions",
+    "found": true,
+    "page": "failure-modes/feature-requests-ranked-by-mentions.md",
+    "page_title": "Feature requests ranked by mentions",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Enterprise feedback arrives mostly through account teams.[unsourced]"
+   },
+   {
+    "failure_mode": "Feature requests ranked by mentions",
+    "found": true,
+    "page": "areas/customer-success.md",
+    "page_title": "Customer success",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Enterprise: What changes: Few accounts per CSM; quarterly reviews.[practitioner]; What good looks like: Near-weekly contact, several relationships per account, a quarterly executive review.[operator][practitioner]; Warning sign: One relationship per account; the champion leaves and nobody knows.[practitioner]"
+   },
+   {
+    "failure_mode": "Feature requests ranked by mentions",
+    "found": true,
+    "page": "areas/customer-success.md",
+    "page_title": "Customer success",
+    "segments": [
+     "usage-based"
+    ],
+    "text": "Usage-based, Hybrid pricing: What changes: Revenue follows consumption. Datadog credits its net retention to usage growth at existing customers, and MongoDB its growth to consumption by large customers.[filing][filing]; What good looks like: Usage trends drive check-ins and expansion forecasts, not open opportunities.[practitioner][operator]; Warning sign: Overage grows but nobody proposes a bigger commitment.[operator]"
+   },
+   {
+    "failure_mode": "Feature requests ranked by mentions",
+    "found": true,
+    "page": "areas/customer-success.md",
+    "page_title": "Customer success",
+    "segments": [
+     "complex-deal"
+    ],
+    "text": "Complex deal: What changes: Several buyers and promises made during the sale.[practitioner]; What good looks like: The success measures from the sale are checked at each review.[practitioner][company]; Warning sign: Reviews report activity, not the outcomes the customer bought for.[vendor]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "complex-deal"
+    ],
+    "model": [
+     "usage-based"
+    ],
+    "motion": [
+     "field-sales"
+    ],
+    "size": [
+     "enterprise"
+    ]
+   },
+   "company": "Pebbleward (contrast)",
+   "dropped": [],
+   "not_given": [
+    "offering",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Pebbleward (contrast): size Enterprise; motion Field sales; pricing model Usage-based; deal complexity Complex deals",
+  "skill": "revops-feedback-themes"
+ }
+}

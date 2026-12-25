@@ -1,0 +1,216 @@
+{
+ "id": "quillmesh-quota-capacity",
+ "company": "quillmesh",
+ "skill": "revops-quota-capacity",
+ "source_commit": "771b1ac11",
+ "profile": {
+  "company": "Quillmesh",
+  "segments": {
+   "size": "mid-market",
+   "motion": "plg",
+   "pricing_model": "hybrid-pricing",
+   "offering": "software-platform",
+   "complexity": "simple-deal",
+   "market_focus": "horizontal-saas"
+  }
+ },
+ "skill_instruction": "| Company profile (`--profile`, JSON) | Optional | The audit's `profile.json` (`segments`: size, motion, pricing model, offering, deal complexity, data sensitivity, market focus; an axis left out is not guessed). `report.md` then opens with \"For a company like this\": the wiki's lines for those segments on what this run found, the closest worked case with why it applies and what differs, and what was adapted (also in `profile_tailoring.json`). It picks and orders wiki text: adapt the wording to the company yourself and never call it an exact fit. |",
+ "report_md": "# Quota, capacity and comp review\n\n## For a company like this\n\nProfile: Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing model Hybrid pricing; offering Software platform; deal complexity Simple deals; market focus Horizontal SaaS.\n\nWhat the RevOps wiki says for companies like this, for what this run found first:\n\n- Quotas set top-down without a capacity check (Product-led growth (PLG); found in this run): Product-led and usage-based: revenue sellers don't drive shouldn't sit in quota; credit self-serve only with seller involvement.[practitioner]\n- Compensation plan that pays for the wrong behaviour (Product-led growth (PLG); found in this run): Usage-based and product-led: crediting consumption and self-serve revenue is the main design problem.[practitioner][practitioner] At MongoDB, by one former sales-operations leader's account, paying on commitments led to oversized deals and top-up deals, and paying on run rate above the commitment led reps to pull renewals forward and to clawbacks.[practitioner] At Snowflake, by its former CRO's account, devaluing new-logo business before the IPO sent reps to the installed base, and new-logo pipeline dried up within two to three years.[practitioner] Earlier, renewal quotas became unreachable once customers could roll unused consumption over; a top rep quit and the renewal quota was dropped.[practitioner]\n- Quotas set top-down without a capacity check (Mid-market; found in this run; wiki page Sales): Mid-market: What changes: Inside AEs with pooled or ratio-based SEs.[vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[vendor]\n- Quotas set top-down without a capacity check (Product-led growth (PLG); found in this run; wiki page Sales): PLG: What changes: Sales enters from product and billing thresholds.[company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]\n\nClosest worked case for Compensation plan that pays for the wrong behaviour: Public case: MongoDB's three attempts at paying sellers on a usage product (cloud database software, Enterprise, Hybrid motion, Usage-based / Hybrid pricing, Software platform, listed company, 2024). Why it applies: Shares the company's pricing model (Hybrid pricing), offering (Software platform). Each crediting rule on a usage product had a side effect: crediting on commitments inflated them, and crediting on run rate led to renewals pulled forward and clawbacks.[practitioner] The ARR definition for usage revenue, with its look-back window, needs to be written down.[filing] What differs: Differs on size: the case is Enterprise, the company Mid-market. MongoDB is a listed company whose Atlas cloud database, 73% of revenue in fiscal 2026, is recognised mainly on usage and sold both self-serve and through sales-led annual contracts.[filing] For a smaller or differently priced company: A seat-priced company can credit on contract value and skip most of this. A smaller usage-priced company should pick one crediting rule, model what it would have paid on the last four quarters of real accounts, and list the behaviour it rewards before launching it.\n\nWhat was adapted: Led with the wiki failure modes this run found (Quotas set top-down without a capacity check, Compensation plan that pays for the wrong behaviour). Kept 4 of 6 wiki lines that name this company's segments; left out lines that name only other segments. Picked the closest worked case by shared profile axes (size and pricing model weigh most). Not matched on data sensitivity: the profile does not give it. The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.\n\nPlan year from 2026-12-01; last year read as 2025-12-01 to 2026-11-30. Currency USD. Read-only: nothing was changed and no plan was sent.\n\nLenses: scaling, sales-led, seat or subscription pricing.\n\n## Findings\n\n- **review** (QC-OTE-1) Bex Ivelstead (SMB) quota is 4.5x OTE, above band 2.5-3.5x. Metric: quota-to-OTE ratio = 4.55 (threshold 2.5-3.5x for SMB; Lemkin (practitioner): about 3x SMB, 4-5x mid-market and enterprise; Bridge Group 2026 median 4.6; Skok: 5x+ once the process works).\n- **review** (QC-OTE-1) Ines Stavwick (SMB) quota is 4.5x OTE, above band 2.5-3.5x. Metric: quota-to-OTE ratio = 4.55 (threshold 2.5-3.5x for SMB; Lemkin (practitioner): about 3x SMB, 4-5x mid-market and enterprise; Bridge Group 2026 median 4.6; Skok: 5x+ once the process works).\n- **review** (QC-OTE-1) Vida Quenworth (SMB) quota is 4.5x OTE, above band 2.5-3.5x. Metric: quota-to-OTE ratio = 4.55 (threshold 2.5-3.5x for SMB; Lemkin (practitioner): about 3x SMB, 4-5x mid-market and enterprise; Bridge Group 2026 median 4.6; Skok: 5x+ once the process works).\n- **review** (QC-OTE-1) Wim Stavden (SMB) quota is 4.5x OTE, above band 2.5-3.5x. Metric: quota-to-OTE ratio = 4.55 (threshold 2.5-3.5x for SMB; Lemkin (practitioner): about 3x SMB, 4-5x mid-market and enterprise; Bridge Group 2026 median 4.6; Skok: 5x+ once the process works).\n\n## Top-down vs bottom-up\n\n| Plan | Value | How |\n|---|---|---|\n| Target (top-down) | not given | target in the settings |\n| Deals needed | not assessed | target / average deal size $91,316 (mean of 192 new deals last year) |\n| Opportunities needed | not assessed: give win rate (the pipeline health forecast review measures it) | deals / win rate; never a fixed coverage multiple |\n| Capacity, gross (bottom-up) | $1,154,400 | heads as they are, known departures kept |\n| Capacity, net (bottom-up) | $1,154,400 | after attrition and backfill |\n| Capacity coverage | not assessed | net capacity / target |\n| Gap | not assessed | target - net capacity |\n| Hires to close it | not assessed | one AE approved at plan start adds $96,092 (starts after 3 months to hire, then ramps) |\n| Quota sum | $5,600,000 | quota-role reps in seat at plan start |\n\nUtilisation last year: 15.19 (actual credited bookings $17,532,700 / capacity re-run on the actual roster $1,154,400). One practitioner sees mature teams settle around 0.8; well below that points to slow hiring or under-use, not a capacity shortfall.\n\nCredited bookings, attainment, productivity and capacity count new business and expansion only (the quota types in the settings). This is how the report measures output; what the comp plan pays on is listed apart.\n\n## Reforecast triggers\n\nDoes the plan of record need a reforecast?\n\nNot assessed: the plan year has not started.\n\n## Capacity by role\n\n| Role | Segment | Heads | Ramping | Planned hires | RREs | Productivity (yearly) | Capacity net | Quota sum |\n|---|---|---|---|---|---|---|---|---|\n| AE | Enterprise | 1 | 0 | 0 | 1.0 | $196,200 (median of 7 ramped AEs) | $196,200 | $1,400,000 |\n| AE | Mid-market | 2 | 0 | 0 | 2.0 | $196,200 (median of 7 ramped AEs) | $392,400 | $1,800,000 |\n| AE | SMB | 4 | 0 | 0 | 4.0 | $141,450 (median of 4 ramped AEs in SMB) | $565,800 | $2,400,000 |\n\n## Ramp and attrition\n\n| Role | Ramp measured | Ramp used | Attrition measured | Leavers (vol / invol / promo / not stated) | Rate used |\n|---|---|---|---|---|---|\n| AE | not measured | 6.2-month linear [default] | 0% (small sample) | 0 (0 / 0 / 0 / 0) | 0% (measured, last 12 months) |\n\nSurvey cross-checks: AE ramp 6.2 months (Bridge Group 2026), SDR ramp 3.0 months and SDR attrition 40% (Bridge Group 2025), AE attrition about 20-25% (Tunguz). Survey ramp is self-reported: the measured curve wins where it exists.\n\n## Attainment (ramped reps, whole period)\n\n7 reps (small sample): 43% at or above quota; median 33%, 25th-75th percentile 24%-323%, mean 220%. The top 2 of 7 reps brought 84% of credited bookings. For context: 48% of AEs at quota (Bridge Group 2026, survey); about a fifth in CRM vendor data that counts every seller.\n\n7 of 7 reps have no prior_quota, so last year is measured against their roster (plan-year) quota: Bex Ivelstead, Elin Ashwick, Ines Stavwick, Nell Tarnridge, Pim Raskford, Vida Quenworth, Wim Stavden. Add prior_quota if their quotas changed.\n\n## Quota-to-OTE by segment\n\n| Segment band | Reps | Median ratio | Band | Outside |\n|---|---|---|---|---|\n| Enterprise | 1 | 4.5x | 4-5x | none |\n| Mid-market | 2 | 4.5x | 4-5x | none |\n| SMB | 4 | 4.5x | 2.5-3.5x | Bex Ivelstead, Ines Stavwick, Vida Quenworth, Wim Stavden |\n\n## Seasonality and timing\n\nWeighted split of credited bookings by fiscal quarter: Q1 19%, Q2 27%, Q3 35%, Q4 19% (from 2 past year(s), weights [0.5, 0.3], latest first).\nPlan split: not given (quota quarter split): not compared.\n\nLast 14 days of each quarter: 9% of credited bookings (an even spread would be 15%).\n\n## Comp plan audit\n\nNot provided: no comp plan given. The credit table, accelerators, clawbacks and SPIFFs are not assessed; that is not a pass.\n\n## Plan change rules by country\n\nNot legal advice: this lists what the law in each seller's country requires before a plan change takes effect and what the files show, never whether the change is lawful. Confirm with employment counsel in each country.\n\nNot assessed: no country column in the roster.\n\n## Lenses\n\n- Seat or subscription pricing: quota on new and expansion ARR; no consumption crediting question.\n\n## Data notes\n\n- None.\n\nThresholds name their source where they are used. Pack defaults are this pack's own choices with no study behind their size.\n",
+ "tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Quotas set top-down without a capacity check, Compensation plan that pays for the wrong behaviour).",
+   "Kept 4 of 6 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked case by shared profile axes (size and pricing model weigh most).",
+   "Not matched on data sensitivity: the profile does not give it."
+  ],
+  "cases": [
+   {
+    "case_profile": "cloud database software, Enterprise, Hybrid motion, Usage-based / Hybrid pricing, Software platform, listed company, 2024",
+    "differs": "Differs on size: the case is Enterprise, the company Mid-market. MongoDB is a listed company whose Atlas cloud database, 73% of revenue in fiscal 2026, is recognised mainly on usage and sold both self-serve and through sales-led annual contracts.[filing] For a smaller or differently priced company: A seat-priced company can credit on contract value and skip most of this. A smaller usage-priced company should pick one crediting rule, model what it would have paid on the last four quarters of real accounts, and list the behaviour it rewards before launching it.",
+    "failure_mode": "Compensation plan that pays for the wrong behaviour",
+    "match": 2,
+    "path": "cases/public-mongodb-usage-comp.md",
+    "title": "Public case: MongoDB's three attempts at paying sellers on a usage product",
+    "why": "Shares the company's pricing model (Hybrid pricing), offering (Software platform). Each crediting rule on a usage product had a side effect: crediting on commitments inflated them, and crediting on run rate led to renewals pulled forward and clawbacks.[practitioner] The ARR definition for usage revenue, with its look-back window, needs to be written down.[filing]"
+   }
+  ],
+  "found": [
+   "Quotas set top-down without a capacity check",
+   "Compensation plan that pays for the wrong behaviour"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "found": true,
+    "page": "failure-modes/quota-without-capacity.md",
+    "page_title": "Quotas set top-down without a capacity check",
+    "segments": [
+     "plg"
+    ],
+    "text": "Product-led and usage-based: revenue sellers don't drive shouldn't sit in quota; credit self-serve only with seller involvement.[practitioner]"
+   },
+   {
+    "failure_mode": "Compensation plan that pays for the wrong behaviour",
+    "found": true,
+    "page": "failure-modes/comp-pays-wrong-behaviour.md",
+    "page_title": "Compensation plan that pays for the wrong behaviour",
+    "segments": [
+     "plg"
+    ],
+    "text": "Usage-based and product-led: crediting consumption and self-serve revenue is the main design problem.[practitioner][practitioner] At MongoDB, by one former sales-operations leader's account, paying on commitments led to oversized deals and top-up deals, and paying on run rate above the commitment led reps to pull renewals forward and to clawbacks.[practitioner] At Snowflake, by its former CRO's account, devaluing new-logo business before the IPO sent reps to the installed base, and new-logo pipeline dried up within two to three years.[practitioner] Earlier, renewal quotas became unreachable once customers could roll unused consumption over; a top rep quit and the renewal quota was dropped.[practitioner]"
+   },
+   {
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "found": true,
+    "page": "areas/sales.md",
+    "page_title": "Sales",
+    "segments": [
+     "mid-market"
+    ],
+    "text": "Mid-market: What changes: Inside AEs with pooled or ratio-based SEs.[vendor]; What good looks like: An AE:SE ratio in the common 3:1–5:1 band, with SEs kept off unqualified demos.[vendor]; Warning sign: About 37% of demos going to unqualified leads, the survey average.[vendor]"
+   },
+   {
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "found": true,
+    "page": "areas/sales.md",
+    "page_title": "Sales",
+    "segments": [
+     "plg"
+    ],
+    "text": "PLG: What changes: Sales enters from product and billing thresholds.[company]; What good looks like: Reps work only accounts with a realistic path to a threshold, such as $20,000 a year at one company.[company]; Warning sign: Self-serve customers who outgrow it with nobody assigned.[unsourced]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "simple-deal"
+    ],
+    "market-focus": [
+     "horizontal-saas"
+    ],
+    "model": [
+     "hybrid-pricing"
+    ],
+    "motion": [
+     "plg"
+    ],
+    "offering": [
+     "software-platform"
+    ],
+    "size": [
+     "mid-market"
+    ]
+   },
+   "company": "Quillmesh",
+   "dropped": [],
+   "not_given": [
+    "data-sensitivity"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Quillmesh: size Mid-market; motion Product-led growth (PLG); pricing model Hybrid pricing; offering Software platform; deal complexity Simple deals; market focus Horizontal SaaS",
+  "skill": "revops-quota-capacity"
+ },
+ "contrast_tailoring": {
+  "adapted": [
+   "Led with the wiki failure modes this run found (Quotas set top-down without a capacity check, Compensation plan that pays for the wrong behaviour).",
+   "Kept 4 of 6 wiki lines that name this company's segments; left out lines that name only other segments.",
+   "Picked the closest worked cases by shared profile axes (size and pricing model weigh most).",
+   "Not matched on offering, data sensitivity, market focus: the profile does not give them."
+  ],
+  "cases": [
+   {
+    "case_profile": "semiconductors, Enterprise, Physical product, listed company, 2015",
+    "differs": "A chip maker that depends on a few key customers and ships against their forecasts, with quarterly revenue guidance of $880–900 million; the findings come from a settled SEC order that Marvell neither admitted nor denied.[standard]",
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "match": 3,
+    "path": "cases/public-marvell-quarter-end-pull-ins.md",
+    "title": "Public case: Marvell sets top-down targets, then buys quarter-end pull-ins with concessions (2015)",
+    "why": "Shares the company's size (Enterprise). Top-down targets that the sales team says it cannot reach push pressure into the last weeks of the quarter, where rebates, discounts and free product buy timing rather than new demand, and each pull-in leaves the next quarter further behind.[standard]"
+   },
+   {
+    "case_profile": "cloud database software, Enterprise, Hybrid motion, Usage-based / Hybrid pricing, Software platform, listed company, 2024",
+    "differs": "MongoDB is a listed company whose Atlas cloud database, 73% of revenue in fiscal 2026, is recognised mainly on usage and sold both self-serve and through sales-led annual contracts.[filing]",
+    "failure_mode": "Compensation plan that pays for the wrong behaviour",
+    "match": 3,
+    "path": "cases/public-mongodb-usage-comp.md",
+    "title": "Public case: MongoDB's three attempts at paying sellers on a usage product",
+    "why": "Shares the company's size (Enterprise). Each crediting rule on a usage product had a side effect: crediting on commitments inflated them, and crediting on run rate led to renewals pulled forward and clawbacks.[practitioner] The ARR definition for usage revenue, with its look-back window, needs to be written down.[filing]"
+   }
+  ],
+  "found": [
+   "Quotas set top-down without a capacity check",
+   "Compensation plan that pays for the wrong behaviour"
+  ],
+  "lines": [
+   {
+    "failure_mode": "Compensation plan that pays for the wrong behaviour",
+    "found": true,
+    "page": "failure-modes/comp-pays-wrong-behaviour.md",
+    "page_title": "Compensation plan that pays for the wrong behaviour",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Enterprise: long cycles give sellers most control over timing.[research]"
+   },
+   {
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "found": true,
+    "page": "areas/sales.md",
+    "page_title": "Sales",
+    "segments": [
+     "enterprise"
+    ],
+    "text": "Enterprise: What changes: Larger buying groups, longer cycles, technical and security reviews.[vendor][practitioner]; What good looks like: Decision-makers engaged in the first two stages;[vendor] a technical win before the commercial offer.[company]; Warning sign: Single-threaded late-stage deals; close dates moved more than three times.[vendor]"
+   },
+   {
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "found": true,
+    "page": "areas/sales.md",
+    "page_title": "Sales",
+    "segments": [
+     "field-sales"
+    ],
+    "text": "Field sales: What changes: Long cycles, many stakeholders, account teams.[company]; What good looks like: The full account team consults on chosen deals each month, as at GitLab.[company]; Warning sign: Enterprise ramp of 6–12 months left out of the plan.[practitioner]"
+   },
+   {
+    "failure_mode": "Quotas set top-down without a capacity check",
+    "found": true,
+    "page": "areas/sales.md",
+    "page_title": "Sales",
+    "segments": [
+     "complex-deal"
+    ],
+    "text": "Complex deal: What changes: Many products, approvers and technical risk.[practitioner]; What good looks like: Product specialists join only where buyer, economics and purchase timing differ, as at Rippling.[practitioner]; Warning sign: Generalist reps pitching dozens of products badly.[practitioner]"
+   }
+  ],
+  "note": "The wiki's guidance chosen and ordered for this profile; the final adaptation is the reader's or agent's to write.",
+  "profile": {
+   "client": {
+    "complexity": [
+     "complex-deal"
+    ],
+    "model": [
+     "seat-subscription"
+    ],
+    "motion": [
+     "field-sales"
+    ],
+    "size": [
+     "enterprise"
+    ]
+   },
+   "company": "Quillmesh (contrast)",
+   "dropped": [],
+   "not_given": [
+    "offering",
+    "data-sensitivity",
+    "market-focus"
+   ],
+   "shape": "audit"
+  },
+  "profile_line": "Quillmesh (contrast): size Enterprise; motion Field sales; pricing model Seat subscription; deal complexity Complex deals",
+  "skill": "revops-quota-capacity"
+ }
+}
