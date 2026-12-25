@@ -353,7 +353,7 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | revops-territories | 242 | pass |
 | revops-win-loss | 165 | pass |
 | **all skills** | **5,056** | **pass** |
-| `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
+| `tools/check_eval_data.py` (six companies) | 269 findings | 269 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |
 | `bench/tests` | 476 | pass |
@@ -406,7 +406,7 @@ with reformatted exports and runs in CI.
 
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
 six simulated companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
-`python3 tools/check_eval_data.py` runs the skills against the keys (232 findings pass).
+`python3 tools/check_eval_data.py` runs the skills against the keys (269 findings pass).
 [`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
 cases that checks each skill's output against the RevOps wiki's sourced definitions (see [The RevOps wiki](#the-revops-wiki)
 above).

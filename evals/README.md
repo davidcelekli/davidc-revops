@@ -14,8 +14,8 @@ This is the pack's first test set, from before [`bench/`](../bench/README.md). T
 companies, the first 19 skills plus open scenarios for newer ones, frozen baselines and LLM-judge review), but grading it needs an outside
 evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
 and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
-The six companies cover the first twelve skills; the five added later are tested by their own suites and by
-[`wiki/`](wiki/README.md).
+The six companies check eleven skills, listed under [Results](#results); the others are tested by their own suites and
+by [`wiki/`](wiki/README.md).
 
 [`wiki/`](wiki/README.md) is a separate held-out set: 91 small cases, each with an answer key derived from the
 sourced RevOps wiki, that check whether a skill's method is right rather than whether it follows its own method.
@@ -47,11 +47,13 @@ evals/<company>/
   territories/         revops-territories: accounts, reps, history, locks (where planted)
   cpq/                 revops-cpq (three companies): products, price_rules, two quotes from real deals,
                        crm_values.json for the paper-vs-CRM check
+  quota-capacity/      revops-quota-capacity: roster, bookings (the same reps and won deals)
   product_usage.csv    PLG companies only: weekly usage per free and paid workspace (no script reads it)
 ```
 
 Column names match each skill's `templates/` headers. The dashboards skill is run on each company's
-pipeline output (`build_dashboard.py --from-skill`).
+pipeline output (`build_dashboard.py --from-skill`). Win-loss reads the CRM audit's opportunities with the pipeline's
+stage history, and stage-conversion reads the pipeline's opportunities and stage history.
 
 ## The companies
 
@@ -120,7 +122,10 @@ Exact record IDs and the check behind each finding are in each company's `ANSWER
 | Users who qualify as sales leads (product-qualified leads) | Quillmesh, Pebbleward (from usage); Tallowfin, Corvaneth, Brackenfold (engagement "high") | icp-scoring: Tier 1, "AE now" |
 | Heavy users who are a poor fit | Quillmesh, Pebbleward | icp-scoring: Tier 3, "self-serve or nurture" |
 | Sign-ups on personal email; a competitor in the list; prospects with only a name; the same prospect twice | PLG companies mostly | icp-scoring: Check record, Excluded, Enrich first, data check |
-| Lost-to-competitor pattern: 70% of lost "Contract research" deals went to one competitor | Corvaneth | icp-scoring: no penalty for that sub-industry |
+| Lost-to-competitor pattern: 70% of lost "Contract research" deals went to one competitor | Corvaneth | icp-scoring: no penalty for that sub-industry; win-loss: each deal listed with the competitor |
+| Won, lost and no-decision counts, overall and per competitor; the stage deals are lost at | all | win-loss, over the four full quarters before the as-of quarter |
+| How many closed deals reach each stage; the stalled deals above | all | stage-conversion |
+| Bookings credited to each rep, and attainment against quota | all | quota-capacity, over the 12 months to the as-of month's end |
 | A churn reason the reason map doesn't know | Quillmesh | icp-scoring: listed as unmapped |
 | Discounts bunched under the 20% line, under-approved deals, an unknown approver title, a rep at 1.5x+ the team, a quarter-end spike, free months hiding a 31% discount, MFN on 30% of enterprise deals, discounts with no expiry, stale list prices, recorded discount not matching the prices | Tallowfin (most), others partly | deal-desk |
 | Booked vs billed: no invoice, late billing start, missing uplift, duplicate invoice | all | deal-desk reconciliation |
@@ -151,12 +156,12 @@ numbers, which is right within one company; the answer key says so.
 
 ## Results
 
-`python3 tools/check_eval_data.py` on the generated data, rerun on 17 December 2026 against the current
+`python3 tools/check_eval_data.py` on the generated data, rerun on 25 December 2026 against the current
 skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 
 | Skill | Findings checked | Pass | Fail | Datasets run |
 |---|---|---|---|---|
-| revops-pipeline-health-forecast | 32 | 31 | 0 (1 has no script output to check) | 6 |
+| revops-pipeline-health-forecast | 31 | 31 | 0 | 6 |
 | revops-crm-data-audit | 98 | 98 | 0 | 6 |
 | revops-icp-scoring | 27 | 27 | 0 | 6 |
 | revops-deal-desk | 42 | 42 | 0 | 6 |
@@ -164,8 +169,17 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 | revops-dashboards | 6 | 6 | 0 | 6 |
 | revops-cpq | 6 | 6 | 0 | 3 |
 | revops-contract-extract | 4 | 4 | 0 | 2 |
+| revops-win-loss | 19 | 19 | 0 | 6 |
+| revops-stage-conversion | 12 | 12 | 0 | 6 |
+| revops-quota-capacity | 6 | 6 | 0 | 6 |
 
-All 232 checked findings pass.
+All 269 findings pass.
+
+The win-loss, stage-conversion and quota-capacity findings were added on 25 December 2026. Their expected numbers are
+counted in `tools/make_eval_data.py` from the simulated deals and each skill's documented definitions, and were
+committed before the three skills first ran on this data. They test counting and matching, not judgement: no company
+has a won deal with a competitor recorded, so every competitor's record is 0 wins, and quota-capacity's capacity,
+ramp and comp-plan checks are not covered.
 
 ### Mismatches
 
@@ -179,9 +193,10 @@ These are reported as they are. The answer keys were not changed to hide them.
    expectation may be too strong for this size. Left as a failure.
    **Update, 11 December 2026:** it passes now that the ICP backtest no longer depends on row order
    (pull request #5), so all 232 findings pass.
-2. **Lost-to-competitor in the pipeline export** (`corvaneth-PF-losttocompetitor`, no reader). The
-   pipeline report has no section that groups losses by reason, so the pattern is visible only to someone
-   reading the export. The ICP side of the same pattern passes.
+2. **Lost-to-competitor had no reader** (`corvaneth-PF-losttocompetitor`). No pipeline report section groups losses by
+   reason, so the finding could not be checked.
+   **Update, 25 December 2026:** `revops-win-loss` reads it, so the finding moved there as
+   `corvaneth-WL-losttocompetitor` and passes.
 
 Fixed in the skills since the first run, and passing now:
 

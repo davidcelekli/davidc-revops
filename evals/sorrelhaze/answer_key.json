@@ -72,6 +72,9 @@
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/sorrelhaze/icp/customers.csv --prospects evals/sorrelhaze/icp/prospects.csv --lost evals/sorrelhaze/icp/lost_deals.csv --config evals/sorrelhaze/icp/icp_config.json --out out/evals/sorrelhaze/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/sorrelhaze/deal-desk/deals.csv --price-book evals/sorrelhaze/deal-desk/price_book.csv --invoices evals/sorrelhaze/deal-desk/invoices.csv --policy evals/sorrelhaze/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/sorrelhaze/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/sorrelhaze/territories/accounts.csv --reps evals/sorrelhaze/territories/reps.csv --history evals/sorrelhaze/territories/history.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/territories",
+  "revops-win-loss": "python3 skills/revops-win-loss/scripts/win_loss.py --opportunities evals/sorrelhaze/data-audit/opportunities.csv --stage-history evals/sorrelhaze/pipeline/stage_history.csv --currency USD --as-of 2026-11-30 --out out/evals/sorrelhaze/win-loss",
+  "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/sorrelhaze/pipeline/opportunities.csv --stage-history evals/sorrelhaze/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/stage-conversion",
+  "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/sorrelhaze/quota-capacity/roster.csv --bookings evals/sorrelhaze/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/quota-capacity",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/sorrelhaze/pipeline --out out/evals/sorrelhaze/dashboard",
   "fallback:revops-crm-data-audit": "mkdir -p out/evals/sorrelhaze/utf8 && for f in opportunities accounts contacts; do iconv -f CP1252 -t UTF-8 evals/sorrelhaze/data-audit/$f.csv > out/evals/sorrelhaze/utf8/$f.csv; done && python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities out/evals/sorrelhaze/utf8/opportunities.csv --accounts out/evals/sorrelhaze/utf8/accounts.csv --contacts out/evals/sorrelhaze/utf8/contacts.csv --fields evals/sorrelhaze/data-audit/fields.csv --users evals/sorrelhaze/data-audit/users.csv --stages evals/sorrelhaze/data-audit/stages.csv --contact-roles evals/sorrelhaze/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/data-audit"
  },
@@ -790,6 +793,238 @@
       "OP00119",
       "OP00123"
      ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-WL-winrate",
+   "skill": "revops-win-loss",
+   "pattern": "won, lost and no-decision counts",
+   "what": "Deals closed 2025-10-01 to 2026-09-30: 26 won, 46 lost, 0 lost to no decision.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/win_rates.csv",
+     "where": {
+      "grain": "all",
+      "group": "all"
+     },
+     "expect": {
+      "won": 26,
+      "lost": 46,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-WL-competitors",
+   "skill": "revops-win-loss",
+   "pattern": "record against each competitor",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 with a competitor recorded: Quarrystone Partners 0 won, 5 lost.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/competitors.csv",
+     "where": {
+      "competitor": "Quarrystone Partners"
+     },
+     "expect": {
+      "won": 0,
+      "lost": 5,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-WL-stagelost",
+   "skill": "revops-win-loss",
+   "pattern": "the stage deals are lost at",
+   "what": "Deals lost 2025-10-01 to 2026-09-30, by the last open stage in the history: Lead 24; Scoping 14; Proposal sent 4; Negotiation 4.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Lead"
+     },
+     "expect": {
+      "lost": 24,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Scoping"
+     },
+     "expect": {
+      "lost": 14,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Proposal sent"
+     },
+     "expect": {
+      "lost": 4,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Negotiation"
+     },
+     "expect": {
+      "lost": 4,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-SC-funnel",
+   "skill": "revops-stage-conversion",
+   "pattern": "how many deals reach each stage",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 that reached each stage or a later one: Lead 72; Scoping 48; Proposal sent 34; Negotiation 30.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Lead"
+     },
+     "expect": {
+      "reached": 72,
+      "won": 26,
+      "advanced": 48
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Scoping"
+     },
+     "expect": {
+      "reached": 48,
+      "won": 26,
+      "advanced": 34
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Proposal sent"
+     },
+     "expect": {
+      "reached": 34,
+      "won": 26,
+      "advanced": 30
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Negotiation"
+     },
+     "expect": {
+      "reached": 30,
+      "won": 26
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-SC-stalled",
+   "skill": "revops-stage-conversion",
+   "pattern": "stalled deals",
+   "what": "The deals planted as stalled (150-220 days in one stage) should be in stalled_open_deals.csv.",
+   "records": [
+    "OP00136",
+    "OP00148",
+    "OP00150"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "stage-conversion/stalled_open_deals.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00136",
+      "OP00148",
+      "OP00150"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-QC-attainment",
+   "skill": "revops-quota-capacity",
+   "pattern": "bookings credited to each rep",
+   "what": "Won amounts 2025-12-01 to 2026-11-30 per rep, against the annual quota: Wim Caldcote 277,500; Esk Veskwick 769,100; Dara Gantley 810,000.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Wim Caldcote"
+     },
+     "expect": {
+      "credited": 277500,
+      "attainment": 0.3964
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Esk Veskwick"
+     },
+     "expect": {
+      "credited": 769100,
+      "attainment": 1.0987
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Dara Gantley"
+     },
+     "expect": {
+      "credited": 810000,
+      "attainment": 1.1571
+     },
+     "tol": 0.00011
     }
    ]
   }

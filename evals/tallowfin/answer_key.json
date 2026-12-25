@@ -135,6 +135,9 @@
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/tallowfin/icp/customers.csv --prospects evals/tallowfin/icp/prospects.csv --lost evals/tallowfin/icp/lost_deals.csv --config evals/tallowfin/icp/icp_config.json --out out/evals/tallowfin/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/tallowfin/deal-desk/deals.csv --price-book evals/tallowfin/deal-desk/price_book.csv --invoices evals/tallowfin/deal-desk/invoices.csv --policy evals/tallowfin/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/tallowfin/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/tallowfin/territories/accounts.csv --reps evals/tallowfin/territories/reps.csv --history evals/tallowfin/territories/history.csv --locks evals/tallowfin/territories/locks.csv --target 26000000 --as-of 2026-11-30 --out out/evals/tallowfin/territories",
+  "revops-win-loss": "python3 skills/revops-win-loss/scripts/win_loss.py --opportunities evals/tallowfin/data-audit/opportunities.csv --stage-history evals/tallowfin/pipeline/stage_history.csv --currency USD --as-of 2026-11-30 --out out/evals/tallowfin/win-loss",
+  "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/tallowfin/pipeline/opportunities.csv --stage-history evals/tallowfin/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/tallowfin/stage-conversion",
+  "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/tallowfin/quota-capacity/roster.csv --bookings evals/tallowfin/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/tallowfin/quota-capacity",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/tallowfin/pipeline --out out/evals/tallowfin/dashboard",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/tallowfin/cpq/products.csv --rules evals/tallowfin/cpq/price_rules.csv --quote evals/tallowfin/cpq/quote_within_limit.json --out out/evals/tallowfin/cpq/within_limit",
   "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/tallowfin/cpq/within_limit/priced_quote.json --out out/evals/tallowfin/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/tallowfin/cpq/within_limit_doc/document.pdf --out out/evals/tallowfin/doc-extract"
@@ -1766,6 +1769,414 @@
      "type": "doc_amount_differs",
      "quote": "within_limit",
      "crm_amount": 99880
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-WL-winrate",
+   "skill": "revops-win-loss",
+   "pattern": "won, lost and no-decision counts",
+   "what": "Deals closed 2025-10-01 to 2026-09-30: 100 won, 246 lost, 9 lost to no decision.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/win_rates.csv",
+     "where": {
+      "grain": "all",
+      "group": "all"
+     },
+     "expect": {
+      "won": 100,
+      "lost": 246,
+      "no_decision": 9
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-WL-competitors",
+   "skill": "revops-win-loss",
+   "pattern": "record against each competitor",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 with a competitor recorded: Cashcairn 0 won, 12 lost; Ledgerholm 0 won, 12 lost.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/competitors.csv",
+     "where": {
+      "competitor": "Cashcairn"
+     },
+     "expect": {
+      "won": 0,
+      "lost": 12,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/competitors.csv",
+     "where": {
+      "competitor": "Ledgerholm"
+     },
+     "expect": {
+      "won": 0,
+      "lost": 12,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-WL-stagelost",
+   "skill": "revops-win-loss",
+   "pattern": "the stage deals are lost at",
+   "what": "Deals lost 2025-10-01 to 2026-09-30, by the last open stage in the history: Discovery 67; Qualified 33; Solution validation 24; Business case 15; Proposal 8; Negotiation 55; Contract sent 53.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Discovery"
+     },
+     "expect": {
+      "lost": 63,
+      "no_decision": 4
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Qualified"
+     },
+     "expect": {
+      "lost": 33,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Solution validation"
+     },
+     "expect": {
+      "lost": 23,
+      "no_decision": 1
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Business case"
+     },
+     "expect": {
+      "lost": 15,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Proposal"
+     },
+     "expect": {
+      "lost": 8,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Negotiation"
+     },
+     "expect": {
+      "lost": 53,
+      "no_decision": 2
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Contract sent"
+     },
+     "expect": {
+      "lost": 51,
+      "no_decision": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-SC-funnel",
+   "skill": "revops-stage-conversion",
+   "pattern": "how many deals reach each stage",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 that reached each stage or a later one: Discovery 355; Qualified 288; Solution validation 255; Business case 231; Proposal 216; Negotiation 208; Contract sent 153.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Discovery"
+     },
+     "expect": {
+      "reached": 355,
+      "won": 100,
+      "advanced": 288
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Qualified"
+     },
+     "expect": {
+      "reached": 288,
+      "won": 100,
+      "advanced": 255
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Solution validation"
+     },
+     "expect": {
+      "reached": 255,
+      "won": 100,
+      "advanced": 231
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Business case"
+     },
+     "expect": {
+      "reached": 231,
+      "won": 100,
+      "advanced": 216
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Proposal"
+     },
+     "expect": {
+      "reached": 216,
+      "won": 100,
+      "advanced": 208
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Negotiation"
+     },
+     "expect": {
+      "reached": 208,
+      "won": 100,
+      "advanced": 153
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Contract sent"
+     },
+     "expect": {
+      "reached": 153,
+      "won": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-SC-stalled",
+   "skill": "revops-stage-conversion",
+   "pattern": "stalled deals",
+   "what": "The deals planted as stalled (150-220 days in one stage) should be in stalled_open_deals.csv.",
+   "records": [
+    "OP00712",
+    "OP00729",
+    "OP00731",
+    "OP00742"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "stage-conversion/stalled_open_deals.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00712",
+      "OP00729",
+      "OP00731",
+      "OP00742"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-QC-attainment",
+   "skill": "revops-quota-capacity",
+   "pattern": "bookings credited to each rep",
+   "what": "Won amounts 2025-12-01 to 2026-11-30 per rep, against the annual quota: Bex Heskford 577,400; Kiva Nylmore 1,000,400; Tam Orrinhurst 752,300; Aster Quenley 1,401,600; Tam Gantholt 908,400; Lark Gantford 1,442,600; Bex Ivelridge 654,200; Xan Gantworth 1,036,400; Cato Stavley 570,500; Ines Ivelholt 1,312,900.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Bex Heskford"
+     },
+     "expect": {
+      "credited": 577400,
+      "attainment": 0.5249
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Kiva Nylmore"
+     },
+     "expect": {
+      "credited": 1000400,
+      "attainment": 0.9095
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Tam Orrinhurst"
+     },
+     "expect": {
+      "credited": 752300,
+      "attainment": 0.6839
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Aster Quenley"
+     },
+     "expect": {
+      "credited": 1401600,
+      "attainment": 1.2742
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Tam Gantholt"
+     },
+     "expect": {
+      "credited": 908400,
+      "attainment": 0.8258
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Lark Gantford"
+     },
+     "expect": {
+      "credited": 1442600,
+      "attainment": 0.8014
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Bex Ivelridge"
+     },
+     "expect": {
+      "credited": 654200,
+      "attainment": 0.3634
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Xan Gantworth"
+     },
+     "expect": {
+      "credited": 1036400,
+      "attainment": 0.5758
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Cato Stavley"
+     },
+     "expect": {
+      "credited": 570500,
+      "attainment": 0.3169
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Ines Ivelholt"
+     },
+     "expect": {
+      "credited": 1312900,
+      "attainment": 0.7294
+     },
+     "tol": 0.00011
     }
    ]
   }

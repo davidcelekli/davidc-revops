@@ -109,6 +109,23 @@ class Checker:
             msg += "; missing " + ", ".join(f"{i} ({detail[i]})" for i in missing[:6])
         return passed, msg
 
+    def c_csv_values(self, c):
+        """One row picked by `where`, each `expect` column equal to its number (within `tol`)."""
+        rows = [r for r in self.file(c["file"]) if self._match(r, c["where"])]
+        name = "/".join(c["where"].values())
+        if len(rows) != 1:
+            return False, f"{name}: {len(rows)} rows in {c['file']}"
+        bad = []
+        for col, want in c["expect"].items():
+            got = rows[0].get(col)
+            try:
+                same = abs(float(got) - want) <= c.get("tol", 0)
+            except (TypeError, ValueError):
+                same = False
+            if not same:
+                bad.append(f"{col} {got!r}, expected {want}")
+        return not bad, f"{name}: " + ("; ".join(bad) if bad else ", ".join(f"{k} {v}" for k, v in c["expect"].items()))
+
     def c_csv_absent(self, c):
         rows = self.file(c["file"])
         bad = [r.get(c["key"]) for r in rows if r.get(c["key"]) in c["ids"]

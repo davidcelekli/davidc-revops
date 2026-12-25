@@ -11,6 +11,9 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | revops-icp-scoring | 0 |
 | revops-deal-desk | 0 |
 | revops-territories | 0 |
+| revops-win-loss | 0 |
+| revops-stage-conversion | 0 |
+| revops-quota-capacity | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -51,6 +54,12 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | `brackenfold-PF-dates` | revops-pipeline-health-forecast | PASS | parse_failures = {} |
 | `brackenfold-DA-decimalcomma` | revops-crm-data-audit | PASS | 0 'unreadable_value' rows mention amount |
 | `brackenfold-DD-onetimefee` | revops-deal-desk | PASS | none present |
+| `brackenfold-WL-winrate` | revops-win-loss | PASS | all/all: won 178, lost 223, no_decision 41 |
+| `brackenfold-WL-competitors` | revops-win-loss | PASS | Lastmijl: won 0, lost 21, no_decision 0 / Routebarrow: won 0, lost 16, no_decision 0 |
+| `brackenfold-WL-stagelost` | revops-win-loss | PASS | all/all/Discovery: lost 97, no_decision 22 / all/all/Qualified: lost 49, no_decision 10 / all/all/Pilot: lost 31, no_decision 3 / all/all/Proposal: lost 26, no_decision 4 / all/all/Negotiation: lost 20, no_decision 2 |
+| `brackenfold-SC-funnel` | revops-stage-conversion | PASS | overall/Discovery: reached 442, won 178, advanced 323 / overall/Qualified: reached 323, won 178, advanced 264 / overall/Pilot: reached 264, won 178, advanced 230 / overall/Proposal: reached 230, won 178, advanced 200 / overall/Negotiation: reached 200, won 178 |
+| `brackenfold-SC-stalled` | revops-stage-conversion | PASS | 4/4 found in stage-conversion/stalled_open_deals.csv |
+| `brackenfold-QC-attainment` | revops-quota-capacity | PASS | Tove Lornstead: credited 1086100, attainment 1.3576 / Fia Wyndwick: credited 1755400, attainment 2.1942 / Yara Ulvford: credited 1453000, attainment 1.8162 / Vida Orrinwick: credited 1596600, attainment 1.9957 / Liro Nylden: credited 1578300, attainment 1.9729 / Fenn Mabbhurst: credited 1859000, attainment 2.3237 / Ulla Quenridge: credited 979500, attainment 1.2244 / Sefa Ashworth: credited 124720 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -70,6 +79,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-icp-scoring | 0 |
 | revops-deal-desk | 0 |
 | revops-territories | 0 |
+| revops-win-loss | 0 |
+| revops-stage-conversion | 0 |
+| revops-quota-capacity | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
@@ -110,7 +122,6 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `corvaneth-ICP-pql` | revops-icp-scoring | PASS | 5/5 found in icp/scored_prospects.csv / 5/5 found in icp/scored_prospects.csv |
 | `corvaneth-ICP-thin` | revops-icp-scoring | PASS | 4/4 found in icp/scored_prospects.csv |
 | `corvaneth-ICP-losttocompetitor` | revops-icp-scoring | PASS | sub_industry = Contract research: WoE 1.6541 |
-| `corvaneth-PF-losttocompetitor` | revops-pipeline-health-forecast | not checked | no script output covers it; see the answer key |
 | `corvaneth-ICP-model` | revops-icp-scoring | PASS | backtest.passed = true |
 | `corvaneth-DD-underapproved` | revops-deal-desk | PASS | 3/3 found in deal-desk/deal_checks.csv |
 | `corvaneth-DD-recon-noinvoice` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
@@ -123,6 +134,13 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `corvaneth-CPQ-approval` | revops-cpq | PASS | status = needs_approval; approvals pending: 3; problems: [] |
 | `corvaneth-DOC-term` | revops-contract-extract | PASS | payment_terms = 'Net 30' / term_length = '12 months' |
 | `corvaneth-DOC-crm` | revops-contract-extract | PASS | document amounts [83195.4, 63600.0] vs CRM 91520 |
+| `corvaneth-WL-winrate` | revops-win-loss | PASS | all/all: won 72, lost 117, no_decision 7 |
+| `corvaneth-WL-competitors` | revops-win-loss | PASS | Grenmoor Analytics: won 0, lost 11, no_decision 0 |
+| `corvaneth-WL-stagelost` | revops-win-loss | PASS | all/all/Discovery: lost 43, no_decision 3 / all/all/Qualified: lost 25, no_decision 3 / all/all/Demo held: lost 21, no_decision 0 / all/all/Proposal: lost 8, no_decision 0 / all/all/Security review: lost 4, no_decision 0 / all/all/Negotiation: lost 10, no_decision 1 / all/all/Legal review: lost 4, no_decision 0 / all/all/Contract sent: lost 2, no_decision 0 |
+| `corvaneth-WL-losttocompetitor` | revops-win-loss | PASS | 11/11 found in win-loss/lost_deals.csv |
+| `corvaneth-SC-funnel` | revops-stage-conversion | PASS | overall/Discovery: reached 196, won 72, advanced 150 / overall/Qualified: reached 150, won 72, advanced 122 / overall/Demo held: reached 122, won 72, advanced 101 / overall/Proposal: reached 101, won 72, advanced 93 / overall/Security review: reached 93, won 72, advanced 89 / overall/Negotiation: reached 89, won 72, advanced 78 / overall/Legal review: reached 78, won 72, advanced 74 / overall/Cont |
+| `corvaneth-SC-stalled` | revops-stage-conversion | PASS | 6/6 found in stage-conversion/stalled_open_deals.csv |
+| `corvaneth-QC-attainment` | revops-quota-capacity | PASS | Zuri Orrinden: credited 2036800, attainment 1.6973 / Aster Jarrden: credited 1767200, attainment 1.4727 / Zuri Quenstead: credited 3608000, attainment 1.804 / Dov Kellden: credited 4779800, attainment 2.3899 / Mio Heskley: credited 4234600, attainment 2.1173 / Maro Heskridge: credited 3018200, attainment 1.5091 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -142,6 +160,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-icp-scoring | 0 |
 | revops-deal-desk | 0 |
 | revops-territories | 0 |
+| revops-win-loss | 0 |
+| revops-stage-conversion | 0 |
+| revops-quota-capacity | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -176,6 +197,12 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `pebbleward-TR-locks` | revops-territories | PASS | none present |
 | `pebbleward-PF-overcall` | revops-pipeline-health-forecast | PASS | verdict = ["over-optimistic"] |
 | `pebbleward-DB-pipeline` | revops-dashboards | PASS | revops-dashboards exit code 0 / dashboard/dashboard.html written |
+| `pebbleward-WL-winrate` | revops-win-loss | PASS | all/all: won 233, lost 316, no_decision 44 |
+| `pebbleward-WL-competitors` | revops-win-loss | PASS | Hirewren: won 0, lost 31, no_decision 0 |
+| `pebbleward-WL-stagelost` | revops-win-loss | PASS | all/all/Trial: lost 149, no_decision 15 / all/all/Qualified: lost 81, no_decision 18 / all/all/Proposal: lost 62, no_decision 7 / all/all/Closing: lost 24, no_decision 4 |
+| `pebbleward-SC-funnel` | revops-stage-conversion | PASS | overall/Trial: reached 593, won 233, advanced 429 / overall/Qualified: reached 429, won 233, advanced 330 / overall/Proposal: reached 330, won 233, advanced 261 / overall/Closing: reached 261, won 233 |
+| `pebbleward-SC-stalled` | revops-stage-conversion | PASS | 5/5 found in stage-conversion/stalled_open_deals.csv |
+| `pebbleward-QC-attainment` | revops-quota-capacity | PASS | Yeso Elmridge: credited 73900, attainment 0.2053 / Fenn Stavworth: credited 88700, attainment 0.2464 / Oro Caldridge: credited 74500, attainment 0.2069 / Nim Paskmore: credited 64200, attainment 0.1783 / Jem Paskworth: credited 44000, attainment 0.1222 / Cato Brinwick: credited 48200, attainment 0.1339 / Bex Ashwick: credited 49100, attainment 0.1364 / Tove Kellworth: credited 39700, attainment 0. |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -195,6 +222,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-icp-scoring | 0 |
 | revops-deal-desk | 0 |
 | revops-territories | 0 |
+| revops-win-loss | 0 |
+| revops-stage-conversion | 0 |
+| revops-quota-capacity | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-cpq (over limit) | 0 |
@@ -237,6 +267,12 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `quillmesh-DB-pipeline` | revops-dashboards | PASS | revops-dashboards exit code 0 / dashboard/dashboard.html written |
 | `quillmesh-CPQ-ready` | revops-cpq | PASS | status = ready; approvals pending: 0; problems: [] |
 | `quillmesh-CPQ-approval` | revops-cpq | PASS | status = needs_approval; approvals pending: 3; problems: [] |
+| `quillmesh-WL-winrate` | revops-win-loss | PASS | all/all: won 206, lost 285, no_decision 26 |
+| `quillmesh-WL-competitors` | revops-win-loss | PASS | Tracelane: won 0, lost 31, no_decision 0 |
+| `quillmesh-WL-stagelost` | revops-win-loss | PASS | all/all/Product qualified: lost 127, no_decision 13 / all/all/Discovery: lost 61, no_decision 5 / all/all/Technical validation: lost 51, no_decision 5 / all/all/Proposal: lost 23, no_decision 3 / all/all/Procurement: lost 23, no_decision 0 |
+| `quillmesh-SC-funnel` | revops-stage-conversion | PASS | overall/Product qualified: reached 517, won 206, advanced 377 / overall/Discovery: reached 377, won 206, advanced 311 / overall/Technical validation: reached 311, won 206, advanced 255 / overall/Proposal: reached 255, won 206, advanced 229 / overall/Procurement: reached 229, won 206 |
+| `quillmesh-SC-stalled` | revops-stage-conversion | PASS | 5/5 found in stage-conversion/stalled_open_deals.csv |
+| `quillmesh-QC-attainment` | revops-quota-capacity | PASS | Wim Stavden: credited 196200, attainment 0.327 / Bex Ivelstead: credited 143100, attainment 0.2385 / Ines Stavwick: credited 139800, attainment 0.233 / Vida Quenworth: credited 127400, attainment 0.2123 / Elin Ashwick: credited 2118300, attainment 2.3537 / Nell Tarnridge: credited 3688200, attainment 4.098 / Pim Raskford: credited 11119700, attainment 7.9426 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -256,6 +292,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-icp-scoring | 0 |
 | revops-deal-desk | 0 |
 | revops-territories | 0 |
+| revops-win-loss | 0 |
+| revops-stage-conversion | 0 |
+| revops-quota-capacity | 0 |
 | revops-dashboards | 0 |
 
 | Finding | Skill | Result | Evidence |
@@ -289,6 +328,12 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `sorrelhaze-DB-pipeline` | revops-dashboards | PASS | revops-dashboards exit code 0 / dashboard/dashboard.html written |
 | `sorrelhaze-DA-encoding` | revops-crm-data-audit | PASS | revops-crm-data-audit exit code 0 |
 | `sorrelhaze-DD-onetimefee` | revops-deal-desk | PASS | none present |
+| `sorrelhaze-WL-winrate` | revops-win-loss | PASS | all/all: won 26, lost 46, no_decision 0 |
+| `sorrelhaze-WL-competitors` | revops-win-loss | PASS | Quarrystone Partners: won 0, lost 5, no_decision 0 |
+| `sorrelhaze-WL-stagelost` | revops-win-loss | PASS | all/all/Lead: lost 24, no_decision 0 / all/all/Scoping: lost 14, no_decision 0 / all/all/Proposal sent: lost 4, no_decision 0 / all/all/Negotiation: lost 4, no_decision 0 |
+| `sorrelhaze-SC-funnel` | revops-stage-conversion | PASS | overall/Lead: reached 72, won 26, advanced 48 / overall/Scoping: reached 48, won 26, advanced 34 / overall/Proposal sent: reached 34, won 26, advanced 30 / overall/Negotiation: reached 30, won 26 |
+| `sorrelhaze-SC-stalled` | revops-stage-conversion | PASS | 3/3 found in stage-conversion/stalled_open_deals.csv |
+| `sorrelhaze-QC-attainment` | revops-quota-capacity | PASS | Wim Caldcote: credited 277500, attainment 0.3964 / Esk Veskwick: credited 769100, attainment 1.0987 / Dara Gantley: credited 810000, attainment 1.1571 |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -308,6 +353,9 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-icp-scoring | 0 |
 | revops-deal-desk | 0 |
 | revops-territories | 0 |
+| revops-win-loss | 0 |
+| revops-stage-conversion | 0 |
+| revops-quota-capacity | 0 |
 | revops-dashboards | 0 |
 | revops-cpq | 0 |
 | revops-contract-extract | 0 |
@@ -371,6 +419,12 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `tallowfin-CPQ-approval` | revops-cpq | PASS | status = needs_approval; approvals pending: 3; problems: [] |
 | `tallowfin-DOC-term` | revops-contract-extract | PASS | payment_terms = 'Net 30' / term_length = '12 months' |
 | `tallowfin-DOC-crm` | revops-contract-extract | PASS | document amounts [90804.0, 81600.0] vs CRM 99880 |
+| `tallowfin-WL-winrate` | revops-win-loss | PASS | all/all: won 100, lost 246, no_decision 9 |
+| `tallowfin-WL-competitors` | revops-win-loss | PASS | Cashcairn: won 0, lost 12, no_decision 0 / Ledgerholm: won 0, lost 12, no_decision 0 |
+| `tallowfin-WL-stagelost` | revops-win-loss | PASS | all/all/Discovery: lost 63, no_decision 4 / all/all/Qualified: lost 33, no_decision 0 / all/all/Solution validation: lost 23, no_decision 1 / all/all/Business case: lost 15, no_decision 0 / all/all/Proposal: lost 8, no_decision 0 / all/all/Negotiation: lost 53, no_decision 2 / all/all/Contract sent: lost 51, no_decision 2 |
+| `tallowfin-SC-funnel` | revops-stage-conversion | PASS | overall/Discovery: reached 355, won 100, advanced 288 / overall/Qualified: reached 288, won 100, advanced 255 / overall/Solution validation: reached 255, won 100, advanced 231 / overall/Business case: reached 231, won 100, advanced 216 / overall/Proposal: reached 216, won 100, advanced 208 / overall/Negotiation: reached 208, won 100, advanced 153 / overall/Contract sent: reached 153, won 100 |
+| `tallowfin-SC-stalled` | revops-stage-conversion | PASS | 4/4 found in stage-conversion/stalled_open_deals.csv |
+| `tallowfin-QC-attainment` | revops-quota-capacity | PASS | Bex Heskford: credited 577400, attainment 0.5249 / Kiva Nylmore: credited 1000400, attainment 0.9095 / Tam Orrinhurst: credited 752300, attainment 0.6839 / Aster Quenley: credited 1401600, attainment 1.2742 / Tam Gantholt: credited 908400, attainment 0.8258 / Lark Gantford: credited 1442600, attainment 0.8014 / Bex Ivelridge: credited 654200, attainment 0.3634 / Xan Gantworth: credited 1036400, at |
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
@@ -391,5 +445,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-dashboards | 6 | 0 | 0 |
 | revops-deal-desk | 42 | 0 | 0 |
 | revops-icp-scoring | 27 | 0 | 0 |
-| revops-pipeline-health-forecast | 31 | 0 | 1 |
+| revops-pipeline-health-forecast | 31 | 0 | 0 |
+| revops-quota-capacity | 6 | 0 | 0 |
+| revops-stage-conversion | 12 | 0 | 0 |
 | revops-territories | 18 | 0 | 0 |
+| revops-win-loss | 19 | 0 | 0 |

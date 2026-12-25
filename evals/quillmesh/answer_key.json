@@ -104,6 +104,9 @@
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/quillmesh/icp/customers.csv --prospects evals/quillmesh/icp/prospects.csv --lost evals/quillmesh/icp/lost_deals.csv --config evals/quillmesh/icp/icp_config.json --out out/evals/quillmesh/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/quillmesh/deal-desk/deals.csv --price-book evals/quillmesh/deal-desk/price_book.csv --invoices evals/quillmesh/deal-desk/invoices.csv --policy evals/quillmesh/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/quillmesh/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/quillmesh/territories/accounts.csv --reps evals/quillmesh/territories/reps.csv --history evals/quillmesh/territories/history.csv --as-of 2026-11-30 --out out/evals/quillmesh/territories",
+  "revops-win-loss": "python3 skills/revops-win-loss/scripts/win_loss.py --opportunities evals/quillmesh/data-audit/opportunities.csv --stage-history evals/quillmesh/pipeline/stage_history.csv --currency USD --as-of 2026-11-30 --out out/evals/quillmesh/win-loss",
+  "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/quillmesh/pipeline/opportunities.csv --stage-history evals/quillmesh/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/quillmesh/stage-conversion",
+  "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/quillmesh/quota-capacity/roster.csv --bookings evals/quillmesh/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/quillmesh/quota-capacity",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/quillmesh/pipeline --out out/evals/quillmesh/dashboard",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/quillmesh/cpq/products.csv --rules evals/quillmesh/cpq/price_rules.csv --quote evals/quillmesh/cpq/quote_within_limit.json --out out/evals/quillmesh/cpq/within_limit"
  },
@@ -1048,6 +1051,316 @@
      "type": "cpq_status",
      "quote": "over_limit",
      "value": "needs_approval"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-WL-winrate",
+   "skill": "revops-win-loss",
+   "pattern": "won, lost and no-decision counts",
+   "what": "Deals closed 2025-10-01 to 2026-09-30: 206 won, 285 lost, 26 lost to no decision.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/win_rates.csv",
+     "where": {
+      "grain": "all",
+      "group": "all"
+     },
+     "expect": {
+      "won": 206,
+      "lost": 285,
+      "no_decision": 26
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-WL-competitors",
+   "skill": "revops-win-loss",
+   "pattern": "record against each competitor",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 with a competitor recorded: Tracelane 0 won, 31 lost.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/competitors.csv",
+     "where": {
+      "competitor": "Tracelane"
+     },
+     "expect": {
+      "won": 0,
+      "lost": 31,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-WL-stagelost",
+   "skill": "revops-win-loss",
+   "pattern": "the stage deals are lost at",
+   "what": "Deals lost 2025-10-01 to 2026-09-30, by the last open stage in the history: Product qualified 140; Discovery 66; Technical validation 56; Proposal 26; Procurement 23.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Product qualified"
+     },
+     "expect": {
+      "lost": 127,
+      "no_decision": 13
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Discovery"
+     },
+     "expect": {
+      "lost": 61,
+      "no_decision": 5
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Technical validation"
+     },
+     "expect": {
+      "lost": 51,
+      "no_decision": 5
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Proposal"
+     },
+     "expect": {
+      "lost": 23,
+      "no_decision": 3
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Procurement"
+     },
+     "expect": {
+      "lost": 23,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-SC-funnel",
+   "skill": "revops-stage-conversion",
+   "pattern": "how many deals reach each stage",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 that reached each stage or a later one: Product qualified 517; Discovery 377; Technical validation 311; Proposal 255; Procurement 229.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Product qualified"
+     },
+     "expect": {
+      "reached": 517,
+      "won": 206,
+      "advanced": 377
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Discovery"
+     },
+     "expect": {
+      "reached": 377,
+      "won": 206,
+      "advanced": 311
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Technical validation"
+     },
+     "expect": {
+      "reached": 311,
+      "won": 206,
+      "advanced": 255
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Proposal"
+     },
+     "expect": {
+      "reached": 255,
+      "won": 206,
+      "advanced": 229
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Procurement"
+     },
+     "expect": {
+      "reached": 229,
+      "won": 206
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-SC-stalled",
+   "skill": "revops-stage-conversion",
+   "pattern": "stalled deals",
+   "what": "The deals planted as stalled (150-220 days in one stage) should be in stalled_open_deals.csv.",
+   "records": [
+    "OP00893",
+    "OP00906",
+    "OP00946",
+    "OP00975",
+    "OP00994"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "stage-conversion/stalled_open_deals.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00893",
+      "OP00906",
+      "OP00946",
+      "OP00975",
+      "OP00994"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-QC-attainment",
+   "skill": "revops-quota-capacity",
+   "pattern": "bookings credited to each rep",
+   "what": "Won amounts 2025-12-01 to 2026-11-30 per rep, against the annual quota: Wim Stavden 196,200; Bex Ivelstead 143,100; Ines Stavwick 139,800; Vida Quenworth 127,400; Elin Ashwick 2,118,300; Nell Tarnridge 3,688,200; Pim Raskford 11,119,700.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Wim Stavden"
+     },
+     "expect": {
+      "credited": 196200,
+      "attainment": 0.327
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Bex Ivelstead"
+     },
+     "expect": {
+      "credited": 143100,
+      "attainment": 0.2385
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Ines Stavwick"
+     },
+     "expect": {
+      "credited": 139800,
+      "attainment": 0.233
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Vida Quenworth"
+     },
+     "expect": {
+      "credited": 127400,
+      "attainment": 0.2123
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Elin Ashwick"
+     },
+     "expect": {
+      "credited": 2118300,
+      "attainment": 2.3537
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Nell Tarnridge"
+     },
+     "expect": {
+      "credited": 3688200,
+      "attainment": 4.098
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Pim Raskford"
+     },
+     "expect": {
+      "credited": 11119700,
+      "attainment": 7.9426
+     },
+     "tol": 0.00011
     }
    ]
   }

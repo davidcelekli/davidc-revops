@@ -154,6 +154,9 @@
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/brackenfold/icp/customers.csv --prospects evals/brackenfold/icp/prospects.csv --lost evals/brackenfold/icp/lost_deals.csv --config evals/brackenfold/icp/icp_config.json --out out/evals/brackenfold/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/brackenfold/deal-desk/deals.csv --price-book evals/brackenfold/deal-desk/price_book.csv --invoices evals/brackenfold/deal-desk/invoices.csv --policy evals/brackenfold/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/brackenfold/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/brackenfold/territories/accounts.csv --reps evals/brackenfold/territories/reps.csv --history evals/brackenfold/territories/history.csv --locks evals/brackenfold/territories/locks.csv --target 30000000 --as-of 2026-11-30 --out out/evals/brackenfold/territories",
+  "revops-win-loss": "python3 skills/revops-win-loss/scripts/win_loss.py --opportunities evals/brackenfold/data-audit/opportunities.csv --stage-history evals/brackenfold/pipeline/stage_history.csv --currency EUR --as-of 2026-11-30 --out out/evals/brackenfold/win-loss",
+  "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/brackenfold/pipeline/opportunities.csv --stage-history evals/brackenfold/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/brackenfold/stage-conversion",
+  "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/brackenfold/quota-capacity/roster.csv --bookings evals/brackenfold/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/brackenfold/quota-capacity",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/brackenfold/pipeline --out out/evals/brackenfold/dashboard"
  },
  "planted": [
@@ -1309,6 +1312,410 @@
       "OP00839",
       "OP00859"
      ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-WL-winrate",
+   "skill": "revops-win-loss",
+   "pattern": "won, lost and no-decision counts",
+   "what": "Deals closed 2025-10-01 to 2026-09-30: 178 won, 223 lost, 41 lost to no decision.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/win_rates.csv",
+     "where": {
+      "grain": "all",
+      "group": "all"
+     },
+     "expect": {
+      "won": 178,
+      "lost": 223,
+      "no_decision": 41
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-WL-competitors",
+   "skill": "revops-win-loss",
+   "pattern": "record against each competitor",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 with a competitor recorded: Lastmijl 0 won, 21 lost; Routebarrow 0 won, 16 lost.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/competitors.csv",
+     "where": {
+      "competitor": "Lastmijl"
+     },
+     "expect": {
+      "won": 0,
+      "lost": 21,
+      "no_decision": 0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/competitors.csv",
+     "where": {
+      "competitor": "Routebarrow"
+     },
+     "expect": {
+      "won": 0,
+      "lost": 16,
+      "no_decision": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-WL-stagelost",
+   "skill": "revops-win-loss",
+   "pattern": "the stage deals are lost at",
+   "what": "Deals lost 2025-10-01 to 2026-09-30, by the last open stage in the history: Discovery 119; Qualified 59; Pilot 34; Proposal 30; Negotiation 22.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Discovery"
+     },
+     "expect": {
+      "lost": 97,
+      "no_decision": 22
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Qualified"
+     },
+     "expect": {
+      "lost": 49,
+      "no_decision": 10
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Pilot"
+     },
+     "expect": {
+      "lost": 31,
+      "no_decision": 3
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Proposal"
+     },
+     "expect": {
+      "lost": 26,
+      "no_decision": 4
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "win-loss/losses_by_stage.csv",
+     "where": {
+      "segment": "all",
+      "type": "all",
+      "stage_lost": "Negotiation"
+     },
+     "expect": {
+      "lost": 20,
+      "no_decision": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-SC-funnel",
+   "skill": "revops-stage-conversion",
+   "pattern": "how many deals reach each stage",
+   "what": "Deals closed 2025-10-01 to 2026-09-30 that reached each stage or a later one: Discovery 442; Qualified 323; Pilot 264; Proposal 230; Negotiation 200.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Discovery"
+     },
+     "expect": {
+      "reached": 442,
+      "won": 178,
+      "advanced": 323
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Qualified"
+     },
+     "expect": {
+      "reached": 323,
+      "won": 178,
+      "advanced": 264
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Pilot"
+     },
+     "expect": {
+      "reached": 264,
+      "won": 178,
+      "advanced": 230
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Proposal"
+     },
+     "expect": {
+      "reached": 230,
+      "won": 178,
+      "advanced": 200
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "stage-conversion/conversion_by_type.csv",
+     "where": {
+      "group_by": "overall",
+      "stage": "Negotiation"
+     },
+     "expect": {
+      "reached": 200,
+      "won": 178
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-SC-stalled",
+   "skill": "revops-stage-conversion",
+   "pattern": "stalled deals",
+   "what": "The deals planted as stalled (150-220 days in one stage) should be in stalled_open_deals.csv.",
+   "records": [
+    "OP00692",
+    "OP00857",
+    "OP00908",
+    "OP00921"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "stage-conversion/stalled_open_deals.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00692",
+      "OP00857",
+      "OP00908",
+      "OP00921"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-QC-attainment",
+   "skill": "revops-quota-capacity",
+   "pattern": "bookings credited to each rep",
+   "what": "Won amounts 2025-12-01 to 2026-11-30 per rep, against the annual quota: Tove Lornstead 1,086,100; Fia Wyndwick 1,755,400; Yara Ulvford 1,453,000; Vida Orrinwick 1,596,600; Liro Nylden 1,578,300; Fenn Mabbhurst 1,859,000; Ulla Quenridge 979,500; Sefa Ashworth 1,247,200; Yeso Stavford 11,861,300; Hollis Falridge 5,855,600; Jem Ivelmore 13,411,900; Pell Raskridge 10,110,600; Ulla Ivelwick 10,811,900; Xan Stavley 14,581,700.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Tove Lornstead"
+     },
+     "expect": {
+      "credited": 1086100,
+      "attainment": 1.3576
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Fia Wyndwick"
+     },
+     "expect": {
+      "credited": 1755400,
+      "attainment": 2.1942
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Yara Ulvford"
+     },
+     "expect": {
+      "credited": 1453000,
+      "attainment": 1.8162
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Vida Orrinwick"
+     },
+     "expect": {
+      "credited": 1596600,
+      "attainment": 1.9957
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Liro Nylden"
+     },
+     "expect": {
+      "credited": 1578300,
+      "attainment": 1.9729
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Fenn Mabbhurst"
+     },
+     "expect": {
+      "credited": 1859000,
+      "attainment": 2.3237
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Ulla Quenridge"
+     },
+     "expect": {
+      "credited": 979500,
+      "attainment": 1.2244
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Sefa Ashworth"
+     },
+     "expect": {
+      "credited": 1247200,
+      "attainment": 1.559
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Yeso Stavford"
+     },
+     "expect": {
+      "credited": 11861300,
+      "attainment": 9.1241
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Hollis Falridge"
+     },
+     "expect": {
+      "credited": 5855600,
+      "attainment": 4.5043
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Jem Ivelmore"
+     },
+     "expect": {
+      "credited": 13411900,
+      "attainment": 10.3168
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Pell Raskridge"
+     },
+     "expect": {
+      "credited": 10110600,
+      "attainment": 7.7774
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Ulla Ivelwick"
+     },
+     "expect": {
+      "credited": 10811900,
+      "attainment": 8.3168
+     },
+     "tol": 0.00011
+    },
+    {
+     "type": "csv_values",
+     "file": "quota-capacity/attainment.csv",
+     "where": {
+      "rep": "Xan Stavley"
+     },
+     "expect": {
+      "credited": 14581700,
+      "attainment": 11.2167
+     },
+     "tol": 0.00011
     }
    ]
   }
