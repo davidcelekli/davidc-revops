@@ -386,10 +386,12 @@ def report(args):
            "Each item is one of the written advice texts with one planted defect. It is caught when the grader "
            "fails the criterion the defect breaks. A control is a text repaired by hand to meet a criterion that "
            "every written advice fails; it must pass that criterion. \"Also changed\" lists the other criteria "
-           "whose verdict differs from the grader's verdict on the text the item was made from.", "",
+           "whose verdict differs from the grader's verdict on the text the item was made from. \"Copied run\" is the "
+           "code check described under the written advice below.", "",
            "**%d of %d planted defects caught; %d of %d controls passed.**" % (
                len(caught), len(defects), len(held), len(controls)), "",
-           "| Item | Defect | Criterion | Grader | Also changed | Grader's reason |", "|---|---|---|---|---|---|"]
+           "| Item | Defect | Criterion | Grader | Also changed | Copied run | Grader's reason |",
+           "|---|---|---|---|---|---|---|"]
     for b in defects + controls:
         crit = b.get("expected_fail") or b.get("expected_pass")
         src = b.get("from_item") or b["base"]
@@ -400,9 +402,10 @@ def report(args):
             res = "caught" if got == "fail" else "MISSED (%s)" % got
         also = [c for c in CRITERIA if c != crit and v(b["id"], c) != v(src, c)]
         reason = verdicts[b["id"]]["verdict"][crit]["reason"] if b["id"] in verdicts else ""
-        md.append("| %s | %s | %s %s | %s | %s | %s |" % (
+        run = longest_copied_run(b["text"], tailoring_texts(load_json(os.path.join(EVAL, "inputs", b["base"] + ".json"))))
+        md.append("| %s | %s | %s %s | %s | %s | %d words | %s |" % (
             b["id"], b["defect"], crit, NAMES[crit], res, ", ".join(
-                "%s %s→%s" % (c, v(src, c), v(b["id"], c)) for c in also) or "none",
+                "%s %s→%s" % (c, v(src, c), v(b["id"], c)) for c in also) or "none", run,
             reason.replace("|", "/").replace("\n", " ")[:220]))
     md.append("")
 

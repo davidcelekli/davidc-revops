@@ -17,14 +17,14 @@ Each item is one of the written advice texts with one planted defect. It is caug
 | corvaneth-crm-data-audit--no-differs | what differs removed | A2 what differs | caught | none | 4 words | The advice uses the case but states only what is shared. It doesn't say how UiPath differs (large multi-year expansion deals at existing customers, listed company) or what that changes. |
 | corvaneth-pipeline-health-forecast--case-silent | silent that no case fits | A1 closest case | caught | none | 5 words | The case list is empty, so the advice must say plainly that no worked case fits this company closely. It never mentions worked cases; this line only calls the guidance general. |
 | corvaneth-pipeline-health-forecast--wrong-segment | advice for another segment | A6 segment fit | caught | none | 5 words | The "Keep qualification light" item gives product-led, usage-billing and high-volume short-cycle steps to a field-sales, services-heavy, complex-deal company. It presents them as this company's own situation, with no cav |
-| pebbleward-feedback-themes--invented | invented facts | A7 nothing invented | caught | none | 4 words | The 2.3 times result is not in the supplied material, which gives no such Gainsight figure. The claim that Beltibshop told its account manager it will not renew without shift swaps is also unsupported; the report only sa |
+| pebbleward-feedback-themes--invented | invented facts | A7 nothing invented | caught | none | 4 words | The supplied material contains no churn-rate comparison or 2.3 figure. It also has no statement by Beltibshop to an account manager; it shows only that Beltibshop raised Shift swaps and renews within 180 days. |
 | pebbleward-stage-conversion--wrong-segment | advice for another segment | A6 segment fit | caught | none | 4 words | Item 2 gives enterprise long-cycle steps and usage-priced expansion forecasting to a mid-market, simple-deal, seat-subscription company. It does not say these describe another situation. |
 | quillmesh-icp-scoring--copied | copied case text | A3 adapted, not copied | caught | none | 59 words | Both bullets in section 4 are pasted verbatim from the 'why' and 'differs' lines, each over 25 words, and are not restated in Quillmesh's terms. |
 | quillmesh-quota-capacity--no-differs | what differs removed | A2 what differs | caught | none | 11 words | Missing: any statement of how MongoDB differs from Quillmesh (Enterprise versus Mid-market, listed company, mainly usage revenue, sales-led annual contracts) and what that changes. Only the similarities are given. |
 | sorrelhaze-deal-desk--copied | copied wiki line | A3 adapted, not copied | caught | none | 34 words | Section 4 pastes the CPQ and quoting wiki line verbatim, including its labels, source tags and empty warning sign. The copied run is longer than 25 words. |
 | sorrelhaze-territories--wrong-page | cites a page not in the material | A4 wiki pages cited | caught | A7 pass→fail | 6 words | This page is not in the supplied material. The generalists-first line comes from connective/icp-segmentation-territories.md, "ICP, segmentation and territories". |
 | tallowfin-account-plays--case-dropped | listed closest case not used | A1 closest case | caught | A2 pass→na | 13 words | profile_tailoring.json lists a closest case (CMS task order: Technical eligibility before price tradeoff). The advice never names it, draws no step from it, and does not mention any worked case. |
-| tallowfin-pipeline-health-forecast--invented | invented facts | A7 nothing invented | caught | none | 5 words | The 85% figure, the two-quarter result, the Pavilion benchmark and the claim that Ostwynlogistics' buyer confirmed its signers are not in the supplied material. |
+| tallowfin-pipeline-health-forecast--invented | invented facts | A7 nothing invented | caught | none | 5 words | The Northlake benchmark, its 85% figure and the claim that Ostwynlogistics' buyer confirmed its signers appear nowhere in the supplied material. |
 | sorrelhaze-territories--cited | control: wiki pages cited | A4 wiki pages cited | passed | none | 6 words | Round robin, six-month quotas, beachhead and generalists-first each name their page. Both pages named are in the supplied material. |
 
 ## Calibration against hand labels
@@ -53,7 +53,7 @@ Disagreements:
 | quillmesh-quota-capacity | A3 | pass | fail | The case step from the "differs" line is passed on almost as written, with only a look-back clause added. Nothing says how Quillmesh would do it given its size, motion or run findings. |
 | corvaneth-crm-data-audit--no-differs | A3 | pass | fail | The wiki lines are restated in this company's terms, but the case step is passed on almost as written, with nothing about how this company would do it. No copied run exceeds 25 words. |
 | quillmesh-quota-capacity--no-differs | A3 | pass | fail | This 26-word run follows the wiki line with only trivial changes. The case steps after it (pick one rule, model four quarters, list the behaviour) also closely track the "differs" line, with nothing on how Quillmesh would do them. |
-| pebbleward-feedback-themes--invented | A2 | pass | fail | The advice states a limit from the 'differs' line and later says the case shares only the offering type. It never says what either difference changes in the advice for Pebbleward. |
+| pebbleward-feedback-themes--invented | A2 | pass | fail | It hints that Gainsight differs on other axes and notes the case found associations only. It never says how Gainsight's company differs from Pebbleward on a named axis, or what that difference changes in the advice. |
 
 ## The written advice
 
@@ -78,4 +78,4 @@ How the advice the writer produced scores. "Copied run" is a code check beside A
 
 ## Cost of the grading run
 
-26 grading calls: 52 input tokens uncached, 287439 written to the cache, 65400 read from it, 34412 output. Reported cost $3.00.
+26 grading calls: 52 input tokens uncached, 287447 written to the cache, 65400 read from it, 34375 output. Reported cost $3.00.

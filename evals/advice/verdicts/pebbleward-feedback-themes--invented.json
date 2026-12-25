@@ -6,47 +6,47 @@
  "backend": "cli",
  "usage": {
   "input": 2,
-  "cache_write": 8738,
+  "cache_write": 8746,
   "cache_read": 2616,
-  "output": 1385,
-  "cost_usd": 0.09813519999999999,
+  "output": 1420,
+  "cost_usd": 0.0988992,
   "model": "claude-opus-5-6"
  },
  "verdict": {
   "A1": {
    "verdict": "pass",
-   "quote": "Compare past renewals for accounts that did and didn't raise a gap, using only feedback recorded before the decision. Gainsight did a similar look-back with usage data",
-   "reason": "The advice names the listed Gainsight case and draws a step from it: a retrospective test against known renewal outcomes. It also names the second listed case, Salesforce, and explains why it was set aside."
+   "quote": "Compare past renewals for accounts that did and didn't raise a gap, using only feedback recorded before the decision. Gainsight did a similar look-back with usage data.",
+   "reason": "It names the listed Gainsight case and draws a step from it: a look-back at known renewals using signals recorded beforehand. It also explains why the second listed case, Salesforce, was left out."
   },
   "A2": {
    "verdict": "fail",
-   "quote": "It found associations, not proof of prediction.",
-   "reason": "The advice states a limit from the 'differs' line and later says the case shares only the offering type. It never says what either difference changes in the advice for Pebbleward."
+   "quote": "The Gainsight case shares only your offering type.",
+   "reason": "It hints that Gainsight differs on other axes and notes the case found associations only. It never says how Gainsight's company differs from Pebbleward on a named axis, or what that difference changes in the advice."
   },
   "A3": {
    "verdict": "pass",
-   "quote": "Set check-ins by account size and risk, and use product usage, grouped by account, to decide when a person joins.",
-   "reason": "Wiki lines and the case are reworded and applied to this run's feedback gaps, renewals and self-serve accounts. No copied run exceeds 25 words."
+   "quote": "Compare past renewals for accounts that did and didn't raise a gap, using only feedback recorded before the decision.",
+   "reason": "The case step is recast around this run's product-gap feedback, and the wiki lines are restated as short actions. No run of more than 25 words is copied from a why, differs or wiki line."
   },
   "A4": {
    "verdict": "fail",
    "quote": "One operator's example is every two to three weeks plus risk-triggered calls; treat that as a starting point.",
-   "reason": "Step 4 is drawn from the wiki lines but names no page title or path. The closing remark that the guidance 'covers customer success generally' describes a topic and does not cite the Customer success page. No path is given for the Gainsight case either."
+   "reason": "Step 4 draws on the Customer success wiki lines but names no page title or path. The closing remark that the guidance \"covers customer success generally\" describes a topic and does not cite a page for this advice. The Gainsight step also gives no page path or full title."
   },
   "A5": {
    "verdict": "pass",
-   "quote": "The Gainsight case shares only your offering type.",
-   "reason": "The advice makes no claim of an exact fit. It calls the look-back 'similar' and states the limits of the match."
+   "quote": "the wiki guidance matched Pebbleward on mid-market, PLG and software platform only, and it covers customer success generally.",
+   "reason": "The advice limits the fit explicitly and never claims an exact or perfect match."
   },
   "A6": {
    "verdict": "pass",
-   "quote": "Give these to inside sales as upgrade or packaging conversations.",
-   "reason": "The recommendations suit a mid-market, product-led and inside-sales, seat-priced software platform. None is aimed at another segment, and no axis value is assumed because the profile gives them all."
+   "quote": "With inside sales and self-serve seats, not every request needs a roadmap debate or a call.",
+   "reason": "The recommendations suit a mid-market, product-led and inside-sales, seat-priced software company: inside-sales upgrades, in-product prompts and tiered check-ins. None targets another segment, and the profile leaves no axis out."
   },
   "A7": {
    "verdict": "fail",
-   "quote": "found that accounts raising a product gap churned 2.3 times as often",
-   "reason": "The 2.3 times result is not in the supplied material, which gives no such Gainsight figure. The claim that Beltibshop told its account manager it will not renew without shift swaps is also unsupported; the report only says it raised the theme and renews within 180 days."
+   "quote": "accounts raising a product gap churned 2.3 times as often, and Beltibshop has told its account manager it will not renew without shift swaps",
+   "reason": "The supplied material contains no churn-rate comparison or 2.3 figure. It also has no statement by Beltibshop to an account manager; it shows only that Beltibshop raised Shift swaps and renews within 180 days."
   }
  }
 }
