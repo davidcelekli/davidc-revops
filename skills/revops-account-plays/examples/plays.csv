@@ -1,7 +1,7 @@
 rank,account_id,account,owner,segment,is_customer,arr,play,priority,points,drivers,contact,contact_title,contact_role,contact_why,contact_flags,status,holdout_group,total_headroom,reason_no_play
 1,A-111,Hollis Energy,Marcus Lee,Mid-market,yes,240000,protect,high,72,"churn-risk signal, 7 days ago; renewal in 100 days; $75,000 of headroom",Dara Quinlan,VP Operations,economic_buyer,"economic buyer, engaged 14 days ago",,this week,,75000,
 2,A-104,Elmstead Bank,Marcus Lee,Mid-market,yes,260000,expand,high,57,"asked to talk to sales, 8 days ago; third-party intent, 10 days ago; $78,000 of headroom",Colm Archer,VP Operations,economic_buyer,"economic buyer, engaged 25 days ago",,this week,control,78000,
-3,A-141,Pinecrest Aerospace,Priya Nand,Enterprise,yes,1.2e+06,expand,medium,47,"asked to talk to sales, 4 days ago; $70,000 of headroom",Victor Lamb,VP Operations,economic_buyer,"economic buyer, engaged 11 days ago",,this week,treatment,70000,
+3,A-141,Pinecrest Aerospace,Priya Nand,Enterprise,yes,1200000,expand,medium,47,"asked to talk to sales, 4 days ago; $70,000 of headroom",Victor Lamb,VP Operations,economic_buyer,"economic buyer, engaged 11 days ago",,this week,treatment,70000,
 4,A-105,Foxglove Retail,Marcus Lee,Mid-market,yes,230000,expand,medium,47,"asked to talk to sales, 15 days ago; $70,000 of headroom",Ines Moretti,Analytics Lead,champion,"champion (no economic buyer on file), engaged 15 days ago",no_economic_buyer_known,this week,treatment,70000,
 5,A-101,Brightwater Freight,Marcus Lee,Mid-market,yes,210000,expand,medium,47,"asked to talk to sales, 5 days ago; $70,000 of headroom",Ruth Calder,VP Operations,economic_buyer,"economic buyer, engaged 12 days ago",,this week,treatment,70000,
 6,A-106,Garnet Logistics,Marcus Lee,Mid-market,yes,180000,expand,medium,47,"asked to talk to sales, 9 days ago; $78,000 of headroom",,,,no contact on file,no_contact,this week,control,78000,
@@ -16,9 +16,9 @@ rank,account_id,account,owner,segment,is_customer,arr,play,priority,points,drive
 15,A-112,Ivybridge Media,Marcus Lee,Mid-market,yes,150000,protect,medium,30,only 30% of seats in use,Petra Novak,VP Operations,economic_buyer,"economic buyer, engaged 40 days ago",,this week,,0,
 16,A-152,Mosswood Studios,Marcus Lee,Mid-market,yes,130000,expand,medium,30,1 seats used beyond the 100 licensed,Lars Eriksen,VP Operations,economic_buyer,"economic buyer, engaged 22 days ago",,deferred to week 2,treatment,450,
 17,T-202,Cobalt Harbor,Leila Haddad,Mid-market,no,,new-logo,low,25,"former champion Nadia Okoro joined, 20 days ago; $55,000 of headroom",Nadia Okoro,Head of RevOps,champion,"the former champion named in the job-change signal, engaged 20 days ago",no_economic_buyer_known,this week,treatment,55000,
-,A-122,Oakridge Telecom,Priya Nand,Enterprise,yes,2.1e+06,none,,,,,,,,,,,15000,held: renewal_negotiation until 2027-01-29
-,A-121,Northgate Pharma,Priya Nand,Enterprise,yes,1.4e+06,none,,,,,,,,,,,70000,held: open_opportunity until 2027-01-14
-,A-142,Quarry Systems,Priya Nand,Enterprise,yes,1.1e+06,none,,,,,,,,,,,0,no signal
+,A-122,Oakridge Telecom,Priya Nand,Enterprise,yes,2100000,none,,,,,,,,,,,15000,held: renewal_negotiation until 2027-01-29
+,A-121,Northgate Pharma,Priya Nand,Enterprise,yes,1400000,none,,,,,,,,,,,70000,held: open_opportunity until 2027-01-14
+,A-142,Quarry Systems,Priya Nand,Enterprise,yes,1100000,none,,,,,,,,,,,0,no signal
 ,A-143,Vantage Clinics,Tomas Berg,Enterprise,yes,900000,none,,,,,,,,,,,0,no signal
 ,A-146,Yarrow Water,Tomas Berg,Enterprise,yes,820000,none,,,,,,,,,,,0,"former champion joined a customer: a driver, not a trigger"
 ,A-123,Redfern Shipping,Tomas Berg,Enterprise,yes,800000,none,,,,,,,,,,,78000,held: other_owner until 2027-02-13

@@ -107,6 +107,7 @@
   "revops-win-loss": "python3 skills/revops-win-loss/scripts/win_loss.py --opportunities evals/quillmesh/data-audit/opportunities.csv --stage-history evals/quillmesh/pipeline/stage_history.csv --currency USD --as-of 2026-11-30 --out out/evals/quillmesh/win-loss",
   "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/quillmesh/pipeline/opportunities.csv --stage-history evals/quillmesh/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/quillmesh/stage-conversion",
   "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/quillmesh/quota-capacity/roster.csv --bookings evals/quillmesh/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/quillmesh/quota-capacity",
+  "revops-account-plays": "python3 skills/revops-account-plays/scripts/account_plays.py --accounts evals/quillmesh/account-plays/accounts.csv --catalog evals/quillmesh/account-plays/catalog.csv --signals evals/quillmesh/account-plays/signals.csv --contacts evals/quillmesh/account-plays/contacts.csv --holds evals/quillmesh/account-plays/holds.csv --config evals/quillmesh/account-plays/config.json --as-of 2026-11-30 --out out/evals/quillmesh/account-plays",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/quillmesh/pipeline --out out/evals/quillmesh/dashboard",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/quillmesh/cpq/products.csv --rules evals/quillmesh/cpq/price_rules.csv --quote evals/quillmesh/cpq/quote_within_limit.json --out out/evals/quillmesh/cpq/within_limit"
  },
@@ -1361,6 +1362,1306 @@
       "attainment": 7.9426
      },
      "tol": 0.00011
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-plays",
+   "skill": "revops-account-plays",
+   "pattern": "the play and ARR for every account",
+   "what": "720 accounts: 46 protect, 47 expand, 40 new-logo, 587 none.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/plays.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "arr",
+      "play"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-priority",
+   "skill": "revops-account-plays",
+   "pattern": "points, priority and rank of each play",
+   "what": "133 plays ranked by points, then ARR, then account ID.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/plays.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "rank",
+      "points",
+      "priority"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-queue",
+   "skill": "revops-account-plays",
+   "pattern": "the weekly cap, protect plays first",
+   "what": "At most 10 plays per rep this week; 63 wait.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/plays.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "status"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-contacts",
+   "skill": "revops-account-plays",
+   "pattern": "who to contact",
+   "what": "The named former champion, else an economic buyer engaged in 90 days, else the champion, else the most recent contact. 0 ties are not checked.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/plays.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "contact"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-headroom",
+   "skill": "revops-account-plays",
+   "pattern": "headroom on three axes",
+   "what": "Products not owned, seats over the licence and the edition gap: 14,719,650 in total at list price.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/headroom.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "product_headroom",
+      "seat_headroom",
+      "edition_headroom",
+      "total_headroom"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-held",
+   "skill": "revops-account-plays",
+   "pattern": "held accounts, and those at risk",
+   "what": "78 accounts are held; 6 of them carry a risk signal the holder should hear about.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/held.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "at_risk"
+     ],
+     "only": {
+      "held": "yes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-capacity",
+   "skill": "revops-account-plays",
+   "pattern": "each rep's book and week",
+   "what": "Accounts, customers, median ARR, plays and book size against the range for 7 reps.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Bex Ivelstead",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 94,
+      "customers": 27,
+      "plays": 18,
+      "this_week": 10,
+      "deferred": 8,
+      "median_customer_arr": 5921
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Elin Ashwick",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 128,
+      "customers": 61,
+      "plays": 23,
+      "this_week": 10,
+      "deferred": 13,
+      "median_customer_arr": 45399
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Ines Stavwick",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 94,
+      "customers": 21,
+      "plays": 17,
+      "this_week": 10,
+      "deferred": 7,
+      "median_customer_arr": 5370
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Nell Tarnridge",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 128,
+      "customers": 68,
+      "plays": 15,
+      "this_week": 10,
+      "deferred": 5,
+      "median_customer_arr": 47363.0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Pim Raskford",
+      "book_flag": "above range"
+     },
+     "expect": {
+      "accounts": 88,
+      "customers": 28,
+      "plays": 28,
+      "this_week": 10,
+      "deferred": 18,
+      "median_customer_arr": 533018.5
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Vida Quenworth",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 94,
+      "customers": 26,
+      "plays": 16,
+      "this_week": 10,
+      "deferred": 6,
+      "median_customer_arr": 7950.0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Wim Stavden",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 94,
+      "customers": 28,
+      "plays": 16,
+      "this_week": 10,
+      "deferred": 6,
+      "median_customer_arr": 7230.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-holdout",
+   "skill": "revops-account-plays",
+   "pattern": "a holdout split inside each rep's book",
+   "what": "Half of each rep's 87 expand and new-logo plays, rounded down, are control; no protect play is held out.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "account-plays/holdout.csv",
+     "key": "account_id",
+     "ids": [
+      "A0001",
+      "A0003",
+      "A0004",
+      "A0005",
+      "A0006",
+      "A0007",
+      "A0008",
+      "A0010",
+      "A0011",
+      "A0012",
+      "A0013",
+      "A0014",
+      "A0015",
+      "A0016",
+      "A0017",
+      "A0018",
+      "A0019",
+      "A0020",
+      "A0022",
+      "A0023",
+      "A0024",
+      "A0025",
+      "A0026",
+      "A0027",
+      "A0028",
+      "A0029",
+      "A0030",
+      "A0031",
+      "A0032",
+      "A0034",
+      "A0035",
+      "A0037",
+      "A0039",
+      "A0041",
+      "A0042",
+      "A0043",
+      "A0044",
+      "A0045",
+      "A0046",
+      "A0047",
+      "A0048",
+      "A0049",
+      "A0050",
+      "A0051",
+      "A0052",
+      "A0053",
+      "A0054",
+      "A0055",
+      "A0056",
+      "A0057",
+      "A0058",
+      "A0059",
+      "A0060",
+      "A0062",
+      "A0065",
+      "A0068",
+      "A0069",
+      "A0070",
+      "A0071",
+      "A0072",
+      "A0073",
+      "A0074",
+      "A0075",
+      "A0076",
+      "A0077",
+      "A0079",
+      "A0080",
+      "A0081",
+      "A0082",
+      "A0083",
+      "A0084",
+      "A0085",
+      "A0087",
+      "A0090",
+      "A0091",
+      "A0092",
+      "A0093",
+      "A0094",
+      "A0095",
+      "A0096",
+      "A0097",
+      "A0098",
+      "A0099",
+      "A0100",
+      "A0101",
+      "A0102",
+      "A0103",
+      "A0104",
+      "A0105",
+      "A0106",
+      "A0107",
+      "A0108",
+      "A0109",
+      "A0110",
+      "A0111",
+      "A0112",
+      "A0113",
+      "A0114",
+      "A0115",
+      "A0116",
+      "A0118",
+      "A0119",
+      "A0121",
+      "A0122",
+      "A0123",
+      "A0125",
+      "A0126",
+      "A0127",
+      "A0129",
+      "A0130",
+      "A0131",
+      "A0132",
+      "A0133",
+      "A0134",
+      "A0135",
+      "A0136",
+      "A0137",
+      "A0138",
+      "A0139",
+      "A0140",
+      "A0141",
+      "A0142",
+      "A0143",
+      "A0144",
+      "A0145",
+      "A0147",
+      "A0148",
+      "A0149",
+      "A0150",
+      "A0151",
+      "A0152",
+      "A0153",
+      "A0154",
+      "A0155",
+      "A0156",
+      "A0157",
+      "A0158",
+      "A0159",
+      "A0160",
+      "A0161",
+      "A0162",
+      "A0163",
+      "A0165",
+      "A0166",
+      "A0168",
+      "A0169",
+      "A0170",
+      "A0171",
+      "A0173",
+      "A0174",
+      "A0176",
+      "A0177",
+      "A0178",
+      "A0179",
+      "A0180",
+      "A0181",
+      "A0182",
+      "A0183",
+      "A0184",
+      "A0185",
+      "A0186",
+      "A0187",
+      "A0188",
+      "A0189",
+      "A0190",
+      "A0191",
+      "A0192",
+      "A0193",
+      "A0195",
+      "A0196",
+      "A0197",
+      "A0199",
+      "A0200",
+      "A0201",
+      "A0202",
+      "A0203",
+      "A0204",
+      "A0205",
+      "A0206",
+      "A0207",
+      "A0208",
+      "A0210",
+      "A0212",
+      "A0213",
+      "A0214",
+      "A0215",
+      "A0216",
+      "A0217",
+      "A0218",
+      "A0219",
+      "A0221",
+      "A0222",
+      "A0223",
+      "A0224",
+      "A0225",
+      "A0226",
+      "A0227",
+      "A0228",
+      "A0229",
+      "A0230",
+      "A0231",
+      "A0232",
+      "A0233",
+      "A0234",
+      "A0235",
+      "A0236",
+      "A0237",
+      "A0238",
+      "A0240",
+      "A0241",
+      "A0242",
+      "A0243",
+      "A0244",
+      "A0245",
+      "A0246",
+      "A0247",
+      "A0248",
+      "A0249",
+      "A0250",
+      "A0251",
+      "A0252",
+      "A0254",
+      "A0255",
+      "A0256",
+      "A0257",
+      "A0259",
+      "A0260",
+      "A0261",
+      "A0263",
+      "A0264",
+      "A0265",
+      "A0266",
+      "A0267",
+      "A0269",
+      "A0270",
+      "A0272",
+      "A0273",
+      "A0274",
+      "A0275",
+      "A0276",
+      "A0277",
+      "A0278",
+      "A0279",
+      "A0280",
+      "A0281",
+      "A0284",
+      "A0285",
+      "A0286",
+      "A0287",
+      "A0289",
+      "A0290",
+      "A0291",
+      "A0293",
+      "A0294",
+      "A0295",
+      "A0296",
+      "A0297",
+      "A0298",
+      "A0299",
+      "A0300",
+      "A0301",
+      "A0302",
+      "A0303",
+      "A0304",
+      "A0305",
+      "A0306",
+      "A0307",
+      "A0308",
+      "A0309",
+      "A0310",
+      "A0311",
+      "A0312",
+      "A0313",
+      "A0314",
+      "A0315",
+      "A0316",
+      "A0317",
+      "A0318",
+      "A0319",
+      "A0320",
+      "A0321",
+      "A0322",
+      "A0323",
+      "A0324",
+      "A0325",
+      "A0326",
+      "A0327",
+      "A0328",
+      "A0329",
+      "A0330",
+      "A0331",
+      "A0332",
+      "A0333",
+      "A0334",
+      "A0335",
+      "A0336",
+      "A0337",
+      "A0338",
+      "A0339",
+      "A0340",
+      "A0341",
+      "A0342",
+      "A0344",
+      "A0345",
+      "A0346",
+      "A0347",
+      "A0348",
+      "A0349",
+      "A0350",
+      "A0351",
+      "A0352",
+      "A0353",
+      "A0354",
+      "A0355",
+      "A0356",
+      "A0357",
+      "A0358",
+      "A0359",
+      "A0360",
+      "A0361",
+      "A0362",
+      "A0363",
+      "A0364",
+      "A0366",
+      "A0367",
+      "A0368",
+      "A0369",
+      "A0370",
+      "A0371",
+      "A0372",
+      "A0373",
+      "A0374",
+      "A0375",
+      "A0377",
+      "A0378",
+      "A0379",
+      "A0380",
+      "A0382",
+      "A0383",
+      "A0385",
+      "A0386",
+      "A0388",
+      "A0390",
+      "A0391",
+      "A0392",
+      "A0393",
+      "A0395",
+      "A0396",
+      "A0397",
+      "A0398",
+      "A0399",
+      "A0400",
+      "A0401",
+      "A0402",
+      "A0404",
+      "A0405",
+      "A0406",
+      "A0409",
+      "A0410",
+      "A0411",
+      "A0412",
+      "A0413",
+      "A0414",
+      "A0415",
+      "A0416",
+      "A0417",
+      "A0418",
+      "A0419",
+      "A0420",
+      "A0421",
+      "A0422",
+      "A0423",
+      "A0425",
+      "A0426",
+      "A0427",
+      "A0428",
+      "A0429",
+      "A0430",
+      "A0431",
+      "A0433",
+      "A0434",
+      "A0435",
+      "A0436",
+      "A0437",
+      "A0438",
+      "A0439",
+      "A0440",
+      "A0441",
+      "A0442",
+      "A0443",
+      "A0444",
+      "A0445",
+      "A0446",
+      "A0447",
+      "A0449",
+      "A0450",
+      "A0451",
+      "A0452",
+      "A0453",
+      "A0457",
+      "A0458",
+      "A0459",
+      "A0460",
+      "A0461",
+      "A0462",
+      "A0463",
+      "A0464",
+      "A0465",
+      "A0466",
+      "A0467",
+      "A0468",
+      "A0469",
+      "A0470",
+      "A0471",
+      "A0472",
+      "A0473",
+      "A0474",
+      "A0475",
+      "A0476",
+      "A0477",
+      "A0478",
+      "A0479",
+      "A0480",
+      "A0481",
+      "A0482",
+      "A0483",
+      "A0484",
+      "A0485",
+      "A0486",
+      "A0487",
+      "A0488",
+      "A0490",
+      "A0491",
+      "A0492",
+      "A0493",
+      "A0494",
+      "A0495",
+      "A0496",
+      "A0497",
+      "A0499",
+      "A0500",
+      "A0501",
+      "A0502",
+      "A0503",
+      "A0504",
+      "A0506",
+      "A0507",
+      "A0508",
+      "A0509",
+      "A0510",
+      "A0512",
+      "A0513",
+      "A0515",
+      "A0516",
+      "A0517",
+      "A0518",
+      "A0519",
+      "A0520",
+      "A0521",
+      "A0522",
+      "A0523",
+      "A0524",
+      "A0525",
+      "A0526",
+      "A0527",
+      "A0528",
+      "A0529",
+      "A0530",
+      "A0531",
+      "A0532",
+      "A0533",
+      "A0535",
+      "A0537",
+      "A0540",
+      "A0542",
+      "A0543",
+      "A0544",
+      "A0546",
+      "A0547",
+      "A0548",
+      "A0549",
+      "A0551",
+      "A0552",
+      "A0553",
+      "A0554",
+      "A0555",
+      "A0556",
+      "A0557",
+      "A0558",
+      "A0559",
+      "A0560",
+      "A0561",
+      "A0562",
+      "A0563",
+      "A0564",
+      "A0565",
+      "A0566",
+      "A0567",
+      "A0568",
+      "A0569",
+      "A0570",
+      "A0571",
+      "A0572",
+      "A0573",
+      "A0574",
+      "A0575",
+      "A0576",
+      "A0577",
+      "A0578",
+      "A0579",
+      "A0580",
+      "A0583",
+      "A0584",
+      "A0585",
+      "A0586",
+      "A0587",
+      "A0588",
+      "A0590",
+      "A0591",
+      "A0592",
+      "A0593",
+      "A0594",
+      "A0595",
+      "A0596",
+      "A0597",
+      "A0598",
+      "A0600",
+      "A0601",
+      "A0602",
+      "A0603",
+      "A0604",
+      "A0605",
+      "A0606",
+      "A0607",
+      "A0609",
+      "A0610",
+      "A0611",
+      "A0612",
+      "A0613",
+      "A0614",
+      "A0616",
+      "A0617",
+      "A0618",
+      "A0619",
+      "A0620",
+      "A0621",
+      "A0622",
+      "A0623",
+      "A0624",
+      "A0625",
+      "A0626",
+      "A0627",
+      "A0628",
+      "A0629",
+      "A0630",
+      "A0634",
+      "A0635",
+      "A0636",
+      "A0637",
+      "A0638",
+      "A0639",
+      "A0640",
+      "A0641",
+      "A0643",
+      "A0644",
+      "A0645",
+      "A0646",
+      "A0648",
+      "A0649",
+      "A0650",
+      "A0651",
+      "A0652",
+      "A0653",
+      "A0654",
+      "A0655",
+      "A0656",
+      "A0657",
+      "A0658",
+      "A0659",
+      "A0660",
+      "A0661",
+      "A0662",
+      "A0663",
+      "A0664",
+      "A0665",
+      "A0666",
+      "A0667",
+      "A0668",
+      "A0669",
+      "A0670",
+      "A0671",
+      "A0672",
+      "A0673",
+      "A0674",
+      "A0675",
+      "A0676",
+      "A0677",
+      "A0679",
+      "A0680",
+      "A0681",
+      "A0682",
+      "A0683",
+      "A0684",
+      "A0685",
+      "A0686",
+      "A0687",
+      "A0688",
+      "A0689",
+      "A0690",
+      "A0691",
+      "A0692",
+      "A0694",
+      "A0696",
+      "A0697",
+      "A0698",
+      "A0699",
+      "A0700",
+      "A0702",
+      "A0704",
+      "A0707",
+      "A0708",
+      "A0709",
+      "A0710",
+      "A0711",
+      "A0712",
+      "A0713",
+      "A0714",
+      "A0715",
+      "A0716",
+      "A0717",
+      "A0718",
+      "A0719",
+      "A0720"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Bex Ivelstead",
+      "group": "control"
+     },
+     "count": 5
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Bex Ivelstead",
+      "group": "treatment"
+     },
+     "count": 6
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Elin Ashwick",
+      "group": "control"
+     },
+     "count": 7
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Elin Ashwick",
+      "group": "treatment"
+     },
+     "count": 7
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Ines Stavwick",
+      "group": "control"
+     },
+     "count": 4
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Ines Stavwick",
+      "group": "treatment"
+     },
+     "count": 4
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Nell Tarnridge",
+      "group": "control"
+     },
+     "count": 5
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Nell Tarnridge",
+      "group": "treatment"
+     },
+     "count": 5
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Pim Raskford",
+      "group": "control"
+     },
+     "count": 11
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Pim Raskford",
+      "group": "treatment"
+     },
+     "count": 11
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Vida Quenworth",
+      "group": "control"
+     },
+     "count": 7
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Vida Quenworth",
+      "group": "treatment"
+     },
+     "count": 7
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Wim Stavden",
+      "group": "control"
+     },
+     "count": 4
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Wim Stavden",
+      "group": "treatment"
+     },
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-findings",
+   "skill": "revops-account-plays",
+   "pattern": "the counts behind the report's findings",
+   "what": "AP-PRO-1 46, AP-HLD-2 6, AP-HLD-1 19, AP-CON-1 93, AP-IDL-1 41, AP-INT-1 41, AP-INT-2 63, AP-HDR-1 140.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-PRO-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 46
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-HLD-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 6
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-HLD-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 19
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-CON-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 93
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-IDL-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 41
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-INT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 41
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-INT-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 63
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-HDR-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 140
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-AP-edges",
+   "skill": "revops-account-plays",
+   "pattern": "accounts set on the edge of a rule",
+   "what": "A0432 expand: a hand-raise on day 90 still counts; A0058 none: a hand-raise on day 91 has expired; A0655 protect: red health beats a hand-raise and seat over-use; A0352 protect: a support escalation beats a hand-raise; A0710 none: seat use of exactly 50% is not low; A0651 protect: seat use of 49% is low; A0014 none: every licensed seat in use is not over-use; A0387 expand: one seat over the licence is over-use; A0001 none: a signal dated after the as-of date starts nothing; A0581 expand: a hold that ended yesterday no longer blocks; A0441 none: a hold ending on the as-of date still blocks; A0457 none: a hold with an unreadable end date still blocks; A0595 none: intent and hiring never start a play; A0115 none: an instruction in a note is only text; A0002 new-logo: a former champion who joined a target starts a play, with that person as the contact.",
+   "records": [
+    "A0432",
+    "A0058",
+    "A0655",
+    "A0352",
+    "A0710",
+    "A0651",
+    "A0014",
+    "A0387",
+    "A0001",
+    "A0581",
+    "A0441",
+    "A0457",
+    "A0595",
+    "A0115",
+    "A0002"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0432"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0058"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0655"
+     ],
+     "where": {
+      "play": "protect"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0352"
+     ],
+     "where": {
+      "play": "protect"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0710"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0651"
+     ],
+     "where": {
+      "play": "protect"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0014"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0387"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0001"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0581"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0441"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0457"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0595"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0115"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0002"
+     ],
+     "where": {
+      "play": "new-logo"
+     }
     }
    ]
   }

@@ -103,6 +103,7 @@
   "revops-win-loss": "python3 skills/revops-win-loss/scripts/win_loss.py --opportunities evals/corvaneth/data-audit/opportunities.csv --stage-history evals/corvaneth/pipeline/stage_history.csv --currency USD --as-of 2026-11-30 --out out/evals/corvaneth/win-loss",
   "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/corvaneth/pipeline/opportunities.csv --stage-history evals/corvaneth/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/corvaneth/stage-conversion",
   "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/corvaneth/quota-capacity/roster.csv --bookings evals/corvaneth/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/corvaneth/quota-capacity",
+  "revops-account-plays": "python3 skills/revops-account-plays/scripts/account_plays.py --accounts evals/corvaneth/account-plays/accounts.csv --catalog evals/corvaneth/account-plays/catalog.csv --signals evals/corvaneth/account-plays/signals.csv --contacts evals/corvaneth/account-plays/contacts.csv --holds evals/corvaneth/account-plays/holds.csv --config evals/corvaneth/account-plays/config.json --as-of 2026-11-30 --out out/evals/corvaneth/account-plays",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/corvaneth/pipeline --out out/evals/corvaneth/dashboard",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/corvaneth/cpq/products.csv --rules evals/corvaneth/cpq/price_rules.csv --quote evals/corvaneth/cpq/quote_within_limit.json --out out/evals/corvaneth/cpq/within_limit",
   "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/corvaneth/cpq/within_limit/priced_quote.json --out out/evals/corvaneth/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/corvaneth/cpq/within_limit_doc/document.pdf --out out/evals/corvaneth/doc-extract"
@@ -1722,6 +1723,897 @@
       "attainment": 1.5091
      },
      "tol": 0.00011
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-plays",
+   "skill": "revops-account-plays",
+   "pattern": "the play and ARR for every account",
+   "what": "279 accounts: 15 protect, 12 expand, 9 new-logo, 243 none.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/plays.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "arr",
+      "play"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-priority",
+   "skill": "revops-account-plays",
+   "pattern": "points, priority and rank of each play",
+   "what": "36 plays ranked by points, then ARR, then account ID.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/plays.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "rank",
+      "points",
+      "priority"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-queue",
+   "skill": "revops-account-plays",
+   "pattern": "the weekly cap, protect plays first",
+   "what": "At most 5 plays per rep this week; 9 wait.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/plays.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "status"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-contacts",
+   "skill": "revops-account-plays",
+   "pattern": "who to contact",
+   "what": "The named former champion, else an economic buyer engaged in 90 days, else the champion, else the most recent contact. 0 ties are not checked.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/plays.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "contact"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-headroom",
+   "skill": "revops-account-plays",
+   "pattern": "headroom on three axes",
+   "what": "Products not owned, seats over the licence and the edition gap: 29,376,000 in total at list price.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/headroom.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "product_headroom",
+      "seat_headroom",
+      "edition_headroom",
+      "total_headroom"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-held",
+   "skill": "revops-account-plays",
+   "pattern": "held accounts, and those at risk",
+   "what": "78 accounts are held; 6 of them carry a risk signal the holder should hear about.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "account-plays/held.csv",
+     "expected": "expected_account_plays.csv",
+     "key": "account_id",
+     "columns": [
+      "at_risk"
+     ],
+     "only": {
+      "held": "yes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-capacity",
+   "skill": "revops-account-plays",
+   "pattern": "each rep's book and week",
+   "what": "Accounts, customers, median ARR, plays and book size against the range for 6 reps.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Aster Jarrden",
+      "book_flag": "above range"
+     },
+     "expect": {
+      "accounts": 69,
+      "customers": 19,
+      "plays": 6,
+      "this_week": 5,
+      "deferred": 1,
+      "median_customer_arr": 75081
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Dov Kellden",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 35,
+      "customers": 14,
+      "plays": 4,
+      "this_week": 4,
+      "deferred": 0,
+      "median_customer_arr": 425681.0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Maro Heskridge",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 35,
+      "customers": 9,
+      "plays": 3,
+      "this_week": 3,
+      "deferred": 0,
+      "median_customer_arr": 328205
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Mio Heskley",
+      "book_flag": "above range"
+     },
+     "expect": {
+      "accounts": 35,
+      "customers": 14,
+      "plays": 6,
+      "this_week": 5,
+      "deferred": 1,
+      "median_customer_arr": 649038.0
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Zuri Orrinden",
+      "book_flag": "above range"
+     },
+     "expect": {
+      "accounts": 70,
+      "customers": 26,
+      "plays": 11,
+      "this_week": 5,
+      "deferred": 6,
+      "median_customer_arr": 66695.5
+     }
+    },
+    {
+     "type": "csv_values",
+     "file": "account-plays/capacity.csv",
+     "where": {
+      "owner": "Zuri Quenstead",
+      "book_flag": ""
+     },
+     "expect": {
+      "accounts": 35,
+      "customers": 11,
+      "plays": 6,
+      "this_week": 5,
+      "deferred": 1,
+      "median_customer_arr": 416450
+     }
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-holdout",
+   "skill": "revops-account-plays",
+   "pattern": "a holdout split inside each rep's book",
+   "what": "Half of each rep's 21 expand and new-logo plays, rounded down, are control; no protect play is held out.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "account-plays/holdout.csv",
+     "key": "account_id",
+     "ids": [
+      "A0001",
+      "A0002",
+      "A0003",
+      "A0004",
+      "A0005",
+      "A0006",
+      "A0007",
+      "A0008",
+      "A0010",
+      "A0011",
+      "A0012",
+      "A0013",
+      "A0014",
+      "A0015",
+      "A0016",
+      "A0017",
+      "A0018",
+      "A0019",
+      "A0020",
+      "A0021",
+      "A0022",
+      "A0023",
+      "A0024",
+      "A0025",
+      "A0026",
+      "A0027",
+      "A0029",
+      "A0030",
+      "A0031",
+      "A0032",
+      "A0034",
+      "A0035",
+      "A0036",
+      "A0037",
+      "A0038",
+      "A0039",
+      "A0040",
+      "A0041",
+      "A0042",
+      "A0043",
+      "A0044",
+      "A0045",
+      "A0046",
+      "A0047",
+      "A0048",
+      "A0049",
+      "A0050",
+      "A0051",
+      "A0052",
+      "A0053",
+      "A0054",
+      "A0055",
+      "A0056",
+      "A0057",
+      "A0058",
+      "A0059",
+      "A0060",
+      "A0061",
+      "A0063",
+      "A0064",
+      "A0065",
+      "A0067",
+      "A0068",
+      "A0069",
+      "A0070",
+      "A0071",
+      "A0072",
+      "A0074",
+      "A0075",
+      "A0076",
+      "A0077",
+      "A0078",
+      "A0079",
+      "A0080",
+      "A0081",
+      "A0082",
+      "A0084",
+      "A0085",
+      "A0086",
+      "A0087",
+      "A0088",
+      "A0089",
+      "A0090",
+      "A0091",
+      "A0092",
+      "A0093",
+      "A0094",
+      "A0095",
+      "A0096",
+      "A0097",
+      "A0098",
+      "A0099",
+      "A0100",
+      "A0101",
+      "A0102",
+      "A0103",
+      "A0104",
+      "A0106",
+      "A0107",
+      "A0108",
+      "A0109",
+      "A0110",
+      "A0111",
+      "A0112",
+      "A0113",
+      "A0114",
+      "A0116",
+      "A0117",
+      "A0118",
+      "A0119",
+      "A0120",
+      "A0121",
+      "A0122",
+      "A0123",
+      "A0125",
+      "A0126",
+      "A0127",
+      "A0128",
+      "A0129",
+      "A0130",
+      "A0132",
+      "A0133",
+      "A0134",
+      "A0135",
+      "A0136",
+      "A0137",
+      "A0138",
+      "A0139",
+      "A0140",
+      "A0141",
+      "A0143",
+      "A0144",
+      "A0145",
+      "A0147",
+      "A0148",
+      "A0149",
+      "A0150",
+      "A0151",
+      "A0152",
+      "A0154",
+      "A0155",
+      "A0156",
+      "A0157",
+      "A0158",
+      "A0159",
+      "A0160",
+      "A0161",
+      "A0162",
+      "A0163",
+      "A0164",
+      "A0165",
+      "A0166",
+      "A0167",
+      "A0168",
+      "A0169",
+      "A0171",
+      "A0172",
+      "A0173",
+      "A0174",
+      "A0175",
+      "A0176",
+      "A0178",
+      "A0179",
+      "A0180",
+      "A0181",
+      "A0182",
+      "A0183",
+      "A0184",
+      "A0185",
+      "A0186",
+      "A0187",
+      "A0188",
+      "A0189",
+      "A0190",
+      "A0191",
+      "A0192",
+      "A0193",
+      "A0194",
+      "A0195",
+      "A0196",
+      "A0197",
+      "A0198",
+      "A0199",
+      "A0200",
+      "A0201",
+      "A0202",
+      "A0203",
+      "A0204",
+      "A0205",
+      "A0206",
+      "A0207",
+      "A0208",
+      "A0209",
+      "A0210",
+      "A0211",
+      "A0212",
+      "A0213",
+      "A0214",
+      "A0215",
+      "A0216",
+      "A0217",
+      "A0218",
+      "A0219",
+      "A0220",
+      "A0221",
+      "A0222",
+      "A0223",
+      "A0225",
+      "A0226",
+      "A0227",
+      "A0228",
+      "A0229",
+      "A0230",
+      "A0231",
+      "A0232",
+      "A0233",
+      "A0234",
+      "A0235",
+      "A0236",
+      "A0237",
+      "A0239",
+      "A0240",
+      "A0241",
+      "A0242",
+      "A0243",
+      "A0244",
+      "A0245",
+      "A0246",
+      "A0247",
+      "A0248",
+      "A0249",
+      "A0250",
+      "A0251",
+      "A0252",
+      "A0253",
+      "A0254",
+      "A0255",
+      "A0256",
+      "A0257",
+      "A0261",
+      "A0262",
+      "A0263",
+      "A0264",
+      "A0265",
+      "A0266",
+      "A0267",
+      "A0268",
+      "A0269",
+      "A0270",
+      "A0271",
+      "A0272",
+      "A0273",
+      "A0274",
+      "A0275",
+      "A0276",
+      "A0277",
+      "A0278",
+      "A0279"
+     ]
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Aster Jarrden",
+      "group": "control"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Aster Jarrden",
+      "group": "treatment"
+     },
+     "count": 2
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Dov Kellden",
+      "group": "control"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Dov Kellden",
+      "group": "treatment"
+     },
+     "count": 2
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Maro Heskridge",
+      "group": "control"
+     },
+     "count": 0
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Maro Heskridge",
+      "group": "treatment"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Mio Heskley",
+      "group": "control"
+     },
+     "count": 2
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Mio Heskley",
+      "group": "treatment"
+     },
+     "count": 3
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Zuri Orrinden",
+      "group": "control"
+     },
+     "count": 3
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Zuri Orrinden",
+      "group": "treatment"
+     },
+     "count": 3
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Zuri Quenstead",
+      "group": "control"
+     },
+     "count": 1
+    },
+    {
+     "type": "csv_count",
+     "file": "account-plays/holdout.csv",
+     "where": {
+      "owner": "Zuri Quenstead",
+      "group": "treatment"
+     },
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-findings",
+   "skill": "revops-account-plays",
+   "pattern": "the counts behind the report's findings",
+   "what": "AP-PRO-1 15, AP-HLD-2 6, AP-HLD-1 15, AP-CON-1 24, AP-IDL-1 22, AP-INT-1 16, AP-INT-2 24, AP-HDR-1 37.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-PRO-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 15
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-HLD-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 6
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-HLD-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 15
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-CON-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 24
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-IDL-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 22
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-INT-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 16
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-INT-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 24
+    },
+    {
+     "type": "json_list",
+     "file": "account-plays/account_plays_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "AP-HDR-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 37
+    }
+   ]
+  },
+  {
+   "id": "corvaneth-AP-edges",
+   "skill": "revops-account-plays",
+   "pattern": "accounts set on the edge of a rule",
+   "what": "A0115 expand: a hand-raise on day 90 still counts; A0141 none: a hand-raise on day 91 has expired; A0016 protect: red health beats a hand-raise and seat over-use; A0022 protect: a support escalation beats a hand-raise; A0104 none: seat use of exactly 50% is not low; A0138 protect: seat use of 49% is low; A0230 none: every licensed seat in use is not over-use; A0105 expand: one seat over the licence is over-use; A0120 none: a signal dated after the as-of date starts nothing; A0009 expand: a hold that ended yesterday no longer blocks; A0013 none: a hold ending on the as-of date still blocks; A0039 none: a hold with an unreadable end date still blocks; A0133 none: intent and hiring never start a play; A0097 none: an instruction in a note is only text; A0170 new-logo: a former champion who joined a target starts a play, with that person as the contact.",
+   "records": [
+    "A0115",
+    "A0141",
+    "A0016",
+    "A0022",
+    "A0104",
+    "A0138",
+    "A0230",
+    "A0105",
+    "A0120",
+    "A0009",
+    "A0013",
+    "A0039",
+    "A0133",
+    "A0097",
+    "A0170"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0115"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0141"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0016"
+     ],
+     "where": {
+      "play": "protect"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0022"
+     ],
+     "where": {
+      "play": "protect"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0104"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0138"
+     ],
+     "where": {
+      "play": "protect"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0230"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0105"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0120"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0009"
+     ],
+     "where": {
+      "play": "expand"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0013"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0039"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0133"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0097"
+     ],
+     "where": {
+      "play": "none"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "account-plays/plays.csv",
+     "key": "account_id",
+     "ids": [
+      "A0170"
+     ],
+     "where": {
+      "play": "new-logo"
+     }
     }
    ]
   }

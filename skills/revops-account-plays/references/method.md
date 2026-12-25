@@ -65,8 +65,8 @@ apart, the axes say which conversation to have: a seat true-up, a new product, o
 | `usage` | a trigger only when `value ≥ pqa_usage_threshold`, and only once that threshold is set | `signal_days` |
 | `job_change` | a former champion joined this account: new-logo at a non-customer (medium weight); a driver only at a customer | `signal_days` |
 | `churn_risk`, `support_escalation` | protect triggers at a customer | `signal_days` |
-| `intent` | raises the priority of a play that has a trigger; never triggers one | `intent_days` (pack default 30) |
-| `hiring` | raises priority only | `signal_days` |
+| `intent` | raises the priority of an expand or new-logo play that has a trigger; never triggers one | `intent_days` (pack default 30) |
+| `hiring` | raises the priority of an expand or new-logo play only | `signal_days` |
 | `other` | listed, nothing else | |
 
 How it is applied:
@@ -76,7 +76,7 @@ How it is applied:
   the 30-day expiry; the 30 days themselves are a pack default, not Forrester's number.
 - **Intent older than `intent_days`** is ignored and counted (AP-INT-2). Day 30 counts; day 31 doesn't.
 - **An account whose only fresh signals are intent or hiring** gets none with the reason "intent only"
-  (AP-INT-1).
+  (AP-INT-1). A signal of type `other` alongside them changes nothing.
 - **The PQA threshold must be configured.** GitLab's product handbook says the usage level that
   triggers a usage-based PQL "will be determined and agreed upon between Product, Marketing, and Sales";
   no number is published (sources.md, "PQA"). So `pqa_usage_threshold` has no default. Until it is
@@ -153,6 +153,10 @@ Each play scores points from its signals and headroom (all **pack defaults**, se
 | fresh intent | 10 |
 | hiring | 5 |
 | headroom | 1 per `headroom_point` (pack default 10,000) of total headroom, at most 20 |
+
+A protect play scores only its risk drivers (churn risk, red health, support escalation, low seat use), a renewal
+soon and headroom. A hand-raise, usage, seat over-use, job change, intent or hiring at an at-risk account adds nothing:
+interest in buying doesn't make a save more urgent. Expand and new-logo plays score everything but the risk drivers.
 
 Priority is **high** at 50 points or more, **medium** at 30 to 49 and **low** below 30
 (`priority_bands`). The ranking is by points, then ARR, then account ID, so the same file always gives

@@ -499,5 +499,18 @@ class Sample(unittest.TestCase):
         self.assertIsNone(prop["pqa_usage_threshold"])
 
 
+class NumbersInPlays(unittest.TestCase):
+    def test_arr_over_a_million_is_written_in_full(self):
+        """2,329,955 was written as 2.32996e+06: rounded to six digits."""
+        _, _, _, p = run_skill([cust("A1", arr="2329955"), cust("A2", arr="1200000"), cust("A3", arr="88000.5")])
+        self.assertEqual([p[a]["arr"] for a in ("A1", "A2", "A3")], ["2329955", "1200000", "88000.50"])
+
+    def test_a_protect_play_scores_only_risk_renewal_and_headroom(self):
+        extra = [sig("A1", t) for t in ("hand_raise", "intent", "hiring", "job_change")]
+        _, _, _, p = run_skill([cust("A1", health="Red", seats_used="130"), cust("A2", health="Red")], signals=extra,
+                        catalog=[])
+        self.assertEqual((p["A1"]["play"], p["A1"]["points"]), ("protect", p["A2"]["points"]))
+
+
 if __name__ == "__main__":
     unittest.main()

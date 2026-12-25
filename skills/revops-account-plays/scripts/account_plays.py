@@ -891,7 +891,7 @@ def analyse(accts, catalog, signals, contacts, holds, cfg, as_of, ccy, notes):
         rows.append({
             "rank": rank if d["play"] != "none" else "", "account_id": aid, "account": a["account"], "owner": a["owner"],
             "segment": a["segment"], "is_customer": "yes" if a["customer"] else "no",
-            "arr": "" if a["arr"] is None else f"{a['arr']:g}", "play": d["play"], "priority": d["priority"],
+            "arr": num(a["arr"]), "play": d["play"], "priority": d["priority"],
             "points": d["score"] if d["play"] != "none" else "", "drivers": "; ".join(d["drivers"]),
             "contact": c["name"] if c else "", "contact_title": c["title"] if c else "",
             "contact_role": c["role"] if c else "", "contact_why": d["contact_why"],
