@@ -128,9 +128,11 @@ class Checker:
 
     def c_csv_table(self, c):
         """Every row of an expected CSV (in evals/<company>/) against the output: the same keys, once each, and the
-        same `columns`. `key` is one column or a list. `only` keeps the expected rows to compare; an expected "?" is not compared."""
+        same `columns`. `key` is one column or a list. `only` keeps the expected rows to compare; an expected "?" is
+        not compared."""
         on = [c["key"]] if isinstance(c["key"], str) else c["key"]
-        want = {"/".join(r[k] for k in on): r for r in read_csv(os.path.join(self.eval, c["expected"])) if self._match(r, c.get("only"))}
+        want = {"/".join(r[k] for k in on): r for r in read_csv(os.path.join(self.eval, c["expected"]))
+                if self._match(r, c.get("only"))}
         got = {}
         for r in self.file(c["file"]):
             got.setdefault("/".join(r.get(k) or "" for k in on), []).append(r)
@@ -150,7 +152,7 @@ class Checker:
                 if not same:
                     bad.append(f"{k} {col} {b!r}, expected {a!r}")
         return not bad and bool(want), (f"{compared} values in {len(want)} rows of {c['file']}"
-                                          + (f"; {len(bad)} wrong: " + "; ".join(bad[:5]) if bad else " match"))
+                                        + (f"; {len(bad)} wrong: " + "; ".join(bad[:5]) if bad else " match"))
 
     def c_json_ids(self, c):
         """The ids of a list, exactly: none missing and none extra."""
