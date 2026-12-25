@@ -281,3 +281,7 @@ stage durations are HTML only and export as text widgets that say so.
 - `references/design.md`: the visual direction and the tokens.
 - `references/sources.md`: Redash (BSD-2-Clause), d3 (ISC), Machado 2009, OKLab, WCAG and design sources.
 - `templates/dashboard.json`, `templates/theme.json`: a full spec and a theme override.
+
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).

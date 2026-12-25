@@ -354,3 +354,7 @@ For contracts with amendments, ramps or future start dates, compare versions at 
 - `references/sources.md`: where each method and default comes from.
 - `templates/fields.json`: the default fields and their label synonyms.
 - `third_party/README.md`: the vendored pdf.js, its hashes and how it is loaded.
+
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).

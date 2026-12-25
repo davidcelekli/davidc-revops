@@ -31,14 +31,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # every file under the search roots with this basename.
 SHARED_NAMES = ("revops_labels.py", "test_revops_labels.py", "push_to_redash.py", "date_order.py",
                 "revops_profile.py", "test_revops_profile.py", "case_match.py",
-                "close_export.py", "test_date_order.py")
+                "close_export.py", "test_date_order.py", "decision-memo.md")
 # A name that is shared only where its companion file sits in the same folder: test_date_order.py is the shared
 # test of date_order.py, while skills that read dates their own way keep a test of their own under that name.
 COMPANIONS = {"test_date_order.py": "date_order.py"}
 SEARCH_ROOTS = ("skills", "examples")
 # A group whose file one skill owns: that copy is the right version, whatever most copies say, so --sync
 # spreads the owner's change instead of voting it down (16 skill copies would always outvote it).
-OWNERS = {"case_match.py": os.path.join("skills", "revops-complete-audit", "scripts", "case_match.py")}
+OWNERS = {"case_match.py": os.path.join("skills", "revops-complete-audit", "scripts", "case_match.py"),
+          "decision-memo.md": os.path.join("skills", "revops-complete-audit", "references", "decision-memo.md")}
 
 
 def find_groups(root, names=SHARED_NAMES, search_roots=SEARCH_ROOTS):

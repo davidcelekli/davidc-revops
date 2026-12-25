@@ -172,6 +172,10 @@ never acted on.
 
 Compare stage movement using a shared as-of date and mature entry cohorts. Separate skips, reversals, duplicates and unresolved open deals from observed exits. Look for a change in recording practice before assigning a conversion shift to rep behavior.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 Hand back the `deal-journeys/` folder and a summary in chat:

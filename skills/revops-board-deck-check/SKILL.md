@@ -187,6 +187,10 @@ One config file serves both scripts; each uses the keys that apply to it.
 
 Check whether the performance claim matches the strength of the evidence. Keep model forecasts, actuals and causal claims separate. For an uplift or forecast claim, request the comparator, as-of date, matched horizon and exceptions before marking it verified.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 `check_claims.py`: `claim_check.md` (verdicts, quotes, footing, conflicts, metric-definition

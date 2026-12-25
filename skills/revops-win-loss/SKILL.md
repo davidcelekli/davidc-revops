@@ -148,6 +148,10 @@ listed in the report and never followed.
 
 Record the outcome population including no-decision and canceled bids where they belong. Compare seller-coded reasons with buyer evidence and show interview coverage and selection bias. Separate observed associations from experimental evidence of what would change wins.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 `win-loss-report/`:

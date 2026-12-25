@@ -146,6 +146,10 @@ When reliable account value is missing, use the best available proxy by segment 
 
 Pilot or phase material assignment changes where feasible. Compare like seasons and match exposure by segment and ramp. Check active deal handoffs, capacity, account coverage and the downstream effect of credit changes.
 
+## Answering a decision question
+
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+
 ## Outputs
 
 Hand back the `territories-report/` folder and a summary in chat:
