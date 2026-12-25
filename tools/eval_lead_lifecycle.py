@@ -33,6 +33,9 @@ LEAD_COLS = ["lead_id", "email", "company", "domain", "account_id", "region", "c
 OPEN_TEXT = "Open (no touch yet; inside the SLA)"
 NO_ACCOUNT = "no account with this domain"
 PERSONAL = "personal email domain: send to review, not matched by name"
+# the config's personal_domains; the oracle matches against this same list
+PERSONAL_DOMAINS = ["gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com", "icloud.com",
+                    "me.com", "aol.com", "proton.me", "protonmail.com", "gmx.com", "mail.com"]
 QUEUE, INTEG = "Inbound queue", "Integration user"
 
 # Per company: SDR teams (name, region, size), pool leads per team and month by tier, and the plants.
@@ -928,7 +931,7 @@ class Oracle:
 
     def match(self, L):
         dom = L["domain"] or L["email"].split("@")[1]
-        if dom in ("gmail.com", "outlook.com"):
+        if dom in PERSONAL_DOMAINS:
             return None, PERSONAL
         for a in self.accounts:
             if dom == a["domain"] or dom.endswith("." + a["domain"]):
@@ -1296,9 +1299,7 @@ def write(world, out, key, mk):
                    "mql": {"assign_minutes": None, "touch_business_minutes": 120}},
            "accept_window_hours": 24, "acceptance_target": 0.7, "disposition_days": 10,
            "handoff_accept_business_hours": 8, "ramp_months": 3, "balance_band": [0.8, 1.25],
-           "personal_domains": ["gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com",
-                                "icloud.com", "me.com", "aol.com", "proton.me", "protonmail.com", "gmx.com",
-                                "mail.com"]}
+           "personal_domains": PERSONAL_DOMAINS}
     for name, doc in (("config.json", cfg), ("routing_rules.json", rules)):
         with open(os.path.join(d, name), "w") as fh:
             json.dump(doc, fh, indent=2)
