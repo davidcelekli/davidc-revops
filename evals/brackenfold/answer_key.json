@@ -158,6 +158,7 @@
   "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/brackenfold/pipeline/opportunities.csv --stage-history evals/brackenfold/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/brackenfold/stage-conversion",
   "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/brackenfold/quota-capacity/roster.csv --bookings evals/brackenfold/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/brackenfold/quota-capacity",
   "revops-account-plays": "python3 skills/revops-account-plays/scripts/account_plays.py --accounts evals/brackenfold/account-plays/accounts.csv --catalog evals/brackenfold/account-plays/catalog.csv --signals evals/brackenfold/account-plays/signals.csv --contacts evals/brackenfold/account-plays/contacts.csv --holds evals/brackenfold/account-plays/holds.csv --config evals/brackenfold/account-plays/config.json --as-of 2026-11-30 --out out/evals/brackenfold/account-plays",
+  "revops-feedback-themes": "python3 skills/revops-feedback-themes/scripts/feedback_themes.py --feedback evals/brackenfold/feedback-themes/feedback.csv --accounts evals/brackenfold/feedback-themes/accounts.csv --lost-deals evals/brackenfold/feedback-themes/lost_deals.csv --entitlements evals/brackenfold/feedback-themes/entitlements.csv --releases evals/brackenfold/feedback-themes/releases.csv --themes evals/brackenfold/feedback-themes/themes.json --config evals/brackenfold/feedback-themes/config.json --as-of 2026-11-30 --out out/evals/brackenfold/feedback-themes",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/brackenfold/pipeline --out out/evals/brackenfold/dashboard"
  },
  "planted": [
@@ -3134,6 +3135,297 @@
      "where": {
       "play": "new-logo"
      }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-FT-themes",
+   "skill": "revops-feedback-themes",
+   "pattern": "themes ranked by the accounts and revenue behind them",
+   "what": "656 items, 654 after duplicates. First is Emissions report: 98 accounts, 53,602,496 ARR.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/themes.csv",
+     "expected": "expected_feedback_themes.csv",
+     "key": [
+      "theme"
+     ],
+     "columns": [
+      "rank",
+      "class",
+      "accounts",
+      "items",
+      "top_account_share",
+      "arr",
+      "arr_other_currencies",
+      "arr_renewing",
+      "arr_renewing_other",
+      "lost_deals",
+      "lost_amount",
+      "trend"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-FT-accounts",
+   "skill": "revops-feedback-themes",
+   "pattern": "each account behind each theme",
+   "what": "356 pairs of theme and account, with items, renewal in the window and whether the plan has the feature.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/theme_accounts.csv",
+     "expected": "expected_feedback_accounts.csv",
+     "key": [
+      "theme",
+      "account_key"
+     ],
+     "columns": [
+      "items",
+      "feature_status",
+      "renewing_in_window"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-FT-trend",
+   "skill": "revops-feedback-themes",
+   "pattern": "share of accounts per theme, last two complete quarters",
+   "what": "Customs documents 24/126 to 59/117, shift up; Tail-lift booking 2/126 to 2/117, no clear change; Multi-depot planning 32/126 to 22/117, no clear change; Emissions report 37/126 to 29/117, no clear change; Pallet exchange 21/126 to 5/117, shift down.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/trend.csv",
+     "expected": "expected_feedback_trend.csv",
+     "key": [
+      "theme"
+     ],
+     "columns": [
+      "from_accounts",
+      "from_total",
+      "to_accounts",
+      "to_total",
+      "status"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-FT-links",
+   "skill": "revops-feedback-themes",
+   "pattern": "lost deals and renewals tied to each theme",
+   "what": "30 links to lost deals and 215 to renewals within 241 days.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/connections.csv",
+     "expected": "expected_feedback_links.csv",
+     "key": [
+      "kind",
+      "theme",
+      "id"
+     ],
+     "columns": [
+      "class",
+      "amount",
+      "product_fit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-FT-unmatched",
+   "skill": "revops-feedback-themes",
+   "pattern": "items that match no theme",
+   "what": "143 items hold no label or keyword of a theme. Some mean a theme but don't say its words, and one says \"lasso\", which must not match \"sso\".",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/unmatched.csv",
+     "expected": "expected_feedback_unmatched.csv",
+     "key": [
+      "id"
+     ],
+     "columns": [
+      "why"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "items_after_duplicates",
+     "op": "eq",
+     "value": 654
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-FT-findings",
+   "skill": "revops-feedback-themes",
+   "pattern": "which findings fire, and their counts",
+   "what": "FT-1-2 1, FT-1-3 1, FT-1-4 1, FT-1-5 5, FT-3-1 53,602,495.53, FT-4-1 79, FT-4-2 102, FT-5-1 2, FT-6-1 7, FT-6-2 46,514,676.08, FT-SEC-1 1. No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "ids": [
+      "FT-1-2",
+      "FT-1-3",
+      "FT-1-4",
+      "FT-1-5",
+      "FT-3-1",
+      "FT-4-1",
+      "FT-4-2",
+      "FT-5-1",
+      "FT-6-1",
+      "FT-6-2",
+      "FT-SEC-1"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-4"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-5"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 5
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-3-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 53602495.53
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-4-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 79
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-4-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 102
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-5-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 2
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-6-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 7
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-6-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 46514676.08
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-SEC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "metrics.feedback_match_rate",
+     "op": "eq",
+     "value": 0.7813
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "metrics.feature_gate_share",
+     "op": "eq",
+     "value": 0.3798
     }
    ]
   }

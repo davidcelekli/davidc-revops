@@ -76,6 +76,7 @@
   "revops-stage-conversion": "python3 skills/revops-stage-conversion/scripts/deal_journeys.py --opportunities evals/sorrelhaze/pipeline/opportunities.csv --stage-history evals/sorrelhaze/pipeline/stage_history.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/stage-conversion",
   "revops-quota-capacity": "python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster evals/sorrelhaze/quota-capacity/roster.csv --bookings evals/sorrelhaze/quota-capacity/bookings.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/quota-capacity",
   "revops-account-plays": "python3 skills/revops-account-plays/scripts/account_plays.py --accounts evals/sorrelhaze/account-plays/accounts.csv --catalog evals/sorrelhaze/account-plays/catalog.csv --signals evals/sorrelhaze/account-plays/signals.csv --contacts evals/sorrelhaze/account-plays/contacts.csv --holds evals/sorrelhaze/account-plays/holds.csv --config evals/sorrelhaze/account-plays/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/account-plays",
+  "revops-feedback-themes": "python3 skills/revops-feedback-themes/scripts/feedback_themes.py --feedback evals/sorrelhaze/feedback-themes/feedback.csv --accounts evals/sorrelhaze/feedback-themes/accounts.csv --lost-deals evals/sorrelhaze/feedback-themes/lost_deals.csv --entitlements evals/sorrelhaze/feedback-themes/entitlements.csv --releases evals/sorrelhaze/feedback-themes/releases.csv --themes evals/sorrelhaze/feedback-themes/themes.json --config evals/sorrelhaze/feedback-themes/config.json --as-of 2026-11-30 --out out/evals/sorrelhaze/feedback-themes",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/sorrelhaze/pipeline --out out/evals/sorrelhaze/dashboard",
   "fallback:revops-crm-data-audit": "mkdir -p out/evals/sorrelhaze/utf8 && for f in opportunities accounts contacts; do iconv -f CP1252 -t UTF-8 evals/sorrelhaze/data-audit/$f.csv > out/evals/sorrelhaze/utf8/$f.csv; done && python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities out/evals/sorrelhaze/utf8/opportunities.csv --accounts out/evals/sorrelhaze/utf8/accounts.csv --contacts out/evals/sorrelhaze/utf8/contacts.csv --fields evals/sorrelhaze/data-audit/fields.csv --users evals/sorrelhaze/data-audit/users.csv --stages evals/sorrelhaze/data-audit/stages.csv --contact-roles evals/sorrelhaze/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/data-audit"
  },
@@ -1641,6 +1642,262 @@
      "where": {
       "play": "new-logo"
      }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-themes",
+   "skill": "revops-feedback-themes",
+   "pattern": "themes ranked by the accounts and revenue behind them",
+   "what": "113 items, 111 after duplicates. First is Private networking: 18 accounts, 712,863 ARR.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/themes.csv",
+     "expected": "expected_feedback_themes.csv",
+     "key": [
+      "theme"
+     ],
+     "columns": [
+      "rank",
+      "class",
+      "accounts",
+      "items",
+      "top_account_share",
+      "arr",
+      "arr_other_currencies",
+      "arr_renewing",
+      "arr_renewing_other",
+      "lost_deals",
+      "lost_amount",
+      "trend"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-accounts",
+   "skill": "revops-feedback-themes",
+   "pattern": "each account behind each theme",
+   "what": "51 pairs of theme and account, with items, renewal in the window and whether the plan has the feature.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/theme_accounts.csv",
+     "expected": "expected_feedback_accounts.csv",
+     "key": [
+      "theme",
+      "account_key"
+     ],
+     "columns": [
+      "items",
+      "feature_status",
+      "renewing_in_window"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-trend",
+   "skill": "revops-feedback-themes",
+   "pattern": "share of accounts per theme, last two complete quarters",
+   "what": "Schema change alerts 5/25 to 6/18, not assessed; Run history search 1/25 to 1/18, not assessed; Private networking 10/25 to 4/18, not assessed; Pipeline cost view 2/25 to 4/18, not assessed; Backfill wizard 2/25 to 2/18, not assessed.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/trend.csv",
+     "expected": "expected_feedback_trend.csv",
+     "key": [
+      "theme"
+     ],
+     "columns": [
+      "from_accounts",
+      "from_total",
+      "to_accounts",
+      "to_total",
+      "status"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-links",
+   "skill": "revops-feedback-themes",
+   "pattern": "lost deals and renewals tied to each theme",
+   "what": "14 links to lost deals and 25 to renewals within 180 days.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/connections.csv",
+     "expected": "expected_feedback_links.csv",
+     "key": [
+      "kind",
+      "theme",
+      "id"
+     ],
+     "columns": [
+      "class",
+      "amount",
+      "product_fit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-unmatched",
+   "skill": "revops-feedback-themes",
+   "pattern": "items that match no theme",
+   "what": "28 items hold no label or keyword of a theme. Some mean a theme but don't say its words, and one says \"lasso\", which must not match \"sso\".",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_table",
+     "file": "feedback-themes/unmatched.csv",
+     "expected": "expected_feedback_unmatched.csv",
+     "key": [
+      "id"
+     ],
+     "columns": [
+      "why"
+     ]
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "items_after_duplicates",
+     "op": "eq",
+     "value": 111
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-FT-findings",
+   "skill": "revops-feedback-themes",
+   "pattern": "which findings fire, and their counts",
+   "what": "FT-1-2 1, FT-1-3 1, FT-1-4 1, FT-1-5 5, FT-4-1 10, FT-4-2 10, FT-6-2 485,610, FT-SEC-1 1; FT-1-1 fires too. No other finding should fire.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json_ids",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "ids": [
+      "FT-1-1",
+      "FT-1-2",
+      "FT-1-3",
+      "FT-1-4",
+      "FT-1-5",
+      "FT-4-1",
+      "FT-4-2",
+      "FT-6-2",
+      "FT-SEC-1"
+     ]
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-3"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-4"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-1-5"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 5
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-4-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 10
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-4-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 10
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-6-2"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 485610
+    },
+    {
+     "type": "json_list",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "findings",
+     "match": {
+      "id": "FT-SEC-1"
+     },
+     "field": "value",
+     "op": "eq",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "metrics.feedback_match_rate",
+     "op": "eq",
+     "value": 0.7477
+    },
+    {
+     "type": "json",
+     "file": "feedback-themes/feedback_themes_summary.json",
+     "path": "metrics.feature_gate_share",
+     "op": "eq",
+     "value": 0.3125
     }
    ]
   }
