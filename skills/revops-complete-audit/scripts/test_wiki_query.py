@@ -4,6 +4,7 @@ import glob
 import io
 import json
 import os
+import shutil
 import tempfile
 import unittest
 from unittest import mock
@@ -105,6 +106,37 @@ class Cache(unittest.TestCase):
                 self.assertIsNone(wq.cache_dir())
                 wq.Wiki().search("NRR")
             self.assertEqual(os.listdir(d), [])
+
+
+class Phrasings(unittest.TestCase):
+    Q = "We inherited 400 opportunity fields, and sellers fill almost none of the newer ones. Which can we retire?"
+    PAGE = "/templates/gtm-data-dictionary.md"
+
+    def test_phrasings_lift_a_page_the_text_misses(self):
+        self.assertIn(self.PAGE, [p for _, p, _ in W.rank(self.Q)[:5]])
+        with mock.patch.object(wq, "ASK_SHARE", 0):
+            self.assertNotIn(self.PAGE, [p for _, p, _ in wq.Wiki().rank(self.Q)[:10]])
+
+    def test_every_phrased_page_is_a_wiki_page(self):
+        with open(os.path.join(W.root, wq.ASKS), encoding="utf-8") as fh:
+            pages = json.load(fh)["pages"]
+        for p, qs in pages.items():
+            self.assertIn("/" + p, W.nodes, p)
+            self.assertNotEqual(W.nodes["/" + p]["type"], "Source", p)
+            self.assertTrue(qs and all(isinstance(q, str) and q.strip() for q in qs), p)
+        self.assertEqual(len(W.asks()), len(pages))
+
+    def test_without_the_phrasings_file_closeness_is_chunks_alone(self):
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root)
+        for name in os.listdir(W.root):
+            if name != wq.ASKS:
+                os.symlink(os.path.join(W.root, name), os.path.join(root, name))
+        with mock.patch.dict(os.environ, {"REVOPS_WIKI_CACHE": "off"}):
+            bare = wq.Wiki(root).rank(self.Q)
+            with mock.patch.object(wq, "ASK_SHARE", 0):
+                off = wq.Wiki().rank(self.Q)
+        self.assertEqual([p for _, p, _ in bare[:10]], [p for _, p, _ in off[:10]])
 
 
 class Links(unittest.TestCase):
