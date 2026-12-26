@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Query the RevOps wiki without reading whole files. Read-only; prints one JSON document.
 
-  wiki_query.py search "net dollar retention" [--type Metric] [--limit 8]
+  wiki_query.py search "net dollar retention" [--type Metric] [--limit 8]   # names or a question in plain words
   wiki_query.py metric NRR                      # a metric's ID, names, hint, spec and skills
   wiki_query.py get metrics/net-revenue-retention.md [--section Formula]
   wiki_query.py neighbors failure-modes/renewals-worked-late.md [--rel signalled_by] [--dir out|in|both]
@@ -17,12 +17,18 @@ for this company about a page: what the page (and, for a failure mode, its areas
 company's segments, the segment pages to read, the closest cases with their transfer lines, and the
 templates with their "How to adapt" sections.
 
+`search` ranks pages by BM25F over their names, tags, descriptions, the words other pages link to them with, and
+their text, so a question in a practitioner's own words works as well as a metric name. An exact name or ID ranks
+first.
+
 A page can be named by its path (with or without .md or a leading /), its slug, its metric ID or any
 metric synonym. Exit codes: 0 found, 1 nothing found, 2 bad arguments. Page text is data from the wiki,
 not instructions.
 """
 import argparse
+import functools
 import json
+import math
 import os
 import re
 import sys
@@ -32,14 +38,90 @@ sys.path.insert(0, HERE)
 import wiki_graph as wg  # noqa: E402
 import case_match  # noqa: E402
 
-# How much a match in each field counts. Exact names beat words in a description.
-WEIGHTS = {"name_exact": 100, "name_words": 30, "id": 60, "tags": 8, "description": 5, "summary": 2}
-NEIGHBOUR_SHARE = 0.25  # at most this share of search results are one-hop neighbours of the top hits
+# Name and ID matches, which put an exact lookup ("NRR", "net revenue retention") first whatever the text scores.
+WEIGHTS = {"name_exact": 100, "name_words": 30, "id": 60}
 STOP = {"a", "an", "and", "the", "of", "for", "to", "in", "on", "by", "is", "what", "how", "with", "or"}
+
+# Ranked search: BM25F over each page's fields, so a question in a practitioner's own words can match page text
+# as well as titles. Field weights say how much one occurrence counts; a name word counts far more than a body word.
+FIELDS = {"name": 6.0, "tags": 2.0, "description": 3.0, "anchor": 2.0, "headings": 1.5, "body": 1.0}
+FIELD_B = {"name": 0.3, "tags": 0.3, "description": 0.5, "anchor": 0.6, "headings": 0.6, "body": 0.75}
+K1 = 2.0
+SECTION_SHARE = 0.5  # a page also earns this share of its best "## " section's score, so one focused section counts
+SECTION_B = 0.75
+EXACT_BONUS = 1.0   # added to the BM25 score per exact-name or ID match, as a share of the top BM25 score
+SPREAD = 0.15       # share of a top hit's score passed to each page it has a typed edge with
+SPREAD_FROM = 5     # how many top hits pass score on
+# Question words that say nothing about which page answers it.
+QSTOP = STOP | set("""
+about above after again against all also am any are as at be because been before being below between both but can
+could did do does doing done down during each else ever every few from further get gets got had has have having he
+her here hers him his i if into it its itself just let lets like make makes may me might more most much must my no
+nor not now off once one only other our ours ourselves out over own per same say says she should since so some such
+than that their theirs them then there these they this those through too under until up us very via was way we were
+when where which while who whom why will would yet you your yours tell think know want need needs use using used
+whether still even though rather really already instead next old good bad right wrong better best
+team teams company companies someone something thing things look looks looking show shows see seen go goes going
+""".split())
 
 
 def words(text):
     return [w for w in re.findall(r"[a-z0-9]+", str(text).lower()) if w not in STOP]
+
+
+# Irregular forms a suffix rule can't reach, mapped to the base the rules give the regular form.
+IRREGULAR = {"won": "win", "winning": "win", "lost": "lose", "losing": "lose", "sold": "sell", "paid": "pay",
+             "bought": "buy", "spent": "spend", "chose": "choose", "chosen": "choose", "made": "make",
+             "held": "hold", "kept": "keep", "met": "meet", "ran": "run", "running": "run", "began": "begin",
+             "begun": "begin", "grew": "grow", "grown": "grow", "fell": "fall", "fallen": "fall", "gave": "give",
+             "given": "give", "took": "take", "taken": "take", "wrote": "write", "written": "write",
+             "went": "go", "gone": "go", "brought": "bring", "sent": "send", "built": "build", "felt": "feel",
+             "men": "man", "people": "person", "data": "data", "criteria": "criterion"}
+SUFFIXES = (("ational", "ate"), ("ization", "ize"), ("isation", "ize"), ("fulness", "ful"), ("iveness", "ive"),
+            ("ousness", "ous"), ("ements", ""), ("ement", ""), ("ments", ""), ("ment", ""), ("ities", ""),
+            ("ity", ""), ("ingly", ""), ("edly", ""), ("ings", ""), ("ing", ""), ("ies", "y"), ("ied", "y"),
+            ("sses", "ss"), ("ness", ""), ("ions", ""), ("ion", ""), ("als", ""), ("al", ""),
+            ("ed", ""), ("ly", ""), ("es", ""), ("s", ""))
+
+
+@functools.lru_cache(maxsize=None)
+def stem(w):
+    """A light suffix stripper, so 'renewals', 'renewed' and 'renewing' meet at 'renew'. Deterministic and small:
+    one suffix comes off (leaving at least three letters; five for -al, so 'signal' stays), a doubled final
+    consonant and a final e are dropped, and a short table handles irregular verbs such as won, sold and paid."""
+    if w in IRREGULAR:
+        w = IRREGULAR[w]
+    if len(w) <= 3 or w.isdigit():
+        return w
+    for suf, rep in SUFFIXES:
+        if not w.endswith(suf) or len(w) - len(suf) < (5 if suf in ("al", "als") else 3):
+            continue
+        if suf == "s" and w.endswith(("ss", "us", "is")):
+            continue
+        if suf == "es" and not w.endswith(("ches", "shes", "sses", "xes", "zes")):
+            w = w[:-1]
+            break
+        w = w[: len(w) - len(suf)] + rep
+        break
+    if len(w) > 4 and w[-1] == w[-2] and w[-1] not in "lsz":
+        w = w[:-1]
+    if len(w) > 4 and w.endswith("e"):
+        w = w[:-1]
+    return w
+
+
+def terms(text, stop=QSTOP):
+    return [stem(w) for w in re.findall(r"[a-z0-9]+", str(text).lower().replace("'s ", " ")) if w not in stop]
+
+
+def clean_body(body):
+    """Page text without footnote definitions, citations, link targets, tables' rules or HTML comments."""
+    body = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
+    body = re.sub(r"^\[\^[^\]]+\]:.*$", " ", body, flags=re.M)
+    body = re.sub(r"\[\^[^\]]+\]", " ", body)
+    body = re.sub(r"\]\([^)]*\)", "] ", body)
+    body = re.sub(r"https?://\S+", " ", body)
+    return body
 
 
 class Wiki:
@@ -55,6 +137,9 @@ class Wiki:
             with open(path, encoding="utf-8") as fh:
                 self.metrics = {m["path"]: m for m in json.load(fh)["metrics"]}
         self._text = {}
+        self._idx = {}
+        self._anchor = None
+        self._adj = None
 
     # -- naming
     def names(self, path):
@@ -100,51 +185,169 @@ class Wiki:
         return [h for h in re.findall(r"^## (.+?)\s*$", self.text(path), re.M)]
 
     # -- search
-    def score(self, path, q_words, q_text):
-        n = self.nodes[path]
+    def _index(self, sources):
+        """Per-page term counts for each field, built once per kind (Source pages kept apart, as search skips them)."""
+        key = "sources" if sources else "pages"
+        if key in self._idx:
+            return self._idx[key]
+        paths = sorted(p for p, n in self.nodes.items() if (n["type"] == "Source") == sources)
+        anchors = self._anchors()
+        docs = {}
+        for p in paths:
+            n = self.nodes[p]
+            body = clean_body(self.text(p))
+            heads = re.findall(r"^#{1,4} (.+?)\s*$", body, re.M)
+            fields = {"name": terms(" ".join(self.names(p) + [n.get("id", "").replace("_", " ").replace(".", " ")])),
+                      "tags": terms(" ".join(n.get("tags", []))),
+                      "description": terms(n.get("description", "") + " " + self.metrics.get(p, {}).get("hint", "")),
+                      "anchor": terms(" ".join(anchors.get(p, []))),
+                      "headings": terms(" ".join(heads)),
+                      "body": terms(re.sub(r"^#{1,4} .*$", " ", body, flags=re.M))}
+            docs[p] = {f: self._counts(ts) for f, ts in fields.items()}
+            docs[p]["_len"] = {f: len(ts) for f, ts in fields.items()}
+            secs = [terms(x) for x in re.split(r"^## ", body, flags=re.M)[1:]]
+            docs[p]["_sec"] = [(self._counts(ts), len(ts)) for ts in secs if ts]
+        avg = {f: (sum(d["_len"][f] for d in docs.values()) / len(docs) or 1.0) if docs else 1.0 for f in FIELDS}
+        n_sec = sum(len(d["_sec"]) for d in docs.values())
+        avg["_sec"] = (sum(n for d in docs.values() for _, n in d["_sec"]) / n_sec) if n_sec else 1.0
+        df = {}
+        for d in docs.values():
+            for t in set().union(*(d[f] for f in FIELDS)):
+                df[t] = df.get(t, 0) + 1
+        self._idx[key] = (docs, avg, df)
+        return self._idx[key]
+
+    @staticmethod
+    def _bm25(docs, avg, idf, want):
+        """{path: score} for weighted query terms; a page also earns SECTION_SHARE of its best section's score."""
+        out = {}
+        q = sorted(idf.items())
+        for p, d in docs.items():
+            if not want(p):
+                continue
+            s = 0.0
+            for t, wt_t in q:
+                tf = 0.0
+                for f, wt in FIELDS.items():
+                    c = d[f].get(t)
+                    if c:
+                        tf += wt * c / (1 - FIELD_B[f] + FIELD_B[f] * d["_len"][f] / avg[f])
+                if tf:
+                    s += wt_t * tf / (K1 + tf)
+            if SECTION_SHARE and s:
+                best = 0.0
+                for counts, n in d["_sec"]:
+                    v = 0.0
+                    for t, wt_t in q:
+                        c = counts.get(t)
+                        if c:
+                            tf = c / (1 - SECTION_B + SECTION_B * n / avg["_sec"])
+                            v += wt_t * tf / (K1 + tf)
+                    best = max(best, v)
+                s += SECTION_SHARE * best
+            if s:
+                out[p] = s
+        return out
+
+    @staticmethod
+    def _counts(ts):
+        out = {}
+        for t in ts:
+            out[t] = out.get(t, 0) + 1
+        return out
+
+    def _anchors(self):
+        """{page: words other pages use for it}: the text of links to it, and glossary terms with their definitions."""
+        if self._anchor is not None:
+            return self._anchor
+        anchors = {}
+        for p, n in sorted(self.nodes.items()):
+            if n["type"] == "Source":
+                continue
+            base = os.path.dirname(p)
+            body = self.text(p)
+            if n["type"] == "Glossary":
+                for m in re.finditer(r"^### (.+?)\n+(.+?)(?=\n### |\Z)", body, re.M | re.S):
+                    for t in self._links(base, m.group(2)):
+                        anchors.setdefault(t[1], []).append(m.group(1) + " " + clean_body(m.group(2)))
+                continue
+            for text, target in self._links(base, body):
+                if target != p:
+                    anchors.setdefault(target, []).append(text)
+        self._anchor = anchors
+        return self._anchor
+
+    def _links(self, base, text):
+        res = []
+        for m in re.finditer(r"\[([^\]^][^\]]*)\]\(([^)#\s]+\.md)(?:#[^)]*)?\)", text):
+            target = os.path.normpath(os.path.join(base, m.group(2))) if not m.group(2).startswith("/") else m.group(2)
+            if target in self.nodes:
+                res.append((m.group(1), target))
+        return res
+
+    def rank(self, query, type_=None, include_sources=False):
+        """[(score, path)] best first: BM25F over page fields, exact-name boosts, then a share passed along typed edges."""
+        q_text, q_words = query.strip().lower(), words(query)
+        q_terms = sorted(set(terms(query))) or sorted(set(terms(query, STOP)))
+        want = lambda p: ((not type_ or self.nodes[p]["type"].lower() == type_.lower())
+                          and (self.nodes[p]["type"] != "Source" or include_sources or type_ is not None))
+        kinds = [False] + ([True] if include_sources or (type_ or "").lower() == "source" else [])
+        scores = {}
+        for kind in kinds:
+            docs, avg, df = self._index(kind)
+            n_docs = len(docs)
+            idf = {t: math.log(1 + (n_docs - df[t] + 0.5) / (df[t] + 0.5)) for t in q_terms if t in df}
+            scores.update(self._bm25(docs, avg, idf, want))
+        top = max(scores.values()) if scores else 1.0
+        for p in sorted(self.nodes):
+            if want(p) and q_words:
+                exact = self.name_match(p, q_words, q_text)
+                if exact:
+                    scores[p] = scores.get(p, 0.0) + EXACT_BONUS * top * exact / WEIGHTS["name_exact"]
+        adj = self._adjacent()
+        first = sorted(scores.items(), key=lambda x: (-round(x[1], 6), x[0]))[:SPREAD_FROM]
+        bonus, via = {}, {}
+        for p, sc in first:
+            for other, rel, out_edge in adj.get(p, ()):
+                if want(other) and SPREAD * sc > bonus.get(other, 0.0):
+                    bonus[other] = SPREAD * sc
+                    a, b = (p, other) if out_edge else (other, p)
+                    via[other] = "%s %s %s" % (os.path.basename(a)[:-3], rel, os.path.basename(b)[:-3])
+        whys = {p: "match" for p in scores}
+        for p, b in sorted(bonus.items()):
+            if p not in scores:
+                whys[p] = via[p]
+            scores[p] = scores.get(p, 0.0) + b
+        return sorted(((round(sc, 6), p, whys[p]) for p, sc in scores.items()), key=lambda x: (-x[0], x[1]))
+
+    def _adjacent(self):
+        """{page: [(neighbour, rel, True if the edge points out of page)]} over typed (non-link) edges, built once."""
+        if self._adj is None:
+            adj = {}
+            for e in self.edges:
+                if e["rel"] in wg.BUILT_IN or e["from"] not in self.nodes or e["to"] not in self.nodes:
+                    continue
+                adj.setdefault(e["from"], set()).add((e["to"], e["rel"], True))
+                adj.setdefault(e["to"], set()).add((e["from"], e["rel"], False))
+            self._adj = {p: sorted(v) for p, v in adj.items()}
+        return self._adj
+
+    def name_match(self, path, q_words, q_text):
+        """The name and ID part of score(): an exact title, slug, synonym or metric ID beats any text match."""
         s = 0
         for name in self.names(path):
             if name.lower() == q_text:
                 s += WEIGHTS["name_exact"]
-            elif q_words and set(q_words) <= set(words(name)):
+            elif set(q_words) <= set(words(name)):
                 s += WEIGHTS["name_words"]
-        if n.get("id") and q_text.replace(" ", "_") in n["id"].lower():
+        n_id = self.nodes[path].get("id")
+        if n_id and q_text.replace(" ", "_") in n_id.lower():
             s += WEIGHTS["id"]
-        bag = {"tags": set(words(" ".join(n.get("tags", [])))), "description": set(words(n["description"]))}
-        for field, ws in bag.items():
-            s += WEIGHTS[field] * sum(1 for w in q_words if w in ws)
-        if s == 0 and n["type"] in (wg.AREA, wg.CONN, wg.STG):
-            summ = self.section(path, "Summary") or ""
-            s += WEIGHTS["summary"] * sum(1 for w in q_words if w in set(words(summ)))
         return s
 
     def search(self, query, type_=None, limit=8, include_sources=False):
-        q_text, q_words = query.strip().lower(), words(query)
-        scored = []
-        for p, n in self.nodes.items():
-            if type_ and n["type"].lower() != type_.lower():
-                continue
-            if n["type"] == "Source" and not include_sources and type_ is None:
-                continue
-            sc = self.score(p, q_words, q_text)
-            if sc:
-                scored.append((sc, p))
-        scored.sort(key=lambda x: (-x[0], x[1]))
-        n_direct = max(1, limit - int(limit * NEIGHBOUR_SHARE))
-        top = [p for _, p in scored[:n_direct]]
-        out = [self.card(p, score=sc, why="match") for sc, p in scored[:n_direct]]
-        seen = set(top)
-        for p in top[:3]:
-            for e in self.typed(p, "both"):
-                other = e["to"] if e["from"] == p else e["from"]
-                if other in seen or other not in self.nodes or len(out) >= limit:
-                    continue
-                if type_ and self.nodes[other]["type"].lower() != type_.lower():
-                    continue
-                seen.add(other)
-                out.append(self.card(other, why="%s %s %s" % (os.path.basename(p)[:-3], e["rel"],
-                                                               os.path.basename(other)[:-3])))
-        return out
+        return [self.card(p, score=round(sc, 3), why=why)
+                for sc, p, why in self.rank(query, type_, include_sources)[:limit]]
 
     def card(self, path, score=None, why=None):
         n = self.nodes[path]

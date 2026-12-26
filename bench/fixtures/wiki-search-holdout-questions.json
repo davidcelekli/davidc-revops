@@ -1,0 +1,431 @@
+[
+ {
+  "id": "ho-spend-to-arr-efficiency",
+  "question": "Our CFO wants one number showing how well last quarter's sales and marketing spend turned into new recurring revenue. What should we use?",
+  "skill": null,
+  "pages": [
+   "metrics/magic-number.md"
+  ],
+  "review": "Explain the magic number: net new ARR divided by prior-quarter S&M expense, lagged one quarter, excluding services and pilots, and say which variant is used."
+ },
+ {
+  "id": "ho-gained-vs-lost-arr",
+  "question": "We added $2M in new and upsell revenue but lost $1.5M to cancellations and downgrades. Is there a standard way to express that balance?",
+  "skill": null,
+  "pages": [
+   "metrics/saas-quick-ratio.md"
+  ],
+  "review": "Describe the SaaS quick ratio: (new + expansion) over (churn + contraction) from the MRR walk in the same period, and note it is not the accounting quick ratio."
+ },
+ {
+  "id": "ho-write-offs-tracking",
+  "question": "Finance wrote off a pile of small-customer invoices this year. How should we track how much billed revenue we never collect?",
+  "skill": "revops-billing-collections",
+  "pages": [
+   "metrics/bad-debt-rate.md"
+  ],
+  "review": "Define bad debt rate as trailing-12-month write-offs over invoiced revenue in the same window, separating credits and disputes from true write-offs."
+ },
+ {
+  "id": "ho-collectors-quality",
+  "question": "Our days outstanding number looks okay, yet the collections team still says cash comes in slowly. Is there a better measure of how well they actually collect what's due?",
+  "skill": "revops-billing-collections",
+  "pages": [
+   "metrics/collection-effectiveness-index.md",
+   "metrics/days-sales-outstanding.md"
+  ],
+  "review": "Introduce the collection effectiveness index (denominator subtracts current, not-yet-due receivables) and explain why it should be read beside DSO rather than replacing it."
+ },
+ {
+  "id": "ho-small-logos-leaving",
+  "question": "We lost forty customers last year but they were tiny, so revenue churn looks fine. Should we still report how many customers walked away?",
+  "skill": "revops-renewals",
+  "pages": [
+   "metrics/logo-churn-rate.md",
+   "metrics/gross-revenue-retention.md"
+  ],
+  "review": "Report logo churn by account alongside GRR; explain that the two diverge when churn concentrates in small accounts and that both need the same starting cohort."
+ },
+ {
+  "id": "ho-close-dates-keep-sliding",
+  "question": "Every pipeline review, reps just push their close dates out another month. How do I put a number on how bad this is?",
+  "skill": "revops-pipeline-health-forecast",
+  "pages": [
+   "metrics/close-date-push-rate.md"
+  ],
+  "review": "Measure close date push rate: share of open deals whose close date moved out of its original month or quarter or into the past, by rep and stage."
+ },
+ {
+  "id": "ho-paperwork-delay",
+  "question": "Once we send the order form, deals sit with legal for weeks. How do I measure where that time goes, especially our paper versus the customer's?",
+  "skill": null,
+  "pages": [
+   "metrics/contract-cycle-time.md"
+  ],
+  "review": "Define contract cycle time from first contract sent to full signature, report median and 80th percentile, split by deal size and by standard, redlined or customer paper."
+ },
+ {
+  "id": "ho-new-ae-productivity",
+  "question": "New account executives seem to take forever to pull their weight. How should we measure how long it takes a new hire to become fully productive?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "metrics/rep-ramp-time.md"
+  ],
+  "review": "Describe rep ramp time and the ramp curve by tenure cohort, measured against steady-state productivity, and how it feeds capacity plans."
+ },
+ {
+  "id": "ho-seller-turnover",
+  "question": "We keep losing AEs. How do we calculate seller turnover properly, and should promotions out of the team count?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "metrics/seller-attrition-rate.md"
+  ],
+  "review": "Leavers over average (not starting) headcount in the role over 12 months, reporting voluntary, involuntary and promotions out separately, and why it reduces planned capacity."
+ },
+ {
+  "id": "ho-revenue-per-day",
+  "question": "Is there a simple formula that combines number of deals, win rate, deal size and cycle length into how much our team closes per day?",
+  "skill": null,
+  "pages": [
+   "metrics/sales-velocity.md"
+  ],
+  "review": "Give the sales velocity formula and caution that its inputs must share one segment, period and definition, and that it is a diagnostic rather than a forecast."
+ },
+ {
+  "id": "ho-months-before-value",
+  "question": "Customers sign, then it's months before they get anything useful out of the product. What should customer success be tracking?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "metrics/time-to-value.md"
+  ],
+  "review": "Define time to value from start date to a product-specific first-value event agreed with the customer, reported by product and tier."
+ },
+ {
+  "id": "ho-nps-on-board-slide",
+  "question": "Our NPS jumped ten points but churn didn't budge. Is it even worth putting on the board slide?",
+  "skill": "revops-board-deck-check",
+  "pages": [
+   "metrics/net-promoter-score.md"
+  ],
+  "review": "Explain how NPS is calculated, the difference from CSAT, the need to report response rate and respondents, and that NPS should be checked against retention rather than presented alone."
+ },
+ {
+  "id": "ho-ltv-cac-too-good",
+  "question": "My lifetime value to acquisition cost ratio comes out at 8 to 1, which feels too good to be true. What am I probably doing wrong?",
+  "skill": null,
+  "pages": [
+   "metrics/ltv-to-cac-ratio.md",
+   "metrics/customer-lifetime-value.md"
+  ],
+  "review": "Check that LTV uses gross profit or contribution (not revenue), a stated horizon, and the same customer group, segment and period as CAC."
+ },
+ {
+  "id": "ho-event-vs-webinar-cost",
+  "question": "Events cost far more per lead than webinars. How do I compare channels on what actually turns into qualified deals?",
+  "skill": "revops-marketing-performance",
+  "pages": [
+   "metrics/cost-per-opportunity.md",
+   "metrics/cost-per-lead.md"
+  ],
+  "review": "Compare channels on cost per qualified opportunity (and per pipeline dollar) rather than cost per de-duplicated lead, using the same spend and period."
+ },
+ {
+  "id": "ho-one-champion-risk",
+  "question": "How many people on the buyer's side should we be talking to on a mid-size deal before I worry it all hangs on one champion?",
+  "skill": "revops-deal-inspection",
+  "pages": [
+   "metrics/stakeholders-per-opportunity.md",
+   "failure-modes/single-threaded-deals.md"
+  ],
+  "review": "Count engaged buyer contacts (meeting or reply, not just added) per opportunity by stage and whether a decision-maker is engaged by stage 2; explain the single-threaded risk."
+ },
+ {
+  "id": "ho-activity-named-stages",
+  "question": "Our deal stages are basically 'demo done' and 'proposal sent', and anything at proposal is called 60% likely. Is that a problem?",
+  "skill": "revops-stage-conversion",
+  "pages": [
+   "failure-modes/seller-activity-stages.md",
+   "templates/opportunity-stage-definitions.md"
+  ],
+  "review": "Explain that seller-activity stages lack buyer-verified exit criteria and fixed probabilities mislead; propose buyer-milestone stages with entry and exit criteria."
+ },
+ {
+  "id": "ho-small-customers-redlining",
+  "question": "Even our smallest customers want to mark up our contract, and legal is drowning. How do other companies handle this?",
+  "skill": null,
+  "pages": [
+   "failure-modes/redlines-on-every-deal.md"
+  ],
+  "review": "Recommend redline rights and own-paper acceptance tiered by deal size, standard terms for small deals, and measuring contract cycle by paper type."
+ },
+ {
+  "id": "ho-infosec-after-pricing",
+  "question": "We only found out about the buyer's security questionnaire after we'd agreed on price, and the deal slipped two months. How do we stop that?",
+  "skill": null,
+  "pages": [
+   "failure-modes/security-review-found-late.md",
+   "metrics/security-review-cycle-time.md"
+  ],
+  "review": "Ask about security and vendor review early in qualification, track when requests arrive and their cycle time, and keep such deals out of commit until review status is known."
+ },
+ {
+  "id": "ho-friday-prod-workflow-edit",
+  "question": "Someone edited a workflow rule straight in production last Friday and renewal opportunities stopped being created. How do we stop this happening again?",
+  "skill": "revops-crm-data-audit",
+  "pages": [
+   "failure-modes/untested-automation-changes.md",
+   "templates/automation-change-control-checklist.md"
+  ],
+  "review": "Require change control: request, sandbox build, canary and full tests, sign-off, release notes and rollback, and monitor automation failures after release."
+ },
+ {
+  "id": "ho-unsubscribed-still-emailed",
+  "question": "People who unsubscribed keep getting our emails because marketing and the sales team use different sending tools. What do we fix?",
+  "skill": "revops-outbound-compliance",
+  "pages": [
+   "failure-modes/opt-outs-not-honoured.md",
+   "metrics/suppression-compliance-rate.md"
+  ],
+  "review": "Centralise one suppression list synced across every sending tool, and measure sends to opted-out addresses after the legal deadline."
+ },
+ {
+  "id": "ho-gmail-spam-folder",
+  "question": "Gmail and Yahoo suddenly started dumping our campaigns in spam. Which sender requirements are we probably missing?",
+  "skill": "revops-outbound-compliance",
+  "pages": [
+   "failure-modes/bulk-sender-rules-unmet.md",
+   "metrics/sender-authentication-coverage.md"
+  ],
+  "review": "Check SPF, DKIM, DMARC policy and alignment on each bulk sending domain, one-click unsubscribe and template identity, and spam complaint rates."
+ },
+ {
+  "id": "ho-hoarded-accounts",
+  "question": "Reps sit on hundreds of accounts they never touch, and our BDRs aren't allowed to prospect into them. What should the rule be?",
+  "skill": "revops-territories",
+  "pages": [
+   "failure-modes/idle-owned-accounts.md",
+   "metrics/idle-owned-account-rate.md"
+  ],
+  "review": "Set account caps by deal-size band and expiry rules for owned accounts with no open opportunity or activity, measured by the idle owned-account rate."
+ },
+ {
+  "id": "ho-round-robin-unfair",
+  "question": "Round robin gives a rep in her second week the same number of leads as our top rep, even while he's on vacation.",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "failure-modes/uneven-lead-distribution.md",
+   "metrics/lead-distribution-balance.md"
+  ],
+  "review": "Weight distribution by capacity, ramp and availability, skip reps who are out, and measure capacity-adjusted balance across the team."
+ },
+ {
+  "id": "ho-price-rise-disputes",
+  "question": "We changed our usage pricing tiers and the next billing run brought a flood of disputes and refund requests. What went wrong?",
+  "skill": null,
+  "pages": [
+   "failure-modes/pricing-change-surprises-customers.md"
+  ],
+  "review": "Explain that customers must understand price or meter changes before invoices show them: notice, worked examples, billing previews, and tracking disputes and churn after the change."
+ },
+ {
+  "id": "ho-first-invoice-late",
+  "question": "First invoices often go out weeks after a deal closes, and nobody really owns chasing the overdue ones.",
+  "skill": "revops-billing-collections",
+  "pages": [
+   "failure-modes/overdue-invoices-not-chased.md",
+   "areas/billing-collections.md"
+  ],
+  "review": "Trigger the first invoice from the closed-won handoff, assign owners and a dunning sequence to overdue balances, and track DSO and aging."
+ },
+ {
+  "id": "ho-green-accounts-churn",
+  "question": "We built a customer health score, but CSMs say the green accounts churn just as often as the red ones.",
+  "skill": "revops-renewals",
+  "pages": [
+   "failure-modes/health-score-not-validated.md",
+   "templates/customer-health-score-spec.md"
+  ],
+  "review": "Calibrate the score against actual churn using historical snapshots, a lift table and AUC, then reweight or drop inputs that don't predict."
+ },
+ {
+  "id": "ho-timing-losses-forgotten",
+  "question": "We lost a lot of deals to 'bad timing' or 'no budget' last year. Does anyone ever go back to those?",
+  "skill": "revops-win-loss",
+  "pages": [
+   "failure-modes/lost-deals-never-reopened.md",
+   "templates/lost-deal-revisit-rules.md"
+  ],
+  "review": "Map expiring loss reasons to a revisit date and owner with do-not-revisit rules, and measure the return rate and win rate of reopened deals."
+ },
+ {
+  "id": "ho-custom-integration-unbuildable",
+  "question": "We sold a custom integration and now engineering says they can't build it in the timeline we promised the customer.",
+  "skill": "revops-deal-desk",
+  "pages": [
+   "failure-modes/custom-deal-without-feasibility-check.md"
+  ],
+  "review": "Require an engineering or delivery feasibility sign-off before custom product, delivery or roadmap commitments are quoted or signed, routed through the deal desk."
+ },
+ {
+  "id": "ho-mid-year-commission-change-eu",
+  "question": "We want to change commission rates mid-year for our sellers in Germany and France. Is there anything legally required before we do it?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "failure-modes/comp-change-without-required-steps.md",
+   "templates/comp-plan-change-checklist.md"
+  ],
+  "review": "Check country rules such as works-council agreement, employee consent, signed written plans and timing before the change takes effect; not legal advice."
+ },
+ {
+  "id": "ho-enterprise-features-as-gaps",
+  "question": "Customers keep asking for features that are already in our Enterprise plan, and product is logging them as missing functionality.",
+  "skill": "revops-feedback-themes",
+  "pages": [
+   "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+   "metrics/feature-gate-share.md"
+  ],
+  "review": "Tag requests that sit on a higher plan or already shipped as packaging or adoption issues, and measure the gated share before sending items to engineering."
+ },
+ {
+  "id": "ho-signups-never-reach-sales",
+  "question": "Free signups live in the product database and sales leads in the CRM, so reps never see which trial accounts are heating up.",
+  "skill": "revops-lead-lifecycle",
+  "pages": [
+   "failure-modes/self-serve-and-sales-split.md",
+   "segments/hybrid-motion.md"
+  ],
+  "review": "Match product signups to CRM accounts, define product-qualified account triggers and ownership for the accounts in between self-serve and sales."
+ },
+ {
+  "id": "ho-first-revops-hire",
+  "question": "We're about 40 people with a handful of reps. Should our first RevOps hire be a CRM admin, an analyst, or a VP?",
+  "skill": null,
+  "pages": [
+   "connective/revops-team-design.md",
+   "roles/revops-leader.md"
+  ],
+  "review": "Explain hiring order by company type: early needs are usually CRM, reporting, forecasting or comp, with a RevOps leader later; cover reporting lines."
+ },
+ {
+  "id": "ho-bsa-vs-analyst",
+  "question": "What's the difference between a business systems analyst and a RevOps analyst, and when would we need one rather than the other?",
+  "skill": null,
+  "pages": [
+   "roles/business-systems-analyst.md",
+   "roles/revops-analyst.md"
+  ],
+  "review": "Contrast systems requirements and design work with reporting and analysis work, note thin evidence for the BSA role, and when each is hired."
+ },
+ {
+  "id": "ho-pay-on-commit-or-consumption",
+  "question": "We sell a usage-priced API. Should reps be paid on the commitment they sign or on what the customer actually consumes?",
+  "skill": "revops-quota-capacity",
+  "pages": [
+   "cases/public-mongodb-usage-comp.md",
+   "segments/usage-based.md"
+  ],
+  "review": "Use the MongoDB history (contract value, commitments, run rate, greater of the two) to show the behaviours each plan drives, and tie pay to consumption-based revenue."
+ },
+ {
+  "id": "ho-renewal-timeline-and-codes",
+  "question": "Give me a renewal timeline: when should we start working a big renewal, and what churn reasons should we code when one is lost?",
+  "skill": "revops-renewals",
+  "pages": [
+   "templates/renewal-playbook-and-churn-codes.md"
+  ],
+  "review": "Lay out T-120 (T-180 for large or complex) milestones, renewal record setup, outcomes and avoidable versus unavoidable churn codes."
+ },
+ {
+  "id": "ho-founder-led-what-matters",
+  "question": "We're two founders doing all the selling with no real process. Which RevOps things actually matter at our stage?",
+  "skill": null,
+  "pages": [
+   "segments/early-stage.md"
+  ],
+  "review": "Focus on founder-led selling, pricing as experiment, a minimal CRM and data foundation, and which formal processes can wait until sales repeat."
+ },
+ {
+  "id": "ho-handoff-package-contents",
+  "question": "What should sales hand over to onboarding, billing and finance the moment a deal closes so nothing gets lost?",
+  "skill": "revops-onboarding-support",
+  "pages": [
+   "templates/closed-won-handoff-package.md",
+   "areas/closed-won-handoff.md"
+  ],
+  "review": "List the fields and documents for CS (goals, stakeholders, promises), billing (schedule, terms) and finance (revenue inputs), with a checked booking and kickoff trigger."
+ },
+ {
+  "id": "ho-partners-in-the-deal",
+  "question": "We're starting to sell through resellers and a cloud marketplace. What tends to break in our sales ops when partners are involved?",
+  "skill": "revops-partner-deals",
+  "pages": [
+   "segments/partner-channel.md"
+  ],
+  "review": "Cover deal registration and conflicts, partner credit and discounts, channel conflict with direct reps, sourced versus influenced pipeline and marketplace billing."
+ },
+ {
+  "id": "ho-who-approves-thirty-percent",
+  "question": "Who's allowed to sign off a 30% discount or net-90 payment terms? We need this written down in a table.",
+  "skill": "revops-deal-desk",
+  "pages": [
+   "templates/discount-approval-matrix.md"
+  ],
+  "review": "Provide an approval matrix by discount band, term, payment term and non-standard clause, with approvers, turnaround times and CRM enforcement."
+ },
+ {
+  "id": "ho-signer-not-authorised",
+  "question": "The person who signed our contract turned out not to have authority for a deal that size. How do we catch that before booking?",
+  "skill": "revops-contract-extract",
+  "pages": [
+   "templates/buyer-signing-authority-checklist.md"
+  ],
+  "review": "Identify the buyer's signing authority for the contract size before procurement and verify the signature before the deal is booked."
+ },
+ {
+  "id": "ho-mfn-clause-request",
+  "question": "A large customer wants a most-favoured-customer pricing clause in their contract. What should we check before agreeing to it?",
+  "skill": "revops-deal-desk",
+  "pages": [
+   "templates/mfn-clause-review.md"
+  ],
+  "review": "Review what the clause compares, its triggers and carve-outs, who approves it, and how compliance is tracked after signature."
+ },
+ {
+  "id": "ho-channel-waits-for-discounts",
+  "question": "Our distributors have learned to wait for end-of-quarter discounts before ordering. Has this blown up for any company publicly?",
+  "skill": null,
+  "pages": [
+   "cases/public-hp-quarter-end-discount-pattern.md"
+  ],
+  "review": "Summarise the HP SEC case: escalating quarter-end discounts pulled sales forward until the channel expected them, ending in a large charge; draw lessons on discount discipline."
+ },
+ {
+  "id": "ho-system-of-record",
+  "question": "Should the CRM or the billing system be the source of truth for contracts and subscriptions? People keep editing both.",
+  "skill": "revops-crm-data-audit",
+  "pages": [
+   "connective/systems.md",
+   "connective/data-model.md"
+  ],
+  "review": "Assign one system of record per object, define keys and one-way sync from final events, and govern integrations and automations on top."
+ },
+ {
+  "id": "ho-revenue-meeting-rhythm",
+  "question": "What meetings should a revenue team run each week, month and quarter, and what should each one actually decide?",
+  "skill": null,
+  "pages": [
+   "connective/operating-cadences.md"
+  ],
+  "review": "Describe pipeline hygiene review, forecast call, month-end lookback, QBR and board cadence, with inputs, owners and decisions each produces."
+ },
+ {
+  "id": "ho-territory-redraw-stall",
+  "question": "We redrew sales territories at the start of the year and deals stalled as accounts changed hands. Did anyone else hit this?",
+  "skill": "revops-territories",
+  "pages": [
+   "cases/public-elastic-segmentation-reforecast.md",
+   "connective/icp-segmentation-territories.md"
+  ],
+  "review": "Use the Elastic case to show transition drag from account moves and the reforecast that followed; recommend planning account transitions and their timing."
+ }
+]

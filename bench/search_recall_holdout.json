@@ -1,0 +1,169 @@
+{
+ "found": {
+  "ho-activity-named-stages": [
+   "failure-modes/seller-activity-stages.md",
+   "templates/opportunity-stage-definitions.md"
+  ],
+  "ho-bsa-vs-analyst": [
+   "roles/business-systems-analyst.md",
+   "roles/revops-analyst.md"
+  ],
+  "ho-channel-waits-for-discounts": [
+   "cases/public-hp-quarter-end-discount-pattern.md"
+  ],
+  "ho-close-dates-keep-sliding": [
+   "metrics/close-date-push-rate.md"
+  ],
+  "ho-collectors-quality": [
+   "metrics/collection-effectiveness-index.md",
+   "metrics/days-sales-outstanding.md"
+  ],
+  "ho-custom-integration-unbuildable": [
+   "failure-modes/custom-deal-without-feasibility-check.md"
+  ],
+  "ho-enterprise-features-as-gaps": [
+   "failure-modes/gated-or-shipped-features-logged-as-gaps.md",
+   "metrics/feature-gate-share.md"
+  ],
+  "ho-event-vs-webinar-cost": [
+   "metrics/cost-per-lead.md",
+   "metrics/cost-per-opportunity.md"
+  ],
+  "ho-first-invoice-late": [
+   "areas/billing-collections.md",
+   "failure-modes/overdue-invoices-not-chased.md"
+  ],
+  "ho-first-revops-hire": [
+   "connective/revops-team-design.md",
+   "roles/revops-leader.md"
+  ],
+  "ho-founder-led-what-matters": [
+   "segments/early-stage.md"
+  ],
+  "ho-friday-prod-workflow-edit": [
+   "failure-modes/untested-automation-changes.md",
+   "templates/automation-change-control-checklist.md"
+  ],
+  "ho-gained-vs-lost-arr": [],
+  "ho-gmail-spam-folder": [
+   "failure-modes/bulk-sender-rules-unmet.md",
+   "metrics/sender-authentication-coverage.md"
+  ],
+  "ho-green-accounts-churn": [
+   "failure-modes/health-score-not-validated.md",
+   "templates/customer-health-score-spec.md"
+  ],
+  "ho-handoff-package-contents": [
+   "areas/closed-won-handoff.md",
+   "templates/closed-won-handoff-package.md"
+  ],
+  "ho-hoarded-accounts": [
+   "failure-modes/idle-owned-accounts.md"
+  ],
+  "ho-infosec-after-pricing": [
+   "failure-modes/security-review-found-late.md",
+   "metrics/security-review-cycle-time.md"
+  ],
+  "ho-ltv-cac-too-good": [
+   "metrics/customer-lifetime-value.md",
+   "metrics/ltv-to-cac-ratio.md"
+  ],
+  "ho-mfn-clause-request": [
+   "templates/mfn-clause-review.md"
+  ],
+  "ho-mid-year-commission-change-eu": [
+   "failure-modes/comp-change-without-required-steps.md",
+   "templates/comp-plan-change-checklist.md"
+  ],
+  "ho-months-before-value": [],
+  "ho-new-ae-productivity": [
+   "metrics/rep-ramp-time.md"
+  ],
+  "ho-nps-on-board-slide": [
+   "metrics/net-promoter-score.md"
+  ],
+  "ho-one-champion-risk": [
+   "failure-modes/single-threaded-deals.md",
+   "metrics/stakeholders-per-opportunity.md"
+  ],
+  "ho-paperwork-delay": [
+   "metrics/contract-cycle-time.md"
+  ],
+  "ho-partners-in-the-deal": [
+   "segments/partner-channel.md"
+  ],
+  "ho-pay-on-commit-or-consumption": [
+   "cases/public-mongodb-usage-comp.md",
+   "segments/usage-based.md"
+  ],
+  "ho-price-rise-disputes": [
+   "failure-modes/pricing-change-surprises-customers.md"
+  ],
+  "ho-renewal-timeline-and-codes": [
+   "templates/renewal-playbook-and-churn-codes.md"
+  ],
+  "ho-revenue-meeting-rhythm": [
+   "connective/operating-cadences.md"
+  ],
+  "ho-revenue-per-day": [
+   "metrics/sales-velocity.md"
+  ],
+  "ho-round-robin-unfair": [
+   "failure-modes/uneven-lead-distribution.md",
+   "metrics/lead-distribution-balance.md"
+  ],
+  "ho-seller-turnover": [
+   "metrics/seller-attrition-rate.md"
+  ],
+  "ho-signer-not-authorised": [
+   "templates/buyer-signing-authority-checklist.md"
+  ],
+  "ho-signups-never-reach-sales": [
+   "failure-modes/self-serve-and-sales-split.md"
+  ],
+  "ho-small-customers-redlining": [
+   "failure-modes/redlines-on-every-deal.md"
+  ],
+  "ho-small-logos-leaving": [
+   "metrics/gross-revenue-retention.md",
+   "metrics/logo-churn-rate.md"
+  ],
+  "ho-spend-to-arr-efficiency": [
+   "metrics/magic-number.md"
+  ],
+  "ho-system-of-record": [
+   "connective/data-model.md",
+   "connective/systems.md"
+  ],
+  "ho-territory-redraw-stall": [
+   "cases/public-elastic-segmentation-reforecast.md",
+   "connective/icp-segmentation-territories.md"
+  ],
+  "ho-timing-losses-forgotten": [
+   "failure-modes/lost-deals-never-reopened.md",
+   "templates/lost-deal-revisit-rules.md"
+  ],
+  "ho-unsubscribed-still-emailed": [
+   "failure-modes/opt-outs-not-honoured.md",
+   "metrics/suppression-compliance-rate.md"
+  ],
+  "ho-who-approves-thirty-percent": [
+   "templates/discount-approval-matrix.md"
+  ],
+  "ho-write-offs-tracking": [
+   "metrics/bad-debt-rate.md"
+  ]
+ },
+ "limit": 10,
+ "schema": "revops-bench.search-recall.v1",
+ "totals": {
+  "mrr": 0.809,
+  "page_recall": 0.942,
+  "page_recall_top5": 0.87,
+  "pages": 69,
+  "pages_found": 65,
+  "pages_found_top5": 60,
+  "questions": 45,
+  "questions_complete": 41
+ }
+}

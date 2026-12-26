@@ -96,7 +96,7 @@ the metric code on hundreds of random inputs and check rules that must always ho
 that joined inside the window never move NRR, an open request not yet due never changes the SLA rate, a
 value-weighted discount always sits between the smallest and largest deal discount. Each failure prints a seed
 that reproduces it. Agents can query the wiki instead of reading whole files with
-[`wiki_query.py`](skills/revops-complete-audit/scripts/wiki_query.py), which searches by any name and follows
+[`wiki_query.py`](skills/revops-complete-audit/scripts/wiki_query.py), which searches page text as well as names and follows
 typed links. The lint also checks that every file and section the routing page names exists.
 
 **How the skills use it.** Each SKILL.md here has a "Grounded in" list that links the wiki pages it follows,
@@ -353,10 +353,10 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | revops-territories | 242 | pass |
 | revops-win-loss | 165 | pass |
 | **all skills** | **5,056** | **pass** |
-| `tools/check_eval_data.py` (six companies) | 365 findings | 365 pass |
+| `tools/check_eval_data.py` (six companies) | 737 findings | 737 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |
-| `bench/tests` | 476 | pass |
+| `bench/tests` | 507 | 506 pass; 1 known failure outside CI (`test_x_service_ops`: `templates/reference-programme-policy.md` has no service-ops coverage entry) |
 | `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
 
 CI runs the same script on every push and pull request, on the oldest supported
@@ -406,7 +406,7 @@ with reformatted exports and runs in CI.
 
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
 six simulated companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
-`python3 tools/check_eval_data.py` runs the skills against the keys (365 findings pass).
+`python3 tools/check_eval_data.py` runs the skills against the keys (737 findings pass).
 [`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
 cases that checks each skill's output against the RevOps wiki's sourced definitions (see [The RevOps wiki](#the-revops-wiki)
 above).
