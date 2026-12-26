@@ -132,6 +132,9 @@ Business days from `submitted_at` to the decision:
 Counting rule: the weekdays after the submission date, up to and including the decision date, both in the
 programme's zone. Saturdays, Sundays and any `holidays` you list are skipped. There is no built-in holiday calendar.
 Submitted on a Friday and approved the next Tuesday is 2 business days.
+A registration still waiting for a decision has no business days to decision, so `business_days_to_decision` is
+blank for it. Its wait so far, counted the same way up to the as-of date, is in PD-SLA-2 once it passes
+`sla_business_days`.
 
 | Key | Default | Source |
 |---|---|---|

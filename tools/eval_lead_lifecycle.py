@@ -1199,7 +1199,9 @@ class Oracle:
                 noreason.add(h["lead_id"])
         for i in sorted(noreason):
             self.add("reassigned_without_reason", i)
-        return (len(counted), len(ids))
+        # the wiki's denominator is leads routed in the period: a routable lead with no owner was never routed
+        routed = {L["lead_id"] for L in self.R if L["owner"].strip()}
+        return (len(counted), len(routed))
 
     def handoffs(self):
         hol = self.hol
@@ -1480,7 +1482,7 @@ def register(g, o, e, out, key, mk):
     rn, rd = e["reassign"]
     rwr = subj("reassigned_without_reason")
     key.plant(P("reassign"), SKILL, "lead reassignment rate" + (", high" if rn / rd > 0.1 else ""),
-              f"{rn} of {rd} routable leads changed owner outside a planned SDR-to-AE handoff, {len(rwr)} with no "
+              f"{rn} of {rd} routed leads (routable, with an owner) changed owner outside a planned SDR-to-AE handoff, {len(rwr)} with no "
               "reason. Queue-to-rep first assignments and SDR-to-AE handoffs are in the history and are not counted.",
               [J("metrics.lead_reassignment_rate.numerator", rn), J("metrics.lead_reassignment_rate.denominator", rd)],
               rwr)

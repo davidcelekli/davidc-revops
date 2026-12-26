@@ -187,6 +187,8 @@ with a JSON error naming it (exit 1).
 - **Formula:** routed leads with an owner change that is not a planned handoff / routed leads [wiki:
   lead-reassignment-rate]. Left out: changes from a blank or default owner (the first assignment out of a queue)
   and SDR-to-AE changes (planned handoffs). A change with no reason is listed [wiki reasoning].
+- **Routed leads:** routable leads that have an owner. A lead with a blank owner was never routed, so it is in
+  neither count [wiki: lead-reassignment-rate].
 
 ## SDR handoff, meeting conversion and pipeline per SDR
 

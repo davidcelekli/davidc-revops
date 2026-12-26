@@ -267,6 +267,15 @@ class Categories(unittest.TestCase):
         _, _, _, d = run_skill([{"opportunity_id": "O1", "amount": "90000"}], ev, rd, config={"single_thread_min_amount": 20000})
         self.assertIn("single_threaded", d["O1"]["flags"])
 
+    def test_listed_people_on_buyer_items_count_as_buyer_people(self):
+        # method.md: distinct buyer people come from buyer-side authors, the listed `people` on buyer-side
+        # items, and named transcript speakers, each name or address matched once, case ignored
+        item = lambda side, author, people: {"side": side, "author": author, "people": people,
+                                             "kind": "email", "buyer_speakers": [], "raw": ""}
+        got = di.signer_people([item("buyer", "Ana Ruiz", "Ben Ode; Cleo Park <cleo@acme.example>, ana ruiz"),
+                                item("us", "Seller Sam", "Dee Fox")])
+        self.assertEqual(got, {"ana ruiz", "ben ode", "cleo@acme.example"})
+
     def test_stage_ahead_of_exit_criteria(self):
         _, _, out, d = run_skill([{"opportunity_id": "O1", "forecast_category": "Pipeline"}],
                                  evid("O1", [("E1", "2026-12-10", "note", "us", "Ana", "Intro call, nothing yet.")]))

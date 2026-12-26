@@ -824,6 +824,9 @@ def signer_people(items):
     for it in items:
         if it["side"] == "buyer" and it["author"]:
             people.add(norm_person(it["author"]))
+        if it["side"] == "buyer" and it.get("people"):
+            # method.md counts the listed people on buyer-side items too
+            people.update(norm_person(p) for p in re.split(r"[;,]", it["people"]))
         if it["kind"] == "transcript":
             for sp in it["buyer_speakers"]:
                 if any(s.lower() == sp for s, _ in speaker_lines(it["raw"])):
