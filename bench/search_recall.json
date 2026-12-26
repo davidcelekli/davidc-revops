@@ -56,9 +56,7 @@
   "calendar-usage": [
    "metrics/unbilled-usage-rate.md"
   ],
-  "call-instruction": [
-   "connective/pipeline-management.md"
-  ],
+  "call-instruction": [],
   "canada-sequence-consent": [
    "metrics/send-consent-coverage.md"
   ],
@@ -103,7 +101,8 @@
    "templates/dashboard-spec.md"
   ],
   "data-fields-unused": [
-   "failure-modes/undocumented-crm-fields.md"
+   "failure-modes/undocumented-crm-fields.md",
+   "templates/gtm-data-dictionary.md"
   ],
   "deck-check": [
    "connective/reporting-dashboards.md",
@@ -144,7 +143,8 @@
    "metrics/health-score-churn-lift.md"
   ],
   "icp-leakage": [
-   "failure-modes/icp-not-in-data.md"
+   "failure-modes/icp-not-in-data.md",
+   "failure-modes/stale-scoring-model.md"
   ],
   "implementation-date": [
    "areas/onboarding-implementation.md",
@@ -198,9 +198,7 @@
    "connective/revenue-forecasting.md",
    "segments/physical-product.md"
   ],
-  "notes-to-crm": [
-   "connective/pipeline-management.md"
-  ],
+  "notes-to-crm": [],
   "notice-deadline": [
    "areas/renewals-expansion.md"
   ],
@@ -275,9 +273,7 @@
    "failure-modes/comp-pays-wrong-behaviour.md",
    "templates/sales-comp-plan-one-pager.md"
   ],
-  "same-account-timeline": [
-   "metrics/sales-cycle-length.md"
-  ],
+  "same-account-timeline": [],
   "scan-terms": [
    "areas/renewals-expansion.md"
   ],
@@ -337,7 +333,9 @@
    "failure-modes/unbalanced-territories.md",
    "metrics/rep-ramp-time.md"
   ],
-  "territory-partner-overlap": [],
+  "territory-partner-overlap": [
+   "segments/partner-channel.md"
+  ],
   "unlinked-product-signups": [
    "connective/data-model.md"
   ],
@@ -359,12 +357,12 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.591,
+  "mrr": 0.617,
   "page_recall": 0.807,
-  "page_recall_top5": 0.663,
+  "page_recall_top5": 0.69,
   "pages": 187,
   "pages_found": 151,
-  "pages_found_top5": 124,
+  "pages_found_top5": 129,
   "questions": 106,
   "questions_complete": 75
  }

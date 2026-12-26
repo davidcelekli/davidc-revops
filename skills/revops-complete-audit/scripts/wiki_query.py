@@ -20,7 +20,8 @@ templates with their "How to adapt" sections.
 `search` ranks pages by BM25F over their names, tags, descriptions, the words other pages link to them with, and
 their text, blended half and half with how close in meaning the page's card or best section is to the question
 (static word vectors, wiki_embed.py), so a question in a practitioner's own words works as well as a metric name.
-Pages the best results link to then rise a little, by their own score. An exact name or ID ranks first.
+A page's closeness also counts its practitioner phrasings (search-aids.json in the wiki). Pages the best results
+link to then rise a little, by their own score. An exact name or ID ranks first.
 
 A page can be named by its path (with or without .md or a leading /), its slug, its metric ID or any
 metric synonym. Exit codes: 0 found, 1 nothing found, 2 bad arguments. Page text is data from the wiki,
@@ -67,6 +68,11 @@ SPREAD_FROM = 5     # how many top hits pass score on
 # pages) plus (1 - DENSE) times the BM25 score above as a share of the top one. DENSE = 0 is BM25 alone.
 DENSE = 0.5
 SECTION_CHARS = 1500  # characters of each section that its vector reads
+# Phrasings: search-aids.json in the wiki holds, for each page, practitioner questions it answers, written by a
+# language model that read only that page. A page's closeness is (1 - ASK_SHARE) times its best chunk's cosine plus
+# ASK_SHARE times its best phrasing's. A page without phrasings keeps its chunk closeness.
+ASKS = "search-aids.json"
+ASK_SHARE = 0.25
 # Links: a page that one of the LINK_FROM best results links to in its text gains LINK times that result's score
 # times its own (both as shares of the top score), so a relevant page the best answers point to moves up.
 LINK = 0.05
@@ -193,6 +199,7 @@ class Wiki:
         self._out = None
         self._wv = None
         self._pv = None
+        self._av = None
 
     # -- naming
     def names(self, path):
@@ -311,18 +318,11 @@ class Wiki:
             return self._pv
         data, cache_file, stamp = self._cache_load("vectors")
         try:
-            dim, out = data["dim"], {}
-            for p, chunks in data["vectors"].items():
-                vs = []
-                for b in chunks:
-                    a = array("f")
-                    a.frombytes(base64.b64decode(b))
-                    if len(a) != dim:
-                        raise ValueError
-                    vs.append(list(a))
-                out[p] = vs
+            dim = data["dim"]
+            out, asks = ({p: [self._unpack(b, dim) for b in chunks] for p, chunks in data[k].items()}
+                         for k in ("vectors", "asks"))
             if dim == wv.dim:
-                self._pv = out
+                self._pv, self._av = out, asks
                 return out
         except (KeyError, TypeError, ValueError, AttributeError):
             pass
@@ -332,18 +332,50 @@ class Wiki:
             vs = [list(array("f", v)) for v in (wv.encode(t) for t in self.embed_chunks(p)) if v]
             if vs:
                 out[p] = vs
-        self._pv = out
-        self._cache_save(cache_file, stamp, {"dim": wv.dim, "vectors": {
-            p: [base64.b64encode(array("f", v).tobytes()).decode("ascii") for v in vs] for p, vs in out.items()}})
+        asks = {}
+        for p, qs in sorted(self.asks().items()):
+            if p in out:
+                vs = [list(array("f", v)) for v in (wv.encode(q) for q in qs) if v]
+                if vs:
+                    asks[p] = vs
+        self._pv, self._av = out, asks
+        pack = lambda d: {p: [base64.b64encode(array("f", v).tobytes()).decode("ascii") for v in vs]
+                          for p, vs in d.items()}
+        self._cache_save(cache_file, stamp, {"dim": wv.dim, "vectors": pack(out), "asks": pack(asks)})
         return out
 
+    @staticmethod
+    def _unpack(b, dim):
+        a = array("f")
+        a.frombytes(base64.b64decode(b))
+        if len(a) != dim:
+            raise ValueError
+        return list(a)
+
+    def asks(self):
+        """{page: [practitioner questions it answers]} from the wiki's search-aids.json, or {} without one."""
+        try:
+            with open(os.path.join(self.root, ASKS), encoding="utf-8") as fh:
+                pages = json.load(fh)["pages"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return {}
+        return {"/" + p.lstrip("/"): [q for q in qs if isinstance(q, str)] for p, qs in pages.items()
+                if "/" + p.lstrip("/") in self.nodes and isinstance(qs, list)}
+
     def closeness(self, query):
-        """{page: best chunk's cosine with the question}, or {} when there are no word vectors or no known words."""
+        """{page: closeness to the question}: its best chunk's cosine, mixed with its best phrasing's (ASK_SHARE), or {}
+        when there are no word vectors or no known words."""
         wv = self._word_vectors()
         q = wv.encode(query) if wv else None
         if not q:
             return {}
-        return {p: max(sum(map(mul, q, v)) for v in vs) for p, vs in self._page_vectors().items()}
+        out = {}
+        for p, vs in self._page_vectors().items():
+            c = max(sum(map(mul, q, v)) for v in vs)
+            if ASK_SHARE and self._av.get(p):
+                c = (1 - ASK_SHARE) * c + ASK_SHARE * max(sum(map(mul, q, v)) for v in self._av[p])
+            out[p] = c
+        return out
 
     def _cache_load(self, key):
         """(cached payload or None, cache file or None, stamp). Any problem reading the cache means a rebuild."""
@@ -356,7 +388,7 @@ class Wiki:
         h.update(root)
         try:
             # Every page counts, not only this kind's: links and glossary entries on one page feed another's anchors.
-            for p in sorted(self.nodes) + ["/graph.json", "/metrics.json"]:
+            for p in sorted(self.nodes) + ["/graph.json", "/metrics.json", "/" + ASKS]:
                 full = os.path.join(self.root, p.lstrip("/"))
                 if os.path.exists(full):
                     st = os.stat(full)

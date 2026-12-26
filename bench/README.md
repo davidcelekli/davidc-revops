@@ -182,6 +182,16 @@ with `--allow-loss`: in the first 10, the main set gains 15 pages (some through 
 one (a forecast-conversion metric that moved from 10th to 11th), the second held-out set gains 3 and loses 1, and the
 first held-out set gains 1.
 
+Each page also has practitioner phrasings: questions it answers, written by a language model that read only that
+page, with no question set or search code (`references/wiki/search-aids.json`, 2,792 questions over 349 pages). Each
+phrasing gets a word vector, and a page's closeness becomes 0.75 times its best chunk's cosine plus 0.25 times its
+best phrasing's. The share was chosen on the main set (highest top 5, then top 10, from 0.15 to 0.7); held-out totals
+were printed beside each share but did not decide it. Indexed as a keyword field instead, the same phrasings gained
+nothing on a question set written with no wiki access, so they were left out of BM25F. These baselines were recorded
+with `--allow-loss`: in the first 10, the main set gains 3 pages and loses 3, the second held-out set gains 1 and
+loses 1, and the first held-out set is unchanged; in the first 5, the main set gains 5 pages and each held-out set 2.
+Regenerate a page's phrasings when the page changes.
+
 Ten page lists in the main set were corrected after a blind review. A fresh agent, without the labels or any
 search output, chose the pages each question needs; its disagreements were then checked against the page text.
 Pages that don't cover the question were dropped or replaced (for example, a quote-exception metric listed for a
@@ -199,13 +209,16 @@ gap to the held-out sets.
 | | hybrid | 110 (59.1%) | 137 (73.7%) | 62 | 0.565 |
 | Main set, corrected labels (106 questions, 187 pages) | hybrid | 117 (62.6%) | 144 (77.0%) | 67 | 0.585 |
 | | hybrid + links | 124 (66.3%) | 151 (80.7%) | 75 | 0.591 |
+| | + phrasings | 129 (69.0%) | 151 (80.7%) | 75 | 0.617 |
 | Held out (45 questions, 69 pages) | old | 43 (62.3%) | 50 (72.5%) | 29 | 0.635 |
 | | BM25F | 60 (87.0%) | 65 (94.2%) | 41 | 0.809 |
 | | hybrid | 60 (87.0%) | 66 (95.7%) | 42 | 0.820 |
 | | hybrid + links | 62 (89.9%) | 67 (97.1%) | 43 | 0.863 |
+| | + phrasings | 64 (92.8%) | 67 (97.1%) | 43 | 0.860 |
 | Second held-out set (50 questions, 83 pages) | BM25F | 64 (77.1%) | 74 (89.2%) | 41 | 0.789 |
 | | hybrid | 70 (84.3%) | 77 (92.8%) | 44 | 0.820 |
 | | hybrid + links | 72 (86.7%) | 79 (95.2%) | 46 | 0.847 |
+| | + phrasings | 74 (89.2%) | 79 (95.2%) | 46 | 0.852 |
 
 The main set was used to tune the search. A separate agent wrote the 45 held-out questions in
 `fixtures/wiki-search-holdout-questions.json` before the new search was written, without seeing any search code.

@@ -1,10 +1,9 @@
 {
  "found": {
-  "b2-1-2m-deal-only-33k-revenue": [
-   "metrics/bookings-billings-revenue.md"
-  ],
+  "b2-1-2m-deal-only-33k-revenue": [],
   "b2-140-opps-past-close-date": [
-   "failure-modes/stale-pipeline.md"
+   "failure-modes/stale-pipeline.md",
+   "templates/pipeline-hygiene-checklist.md"
   ],
   "b2-30k-free-users-which-to-call": [
    "metrics/pqa-to-opportunity-rate.md",
@@ -183,12 +182,12 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.847,
+  "mrr": 0.852,
   "page_recall": 0.952,
-  "page_recall_top5": 0.867,
+  "page_recall_top5": 0.892,
   "pages": 83,
   "pages_found": 79,
-  "pages_found_top5": 72,
+  "pages_found_top5": 74,
   "questions": 50,
   "questions_complete": 46
  }
