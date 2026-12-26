@@ -20,7 +20,7 @@ templates with their "How to adapt" sections.
 `search` ranks pages by BM25F over their names, tags, descriptions, the words other pages link to them with, and
 their text, blended half and half with how close in meaning the page's card or best section is to the question
 (static word vectors, wiki_embed.py), so a question in a practitioner's own words works as well as a metric name.
-An exact name or ID ranks first.
+Pages the best results link to then rise a little, by their own score. An exact name or ID ranks first.
 
 A page can be named by its path (with or without .md or a leading /), its slug, its metric ID or any
 metric synonym. Exit codes: 0 found, 1 nothing found, 2 bad arguments. Page text is data from the wiki,
@@ -67,6 +67,10 @@ SPREAD_FROM = 5     # how many top hits pass score on
 # pages) plus (1 - DENSE) times the BM25 score above as a share of the top one. DENSE = 0 is BM25 alone.
 DENSE = 0.5
 SECTION_CHARS = 1500  # characters of each section that its vector reads
+# Links: a page that one of the LINK_FROM best results links to in its text gains LINK times that result's score
+# times its own (both as shares of the top score), so a relevant page the best answers point to moves up.
+LINK = 0.05
+LINK_FROM = 4
 # Question words that say nothing about which page answers it.
 QSTOP = STOP | set("""
 about above after again against all also am any are as at be because been before being below between both but can
@@ -186,6 +190,7 @@ class Wiki:
         self._idx = {}
         self._anchor = None
         self._adj = None
+        self._out = None
         self._wv = None
         self._pv = None
 
@@ -495,7 +500,26 @@ class Wiki:
                 blended[p] = blended.get(p, 0.0) + DENSE * (c - lo) / span
                 whys.setdefault(p, "meaning")
             scores = {p: sc for p, sc in blended.items() if sc > 0}
+        if LINK and scores:
+            top = max(scores.values())
+            lift = {}
+            for p, sc in sorted(scores.items(), key=lambda x: (-round(x[1], 6), x[0]))[:LINK_FROM]:
+                for other in self._outlinks().get(p, ()):
+                    if other in scores:
+                        lift[other] = lift.get(other, 0.0) + LINK * (sc / top) * (scores[other] / top)
+            for p, b in sorted(lift.items()):
+                scores[p] += b
         return sorted(((round(sc, 6), p, whys[p]) for p, sc in scores.items()), key=lambda x: (-x[0], x[1]))
+
+    def _outlinks(self):
+        """{page: sorted pages it links to in its text}, from the graph's link edges, built once."""
+        if self._out is None:
+            out = {}
+            for e in self.edges:
+                if e["rel"] == "link" and e["from"] != e["to"] and e["from"] in self.nodes and e["to"] in self.nodes:
+                    out.setdefault(e["from"], set()).add(e["to"])
+            self._out = {p: sorted(v) for p, v in out.items()}
+        return self._out
 
     def _adjacent(self):
         """{page: [(neighbour, rel, True if the edge points out of page)]} over typed (non-link) edges, built once."""
