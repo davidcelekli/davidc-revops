@@ -1,10 +1,13 @@
 {
  "found": {
-  "b2-1-2m-deal-only-33k-revenue": [],
+  "b2-1-2m-deal-only-33k-revenue": [
+   "metrics/bookings-billings-revenue.md"
+  ],
   "b2-140-opps-past-close-date": [
    "failure-modes/stale-pipeline.md"
   ],
   "b2-30k-free-users-which-to-call": [
+   "metrics/pqa-to-opportunity-rate.md",
    "segments/plg.md"
   ],
   "b2-38-percent-aes-hit-quota": [
@@ -77,6 +80,7 @@
    "metrics/burn-multiple.md"
   ],
   "b2-invoiced-200-seats-contract-150": [
+   "failure-modes/booked-deal-differs-from-contract.md",
    "failure-modes/quote-order-mismatch.md"
   ],
   "b2-loss-reason-always-price": [
@@ -95,7 +99,6 @@
    "metrics/sourced-pipeline-share.md"
   ],
   "b2-moved-to-usage-pricing-forecast": [
-   "connective/revenue-forecasting.md",
    "failure-modes/usage-forecast-as-bookings.md",
    "segments/usage-based.md"
   ],
@@ -180,13 +183,13 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.82,
-  "page_recall": 0.928,
-  "page_recall_top5": 0.843,
+  "mrr": 0.847,
+  "page_recall": 0.952,
+  "page_recall_top5": 0.867,
   "pages": 83,
-  "pages_found": 77,
-  "pages_found_top5": 70,
+  "pages_found": 79,
+  "pages_found_top5": 72,
   "questions": 50,
-  "questions_complete": 44
+  "questions_complete": 46
  }
 }

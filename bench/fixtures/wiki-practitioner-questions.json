@@ -142,8 +142,7 @@
   "question": "We started with a narrow clinic market and now sell to hospitals. Is our old customer-fit score still useful?",
   "skill": "revops-icp-scoring",
   "pages": [
-   "failure-modes/stale-scoring-model.md",
-   "segments/sensitive-data.md"
+   "failure-modes/stale-scoring-model.md"
   ],
   "review": "Test with newer dated outcomes, customer value and health. Segment by buyer or workflow and avoid fitting high-confidence changes to a thin sample."
  },
@@ -327,7 +326,8 @@
   "question": "Brand search has the best attributed ROAS. Should we move all the paid budget there?",
   "skill": "revops-marketing-performance",
   "pages": [
-   "areas/marketing.md"
+   "areas/marketing.md",
+   "metrics/marketing-roi.md"
   ],
   "review": "Check whether the attribution model is crediting existing demand. Compare with a measured incrementality test and allow for the cohort and time-window limits."
  },
@@ -505,7 +505,7 @@
   "question": "The quote renewal says prior-year net price, while the signed contract has a 5% uplift. Which artifact should we review?",
   "skill": "revops-renewals",
   "pages": [
-   "failure-modes/pricing-change-surprises-customers.md",
+   "failure-modes/booked-deal-differs-from-contract.md",
    "areas/renewals-expansion.md"
   ],
   "review": "Verify operative contract and amendment terms and effective dates, then reconcile clause, approved quote and billed increase with owner."
@@ -624,8 +624,7 @@
   "question": "Our price sheet has a discount at the 100th seat. A buyer asks what 101 seats cost. Which rule must we confirm?",
   "skill": "revops-cpq",
   "pages": [
-   "areas/cpq-quoting.md",
-   "metrics/quote-data-integrity.md"
+   "areas/cpq-quoting.md"
   ],
   "review": "Verify when the threshold applies, whether brackets are tiered or volume-based, and the source and version of the rule before computing."
  },
@@ -635,7 +634,7 @@
   "skill": "revops-contract-extract",
   "pages": [
    "failure-modes/booked-deal-differs-from-contract.md",
-   "metrics/bookings-billings-revenue.md"
+   "failure-modes/quote-order-mismatch.md"
   ],
   "review": "Identify amendment effective period and precedence. Compare operative dates, units, price and bill cycle to source order and invoice."
  },
@@ -685,7 +684,7 @@
   "skill": "revops-contract-extract",
   "pages": [
    "areas/renewals-expansion.md",
-   "metrics/commitment-burn-rate.md"
+   "areas/closed-won-handoff.md"
   ],
   "review": "Give page and clause for each term and explicitly identify unsupported or conflicting terms. Keep units and currencies with their values."
  },
@@ -694,7 +693,7 @@
   "question": "New EU entities went live in billing the same month as a price increase. How can we distinguish leakage from mix?",
   "skill": "revops-billing-collections",
   "pages": [
-   "metrics/booking-accuracy.md",
+   "areas/billing-collections.md",
    "metrics/unbilled-usage-rate.md"
   ],
   "review": "Reconcile contract version and entity by currency, service period and price version. Stratify actual exceptions by cohort and validate coverage."
@@ -715,7 +714,7 @@
   "skill": "revops-onboarding-support",
   "pages": [
    "metrics/onboarding-duration.md",
-   "segments/complex-deal.md"
+   "areas/onboarding-implementation.md"
   ],
   "review": "Report by implementation type with start and end definitions, censored work and cohort sizes. Investigate blockers before using one aggregate target."
  },
@@ -850,7 +849,8 @@
   "question": "Two prospects look equally good, but one downloaded a whitepaper yesterday. Should its fit score change?",
   "skill": "revops-icp-scoring",
   "pages": [
-   "connective/icp-segmentation-territories.md"
+   "connective/icp-segmentation-territories.md",
+   "connective/lead-lifecycle.md"
   ],
   "review": "Keep durable account fit and recent intent distinct unless validated for a defined use. Show eligibility and evidence separately."
  },
@@ -969,7 +969,8 @@
   "skill": "revops-marketing-performance",
   "pages": [
    "areas/marketing.md",
-   "metrics/sourced-pipeline-share.md"
+   "metrics/sourced-pipeline-share.md",
+   "metrics/marketing-roi.md"
   ],
   "review": "Predefine outcome, eligible cohort and test window. Track attributed pipeline alongside a holdout or credible comparator and include uncertainty."
  },
