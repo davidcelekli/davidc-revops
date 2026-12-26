@@ -177,13 +177,18 @@ own gains nothing, so the boost only reorders pages the question already matches
 0.05 to 0.8. Held-out totals were printed beside each setting but did not decide it. Adding backlinks as well lost pages
 on most sets, and a boost not scaled by the page's own score did worse on the main set. Two other ideas were tried and left out:
 scoring case studies, roles and stages lower (the main set gained, both held-out sets lost pages in the first 10),
-and moving the question's vector towards its top results (no gain on the main set).
+and moving the question's vector towards its top results (no gain on the main set). These baselines were recorded
+with `--allow-loss`: in the first 10, the main set gains 15 pages (some through its corrected page lists) and loses
+one (a forecast-conversion metric that moved from 10th to 11th), the second held-out set gains 3 and loses 1, and the
+first held-out set gains 1.
 
 Ten page lists in the main set were corrected after a blind review. A fresh agent, without the labels or any
 search output, chose the pages each question needs; its disagreements were then checked against the page text.
 Pages that don't cover the question were dropped or replaced (for example, a quote-exception metric listed for a
 volume-bracket pricing question), and pages that state the answer were added (the marketing ROI page, which
-contrasts attribution with holdout tests, for two marketing questions). The main set now lists 187 pages. Against
+contrasts attribution with holdout tests, for two marketing questions, and the page that separates account fit
+from intent for a fit-versus-intent question). Three of the ten changes add a page to a list the reviewer found
+defensible; case-study pages the reviewer suggested were not added. The main set now lists 187 pages. Against
 the reviewer's own page lists, the search with the link boost found 67.0% in the first 5, so wrong labels explain only part of the
 gap to the held-out sets.
 
