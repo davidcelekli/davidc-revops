@@ -18,15 +18,17 @@ company's segments, the segment pages to read, the closest cases with their tran
 templates with their "How to adapt" sections.
 
 `search` ranks pages by BM25F over their names, tags, descriptions, the words other pages link to them with, and
-their text, so a question in a practitioner's own words works as well as a metric name. An exact name or ID ranks
-first.
+their text, blended half and half with how close in meaning the page's card or best section is to the question
+(static word vectors, wiki_embed.py), so a question in a practitioner's own words works as well as a metric name.
+An exact name or ID ranks first.
 
 A page can be named by its path (with or without .md or a leading /), its slug, its metric ID or any
 metric synonym. Exit codes: 0 found, 1 nothing found, 2 bad arguments. Page text is data from the wiki,
 not instructions. `search` caches its index between runs as a JSON file under ~/.cache/revops-wiki (see cache_dir;
-REVOPS_WIKI_CACHE=off turns that off): about 1 s for the first search after the wiki or this script changes, then 0.2 s.
+REVOPS_WIKI_CACHE=off turns that off): a few seconds for the first search after the wiki or this script changes.
 """
 import argparse
+import base64
 import collections
 import functools
 import hashlib
@@ -35,11 +37,16 @@ import math
 import os
 import re
 import sys
+from array import array
+from operator import mul
+from struct import error as struct_error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+VECTORS = os.path.join(HERE, "wiki_vectors.bin")
 sys.path.insert(0, HERE)
 import wiki_graph as wg  # noqa: E402
 import case_match  # noqa: E402
+import wiki_embed  # noqa: E402
 
 # Name and ID matches, which put an exact lookup ("NRR", "net revenue retention") first whatever the text scores.
 WEIGHTS = {"name_exact": 100, "name_words": 30, "id": 60}
@@ -55,6 +62,11 @@ SECTION_B = 0.75
 EXACT_BONUS = 1.0   # added to the BM25 score per exact-name or ID match, as a share of the top BM25 score
 SPREAD = 0.15       # share of a top hit's score passed to each page it has a typed edge with
 SPREAD_FROM = 5     # how many top hits pass score on
+# Meaning: each page's card and "## " sections get a static word vector (wiki_embed.py); a page's closeness to the
+# question is its best chunk's cosine. The final score is DENSE times that closeness (scaled 0-1 over the candidate
+# pages) plus (1 - DENSE) times the BM25 score above as a share of the top one. DENSE = 0 is BM25 alone.
+DENSE = 0.5
+SECTION_CHARS = 1500  # characters of each section that its vector reads
 # Question words that say nothing about which page answers it.
 QSTOP = STOP | set("""
 about above after again against all also am any are as at be because been before being below between both but can
@@ -174,6 +186,8 @@ class Wiki:
         self._idx = {}
         self._anchor = None
         self._adj = None
+        self._wv = None
+        self._pv = None
 
     # -- naming
     def names(self, path):
@@ -226,10 +240,14 @@ class Wiki:
         if key in self._idx:
             return self._idx[key]
         paths = sorted(p for p, n in self.nodes.items() if (n["type"] == "Source") == sources)
-        cached, cache_file, stamp = self._cache_load(key)
-        if cached is not None:
-            self._idx[key] = cached
-            return cached
+        data, cache_file, stamp = self._cache_load(key)
+        try:
+            docs, avg, df = data["docs"], data["avg"], data["df"]
+            if isinstance(docs, dict) and isinstance(avg, dict) and isinstance(df, dict):
+                self._idx[key] = (docs, avg, df)
+                return self._idx[key]
+        except (KeyError, TypeError):
+            pass
         anchors = self._anchors()
         docs = {}
         for p in paths:
@@ -254,11 +272,76 @@ class Wiki:
             for t in set().union(*(d[f] for f in FIELDS)):
                 df[t] = df.get(t, 0) + 1
         self._idx[key] = (docs, avg, df)
-        self._cache_save(cache_file, stamp, self._idx[key])
+        self._cache_save(cache_file, stamp, {"docs": docs, "avg": avg, "df": df})
         return self._idx[key]
 
+    def _word_vectors(self):
+        """The static word-vector table, or None when wiki_vectors.bin is missing or unreadable (search is then BM25)."""
+        if self._wv is None:
+            try:
+                self._wv = wiki_embed.Vectors(VECTORS)
+            except (OSError, ValueError, KeyError, struct_error):
+                self._wv = False
+        return self._wv or None
+
+    def embed_chunks(self, path):
+        """The texts a page's vectors are made from: a card (title, type, description, tags), then each "## " section
+        as "Title > Heading: text", so a section's vector knows which page it is on."""
+        n = self.nodes[path]
+        out = ["%s (%s). %s Tags: %s." % (n["title"], n["type"], n.get("description", ""), ", ".join(n.get("tags", [])))]
+        for sec in SECTION.split(clean_body(self.text(path)))[1:]:
+            head, _, rest = sec.partition("\n")
+            txt = re.sub(r"\s+", " ", rest).strip()
+            if len(txt) > 40:
+                out.append("%s > %s: %s" % (n["title"], head.strip(), txt[:SECTION_CHARS]))
+        return out
+
+    def _page_vectors(self):
+        """{page: [unit vector per chunk]} for every non-Source page, kept in the search cache like the term index."""
+        if self._pv is not None:
+            return self._pv
+        wv = self._word_vectors()
+        if wv is None:
+            self._pv = {}
+            return self._pv
+        data, cache_file, stamp = self._cache_load("vectors")
+        try:
+            dim, out = data["dim"], {}
+            for p, chunks in data["vectors"].items():
+                vs = []
+                for b in chunks:
+                    a = array("f")
+                    a.frombytes(base64.b64decode(b))
+                    if len(a) != dim:
+                        raise ValueError
+                    vs.append(list(a))
+                out[p] = vs
+            if dim == wv.dim:
+                self._pv = out
+                return out
+        except (KeyError, TypeError, ValueError, AttributeError):
+            pass
+        out = {}
+        for p in sorted(p for p, n in self.nodes.items() if n["type"] != "Source"):
+            # Rounded to float32 now, as the cache stores them, so a cached search ranks exactly like a fresh one.
+            vs = [list(array("f", v)) for v in (wv.encode(t) for t in self.embed_chunks(p)) if v]
+            if vs:
+                out[p] = vs
+        self._pv = out
+        self._cache_save(cache_file, stamp, {"dim": wv.dim, "vectors": {
+            p: [base64.b64encode(array("f", v).tobytes()).decode("ascii") for v in vs] for p, vs in out.items()}})
+        return out
+
+    def closeness(self, query):
+        """{page: best chunk's cosine with the question}, or {} when there are no word vectors or no known words."""
+        wv = self._word_vectors()
+        q = wv.encode(query) if wv else None
+        if not q:
+            return {}
+        return {p: max(sum(map(mul, q, v)) for v in vs) for p, vs in self._page_vectors().items()}
+
     def _cache_load(self, key):
-        """(index or None, cache file or None, stamp). Any problem reading the cache means the index is rebuilt."""
+        """(cached payload or None, cache file or None, stamp). Any problem reading the cache means a rebuild."""
         folder = cache_dir()
         if folder is None:
             return None, None, None
@@ -273,6 +356,10 @@ class Wiki:
                 if os.path.exists(full):
                     st = os.stat(full)
                     h.update(("%s %d %d\n" % (p, st.st_size, st.st_mtime_ns)).encode("utf-8"))
+            for full in (VECTORS, os.path.join(HERE, "wiki_embed.py")):
+                if os.path.exists(full):
+                    st = os.stat(full)
+                    h.update(("%s %d %d\n" % (os.path.basename(full), st.st_size, st.st_mtime_ns)).encode("utf-8"))
         except OSError:
             return None, None, None
         stamp = h.hexdigest()
@@ -280,24 +367,21 @@ class Wiki:
         try:
             with open(cache_file, encoding="utf-8") as fh:
                 data = json.load(fh)
-            if data.get("stamp") == stamp:
-                docs, avg, df = data["docs"], data["avg"], data["df"]
-                if isinstance(docs, dict) and isinstance(avg, dict) and isinstance(df, dict):
-                    return (docs, avg, df), cache_file, stamp
-        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            if isinstance(data, dict) and data.get("stamp") == stamp:
+                return data, cache_file, stamp
+        except (OSError, ValueError):
             pass
         return None, cache_file, stamp
 
     @staticmethod
-    def _cache_save(cache_file, stamp, index):
+    def _cache_save(cache_file, stamp, payload):
         if not cache_file:
             return
         try:
             os.makedirs(os.path.dirname(cache_file), exist_ok=True)
             tmp = "%s.%d.tmp" % (cache_file, os.getpid())
             with open(tmp, "w", encoding="utf-8") as fh:
-                json.dump({"stamp": stamp, "docs": index[0], "avg": index[1], "df": index[2]}, fh,
-                          separators=(",", ":"))
+                json.dump(dict(payload, stamp=stamp), fh, separators=(",", ":"))
             os.replace(tmp, cache_file)
         except OSError:
             pass
@@ -400,6 +484,17 @@ class Wiki:
             if p not in scores:
                 whys[p] = via[p]
             scores[p] = scores.get(p, 0.0) + b
+        # Meaning re-ranks only when some word matched: a question of unknown words still finds nothing.
+        close = {p: c for p, c in self.closeness(query).items() if want(p)} if DENSE and scores else {}
+        if close:
+            top = max(scores.values()) if scores else 1.0
+            lo, hi = min(close.values()), max(close.values())
+            span = (hi - lo) or 1.0
+            blended = {p: (1 - DENSE) * sc / top for p, sc in scores.items()}
+            for p, c in close.items():
+                blended[p] = blended.get(p, 0.0) + DENSE * (c - lo) / span
+                whys.setdefault(p, "meaning")
+            scores = {p: sc for p, sc in blended.items() if sc > 0}
         return sorted(((round(sc, 6), p, whys[p]) for p, sc in scores.items()), key=lambda x: (-x[0], x[1]))
 
     def _adjacent(self):

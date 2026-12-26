@@ -145,7 +145,7 @@ smaller file. The list only shrinks. The ratchet is a sample: the full gate abov
 
 `bench/wiki_search_recall.py` asks `wiki_query.py search` each of the 106 practitioner questions in
 `fixtures/wiki-practitioner-questions.json`, as written, and records where each page the answer needs lands in the
-first 10 results. It uses no model, so it gives the same result on every run. It measures the search an agent starts
+first 10 results. It calls no model service and gives the same result on every run. It measures the search an agent starts
 from; `bench/wiki_questions.py` still scores an agent's own trace.
 
 The search ranks pages with BM25F, standard library only. It scores a page's title, synonyms and metric ID, its tags,
@@ -155,13 +155,31 @@ with a table of irregular verbs (won, sold, paid). An exact name or ID still ran
 a share of their score to pages they have a typed edge with, so a failure mode's metric can be found alongside it.
 The ranking doesn't depend on `--limit`, so the first five results are the first five of ten.
 
+Since the hybrid change, half of each page's final score comes from meaning rather than shared words. Each page's card
+(title, type, description, tags) and each `## ` section, prefixed with the page title and heading, gets a vector from
+a static word-vector table (`scripts/wiki_vectors.bin`, potion-base-4M by Minish Lab, MIT, rows rounded to bytes,
+4.1 MB). A page's closeness is its best chunk's cosine with the question, scaled 0 to 1 across pages, and is added to
+the BM25F score as a share of the top one. `scripts/wiki_embed.py` reads the table in pure Python: its tokeniser gives
+the same word pieces as the model's own on every question and chunk, and its vectors have a cosine of at least
+0.99997 with model2vec's. The meaning score only re-ranks a question that shares a word with the wiki, and search
+falls back to BM25F alone if the table is missing.
+
+The weight (0.5) and the model were chosen on the four tuning folds of the main set and on file size, from three
+static tables (2M, 4M, 8M) and two others (potion-retrieval-32M, bge-small-en-v1.5); every combination at 0.5 beat
+BM25F on every set. Rank fusion (the reciprocal-rank method, weighted 0.8 to meaning) scored below BM25F alone on
+the main set. The hybrid baselines were recorded with `--allow-loss`: in the first 10, the main set gains 16 pages
+and loses 6, the second held-out set gains 4 and loses 1, and the first held-out set gains 1.
+
 | Question set | Search | Pages in the first 5 | Pages in the first 10 | Questions with every page in the first 10 | MRR |
 | --- | --- | --- | --- | --- | --- |
 | Main set (106 questions, 186 pages) | old (titles, tags, descriptions) | 41 (22.0%) | 57 (30.6%) | 15 | 0.200 |
 | | BM25F | 101 (54.3%) | 127 (68.3%) | 55 | 0.510 |
+| | hybrid | 110 (59.1%) | 137 (73.7%) | 62 | 0.565 |
 | Held out (45 questions, 69 pages) | old | 43 (62.3%) | 50 (72.5%) | 29 | 0.635 |
 | | BM25F | 60 (87.0%) | 65 (94.2%) | 41 | 0.809 |
+| | hybrid | 60 (87.0%) | 66 (95.7%) | 42 | 0.820 |
 | Second held-out set (50 questions, 83 pages) | BM25F | 64 (77.1%) | 74 (89.2%) | 41 | 0.789 |
+| | hybrid | 70 (84.3%) | 77 (92.8%) | 44 | 0.820 |
 
 The main set was used to tune the search. A separate agent wrote the 45 held-out questions in
 `fixtures/wiki-search-holdout-questions.json` before the new search was written, without seeing any search code.

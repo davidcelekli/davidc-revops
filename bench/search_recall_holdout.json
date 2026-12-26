@@ -75,7 +75,9 @@
    "failure-modes/comp-change-without-required-steps.md",
    "templates/comp-plan-change-checklist.md"
   ],
-  "ho-months-before-value": [],
+  "ho-months-before-value": [
+   "metrics/time-to-value.md"
+  ],
   "ho-new-ae-productivity": [
    "metrics/rep-ramp-time.md"
   ],
@@ -157,13 +159,13 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.809,
-  "page_recall": 0.942,
+  "mrr": 0.82,
+  "page_recall": 0.957,
   "page_recall_top5": 0.87,
   "pages": 69,
-  "pages_found": 65,
+  "pages_found": 66,
   "pages_found_top5": 60,
   "questions": 45,
-  "questions_complete": 41
+  "questions_complete": 42
  }
 }

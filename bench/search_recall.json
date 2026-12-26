@@ -1,6 +1,8 @@
 {
  "found": {
-  "account-routing": [],
+  "account-routing": [
+   "failure-modes/owned-account-leads-misrouted.md"
+  ],
   "agent-owner": [
    "failure-modes/agent-workflows-without-an-owner.md",
    "templates/automation-change-control-checklist.md"
@@ -69,7 +71,7 @@
    "metrics/commit-evidence-coverage.md"
   ],
   "commit-sensitivity": [
-   "connective/revenue-forecasting.md"
+   "metrics/forecast-category-conversion.md"
   ],
   "competitive-fill": [
    "metrics/competitive-win-rate.md",
@@ -84,8 +86,11 @@
   "coverage-target": [
    "metrics/pipeline-coverage.md"
   ],
-  "credit-overwrite": [],
+  "credit-overwrite": [
+   "failure-modes/pipeline-credit-disputed.md"
+  ],
   "customer-value-baseline": [
+   "failure-modes/onboarding-without-success-criteria.md",
    "templates/closed-won-handoff-package.md"
   ],
   "cycles-with-open": [
@@ -95,10 +100,11 @@
    "templates/dashboard-spec.md"
   ],
   "data-fields-unused": [
-   "templates/gtm-data-dictionary.md"
+   "failure-modes/undocumented-crm-fields.md"
   ],
   "deck-check": [
-   "connective/reporting-dashboards.md"
+   "connective/reporting-dashboards.md",
+   "metrics/net-revenue-retention.md"
   ],
   "declined-lead-reentry": [],
   "disputed-aging": [
@@ -112,12 +118,15 @@
   ],
   "export-drop": [],
   "feedback-top-requests": [
+   "metrics/feature-gate-share.md",
    "metrics/revenue-at-risk-by-feedback-theme.md"
   ],
   "fit-vs-intent": [
    "connective/icp-segmentation-territories.md"
   ],
-  "forecast-interval": [],
+  "forecast-interval": [
+   "metrics/forecast-accuracy.md"
+  ],
   "gross-margin-by-product": [
    "metrics/gross-margin.md",
    "segments/physical-product.md"
@@ -138,7 +147,9 @@
   "late-approver": [
    "failure-modes/unclear-discount-authority.md"
   ],
-  "late-renewal-contract": [],
+  "late-renewal-contract": [
+   "failure-modes/renewal-not-created-at-close.md"
+  ],
   "lead-acceptance": [
    "connective/lead-lifecycle.md",
    "metrics/mql-acceptance-rate.md"
@@ -162,7 +173,8 @@
    "metrics/pqa-to-opportunity-rate.md"
   ],
   "mixed-currency-aging": [
-   "areas/billing-collections.md"
+   "areas/billing-collections.md",
+   "metrics/days-sales-outstanding.md"
   ],
   "net-vs-gross-capacity": [
    "metrics/capacity-coverage.md"
@@ -181,7 +193,9 @@
   "notes-to-crm": [
    "connective/pipeline-management.md"
   ],
-  "notice-deadline": [],
+  "notice-deadline": [
+   "areas/renewals-expansion.md"
+  ],
   "one-deal-many-stages": [
    "connective/pipeline-management.md"
   ],
@@ -212,8 +226,7 @@
    "metrics/quota-to-ote-ratio.md"
   ],
   "quote-approval": [
-   "areas/cpq-quoting.md",
-   "templates/discount-approval-matrix.md"
+   "areas/cpq-quoting.md"
   ],
   "quote-order-join": [
    "failure-modes/quote-order-mismatch.md",
@@ -242,9 +255,7 @@
    "connective/revops-team-design.md",
    "failure-modes/revops-as-ticket-queue.md"
   ],
-  "routing-recursion": [
-   "templates/lead-account-routing-spec.md"
-  ],
+  "routing-recursion": [],
   "rpo-guide": [
    "failure-modes/rpo-read-as-forecast.md",
    "metrics/remaining-performance-obligations.md"
@@ -265,13 +276,15 @@
    "connective/gtm-planning-quotas.md",
    "metrics/quota-attainment.md"
   ],
-  "segmentation-collision": [],
+  "segmentation-collision": [
+   "metrics/deal-profile-by-segment.md"
+  ],
   "services-backlog": [],
   "services-utilization": [
-   "connective/gtm-planning-quotas.md",
-   "segments/professional-services.md"
+   "connective/gtm-planning-quotas.md"
   ],
   "several-handoffs": [
+   "failure-modes/manual-provisioning-after-close.md",
    "overview.md"
   ],
   "side-letter": [
@@ -284,15 +297,18 @@
   "stage-conversion": [
    "metrics/opportunity-stage-conversion.md"
   ],
-  "stage-history-holes": [],
+  "stage-history-holes": [
+   "metrics/opportunity-stage-conversion.md"
+  ],
   "stale-data-cutoff": [
    "failure-modes/forecast-call-on-stale-data.md",
    "metrics/crm-update-cutoff-compliance.md"
   ],
-  "strong-territory": [],
+  "strong-territory": [
+   "metrics/territory-potential-balance.md"
+  ],
   "structured-experiments": [
-   "areas/marketing.md",
-   "metrics/sourced-pipeline-share.md"
+   "areas/marketing.md"
   ],
   "subsidiary-identity": [
    "failure-modes/account-hierarchy-missing.md",
@@ -314,7 +330,8 @@
    "areas/renewals-expansion.md"
   ],
   "usage-forecast": [
-   "failure-modes/usage-forecast-as-bookings.md"
+   "failure-modes/usage-forecast-as-bookings.md",
+   "segments/usage-based.md"
   ],
   "volume-bracket": [
    "areas/cpq-quoting.md"
@@ -327,13 +344,13 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.51,
-  "page_recall": 0.683,
-  "page_recall_top5": 0.543,
+  "mrr": 0.565,
+  "page_recall": 0.737,
+  "page_recall_top5": 0.591,
   "pages": 186,
-  "pages_found": 127,
-  "pages_found_top5": 101,
+  "pages_found": 137,
+  "pages_found_top5": 110,
   "questions": 106,
-  "questions_complete": 55
+  "questions_complete": 62
  }
 }
