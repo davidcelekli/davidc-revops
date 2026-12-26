@@ -1,0 +1,188 @@
+{
+ "found": {
+  "b2-1-2m-deal-only-33k-revenue": [],
+  "b2-140-opps-past-close-date": [
+   "failure-modes/stale-pipeline.md"
+  ],
+  "b2-30k-free-users-which-to-call": [
+   "metrics/pqa-to-opportunity-rate.md",
+   "segments/plg.md"
+  ],
+  "b2-38-percent-aes-hit-quota": [
+   "failure-modes/quota-without-capacity.md",
+   "metrics/quota-attainment.md"
+  ],
+  "b2-9m-pipeline-against-3m-target": [
+   "failure-modes/fixed-coverage-rule.md",
+   "metrics/pipeline-coverage.md"
+  ],
+  "b2-admin-changed-flow-broke-routing": [
+   "failure-modes/untested-automation-changes.md",
+   "templates/automation-change-control-checklist.md"
+  ],
+  "b2-average-cycle-47-days": [
+   "metrics/sales-cycle-length.md"
+  ],
+  "b2-board-118-retention-vs-churn": [
+   "metrics/gross-revenue-retention.md",
+   "metrics/net-revenue-retention.md"
+  ],
+  "b2-board-arr-10m-to-13-5m": [
+   "metrics/arr-bridge.md"
+  ],
+  "b2-cfo-earn-back-acquisition-spend": [
+   "metrics/cac-payback-period.md"
+  ],
+  "b2-changing-commission-germany-france": [
+   "failure-modes/comp-change-without-required-steps.md",
+   "templates/comp-plan-change-checklist.md"
+  ],
+  "b2-close-dates-moved-repeatedly": [
+   "metrics/close-date-push-rate.md"
+  ],
+  "b2-closed-won-on-verbal-yes": [
+   "metrics/signed-paper-coverage.md",
+   "templates/booking-rules.md"
+  ],
+  "b2-customer-lead-went-to-sdr": [],
+  "b2-customer-wants-best-price-clause": [
+   "templates/mfn-clause-review.md"
+  ],
+  "b2-deal-champion-went-quiet": [
+   "failure-modes/single-threaded-deals.md"
+  ],
+  "b2-discounts-creep-last-two-weeks": [
+   "metrics/average-discount-by-band.md"
+  ],
+  "b2-dso-jump-annual-upfront": [
+   "metrics/collection-effectiveness-index.md",
+   "metrics/days-sales-outstanding.md"
+  ],
+  "b2-first-enterprise-procurement": [
+   "areas/procurement-security-review.md",
+   "templates/buyer-signing-authority-checklist.md"
+  ],
+  "b2-first-revops-hire-timing": [
+   "connective/revops-team-design.md",
+   "roles/revops-leader.md"
+  ],
+  "b2-hard-block-or-warning": [
+   "templates/validation-rule-catalogue.md"
+  ],
+  "b2-hires-late-plan-still-same": [
+   "failure-modes/plan-not-reforecast.md"
+  ],
+  "b2-investor-burn-vs-net-new": [
+   "metrics/burn-multiple.md"
+  ],
+  "b2-invoiced-200-seats-contract-150": [
+   "failure-modes/quote-order-mismatch.md"
+  ],
+  "b2-loss-reason-always-price": [
+   "failure-modes/unreliable-loss-reasons.md",
+   "metrics/loss-reason-quality.md"
+  ],
+  "b2-lost-40-small-customers": [
+   "metrics/gross-revenue-retention.md",
+   "metrics/logo-churn-rate.md"
+  ],
+  "b2-manager-commits-400-closes-600": [
+   "failure-modes/forecast-bias.md"
+  ],
+  "b2-marketing-and-sdr-both-claim": [
+   "failure-modes/pipeline-credit-disputed.md",
+   "metrics/sourced-pipeline-share.md"
+  ],
+  "b2-moved-to-usage-pricing-forecast": [
+   "connective/revenue-forecasting.md",
+   "failure-modes/usage-forecast-as-bookings.md",
+   "segments/usage-based.md"
+  ],
+  "b2-new-ae-ramp-assumption": [
+   "metrics/rep-ramp-time.md"
+  ],
+  "b2-new-ceo-one-page-revenue-engine": [
+   "overview.md"
+  ],
+  "b2-partner-discount-expired-registration": [
+   "failure-modes/partner-registration-rules-not-enforced.md",
+   "metrics/partner-credit-coverage.md"
+  ],
+  "b2-prepaid-credits-80-percent-used": [
+   "cases/operator-usage-credits-and-early-renewal.md",
+   "metrics/commitment-burn-rate.md"
+  ],
+  "b2-prove-red-accounts-churn": [
+   "failure-modes/health-score-not-validated.md",
+   "metrics/health-score-churn-lift.md"
+  ],
+  "b2-real-examples-side-letters": [
+   "cases/public-synchronoss-side-letters.md"
+  ],
+  "b2-renewal-missed-no-opportunity": [
+   "failure-modes/renewal-not-created-at-close.md",
+   "failure-modes/renewals-worked-late.md"
+  ],
+  "b2-rep-promised-free-months-email": [
+   "failure-modes/side-terms-outside-deal-desk.md"
+  ],
+  "b2-sales-rejects-half-mqls": [
+   "metrics/mql-acceptance-rate.md"
+  ],
+  "b2-score-managers-forecast-calls": [
+   "metrics/forecast-accuracy.md"
+  ],
+  "b2-security-questionnaire-week-of-close": [
+   "failure-modes/security-review-found-late.md",
+   "metrics/security-review-cycle-time.md"
+  ],
+  "b2-step-on-gas-sales-spend": [
+   "metrics/magic-number.md"
+  ],
+  "b2-subsidiaries-separate-accounts": [
+   "connective/data-model.md",
+   "failure-modes/account-hierarchy-missing.md"
+  ],
+  "b2-support-bot-promised-refund": [
+   "cases/public-air-canada-chatbot-liability.md",
+   "failure-modes/agent-workflows-without-an-owner.md"
+  ],
+  "b2-top-rep-gets-all-leads": [
+   "failure-modes/uneven-lead-distribution.md",
+   "metrics/lead-distribution-balance.md"
+  ],
+  "b2-weekly-forecast-call-mess": [
+   "templates/forecast-call-agenda.md"
+  ],
+  "b2-what-sales-hands-cs": [
+   "failure-modes/context-lost-at-cs-handoff.md",
+   "templates/closed-won-handoff-package.md"
+  ],
+  "b2-when-start-300k-renewal": [
+   "areas/renewals-expansion.md",
+   "templates/renewal-playbook-and-churn-codes.md"
+  ],
+  "b2-who-approves-15-25-40": [
+   "templates/discount-approval-matrix.md"
+  ],
+  "b2-why-customers-leave-unknown": [
+   "failure-modes/churn-not-classified.md",
+   "templates/renewal-playbook-and-churn-codes.md"
+  ],
+  "b2-win-rate-32-vs-18": [
+   "metrics/opportunity-win-rate.md"
+  ]
+ },
+ "limit": 10,
+ "schema": "revops-bench.search-recall.v1",
+ "totals": {
+  "mrr": 0.789,
+  "page_recall": 0.892,
+  "page_recall_top5": 0.771,
+  "pages": 83,
+  "pages_found": 74,
+  "pages_found_top5": 64,
+  "questions": 50,
+  "questions_complete": 41
+ }
+}

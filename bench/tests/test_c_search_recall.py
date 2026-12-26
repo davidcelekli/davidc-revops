@@ -64,11 +64,17 @@ class SearchRecallTest(unittest.TestCase):
     def test_the_committed_holdout_baseline_holds(self):
         self.assertEqual(sr.main(["check", "--holdout"]), 0)
 
-    def test_the_holdout_shares_no_question_with_the_main_set(self):
-        main = {q["question"].strip().lower() for q in sr.load_questions(sr.QUESTIONS)}
-        held = sr.load_questions(sr.HOLDOUT)
-        self.assertGreaterEqual(len(held), 40)
-        self.assertFalse(main & {q["question"].strip().lower() for q in held})
+    def test_the_second_holdout_baseline_holds(self):
+        self.assertEqual(sr.main(["check", "--holdout2"]), 0)
+
+    def test_the_holdouts_share_no_question_or_id_with_the_main_set_or_each_other(self):
+        sets = [sr.load_questions(p) for p in (sr.QUESTIONS, sr.HOLDOUT, sr.HOLDOUT2)]
+        self.assertGreaterEqual(min(len(s) for s in sets[1:]), 40)
+        for i in range(3):
+            for j in range(i + 1, 3):
+                a, b = sets[i], sets[j]
+                self.assertFalse({q["question"].strip().lower() for q in a} & {q["question"].strip().lower() for q in b})
+                self.assertFalse({q["id"] for q in a} & {q["id"] for q in b})
 
 
 if __name__ == "__main__":

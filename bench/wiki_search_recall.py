@@ -5,6 +5,7 @@
     python3 bench/wiki_search_recall.py check                  # exit 1 if a page found in the baseline is lost
     python3 bench/wiki_search_recall.py record                 # write the baseline after an intended change
     python3 bench/wiki_search_recall.py check --holdout        # the same on the held-out questions
+    python3 bench/wiki_search_recall.py check --holdout2       # and on the second held-out set
 
 Each question in fixtures/wiki-practitioner-questions.json names the wiki pages an answer needs. This asks
 `wiki_query.py search` the question as written and records where each of those pages lands in the first --limit
@@ -18,6 +19,8 @@ build; `record` takes them in. The baseline only grows: `record` refuses to drop
 --holdout uses fixtures/wiki-search-holdout-questions.json and search_recall_holdout.json instead. A separate agent
 wrote those 45 questions without seeing the search code, and the BM25F search was tuned without reading them. Don't
 tune the search on their misses: a change that only helps there makes the held-out number meaningless.
+--holdout2 does the same with fixtures/wiki-search-holdout2-questions.json (50 questions) and search_recall_holdout2.json:
+a second set, written by another fresh agent that saw only a copy of the wiki pages.
 """
 import argparse
 import json
@@ -34,6 +37,8 @@ from wiki_questions import QUESTIONS, WIKI, load_questions  # noqa: E402
 BASELINE = BENCH / "search_recall.json"
 HOLDOUT = BENCH / "fixtures" / "wiki-search-holdout-questions.json"
 HOLDOUT_BASELINE = BENCH / "search_recall_holdout.json"
+HOLDOUT2 = BENCH / "fixtures" / "wiki-search-holdout2-questions.json"
+HOLDOUT2_BASELINE = BENCH / "search_recall_holdout2.json"
 SCHEMA = "revops-bench.search-recall.v1"
 LIMIT = 10
 
@@ -94,10 +99,13 @@ def main(argv=None):
     ap.add_argument("--baseline", type=Path, default=BASELINE)
     ap.add_argument("--limit", type=int, default=None, help="results to look at (default: the baseline's, else %d)" % LIMIT)
     ap.add_argument("--holdout", action="store_true", help="use the held-out questions and their baseline")
+    ap.add_argument("--holdout2", action="store_true", help="use the second held-out set and its baseline")
     ap.add_argument("--allow-loss", action="store_true", help="let record drop pages the baseline found")
     args = ap.parse_args(argv)
     if args.holdout:
         args.questions, args.baseline = HOLDOUT, HOLDOUT_BASELINE
+    if args.holdout2:
+        args.questions, args.baseline = HOLDOUT2, HOLDOUT2_BASELINE
 
     baseline = load_baseline(args.baseline) if args.baseline.exists() else None
     limit = args.limit or (baseline["limit"] if baseline else LIMIT)
