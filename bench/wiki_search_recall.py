@@ -4,6 +4,7 @@
     python3 bench/wiki_search_recall.py report                 # per-question ranks and the totals
     python3 bench/wiki_search_recall.py check                  # exit 1 if a page found in the baseline is lost
     python3 bench/wiki_search_recall.py record                 # write the baseline after an intended change
+    python3 bench/wiki_search_recall.py check --holdout        # the same on the held-out questions
 
 Each question in fixtures/wiki-practitioner-questions.json names the wiki pages an answer needs. This asks
 `wiki_query.py search` the question as written and records where each of those pages lands in the first --limit
@@ -13,6 +14,10 @@ not the agent. bench/wiki_questions.py scores an agent's own trace.
 `check` fails when a page that the baseline found within the limit is no longer found, or when a question in the
 baseline has gone. Questions added after the baseline are reported, not gated, so adding a question never fails a
 build; `record` takes them in. The baseline only grows: `record` refuses to drop a found page unless --allow-loss.
+
+--holdout uses fixtures/wiki-search-holdout-questions.json and search_recall_holdout.json instead. A separate agent
+wrote those 45 questions without seeing the search code, and the BM25F search was tuned without reading them. Don't
+tune the search on their misses: a change that only helps there makes the held-out number meaningless.
 """
 import argparse
 import json
@@ -27,6 +32,8 @@ import wiki_query  # noqa: E402
 from wiki_questions import QUESTIONS, WIKI, load_questions  # noqa: E402
 
 BASELINE = BENCH / "search_recall.json"
+HOLDOUT = BENCH / "fixtures" / "wiki-search-holdout-questions.json"
+HOLDOUT_BASELINE = BENCH / "search_recall_holdout.json"
 SCHEMA = "revops-bench.search-recall.v1"
 LIMIT = 10
 
@@ -43,10 +50,13 @@ def measure(questions, wiki, limit=LIMIT):
 def totals(ranks):
     pages = [r for qs in ranks.values() for r in qs.values()]
     found = [r for r in pages if r is not None]
+    top5 = [r for r in found if r <= 5]
     complete = sum(1 for qs in ranks.values() if qs and all(r is not None for r in qs.values()))
     first = [min([r for r in qs.values() if r is not None] or [0]) for qs in ranks.values()]
     return {"questions": len(ranks), "pages": len(pages), "pages_found": len(found),
             "page_recall": round(len(found) / len(pages), 3) if pages else 0.0,
+            "pages_found_top5": len(top5),
+            "page_recall_top5": round(len(top5) / len(pages), 3) if pages else 0.0,
             "questions_complete": complete,
             "mrr": round(sum(1 / r for r in first if r) / len(ranks), 3) if ranks else 0.0}
 
@@ -83,8 +93,11 @@ def main(argv=None):
     ap.add_argument("--wiki", default=str(WIKI))
     ap.add_argument("--baseline", type=Path, default=BASELINE)
     ap.add_argument("--limit", type=int, default=None, help="results to look at (default: the baseline's, else %d)" % LIMIT)
+    ap.add_argument("--holdout", action="store_true", help="use the held-out questions and their baseline")
     ap.add_argument("--allow-loss", action="store_true", help="let record drop pages the baseline found")
     args = ap.parse_args(argv)
+    if args.holdout:
+        args.questions, args.baseline = HOLDOUT, HOLDOUT_BASELINE
 
     baseline = load_baseline(args.baseline) if args.baseline.exists() else None
     limit = args.limit or (baseline["limit"] if baseline else LIMIT)
@@ -102,10 +115,11 @@ def main(argv=None):
             print("no baseline at %s: run record first" % args.baseline)
             return 2
         problems, new = compare(baseline, ranks)
-        print("search recall: %d of %d pages within the first %d results (%.1f%%), %d of %d questions complete, "
-              "MRR %.3f; baseline %d pages" % (summary["pages_found"], summary["pages"], limit,
-                                                100 * summary["page_recall"], summary["questions_complete"],
-                                                summary["questions"], summary["mrr"], baseline["totals"]["pages_found"]))
+        print("search recall: %d of %d pages within the first %d results (%.1f%%), %d in the first 5 (%.1f%%), "
+              "%d of %d questions complete, MRR %.3f; baseline %d pages" % (
+                  summary["pages_found"], summary["pages"], limit, 100 * summary["page_recall"],
+                  summary["pages_found_top5"], 100 * summary["page_recall_top5"], summary["questions_complete"],
+                  summary["questions"], summary["mrr"], baseline["totals"]["pages_found"]))
         for p in problems:
             print("LOST  " + p)
         if new:

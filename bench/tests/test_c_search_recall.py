@@ -27,6 +27,11 @@ class SearchRecallTest(unittest.TestCase):
         t = sr.totals(ranks)
         self.assertEqual((t["pages"], t["pages_found"], t["questions_complete"]), (3, 2, 1))
         self.assertEqual(t["mrr"], round((1 / 2 + 1) / 2, 3))
+        self.assertEqual((t["pages_found_top5"], t["page_recall_top5"]), (2, round(2 / 3, 3)))
+
+    def test_top5_counts_only_ranks_up_to_five(self):
+        t = sr.totals({"q1": {"a.md": 5, "b.md": 6}, "q2": {"c.md": None}})
+        self.assertEqual((t["pages_found"], t["pages_found_top5"]), (2, 1))
 
     def test_limit_cuts_results(self):
         ranks = sr.measure(QUESTIONS, FakeWiki({"one": ["x.md", "a.md"]}), limit=1)
@@ -55,6 +60,15 @@ class SearchRecallTest(unittest.TestCase):
 
     def test_the_committed_baseline_holds(self):
         self.assertEqual(sr.main(["check"]), 0)
+
+    def test_the_committed_holdout_baseline_holds(self):
+        self.assertEqual(sr.main(["check", "--holdout"]), 0)
+
+    def test_the_holdout_shares_no_question_with_the_main_set(self):
+        main = {q["question"].strip().lower() for q in sr.load_questions(sr.QUESTIONS)}
+        held = sr.load_questions(sr.HOLDOUT)
+        self.assertGreaterEqual(len(held), 40)
+        self.assertFalse(main & {q["question"].strip().lower() for q in held})
 
 
 if __name__ == "__main__":

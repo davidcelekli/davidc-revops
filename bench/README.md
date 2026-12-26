@@ -143,19 +143,41 @@ smaller file. The list only shrinks. The ratchet is a sample: the full gate abov
 
 ### Wiki search recall in CI
 
-`bench/wiki_search_recall.py` asks `wiki_query.py search` each of the 105 practitioner questions in
+`bench/wiki_search_recall.py` asks `wiki_query.py search` each of the 106 practitioner questions in
 `fixtures/wiki-practitioner-questions.json`, as written, and records where each page the answer needs lands in the
 first 10 results. It uses no model, so it gives the same result on every run. It measures the search an agent starts
 from; `bench/wiki_questions.py` still scores an agent's own trace.
 
-The baseline in `bench/search_recall.json` finds 55 of the 184 needed pages (29.9%) in the first 10 results. Only 14
-of the 105 questions get every page they need, and the mean reciprocal rank is 0.199. The search matches a
-question's words against page titles, tags and descriptions, not page text, so long questions in a practitioner's
-own words often miss.
+The search ranks pages with BM25F, standard library only. It scores a page's title, synonyms and metric ID, its tags,
+its description and metric hint, the link text and glossary terms other pages use for it, its headings and its body
+text, plus half the score of its best section. Words pass through a small stemmer
+with a table of irregular verbs (won, sold, paid). An exact name or ID still ranks first, and the top five pages pass
+a share of their score to pages they have a typed edge with, so a failure mode's metric can be found alongside it.
+The ranking doesn't depend on `--limit`, so the first five results are the first five of ten.
 
-The bench tests run `check` on every pull request. It fails when a page the baseline found is lost, or a baseline
-question is removed. Questions added later are reported, not gated. After an intended change, `record` writes the
-new baseline, and it refuses to drop a found page unless `--allow-loss` is given.
+| Question set | Search | Pages in the first 5 | Pages in the first 10 | Questions with every page in the first 10 | MRR |
+| --- | --- | --- | --- | --- | --- |
+| Main set (106 questions, 186 pages) | old (titles, tags, descriptions) | 41 (22.0%) | 57 (30.6%) | 15 | 0.200 |
+| | BM25F | 101 (54.3%) | 127 (68.3%) | 55 | 0.510 |
+| Held out (45 questions, 69 pages) | old | 43 (62.3%) | 50 (72.5%) | 29 | 0.635 |
+| | BM25F | 60 (87.0%) | 65 (94.2%) | 41 | 0.809 |
+
+The main set was used to tune the search. A separate agent wrote the 45 held-out questions in
+`fixtures/wiki-search-holdout-questions.json` before the new search was written, without seeing any search code.
+Their totals were printed while the search was built, but the questions and their misses were not read, and no change
+was made because of them. They are easier for any search than the main set,
+since they use more of the wiki's own words, so compare each set only with its own old figure. A fixed fifth of the main set
+(the ids whose SHA-1 is 0 mod 5, 21 questions) was kept out of the miss lists used for tuning, though three of its
+questions showed up in ratchet output: 35.9% in the first 5 and 51.3% in the first 10, against 25.6% and 35.9% before.
+Across the five such folds, top-10 recall runs from 51% to 79%, so one fold of about 20 questions is noisy. The main set's questions describe a situation and ask what to
+check, often with no words in common with the page that answers them, which is why its recall stays lower.
+
+The bench tests run `check` on both sets (`check --holdout` for the held-out one) on every pull request. It fails when
+a page the baseline found is lost, or a baseline question is removed. Questions added later are reported, not gated.
+After an intended change, `record` writes the new baseline, and it refuses to drop a found page unless `--allow-loss`
+is given. The BM25F baseline was recorded with `--allow-loss`. It loses 10 pages the old search found: 8 matched on a
+short description or tag that now ranks below longer pages sharing more words, and 2 came through the old rule that
+kept the last slots for graph neighbours. It finds 80 pages the old search missed.
 
 ### Outlier companies: a separate, ungraded run
 
