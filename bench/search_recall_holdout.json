@@ -121,7 +121,8 @@
    "templates/buyer-signing-authority-checklist.md"
   ],
   "ho-signups-never-reach-sales": [
-   "failure-modes/self-serve-and-sales-split.md"
+   "failure-modes/self-serve-and-sales-split.md",
+   "segments/hybrid-motion.md"
   ],
   "ho-small-customers-redlining": [
    "failure-modes/redlines-on-every-deal.md"
@@ -159,13 +160,13 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.82,
-  "page_recall": 0.957,
-  "page_recall_top5": 0.87,
+  "mrr": 0.863,
+  "page_recall": 0.971,
+  "page_recall_top5": 0.899,
   "pages": 69,
-  "pages_found": 66,
-  "pages_found_top5": 60,
+  "pages_found": 67,
+  "pages_found_top5": 62,
   "questions": 45,
-  "questions_complete": 42
+  "questions_complete": 43
  }
 }

@@ -170,16 +170,37 @@ BM25F on every set. Rank fusion (the reciprocal-rank method, weighted 0.8 to mea
 the main set. The hybrid baselines were recorded with `--allow-loss`: in the first 10, the main set gains 16 pages
 and loses 6, the second held-out set gains 4 and loses 1, and the first held-out set gains 1.
 
+After the meaning score, a page that one of the four best results links to in its text gains a little: 0.05 times
+that result's score times the page's own score, both as shares of the top score. A linked page with no score of its
+own gains nothing, so the boost only reorders pages the question already matches. The two settings (four results,
+0.05) were chosen on the main set: the highest top-5 recall, then top 10, from one to five results and weights from
+0.05 to 0.8. Held-out totals were printed beside each setting but did not decide it. Adding backlinks as well lost pages
+on most sets, and a boost not scaled by the page's own score did worse on the main set. Two other ideas were tried and left out:
+scoring case studies, roles and stages lower (the main set gained, both held-out sets lost pages in the first 10),
+and moving the question's vector towards its top results (no gain on the main set).
+
+Ten page lists in the main set were corrected after a blind review. A fresh agent, without the labels or any
+search output, chose the pages each question needs; its disagreements were then checked against the page text.
+Pages that don't cover the question were dropped or replaced (for example, a quote-exception metric listed for a
+volume-bracket pricing question), and pages that state the answer were added (the marketing ROI page, which
+contrasts attribution with holdout tests, for two marketing questions). The main set now lists 187 pages. Against
+the reviewer's own page lists, the search with the link boost found 67.0% in the first 5, so wrong labels explain only part of the
+gap to the held-out sets.
+
 | Question set | Search | Pages in the first 5 | Pages in the first 10 | Questions with every page in the first 10 | MRR |
 | --- | --- | --- | --- | --- | --- |
-| Main set (106 questions, 186 pages) | old (titles, tags, descriptions) | 41 (22.0%) | 57 (30.6%) | 15 | 0.200 |
+| Main set, first labels (106 questions, 186 pages) | old (titles, tags, descriptions) | 41 (22.0%) | 57 (30.6%) | 15 | 0.200 |
 | | BM25F | 101 (54.3%) | 127 (68.3%) | 55 | 0.510 |
 | | hybrid | 110 (59.1%) | 137 (73.7%) | 62 | 0.565 |
+| Main set, corrected labels (106 questions, 187 pages) | hybrid | 117 (62.6%) | 144 (77.0%) | 67 | 0.585 |
+| | hybrid + links | 124 (66.3%) | 151 (80.7%) | 75 | 0.591 |
 | Held out (45 questions, 69 pages) | old | 43 (62.3%) | 50 (72.5%) | 29 | 0.635 |
 | | BM25F | 60 (87.0%) | 65 (94.2%) | 41 | 0.809 |
 | | hybrid | 60 (87.0%) | 66 (95.7%) | 42 | 0.820 |
+| | hybrid + links | 62 (89.9%) | 67 (97.1%) | 43 | 0.863 |
 | Second held-out set (50 questions, 83 pages) | BM25F | 64 (77.1%) | 74 (89.2%) | 41 | 0.789 |
 | | hybrid | 70 (84.3%) | 77 (92.8%) | 44 | 0.820 |
+| | hybrid + links | 72 (86.7%) | 79 (95.2%) | 46 | 0.847 |
 
 The main set was used to tune the search. A separate agent wrote the 45 held-out questions in
 `fixtures/wiki-search-holdout-questions.json` before the new search was written, without seeing any search code.

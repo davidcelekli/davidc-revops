@@ -107,6 +107,28 @@ class Cache(unittest.TestCase):
             self.assertEqual(os.listdir(d), [])
 
 
+class Links(unittest.TestCase):
+    Q = "The reseller asks for a nonstandard reseller discount and wants paperwork today. Can we issue the quote?"
+    PAGE = "/templates/discount-approval-matrix.md"
+
+    def test_a_page_the_best_results_link_to_moves_up(self):
+        ranked = [p for _, p, _ in W.rank(self.Q)]
+        self.assertIn(self.PAGE, ranked[:5])
+        self.assertTrue(any(self.PAGE in W._outlinks().get(p, ()) for p in ranked[:wq.LINK_FROM]))
+        with mock.patch.object(wq, "LINK", 0):
+            self.assertNotIn(self.PAGE, [p for _, p, _ in wq.Wiki().rank(self.Q)[:10]])
+
+    def test_links_only_reorder_pages_the_question_matches(self):
+        with mock.patch.object(wq, "LINK", 0):
+            before = {p for _, p, _ in wq.Wiki().rank(self.Q)}
+        self.assertEqual(before, {p for _, p, _ in W.rank(self.Q)})
+
+    def test_outlinks_come_from_link_edges(self):
+        out = W._outlinks()
+        self.assertIn("/templates/discount-approval-matrix.md", out.get("/areas/deal-desk.md", ()))
+        self.assertTrue(all(p not in targets for p, targets in out.items()))
+
+
 class Meaning(unittest.TestCase):
     Q = ("New customers have already signed before launch, but the CRM creates their renewal opportunities only after "
          "they go live. What breaks?")

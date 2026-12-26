@@ -14,9 +14,12 @@
    "failure-modes/ai-sdr-without-baseline.md",
    "metrics/pipeline-per-sdr.md"
   ],
-  "amendment-comparison": [],
+  "amendment-comparison": [
+   "failure-modes/quote-order-mismatch.md"
+  ],
   "attribution-vs-lift": [
-   "areas/marketing.md"
+   "areas/marketing.md",
+   "metrics/marketing-roi.md"
   ],
   "audit-lower-maturity": [
    "areas/sales.md"
@@ -70,17 +73,17 @@
   "commit-on-rep-notes": [
    "metrics/commit-evidence-coverage.md"
   ],
-  "commit-sensitivity": [
-   "metrics/forecast-category-conversion.md"
-  ],
+  "commit-sensitivity": [],
   "competitive-fill": [
    "metrics/competitive-win-rate.md",
    "metrics/loss-reason-quality.md"
   ],
   "conflicting-definitions": [
-   "failure-modes/conflicting-metric-definitions.md"
+   "failure-modes/conflicting-metric-definitions.md",
+   "metrics/metric-definition-coverage.md"
   ],
   "contract-deadline": [
+   "areas/closed-won-handoff.md",
    "areas/renewals-expansion.md"
   ],
   "coverage-target": [
@@ -108,7 +111,8 @@
   ],
   "declined-lead-reentry": [],
   "disputed-aging": [
-   "areas/billing-collections.md"
+   "areas/billing-collections.md",
+   "metrics/days-sales-outstanding.md"
   ],
   "distributor-forecast": [
    "segments/physical-product.md"
@@ -122,7 +126,8 @@
    "metrics/revenue-at-risk-by-feedback-theme.md"
   ],
   "fit-vs-intent": [
-   "connective/icp-segmentation-territories.md"
+   "connective/icp-segmentation-territories.md",
+   "connective/lead-lifecycle.md"
   ],
   "forecast-interval": [
    "metrics/forecast-accuracy.md"
@@ -142,13 +147,15 @@
    "failure-modes/icp-not-in-data.md"
   ],
   "implementation-date": [
+   "areas/onboarding-implementation.md",
    "metrics/onboarding-duration.md"
   ],
   "late-approver": [
    "failure-modes/unclear-discount-authority.md"
   ],
   "late-renewal-contract": [
-   "failure-modes/renewal-not-created-at-close.md"
+   "failure-modes/renewal-not-created-at-close.md",
+   "metrics/renewal-opportunity-lead-time.md"
   ],
   "lead-acceptance": [
    "connective/lead-lifecycle.md",
@@ -180,6 +187,7 @@
    "metrics/capacity-coverage.md"
   ],
   "new-billing-rollout": [
+   "areas/billing-collections.md",
    "metrics/unbilled-usage-rate.md"
   ],
   "new-sku-before-quote": [
@@ -197,7 +205,8 @@
    "areas/renewals-expansion.md"
   ],
   "one-deal-many-stages": [
-   "connective/pipeline-management.md"
+   "connective/pipeline-management.md",
+   "metrics/opportunity-stage-conversion.md"
   ],
   "one-sales-clock": [
    "connective/revenue-forecasting.md"
@@ -223,10 +232,12 @@
    "segments/complex-deal.md"
   ],
   "quota-vs-ote": [
+   "metrics/quota-attainment.md",
    "metrics/quota-to-ote-ratio.md"
   ],
   "quote-approval": [
-   "areas/cpq-quoting.md"
+   "areas/cpq-quoting.md",
+   "templates/discount-approval-matrix.md"
   ],
   "quote-order-join": [
    "failure-modes/quote-order-mismatch.md",
@@ -264,7 +275,9 @@
    "failure-modes/comp-pays-wrong-behaviour.md",
    "templates/sales-comp-plan-one-pager.md"
   ],
-  "same-account-timeline": [],
+  "same-account-timeline": [
+   "metrics/sales-cycle-length.md"
+  ],
   "scan-terms": [
    "areas/renewals-expansion.md"
   ],
@@ -308,7 +321,9 @@
    "metrics/territory-potential-balance.md"
   ],
   "structured-experiments": [
-   "areas/marketing.md"
+   "areas/marketing.md",
+   "metrics/marketing-roi.md",
+   "metrics/sourced-pipeline-share.md"
   ],
   "subsidiary-identity": [
    "failure-modes/account-hierarchy-missing.md",
@@ -344,13 +359,13 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.565,
-  "page_recall": 0.737,
-  "page_recall_top5": 0.591,
-  "pages": 186,
-  "pages_found": 137,
-  "pages_found_top5": 110,
+  "mrr": 0.591,
+  "page_recall": 0.807,
+  "page_recall_top5": 0.663,
+  "pages": 187,
+  "pages_found": 151,
+  "pages_found_top5": 124,
   "questions": 106,
-  "questions_complete": 62
+  "questions_complete": 75
  }
 }
