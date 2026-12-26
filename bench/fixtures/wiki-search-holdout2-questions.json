@@ -1,0 +1,485 @@
+[
+ {
+  "id": "b2-board-118-retention-vs-churn",
+  "question": "Our board deck shows 118% net retention but CS says we lost about 12% of starting revenue to churn and downgrades. Can both be true, and what should we report?",
+  "skill": null,
+  "pages": [
+   "metrics/net-revenue-retention.md",
+   "metrics/gross-revenue-retention.md"
+  ],
+  "review": "Explains NRR includes expansion while GRR caps at 100% and counts only churn and contraction, so both can hold; recommends reporting them side by side on the same cohort."
+ },
+ {
+  "id": "b2-cfo-earn-back-acquisition-spend",
+  "question": "We spent $2.4M on sales and marketing last quarter and added $1.1M in new ARR at 75% gross margin. How many months until we earn that back?",
+  "skill": null,
+  "pages": [
+   "metrics/cac-payback-period.md"
+  ],
+  "review": "Applies the CAC payback formula on gross-margin-adjusted new ARR (about 35 months here), notes period alignment and benchmark ranges by segment."
+ },
+ {
+  "id": "b2-9m-pipeline-against-3m-target",
+  "question": "We have $9M open pipeline against $3M left to close this quarter. Leadership says 3x is plenty. Is that actually enough for us?",
+  "skill": null,
+  "pages": [
+   "metrics/pipeline-coverage.md",
+   "failure-modes/fixed-coverage-rule.md"
+  ],
+  "review": "Explains coverage should come from the company's own win rate and slippage by segment rather than a fixed 3x, and to clean stale deals before trusting the ratio."
+ },
+ {
+  "id": "b2-dso-jump-annual-upfront",
+  "question": "DSO went from 42 to 61 days after we switched most customers to annual upfront invoices. Is our collections team actually getting worse, or is it the billing change?",
+  "skill": null,
+  "pages": [
+   "metrics/days-sales-outstanding.md",
+   "metrics/collection-effectiveness-index.md"
+  ],
+  "review": "Shows DSO is distorted by billing timing and invoice lumpiness, and recommends reading the collection effectiveness index alongside it to judge collection quality."
+ },
+ {
+  "id": "b2-investor-burn-vs-net-new",
+  "question": "We burned $6M last year and added $4M of net new ARR. An investor asked for our burn multiple. What is it and is that bad?",
+  "skill": null,
+  "pages": [
+   "metrics/burn-multiple.md"
+  ],
+  "review": "Computes burn multiple of 1.5, explains the formula uses net new ARR and net burn for the same period, and gives the benchmark bands."
+ },
+ {
+  "id": "b2-step-on-gas-sales-spend",
+  "question": "Last quarter S&M was $1.5M and this quarter net new ARR came in at $1.2M annualised. Founders want to double sales spend. Does the efficiency support that?",
+  "skill": null,
+  "pages": [
+   "metrics/magic-number.md"
+  ],
+  "review": "Calculates the magic number using prior-period spend, gives the threshold commonly used to justify more investment, and notes pitfalls such as gross versus net new ARR."
+ },
+ {
+  "id": "b2-lost-40-small-customers",
+  "question": "We lost 40 of our 500 small customers this year, but revenue churn is only 3% because big accounts stayed. Which number should I worry about?",
+  "skill": null,
+  "pages": [
+   "metrics/logo-churn-rate.md",
+   "metrics/gross-revenue-retention.md"
+  ],
+  "review": "Contrasts logo churn (8%) with revenue-based retention, explains why both matter and how segment mix hides small-customer churn."
+ },
+ {
+  "id": "b2-38-percent-aes-hit-quota",
+  "question": "Only 38% of our AEs hit quota last year, yet the company beat its bookings target. What does that tell me about how quotas were set?",
+  "skill": null,
+  "pages": [
+   "metrics/quota-attainment.md",
+   "failure-modes/quota-without-capacity.md"
+  ],
+  "review": "Explains attainment distribution versus company result, benchmark share at quota, and that over-assignment or uneven territories may explain the gap."
+ },
+ {
+  "id": "b2-new-ae-ramp-assumption",
+  "question": "For next year's hiring plan, how many months should I assume a new mid-market AE needs before they're carrying a full number?",
+  "skill": null,
+  "pages": [
+   "metrics/rep-ramp-time.md"
+  ],
+  "review": "Gives ramp time definitions and benchmarks by segment, recommends measuring from own cohorts and using a ramp curve rather than a single cut-over."
+ },
+ {
+  "id": "b2-average-cycle-47-days",
+  "question": "Our dashboard says the average sales cycle is 47 days, but enterprise deals feel like nine months. How should we be measuring cycle length?",
+  "skill": null,
+  "pages": [
+   "metrics/sales-cycle-length.md"
+  ],
+  "review": "Covers start and end points, splitting won and lost, median versus mean, and segmenting by deal size so small deals don't hide long ones."
+ },
+ {
+  "id": "b2-prepaid-credits-80-percent-used",
+  "question": "A customer prepaid $200k of credits for a 12-month term and has used 80% in five months. What should we be tracking and doing?",
+  "skill": null,
+  "pages": [
+   "metrics/commitment-burn-rate.md",
+   "cases/operator-usage-credits-and-early-renewal.md"
+  ],
+  "review": "Computes the burn ratio and projected run-out date, and recommends an early renewal or top-up conversation before credits run out."
+ },
+ {
+  "id": "b2-prove-red-accounts-churn",
+  "question": "About 20% of accounts show red on our health score. How do I prove the score actually predicts who churns before we staff a save team around it?",
+  "skill": null,
+  "pages": [
+   "metrics/health-score-churn-lift.md",
+   "failure-modes/health-score-not-validated.md"
+  ],
+  "review": "Explains computing churn lift of at-risk accounts versus the base rate on past renewals and recalibrating weights if red accounts don't churn more."
+ },
+ {
+  "id": "b2-score-managers-forecast-calls",
+  "question": "How do I score whether each sales manager's forecast calls were any good over the past four quarters, in a way that's fair and repeatable?",
+  "skill": null,
+  "pages": [
+   "metrics/forecast-accuracy.md"
+  ],
+  "review": "Defines forecast accuracy at a fixed point in the period, the error formula, consistency across periods and reporting bias direction as well as size."
+ },
+ {
+  "id": "b2-sales-rejects-half-mqls",
+  "question": "Sales rejects roughly half the MQLs we send over and marketing says reps aren't following up. What's a normal acceptance rate and how should I measure it?",
+  "skill": null,
+  "pages": [
+   "metrics/mql-acceptance-rate.md"
+  ],
+  "review": "Defines MQL-to-SAL acceptance by cohort, gives benchmarks, and recommends logging rejection reasons and agreed definitions."
+ },
+ {
+  "id": "b2-discounts-creep-last-two-weeks",
+  "question": "Discounts seem to creep up in the last two weeks of every quarter. How should I cut our discount reporting to see whether that's really happening?",
+  "skill": null,
+  "pages": [
+   "metrics/average-discount-by-band.md"
+  ],
+  "review": "Recommends average discount by deal-size band, segment, approval level and week of quarter, weighted correctly, to expose quarter-end patterns."
+ },
+ {
+  "id": "b2-close-dates-moved-repeatedly",
+  "question": "Half our open deals have had their close date moved at least once, some four or five times. How do I measure this and what's a red flag?",
+  "skill": null,
+  "pages": [
+   "metrics/close-date-push-rate.md"
+  ],
+  "review": "Defines close date push rate, how to snapshot original close dates, and thresholds where repeated pushes signal stale deals to remove from forecast."
+ },
+ {
+  "id": "b2-board-arr-10m-to-13-5m",
+  "question": "The board wants to see how ARR went from $10M to $13.5M this year, not just the ending number. How do I lay that out?",
+  "skill": null,
+  "pages": [
+   "metrics/arr-bridge.md"
+  ],
+  "review": "Describes the ARR bridge from starting ARR through new, expansion, contraction and churn to ending ARR, with consistent definitions so it reconciles."
+ },
+ {
+  "id": "b2-1-2m-deal-only-33k-revenue",
+  "question": "Sales celebrated a $1.2M three-year deal, but finance shows only $33k of revenue this month. How do I explain the difference to our CEO?",
+  "skill": null,
+  "pages": [
+   "metrics/bookings-billings-revenue.md"
+  ],
+  "review": "Separates bookings, billings and recognised revenue, explains ratable recognition over the term and why each number answers a different question."
+ },
+ {
+  "id": "b2-140-opps-past-close-date",
+  "question": "Our CRM has about 400 open opportunities and 140 have close dates already in the past. VP wants a pipeline report Monday. What do I do first?",
+  "skill": null,
+  "pages": [
+   "failure-modes/stale-pipeline.md",
+   "templates/pipeline-hygiene-checklist.md"
+  ],
+  "review": "Recommends running stale-deal exception reports, having owners update or close past-dated and inactive deals, and adding rules so it doesn't recur."
+ },
+ {
+  "id": "b2-manager-commits-400-closes-600",
+  "question": "One of my managers commits $400k every quarter and lands around $600k; another always commits high and misses. Should I just adjust their numbers myself?",
+  "skill": null,
+  "pages": [
+   "failure-modes/forecast-bias.md"
+  ],
+  "review": "Identifies sandbagging and happy ears, recommends measuring each person's bias over time and fixing evidence rules rather than silently haircutting."
+ },
+ {
+  "id": "b2-deal-champion-went-quiet",
+  "question": "A $250k deal had one champion who was doing everything; she went on leave and the deal went silent. How do we stop this happening?",
+  "skill": null,
+  "pages": [
+   "failure-modes/single-threaded-deals.md",
+   "metrics/stakeholders-per-opportunity.md"
+  ],
+  "review": "Explains single-threading risk, tracking engaged stakeholders and decision-maker presence per opportunity, and requiring multi-threading before late stages."
+ },
+ {
+  "id": "b2-renewal-missed-no-opportunity",
+  "question": "We found out a $90k customer renewed late at a discount because nobody had a renewal record in the CRM until a week before term end. How do we fix this?",
+  "skill": null,
+  "pages": [
+   "failure-modes/renewal-not-created-at-close.md",
+   "failure-modes/renewals-worked-late.md"
+  ],
+  "review": "Recommends auto-creating the renewal opportunity at close with term end date and amount, and starting renewal work well ahead of expiry."
+ },
+ {
+  "id": "b2-why-customers-leave-unknown",
+  "question": "The CEO asked why customers left last year and all our closed-lost renewals just say 'churned' with no reason. What should we have been capturing?",
+  "skill": null,
+  "pages": [
+   "failure-modes/churn-not-classified.md",
+   "templates/renewal-playbook-and-churn-codes.md"
+  ],
+  "review": "Recommends a fixed churn reason list with avoidable/unavoidable flags and written explanation required at closing, and back-coding recent losses."
+ },
+ {
+  "id": "b2-invoiced-200-seats-contract-150",
+  "question": "A customer complained we invoiced 200 seats but their signed order form says 150. The opportunity says 175. Where do I start untangling this?",
+  "skill": null,
+  "pages": [
+   "failure-modes/quote-order-mismatch.md",
+   "failure-modes/booked-deal-differs-from-contract.md"
+  ],
+  "review": "Treats signed paper as source of truth, reconciles quote, opportunity, order and invoice, and adds a check at booking so systems match the contract."
+ },
+ {
+  "id": "b2-rep-promised-free-months-email",
+  "question": "Finance just learned a rep promised a customer three free months and a cap on price increases over email. Nobody approved it. How common is this and what's the fix?",
+  "skill": null,
+  "pages": [
+   "failure-modes/side-terms-outside-deal-desk.md"
+  ],
+  "review": "Explains side terms outside deal desk, the revenue and billing risk, and requiring all terms on the order form with approval and attestation."
+ },
+ {
+  "id": "b2-security-questionnaire-week-of-close",
+  "question": "We had a $180k deal in commit, terms agreed, then their security team sent a 300-question questionnaire in the last week. It slipped two months. How do we prevent that?",
+  "skill": null,
+  "pages": [
+   "failure-modes/security-review-found-late.md",
+   "metrics/security-review-cycle-time.md"
+  ],
+  "review": "Recommends asking about security and procurement steps early, tracking when reviews start and how long they take, and keeping standard security evidence ready."
+ },
+ {
+  "id": "b2-top-rep-gets-all-leads",
+  "question": "Our round robin gives leads to whoever is next, even reps on vacation or ramping. Two reps are drowning and others are idle. What should routing account for?",
+  "skill": null,
+  "pages": [
+   "failure-modes/uneven-lead-distribution.md",
+   "metrics/lead-distribution-balance.md"
+  ],
+  "review": "Recommends capacity-weighted distribution that respects time off and ramp, and measuring balance per rep adjusted for capacity."
+ },
+ {
+  "id": "b2-customer-lead-went-to-sdr",
+  "question": "A VP at one of our biggest customers filled out a demo form and got cold-called by an SDR like a new prospect. Their CSM was furious. What went wrong?",
+  "skill": null,
+  "pages": [
+   "failure-modes/owned-account-leads-misrouted.md"
+  ],
+  "review": "Explains lead-to-account matching failing so owned-account leads hit the new-business queue, and fixing matching and rules to route to the owner."
+ },
+ {
+  "id": "b2-admin-changed-flow-broke-routing",
+  "question": "Our admin tweaked an assignment flow on Friday and over the weekend 600 leads landed with nobody. How should changes to CRM automation be handled?",
+  "skill": null,
+  "pages": [
+   "failure-modes/untested-automation-changes.md",
+   "templates/automation-change-control-checklist.md"
+  ],
+  "review": "Recommends sandbox testing, sign-off, canary release, change records and monitoring with a rollback plan for automation changes."
+ },
+ {
+  "id": "b2-marketing-and-sdr-both-claim",
+  "question": "Marketing claims 70% of pipeline is theirs and the SDR team claims 60%. That's 130%. How do we settle who sourced what?",
+  "skill": null,
+  "pages": [
+   "failure-modes/pipeline-credit-disputed.md",
+   "metrics/sourced-pipeline-share.md"
+  ],
+  "review": "Recommends separating source from influence/channel fields, one sourcing rule set at creation, and sourced shares that sum to 100%."
+ },
+ {
+  "id": "b2-loss-reason-always-price",
+  "question": "Reps pick 'price' as the loss reason on almost every lost deal. Product doesn't believe it. How do we get loss reasons we can actually use?",
+  "skill": null,
+  "pages": [
+   "failure-modes/unreliable-loss-reasons.md",
+   "metrics/loss-reason-quality.md"
+  ],
+  "review": "Recommends cause-level reasons with required detail, buyer interviews for a sample, and measuring loss reason quality."
+ },
+ {
+  "id": "b2-partner-discount-expired-registration",
+  "question": "We paid a reseller its 15% partner discount on a deal that was already in our pipeline before they registered it. How should registrations be policed?",
+  "skill": null,
+  "pages": [
+   "failure-modes/partner-registration-rules-not-enforced.md",
+   "metrics/partner-credit-coverage.md"
+  ],
+  "review": "Recommends enforcing first-registration, expiry and pre-existing-pipeline rules before credit or discount is paid, and auditing won partner deals."
+ },
+ {
+  "id": "b2-win-rate-32-vs-18",
+  "question": "Sales leadership reports a 32% win rate and finance says 18%. Turns out one excludes deals that went dark. Which is right?",
+  "skill": null,
+  "pages": [
+   "failure-modes/undefined-win-rate.md",
+   "metrics/opportunity-win-rate.md"
+  ],
+  "review": "Explains win rate must state count or value, starting stage and treatment of no-decision deals, and recommends one written definition."
+ },
+ {
+  "id": "b2-first-revops-hire-timing",
+  "question": "We're about $5M ARR with six AEs and the founder still runs forecasting in a spreadsheet. Who should our first ops hire be, and is it time?",
+  "skill": null,
+  "pages": [
+   "connective/revops-team-design.md",
+   "roles/revops-leader.md"
+  ],
+  "review": "Uses hiring triggers (manager plus a few reps, founder no longer main seller), notes the first need may be CRM/reporting rather than a VP, and compares options."
+ },
+ {
+  "id": "b2-who-approves-15-25-40",
+  "question": "Right now any manager can approve any discount. I want to set who signs off at 15%, 25% and 40%, plus payment terms. Is there a template?",
+  "skill": null,
+  "pages": [
+   "templates/discount-approval-matrix.md"
+  ],
+  "review": "Provides the discount approval matrix covering bands, approvers, non-standard terms, service levels and CRM enforcement."
+ },
+ {
+  "id": "b2-what-sales-hands-cs",
+  "question": "Our CSMs keep asking customers the same discovery questions sales already asked. What exactly should sales hand over when a deal closes?",
+  "skill": null,
+  "pages": [
+   "templates/closed-won-handoff-package.md",
+   "failure-modes/context-lost-at-cs-handoff.md"
+  ],
+  "review": "Lists the handoff fields and documents (goals, success measures, stakeholders, risks, promises) and making them required at closed won."
+ },
+ {
+  "id": "b2-weekly-forecast-call-mess",
+  "question": "Our weekly forecast call is an hour of reps telling stories. How should I structure it and what should count as commit versus best case?",
+  "skill": null,
+  "pages": [
+   "templates/forecast-call-agenda.md",
+   "failure-modes/forecast-without-category-rules.md"
+  ],
+  "review": "Gives an agenda with written evidence rules for commit, best case and pipeline, and inspection questions focused on changes."
+ },
+ {
+  "id": "b2-when-start-300k-renewal",
+  "question": "When should we start working a $300k multi-year renewal, and who should own it — the CSM or the account exec?",
+  "skill": null,
+  "pages": [
+   "templates/renewal-playbook-and-churn-codes.md",
+   "areas/renewals-expansion.md"
+  ],
+  "review": "Gives a renewal timeline starting T-180 for large or complex renewals, ownership options by segment and escalation steps."
+ },
+ {
+  "id": "b2-30k-free-users-which-to-call",
+  "question": "We have 30,000 free users and a four-person sales team. How do we decide which signups or workspaces sales should actually reach out to?",
+  "skill": null,
+  "pages": [
+   "segments/plg.md",
+   "metrics/pqa-to-opportunity-rate.md"
+  ],
+  "review": "Explains product-qualified accounts, grouping users by account, thresholds for sales outreach and measuring PQA conversion to opportunity."
+ },
+ {
+  "id": "b2-moved-to-usage-pricing-forecast",
+  "question": "We just moved from seat pricing to usage-based pricing. Our forecast is still built from signed deals in the CRM. What needs to change?",
+  "skill": null,
+  "pages": [
+   "segments/usage-based.md",
+   "failure-modes/usage-forecast-as-bookings.md",
+   "connective/revenue-forecasting.md"
+  ],
+  "review": "Recommends forecasting consumption from existing customers with a stated look-back window, separate from commitments and new deals."
+ },
+ {
+  "id": "b2-closed-won-on-verbal-yes",
+  "question": "A rep marked a $120k deal closed won on the 31st because the buyer said yes on a call; the signed order form came on the 4th. Does it count this quarter?",
+  "skill": null,
+  "pages": [
+   "templates/booking-rules.md",
+   "metrics/signed-paper-coverage.md"
+  ],
+  "review": "Applies booking rules requiring fully signed paper by the cut-off, who checks before closed won, and that the deal books in the next period."
+ },
+ {
+  "id": "b2-real-examples-side-letters",
+  "question": "Our CFO wants real examples of companies that got burned by side agreements or contracts signed after quarter end, for a sales kickoff talk.",
+  "skill": null,
+  "pages": [
+   "cases/public-synchronoss-side-letters.md",
+   "cases/public-computer-associates-unsigned-contracts.md"
+  ],
+  "review": "Summarises Synchronoss side letters and Computer Associates backdated contracts, what went wrong and the lessons for booking discipline."
+ },
+ {
+  "id": "b2-customer-wants-best-price-clause",
+  "question": "An enterprise prospect wants a clause guaranteeing they'll always get our lowest price offered to any customer. What should legal and deal desk check?",
+  "skill": null,
+  "pages": [
+   "templates/mfn-clause-review.md"
+  ],
+  "review": "Walks through the MFN review: what is compared, triggers, carve-outs, approval level and tracking obligations."
+ },
+ {
+  "id": "b2-changing-commission-germany-france",
+  "question": "We want to change commission rates mid-year for reps in Germany, France and the UK. What do we need to do before announcing it?",
+  "skill": null,
+  "pages": [
+   "failure-modes/comp-change-without-required-steps.md",
+   "templates/comp-plan-change-checklist.md"
+  ],
+  "review": "Covers country-specific consent, works-council agreement, written plan and timing, citing the German court case on late targets."
+ },
+ {
+  "id": "b2-new-ceo-one-page-revenue-engine",
+  "question": "Our new CEO came from product and wants a one-page view of how our whole revenue engine fits together, from marketing to renewals. Where do I start?",
+  "skill": null,
+  "pages": [
+   "overview.md"
+  ],
+  "review": "Presents the six-stage overview of the revenue engine, what each stage covers and where to go next."
+ },
+ {
+  "id": "b2-hard-block-or-warning",
+  "question": "Reps hate our CRM validation rules and keep entering junk to get past them. Which rules should hard-block a save versus just warn?",
+  "skill": null,
+  "pages": [
+   "templates/validation-rule-catalogue.md"
+  ],
+  "review": "Splits rules into hard blocks, warnings and reports, with examples, and advises few hard blocks on critical stage and booking fields."
+ },
+ {
+  "id": "b2-support-bot-promised-refund",
+  "question": "Our AI support bot told a customer they could get a refund under a policy we don't have. Are we on the hook, and who should own the bot's mistakes?",
+  "skill": null,
+  "pages": [
+   "cases/public-air-canada-chatbot-liability.md",
+   "failure-modes/agent-workflows-without-an-owner.md"
+  ],
+  "review": "Cites the Air Canada ruling that the company is liable for its chatbot, and recommends a named owner, review rules and escalation for AI agents."
+ },
+ {
+  "id": "b2-subsidiaries-separate-accounts",
+  "question": "A global customer has 14 subsidiaries in our CRM as unrelated accounts, so we count them as 14 customers and three reps call on them. How should this be modelled?",
+  "skill": null,
+  "pages": [
+   "connective/data-model.md",
+   "failure-modes/account-hierarchy-missing.md"
+  ],
+  "review": "Recommends parent-child account hierarchies with roll-ups for customer count, ownership and expansion, and a matching key to dedupe."
+ },
+ {
+  "id": "b2-hires-late-plan-still-same",
+  "question": "It's July, half our planned AE hires haven't started and two senior reps quit, but we're still holding the original annual number. When should we re-plan?",
+  "skill": null,
+  "pages": [
+   "templates/reforecast-trigger-matrix.md",
+   "failure-modes/plan-not-reforecast.md"
+  ],
+  "review": "Recommends written triggers per plan assumption (hiring, attrition, ramp, pace) with bands and owners that force a reforecast when breached."
+ },
+ {
+  "id": "b2-first-enterprise-procurement",
+  "question": "We're closing our first Fortune 500 deal and have no idea what their procurement, legal and security process will involve or who can sign. What should we map out?",
+  "skill": null,
+  "pages": [
+   "areas/procurement-security-review.md",
+   "templates/buyer-signing-authority-checklist.md"
+  ],
+  "review": "Covers planning procurement steps into the close plan, security questionnaires, DPAs, redlines and confirming signing authority early."
+ }
+]

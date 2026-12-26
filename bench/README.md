@@ -161,6 +161,7 @@ The ranking doesn't depend on `--limit`, so the first five results are the first
 | | BM25F | 101 (54.3%) | 127 (68.3%) | 55 | 0.510 |
 | Held out (45 questions, 69 pages) | old | 43 (62.3%) | 50 (72.5%) | 29 | 0.635 |
 | | BM25F | 60 (87.0%) | 65 (94.2%) | 41 | 0.809 |
+| Second held-out set (50 questions, 83 pages) | BM25F | 64 (77.1%) | 74 (89.2%) | 41 | 0.789 |
 
 The main set was used to tune the search. A separate agent wrote the 45 held-out questions in
 `fixtures/wiki-search-holdout-questions.json` before the new search was written, without seeing any search code.
@@ -172,7 +173,12 @@ questions showed up in ratchet output: 35.9% in the first 5 and 51.3% in the fir
 Across the five such folds, top-10 recall runs from 51% to 79%, so one fold of about 20 questions is noisy. The main set's questions describe a situation and ask what to
 check, often with no words in common with the page that answers them, which is why its recall stays lower.
 
-The bench tests run `check` on both sets (`check --holdout` for the held-out one) on every pull request. It fails when
+The second held-out set, `fixtures/wiki-search-holdout2-questions.json`, was written later by another fresh agent
+that saw only a copy of the wiki pages, and a second agent checked its labels (one page list was corrected). It is
+gated by `check --holdout2`.
+
+The bench tests run `check` on all three sets (`check --holdout` and `check --holdout2` for the held-out ones) on
+every pull request. It fails when
 a page the baseline found is lost, or a baseline question is removed. Questions added later are reported, not gated.
 After an intended change, `record` writes the new baseline, and it refuses to drop a found page unless `--allow-loss`
 is given. The BM25F baseline was recorded with `--allow-loss`. It loses 10 pages the old search found: 8 matched on a

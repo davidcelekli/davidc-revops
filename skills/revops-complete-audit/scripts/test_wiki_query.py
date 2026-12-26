@@ -1,8 +1,12 @@
 """wiki_query.py answers from the shipped wiki without reading whole files."""
 import contextlib
+import glob
 import io
 import json
+import os
+import tempfile
 import unittest
+from unittest import mock
 
 import wiki_query as wq
 
@@ -68,6 +72,38 @@ class Search(unittest.TestCase):
 
     def test_sources_are_left_out_unless_asked(self):
         self.assertFalse(any(r["type"] == "Source" for r in W.search("10-K filing", limit=20)))
+
+
+class Cache(unittest.TestCase):
+    Q = "Our MQL acceptance is 99%, but closed pipeline did not improve. What should we check?"
+
+    def test_a_cached_index_ranks_exactly_like_a_fresh_one(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"REVOPS_WIKI_CACHE": d}):
+            first = wq.Wiki().rank(self.Q)
+            self.assertTrue(os.path.exists(next(iter(glob.glob(os.path.join(d, "wiki-search-*-pages.json"))), "")))
+            again = wq.Wiki().rank(self.Q)
+        with mock.patch.dict(os.environ, {"REVOPS_WIKI_CACHE": "off"}):
+            fresh = wq.Wiki().rank(self.Q)
+        self.assertEqual(first, fresh)
+        self.assertEqual(again, fresh)
+
+    def test_a_broken_or_stale_cache_is_rebuilt(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"REVOPS_WIKI_CACHE": d}):
+            wq.Wiki().search("NRR")
+            path = glob.glob(os.path.join(d, "wiki-search-*-pages.json"))[0]
+            for junk in ("not json", json.dumps({"stamp": "old", "docs": {}, "avg": {}, "df": {}}), "[]"):
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(junk)
+                self.assertEqual(wq.Wiki().search("NRR")[0]["path"], "metrics/net-revenue-retention.md")
+                with open(path, encoding="utf-8") as fh:
+                    self.assertNotEqual(json.load(fh).get("stamp"), "old")
+
+    def test_off_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch.dict(os.environ, {"REVOPS_WIKI_CACHE": "off", "XDG_CACHE_HOME": d}):
+                self.assertIsNone(wq.cache_dir())
+                wq.Wiki().search("NRR")
+            self.assertEqual(os.listdir(d), [])
 
 
 class Stem(unittest.TestCase):
