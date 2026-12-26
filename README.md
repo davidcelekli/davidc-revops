@@ -96,7 +96,7 @@ the metric code on hundreds of random inputs and check rules that must always ho
 that joined inside the window never move NRR, an open request not yet due never changes the SLA rate, a
 value-weighted discount always sits between the smallest and largest deal discount. Each failure prints a seed
 that reproduces it. Agents can query the wiki instead of reading whole files with
-[`wiki_query.py`](skills/revops-complete-audit/scripts/wiki_query.py), which searches page text as well as names and follows
+[`wiki_query.py`](skills/revops-complete-audit/scripts/wiki_query.py), which searches page text and meaning as well as names and follows
 typed links. The lint also checks that every file and section the routing page names exists.
 
 **How the skills use it.** Each SKILL.md here has a "Grounded in" list that links the wiki pages it follows,

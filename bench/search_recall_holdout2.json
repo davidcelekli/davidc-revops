@@ -5,7 +5,6 @@
    "failure-modes/stale-pipeline.md"
   ],
   "b2-30k-free-users-which-to-call": [
-   "metrics/pqa-to-opportunity-rate.md",
    "segments/plg.md"
   ],
   "b2-38-percent-aes-hit-quota": [
@@ -44,7 +43,9 @@
    "metrics/signed-paper-coverage.md",
    "templates/booking-rules.md"
   ],
-  "b2-customer-lead-went-to-sdr": [],
+  "b2-customer-lead-went-to-sdr": [
+   "failure-modes/owned-account-leads-misrouted.md"
+  ],
   "b2-customer-wants-best-price-clause": [
    "templates/mfn-clause-review.md"
   ],
@@ -117,6 +118,7 @@
    "metrics/health-score-churn-lift.md"
   ],
   "b2-real-examples-side-letters": [
+   "cases/public-computer-associates-unsigned-contracts.md",
    "cases/public-synchronoss-side-letters.md"
   ],
   "b2-renewal-missed-no-opportunity": [
@@ -152,6 +154,7 @@
    "metrics/lead-distribution-balance.md"
   ],
   "b2-weekly-forecast-call-mess": [
+   "failure-modes/forecast-without-category-rules.md",
    "templates/forecast-call-agenda.md"
   ],
   "b2-what-sales-hands-cs": [
@@ -170,19 +173,20 @@
    "templates/renewal-playbook-and-churn-codes.md"
   ],
   "b2-win-rate-32-vs-18": [
+   "failure-modes/undefined-win-rate.md",
    "metrics/opportunity-win-rate.md"
   ]
  },
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.789,
-  "page_recall": 0.892,
-  "page_recall_top5": 0.771,
+  "mrr": 0.82,
+  "page_recall": 0.928,
+  "page_recall_top5": 0.843,
   "pages": 83,
-  "pages_found": 74,
-  "pages_found_top5": 64,
+  "pages_found": 77,
+  "pages_found_top5": 70,
   "questions": 50,
-  "questions_complete": 41
+  "questions_complete": 44
  }
 }

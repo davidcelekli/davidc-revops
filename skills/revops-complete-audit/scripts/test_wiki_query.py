@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+import wiki_embed as we
 import wiki_query as wq
 
 W = wq.Wiki()
@@ -104,6 +105,64 @@ class Cache(unittest.TestCase):
                 self.assertIsNone(wq.cache_dir())
                 wq.Wiki().search("NRR")
             self.assertEqual(os.listdir(d), [])
+
+
+class Meaning(unittest.TestCase):
+    Q = ("New customers have already signed before launch, but the CRM creates their renewal opportunities only after "
+         "they go live. What breaks?")
+
+    def test_meaning_lifts_a_page_the_words_miss(self):
+        page = "/failure-modes/renewal-not-created-at-close.md"
+        self.assertIn(page, [p for _, p, _ in W.rank(self.Q)[:5]])
+        with mock.patch.object(wq, "DENSE", 0):
+            self.assertNotIn(page, [p for _, p, _ in wq.Wiki().rank(self.Q)[:10]])
+
+    def test_without_the_vector_file_search_is_bm25_alone(self):
+        with mock.patch.object(wq, "VECTORS", os.path.join(tempfile.gettempdir(), "no-such-vectors.bin")), \
+                mock.patch.dict(os.environ, {"REVOPS_WIKI_CACHE": "off"}):
+            missing = wq.Wiki().rank(self.Q)
+            with mock.patch.object(wq, "DENSE", 0):
+                bm25 = wq.Wiki().rank(self.Q)
+        self.assertEqual(missing, bm25)
+
+    def test_vectors_are_unit_length_and_repeatable(self):
+        v = W._word_vectors()
+        a, b = v.encode("pipeline coverage"), we.Vectors().encode("pipeline coverage")
+        self.assertEqual(a, b)
+        self.assertAlmostEqual(sum(x * x for x in a), 1.0, places=6)
+        self.assertIsNone(v.encode(""))
+        self.assertIsNone(v.encode("   \t "))
+
+    def test_close_texts_are_closer_than_unrelated_ones(self):
+        v = W._word_vectors()
+        cos = lambda x, y: sum(p * q for p, q in zip(v.encode(x), v.encode(y)))
+        self.assertGreater(cos("customers cancel their subscription", "churn"),
+                           cos("customers cancel their subscription", "territory carving"))
+
+    def test_words_split_like_bert_uncased(self):
+        self.assertEqual(we.basic_words("Don't stop: ARR's 50%!"),
+                         ["don", "'", "t", "stop", ":", "arr", "'", "s", "50", "%", "!"])
+        self.assertEqual(we.basic_words("Café — naïve"), ["cafe", "\u2014", "naive"])
+        self.assertEqual(W._word_vectors().pieces("sandbagging")[0], W._word_vectors().vocab["sand"])
+
+    def test_the_ascii_path_matches_the_general_one(self):
+        texts = [t for p in sorted(W.nodes)[:60] if W.nodes[p]["type"] != "Source" for t in W.embed_chunks(p)]
+        texts += ["tab\tand\x0bvertical\x0cfeed\x7fdel a_b [x] {y} `z` ~"]
+        for t in texts:
+            if t.isascii():
+                self.assertEqual(we.basic_words(t), we._basic_words_any(t), t[:60])
+
+    def test_the_vector_file_names_its_model_and_licence(self):
+        h = W._word_vectors().header
+        self.assertEqual((h["model"], h["licence"], h["dim"]), ("minishlab/potion-base-4M", "MIT", 128))
+        self.assertTrue(os.path.exists(os.path.join(wq.HERE, "LICENSE-wiki-vectors.txt")))
+
+    def test_vectors_are_cached_with_the_index(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"REVOPS_WIKI_CACHE": d}):
+            first = wq.Wiki().rank(self.Q)
+            self.assertEqual(len(glob.glob(os.path.join(d, "wiki-search-*-vectors.json"))), 1)
+            again = wq.Wiki().rank(self.Q)
+        self.assertEqual(first, again)
 
 
 class Stem(unittest.TestCase):
