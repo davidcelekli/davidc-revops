@@ -139,6 +139,34 @@ class Phrasings(unittest.TestCase):
         self.assertEqual([p for _, p, _ in bare[:10]], [p for _, p, _ in off[:10]])
 
 
+class Rewrites(unittest.TestCase):
+    Q = "The team cheered a big three-year signing, yet the finance report shows a tiny amount for this month. Why the gap?"
+    ALSO = ["bookings billings and revenue difference", "revenue recognition for multi-year contracts"]
+    PAGE = "/metrics/bookings-billings-revenue.md"
+
+    def test_rewrites_lift_the_page_the_situation_hides(self):
+        self.assertNotIn(self.PAGE, [p for _, p, _ in W.rank(self.Q)[:5]])
+        self.assertIn(self.PAGE, [p for _, p, _ in W.fused(self.Q, self.ALSO)[:5]])
+
+    def test_no_rewrites_is_the_plain_ranking(self):
+        self.assertEqual(W.fused(self.Q, ["", "  "]), W.rank(self.Q))
+        self.assertEqual([c["path"] for c in W.search(self.Q, limit=10)],
+                         [p.lstrip("/") for _, p, _ in W.rank(self.Q)[:10]])
+
+    def test_search_also_on_the_command_line(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = wq.main(["search", self.Q, "--limit", "5"] + [x for a in self.ALSO for x in ("--also", a)])
+        doc = json.loads(out.getvalue())
+        self.assertEqual(code, 0)
+        self.assertEqual(doc["also"], self.ALSO)
+        self.assertIn(self.PAGE.lstrip("/"), [r["path"] for r in doc["results"]])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            wq.main(["search", self.Q])
+        self.assertNotIn("also", json.loads(out.getvalue()))
+
+
 class Links(unittest.TestCase):
     Q = "The reseller asks for a nonstandard reseller discount and wants paperwork today. Can we issue the quote?"
     PAGE = "/templates/discount-approval-matrix.md"

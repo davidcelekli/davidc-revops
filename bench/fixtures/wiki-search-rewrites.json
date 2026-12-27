@@ -1,0 +1,1014 @@
+{
+ "about": "Rewrites of each bench question, written by a model that saw only the question and the wiki's page titles (no labels, no search results), for `wiki_search_recall.py report --rewrites`. They stand in for the rewrites an agent passes as `search --also`.",
+ "main": {
+  "marketplace-fee-yield": [
+   "two-sided marketplace liquidity and matching quality",
+   "take rate versus gross merchandise value",
+   "customer count and net revenue definitions"
+  ],
+  "payments-margin": [
+   "usage-based payments gross margin per volume",
+   "average discount and pricing take rate",
+   "net revenue versus processed volume bridge"
+  ],
+  "meter-finalization": [
+   "usage delivered but not billed reconciliation",
+   "unbilled usage rate metric check",
+   "billing export versus usage meter events"
+  ],
+  "distributor-forecast": [
+   "bookings, billings and revenue with distributors",
+   "partner and channel sell-through forecast",
+   "physical product shipments versus end demand"
+  ],
+  "services-backlog": [
+   "booked services bookings not yet billed",
+   "remaining performance obligations and onboarding duration",
+   "services-heavy delivery capacity and invoicing milestones"
+  ],
+  "public-ceiling": [
+   "pipeline amount for IDIQ contract minimum",
+   "booking rules when a deal counts",
+   "commit evidence for government ceiling value"
+  ],
+  "weekend-hand-raise": [
+   "SLA compliance rate business hours clock",
+   "time to first touch after demo request",
+   "slow or untiered lead response weekend"
+  ],
+  "account-routing": [
+   "leads at owned accounts misrouted",
+   "lead and account routing rules spec",
+   "lead reassignment rate for existing customers"
+  ],
+  "credit-overwrite": [
+   "sourced pipeline share source field history",
+   "pipeline credit disputed between teams",
+   "CRM field change audit before board meeting"
+  ],
+  "payback-without-margin": [
+   "CAC payback period requires gross margin",
+   "customer acquisition cost by paid channel",
+   "marketing ROI without margin data"
+  ],
+  "stage-conversion": [
+   "opportunity stage conversion with skipped stages",
+   "stage history entry and re-entry counting",
+   "opportunity stage definitions and exit criteria"
+  ],
+  "commit-below-won": [
+   "forecast category definitions commit and closed won",
+   "forecast bias sandbagging checks",
+   "commit bridge period and booking reconciliation"
+  ],
+  "coverage-target": [
+   "pipeline coverage target by win rate",
+   "fixed coverage rule failure mode",
+   "sales cycle length and pipeline coverage window"
+  ],
+  "small-win-rate": [
+   "opportunity win rate definition small sample",
+   "quotas set top-down without capacity check",
+   "competitive win rate public sector segment"
+  ],
+  "buyer-loss": [
+   "loss reason quality versus buyer interviews",
+   "loss reasons nobody can learn from",
+   "win/loss analysis no decision outcomes"
+  ],
+  "buying-criteria": [
+   "stale scoring model for new segment",
+   "ICP fit score refresh for enterprise",
+   "segments that don't predict the deal"
+  ],
+  "early-discount": [
+   "discounting before value is agreed",
+   "stage requirements that aren't enforced business case",
+   "discount entry date versus stage history"
+  ],
+  "quote-approval": [
+   "unclear discount authority for resellers",
+   "discount approval matrix partner discount",
+   "deal desk non-standard quote approval"
+  ],
+  "scan-terms": [
+   "contract renewal notice period evidence verification",
+   "signed contract terms source citation",
+   "renewal opportunity notice date field"
+  ],
+  "notes-to-crm": [
+   "CRM update next step from call notes",
+   "close date change needs buyer evidence",
+   "days since buyer evidence hygiene"
+  ],
+  "mixed-currency-aging": [
+   "days sales outstanding multiple currencies",
+   "overdue invoices aging currency conversion",
+   "currency flows and treasury consolidation reporting"
+  ],
+  "unlinked-product-signups": [
+   "product-led growth signups matched to accounts",
+   "self-serve and sales separate funnels",
+   "data model workspace to account matching"
+  ],
+  "strong-territory": [
+   "unbalanced territories after account merger",
+   "territory potential balance metric",
+   "accounts per rep versus territory potential"
+  ],
+  "rep-hire": [
+   "capacity coverage versus quota plan",
+   "ramp and attrition left out of plan",
+   "quota set without capacity check"
+  ],
+  "hardware-first-value": [
+   "time to value evidence after provisioning",
+   "onboarding without success criteria",
+   "physical product delivery and implementation first value"
+  ],
+  "auto-support-ack": [
+   "first response time automated acknowledgment",
+   "SLA compliance rate calendar hours support",
+   "support SLA breaches not tracked"
+  ],
+  "notice-deadline": [
+   "renewal opportunity lead time and notice date",
+   "renewal playbook contract notice deadline",
+   "renewals worked late failure mode"
+  ],
+  "health-audit": [
+   "health score churn lift with missing scores",
+   "health score never tested against churn",
+   "customer health score spec coverage"
+  ],
+  "dashboard-brief": [
+   "dashboard spec stale pipeline owner queue",
+   "weekly pipeline hygiene checklist and report",
+   "stale pipeline left open operating cadence"
+  ],
+  "deck-check": [
+   "board deck pipeline coverage reconciliation",
+   "net revenue retention calculation from exports",
+   "metric definition coverage and data dictionary"
+  ],
+  "several-handoffs": [
+   "RevOps intake and prioritisation across problems",
+   "RevOps operating system forecast provisioning renewals",
+   "forecast slip, time to provision, renewal dates"
+  ],
+  "agent-owner": [
+   "AI workflows without an owner",
+   "automation change-control checklist and rollback",
+   "automation failure rate for ticket agent"
+  ],
+  "regulated-security": [
+   "security review found late in deal",
+   "procurement, security and compliance review qualification",
+   "sensitive data segment buyer security evidence"
+  ],
+  "usage-forecast": [
+   "booking rules for usage commitments",
+   "usage revenue forecast like bookings",
+   "usage-based forecasting consumption without minimum"
+  ],
+  "attribution-vs-lift": [
+   "paid-search incrementality versus attributed ROAS",
+   "marketing ROI holdout test brand search",
+   "attribution and marketing budget reallocation"
+  ],
+  "one-sales-clock": [
+   "reforecast trigger when deals slip quarter",
+   "forecast accuracy and slip reason classification",
+   "plan kept after its assumptions broke"
+  ],
+  "lead-assigned-to-queue": [
+   "time to assignment to named owner",
+   "leads stuck unassigned in queue",
+   "unassigned lead rate and SLA definition"
+  ],
+  "territory-new-hire-ramp": [
+   "territory balance for ramping new rep",
+   "accounts per rep and held-not-worked accounts",
+   "rep ramp time and territory potential"
+  ],
+  "routing-recursion": [
+   "automation changes made without testing",
+   "lead and account routing rules spec test",
+   "routing recursion recycled leads canary rollout"
+  ],
+  "declined-lead-reentry": [
+   "recycled lead reactivation rate follow-up date",
+   "no path back from nurture",
+   "lead disposition coverage not now reason"
+  ],
+  "lead-acceptance": [
+   "MQL acceptance rate with flat pipeline",
+   "marketing measured on lead volume",
+   "SDR handoff criteria and lead stage conversion"
+  ],
+  "sdr-booking": [
+   "SDR meeting conversion rate to opportunity",
+   "SDR handoff without agreed criteria",
+   "outsourced SDR meetings rejected by sales"
+  ],
+  "ai-sdr": [
+   "AI SDR deployed without a baseline",
+   "SDR meeting quality and pipeline per SDR",
+   "controlled rollout test before scaling automation"
+  ],
+  "missing-signup-join": [
+   "product sign-ups without CRM owner join",
+   "PQA conversion to opportunity data model",
+   "unassigned lead rate trial accounts matching"
+  ],
+  "catalog-aliases": [
+   "CRM migration stage and status mixed up",
+   "lifecycle status versus sales stage dashboard",
+   "GTM data dictionary mapping localized values"
+  ],
+  "data-fields-unused": [
+   "undocumented CRM fields inventory and retirement",
+   "stage field completeness and field usage",
+   "GTM data dictionary CRM governance"
+  ],
+  "subsidiary-identity": [
+   "duplicate record rate merge rules for subsidiaries",
+   "account hierarchy missing parent child",
+   "data model matching accounts by domain"
+  ],
+  "export-drop": [
+   "join fan-out duplicates and dropped opportunities",
+   "revenue metrics in SQL pipeline value",
+   "data model opportunity contact roles join"
+  ],
+  "opening-cohort": [
+   "gross revenue retention opening ARR cohort",
+   "ARR bridge new versus existing customers",
+   "churn counting rules for retention period"
+  ],
+  "renewal-expansion": [
+   "gross revenue retention versus net revenue retention",
+   "expansion rate and churn by product",
+   "ARR bridge churned and expanded SKU"
+  ],
+  "renewals-ownership": [
+   "unclear ownership of renewal and expansion",
+   "renewal playbook owner and handoff",
+   "customers contacted only at renewal"
+  ],
+  "late-renewal-contract": [
+   "renewal not created when the deal closes",
+   "renewal opportunity lead time before go-live",
+   "contract start date versus go-live date"
+  ],
+  "uplift-change": [
+   "quote, order and invoice don't match",
+   "signed contract renewal price uplift clause",
+   "booked deal differs from the contract"
+  ],
+  "payg-burn": [
+   "commitment burn rate prepaid credits overage",
+   "usage-based billing burn-down report",
+   "seasonality and usage trend early renewal"
+  ],
+  "gross-margin-by-product": [
+   "gross margin by hardware and subscription",
+   "cost of goods sold allocation services delivery",
+   "revenue recognition product versus installation margin"
+  ],
+  "services-utilization": [
+   "professional services delivery capacity before hiring",
+   "concurrent onboarding capacity and pipeline",
+   "capacity coverage utilization hiring decision"
+  ],
+  "seasonal-capacity": [
+   "quota attainment with seasonal bookings pattern",
+   "bookings pace to plan seasonality",
+   "quota phasing for partner and channel"
+  ],
+  "net-vs-gross-capacity": [
+   "capacity plan excluding renewals from new business",
+   "quotas set top-down without capacity check",
+   "net new ARR versus renewal bookings"
+  ],
+  "quota-vs-ote": [
+   "quota-to-OTE ratio benchmark and attainment",
+   "compensation plan quota realism evidence",
+   "seller attrition rate and quota attainment distribution"
+  ],
+  "sales-credit-usage": [
+   "comp plan pays for the wrong behaviour",
+   "sales pay on usage commitments clawback",
+   "commitment burn rate versus booked commit"
+  ],
+  "late-approver": [
+   "deal desk turnaround time approval handoff",
+   "approvals in chat outside the CRM",
+   "discount approval matrix SLA timestamps"
+  ],
+  "side-letter": [
+   "side terms agreed outside the deal desk",
+   "booked deal differs from the contract",
+   "cancellation right revenue recognition escalation"
+  ],
+  "quote-order-join": [
+   "quote, order and invoice don't match",
+   "booking accuracy and quote data integrity",
+   "CPQ quote versus signed order quantities"
+  ],
+  "new-sku-before-quote": [
+   "product launched before it can be quoted",
+   "CPQ catalogue tax and unit readiness",
+   "quote data integrity for new bundle"
+  ],
+  "volume-bracket": [
+   "tiered versus volume pricing calculation rule",
+   "CPQ quoting discount bracket at threshold",
+   "price book discount approval matrix seats"
+  ],
+  "amendment-comparison": [
+   "quote, order and invoice don't match",
+   "signed amendment billing start date units",
+   "booking accuracy contract amendment reconciliation"
+  ],
+  "calendar-usage": [
+   "usage delivered but not billed by period",
+   "billing payment terms and milestone acceptance",
+   "bookings, billings and revenue recognition timing"
+  ],
+  "disputed-aging": [
+   "days sales outstanding point-in-time snapshot",
+   "overdue invoices disputed versus collected later",
+   "collection effectiveness index aging report"
+  ],
+  "bookings-deferred": [
+   "bookings, billings and revenue three-year prepay",
+   "contract to cash and revenue recognition",
+   "booked deal differs from billed revenue"
+  ],
+  "rpo-guide": [
+   "RPO read as a revenue forecast",
+   "remaining performance obligations consumption model",
+   "usage revenue forecast like bookings guidance"
+  ],
+  "contract-deadline": [
+   "extract contract renewal and uplift terms",
+   "booking versus contract minimum commitment check",
+   "signed contract evidence and renewal notice date"
+  ],
+  "new-billing-rollout": [
+   "usage delivered but not billed leakage",
+   "staged billing cutover price increase reconciliation",
+   "currency and entity mix unbilled usage rate"
+  ],
+  "reversed-wins": [
+   "won without provisioning after order reversal",
+   "closed-won handoff package provisioning trigger",
+   "manual provisioning after close exceptions"
+  ],
+  "implementation-date": [
+   "onboarding duration median by segment",
+   "time to value complex versus simple deals",
+   "deal profile by segment integration complexity"
+  ],
+  "customer-value-baseline": [
+   "onboarding without success criteria template",
+   "closed-won handoff package buyer goals",
+   "context lost at the CS handoff"
+  ],
+  "ai-resolution-repeat": [
+   "AI support pilot resolution and reopen rate",
+   "customer satisfaction score and first response time",
+   "support automation guardrails and escalation"
+  ],
+  "support-burden": [
+   "support load with no tiers",
+   "tickets per account by tier and value",
+   "customer support coverage for small business"
+  ],
+  "stale-data-cutoff": [
+   "CRM update cutoff compliance before forecast",
+   "forecast call on stale data",
+   "forecast call agenda snapshot timing"
+  ],
+  "commit-sensitivity": [
+   "forecast category conversion rates by segment",
+   "commit slip rate after annual procurement",
+   "reforecast trigger when sales motion changes"
+  ],
+  "forecast-interval": [
+   "forecast accuracy and calibration of intervals",
+   "benchmarking time-series forecasts backtest",
+   "forecast range interval coverage scoring"
+  ],
+  "stage-history-holes": [
+   "opportunity stage conversion needs stage history",
+   "data model CRM field history snapshots",
+   "stage exit criteria gate conversion calculation"
+  ],
+  "one-deal-many-stages": [
+   "opportunity stage conversion counting re-entries",
+   "duplicate opportunity records in export",
+   "revenue metrics in SQL stage history"
+  ],
+  "cycles-with-open": [
+   "sales cycle length with open deals",
+   "stale pipeline left open aging",
+   "sales velocity and censored cycle measurement"
+  ],
+  "same-account-timeline": [
+   "sales cycle length by product and segment",
+   "account with multiple opportunities deal profile",
+   "average contract value and cycle definition"
+  ],
+  "competitive-fill": [
+   "competitive win rate with missing competitor",
+   "win rate without a definition",
+   "loss reason quality and competitor capture"
+  ],
+  "battlecard-stale": [
+   "stale playbooks and battlecards owner",
+   "enablement content usage and refresh",
+   "enablement manager competitive evidence review"
+  ],
+  "icp-leakage": [
+   "stale scoring model feature leakage",
+   "ICP not usable in data",
+   "lead scoring using pre-opportunity fit attributes"
+  ],
+  "fit-vs-intent": [
+   "lead scoring fit versus engagement intent",
+   "intent-only account rate metric",
+   "stale scoring model and nurture signals"
+  ],
+  "segmentation-collision": [
+   "segments that don't predict the deal",
+   "ICP segmentation review win rate and ACV",
+   "average contract value by segment change"
+  ],
+  "manual-board-refresh": [
+   "conflicting metric definitions ARR slides",
+   "board deck outline and revenue metrics",
+   "GTM data dictionary authoritative ARR definition"
+  ],
+  "conflicting-definitions": [
+   "conflicting metric definitions net revenue retention",
+   "metric definition coverage and owner",
+   "dashboard spec labelling and data dictionary"
+  ],
+  "spreadsheet-calendar": [
+   "reporting calendar fiscal weeks quarter comparison",
+   "sales and inventory reporting definitions",
+   "bookings pace to plan 53-week year"
+  ],
+  "not-enough-inventory": [
+   "plan kept after its assumptions broke",
+   "forecast with supply constraints physical product",
+   "reforecast trigger matrix delivery capacity"
+  ],
+  "call-instruction": [
+   "days since buyer evidence on opportunity",
+   "CRM stage gates require buyer confirmation",
+   "AI agent prompt injection CRM automation guardrails"
+  ],
+  "territory-partner-overlap": [
+   "pipeline credit disputed partner and AE",
+   "partner registration rules not enforced",
+   "account ownership double-counted quota credit"
+  ],
+  "audit-lower-maturity": [
+   "RevOps operating system maturity assessment",
+   "stage requirements that aren't enforced",
+   "enablement playbooks, SOPs and battlecards access"
+  ],
+  "audit-resource-priority": [
+   "renewal opportunity lead time notice deadline",
+   "RevOps intake and prioritisation by risk",
+   "customers contacted only at renewal"
+  ],
+  "revops-staffing": [
+   "RevOps run as a ticket queue",
+   "RevOps team design and hiring first",
+   "RevOps intake and prioritisation responsibilities"
+  ],
+  "cadence-output": [
+   "month-end lookback and QBR agenda",
+   "reviews without actions accountable owners",
+   "operating cadences decisions and follow-through"
+  ],
+  "structured-experiments": [
+   "marketing ROI incrementality test by segment",
+   "customer mix change versus channel lift",
+   "cost per opportunity outlier segment experiment"
+  ],
+  "burn-with-contraction": [
+   "burn multiple with near-zero net new ARR",
+   "ARR bridge contraction by account",
+   "SaaS efficiency metric period comparability"
+  ],
+  "commit-on-rep-notes": [
+   "commit evidence coverage metric",
+   "economic buyer coverage on commit deals",
+   "forecast category definitions buyer confirmation"
+  ],
+  "partner-credit-expired": [
+   "partner credit coverage expired registration",
+   "partner registration rules not enforced audit",
+   "co-sell registration and partner credit"
+  ],
+  "feedback-top-requests": [
+   "revenue at risk by feedback theme",
+   "feature requests ranked by mentions",
+   "gated or shipped features logged as gaps"
+  ],
+  "canada-sequence-consent": [
+   "send consent coverage for purchased list",
+   "outbound sent without a consent check",
+   "Canada and UK outreach suppression compliance"
+  ],
+  "which-accounts-this-week": [
+   "accounts held but not worked prioritisation",
+   "owned account touch rate weekly plays",
+   "multi-threading stakeholders and expansion headroom"
+  ]
+ },
+ "holdout": {
+  "ho-spend-to-arr-efficiency": [
+   "magic number sales efficiency",
+   "sales and marketing spend to net new ARR",
+   "customer acquisition cost payback measures"
+  ],
+  "ho-gained-vs-lost-arr": [
+   "SaaS quick ratio new plus expansion",
+   "ARR bridge churn and contraction",
+   "net new ARR growth efficiency"
+  ],
+  "ho-write-offs-tracking": [
+   "bad debt rate metric",
+   "overdue invoices not chased write-offs",
+   "billing and collections small business customers"
+  ],
+  "ho-collectors-quality": [
+   "collection effectiveness index versus DSO",
+   "days sales outstanding limitations",
+   "overdue invoices not chased follow-up"
+  ],
+  "ho-small-logos-leaving": [
+   "logo churn rate versus revenue churn",
+   "customer count and gross revenue retention",
+   "churn not classified small customers"
+  ],
+  "ho-close-dates-keep-sliding": [
+   "close-date push rate metric",
+   "stale pipeline left open hygiene",
+   "commit slip rate by rep"
+  ],
+  "ho-paperwork-delay": [
+   "contract cycle time by paper source",
+   "redlines on every deal legal",
+   "procurement and legal review stage timestamps"
+  ],
+  "ho-new-ae-productivity": [
+   "rep ramp time measurement",
+   "ramp and attrition in capacity plan",
+   "quota attainment by new hire cohort"
+  ],
+  "ho-seller-turnover": [
+   "seller attrition rate calculation",
+   "account executive turnover and promotions",
+   "ramp and attrition left out of the plan"
+  ],
+  "ho-revenue-per-day": [
+   "sales velocity formula",
+   "opportunity win rate and average contract value",
+   "sales cycle length and pipeline daily throughput"
+  ],
+  "ho-months-before-value": [
+   "time to value metric",
+   "product adoption depth after sale",
+   "onboarding without success criteria"
+  ],
+  "ho-nps-on-board-slide": [
+   "Net Promoter Score versus churn",
+   "board deck metrics that predict retention",
+   "health score never tested against churn"
+  ],
+  "ho-ltv-cac-too-good": [
+   "LTV to CAC ratio mistakes",
+   "customer lifetime value with gross margin",
+   "customer acquisition cost fully loaded"
+  ],
+  "ho-event-vs-webinar-cost": [
+   "cost per opportunity versus cost per lead",
+   "marketing measured on lead volume",
+   "lead stage conversion rate by channel"
+  ],
+  "ho-one-champion-risk": [
+   "stakeholders per opportunity multi-threading",
+   "single-threaded deals risk",
+   "economic buyer coverage mid-market"
+  ],
+  "ho-activity-named-stages": [
+   "stages describe seller activity, not buyer progress",
+   "opportunity stage definitions with exit criteria",
+   "forecast by gut, with no category rules"
+  ],
+  "ho-small-customers-redlining": [
+   "redlines on every deal small business",
+   "standard terms click-through for transactional deals",
+   "deal desk non-standard deal share"
+  ],
+  "ho-infosec-after-pricing": [
+   "security review found late",
+   "security review cycle time metric",
+   "procurement, security and compliance review early in stages"
+  ],
+  "ho-friday-prod-workflow-edit": [
+   "automation changes made without testing",
+   "automation change-control checklist production rollback",
+   "renewal not created automation failure rate"
+  ],
+  "ho-unsubscribed-still-emailed": [
+   "opt-outs not honoured in time",
+   "suppression compliance rate across sending tools",
+   "shared suppression list marketing and sales"
+  ],
+  "ho-gmail-spam-folder": [
+   "sender authentication coverage SPF DKIM DMARC",
+   "bulk email mailbox provider rules",
+   "one-click unsubscribe and spam complaint rate"
+  ],
+  "ho-hoarded-accounts": [
+   "accounts held but not worked release rule",
+   "idle owned account rate and BDR access",
+   "lead and account routing rules of engagement"
+  ],
+  "ho-round-robin-unfair": [
+   "uneven lead distribution round robin",
+   "lead distribution balance with ramp and leave",
+   "routing rules nobody can explain"
+  ],
+  "ho-price-rise-disputes": [
+   "pricing or meter change surprises customers",
+   "usage pricing tier change communication rule",
+   "billing disputes after metering change testing"
+  ],
+  "ho-first-invoice-late": [
+   "overdue invoices not chased owner",
+   "time to invoice after closed won",
+   "billing and collections handoff and days sales outstanding"
+  ],
+  "ho-green-accounts-churn": [
+   "health score never tested against churn",
+   "health score churn lift metric",
+   "customer health score spec signals"
+  ],
+  "ho-timing-losses-forgotten": [
+   "lost deals never reopened",
+   "lost-deal revisit rules and triggers",
+   "lost-deal return rate and loss reasons"
+  ],
+  "ho-custom-integration-unbuildable": [
+   "custom deal sold without a feasibility check",
+   "deal desk custom-product review",
+   "product delivery and implementation technical eligibility"
+  ],
+  "ho-mid-year-commission-change-eu": [
+   "comp plan change checklist by country",
+   "comp plan changed without the required steps",
+   "signed plan acknowledgement and mid-year commission change"
+  ],
+  "ho-enterprise-features-as-gaps": [
+   "gated or shipped features logged as gaps",
+   "feature gate share metric",
+   "expansion opportunity from plan entitlements"
+  ],
+  "ho-signups-never-reach-sales": [
+   "PQA conversion to opportunity trial signals",
+   "self-serve and sales run as separate funnels",
+   "product-led growth data model CRM sync"
+  ],
+  "ho-first-revops-hire": [
+   "RevOps team design and hiring first hire",
+   "CRM administrator versus RevOps analyst versus leader",
+   "early-stage RevOps priorities small sales team"
+  ],
+  "ho-bsa-vs-analyst": [
+   "business systems analyst role responsibilities",
+   "RevOps analyst role responsibilities",
+   "RevOps team design systems versus analysis"
+  ],
+  "ho-pay-on-commit-or-consumption": [
+   "paying sellers on a usage product",
+   "compensation plan commitment versus consumption",
+   "usage-based API commission and commitment burn"
+  ],
+  "ho-renewal-timeline-and-codes": [
+   "renewal playbook timeline and owners",
+   "churn reason codes avoidable or unavoidable",
+   "renewal opportunity lead time for large accounts"
+  ],
+  "ho-founder-led-what-matters": [
+   "building RevOps before the first sales hire",
+   "early-stage founder-led sales essentials",
+   "CRM stages, data model and metrics basics"
+  ],
+  "ho-handoff-package-contents": [
+   "closed-won handoff package contents",
+   "context lost at handoff to CS",
+   "booking, billing and provisioning after close"
+  ],
+  "ho-partners-in-the-deal": [
+   "partner and channel sales operations failure modes",
+   "partner registration rules and credit disputes",
+   "cloud marketplace resale co-sell tracking"
+  ],
+  "ho-who-approves-thirty-percent": [
+   "discount approval matrix",
+   "unclear discount authority and payment terms",
+   "deal desk intake form and SLA"
+  ],
+  "ho-signer-not-authorised": [
+   "who signs at the buyer checklist",
+   "signing authority verification before booking",
+   "booking rules when a deal counts"
+  ],
+  "ho-mfn-clause-request": [
+   "MFN clause review",
+   "most-favoured-customer pricing clause risk",
+   "side terms and deal desk legal approval"
+  ],
+  "ho-channel-waits-for-discounts": [
+   "quarter-end discounts teach channel to wait",
+   "buying pull-ins with concessions public case",
+   "discounting distributors end-of-quarter backfire"
+  ],
+  "ho-system-of-record": [
+   "systems source of truth CRM versus billing",
+   "data model contracts and subscriptions",
+   "quote, order and invoice don't match"
+  ],
+  "ho-revenue-meeting-rhythm": [
+   "operating cadences weekly monthly quarterly",
+   "forecast call agenda and pipeline hygiene",
+   "month-end lookback and QBR agenda decisions"
+  ],
+  "ho-territory-redraw-stall": [
+   "sales territory redesign stalls deals",
+   "unbalanced territories account reassignment",
+   "re-segmentation moves accounts to new reps"
+  ]
+ },
+ "holdout2": {
+  "b2-board-118-retention-vs-churn": [
+   "net revenue retention versus gross revenue retention",
+   "ARR bridge expansion offsets churn",
+   "board deck retention definitions reporting"
+  ],
+  "b2-cfo-earn-back-acquisition-spend": [
+   "CAC payback period calculation gross margin",
+   "customer acquisition cost and net new ARR",
+   "magic number sales efficiency benchmark"
+  ],
+  "b2-9m-pipeline-against-3m-target": [
+   "pipeline coverage against remaining quota",
+   "fixed coverage rule failure mode",
+   "opportunity win rate and sales cycle coverage"
+  ],
+  "b2-dso-jump-annual-upfront": [
+   "days sales outstanding annual upfront billing effect",
+   "collection effectiveness index metric",
+   "overdue receivables aging after billing change"
+  ],
+  "b2-investor-burn-vs-net-new": [
+   "burn multiple calculation benchmark",
+   "net new ARR versus net burn",
+   "runway and efficiency Rule of 40"
+  ],
+  "b2-step-on-gas-sales-spend": [
+   "magic number sales and marketing efficiency",
+   "CAC payback period before adding spend",
+   "capacity coverage before scaling sales spend"
+  ],
+  "b2-lost-40-small-customers": [
+   "logo churn rate versus revenue churn",
+   "gross revenue retention concentration in large accounts",
+   "churn by segment small business retention"
+  ],
+  "b2-38-percent-aes-hit-quota": [
+   "quota attainment distribution versus bookings target",
+   "quotas set top-down without capacity check",
+   "quota over-assignment and capacity coverage"
+  ],
+  "b2-new-ae-ramp-assumption": [
+   "rep ramp time mid-market",
+   "ramp and attrition in hiring plan",
+   "capacity coverage headcount planning"
+  ],
+  "b2-average-cycle-47-days": [
+   "sales cycle length by segment",
+   "enterprise versus blended average cycle median",
+   "deal profile by segment cycle measurement"
+  ],
+  "b2-prepaid-credits-80-percent-used": [
+   "commitment burn rate prepaid credits",
+   "usage-based early renewal and burn-down",
+   "expansion headroom and overage alerts"
+  ],
+  "b2-prove-red-accounts-churn": [
+   "health score churn lift test",
+   "health score never tested against churn",
+   "retrospective renewal signal backtest"
+  ],
+  "b2-score-managers-forecast-calls": [
+   "forecast accuracy scoring by manager",
+   "forecast bias sandbagging and happy ears",
+   "forecast category conversion snapshot comparison"
+  ],
+  "b2-sales-rejects-half-mqls": [
+   "MQL acceptance rate definition benchmark",
+   "SDR handoff without agreed criteria",
+   "lead disposition coverage and follow-up SLA"
+  ],
+  "b2-discounts-creep-last-two-weeks": [
+   "average discount by band and week",
+   "discounting before value is agreed",
+   "quarter-end discount timing pattern analysis"
+  ],
+  "b2-close-dates-moved-repeatedly": [
+   "close-date push rate metric thresholds",
+   "stale pipeline left open hygiene",
+   "days since buyer evidence red flags"
+  ],
+  "b2-board-arr-10m-to-13-5m": [
+   "ARR bridge new, expansion, churn",
+   "board deck outline revenue slide set",
+   "ARR growth rate and net new ARR"
+  ],
+  "b2-1-2m-deal-only-33k-revenue": [
+   "bookings, billings and revenue difference",
+   "revenue recognition multi-year contract ratable",
+   "booking rules total contract value versus ARR"
+  ],
+  "b2-140-opps-past-close-date": [
+   "stale pipeline past close dates cleanup",
+   "weekly pipeline hygiene checklist report spec",
+   "CRM update cutoff compliance before reporting"
+  ],
+  "b2-manager-commits-400-closes-600": [
+   "forecast bias sandbagging and happy ears",
+   "forecast accuracy by manager history",
+   "forecast category definitions versus manual adjustment"
+  ],
+  "b2-deal-champion-went-quiet": [
+   "single-threaded deals champion risk",
+   "stakeholders per opportunity multi-threading",
+   "economic buyer coverage stage requirement"
+  ],
+  "b2-renewal-missed-no-opportunity": [
+   "renewal not created when deal closes",
+   "renewal opportunity lead time metric",
+   "renewals worked late with discounts"
+  ],
+  "b2-why-customers-leave-unknown": [
+   "churn not classified reason codes",
+   "renewal playbook avoidable or unavoidable churn",
+   "closed-lost renewal required fields validation"
+  ],
+  "b2-invoiced-200-seats-contract-150": [
+   "quote, order and invoice don't match",
+   "signed order form seat count reconciliation",
+   "booking accuracy opportunity versus contract"
+  ],
+  "b2-rep-promised-free-months-email": [
+   "side terms agreed outside deal desk",
+   "booked deal differs from the contract",
+   "public case side letters price caps"
+  ],
+  "b2-security-questionnaire-week-of-close": [
+   "security review found late",
+   "security review cycle time metric",
+   "early procurement and security qualification stage gate"
+  ],
+  "b2-top-rep-gets-all-leads": [
+   "uneven lead distribution round robin",
+   "routing rules capacity, ramp and leave",
+   "lead distribution balance metric"
+  ],
+  "b2-customer-lead-went-to-sdr": [
+   "leads at owned accounts misrouted",
+   "lead-to-account matching existing customers",
+   "routing rules check account owner and CSM"
+  ],
+  "b2-admin-changed-flow-broke-routing": [
+   "automation changes made without testing",
+   "automation change-control checklist",
+   "leads stuck unassigned after flow change"
+  ],
+  "b2-marketing-and-sdr-both-claim": [
+   "pipeline credit disputed between teams",
+   "sourced pipeline share single-source definition",
+   "attribution rules for marketing versus SDR"
+  ],
+  "b2-loss-reason-always-price": [
+   "loss reason quality metric",
+   "loss reasons nobody can learn from",
+   "buyer win/loss interviews versus price picklist"
+  ],
+  "b2-partner-discount-expired-registration": [
+   "partner registration rules not enforced",
+   "registration conflict rate and partner credit",
+   "deal registration against existing pipeline"
+  ],
+  "b2-win-rate-32-vs-18": [
+   "win rate without a definition",
+   "opportunity win rate denominator no decision",
+   "conflicting metric definitions sales and finance"
+  ],
+  "b2-first-revops-hire-timing": [
+   "first RevOps hire early stage",
+   "founder forecasting spreadsheet revenue forecasting",
+   "RevOps team design roles and timing"
+  ],
+  "b2-who-approves-15-25-40": [
+   "discount approval matrix template",
+   "unclear discount authority thresholds",
+   "deal desk payment terms approval levels"
+  ],
+  "b2-what-sales-hands-cs": [
+   "closed-won handoff package template",
+   "context lost at the CS handoff",
+   "sales discovery fields passed to onboarding"
+  ],
+  "b2-weekly-forecast-call-mess": [
+   "forecast call agenda template",
+   "forecast category definitions commit best case",
+   "forecast by gut, with no category rules"
+  ],
+  "b2-when-start-300k-renewal": [
+   "renewal opportunity lead time large multi-year",
+   "unclear ownership of renewal and expansion",
+   "renewal playbook timeline and roles"
+  ],
+  "b2-30k-free-users-which-to-call": [
+   "PQA conversion to opportunity criteria",
+   "product-led growth usage signals scoring",
+   "self-serve and sales separate funnels"
+  ],
+  "b2-moved-to-usage-pricing-forecast": [
+   "usage-based revenue forecast consumption model",
+   "usage revenue forecast like bookings",
+   "forecasting from usage run rate and commitments"
+  ],
+  "b2-closed-won-on-verbal-yes": [
+   "booking rules signature versus verbal yes",
+   "signed paper coverage quarter-end",
+   "booked deal requires countersigned order form"
+  ],
+  "b2-real-examples-side-letters": [
+   "public case contracts signed after quarter end",
+   "side letters change revenue recognition scandal",
+   "side terms outside deal desk examples"
+  ],
+  "b2-customer-wants-best-price-clause": [
+   "MFN clause review checklist",
+   "most-favoured-customer pricing commitment risk",
+   "deal desk and legal non-standard clause"
+  ],
+  "b2-changing-commission-germany-france": [
+   "comp plan change checklist by country",
+   "comp plan changed without required steps",
+   "works council consultation commission rate notice"
+  ],
+  "b2-new-ceo-one-page-revenue-engine": [
+   "overview of the RevOps wiki",
+   "RevOps operating system from marketing to renewals",
+   "handoffs, data model and operating cadences"
+  ],
+  "b2-hard-block-or-warning": [
+   "validation rule and stage-gate catalogue",
+   "stage requirements enforced hard block versus warning",
+   "stage field completeness junk data"
+  ],
+  "b2-support-bot-promised-refund": [
+   "public case chatbot wrong policy advice liability",
+   "AI workflows without an owner",
+   "AI support escalation guardrails refunds policy"
+  ],
+  "b2-subsidiaries-separate-accounts": [
+   "account hierarchy missing parent subsidiaries",
+   "customer count definition and data model",
+   "duplicate accounts territory ownership global customer"
+  ],
+  "b2-hires-late-plan-still-same": [
+   "reforecast trigger matrix",
+   "capacity coverage after attrition and late hires",
+   "plan kept after its assumptions broke"
+  ],
+  "b2-first-enterprise-procurement": [
+   "who signs at the buyer checklist",
+   "procurement, security and compliance review mapping",
+   "enterprise deal stakeholders and signing authority"
+  ]
+ }
+}

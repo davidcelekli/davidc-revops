@@ -210,6 +210,38 @@ the page that answers it. A learned weighting of the existing signals was not tr
 row had missed the bar. Against the blind reviewer's page lists, the current search finds about two thirds of the
 pages in the first 5, so the main set's 90% target would need search that reasons about what a question needs.
 
+### Rewrites and choosing from 20
+
+The step that worked sits with the agent, not inside the search. The agent rewrites the question into two or three
+searches that name what it is about (the metric, process, failure mode or template), passes them as
+`search "<question>" --also "<rewrite>" --limit 20`, and then reads the 20 result cards and picks the pages that carry
+the answer. `--also` merges the lists: each is scaled by its top score and summed, with the question as written
+counted twice. With no `--also` the ranking is unchanged, so the baselines above still gate it. The default `--limit`
+stays 8; the skill instructions ask for 20.
+
+Every model step was blind to the labels. The rewrites (in `fixtures/wiki-search-rewrites.json`) came from a model
+that saw only the questions and the wiki's page titles; the picks came from separate agents, each working in its own
+folder, that saw only each question and its 20 cards (title, type, trimmed description). Figures are top 5 / top 10:
+
+| Step | Main set | First held-out set | Second held-out set | 60 questions written with no wiki access |
+| --- | --- | --- | --- | --- |
+| Plain search | 69.0% / 80.7% | 92.8% / 97.1% | 89.2% / 95.2% | 76.0% / 90.4% |
+| Rewrites written without the title list | 77.0% / 87.2% | 95.7% / 100% | 92.8% / 98.8% | 82.2% / 93.2% |
+| Rewrites with the title list (`report --rewrites`) | 77.5% / 89.3% | 95.7% / 97.1% | 96.4% / 100% | 85.6% / 93.8% |
+| Plain search, agent picks 5 of 20 | 79.7% | 94.2% | 97.6% | not run |
+| **Rewrites, then agent picks 5 of 20** | **84.5%** | **97.1%** | **100%** | **90.4%** |
+
+Two caveats. First, the weight of two for the question as written was fixed before the combined run was scored; an
+earlier run at weight three, a value picked after seeing the rewrite results, gave 85.0%, 98.6%, 100% and 92.5% for
+the combined step, so the choice moves the result by about a point. Merging by rank (reciprocal rank fusion) instead
+of by scaled score reached only about 72% on the main set. Second, the picks are model output and vary from run to
+run; only the rewrite step is reproducible here (`python3 bench/wiki_search_recall.py report --rewrites`).
+
+A second label check gave the same picture. A judge who saw no search results read the 75 pages on which the first
+labels and the blind reviewer's disagreed, and marked 38 needed, 34 only useful and 3 not needed. Taking the needed
+ones as labels adds 36 pages to the main set and drops 16. The fixture is not changed by this; on those labels the
+plain search finds 71.0% in the first 5, rewrites 81.2% and rewrites then picks 89.4%.
+
 Ten page lists in the main set were corrected after a blind review. A fresh agent, without the labels or any
 search output, chose the pages each question needs; its disagreements were then checked against the page text.
 Pages that don't cover the question were dropped or replaced (for example, a quote-exception metric listed for a
