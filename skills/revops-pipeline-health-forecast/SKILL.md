@@ -12,6 +12,20 @@ closed deals, not CRM defaults or a rule of thumb, and every forecast number nam
 The skill reads files only. It never edits the CRM, never moves a deal's stage or category, and
 never contacts anyone. Changes come out as recommendations the user decides on.
 
+## Look it up in the wiki first
+
+Before you define a metric, explain a problem or recommend a fix, look it up. From this skill's folder:
+
+```bash
+python3 scripts/wiki.py ask "<the question as the user put it>" --also "<the metric, process or problem it is about>"
+```
+
+It searches the RevOps wiki on this computer (nothing is sent anywhere) and prints what the best pages say:
+definition, formula, benchmarks, checks and fixes, with sources. Then `python3 scripts/wiki.py read <page>` prints
+any other page it lists that fits better. Do this for each separate question, and again for the main findings after
+a run. Use the wiki's definitions and formulas, cite the pages you used, and put the company's own data ahead of
+a general benchmark. If the wiki has nothing on it, say so.
+
 ## Evidence check
 
 Start with the client's records and applicable RevOps references. Identify which missing fact could
