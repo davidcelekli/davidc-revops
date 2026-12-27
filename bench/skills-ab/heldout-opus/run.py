@@ -1,5 +1,5 @@
 """Write one decision report per held-out scenario in one arm.
-usage: run.py ARM N_PARALLEL [id ...]   ARM: without | with | main | pack-<name>   (cwd for with/pack arms: arms/<ARM>, holding .claude/skills)"""
+usage: run.py ARM N_PARALLEL [id ...]   ARM: without | with | main | rewrite | pack-<name>   (cwd for with/pack arms: arms/<ARM>, holding .claude/skills)"""
 import json, os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__))
@@ -13,7 +13,7 @@ PACK = "You have revenue-operations skills installed (.claude/skills). Before yo
 COMMON = "You may search the web. Answer with the report only, in Markdown. Do not mention file paths, folder names, skill names or your sources' file names.\n\n"
 cwd = f'{D}/empty' if arm == 'without' else f'{D}/arms/{arm}'
 tools = 'WebSearch,WebFetch' if arm == 'without' else 'Skill,Read,Glob,Grep,WebSearch,WebFetch'
-lead = '' if arm == 'without' else (WITH if arm in ('with', 'main') else PACK)   # main: the skills at a later main commit
+lead = '' if arm == 'without' else (WITH if arm in ('with', 'main', 'rewrite') else PACK)   # main: a later commit; rewrite: 0f69fe46 again
 os.makedirs(f'{D}/private/runs/{arm}', exist_ok=True)
 def prompt(i):
     return f"{lead}{COMMON}Company: {i['context']}\nDecision: {i['question']}\nEvidence: {i['evidence']}\n\n{i['instruction']}"
