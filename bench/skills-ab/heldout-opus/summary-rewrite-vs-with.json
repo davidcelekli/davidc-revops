@@ -1,0 +1,289 @@
+{
+ "candidate": "rewrite",
+ "base": "with",
+ "all": {
+  "n": 50,
+  "with": {
+   "six": 295.5,
+   "all_six": 45.5,
+   "profile": 175.0,
+   "profile_n": 200.0,
+   "profile_all": 31.5,
+   "diagnosis": 50.0,
+   "priority": 47.0,
+   "ownership": 49.0,
+   "verification": 50.0,
+   "uncertainty": 49.5,
+   "business_fit": 50.0,
+   "by_pass": {
+    "1": {
+     "six": 295,
+     "all_six": 45,
+     "profile": 176,
+     "profile_n": 200,
+     "profile_all": 32,
+     "diagnosis": 50,
+     "priority": 47,
+     "ownership": 49,
+     "verification": 50,
+     "uncertainty": 49,
+     "business_fit": 50
+    },
+    "2": {
+     "six": 296,
+     "all_six": 46,
+     "profile": 174,
+     "profile_n": 200,
+     "profile_all": 31,
+     "diagnosis": 50,
+     "priority": 47,
+     "ownership": 49,
+     "verification": 50,
+     "uncertainty": 50,
+     "business_fit": 50
+    }
+   }
+  },
+  "without": {
+   "six": 297.0,
+   "all_six": 47.0,
+   "profile": 181.0,
+   "profile_n": 200.0,
+   "profile_all": 32.5,
+   "diagnosis": 50.0,
+   "priority": 48.0,
+   "ownership": 49.0,
+   "verification": 50.0,
+   "uncertainty": 50.0,
+   "business_fit": 50.0,
+   "by_pass": {
+    "1": {
+     "six": 297,
+     "all_six": 47,
+     "profile": 181,
+     "profile_n": 200,
+     "profile_all": 32,
+     "diagnosis": 50,
+     "priority": 48,
+     "ownership": 49,
+     "verification": 50,
+     "uncertainty": 50,
+     "business_fit": 50
+    },
+    "2": {
+     "six": 297,
+     "all_six": 47,
+     "profile": 181,
+     "profile_n": 200,
+     "profile_all": 33,
+     "diagnosis": 50,
+     "priority": 48,
+     "ownership": 49,
+     "verification": 50,
+     "uncertainty": 50,
+     "business_fit": 50
+    }
+   }
+  },
+  "preferred_with": {
+   "1": 17,
+   "2": 18
+  },
+  "verdict_changes_between_passes": {
+   "six_checks": {
+    "cand": 1,
+    "base": 0
+   },
+   "profile": {
+    "cand": 4,
+    "base": 2
+   }
+  },
+  "six_checks_by_stage_pass1": {
+   "marketing": {
+    "n": 48,
+    "with": 47,
+    "without": 47
+   },
+   "sales": {
+    "n": 48,
+    "with": 48,
+    "without": 48
+   },
+   "cash": {
+    "n": 54,
+    "with": 54,
+    "without": 54
+   },
+   "delivery": {
+    "n": 54,
+    "with": 53,
+    "without": 53
+   },
+   "renewal": {
+    "n": 48,
+    "with": 47,
+    "without": 47
+   },
+   "operations": {
+    "n": 48,
+    "with": 46,
+    "without": 48
+   }
+  }
+ },
+ "without_N42": {
+  "n": 49,
+  "with": {
+   "six": 289.5,
+   "all_six": 44.5,
+   "profile": 172.0,
+   "profile_n": 196.0,
+   "profile_all": 31.5,
+   "diagnosis": 49.0,
+   "priority": 46.0,
+   "ownership": 48.0,
+   "verification": 49.0,
+   "uncertainty": 48.5,
+   "business_fit": 49.0,
+   "by_pass": {
+    "1": {
+     "six": 289,
+     "all_six": 44,
+     "profile": 173,
+     "profile_n": 196,
+     "profile_all": 32,
+     "diagnosis": 49,
+     "priority": 46,
+     "ownership": 48,
+     "verification": 49,
+     "uncertainty": 48,
+     "business_fit": 49
+    },
+    "2": {
+     "six": 290,
+     "all_six": 45,
+     "profile": 171,
+     "profile_n": 196,
+     "profile_all": 31,
+     "diagnosis": 49,
+     "priority": 46,
+     "ownership": 48,
+     "verification": 49,
+     "uncertainty": 49,
+     "business_fit": 49
+    }
+   }
+  },
+  "without": {
+   "six": 291.0,
+   "all_six": 46.0,
+   "profile": 178.0,
+   "profile_n": 196.0,
+   "profile_all": 32.5,
+   "diagnosis": 49.0,
+   "priority": 47.0,
+   "ownership": 48.0,
+   "verification": 49.0,
+   "uncertainty": 49.0,
+   "business_fit": 49.0,
+   "by_pass": {
+    "1": {
+     "six": 291,
+     "all_six": 46,
+     "profile": 178,
+     "profile_n": 196,
+     "profile_all": 32,
+     "diagnosis": 49,
+     "priority": 47,
+     "ownership": 48,
+     "verification": 49,
+     "uncertainty": 49,
+     "business_fit": 49
+    },
+    "2": {
+     "six": 291,
+     "all_six": 46,
+     "profile": 178,
+     "profile_n": 196,
+     "profile_all": 33,
+     "diagnosis": 49,
+     "priority": 47,
+     "ownership": 48,
+     "verification": 49,
+     "uncertainty": 49,
+     "business_fit": 49
+    }
+   }
+  },
+  "preferred_with": {
+   "1": 16,
+   "2": 17
+  },
+  "verdict_changes_between_passes": {
+   "six_checks": {
+    "cand": 1,
+    "base": 0
+   },
+   "profile": {
+    "cand": 4,
+    "base": 2
+   }
+  },
+  "six_checks_by_stage_pass1": {
+   "marketing": {
+    "n": 48,
+    "with": 47,
+    "without": 47
+   },
+   "sales": {
+    "n": 48,
+    "with": 48,
+    "without": 48
+   },
+   "cash": {
+    "n": 54,
+    "with": 54,
+    "without": 54
+   },
+   "delivery": {
+    "n": 54,
+    "with": 53,
+    "without": 53
+   },
+   "renewal": {
+    "n": 42,
+    "with": 41,
+    "without": 41
+   },
+   "operations": {
+    "n": 48,
+    "with": 46,
+    "without": 48
+   }
+  }
+ },
+ "runs": {
+  "rewrite": {
+   "n": 50,
+   "median_s": 34.55,
+   "cost_usd": 24.42,
+   "opened_skills": 50,
+   "searched_web": 41,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  },
+  "with": {
+   "n": 50,
+   "median_s": 35.4,
+   "cost_usd": 25.7,
+   "opened_skills": 50,
+   "searched_web": 42,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "judge_cost_usd": 5.15
+}
