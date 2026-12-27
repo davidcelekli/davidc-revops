@@ -18,6 +18,21 @@ moves, competitors, the next step) and checks every value. Where judgement is ne
 asks: two people named in one sentence, or a raw transcript. You answer with a value and the exact
 words it came from, and the script checks your answer the same way.
 
+## Look it up in the wiki first
+
+Do this before you analyse data, build your own method, define a metric, explain a problem or recommend a fix,
+whether you run this skill's script or do the work yourself. From this skill's folder:
+
+```bash
+python3 scripts/wiki.py ask "<the question as the user put it>" --also "<the metric, process or problem it is about>"
+```
+
+It searches the RevOps wiki on this computer (nothing is sent anywhere) and prints what the best pages say:
+definition, formula, benchmarks, checks and fixes, with sources. Then `python3 scripts/wiki.py read <page>` prints
+any other page it lists that fits better. Do this for each separate question, and again for the main findings after
+a run. Use the wiki's definitions and formulas, cite the pages you used, and put the company's own data ahead of
+a general benchmark. If the wiki has nothing on it, say so.
+
 ## Evidence check
 
 Start with the client's records and applicable RevOps references. Identify which missing fact could
@@ -277,8 +292,8 @@ Statuses:
 
 ## Grounded in
 
-The pipeline rules and the Amount definition come from these RevOps wiki pages (copied into the skill, never read
-at run time; sources in `references/sources.md`):
+The pipeline rules and the Amount definition come from these RevOps wiki pages (copied into the skill's rules,
+which don't read the wiki when they run; sources in `references/sources.md`):
 
 - [Validation rule and stage-gate catalogue](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/validation-rule-catalogue.md)
 - [Opportunity stage definitions](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/opportunity-stage-definitions.md)

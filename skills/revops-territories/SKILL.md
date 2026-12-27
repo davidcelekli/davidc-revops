@@ -12,6 +12,21 @@ then balances books within peer groups, then checks there are enough reps for th
 The skill reads files and public web pages. It never reassigns an account in a CRM and never
 contacts a rep or customer: every move comes out as a proposal file the user approves and applies.
 
+## Look it up in the wiki first
+
+Do this before you analyse data, build your own method, define a metric, explain a problem or recommend a fix,
+whether you run this skill's script or do the work yourself. From this skill's folder:
+
+```bash
+python3 scripts/wiki.py ask "<the question as the user put it>" --also "<the metric, process or problem it is about>"
+```
+
+It searches the RevOps wiki on this computer (nothing is sent anywhere) and prints what the best pages say:
+definition, formula, benchmarks, checks and fixes, with sources. Then `python3 scripts/wiki.py read <page>` prints
+any other page it lists that fits better. Do this for each separate question, and again for the main findings after
+a run. Use the wiki's definitions and formulas, cite the pages you used, and put the company's own data ahead of
+a general benchmark. If the wiki has nothing on it, say so.
+
 ## Evidence check
 
 Start with the client's records and applicable RevOps references. Identify which missing fact could
