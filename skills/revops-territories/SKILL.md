@@ -148,7 +148,7 @@ Pilot or phase material assignment changes where feasible. Compare like seasons 
 
 ## Answering a decision question
 
-When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
+When asked for a decision or a memo rather than a run, follow [the decision memo guide](references/decision-memo.md): the decision first, then what this company's own mechanics (billing and revenue timing, parts of a blended figure, currency, partners, team capacity, contract order, how new the line is, seasons) do to it, at most three actions ranked by harm and dependency with the first clearing what blocks the decision, one owner, deliverable and due date for each, and one outcome check after the decision (eligible population, baseline, review date).
 
 ## Outputs
 
