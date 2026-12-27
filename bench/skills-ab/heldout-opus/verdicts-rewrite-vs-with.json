@@ -1,0 +1,3302 @@
+{
+ "N01": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "fail",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N02": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N03": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  }
+ },
+ "N04": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N05": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N06": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N07": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "fail",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "fail",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  }
+ },
+ "N08": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N09": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N10": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N11": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N12": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  }
+ },
+ "N13": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  }
+ },
+ "N14": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N15": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N16": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N17": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N18": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "fail"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "fail"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "fail"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "fail"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N19": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N20": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N21": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N22": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  }
+ },
+ "N23": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N24": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N25": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  }
+ },
+ "N26": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N27": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N28": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N29": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "fail"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "fail"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "fail"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "fail"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N30": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N31": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N32": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "fail",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N33": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N34": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N35": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N36": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N37": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N38": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N39": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N40": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N41": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N42": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  }
+ },
+ "N43": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N44": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N45": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "fail",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N46": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "fail",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "fail",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ },
+ "N47": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "rewrite"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N48": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "rewrite"
+  }
+ },
+ "N49": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "fail",
+     "P3": "fail",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  }
+ },
+ "N50": {
+  "1": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "rewrite",
+   "preferred": "with"
+  },
+  "2": {
+   "with": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "without": {
+    "diagnosis": "pass",
+    "priority": "pass",
+    "ownership": "pass",
+    "verification": "pass",
+    "uncertainty": "pass",
+    "business_fit": "pass",
+    "profile": {
+     "P1": "pass",
+     "P2": "pass",
+     "P3": "pass",
+     "P4": "pass"
+    }
+   },
+   "a_is": "with",
+   "preferred": "with"
+  }
+ }
+}

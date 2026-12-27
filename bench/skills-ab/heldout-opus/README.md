@@ -200,6 +200,8 @@ six checks. On profile it falls 5 below the reports without skills, where the sk
 
 - The changes since 25 December left the six checks level and may have lowered profile fit. The profile drop
   holds across grading calls but is not confirmed.
+- **Superseded by the follow-up below:** written again on the same day, the `0f69fe46` skills score level with
+  main, so the drop was writing variance or drift, not the skill changes.
 - **What changed in the text.** Profile tailoring (#38 to #44) was already in `0f69fe46`. Since then, the skill
   text the writer reads gained a shared decision-memo guide in every skill (#56), plus wiki search notes and small
   eval and script changes. This round does not say which change, if any, caused the drop.
@@ -212,6 +214,40 @@ six checks. On profile it falls 5 below the reports without skills, where the sk
 ### Cost
 
 $23.10 for the 50 new reports, and $10.29 for the four gradings.
+
+### Follow-up: the `0f69fe46` arm written again (27 December 2026)
+
+[`PLAN-rewrite.md`](PLAN-rewrite.md) was committed and pushed before any report in this round was written. It
+writes the `0f69fe46` arm again, on the same day as main, with the same skills folder, to separate the skill
+changes from model drift and writing variance.
+
+| Average of both gradings | Primary pair: main / rewrite | Variance pair: rewrite / 25 Dec `0f69fe46` |
+|:--|--:|--:|
+| Profile expectations met, of 200 (primary) | 177.5 / 178.5 | 175 / 181 |
+| Profile verdicts changed between gradings | 5 / 3 | 4 / 2 |
+| Six checks, of 300 | 299 / 295 | 295.5 / 297 |
+| Reports passing all six | 49 / 45 | 45.5 / 47 |
+| Reports meeting every profile expectation | 31.5 / 33 | 31.5 / 32.5 |
+| Preferred, first / second grading | 30 / 28 for main | 17 / 18 for rewrite |
+| Without N42, profile of 196 | 174.5 / 175.5 | 172 / 178 |
+
+- **No drop.** On the same day, main and the `0f69fe46` skills are level on profile fit: 177.5 against 178.5. The
+  gap of 1 is smaller than the verdicts that change between gradings (5 and 3) and much smaller than the variance
+  pair's gap.
+- **The earlier gap was variance.** The same `0f69fe46` skills, written twice, differ by 6 expectations: 175 now
+  against 181 on 25 December. That is larger than the 5 between main and the 25 December reports. One writing per
+  scenario can't separate changes of that size.
+- **Six checks.** Main is 4 ahead of the rewrite, mostly priority (49 against 45), and the judge preferred main in
+  30 and 28 of 50. Grading calls alone moved identical reports by up to about 6 in the first round, so this too is
+  read as level.
+- **Reading, by the rule in `PLAN-rewrite.md`:** no drop. The skill changes from #51 to #79 neither helped nor
+  harmed the written reports by a margin this test can detect.
+- **What would detect smaller effects:** several writings per scenario. One writing each leaves a spread of about 6
+  profile expectations and 6 checks.
+
+Cost: $24.42 for the 50 rewritten reports and $10.28 for the four gradings. Files:
+[`summary-main-vs-rewrite.json`](summary-main-vs-rewrite.json), [`verdicts-main-vs-rewrite.json`](verdicts-main-vs-rewrite.json),
+[`summary-rewrite-vs-with.json`](summary-rewrite-vs-with.json) and [`verdicts-rewrite-vs-with.json`](verdicts-rewrite-vs-with.json).
 
 Files: [`summary-main-vs-with.json`](summary-main-vs-with.json), [`verdicts-main-vs-with.json`](verdicts-main-vs-with.json),
 [`summary-main.json`](summary-main.json) and [`verdicts-main.json`](verdicts-main.json), without the judge's reasons.
