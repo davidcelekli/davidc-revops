@@ -251,3 +251,93 @@ Cost: $24.42 for the 50 rewritten reports and $10.28 for the four gradings. File
 
 Files: [`summary-main-vs-with.json`](summary-main-vs-with.json), [`verdicts-main-vs-with.json`](verdicts-main-vs-with.json),
 [`summary-main.json`](summary-main.json) and [`verdicts-main.json`](verdicts-main.json), without the judge's reasons.
+
+## Profile fit: a development set, one change, and a held-out check (27 December 2026)
+
+[`PLAN-dev.md`](PLAN-dev.md) was committed before any report on the development set and before the change it led
+to. The aim: make the skills improve profile fit, which they had not, without tuning on the held-out 50.
+
+### Development set
+
+42 scenarios from 42 simulated bench companies, 7 per revenue stage, written blind to the held-out set
+([`make_dev.py`](make_dev.py)), with 168 profile expectations written afterwards from each scenario alone.
+
+| 42 scenarios, mean of two writings | Skills at main | No skills |
+|:--|--:|--:|
+| Six checks, of 252 | 251 | 245.5 |
+| Profile expectations, of 168 | 153 | 154.5 |
+
+The held-out pattern repeated: better run, no better fitted. In the missed expectations, the report with skills
+usually named the company's mechanic but did not work it through:
+- it listed it as unknown with a later recheck;
+- it blended parts (gross and net, fixed and usage) into one figure;
+- or it gave the work to departments the company does not have.
+
+### The change
+
+One new step in the shared decision memo guide every skill links to (`references/decision-memo.md`), "Fit this
+company's mechanics". It asks the writer to work through, before ranking actions:
+- booked, billed or earned;
+- parts, not blends;
+- currency;
+- who sits in between;
+- the team's capacity;
+- the contract and invoice order;
+- how new the line is;
+- seasons.
+
+Each point links to the wiki page whose sourced material it rests on:
+- the bookings, billings and revenue metric;
+- the Snowflake, YourSurprise, Honeycomb and Street cases;
+- the operator's renewal practice;
+- the small-company and early-stage segment pages;
+- the plan-not-reforecast failure mode.
+
+The uncertainty step now also asks how each open input would move the decision. No wiki page changed.
+
+### Results
+
+| | Development set, mean of 2 writings | Held-out 50, mean of 3 writings |
+|:--|--:|--:|
+| Profile, changed skills | 156.5 of 168 | 183.3 of 200 |
+| Profile, skills at main | 151.5 of 168 | 179.0 of 200 |
+| Profile gap per writing | +7.5, +2.5 | +11, −1.5, +3.5 |
+| Six checks, changed / main | 250.5 / 250.5 | 295.8 / 297.7 |
+| Reports meeting every profile expectation, changed / main | 30.5 / 27.75 | 35.2 / 33.0 |
+| Preferred the changed skills (of 42 / of 50) | 26.75 | 26.8 |
+
+- **Development set: passes.** The gain of 5 clears the plan's bar of 4, and the six checks did not fall.
+- **Held-out: level by the plan's rule.** The gain of 4.3 is below the 6-expectation bound, and the writings spread
+  from +11 to −1.5. It points the same way as the development set but is not shown on its own.
+- **Six checks:** 1.8 lower on the held-out set, mostly priority (47.2 against 48.5). This is inside the ±6
+  spread seen between grading calls.
+- The held-out set has now been used once for this change and will not be used to tune it.
+
+### The shell arm: does the new wiki search help written answers?
+
+The skills at main with a shell that may run only `wiki_query.py search`, and one sentence telling the writer to
+search first. Every one of the 50 reports searched, 2.4 times on average.
+
+| Held-out 50, one writing, graded against main's first writing | Shell arm | Skills at main |
+|:--|--:|--:|
+| Six checks, of 300 | 298 | 296.5 |
+| Profile expectations, of 200 | 178.5 | 175 |
+| Preferred, first / second grading | 29 / 24 | 21 / 26 |
+
+Inside the 6-point bound on both measures: level. The writer already reads skill and wiki files directly, so
+running the search adds little to these answers. Median time per report rose from 35 to 51 seconds.
+
+### Cost
+
+| Step | Cost |
+|:--|--:|
+| Development set and keys | $2.63 |
+| Development baseline | $64.58 |
+| Development check of the change | $58.79 |
+| Shell arm | $30.59 |
+| Held-out check | $139.41 |
+| **Total** | **$296.00** |
+
+Files: `summary-dev-*.json`, `summary-shell-vs-main.json`, `summary-cand*-vs-main*.json` and `summary-final.json`,
+with the matching verdict files, without the judge's reasons. The development scenarios and keys stay held back
+with the held-out set.

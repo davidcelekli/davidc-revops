@@ -1,0 +1,289 @@
+{
+ "candidate": "main@2",
+ "base": "without@2",
+ "all": {
+  "n": 42,
+  "with": {
+   "six": 251.5,
+   "all_six": 41.5,
+   "profile": 154.0,
+   "profile_n": 168.0,
+   "profile_all": 30.5,
+   "diagnosis": 42.0,
+   "priority": 42.0,
+   "ownership": 42.0,
+   "verification": 42.0,
+   "uncertainty": 41.5,
+   "business_fit": 42.0,
+   "by_pass": {
+    "1": {
+     "six": 252,
+     "all_six": 42,
+     "profile": 154,
+     "profile_n": 168,
+     "profile_all": 30,
+     "diagnosis": 42,
+     "priority": 42,
+     "ownership": 42,
+     "verification": 42,
+     "uncertainty": 42,
+     "business_fit": 42
+    },
+    "2": {
+     "six": 251,
+     "all_six": 41,
+     "profile": 154,
+     "profile_n": 168,
+     "profile_all": 31,
+     "diagnosis": 42,
+     "priority": 42,
+     "ownership": 42,
+     "verification": 42,
+     "uncertainty": 41,
+     "business_fit": 42
+    }
+   }
+  },
+  "without": {
+   "six": 247.5,
+   "all_six": 37.5,
+   "profile": 155.5,
+   "profile_n": 168.0,
+   "profile_all": 30.5,
+   "diagnosis": 42.0,
+   "priority": 40.0,
+   "ownership": 39.5,
+   "verification": 42.0,
+   "uncertainty": 42.0,
+   "business_fit": 42.0,
+   "by_pass": {
+    "1": {
+     "six": 248,
+     "all_six": 38,
+     "profile": 157,
+     "profile_n": 168,
+     "profile_all": 32,
+     "diagnosis": 42,
+     "priority": 41,
+     "ownership": 39,
+     "verification": 42,
+     "uncertainty": 42,
+     "business_fit": 42
+    },
+    "2": {
+     "six": 247,
+     "all_six": 37,
+     "profile": 154,
+     "profile_n": 168,
+     "profile_all": 29,
+     "diagnosis": 42,
+     "priority": 39,
+     "ownership": 40,
+     "verification": 42,
+     "uncertainty": 42,
+     "business_fit": 42
+    }
+   }
+  },
+  "preferred_with": {
+   "1": 32,
+   "2": 30
+  },
+  "verdict_changes_between_passes": {
+   "six_checks": {
+    "cand": 1,
+    "base": 5
+   },
+   "profile": {
+    "cand": 4,
+    "base": 3
+   }
+  },
+  "six_checks_by_stage_pass1": {
+   "Marketing and demand": {
+    "n": 42,
+    "with": 42,
+    "without": 42
+   },
+   "Sales and deal execution": {
+    "n": 42,
+    "with": 42,
+    "without": 42
+   },
+   "Contract to cash": {
+    "n": 42,
+    "with": 42,
+    "without": 42
+   },
+   "Delivery and customer success": {
+    "n": 42,
+    "with": 42,
+    "without": 40
+   },
+   "Renewal and expansion": {
+    "n": 42,
+    "with": 42,
+    "without": 41
+   },
+   "RevOps operating system": {
+    "n": 42,
+    "with": 42,
+    "without": 41
+   }
+  }
+ },
+ "without_N42": {
+  "n": 42,
+  "with": {
+   "six": 251.5,
+   "all_six": 41.5,
+   "profile": 154.0,
+   "profile_n": 168.0,
+   "profile_all": 30.5,
+   "diagnosis": 42.0,
+   "priority": 42.0,
+   "ownership": 42.0,
+   "verification": 42.0,
+   "uncertainty": 41.5,
+   "business_fit": 42.0,
+   "by_pass": {
+    "1": {
+     "six": 252,
+     "all_six": 42,
+     "profile": 154,
+     "profile_n": 168,
+     "profile_all": 30,
+     "diagnosis": 42,
+     "priority": 42,
+     "ownership": 42,
+     "verification": 42,
+     "uncertainty": 42,
+     "business_fit": 42
+    },
+    "2": {
+     "six": 251,
+     "all_six": 41,
+     "profile": 154,
+     "profile_n": 168,
+     "profile_all": 31,
+     "diagnosis": 42,
+     "priority": 42,
+     "ownership": 42,
+     "verification": 42,
+     "uncertainty": 41,
+     "business_fit": 42
+    }
+   }
+  },
+  "without": {
+   "six": 247.5,
+   "all_six": 37.5,
+   "profile": 155.5,
+   "profile_n": 168.0,
+   "profile_all": 30.5,
+   "diagnosis": 42.0,
+   "priority": 40.0,
+   "ownership": 39.5,
+   "verification": 42.0,
+   "uncertainty": 42.0,
+   "business_fit": 42.0,
+   "by_pass": {
+    "1": {
+     "six": 248,
+     "all_six": 38,
+     "profile": 157,
+     "profile_n": 168,
+     "profile_all": 32,
+     "diagnosis": 42,
+     "priority": 41,
+     "ownership": 39,
+     "verification": 42,
+     "uncertainty": 42,
+     "business_fit": 42
+    },
+    "2": {
+     "six": 247,
+     "all_six": 37,
+     "profile": 154,
+     "profile_n": 168,
+     "profile_all": 29,
+     "diagnosis": 42,
+     "priority": 39,
+     "ownership": 40,
+     "verification": 42,
+     "uncertainty": 42,
+     "business_fit": 42
+    }
+   }
+  },
+  "preferred_with": {
+   "1": 32,
+   "2": 30
+  },
+  "verdict_changes_between_passes": {
+   "six_checks": {
+    "cand": 1,
+    "base": 5
+   },
+   "profile": {
+    "cand": 4,
+    "base": 3
+   }
+  },
+  "six_checks_by_stage_pass1": {
+   "Marketing and demand": {
+    "n": 42,
+    "with": 42,
+    "without": 42
+   },
+   "Sales and deal execution": {
+    "n": 42,
+    "with": 42,
+    "without": 42
+   },
+   "Contract to cash": {
+    "n": 42,
+    "with": 42,
+    "without": 42
+   },
+   "Delivery and customer success": {
+    "n": 42,
+    "with": 42,
+    "without": 40
+   },
+   "Renewal and expansion": {
+    "n": 42,
+    "with": 42,
+    "without": 41
+   },
+   "RevOps operating system": {
+    "n": 42,
+    "with": 42,
+    "without": 41
+   }
+  }
+ },
+ "runs": {
+  "main@2": {
+   "n": 42,
+   "median_s": 40.8,
+   "cost_usd": 24.24,
+   "opened_skills": 42,
+   "searched_web": 35,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  },
+  "without@2": {
+   "n": 42,
+   "median_s": 18.799999999999997,
+   "cost_usd": 2.91,
+   "opened_skills": 0,
+   "searched_web": 13,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "judge_cost_usd": 5.04
+}
