@@ -15,7 +15,8 @@ contacts anyone. It doesn't settle conflicting contract values either: it lists 
 
 ## Look it up in the wiki first
 
-Before you define a metric, explain a problem or recommend a fix, look it up. From this skill's folder:
+Do this before you analyse data, build your own method, define a metric, explain a problem or recommend a fix,
+whether you run this skill's script or do the work yourself. From this skill's folder:
 
 ```bash
 python3 scripts/wiki.py ask "<the question as the user put it>" --also "<the metric, process or problem it is about>"

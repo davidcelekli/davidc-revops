@@ -99,8 +99,8 @@ that reproduces it. Agents can query the wiki instead of reading whole files wit
 [`wiki_query.py`](skills/revops-complete-audit/scripts/wiki_query.py), which searches page text and meaning as well as names and follows
 typed links. The lint also checks that every file and section the routing page names exists.
 
-**How the skills use it.** Every skill looks a question up in the wiki before it defines a metric, explains a
-problem or recommends a fix. `python3 scripts/wiki.py ask "<question>"` in any skill's folder searches the wiki and prints what the
+**How the skills use it.** Every skill looks a question up in the wiki before it analyses data, defines a metric,
+explains a problem or recommends a fix. `python3 scripts/wiki.py ask "<question>"` in any skill's folder searches the wiki and prints what the
 best pages say, with sources; `read <page>` prints any page. It reads local files only: the full wiki when
 `revops-complete-audit` is installed too, otherwise the pages bundled with that skill. Each SKILL.md also has a
 "Grounded in" list that links the wiki pages it follows, and [`revops-complete-audit`](skills/revops-complete-audit/SKILL.md) is the end-to-end audit: it checks a
