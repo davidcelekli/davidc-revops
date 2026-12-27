@@ -192,6 +192,24 @@ with `--allow-loss`: in the first 10, the main set gains 3 pages and loses 3, th
 loses 1, and the first held-out set is unchanged; in the first 5, the main set gains 5 pages and each held-out set 2.
 Regenerate a page's phrasings when the page changes.
 
+Tuning stopped there: after the phrasings, five more approaches were measured, and none raised main-set top 5 by
+3 points (beyond the one to three pages that move between runs) without lowering a held-out set or the 60 questions
+written with no wiki access. Figures are top 5 / top 10 on the main set, against 69.0% / 80.7%.
+
+| Approach | Best main-set result | Why it was left out |
+| --- | --- | --- |
+| Second batch of phrasings (2,816 more, situation-style, written blind) | 70.6% / 80.2% (mean of the 3 closest) | the first held-out set lost a page in the first 5; other ways of combining were flat |
+| Expanding the question with words from the top results (RM3-style, 16 settings) | 68.4% / 80.7% | no setting beat the current search |
+| Mixing each page's title vector into its section vectors, and a small card bonus | 70.1% / 80.7% | +1.1 points; the first held-out set lost a page in the first 10 |
+| Re-ranking the top 20 with a small cross-encoder (ms-marco-MiniLM-L-6) | 68.4% / 79.7% | re-ranking alone fell to 52.4% / 71.7% |
+| Re-ranking the top 20 with bge-reranker-base | 68.4% / 81.3% | re-ranking alone fell to 49.2% / 70.6%; about 20 s a search on a laptop CPU |
+
+Both cross-encoders were trained on web search, where a short query shares words with its answer; the main set's
+questions describe a situation and ask what to check, and the rerankers prefer pages that echo the situation over
+the page that answers it. A learned weighting of the existing signals was not tried, because two approaches in a
+row had missed the bar. Against the blind reviewer's page lists, the current search finds about two thirds of the
+pages in the first 5, so the main set's 90% target would need search that reasons about what a question needs.
+
 Ten page lists in the main set were corrected after a blind review. A fresh agent, without the labels or any
 search output, chose the pages each question needs; its disagreements were then checked against the page text.
 Pages that don't cover the question were dropped or replaced (for example, a quote-exception metric listed for a
