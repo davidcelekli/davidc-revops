@@ -53,8 +53,9 @@ def measure(questions, wiki, limit=LIMIT, rewrites=None):
     With `rewrites` ({question id: [rewrite]}) each question is searched with them as `search --also`."""
     out = {}
     for q in questions:
-        also = (rewrites or {}).get(q["id"], [])
-        hits = [c["path"] for c in wiki.search(q["question"], limit=limit, also=also)]
+        also = (rewrites or {}).get(q["id"])
+        found = wiki.search(q["question"], limit=limit, also=also) if also else wiki.search(q["question"], limit=limit)
+        hits = [c["path"] for c in found]
         out[q["id"]] = {p: (hits.index(p) + 1 if p in hits else None) for p in q["pages"]}
     return out
 
