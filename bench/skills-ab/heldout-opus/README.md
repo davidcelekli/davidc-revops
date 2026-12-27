@@ -148,3 +148,62 @@ Files:
 - the matching `verdicts-*.json` files.
 
 The packs' names, their text and the reports are not published.
+
+## The skills at a later main (27 December 2026)
+
+[`PLAN-main.md`](PLAN-main.md) was committed and pushed before any report in this round was written. It adds one
+arm: the skills from `main` at `3189f435`, after pull requests #51 to #79. The other two arms are the 25 December
+reports, reused unchanged. The new reports used the same model, effort, prompt, tools and isolation as the arm with
+skills. Every report loaded `claude-opus-5-6` and all 24 skills, and every one opened the skills.
+
+### Head to head: main at `3189f435` against the skills at `0f69fe46`
+
+| 50 held-out scenarios, average of both gradings | main `3189f435` | skills `0f69fe46` |
+|:--|--:|--:|
+| Passes on the six checks (primary measure) | **299 of 300** | 292.5 of 300 |
+| Reports passing all six checks | **49** | 43 |
+| Profile expectations met | 177 of 200 | **182 of 200** |
+| Reports meeting every profile expectation | 31.5 | **34** |
+| Judge preferred, first / second grading | 23 / 20 | 27 / 30 |
+
+- **Six checks: better, beyond the noise.** Between the two gradings, 0 check verdicts changed for main and 1 for
+  `0f69fe46`. The gain of 6.5 is in priority (49 against 44), ownership (50 against 49) and uncertainty (50 against 49.5).
+- **Profile fit: worse, beyond the noise.** Main met 5 fewer expectations; 2 profile verdicts changed between
+  gradings on each side.
+  - Main lost 9 expectations in both gradings and gained 5 (3 in both, 2 in one).
+  - The 9 it lost are about a company's own business mechanics, such as how a billing, currency, channel or
+    seasonal detail changes the answer, rather than the general structure of the report.
+  - In several, the judge's note says the main report named the right distinction but left its rule to a later
+    step, or folded it into one blended figure.
+- **Preference: close to even,** 23 and 20 of 50 for main.
+- **Without N42:** 293 against 286.5 on the six checks, 174 against 179 of 196 on profile. Same reading.
+
+### Against the reports without skills
+
+| Average of both gradings | main `3189f435` (27 Dec) | skills `0f69fe46` (25 Dec) |
+|:--|--:|--:|
+| Six checks, with skills / without | 299.5 / 285.5 | 298.5 / 288 |
+| Reports passing all six, with / without | 49.5 / 35.5 | 48.5 / 38 |
+| Profile expectations, with / without | 176 / 181 | 181 / 179.5 |
+| Judge preferred with the skills, first / second grading | 43 / 39 | 40 / 45 |
+
+The rows come from different grading calls, so read them side by side, not as one test. Main keeps the gain on the
+six checks. On profile it falls 5 below the reports without skills, where the skills at `0f69fe46` were level.
+
+### How to read it
+
+- By the rule in the plan, the changes since 25 December made the reports better run and less well fitted to
+  each company's particular mechanics.
+- The pull requests in between include the profile-tailoring and decision-memo instructions. This round does not
+  say which change caused the drop.
+- **Model drift is not ruled out.** The `0f69fe46` reports were written on 25 December and main's on 27 December.
+  Rewriting the `0f69fe46` arm today would separate the two.
+- **The wiki search is not measured.** The writer has no shell, so it never ran `wiki_query.py search`.
+- As the plan requires, no skill, wiki page, key or judge prompt was changed because of these results.
+
+### Cost
+
+$23.10 for the 50 new reports, and $10.29 for the four gradings.
+
+Files: [`summary-main-vs-with.json`](summary-main-vs-with.json), [`verdicts-main-vs-with.json`](verdicts-main-vs-with.json),
+[`summary-main.json`](summary-main.json) and [`verdicts-main.json`](verdicts-main.json), without the judge's reasons.
