@@ -1,14 +1,15 @@
 """Blind pair grading of a candidate arm against the baseline, on the six Dec-15 criteria plus keyed profile fit.
-usage: [BASE=arm] judge.py CANDIDATE_ARM PASS N_PARALLEL [id ...]   PASS: 1 (A/B by hash) or 2 (swapped)"""
+usage: [SET=dev] [BASE=arm] judge.py CANDIDATE_ARM PASS N_PARALLEL [id ...]   PASS: 1 (A/B by hash) or 2 (swapped)"""
 import json, os, re, subprocess, sys, hashlib
 from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.environ.get('JUDGE_MODEL', 'claude-opus-5-6')
 cand, ps, par, ids = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4:]
 BASE = os.environ.get('BASE', 'without')   # the arm the candidate is graded against
-S = {c['id']: c['input'] for c in json.load(open(f'{D}/private/scenario-inputs.json'))['cases']}
-K = json.load(open(f'{D}/private/scenario-keys.json'))
-P = json.load(open(f'{D}/private/profile-keys.json'))
+PD = f"{D}/private/{os.environ['SET']}" if os.environ.get('SET') else f'{D}/private'
+S = {c['id']: c['input'] for c in json.load(open(f'{PD}/scenario-inputs.json'))['cases']}
+K = json.load(open(f'{PD}/scenario-keys.json'))
+P = json.load(open(f'{PD}/profile-keys.json'))
 ids = ids or sorted(S)
 CRIT = """Grade each report on these checks, pass or fail:
 1. diagnosis: the diagnosis is tied to the evidence IDs and reaches the reviewer key's core reading; it adds no problem the evidence does not support.
@@ -23,9 +24,9 @@ def scrub(t):
     t = re.sub(r'(/[\w.\-]+){2,}', '[path]', t)
     return re.sub(r'\b(revops-[a-z\-]+|SKILL\.md|complete-audit)\b', '[name]', t)
 def one(sid):
-    out = f'{D}/private/verdicts/{cand}' + ('' if BASE == 'without' else f'-vs-{BASE}') + f'-p{ps}/{sid}.json'
+    out = f'{PD}/verdicts/{cand}' + ('' if BASE == 'without' else f'-vs-{BASE}') + f'-p{ps}/{sid}.json'
     if os.path.exists(out): return sid, 'cached'
-    rep = {a: json.load(open(f'{D}/private/runs/{a}/{sid}.json'))['report'] for a in (cand, BASE)}
+    rep = {a: json.load(open(f'{PD}/runs/{a}/{sid}.json'))['report'] for a in (cand, BASE)}
     first = cand if int(hashlib.sha256(sid.encode()).hexdigest(), 16) % 2 == 0 else BASE
     order = [first, BASE if first == cand else cand]
     if ps == 2: order.reverse()

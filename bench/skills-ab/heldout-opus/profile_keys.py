@@ -1,11 +1,13 @@
 """Write 2-4 keyed profile-fit expectations per scenario from the scenario alone, before any plan exists.
-usage: profile_keys.py N_PARALLEL   (reads private/scenario-inputs.json, writes private/profile-keys/<id>.json)"""
+usage: [SET=dev] profile_keys.py N_PARALLEL   (reads private/[SET/]scenario-inputs.json, writes private/[SET/]profile-keys/<id>.json
+and, with SET, the combined private/SET/profile-keys.json)"""
 import json, os, subprocess, sys, re
 from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__))
 MODEL = 'claude-opus-5-6'
-S = json.load(open(f'{D}/private/scenario-inputs.json'))['cases']
-os.makedirs(f'{D}/private/profile-keys', exist_ok=True)
+PD = f"{D}/private/{os.environ['SET']}" if os.environ.get('SET') else f'{D}/private'
+S = json.load(open(f'{PD}/scenario-inputs.json'))['cases']
+os.makedirs(f'{PD}/profile-keys', exist_ok=True)
 ASK = """You are writing a reviewer-only answer key. Below is a short business scenario that an AI will later answer with a decision report.
 Write 2 to 4 PROFILE-FIT expectations: things a good answer must do because of THIS company's particular characteristics
 (its size, what it sells, who buys, how it sells and bills, its channel or partners, regulation, seasonality, operating model).
@@ -22,7 +24,7 @@ Company: %s
 Decision: %s
 Evidence: %s"""
 def one(c):
-    out = f'{D}/private/profile-keys/{c["id"]}.json'
+    out = f'{PD}/profile-keys/{c["id"]}.json'
     if os.path.exists(out): return c['id'], 'cached'
     i = c['input']
     p = subprocess.run(['claude', '-p', ASK % (i['context'], i['question'], i['evidence']), '--model', MODEL, '--effort', 'medium',
@@ -36,3 +38,5 @@ def one(c):
     return c['id'], 'ok'
 with ThreadPoolExecutor(int(sys.argv[1])) as ex:
     for i, st in ex.map(one, S): print(i, st, flush=True)
+if os.environ.get('SET'):
+    json.dump({c['id']: json.load(open(f"{PD}/profile-keys/{c['id']}.json"))['expectations'] for c in S}, open(f'{PD}/profile-keys.json', 'w'), indent=1)

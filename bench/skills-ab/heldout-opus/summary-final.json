@@ -1,0 +1,82 @@
+{
+ "writings": [
+  "cand-vs-main",
+  "cand@2-vs-main@2",
+  "cand@3-vs-main@3"
+ ],
+ "n_scenarios": 50,
+ "candidate": {
+  "six": {
+   "mean": 295.83,
+   "min": 295.5,
+   "max": 296.0
+  },
+  "all_six": {
+   "mean": 45.83,
+   "min": 45.5,
+   "max": 46.0
+  },
+  "profile": {
+   "mean": 183.33,
+   "min": 182.0,
+   "max": 185.5
+  },
+  "profile_all": {
+   "mean": 35.17,
+   "min": 34.5,
+   "max": 36.5
+  },
+  "priority": {
+   "mean": 47.17,
+   "min": 46.0,
+   "max": 48.0
+  },
+  "ownership": {
+   "mean": 49.83,
+   "min": 49.5,
+   "max": 50.0
+  }
+ },
+ "base": {
+  "six": {
+   "mean": 297.67,
+   "min": 296.0,
+   "max": 299.0
+  },
+  "all_six": {
+   "mean": 47.67,
+   "min": 46.0,
+   "max": 49.0
+  },
+  "profile": {
+   "mean": 179.0,
+   "min": 174.5,
+   "max": 184.0
+  },
+  "profile_all": {
+   "mean": 33.0,
+   "min": 29.0,
+   "max": 36.5
+  },
+  "priority": {
+   "mean": 48.5,
+   "min": 48.0,
+   "max": 49.0
+  },
+  "ownership": {
+   "mean": 49.67,
+   "min": 49.0,
+   "max": 50.0
+  }
+ },
+ "preferred_candidate": {
+  "mean": 26.83,
+  "min": 23.5,
+  "max": 31.0
+ },
+ "profile_gap_per_writing": [
+  11.0,
+  -1.5,
+  3.5
+ ]
+}
