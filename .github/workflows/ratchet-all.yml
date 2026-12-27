@@ -1,0 +1,71 @@
+name: ratchet all worlds
+
+# The pull-request ratchet in test.yml runs every skill on nine worlds. This runs the same check on every world in
+# bench/ratchet.json (all 100), one job each, on GitHub's runners instead of a laptop. It grades with bench/adapter.py
+# alone, so it says whether any check that passed in the frozen baseline now fails; the planted-finding recall,
+# decoy and scorecard figures still come from the full gate (bench/gate.sh). Run it by hand from the Actions tab, or
+# it runs on a pull request that changes this file.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/ratchet-all.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ratchet-all-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  worlds:
+    name: list worlds
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      worlds: ${{ steps.list.outputs.worlds }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          echo "worlds=$(python3 -c 'import json; print(json.dumps(sorted(json.load(open("bench/ratchet.json"))["worlds"])))')" >> "$GITHUB_OUTPUT"
+
+  ratchet:
+    name: ratchet (${{ matrix.world }})
+    needs: worlds
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        world: ${{ fromJSON(needs.worlds.outputs.worlds) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Run every skill on ${{ matrix.world }}
+        run: python3 bench/run_skills.py --run-id all --out "$RUNNER_TEMP/bench" --slugs "${{ matrix.world }}"
+      - name: Hold the ratchet
+        shell: bash
+        run: python3 bench/ratchet.py check --run-dir "$RUNNER_TEMP/bench/all" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+
+  all:
+    name: all worlds hold
+    needs: ratchet
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "ratchet jobs: ${{ needs.ratchet.result }}"
+          test "${{ needs.ratchet.result }}" = success

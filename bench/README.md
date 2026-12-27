@@ -141,6 +141,11 @@ bench/out/<id>` exits 1 when any of these happen:
 When a change fixes a listed failure, run `python3 bench/ratchet.py record --run-dir bench/out/<id>` and commit the
 smaller file. The list only shrinks. The ratchet is a sample: the full gate above still decides a change.
 
+To run the same check on all 100 worlds without a laptop, start the `ratchet all worlds` workflow
+([ratchet-all.yml](../.github/workflows/ratchet-all.yml)) from the Actions tab. It runs one job per world in
+`bench/ratchet.json` on GitHub's runners and fails if any world fails. It answers whether anything regressed; the
+planted-finding recall, decoy and scorecard figures still need the full gate.
+
 ### Wiki search recall in CI
 
 `bench/wiki_search_recall.py` asks `wiki_query.py search` each of the 106 practitioner questions in
