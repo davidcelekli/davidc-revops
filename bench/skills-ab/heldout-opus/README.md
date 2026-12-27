@@ -166,10 +166,16 @@ skills. Every report loaded `claude-opus-5-6` and all 24 skills, and every one o
 | Reports meeting every profile expectation | 31.5 | **34** |
 | Judge preferred, first / second grading | 23 / 20 | 27 / 30 |
 
-- **Six checks: better, beyond the noise.** Between the two gradings, 0 check verdicts changed for main and 1 for
-  `0f69fe46`. The gain of 6.5 is in priority (49 against 44), ownership (50 against 49) and uncertainty (50 against 49.5).
-- **Profile fit: worse, beyond the noise.** Main met 5 fewer expectations; 2 profile verdicts changed between
-  gradings on each side.
+- **Six checks: level, not better.** By the plan's rule the gap of 6.5 is beyond the noise: 0 check verdicts
+  changed between the two gradings for main and 1 for `0f69fe46`. That rule misses a larger source of noise,
+  though. The same `0f69fe46` reports scored 298.5, 297.5, 296 and 296 in the four 25 December gradings, and 292.5
+  here; their priority score moved from 47–49 to 44. Identical reports move by up to about 6 between grading calls,
+  as much as this gap. Against the common reports without skills, main scores 299.5 and `0f69fe46` 298.5: level,
+  at the ceiling.
+- **Profile fit: a consistent drop, not yet confirmed.** Main met 5 fewer expectations; 2 profile verdicts
+  changed between gradings on each side. Main scored 176 and 177 in its two pairings, and `0f69fe46` 181 to 183 in
+  all five of its gradings, so the drop holds across grading calls. It rests on one report per scenario, though,
+  and 9 losses against 5 gains could be chance.
   - Main lost 9 expectations in both gradings and gained 5 (3 in both, 2 in one).
   - The 9 it lost are about a company's own business mechanics, such as how a billing, currency, channel or
     seasonal detail changes the answer, rather than the general structure of the report.
@@ -192,12 +198,14 @@ six checks. On profile it falls 5 below the reports without skills, where the sk
 
 ### How to read it
 
-- By the rule in the plan, the changes since 25 December made the reports better run and less well fitted to
-  each company's particular mechanics.
-- The pull requests in between include the profile-tailoring and decision-memo instructions. This round does not
-  say which change caused the drop.
-- **Model drift is not ruled out.** The `0f69fe46` reports were written on 25 December and main's on 27 December.
-  Rewriting the `0f69fe46` arm today would separate the two.
+- The changes since 25 December left the six checks level and may have lowered profile fit. The profile drop
+  holds across grading calls but is not confirmed.
+- **What changed in the text.** Profile tailoring (#38 to #44) was already in `0f69fe46`. Since then, the skill
+  text the writer reads gained a shared decision-memo guide in every skill (#56), plus wiki search notes and small
+  eval and script changes. This round does not say which change, if any, caused the drop.
+- **Model drift and writing variance are not ruled out.** The `0f69fe46` reports were written on 25 December and
+  main's on 27 December, one report per scenario each. Rewriting the `0f69fe46` arm now would separate a real
+  change from drift and variance.
 - **The wiki search is not measured.** The writer has no shell, so it never ran `wiki_query.py search`.
 - As the plan requires, no skill, wiki page, key or judge prompt was changed because of these results.
 

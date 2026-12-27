@@ -70,3 +70,9 @@ No skill, wiki page, key or judge prompt is changed because of this round's resu
 This addendum, the one-line change to `run.py` that gives the new arm the same prompt as the arm with skills, the
 per-check verdicts without the judge's reasons, and the totals. The scenarios, keys, reports and judge reasons
 stay held back, as before.
+
+## Correction (27 December 2026, after the results)
+
+The "Why" section lists profile tailoring among the changes after `0f69fe46`. It was already in `0f69fe46`
+(#38 to #44). The skill text changes after it are the shared decision-memo guide (#56), wiki search notes, and
+small eval and script changes. Nothing else in this plan changes.
