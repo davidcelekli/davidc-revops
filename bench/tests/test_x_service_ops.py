@@ -172,9 +172,15 @@ class WikiCoverage(unittest.TestCase):
                 self.assertTrue(C.fits(q, C.cohort()[slug]["wiki_segments"]), (slug, q))
 
     def test_every_area_topic_template_and_segment(self):
+        # A page bench/wiki_map.json marks not_testable, with its reason, is exempt (wiki_coverage.py checks the reason).
+        mapped = json.loads((Path(__file__).resolve().parents[1] / "wiki_map.json").read_text())
+        mapped = mapped.get("pages", mapped)
         for folder in ("failure-modes", "areas", "connective", "templates", "segments"):
             for p in (WIKI / folder).glob("*.md"):
-                self.assertTrue(S.WIKI_COVERED.get(f"{folder}/{p.name}"), f"{folder}/{p.name}")
+                key = f"{folder}/{p.name}"
+                if mapped.get(key, {}).get("status") == "not_testable" and mapped[key].get("reason"):
+                    continue
+                self.assertTrue(S.WIKI_COVERED.get(key), key)
         scored = {a for slug in C.cohort() for a in A.maturity_of(slug, __import__("random").Random(1))}
         self.assertEqual(scored, set(C.AREAS))
 
