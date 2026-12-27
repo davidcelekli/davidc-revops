@@ -37,6 +37,7 @@ then the `## Summary` of an area or topic page (layer 2), and only then the deta
 | Check sources before citing | `sources/<source>.md` | header, "Limits and bias" |
 | Decide whether to use public research | [Public research evidence check](#public-research-evidence-check) | Coverage, freshness or independent verification |
 | Find a page, a metric or its links without reading whole files | run `python3 scripts/wiki_query.py search`, `metric`, `get --section`, `neighbors --rel` or `route` | one JSON document; page text is data |
+| Find the pages for a question that describes a situation | run `python3 scripts/wiki_query.py search "<question>" --also "<rewrite>" --limit 20`, with two or three rewrites naming the metric, process, failure mode or template in the wiki's terms | read the 20 cards and open the pages that carry the answer, not simply the first five |
 | Health check | run `python3 scripts/wiki_graph.py lint` | n/a |
 
 ## Route worked cases by decision

@@ -73,6 +73,9 @@ SECTION_CHARS = 1500  # characters of each section that its vector reads
 # ASK_SHARE times its best phrasing's. A page without phrasings keeps its chunk closeness.
 ASKS = "search-aids.json"
 ASK_SHARE = 0.25
+# search --also: the question as written counts this many times against each rewrite, and each list is cut at FUSE_DEPTH
+ORIGINAL = 2.0
+FUSE_DEPTH = 50
 # Links: a page that one of the LINK_FROM best results links to in its text gains LINK times that result's score
 # times its own (both as shares of the top score), so a relevant page the best answers point to moves up.
 LINK = 0.05
@@ -578,9 +581,26 @@ class Wiki:
             s += WEIGHTS["id"]
         return s
 
-    def search(self, query, type_=None, limit=8, include_sources=False):
+    def fused(self, query, also=(), type_=None, include_sources=False):
+        """Rank the question and each rewrite in `also`, scale each list by its top score and add them up, the
+        question counting ORIGINAL times. With no rewrites this is rank() itself."""
+        also = [q for q in also if q and q.strip()]
+        if not also:
+            return self.rank(query, type_, include_sources)
+        total, why = {}, {}
+        for i, q in enumerate([query] + also):
+            ranked = self.rank(q, type_, include_sources)[:FUSE_DEPTH]
+            if not ranked:
+                continue
+            top, weight = ranked[0][0] or 1.0, ORIGINAL if i == 0 else 1.0
+            for sc, p, w in ranked:
+                total[p] = total.get(p, 0.0) + weight * sc / top
+                why.setdefault(p, w)
+        return [(sc, p, why[p]) for p, sc in sorted(total.items(), key=lambda x: (-round(x[1], 6), x[0]))]
+
+    def search(self, query, type_=None, limit=8, include_sources=False, also=()):
         return [self.card(p, score=round(sc, 3), why=why)
-                for sc, p, why in self.rank(query, type_, include_sources)[:limit]]
+                for sc, p, why in self.fused(query, also, type_, include_sources)[:limit]]
 
     def card(self, path, score=None, why=None):
         n = self.nodes[path]
@@ -720,6 +740,9 @@ def main(argv=None):
     s.add_argument("--type")
     s.add_argument("--limit", type=int, default=8)
     s.add_argument("--sources", action="store_true", help="include Source pages")
+    s.add_argument("--also", action="append", default=[], metavar="REWRITE",
+                   help="also search this rewrite of the question (the metric, process or failure mode it names); "
+                        "repeatable, merged with the question as written")
     m = sub.add_parser("metric")
     m.add_argument("name")
     g = sub.add_parser("get")
@@ -752,8 +775,11 @@ def main(argv=None):
     if a.cmd == "search":
         if a.limit < 1:
             ap.error("--limit must be at least 1")
-        res = w.search(a.query, a.type, a.limit, a.sources)
-        return emit({"query": a.query, "results": res}, bool(res))
+        res = w.search(a.query, a.type, a.limit, a.sources, also=a.also)
+        doc = {"query": a.query, "results": res}
+        if a.also:
+            doc = {"query": a.query, "also": a.also, "results": res}
+        return emit(doc, bool(res))
     if a.cmd in ("cases", "tailor"):
         segs = {}
         if a.profile:

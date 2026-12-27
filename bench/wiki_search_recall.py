@@ -21,6 +21,10 @@ wrote those 45 questions without seeing the search code, and the BM25F search wa
 tune the search on their misses: a change that only helps there makes the held-out number meaningless.
 --holdout2 does the same with fixtures/wiki-search-holdout2-questions.json (50 questions) and search_recall_holdout2.json:
 a second set, written by another fresh agent that saw only a copy of the wiki pages.
+
+`report --rewrites` searches each question together with its rewrites in fixtures/wiki-search-rewrites.json, as an
+agent does with `search --also`. The rewrites were written by a model that saw the questions and the wiki's page
+titles, nothing else. It is report only: the baselines gate the plain search.
 """
 import argparse
 import json
@@ -39,15 +43,19 @@ HOLDOUT = BENCH / "fixtures" / "wiki-search-holdout-questions.json"
 HOLDOUT_BASELINE = BENCH / "search_recall_holdout.json"
 HOLDOUT2 = BENCH / "fixtures" / "wiki-search-holdout2-questions.json"
 HOLDOUT2_BASELINE = BENCH / "search_recall_holdout2.json"
+REWRITES = BENCH / "fixtures" / "wiki-search-rewrites.json"
 SCHEMA = "revops-bench.search-recall.v1"
 LIMIT = 10
 
 
-def measure(questions, wiki, limit=LIMIT):
-    """{question id: {page: rank or None}} with ranks counted from 1 within the first `limit` results."""
+def measure(questions, wiki, limit=LIMIT, rewrites=None):
+    """{question id: {page: rank or None}} with ranks counted from 1 within the first `limit` results.
+    With `rewrites` ({question id: [rewrite]}) each question is searched with them as `search --also`."""
     out = {}
     for q in questions:
-        hits = [c["path"] for c in wiki.search(q["question"], limit=limit)]
+        also = (rewrites or {}).get(q["id"])
+        found = wiki.search(q["question"], limit=limit, also=also) if also else wiki.search(q["question"], limit=limit)
+        hits = [c["path"] for c in found]
         out[q["id"]] = {p: (hits.index(p) + 1 if p in hits else None) for p in q["pages"]}
     return out
 
@@ -101,6 +109,8 @@ def main(argv=None):
     ap.add_argument("--holdout", action="store_true", help="use the held-out questions and their baseline")
     ap.add_argument("--holdout2", action="store_true", help="use the second held-out set and its baseline")
     ap.add_argument("--allow-loss", action="store_true", help="let record drop pages the baseline found")
+    ap.add_argument("--rewrites", action="store_true",
+                    help="report only: search each question with its rewrites from %s, as `search --also`" % REWRITES.name)
     args = ap.parse_args(argv)
     if args.holdout:
         args.questions, args.baseline = HOLDOUT, HOLDOUT_BASELINE
@@ -109,7 +119,13 @@ def main(argv=None):
 
     baseline = load_baseline(args.baseline) if args.baseline.exists() else None
     limit = args.limit or (baseline["limit"] if baseline else LIMIT)
-    ranks = measure(load_questions(args.questions), wiki_query.Wiki(args.wiki), limit)
+    rewrites = None
+    if args.rewrites:
+        if args.mode != "report":
+            ap.error("--rewrites is for report only; the baselines measure the plain search")
+        section = "holdout2" if args.holdout2 else "holdout" if args.holdout else "main"
+        rewrites = json.loads(REWRITES.read_text(encoding="utf-8"))[section]
+    ranks = measure(load_questions(args.questions), wiki_query.Wiki(args.wiki), limit, rewrites)
     summary = totals(ranks)
 
     if args.mode == "report":
