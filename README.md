@@ -356,7 +356,7 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | `tools/check_eval_data.py` (six companies) | 737 findings | 737 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |
-| `bench/tests` | 507 | 506 pass; 1 known failure outside CI (`test_x_service_ops`: `templates/reference-programme-policy.md` has no service-ops coverage entry) |
+| `bench/tests` | 507 | 507 pass |
 | `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
 
 CI runs the same script on every push and pull request, on the oldest supported
