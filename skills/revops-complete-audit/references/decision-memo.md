@@ -10,24 +10,25 @@ It applies the action review in revops-complete-audit to a single question.
    company sells, bills, delivers and staffs, and say what each one does to the decision. Naming a fact as unknown is
    not enough: say which way it could move the answer, and take a position where the evidence allows one.
    - **Booked, billed or earned.** Keep contract value, invoices and recognised revenue apart, and say when each
-     lands against the deadline or fiscal year in the question ([bookings, billings and revenue](../../revops-complete-audit/references/wiki/metrics/bookings-billings-revenue.md)).
-     Usage and per-unit revenue arrives as customers consume or go live, not at signature ([Snowflake](../../revops-complete-audit/references/wiki/cases/public-snowflake-consumption-model.md)).
-   - **Parts, not blends.** Split a blended figure (fixed fee and usage, platform and services, gross and net of
-     pass-through costs, new and renewal) before comparing options, and keep a disputed part apart from the rest
-     ([pitfalls](../../revops-complete-audit/references/wiki/metrics/bookings-billings-revenue.md#pitfalls)).
-   - **Currency.** Name each figure's currency, who carries the exchange risk and which rate date applies; don't add
-     amounts in different currencies ([YourSurprise](../../revops-complete-audit/references/wiki/cases/public-yoursurprise-currency.md)).
-   - **Who sits in between.** When partners, resellers or self-serve stand between the company and the end customer,
-     say how the decision lands on each and how money moves between them ([Honeycomb](../../revops-complete-audit/references/wiki/cases/public-honeycomb-partner-registration.md)).
-   - **This team's capacity.** Size the work to the people the question names, their other load and the dates. Give
-     it to roles the company has; in a small team one person holds several ([small companies](../../revops-complete-audit/references/wiki/segments/smb.md),
-     [Street](../../revops-complete-audit/references/wiki/cases/public-street-onboarding-capacity.md)).
+     lands against the deadline or fiscal year in the question [wiki: bookings-billings-revenue]. Consumption revenue
+     is recognised as customers consume, not at signature [wiki: public-snowflake-consumption-model].
+   - **Parts, not blends.** Split a blended figure into its parts before comparing options, and keep a disputed part
+     apart from the rest. Billings that mix new and renewal, for example, make a weak sales quarter look like a strong
+     renewals one [wiki: bookings-billings-revenue].
+   - **Currency.** Name each figure's currency, keep invoice, payment and rate date in the same currency before
+     comparing, and don't add amounts in different currencies [wiki: public-yoursurprise-currency].
+   - **Who sits in between.** When partners or marketplaces stand between the company and the end customer, say how
+     the decision lands on the partner as well as the customer; marketplace sales can cost direct relationships and
+     margin [wiki: partner-channel].
+   - **This team's capacity.** Size the work to the people the question names, their other load and the dates, and
+     give it to roles the company has. Small companies run few managers and small teams [wiki: smb]; with two or
+     three implementers a shared tracker is enough [wiki: public-street-onboarding-capacity].
    - **Contract and invoice order.** Place the decision in the company's own sequence of order, delivery, acceptance,
-     invoice and renewal, and say what a late or missed step costs ([renewal practice](../../revops-complete-audit/references/wiki/cases/operator-renewal-at-close-and-churn-coding.md)).
-   - **How new it is.** A product, plan or segment sold only briefly has no settled renewal rate or lifetime value
-     yet; say so and size the decision to what the few results show ([early-stage companies](../../revops-complete-audit/references/wiki/segments/early-stage.md)).
-   - **Seasons and calendar.** Compare like periods, and note a peak that loads the same people
-     ([plan not reforecast](../../revops-complete-audit/references/wiki/failure-modes/plan-not-reforecast.md)).
+     invoice and renewal, and say what a late or missed step costs [wiki: operator-renewal-at-close-and-churn-coding].
+   - **How new it is.** A launch counts only once customers can buy [wiki: public-inspire-launch-before-contracting].
+     A product, plan or segment sold only briefly has few results; size the decision to what they can show.
+   - **Seasons and calendar.** Compare like periods: a seasonal business compares the year to date with its own
+     seasonal phasing [wiki: plan-not-reforecast]. Note a peak that loads the same people.
 3. **At most three actions, ranked.** Rank by the harm each one prevents, then by what the other actions depend on;
    a deadline breaks a tie. The first action clears whatever blocks the decision: a missing approval, a disputed
    number, an unsigned term or an input someone else controls. Don't list actions in date order, and don't let a
