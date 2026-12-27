@@ -39,7 +39,8 @@ Reply with JSON only:
 
 
 def pick():
-    roster = json.load(open(os.path.join(D, '../../roster.json')))
+    roster = json.load(open(os.environ.get('ROSTER', os.path.join(D, '../../roster.json'))))
+    roster = roster['companies'] if isinstance(roster, dict) else roster
     order = sorted(roster, key=lambda c: hashlib.sha1(c['slug'].encode()).hexdigest())
     return [(f'D{n + 1:02d}', c, STAGES[n % len(STAGES)]) for n, c in enumerate(order[:PER_STAGE * len(STAGES)])]
 
