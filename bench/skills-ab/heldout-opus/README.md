@@ -257,6 +257,11 @@ Files: [`summary-main-vs-with.json`](summary-main-vs-with.json), [`verdicts-main
 [`PLAN-dev.md`](PLAN-dev.md) was committed before any report on the development set and before the change it led
 to. The aim: make the skills improve profile fit, which they had not, without tuning on the held-out 50.
 
+**Not fully blind.** In the earlier round, the maintainer's agent read the held-out profile expectations of 11
+scenarios (N06, N10, N16, N17, N21, N25, N28, N29, N36, N45 and N46) and the judge's notes on three, while looking
+into a gap. Some points of the change touch the same themes (rate dates, blended figures, channels, invoice order,
+like periods). The held-out results below are therefore given both with and without those 11.
+
 ### Development set
 
 42 scenarios from 42 simulated bench companies, 7 per revenue stage, written blind to the held-out set
@@ -293,7 +298,9 @@ Each point links to the wiki page whose sourced material it rests on:
 - the small-company and early-stage segment pages;
 - the plan-not-reforecast failure mode.
 
-The uncertainty step now also asks how each open input would move the decision. No wiki page changed.
+The uncertainty step now also asks how each open input would move the decision. No wiki page changed. After the
+runs, each point was trimmed to what its page supports and the links were changed to the repo's `[wiki: slug]`
+form; that wording change was not measured again.
 
 ### Results
 
@@ -307,10 +314,14 @@ The uncertainty step now also asks how each open input would move the decision. 
 | Preferred the changed skills (of 42 / of 50) | 26.75 | 26.8 |
 
 - **Development set: passes.** The gain of 5 clears the plan's bar of 4, and the six checks did not fall.
-- **Held-out: level by the plan's rule.** The gain of 4.3 is below the 6-expectation bound, and the writings spread
-  from +11 to −1.5. It points the same way as the development set but is not shown on its own.
-- **Six checks:** 1.8 lower on the held-out set, mostly priority (47.2 against 48.5). This is inside the ±6
-  spread seen between grading calls.
+- **Held-out, all 50: level by the plan's rule.** The profile gain of 4.3 is below the 6-expectation bound, and the
+  writings spread from +11 to −1.5. The six checks are lower in all three writings (−3, −2, −0.5; mean −1.8), mostly
+  on priority (47.2 against 48.5), where the skills add most. Both are inside the bounds.
+- **Held-out, without the 11 scenarios the agent had seen (39 scenarios, 156 expectations):** profile 144.5
+  against 142.7 (gaps +4.5, −2.5, +3.5); six checks 231.0 against 233.2. Flat. Most of the held-out gain came from
+  the 11 seen scenarios.
+- **Reading:** the change helped on the development set, where it was designed, and is not shown to help on unseen
+  held-out cases. It does not show harm either.
 - The held-out set has now been used once for this change and will not be used to tune it.
 
 ### The shell arm: does the new wiki search help written answers?
@@ -324,7 +335,8 @@ search first. Every one of the 50 reports searched, 2.4 times on average.
 | Profile expectations, of 200 | 178.5 | 175 |
 | Preferred, first / second grading | 29 / 24 | 21 / 26 |
 
-Inside the 6-point bound on both measures: level. The writer already reads skill and wiki files directly, so
+Inside the 6-point bound on both measures: level. Without the 11 seen scenarios: 140.5 against 141.5 on profile,
+233 against 232.5 on the six checks. The writer already reads skill and wiki files directly, so
 running the search adds little to these answers. Median time per report rose from 35 to 51 seconds.
 
 ### Cost
