@@ -125,6 +125,8 @@ ALIASES = {
         "until": ["until", "hold_until", "expires", "end_date"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 REQUIRED = {"accounts": ("id",), "catalog": ("product",), "signals": ("account_id", "type"),
             "contacts": ("account_id", "name"), "holds": ("account_id",)}
 DATE_COLS = {"accounts": ["renewal_date"], "signals": ["date"], "contacts": ["last_engaged_date"], "holds": ["until"]}

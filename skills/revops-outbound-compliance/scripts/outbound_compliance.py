@@ -139,6 +139,8 @@ ALIASES = {
         "spam_rate": ["spam_rate", "spam_rate_pct", "complaint_rate"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 REQUIRED = {"contacts": ("email",), "suppression": ("address",), "send_log": ("email", "sent_at"),
             "templates": ("template_id",), "accounts": (), "sender_profile": ("sender_domain",)}
 DATE_COLS = {"contacts": ("consent_date", "last_purchase_date", "last_inquiry_date", "planned_send_date"),

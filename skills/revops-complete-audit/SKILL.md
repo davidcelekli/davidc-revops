@@ -237,6 +237,48 @@ Answers format:
 Invalid input (unknown question, a heard failure that isn't in Listen for, a level outside 0–4, a
 segment on the wrong axis, a typo'd key) prints every error as JSON and exits 2 without writing.
 
+## Intake, column names and predictions
+
+Three shared pieces let the skills read a company's own files without renaming columns first.
+
+**Column names.** Every Python skill script that reads CSVs loads `scripts/revops_columns.py`, a
+shared copy. It adds everyday synonyms to each script's own header list ("Deal Ref" for the deal id,
+"Closed On" for the close date, "Deal Size" for the amount) and, when one exists, the company's
+mapping from `.revops/profile.json` in the working folder or the file `REVOPS_PROFILE` names. A
+synonym only fills a field the script already reads, and never a name the script uses for something
+else. A script's own `--prep` config `columns` still wins for that script.
+
+**Intake.** `scripts/intake.py` describes the files once and asks only for what it cannot infer:
+
+```bash
+python3 scripts/intake.py describe --data deals.csv --data open.csv --goal "forecast this quarter"
+python3 scripts/intake.py describe --data jobs.csv --set outcome="Booked Hours" --set role=projects
+python3 scripts/intake.py route --goal "which renewals will churn?"
+```
+
+`describe` guesses each file's role (opportunities, leads, accounts, invoices, projects …), its
+id, dates, outcome column, period, date format and currency, writes `.revops/profile.json` (the
+schema is `references/company-profile.schema.json`; the audit reads the same file and ignores the
+intake keys) and prints JSON: the skill to run, the wiki search terms for that skill's
+`scripts/wiki.py`, and the `predict.py` command for the question. It exits 3, listing the missing
+fields, when it cannot guess one; answer with `--set name=value` or `--set file.csv:name=value`.
+Confirm each guess with the user before relying on it.
+
+**Predictions.** `scripts/predict.py` learns from past records with a known outcome and predicts
+the open ones, with the drivers and a range for each:
+
+```bash
+python3 scripts/predict.py --history deals.csv --open-values "Open" --id "Deal Ref" \
+  --outcome Result --positive Won --period Quarter --baseline-by Stage --weight "Deal Size" --out out/
+```
+
+It holds back the latest periods, fits on the earlier ones, and compares with a simple average
+(and with the group average or "no correction" when given). It uses the model only when it wins
+most held-back periods by at least 2%; otherwise it says plainly that it did not beat the simple
+average and predicts that average. Columns filled in after the outcome (close date, loss reason,
+final amount) are left out. Report the verdict line and the backtest table with any prediction;
+a range from one company's history is not a forecast commitment.
+
 ## Workflow
 
 1. **Profile the company.** Ask for the seven axes in one message; record unknown axes as unknown,

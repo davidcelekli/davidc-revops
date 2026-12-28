@@ -270,6 +270,12 @@ recognised, and Close's in the four skills that read an opportunity export: fore
 conversion and data audit), and run the same command. A missing optional file or column makes the related
 check "not assessed"; it never becomes a finding.
 
+Most column names work as exported: the Python skills share a list of everyday synonyms ("Deal
+Ref", "Closed On", "Deal Size"), and `skills/revops-complete-audit/scripts/intake.py` writes a
+`.revops/profile.json` mapping for the rest, asking only about columns it cannot place. The same
+folder holds `predict.py`, which learns from past records and predicts open ones, and says when it
+cannot beat a simple average. The audit skill's SKILL.md has the commands.
+
 ## Use with an agent
 
 Copy a skill folder into your agent's skills directory. For Claude Code that's `~/.claude/skills/`

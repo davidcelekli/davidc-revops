@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/davidcelekli/davidc-revops/schema/company-profile.schema.json",
+  "title": "RevOps company profile and data description",
+  "description": "One file describes a company and the files it hands over: bands rather than exact values, and for each file its role and a column mapping from canonical names to the file's own headers. Written by revops-complete-audit/scripts/intake.py or by hand; read by every skill (--profile, and REVOPS_PROFILE for column names). Local only: it holds no data rows, and nothing in it is sent anywhere. Default local paths: .revops/profile.json for this profile and .revops/learning.jsonl for per-company learning (confirmed column mappings, corrections, forecast against actual); intake.py gitignores .revops/, and skills send no telemetry from either file. Reference this contract as schema/company-profile.schema.json@1 (schema_version).",
+  "x-local-paths": {"profile": ".revops/profile.json", "learning": ".revops/learning.jsonl"},
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1", "description": "Contract version; MCP tool inputs and agent cards cite schema/company-profile.schema.json@1."},
+    "company": {"type": "string", "x-local-only": true, "description": "A display name for local reports only. Never sent to any server, log or repository; leave it out of any copy that leaves the operator's machine."},
+    "segments": {
+      "type": "object",
+      "description": "Wiki segment slugs by axis, as revops-complete-audit reads them, e.g. {\"size\": \"mid-market\", \"motion\": \"inside-sales\"}.",
+      "additionalProperties": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}, {"type": "null"}]}
+    },
+    "fiscal_year_start_month": {"type": "integer", "minimum": 1, "maximum": 12},
+    "revenue_unit": {"type": "string", "description": "What revenue is counted in, such as ARR."},
+    "skip_questions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "notes": {"type": "string"},
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Bands, not exact values.",
+      "properties": {
+        "motion": {"enum": ["plg", "sales_led", "hybrid", "partner_led"]},
+        "acv_band": {"enum": ["under_5k", "5k_25k", "25k_100k", "100k_500k", "over_500k"]},
+        "cycle_band": {"enum": ["under_30d", "30_90d", "90_180d", "over_180d"]},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "crm": {"type": "string"},
+        "billing_system": {"type": "string"},
+        "regions": {"type": "array", "items": {"type": "string"}},
+        "as_of": {"type": "string", "format": "date", "description": "The day the files describe."}
+      }
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role"],
+        "properties": {
+          "role": {"enum": ["pipeline", "closed_deals", "accounts", "customers", "leads", "contracts", "quote_lines",
+                            "catalogue", "billing", "usage", "tickets", "calls", "projects", "other"]},
+          "path": {"type": "string", "description": "The file, relative to the profile."},
+          "format": {"enum": ["csv", "xlsx", "json", "text"]},
+          "date_format": {"type": "string", "description": "e.g. YYYY-MM-DD or DD/MM/YYYY"},
+          "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "row_band": {"enum": ["under_100", "100_1k", "1k_10k", "over_10k"]},
+          "period": {"type": "string", "description": "The column that orders the records in time (canonical name or header)."},
+          "columns": {
+            "type": "object",
+            "description": "Canonical name -> this file's header. Canonical names are revops_columns.py concepts (deal_id, close_date, amount, stage, status, outcome...) or a skill's own field name.",
+            "additionalProperties": {"type": "string"}
+          },
+          "outcome": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "For records whose result is known: which column holds it and which values count as yes.",
+            "properties": {
+              "column": {"type": "string"},
+              "kind": {"enum": ["yes_no", "number"]},
+              "positive": {"type": "array", "items": {"type": "string"}},
+              "open": {"type": "array", "items": {"type": "string"}, "description": "Values that mean the record is still open."}
+            }
+          }
+        }
+      }
+    }
+  }
+}

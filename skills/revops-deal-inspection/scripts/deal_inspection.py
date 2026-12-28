@@ -108,6 +108,8 @@ ALIASES = {
         "text": ["text", "body", "content", "note", "transcript"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 REQUIRED = {"opportunities": ("id", "stage"), "evidence": ("deal", "text")}
 
 KINDS = {"email": "email", "mail": "email", "call": "call", "meeting": "call", "note": "note", "notes": "note",

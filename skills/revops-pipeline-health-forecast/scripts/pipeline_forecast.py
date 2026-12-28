@@ -106,6 +106,9 @@ ALIASES = {
     "actual": ["actual", "actual_bookings"],
     "call_date": ["call_date", "submitted_at", "called_on"],
 }
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its siblings, also under python -I
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES, table='opportunities')
 
 DEFAULT_CONFIG = {
     "fiscal_year_start_month": 1,

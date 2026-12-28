@@ -99,6 +99,8 @@ ALIASES = {
                            "expansion_opportunity_id", "upsell_deal_id"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 ALIASES.update(dp.ALIASES)   # the optional deal-process inputs (deal_process.py)
 EXT_DEFAULTS = dp.EXT_DEFAULTS
 DATE_COLUMNS = {"deals": ["close_date", "contract_start", "billing_start"],

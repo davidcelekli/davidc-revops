@@ -39,6 +39,10 @@ ALIASES = {
     "forecast_category": ["forecast_category", "forecastcategoryname", "forecastcategory", "hs_manual_forecast_category",
                           "forecast_category_name", "hs_forecast_category"],
 }
+import sys  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its siblings, also under python -I
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES, table='opportunities')
 
 
 # A record's currency is read to show its amounts, never written. The amount column's own name may say it: "ARR (EUR)".

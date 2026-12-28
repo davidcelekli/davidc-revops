@@ -121,6 +121,8 @@ ALIASES = {
         "booked": ["booked_at", "booked_date", "booking_date", "date"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 REQUIRED = {"registrations": ("id", "partner", "status", "submitted"), "opportunities": ("id",),
             "bookings": ("amount",)}
 DATE_FIELDS = {"registrations": ("submitted", "approved", "decided", "expires", "rfp"),

@@ -225,6 +225,8 @@ ALIASES = {
         "receipt_date": ["receipt_date", "receipt", "receipt_at", "receipted", "receipt_signed"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 LABELS = {}
 NAMES = rl.Names({})
 

@@ -107,6 +107,10 @@ ALIASES = {
     },
     **dm.ALIASES,
 }
+import os  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its siblings, also under python -I
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 
 LATE_STAGE_WORDS = ("commit", "contract", "legal", "closing", "closed", "won", "signature", "procure")
 NEGOTIATION_WORDS = ("negotiat", "commit", "contract", "legal", "closing", "closed", "won", "signature", "procure",

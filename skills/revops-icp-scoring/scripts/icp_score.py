@@ -78,6 +78,8 @@ ALIASES = {
     "potential_arr": ["potential_arr", "arr_potential"],
     "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code"],
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES, table='accounts')
 NUMERIC = {"employees": "count", "arr": "num", "nrr_pct": "num", "lifetime_revenue": "num", "gtm_share_pct": "num",
            "sales_cycle_days": "num", "amount": "num", "current_arr": "num", "potential_arr": "num"}
 
