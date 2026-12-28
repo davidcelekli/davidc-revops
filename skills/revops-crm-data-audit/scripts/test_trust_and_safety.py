@@ -2,9 +2,11 @@
 """Tests for reading Windows-1252 exports, the merge rollback round trip, finding fingerprints and the
 decisions file, merge evidence, and formula-safe CSVs (2026-12-09). Run: python3 -m unittest -q"""
 
+import atexit
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -27,7 +29,10 @@ def sample_args():
 
 
 def cli(args, out=None):
-    out = out or os.path.join(tempfile.mkdtemp(), "out")
+    if out is None:
+        d = tempfile.mkdtemp()
+        atexit.register(shutil.rmtree, d, ignore_errors=True)
+        out = os.path.join(d, "out")
     p = subprocess.run([sys.executable, SCRIPT, *args, "--as-of", "2026-11-30", "--out", out],
                        capture_output=True, text=True)
     return p, out
@@ -60,6 +65,7 @@ OPP_HEAD = ["opportunity_id", "opportunity_name", "account_id", "owner", "stage"
 class Encoding(unittest.TestCase):
     def test_windows_1252_export_is_read_and_reported(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         o = write_csv(d, "opps.csv", OPP_HEAD, [["O1", "Café Inés - New", "A1", "U1", "Discovery", "1000",
                                                   "2026-12-20"]], encoding="cp1252")
         a = write_csv(d, "accts.csv", ["account_id", "account_name"], [["A1", "Señor Müller GmbH"]])
@@ -75,6 +81,7 @@ class Encoding(unittest.TestCase):
 
     def test_text_that_is_neither_encoding_gives_a_clear_error(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         p = os.path.join(d, "opps.csv")
         with open(p, "wb") as fh:
             fh.write(b"opportunity_id,stage\nO1,Disc\x81overy\n")   # 0x81: not UTF-8, undefined in cp1252
@@ -221,6 +228,7 @@ class RollbackRoundTrip(unittest.TestCase):
 
     def test_salesforce_headers_round_trip(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         paths = {
             "account": write_csv(d, "a.csv", ["Id", "Name", "Website", "ParentId", "BillingCountry"],
                                  [["A1", "Acme Inc", "acme.example", "", "US"], ["A2", "Acme", "www.acme.example", "", "US"],
@@ -240,6 +248,7 @@ class RollbackRoundTrip(unittest.TestCase):
 
     def test_duplicate_ids_never_put_a_record_in_two_groups(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         o = write_csv(d, "o.csv", OPP_HEAD, [["O1", "x", "A1", "U1", "Discovery", "1000", "2026-12-20"],
                                              ["O1", "x", "A1", "U1", "Discovery", "1000", "2026-12-21"],
                                              ["O2", "y", "A1", "U1", "Discovery", "1000", "2026-12-22"]])
@@ -293,6 +302,7 @@ class Fingerprints(unittest.TestCase):
 
     def decide(self, rows):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         return write_csv(d, "decisions.csv", ["fingerprint", "verdict", "reason", "date"], rows)
 
     def test_decisions_move_findings_to_reviewed_earlier(self):
@@ -340,6 +350,7 @@ class Fingerprints(unittest.TestCase):
 class DecisionResurfaces(unittest.TestCase):
     def test_a_decision_survives_when_a_sibling_finding_goes(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         o = write_csv(d, "o.csv", OPP_HEAD, [["O1", "x", "A1", "U1", "Discovery", "1000", "2026-12-20"]])
         f = write_csv(d, "f.csv", ["object", "field", "required"], [["account", "industry", "true"],
                                                                      ["account", "segment", "true"]])
@@ -360,6 +371,7 @@ class DecisionResurfaces(unittest.TestCase):
 
     def test_accepted_inactive_contact_leaves_the_archive_list(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         o = write_csv(d, "o.csv", OPP_HEAD, [["O1", "x", "A1", "U1", "Discovery", "1000", "2026-12-20"]])
         c = write_csv(d, "c.csv", ["contact_id", "email", "account_id", "last_activity_date"],
                       [["K1", "ann@acme.example", "A1", "2024-01-01"]])
@@ -372,6 +384,7 @@ class DecisionResurfaces(unittest.TestCase):
 
     def test_new_member_resurfaces_a_kept_apart_group(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         o = write_csv(d, "o.csv", OPP_HEAD, [["O1", "x", "A1", "U1", "Discovery", "1000", "2026-12-20"]])
         two = [["A1", "Acme", "acme.example", "US"], ["A2", "Acme Inc", "acme.example", "US"]]
         head = ["account_id", "account_name", "website", "country"]
@@ -390,6 +403,7 @@ class DecisionResurfaces(unittest.TestCase):
 class ReviewDefects(unittest.TestCase):
     def test_ids_and_non_phone_values_are_never_masked(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         a = write_csv(d, "acc.csv", ["Account ID", "Account Name", "Website", "Billing Zip", "Owner", "Type"],
                       [["8100-2001", "Acme Corp", "acme.example", "94107-1234", "U1", "Customer"],
                        ["8100-1999", "Acme Corp", "www.acme.example", "94107-1234", "U1", "Customer"]])
@@ -412,6 +426,7 @@ class ReviewDefects(unittest.TestCase):
 
     def test_masked_rollback_cells_are_marked_and_counted(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         o = write_csv(d, "o.csv", OPP_HEAD, [["O1", "x", "A1", "U1", "Discovery", "1000", "2026-12-20"]])
         c = write_csv(d, "c.csv", ["Contact ID", "Email", "Phone", "Account ID", "Notes"],
                       [["K1", "ann@acme.example", "+1-555-0101", "A1", "call +1 555 0101"],
@@ -426,6 +441,7 @@ class ReviewDefects(unittest.TestCase):
 
     def owner_fp(self, acc_rows, opp_rows, check):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         u = write_csv(d, "u.csv", ["user_id", "active"], [["U1", "true"], ["U2", "false"]])
         a = write_csv(d, "a.csv", ["account_id", "account_name", "owner"], acc_rows)
         o = write_csv(d, "o.csv", OPP_HEAD, opp_rows)
@@ -448,6 +464,7 @@ class ReviewDefects(unittest.TestCase):
 
     def test_one_stray_byte_only_affects_its_line(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         p = os.path.join(d, "opps.csv")
         with open(p, "wb") as fh:
             fh.write("opportunity_id,opportunity_name,stage\nO1,Zoë Café,Discovery\n".encode("utf-8")
@@ -464,6 +481,7 @@ class ReviewDefects(unittest.TestCase):
 class MergeEvidence(unittest.TestCase):
     def run_files(self, accounts=None, contacts=None):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         args = ["--opportunities", write_csv(d, "o.csv", OPP_HEAD, [["O1", "x", "A1", "U1", "Discovery", "1000", "2026-12-20"]])]
         if accounts:
             args += ["--accounts", write_csv(d, "a.csv", *accounts)]
@@ -544,6 +562,7 @@ class FormulaSafety(unittest.TestCase):
 
     def test_review_csvs_are_neutralised_and_rollback_keeps_originals(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         o = write_csv(d, "o.csv", OPP_HEAD + ["=cmd"], [["O1", "x", "A1", "U1", "Discovery", "-500", "2026-12-20", "1"]])
         fl = write_csv(d, "f.csv", ["object", "field", "definition", "picklist_values"],
                        [["opportunity", "stage", "-2+3 @risk", "Discovery"], ["account", "region", "@SUM(A1)", ""]])

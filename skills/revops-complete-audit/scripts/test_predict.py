@@ -4,6 +4,7 @@ import csv
 import json
 import os
 import random
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -112,6 +113,7 @@ class Number(unittest.TestCase):
 class Cli(unittest.TestCase):
     def test_one_file_split_by_open_values_writes_all_outputs(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         rows = deals(300)
         for r in rows[-20:]:
             r["outcome"] = "open"
@@ -130,6 +132,7 @@ class Cli(unittest.TestCase):
 
     def test_too_few_periods_is_a_clear_error(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         rows = deals(100, quarters=["2025-Q1", "2025-Q2"])
         path = write(os.path.join(d, "deals.csv"), rows)
         r = subprocess.run([sys.executable, os.path.join(HERE, "predict.py"), "--history", path, "--open", path,

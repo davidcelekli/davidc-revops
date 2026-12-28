@@ -4,7 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -287,6 +287,7 @@ const run = (script: string, args: string[]): { code: number; json: Record<strin
 
 test("parse cleans known outputs first, even when it fails, and refuses an input inside --out", () => {
   const dir = mkdtempSync(join(tmpdir(), "dx-clean-"));
+  process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
   const out = join(dir, "out");
   const good = join(dir, "good.txt");
   writeFileSync(good, "ORDER FORM\n\nNet Price: $7,000.00\n");

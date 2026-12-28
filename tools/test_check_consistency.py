@@ -7,6 +7,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -119,6 +120,7 @@ class ApprovalReplica(unittest.TestCase):
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         d = os.path.join(self.tmp, "deal-desk")
         write(os.path.join(d, "deal_desk_summary.json"),
               {"won_deals": 110, "rule_counts": {"under_approved": 32, "nonstandard_unapproved": 5}})
@@ -254,9 +256,11 @@ class Cli(unittest.TestCase):
         self.assertEqual(seen, ["tallowfin", "sample"])
 
     def test_refuses_the_wiki_set_and_a_work_folder_inside_the_repo(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         with contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit):
-                cc.main(["--dataset", "wiki", "--work", tempfile.mkdtemp()])
+                cc.main(["--dataset", "wiki", "--work", tmp])
             with self.assertRaises(SystemExit):
                 cc.main(["--dataset", "tallowfin", "--work", os.path.join(cc.ROOT, "out", "cc")])
 

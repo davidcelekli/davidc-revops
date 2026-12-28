@@ -1,5 +1,6 @@
 """Tests for outbound_compliance.py: per-rule boundaries, templates, bulk senders, rules of engagement, safety, sample."""
 
+import atexit
 import csv
 import filecmp
 import io
@@ -44,6 +45,7 @@ def write(path, rows, cols):
 
 def run_skill(contacts, templates=None, supp=None, log=None, accounts=None, profile=None, config=None, extra=()):
     tmp = tempfile.mkdtemp()
+    atexit.register(shutil.rmtree, tmp, ignore_errors=True)
     rows = []
     for i, c in enumerate(contacts):
         rows.append({"contact_id": f"R{i + 1}", "email": f"p{i + 1}@co{i + 1}.example", "country": "US",
@@ -420,6 +422,7 @@ class Safety(unittest.TestCase):
 
     def test_prep_proposes_a_value_map_for_unknown_words(self):
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         cp = os.path.join(tmp, "c.csv")
         write(cp, [{"email": "a@b.example", "consent_basis": "Yes - webform", "recipient_type": "Ltd", "country": "UK"}],
               C_COLS)
@@ -480,6 +483,7 @@ class Safety(unittest.TestCase):
             anchors = {re.sub(r"[^a-z0-9 -]", "", h.strip("# \n").lower()).replace(" ", "-")
                        for h in fh if h.startswith("## ")}
         out = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, out, ignore_errors=True)
         with redirect_stdout(io.StringIO()):
             oc.main(Sample.ARGS + ["--out", out])
         _, _, out2, _ = run_skill([{"country": ""}, {"channel": "call"}, {"template_id": "X"}, {"planned_send_date": "x"},
@@ -565,6 +569,7 @@ class Coverage(unittest.TestCase):
             method = fh.read()
         seen = set()
         out = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, out, ignore_errors=True)
         with redirect_stdout(io.StringIO()):
             oc.main(Sample.ARGS + ["--out", out])
         seen |= set(fids(out))
@@ -589,6 +594,7 @@ class Coverage(unittest.TestCase):
         outs = []
         for extra in ([], ["--config", tmpl]):
             out = tempfile.mkdtemp()
+            self.addCleanup(shutil.rmtree, out, ignore_errors=True)
             args = [a for a in Sample.ARGS]
             i = args.index("--config")
             del args[i:i + 2]
@@ -671,6 +677,7 @@ class Sample(unittest.TestCase):
 
     def test_prep_runs_and_proposes(self):
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         with redirect_stdout(io.StringIO()):
             code = oc.main(["--prep", "--contacts", os.path.join(SAMPLE, "contacts.csv"),
                             "--templates", os.path.join(SAMPLE, "templates.csv"), "--out", tmp])

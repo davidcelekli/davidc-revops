@@ -1,13 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { renderPdf, textWidth, winAnsi } from "./lib/pdf.ts";
 import { compileSections, fillVariables, readSections } from "./lib/sections.ts";
 import { makeDocument, price, SKILL_DIR } from "./lib/pipeline.ts";
-import { checkStructure, documentLegal, pdfStrings } from "./test_helpers.ts";
+import { checkStructure, documentLegal, pdfStrings, scratch } from "./test_helpers.ts";
 
 /** The PDF writer: file structure, encoding, layout across pages, determinism, and reading it back with pdf.js. */
 
@@ -132,7 +131,7 @@ test("P1-7: a long header reference wraps in its own column, inside the margins,
 });
 
 test("P2-8: in every sample document under every template, the Signatures heading and every signature line share one page", () => {
-  const dir = mkdtempSync(join(tmpdir(), "revops-cpq-test-"));
+  const dir = scratch();
   const E = join(SKILL_DIR, "examples-input");
   let documents = 0;
   for (const [quote, changes] of [["quote_annual.json"], ["quote_three_year.json", "changes_three_year.json"]] as const) {

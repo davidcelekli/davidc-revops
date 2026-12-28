@@ -4,10 +4,12 @@
 ReviewerDefects holds the reviewer's own failing tests, ported to this folder. The other classes
 cover each fix decided after the review. Run: python3 -m unittest -q (from this folder)."""
 
+import atexit
 import csv
 import glob
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,6 +27,7 @@ TEMPLATES = os.path.join(HERE, "..", "templates")
 def run_files(files, extra=()):
     """Write each (header, rows) to CSV, run the script, return (issues, merge proposals, out dir)."""
     d = tempfile.mkdtemp()
+    atexit.register(shutil.rmtree, d, ignore_errors=True)
     args = []
     for flag, (head, data) in files.items():
         p = os.path.join(d, flag + ".csv")
@@ -54,6 +57,7 @@ def summary(out):
 
 def cfg_file(obj):
     fd, p = tempfile.mkstemp(suffix=".json")
+    atexit.register(os.remove, p)
     with os.fdopen(fd, "w") as fh:
         json.dump(obj, fh)
     return p
@@ -228,6 +232,7 @@ class AsOfFallback(unittest.TestCase):
     def test_as_of_uses_one_date_order_per_file(self):
         # created 25/10 proves day-first, so last activity 01/11/2026 is 1 November and the latest date
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         p = os.path.join(d, "o.csv")
         with open(p, "w", newline="") as fh:
             w = csv.writer(fh)

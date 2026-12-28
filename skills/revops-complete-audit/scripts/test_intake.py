@@ -3,6 +3,7 @@ reads, and routes the question to a skill, a wiki search and a calculation. Synt
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -31,6 +32,7 @@ def run(*args):
 class Describe(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, ignore_errors=True)
         self.prof = os.path.join(self.d, ".revops", "profile.json")
         rows = []
         for i in range(60):

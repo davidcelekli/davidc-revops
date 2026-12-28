@@ -6,6 +6,7 @@ probabilities, change since the last run, and the aged-in-stage label. Run: pyth
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -171,6 +172,7 @@ class ContactHygiene(unittest.TestCase):
 
     def test_archive_list_written_and_masked(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         o = os.path.join(d, "o.csv")
         c = os.path.join(d, "c.csv")
         with open(o, "w", newline="") as fh:
@@ -219,6 +221,7 @@ class ChangeSinceLastRun(unittest.TestCase):
 
     def test_first_run_then_change(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         head = ["opportunity_id", "stage", "close_date", "amount"]
         first = self.cli(d, "one", [head, ["O1", "Discovery", "2026-10-01", "100"],
                                     ["O2", "Discovery", "2026-12-20", "200"]])
@@ -237,6 +240,7 @@ class ChangeSinceLastRun(unittest.TestCase):
 
     def test_missing_previous_summary_is_bad_input(self):
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         p = subprocess.run([sys.executable, SCRIPT, "--opportunities", os.path.join(d, "x.csv"), "--out", d,
                             "--previous", os.path.join(d, "nowhere")], capture_output=True)
         self.assertEqual(p.returncode, 1)
