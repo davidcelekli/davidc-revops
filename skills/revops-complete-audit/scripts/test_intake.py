@@ -67,6 +67,14 @@ class Describe(unittest.TestCase):
         with open(os.path.join(ROOT, "references", "company-profile.schema.json"), encoding="utf-8") as fh:
             schema = json.load(fh)
         self.assertLessEqual(set(p), set(schema["properties"]))
+        # the shared contract: name never leaves the machine, bands are closed, both local files are ignored
+        self.assertTrue(schema["properties"]["company"]["x-local-only"])
+        for band in ("acv_band", "cycle_band"):
+            self.assertIn("enum", schema["properties"]["facts"]["properties"][band])
+        self.assertIn("enum", schema["properties"]["data"]["items"]["properties"]["row_band"])
+        self.assertEqual(schema["x-local-paths"], {"profile": ".revops/profile.json", "learning": ".revops/learning.jsonl"})
+        with open(os.path.join(self.d, ".revops", ".gitignore"), encoding="utf-8") as fh:
+            self.assertIn("*", fh.read().split())
         entry_keys = set(schema["properties"]["data"]["items"]["properties"])
         roles = schema["properties"]["data"]["items"]["properties"]["role"]["enum"]
         for e in p["data"]:

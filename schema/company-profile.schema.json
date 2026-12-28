@@ -2,12 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/davidcelekli/davidc-revops/schema/company-profile.schema.json",
   "title": "RevOps company profile and data description",
-  "description": "One file describes a company and the files it hands over: bands rather than exact values, and for each file its role and a column mapping from canonical names to the file's own headers. Written by revops-complete-audit/scripts/intake.py or by hand; read by every skill (--profile, and REVOPS_PROFILE for column names). Local only: it holds no data rows, and nothing in it is sent anywhere.",
+  "description": "One file describes a company and the files it hands over: bands rather than exact values, and for each file its role and a column mapping from canonical names to the file's own headers. Written by revops-complete-audit/scripts/intake.py or by hand; read by every skill (--profile, and REVOPS_PROFILE for column names). Local only: it holds no data rows, and nothing in it is sent anywhere. Default local paths: .revops/profile.json for this profile and .revops/learning.jsonl for per-company learning (confirmed column mappings, corrections, forecast against actual); intake.py gitignores .revops/, and skills send no telemetry from either file. Reference this contract as schema/company-profile.schema.json@1 (schema_version).",
+  "x-local-paths": {"profile": ".revops/profile.json", "learning": ".revops/learning.jsonl"},
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"const": "1"},
-    "company": {"type": "string", "description": "A display name for local reports only. Leave it out when the file is shared."},
+    "schema_version": {"const": "1", "description": "Contract version; MCP tool inputs and agent cards cite schema/company-profile.schema.json@1."},
+    "company": {"type": "string", "x-local-only": true, "description": "A display name for local reports only. Never sent to any server, log or repository; leave it out of any copy that leaves the operator's machine."},
     "segments": {
       "type": "object",
       "description": "Wiki segment slugs by axis, as revops-complete-audit reads them, e.g. {\"size\": \"mid-market\", \"motion\": \"inside-sales\"}.",
