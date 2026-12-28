@@ -254,6 +254,8 @@ ALIASES = {
         "active": ["active", "is_active", "status", "customer_status"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 FIELDS = sorted({f for a in ALIASES.values() for f in a})
 LABELS = {}
 NAMES = rl.Names({})

@@ -203,6 +203,8 @@ ALIASES = {
         "country": ["country", "billing_country"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 
 FREE_MAIL = ["gmail.com", "googlemail.com", "yahoo.com", "hotmail.com", "outlook.com", "live.com", "msn.com",
              "aol.com", "icloud.com", "me.com", "proton.me", "protonmail.com", "gmx.com", "gmx.de", "web.de",

@@ -271,6 +271,8 @@ ALIASES = {
         "left": ["left", "left_company", "departed", "has_left", "contact_status", "status"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 FIELDS = sorted({f for a in ALIASES.values() for f in a})
 LABELS = {}
 NAMES = rl.Names({})

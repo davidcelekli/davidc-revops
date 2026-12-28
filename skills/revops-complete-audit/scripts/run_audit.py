@@ -56,7 +56,8 @@ WINDOW_LABEL = {30: "Days 1-30", 60: "Days 31-60", 90: "Days 61-90"}
 MAX_30 = 3
 MAX_FOR_PROFILE = 4   # pack default: lines per finding on what the wiki says for this company's segments
 AXIS_ALIASES = case_match.AXIS_ALIASES   # one table, so the audit and wiki_query.py read a profile the same way
-PROFILE_KEYS = {"company", "segments", "skip_questions", "notes", "fiscal_year_start_month", "revenue_unit"}
+PROFILE_KEYS = {"company", "segments", "skip_questions", "notes", "fiscal_year_start_month", "revenue_unit",
+                "schema_version", "facts", "data"}   # the intake's keys (schema/company-profile.schema.json); not read here
 SIZING_DUE, CHECK_AFTER = 7, 30      # pack defaults: the sizing step is due on day 7; a fix is checked 30 days after it is due
 ANSWERS_KEYS = {"company", "answers", "maturity", "notes"}
 ANSWER_KEYS = {"answer", "heard", "skip_condition_met", "evidence"}

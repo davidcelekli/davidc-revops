@@ -275,6 +275,8 @@ ALIASES = {
         "deal": ["opportunity_id", "opp_id", "deal_id", "opportunity"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 LABELS = {}
 NAMES = rl.Names({})
 REQUIRED = {"opportunities": ("id", "close_date"), "stage_history": ("id", "stage", "entered"),

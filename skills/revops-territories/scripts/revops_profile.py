@@ -47,7 +47,9 @@ TITLES = {s: t for s, (_, t) in SEGMENTS.items()}
 BY_TITLE = {t.lower(): s for s, t in TITLES.items()}
 
 # Keys the audit's profile.json may carry (run_audit.py PROFILE_KEYS); only company and segments are read here.
-AUDIT_KEYS = {"company", "segments", "skip_questions", "notes", "fiscal_year_start_month", "revenue_unit"}
+AUDIT_KEYS = {"company", "segments", "skip_questions", "notes", "fiscal_year_start_month", "revenue_unit",
+              "schema_version", "facts", "data"}
+INTAKE_KEYS = {"schema_version", "facts", "data"}   # schema/company-profile.schema.json, read by revops_columns.py
 # revops-renewals' own profile dimensions -> segment slugs. A value missing here has no single segment
 # ("sales-led" may be field or inside sales; "application" and "infrastructure" name no offering page),
 # so it is left out and named rather than guessed.
@@ -104,6 +106,7 @@ def read(raw):
     valid, as the audit takes it: its client is empty and apply() then leaves the run untailored."""
     if not isinstance(raw, dict):
         raise ProfileError(["profile: must be a JSON object"])
+    raw = {k: v for k, v in raw.items() if k not in INTAKE_KEYS}   # the intake's own keys, read by revops_columns
     dropped = []
     if is_audit_shape(raw):
         shape = "audit"

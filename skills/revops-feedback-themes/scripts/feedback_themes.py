@@ -111,6 +111,8 @@ ALIASES = {
         "released": ["release_date", "released_at", "released", "ga_date", "date"],
     },
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 REQUIRED = {"feedback": ("id", "date", "text"), "accounts": (), "lost": ("id", "reason"),
             "entitlements": ("feature", "plans"), "releases": ("feature", "released"), "objections": ("text",)}
 DATE_FIELDS = {"feedback": ("date",), "accounts": ("renewal",), "lost": ("close",), "entitlements": (),

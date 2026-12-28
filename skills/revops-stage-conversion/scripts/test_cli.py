@@ -166,7 +166,9 @@ class Cli(unittest.TestCase):
         self.assertIn("readable created date", out["error"])
 
     def test_prep_asks_for_a_required_column_it_cannot_find(self):
-        heads = ["opportunity_id", "Opened On", "stage", "status"]
+        # "Opened On" is an everyday name for created (revops_columns.py) and is read as it; a name nobody
+        # could map is still asked about
+        heads = ["opportunity_id", "Kickoff Mood", "stage", "status"]
         odd = write_csv(os.path.join(self.d, "odd.csv"), heads, [("A", "2026-01-01", "Discovery", "open")])
         code, out, err = sh("--prep", "--opportunities", odd, "--out", os.path.join(self.d, "prep2"))
         self.assertEqual(code, 0, err)

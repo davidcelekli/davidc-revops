@@ -32,6 +32,11 @@ ALIASES = {
     "done": ["done", "done_date", "done_on", "completed", "completed_date", "completed_at"],
     "last_modified": ["last_modified_date", "last_modified", "lastmodifieddate", "updated_at", "last_updated"],
 }
+import os  # noqa: E402
+import sys  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its siblings, also under python -I
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES, table='opportunities')
 
 # Fields whose change makes a deal current at the cutoff (wiki crm-update-cutoff-compliance, part (a)): close date,
 # amount, stage, category or next step, or an explicit confirmation ("last reviewed").

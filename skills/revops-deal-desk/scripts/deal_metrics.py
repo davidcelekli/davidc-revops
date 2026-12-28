@@ -61,6 +61,11 @@ ALIASES = {
         "self_serve": ["self_serve", "is_self_serve", "self_service"],
     },
 }
+import os  # noqa: E402
+import sys  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its siblings, also under python -I
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES)
 
 DEFAULTS = {
     # Only records dated inside these days count: quotes created or sent, deals won, bookings submitted. ISO dates;

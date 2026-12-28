@@ -82,6 +82,8 @@ ALIASES = {
     "reason": ["reason", "lock_reason"],
     "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code"],
 }
+import revops_columns  # noqa: E402  (shared copy: everyday column names and the company's mapping)
+revops_columns.widen(ALIASES, table='accounts')
 DEFAULTS = {
     "size_bands": [100, 1000], "size_labels": ["Startups", "Mid-market", "Enterprise"],
     "enterprise_revenue": 250_000_000, "startup_employees": 50,
@@ -266,6 +268,7 @@ def read_raw(path):
 
 
 LOCK_ID_COLUMNS = ["account_id", "accountid", "account", "id", "account_id_18", "record_id", "company_id"]
+LOCK_ID_COLUMNS += [n for n in ALIASES["account_id"] if n not in LOCK_ID_COLUMNS]   # the shared synonyms too
 
 
 def read_locks(path):
