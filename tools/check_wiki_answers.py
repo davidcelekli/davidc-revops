@@ -24,7 +24,6 @@ is 13 calls: 2 for facts, 5 for wiki answers (4 questions each), 1 for bare answ
 planted defects. Files already on disk are reused unless --force is given. `report` makes no model calls.
 """
 import argparse
-import glob
 import json
 import os
 import random
