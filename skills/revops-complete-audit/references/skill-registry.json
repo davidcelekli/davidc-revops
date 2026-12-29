@@ -9733,6 +9733,26 @@
   {
    "failure_mode": "rpo-read-as-forecast",
    "reason": "Whether finance reads RPO as the revenue forecast is a planning practice; billing exports hold the inputs of RPO but can't show how it is used."
+  },
+  {
+   "failure_mode": "53-week-year-compared-as-52",
+   "reason": "Whether reports and plans allow for a 53-week year is a choice of fiscal calendar and how reports are written; CRM and billing exports carry dates, not the calendar the board pack uses."
+  },
+  {
+   "failure_mode": "ai-follows-instructions-in-customer-text",
+   "reason": "Whether an AI step obeys text planted in customer emails or transcripts is found by a canary test on the live workflow, not in CRM or billing exports."
+  },
+  {
+   "failure_mode": "commitments-and-notice-dates-untracked",
+   "reason": "Notice deadlines, renewal terms and minimum commitments live in the signed contracts; an export shows only whether fields exist, so the check is a sample of contracts read against the CRM."
+  },
+  {
+   "failure_mode": "contract-terms-answered-without-clause-evidence",
+   "reason": "Whether answers about contract terms cite the clause is a practice seen in answers and the documents behind them, not in CRM or billing rows."
+  },
+  {
+   "failure_mode": "tiered-and-volume-pricing-confused",
+   "reason": "Bracket rules sit in the quote tool's and billing system's price configuration; the check is pricing one quantity on each side of a boundary in both, not reading an export."
   }
  ]
 }

@@ -2,7 +2,7 @@
 
 Profile: Horizontal SaaS, Hybrid motion, Hybrid pricing, Inside sales, Mid-market, Product-led growth (PLG), Sensitive data, Simple deals, Software platform.
 
-293 questions to ask, 18 skipped for this profile. Questions come from the wiki; each line names the page that owns it. Mark a failure mode as heard only when the answer or the evidence shows it.
+294 questions to ask, 19 skipped for this profile. Questions come from the wiki; each line names the page that owns it. Mark a failure mode as heard only when the answer or the evidence shows it.
 
 ## 1. Marketing and demand
 
@@ -178,6 +178,9 @@ Page: `references/wiki/areas/cpq-quoting.md`
   - Listen for: Quote, order and invoice don't match (`quote-order-mismatch`)
 - **CPQ-Q10** Can an approved quote be changed before it is sent, and are any terms agreed outside the quote?
   - Listen for: Side terms agreed outside the deal desk (`side-terms-outside-deal-desk`); Quote, order and invoice don't match (`quote-order-mismatch`)
+- **CPQ-Q11** For products priced in brackets, does every unit get the bracket's price or only the units inside it, and do the quote tool and billing agree at each boundary?
+  - Listen for: Tiered and volume pricing confused (`tiered-and-volume-pricing-confused`)
+  - Follow-up: if unsure, price one quantity on each side of a boundary in both systems.
 
 ### Deal desk
 
@@ -348,7 +351,7 @@ Page: `references/wiki/areas/billing-collections.md`
 - **BIL-Q03** How does metered usage become an invoice line, and how do you check every unit of usage above a commitment was billed at the contract rate?
   - Listen for: Usage delivered but not billed (`unbilled-usage`)
 - **BIL-Q04** What happens to unused credits or commitment at the end of a term, and where is that written?
-  - Listen for: Usage delivered but not billed (`unbilled-usage`); Side terms agreed outside the deal desk (`side-terms-outside-deal-desk`)
+  - Listen for: Usage delivered but not billed (`unbilled-usage`); Side terms agreed outside the deal desk (`side-terms-outside-deal-desk`); Commitments and notice dates untracked after signing (`commitments-and-notice-dates-untracked`)
 - **BIL-Q05** Can customers see their usage or credit balance before the invoice arrives?
   - Listen for: Pricing or meter change surprises customers (`pricing-change-surprises-customers`)
 - **BIL-Q06** Take your last price increase or pricing change. How were customers told, when did billing apply it, and how many refunds or disputes followed?
@@ -368,7 +371,7 @@ Page: `references/wiki/areas/closed-won-handoff.md`
   - Listen for: Stage requirements that aren't enforced (`unenforced-stage-requirements`); Booked deal differs from the contract (`booked-deal-differs-from-contract`)
   - Follow-up: if "a signed contract", ask whether the CRM checks for it.
 - **CWH-Q02** Who compares a won deal with the signed paper, and how often does the check find a difference?
-  - Listen for: Booked deal differs from the contract (`booked-deal-differs-from-contract`)
+  - Listen for: Booked deal differs from the contract (`booked-deal-differs-from-contract`); Contract terms answered without clause evidence (`contract-terms-answered-without-clause-evidence`)
   - Follow-up: if nobody, ask CWH-Q03.
 - **CWH-Q03** How does finance find out about terms agreed outside the standard order form, such as hand-added lines, side letters or emails?
   - Listen for: Booked deal differs from the contract (`booked-deal-differs-from-contract`)
@@ -515,7 +518,7 @@ Page: `references/wiki/areas/onboarding-implementation.md`
 Page: `references/wiki/areas/renewals-expansion.md`
 
 - **REN-Q01** How many days before the renewal date does renewal work start, and does it start earlier for at-risk accounts?
-  - Listen for: Renewals worked late, through new-business stages (`renewals-worked-late`); Customers contacted only at renewal (`contact-only-at-renewal`)
+  - Listen for: Renewals worked late, through new-business stages (`renewals-worked-late`); Customers contacted only at renewal (`contact-only-at-renewal`); Commitments and notice dates untracked after signing (`commitments-and-notice-dates-untracked`)
   - Follow-up: if "it depends on the CSM", ask for the median lead time last quarter.
 - **REN-Q02** How often does someone talk to a customer between onboarding and the renewal conversation, and what makes that more frequent?
   - Listen for: Customers contacted only at renewal (`contact-only-at-renewal`)
@@ -764,13 +767,14 @@ Page: `references/wiki/connective/systems.md`
 - **SYS-Q07** Which requirements block a stage move, which only warn, and which do you check in reports? Who decided, and did reps help design the blocks?
   - Listen for: Stage requirements that aren't enforced (`unenforced-stage-requirements`)
 - **SYS-Q08** Which deal fields are filled from call recordings or transcripts? Who checks them before they count, and how often are they changed?
+  - Listen for: AI follows instructions hidden in customer text (`ai-follows-instructions-in-customer-text`)
 - **SYS-Q09** Who owns CRM data quality, how much of their time is it, and which exception reports do they review each week?
   - Listen for: Stale pipeline left open (`stale-pipeline`); Undocumented CRM fields (`undocumented-crm-fields`)
 - **SYS-Q10** How does usage get from the product into the CRM and billing, and how fresh is it?
 - **SYS-Q11** If you're public or preparing for an audit: what record exists for each change to a production automation, and how are emergency changes reviewed?
   - Listen for: Automation changes made without testing (`untested-automation-changes`)
 - **SYS-Q12** Which AI agents act on your leads, customers or CRM records? For each, who owns it, what may it change, when does it hand off to a person, and what are its resolution, handoff and "I don't know" rates?
-  - Listen for: Automation changes made without testing (`untested-automation-changes`); Undocumented CRM fields (`undocumented-crm-fields`)
+  - Listen for: Automation changes made without testing (`untested-automation-changes`); Undocumented CRM fields (`undocumented-crm-fields`); AI follows instructions hidden in customer text (`ai-follows-instructions-in-customer-text`)
 - **SYS-Q13** How many RevOps people support how many AEs, who do they report to, and do they control the tools they run? (Ratios and reporting lines: RevOps team design (references/wiki/connective/revops-team-design.md).)
   - Listen for: Automation changes made without testing (`untested-automation-changes`)
 
@@ -796,3 +800,4 @@ Page: `references/wiki/connective/systems.md`
 | PLN-Q10 | Ask if: only for Enterprise, Field sales, Partner and channel |
 | HND-Q03 | Ask if: only for Complex deals, Enterprise, Services-heavy |
 | HND-Q14 | Ask if: only for Complex deals, Enterprise, Services-heavy |
+| RPT-Q13 | Ask if: only for Physical product |

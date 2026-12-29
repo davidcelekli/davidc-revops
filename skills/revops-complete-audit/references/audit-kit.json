@@ -753,7 +753,7 @@
   "areas": 13,
   "connective_topics": 12,
   "failure_modes": 80,
-  "questions": 311,
+  "questions": 313,
   "rubrics": 13,
   "segments": 26,
   "stages": 6
@@ -827,9 +827,7 @@
      "title": "Bookings pace to plan"
     }
    ],
-   "gaps": [
-    "question"
-   ],
+   "gaps": [],
    "occurs_in": [
     {
      "path": "/connective/gtm-planning-quotas.md",
@@ -868,7 +866,9 @@
     }
    ],
    "path": "/failure-modes/53-week-year-compared-as-52.md",
-   "questions": [],
+   "questions": [
+    "RPT-Q13"
+   ],
    "severity": "medium",
    "signalled_by": [
     {
@@ -1212,9 +1212,7 @@
      "title": "Automation failure rate"
     }
    ],
-   "gaps": [
-    "question"
-   ],
+   "gaps": [],
    "occurs_in": [
     {
      "path": "/connective/data-model.md",
@@ -1249,7 +1247,10 @@
     }
    ],
    "path": "/failure-modes/ai-follows-instructions-in-customer-text.md",
-   "questions": [],
+   "questions": [
+    "SYS-Q08",
+    "SYS-Q12"
+   ],
    "severity": "high",
    "signalled_by": [
     {
@@ -1839,9 +1840,7 @@
      "title": "Renewal opportunity lead time"
     }
    ],
-   "gaps": [
-    "question"
-   ],
+   "gaps": [],
    "occurs_in": [
     {
      "path": "/areas/closed-won-handoff.md",
@@ -1884,7 +1883,10 @@
     }
    ],
    "path": "/failure-modes/commitments-and-notice-dates-untracked.md",
-   "questions": [],
+   "questions": [
+    "BIL-Q04",
+    "REN-Q01"
+   ],
    "severity": "high",
    "signalled_by": [
     {
@@ -2757,9 +2759,7 @@
      "title": "Booking accuracy"
     }
    ],
-   "gaps": [
-    "question"
-   ],
+   "gaps": [],
    "occurs_in": [
     {
      "path": "/areas/closed-won-handoff.md",
@@ -2790,7 +2790,9 @@
     }
    ],
    "path": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
-   "questions": [],
+   "questions": [
+    "CWH-Q02"
+   ],
    "severity": "medium",
    "signalled_by": [
     {
@@ -9031,9 +9033,7 @@
      "title": "Quote data integrity"
     }
    ],
-   "gaps": [
-    "question"
-   ],
+   "gaps": [],
    "occurs_in": [
     {
      "path": "/areas/billing-collections.md",
@@ -9064,7 +9064,9 @@
     }
    ],
    "path": "/failure-modes/tiered-and-volume-pricing-confused.md",
-   "questions": [],
+   "questions": [
+    "CPQ-Q11"
+   ],
    "severity": "medium",
    "signalled_by": [
     {
@@ -11197,7 +11199,8 @@
    "id": "BIL-Q04",
    "listen_for": [
     "/failure-modes/unbilled-usage.md",
-    "/failure-modes/side-terms-outside-deal-desk.md"
+    "/failure-modes/side-terms-outside-deal-desk.md",
+    "/failure-modes/commitments-and-notice-dates-untracked.md"
    ],
    "page": "/areas/billing-collections.md",
    "page_title": "Billing and collections",
@@ -11373,7 +11376,8 @@
    ],
    "id": "CWH-Q02",
    "listen_for": [
-    "/failure-modes/booked-deal-differs-from-contract.md"
+    "/failure-modes/booked-deal-differs-from-contract.md",
+    "/failure-modes/contract-terms-answered-without-clause-evidence.md"
    ],
    "page": "/areas/closed-won-handoff.md",
    "page_title": "Closed-won handoff",
@@ -11795,6 +11799,26 @@
    },
    "stage": "/stages/sales-deal-execution.md",
    "text": "Can an approved quote be changed before it is sent, and are any terms agreed outside the quote?"
+  },
+  {
+   "ask_if": [],
+   "ask_if_invalid": [],
+   "follow_up": "if unsure, price one quantity on each side of a boundary in both systems.",
+   "follow_up_questions": [],
+   "id": "CPQ-Q11",
+   "listen_for": [
+    "/failure-modes/tiered-and-volume-pricing-confused.md"
+   ],
+   "page": "/areas/cpq-quoting.md",
+   "page_title": "CPQ and quoting",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/sales-deal-execution.md",
+   "text": "For products priced in brackets, does every unit get the bracket's price or only the units inside it, and do the quote tool and billing agree at each boundary?"
   },
   {
    "ask_if": [],
@@ -13695,7 +13719,8 @@
    "id": "REN-Q01",
    "listen_for": [
     "/failure-modes/renewals-worked-late.md",
-    "/failure-modes/contact-only-at-renewal.md"
+    "/failure-modes/contact-only-at-renewal.md",
+    "/failure-modes/commitments-and-notice-dates-untracked.md"
    ],
    "page": "/areas/renewals-expansion.md",
    "page_title": "Renewals and expansion",
@@ -17167,6 +17192,28 @@
    "text": "Are SLA breaches for lead response, handoffs and support visible on a dashboard, and who is alerted?"
   },
   {
+   "ask_if": [
+    "/segments/physical-product.md"
+   ],
+   "ask_if_invalid": [],
+   "follow_up": "",
+   "follow_up_questions": [],
+   "id": "RPT-Q13",
+   "listen_for": [
+    "/failure-modes/53-week-year-compared-as-52.md"
+   ],
+   "page": "/connective/reporting-dashboards.md",
+   "page_title": "Reporting and dashboards",
+   "retired": false,
+   "skip_if": {
+    "questions": [],
+    "segments": [],
+    "text": ""
+   },
+   "stage": "/stages/revops-operating-system.md",
+   "text": "Does your fiscal year have 52 or 53 weeks, and how do reports, plan phasing and quotas handle a 53-week year or a 14-week quarter?"
+  },
+  {
    "ask_if": [],
    "ask_if_invalid": [],
    "follow_up": "",
@@ -17731,7 +17778,9 @@
    "follow_up": "",
    "follow_up_questions": [],
    "id": "SYS-Q08",
-   "listen_for": [],
+   "listen_for": [
+    "/failure-modes/ai-follows-instructions-in-customer-text.md"
+   ],
    "page": "/connective/systems.md",
    "page_title": "Systems",
    "retired": false,
@@ -17816,7 +17865,8 @@
    "id": "SYS-Q12",
    "listen_for": [
     "/failure-modes/untested-automation-changes.md",
-    "/failure-modes/undocumented-crm-fields.md"
+    "/failure-modes/undocumented-crm-fields.md",
+    "/failure-modes/ai-follows-instructions-in-customer-text.md"
    ],
    "page": "/connective/systems.md",
    "page_title": "Systems",
@@ -18711,7 +18761,8 @@
     "CPQ-Q07",
     "CPQ-Q08",
     "CPQ-Q09",
-    "CPQ-Q10"
+    "CPQ-Q10",
+    "CPQ-Q11"
    ],
    "rubric": [
     {
@@ -21569,7 +21620,8 @@
     "RPT-Q09",
     "RPT-Q10",
     "RPT-Q11",
-    "RPT-Q12"
+    "RPT-Q12",
+    "RPT-Q13"
    ],
    "rubric": [],
    "stage": "/stages/revops-operating-system.md",
