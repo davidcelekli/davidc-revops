@@ -53,17 +53,21 @@ license: MIT
 
 # Failure modes
 
+* [53-week year compared as if it were 52](failure-modes/53-week-year-compared-as-52.md) *(draft)* - A company on a 52/53-week fiscal calendar compares a 53-week year or 14-week quarter with a 13-week one, or sets calendar-month targets against 4- and 5-week fiscal months, so growth, pace to plan and pay look better or worse than they are.
 * [Account hierarchy missing](failure-modes/account-hierarchy-missing.md) - Subsidiaries, teams and buying units of one customer sit as separate, unlinked accounts, so segment, roll-ups, routing, customer counts and expansion are all wrong.
 * [AI workflows without an owner](failure-modes/agent-workflows-without-an-owner.md) - AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.
+* [AI follows instructions hidden in customer text](failure-modes/ai-follows-instructions-in-customer-text.md) *(draft)* - An AI agent that reads call transcripts, emails, prospect documents, CRM notes or web pages obeys instructions planted in that text: it changes a deal, scores a lead, or sends data out, because nothing separates what it reads from what it is told.
 * [AI SDR deployed without a baseline](failure-modes/ai-sdr-without-baseline.md) - An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.
 * [Booked deal differs from the contract](failure-modes/booked-deal-differs-from-contract.md) - The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.
 * [Bulk email sent without meeting mailbox provider rules](failure-modes/bulk-sender-rules-unmet.md) *(draft)* - High-volume email to Gmail, Yahoo and Outlook addresses goes out without SPF, DKIM, a DMARC policy or one-click unsubscribe, or from templates missing identity and an opt-out, so it lands in spam or is rejected.
 * [Churn not classified](failure-modes/churn-not-classified.md) - Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.
+* [Commitments and notice dates untracked after signing](failure-modes/commitments-and-notice-dates-untracked.md) *(draft)* - Minimum-spend and committed-usage terms, auto-renewal and non-renewal notice windows, and price-uplift notice dates sit in the signed paper but nowhere in a system with an owner, so shortfalls, surprise renewals and missed uplift windows are found too late.
 * [Comp plan changed without the required steps](failure-modes/comp-change-without-required-steps.md) *(draft)* - A commission plan or its targets are changed, or issued late, without the works-council agreement, employee consent, signed written plan or timing that the law in each seller's country requires.
 * [Compensation plan that pays for the wrong behaviour](failure-modes/comp-pays-wrong-behaviour.md) - Commission, credit and quota rules reward deal timing, discounting, or revenue the seller didn't influence, instead of the outcomes the company wants.
 * [Conflicting metric definitions](failure-modes/conflicting-metric-definitions.md) - The same metric name means different things in different teams, reports or decks, so the numbers disagree and meetings argue about whose number is right.
 * [Customers contacted only at renewal](failure-modes/contact-only-at-renewal.md) - Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.
 * [Context lost at the CS handoff](failure-modes/context-lost-at-cs-handoff.md) - The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.
+* [Contract terms answered without clause evidence](failure-modes/contract-terms-answered-without-clause-evidence.md) *(draft)* - Questions about what a customer signed are answered from memory, a CRM field or an AI summary instead of the clause itself, so scan errors, later amendments and conflicting documents go unseen.
 * [Custom deal sold without a feasibility check](failure-modes/custom-deal-without-feasibility-check.md) - A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.
 * [Decks built by hand](failure-modes/decks-built-by-hand.md) - All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.
 * [Discounting before value is agreed](failure-modes/early-discounting.md) - Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.
@@ -113,6 +117,7 @@ license: MIT
 * [Stale pipeline left open](failure-modes/stale-pipeline.md) - Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.
 * [Stale playbooks and battlecards](failure-modes/stale-playbooks-and-battlecards.md) - Rules of engagement, SOPs, playbooks and battlecards were never written, or have no owner, review date or refresh trigger, so they drift from current processes, prices and competitors, and reps stop using them.
 * [Stale scoring model](failure-modes/stale-scoring-model.md) - Lead and account scores were set once and never tested against wins, and engagement never decays.
+* [Tiered and volume pricing confused](failure-modes/tiered-and-volume-pricing-confused.md) *(draft)* - The quote, the price book and the billing system disagree on whether a bracket price applies to every unit (volume) or only to the units inside each bracket (tiered), on which boundary is inclusive, or on which quantity picks the bracket, so quotes and invoices are mispriced and buying more can cost less.
 * [Leads stuck unassigned](failure-modes/unassigned-leads.md) - Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.
 * [Unbalanced territories](failure-modes/unbalanced-territories.md) - Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.
 * [Usage delivered but not billed](failure-modes/unbilled-usage.md) - The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate.
@@ -432,6 +437,7 @@ license: MIT
 * [AvePoint: 10-K for 2025](sources/avepoint-10k-2025.md)
 * [Preparing a private offer for your AWS Marketplace product](sources/aws-marketplace-private-offers-docs.md)
 * [AWS Partner Central: opportunity rules](sources/aws-partner-central-opportunities.md)
+* [Amazon Textract: best practices](sources/aws-textract-best-practices.md)
 * [Baehre et al.: The use of Net Promoter Score to predict sales growth (2022)](sources/baehre-2022-jams-nps-sales-growth.md)
 * [Germany: Federal Labour Court, 13 March 1984, 1 ABR 57/82 (commission scheme)](sources/bag-1-abr-57-82-commission.md)
 * [Germany: Federal Labour Court, 19 February 2025, 10 AZR 57/24 (targets set late)](sources/bag-10-azr-57-24-late-targets.md)
@@ -468,6 +474,7 @@ license: MIT
 * [The State of AI 2025](sources/bvp-state-of-ai-2025.md)
 * [Netherlands: Civil Code article 7:613 (unilateral change clause)](sources/bw-7-613-unilateral-change.md)
 * [C3.ai: fiscal 2026 guidance withdrawn after a sales reorganisation](sources/c3ai-fy2026-guidance-withdrawn.md)
+* [California Automatic Renewal Law (Bus. & Prof. Code 17600-17606)](sources/ca-automatic-renewal-law.md)
 * [California: Labor Code section 2751 (commission contracts)](sources/ca-labor-code-2751.md)
 * [CaptivateIQ: sales commission clawbacks](sources/captivateiq-clawbacks-2025.md)
 * [Chris Degnan on the comp mistakes fast-growing companies make](sources/captivateiq-degnan-snowflake-comp-2026.md)
@@ -477,6 +484,7 @@ license: MIT
 * [French Court of Cassation, social chamber, 31 January 2024, no. 22-22.709](sources/cass-soc-2024-22-22709-objectives.md)
 * [Confluent Form 10-K FY2025](sources/cflt-10k-2025.md)
 * [Confluent Q3 2025 earnings call transcript](sources/cflt-q3-2025-call.md)
+* [Chargebee: pricing models for plans, add-ons and charges](sources/chargebee-pricing-models.md)
 * [ChartMogul: the leader's guide to annual contract value (ACV)](sources/chartmogul-acv-guide-2020.md)
 * [SaaS retention: the AI churn wave](sources/chartmogul-ai-churn-wave.md)
 * [ChartMogul help centre: average revenue per account (ARPA) chart](sources/chartmogul-arpa-help.md)
@@ -520,6 +528,8 @@ license: MIT
 * [Corporate Visions: using customer feedback to find seller blind spots](sources/corporate-visions-win-loss-feedback.md)
 * [Corporate Visions: how to conduct win-loss analysis](sources/corporate-visions-win-loss-guide.md)
 * [COSO Internal Control–Integrated Framework](sources/coso-internal-control-framework.md)
+* [Costco: Form 10-K for fiscal 2024](sources/costco-10k-fy2024.md)
+* [The CPA Journal: how long is a year? 52/53-week reporting conventions](sources/cpa-journal-52-53-week-2022.md)
 * [Crayon: state of competitive intelligence 2024](sources/crayon-ci-2024.md)
 * [Crayon: state of market intelligence 2026](sources/crayon-market-intelligence-2026.md)
 * [Crayon's 2025 State of CI Report](sources/crayon-state-of-ci-2025.md)
@@ -528,10 +538,12 @@ license: MIT
 * [Credit Research Foundation: National Summary of Domestic Trade Receivables, results summary (Q3 2026)](sources/crf-nsdtr-results-q3-2026.md)
 * [CrowdStrike: 10-K for fiscal 2026](sources/crowdstrike-10k-fy2026.md)
 * [CrowdStrike: fourth quarter fiscal 2025 results (Form 8-K exhibit)](sources/crowdstrike-q4-fy2025-8k.md)
+* [Crowell & Moring: New York toughens its laws on automatically renewing contracts](sources/crowell-ny-auto-renewal-2021.md)
 * [CRTC: Canada's anti-spam legislation FAQ and the Act](sources/crtc-casl-faq.md)
 * [AI Consensus Assessments Initiative Questionnaire (AI-CAIQ)](sources/csa-ai-caiq.md)
 * [Cloud Security Alliance: what is CAIQ?](sources/csa-caiq.md)
 * [Why Security Questionnaires Are a Familiar but Ineffective Norm for Assessing Risk](sources/csa-vanta-security-questionnaires-2025.md)
+* [CUAD: the Contract Understanding Atticus Dataset](sources/cuad-hendrycks-2021.md)
 * [Clarifying our pricing (Cursor)](sources/cursor-pricing-clarification-2025.md)
 * [Cursor Series D](sources/cursor-series-d-2025.md)
 * [CustomerGauge: B2B NPS benchmarks by industry (2026)](sources/customergauge-b2b-nps-benchmarks-2026.md)
@@ -562,6 +574,7 @@ license: MIT
 * [Ebsta and Pavilion: 2025 GTM benchmarks](sources/ebsta-pavilion-2025.md)
 * [GTM Benchmarks 2025](sources/ebsta-pavilion-gtm-benchmarks-2025.md)
 * [Ebsta: deal qualification guide](sources/ebsta-qualification-scoring.md)
+* [26 CFR 1.441-2: election of a 52-53 week taxable year](sources/ecfr-26-cfr-1-441-2.md)
 * [How the best companies pay reps in a hybrid or product-led motion](sources/echai-hybrid-comp.md)
 * [EDPB Guidelines 1/2024 on legitimate interest (version 2)](sources/edpb-guidelines-1-2024-legitimate-interest.md)
 * [Elastic N.V. Form 10-K (fiscal year ended Apr 30, 2026)](sources/elastic-10k-fy2026.md)
@@ -571,6 +584,7 @@ license: MIT
 * [Commission Regulation (EU) 2016/1905 adopting IFRS 15](sources/eu-ifrs15-regulation-2016-1905.md)
 * [EU: Pay Transparency Directive (EU) 2023/970](sources/eu-pay-transparency-directive-2023-970.md)
 * [Evolv Technologies: 10-K for fiscal 2025](sources/evolv-10k-fy2025.md)
+* [FAR 52.215-8: order of precedence, uniform contract format](sources/far-52-215-8-order-of-precedence.md)
 * [Federal Acquisition Regulation 16.504 on indefinite-quantity contracts](sources/far-indefinite-quantity.md)
 * [FASB Transition Resource Group memo 57: capitalisation and amortisation of incremental costs of obtaining a contract](sources/fasb-trg-57-commissions-2016.md)
 * [FCA Final Notice: The Royal Bank of Scotland plc and National Westminster Bank Plc (2014)](sources/fca-rbs-natwest-mortgage-final-notice-2014.md)
@@ -619,6 +633,7 @@ license: MIT
 * [FTC: CAN-SPAM Act compliance guide for business](sources/ftc-can-spam-compliance-guide.md)
 * [FTC: Endorsement Guides, what people are asking](sources/ftc-endorsement-faq.md)
 * [FTC Endorsement Guides, 16 CFR Part 255 (2023 revision)](sources/ftc-endorsement-guides-16-cfr-255.md)
+* [FTC: Negative Option Rule restored to its pre-2024 form](sources/ftc-negative-option-rule-2026.md)
 * [Fullcast: pipeline change report](sources/fullcast-pipeline-change.md)
 * [Gainsight: customer success team planning and cost benchmarks](sources/gainsight-cs-cost-2016.md)
 * [Gainsight: highlights from the Customer Success Index 2023](sources/gainsight-cs-index-2023.md)
@@ -692,9 +707,12 @@ license: MIT
 * [Gong customer story: MEDDPICC adoption and win rates](sources/gong-perk-meddpicc-2026.md)
 * [Gong: the Sandler selling system](sources/gong-sandler.md)
 * [Gong: win rates and win/loss analytics](sources/gong-win-rate-definition.md)
+* [Google Document AI: evaluate performance and the Document reference](sources/google-document-ai-evaluate.md)
 * [Google: email sender guidelines and FAQ](sources/google-email-sender-guidelines.md)
+* [Google: mitigating prompt injection with a layered defence](sources/google-layered-prompt-injection-defense-2025.md)
 * [Blameless incident review](sources/google-sre-postmortem.md)
 * [Gordon et al.: A comparison of approaches to advertising measurement (2019)](sources/gordon-et-al-2019-mksc-ad-measurement.md)
+* [Greshake et al.: compromising LLM-integrated applications with indirect prompt injection](sources/greshake-indirect-prompt-injection-2023.md)
 * [A new look at free-to-paid conversion](sources/growth-unhinged-free-to-paid-2026.md)
 * [Growth Unhinged: Do you need a GTM engineer?](sources/growth-unhinged-gtm-engineer-2025.md)
 * [2026 State of B2B GTM report](sources/growth-unhinged-state-of-gtm-2026.md)
@@ -711,8 +729,10 @@ license: MIT
 * [High Alpha: how expansion revenue drives sustainable SaaS growth (2026)](sources/high-alpha-expansion-revenue-2026.md)
 * [Dear CRM](sources/hightouch-dear-crm-2022.md)
 * [Hills v Niksun Inc (Court of Appeal of England and Wales, 2016)](sources/hills-v-niksun-2016.md)
+* [Hines et al.: defending against indirect prompt injection with spotlighting](sources/hines-spotlighting-2024.md)
 * [HockeyStack Labs: ACV, sales cycles and sales reps](sources/hockeystack-acv-2025.md)
 * [HockeyStack Labs: 2024 benchmark report](sources/hockeystack-labs-2024-benchmark.md)
+* [Home Depot: fourth quarter and fiscal 2024 results](sources/homedepot-q4-fy2024-results.md)
 * [Honeycomb: Co-sell registration and partner credit source](sources/honeycomb-partner-registration.md)
 * [Netherlands: Supreme Court, 11 July 2008 (Stoof/Mammoet)](sources/hr-2008-stoof-mammoet.md)
 * [HubSpot Form 10-K FY2025](sources/hubs-10k-2025.md)
@@ -785,7 +805,9 @@ license: MIT
 * [Klarna AI assistant handles two-thirds of customer service chats in its first month](sources/klarna-ai-2024.md)
 * [Klaviyo: Form S-1](sources/klaviyo-s1-2023.md)
 * [Klue: what is win-loss analysis, and how do you build a program?](sources/klue-win-loss-program.md)
+* [Kohler Law: MSA vs SOW, how master agreements and statements of work fit together](sources/kohler-msa-vs-sow-2026.md)
 * [KPN Telecom Retail works council v. KPN (The Hague Court of Appeal, 2009)](sources/kpn-works-council-2009-target-threshold.md)
+* [Kroger: Form 10-K for fiscal 2023](sources/kroger-10k-fy2023.md)
 * [Larkin: the cost of high-powered incentives, employee gaming in enterprise software sales](sources/larkin-gaming-enterprise-software-2014.md)
 * [Larkin: the cost of high-powered incentives (working paper)](sources/larkin-hbs-wp-2013.md)
 * [The Rise of the Forward Deployed Engineer and How To Do the Job Right](sources/latent-space-fde-best-practices.md)
@@ -819,6 +841,7 @@ license: MIT
 * [McReynolds v. Merrill Lynch (US Court of Appeals, Seventh Circuit, 2012)](sources/mcreynolds-v-merrill-lynch-2012.md)
 * [MEDDICC: increase net revenue retention](sources/meddicc-nrr-use-case.md)
 * [MEDDICC: who created MEDDIC, and the MEDDPICC elements](sources/meddicc-origin-and-elements.md)
+* [Rob Melton: contract amendment best practices](sources/melton-contract-amendments-2026.md)
 * [Meritage Homes: Field coverage and seller incentives source](sources/meritage-field-coverage.md)
 * [Metadata: 2026 B2B paid media benchmark](sources/metadata-b2b-benchmark-2026.md)
 * [State of Usage-Based Pricing 2025](sources/metronome-state-ubp-2025.md)
@@ -829,20 +852,29 @@ license: MIT
 * [Microsoft Partner Center: register deals](sources/microsoft-partner-center-register-deals.md)
 * [Stanford GSB: eliminating sales quotas may stimulate profits (Misra and Nair)](sources/misra-nair-quota-removal-2011.md)
 * [Misra and Nair: a structural model of sales-force compensation dynamics](sources/misra-nair-ratchet-2011.md)
+* [MITx: EOQ extensions, quantity discounts](sources/mitx-eoq-quantity-discounts.md)
 * [MongoDB 10-K (fiscal 2026)](sources/mongodb-10k-fy2026.md)
 * [MongoDB, Inc. Form 10-Q for quarter ended 31 Oct 2026](sources/mongodb-10q-q3-fy27.md)
 * [Morgan and Rego: The value of different customer satisfaction and loyalty metrics in predicting business performance (2006)](sources/morgan-rego-2006-mksc-loyalty-metrics.md)
+* [Microsoft Learn: testing whether an AI agent follows instructions hidden in tool responses](sources/ms-learn-agent-injection-testing-2026.md)
+* [Microsoft MSRC: how Microsoft defends against indirect prompt injection](sources/msrc-indirect-prompt-injection-2025.md)
 * [Lincoln Murphy: the handoff is where CS goes to die](sources/murphy-handoff-2026.md)
 * [NAASE: Sales Engineering Signals 2025](sources/naase-se-signals-2025.md)
+* [Nassi, Cohen and Yair: promptware attacks against LLM-powered assistants](sources/nassi-promptware-calendar-2025.md)
 * [National Instruments Corp. Form 10-K for 2022](sources/national-instruments-10k-2022.md)
 * [Gupta et al.: AUTOSUMM, automatic call summaries at a bank (ACL 2025)](sources/natwest-autosumm-2025.md)
 * [NBC News: Merrill Lynch agrees to settle racial bias suit for $160 million](sources/nbc-merrill-160m-settlement-2013.md)
 * [Defection Detection: Measuring and Understanding the Predictive Accuracy of Customer Churn Models](sources/neslin-et-al-defection-detection-2006.md)
 * [Oracle NetSuite: Viewing recurring revenue bridge charts](sources/netsuite-recurring-revenue-bridge.md)
+* [Neal, Gerber & Eisenberg: contract auto-renewals not necessarily automatic](sources/nge-ny-auto-renewal-ovitz.md)
 * [Nielsen: 2024 Annual Marketing Report (press release)](sources/nielsen-annual-marketing-report-2024.md)
 * [Nightfall AI: deal registration terms](sources/nightfall-deal-registration-terms.md)
 * [Nintex: DocuSign Connect for Salesforce](sources/nintex-docusign-connect.md)
+* [NIST AI 100-2 E2025: adversarial machine learning taxonomy](sources/nist-ai-100-2-e2025.md)
 * [NIST AI Risk Management Framework](sources/nist-ai-rmf-1.md)
+* [NRF: 4-5-4 retail calendar](sources/nrf-4-5-4-calendar.md)
+* [NVD: CVE-2025-32711 (EchoLeak), AI command injection in Microsoft 365 Copilot](sources/nvd-cve-2025-32711-echoleak.md)
+* [New York General Obligations Law 5-903](sources/ny-gol-5-903.md)
 * [New York: Labor Law section 191(1)(c) (commission salespersons)](sources/ny-labor-law-191-commission.md)
 * [Okta: 10-K for fiscal 2022](sources/okta-10k-fy2022.md)
 * [Okta: 10-K for fiscal 2026](sources/okta-10k-fy2026.md)
@@ -857,6 +889,7 @@ license: MIT
 * [Your Guide to Product Qualified Leads (PQLs)](sources/openview-pql-guide.md)
 * [2023 Product Benchmarks Report](sources/openview-product-benchmarks-2023.md)
 * [Output: Subscription pause and failed-payment dunning source](sources/output-pause-and-dunning.md)
+* [OWASP Top 10 for LLM Applications 2025: LLM01 Prompt Injection](sources/owasp-llm01-prompt-injection-2025.md)
 * [PagerDuty: Form S-1](sources/pagerduty-s1-2019.md)
 * [PayPal FY2025 earnings release](sources/paypal-results-fy25.md)
 * [Pedowitz Group: how to write a sales and marketing SLA both teams respect](sources/pedowitz-sla-blog-2026.md)
@@ -865,6 +898,7 @@ license: MIT
 * [Stop the Meeting Madness](sources/perlow-hadley-eun-meeting-madness-2017.md)
 * [Default Alive or Default Dead?](sources/pg-default-alive-2015.md)
 * [Planet Labs: 10-Q for the quarter ended 31 October 2026](sources/planet-labs-10q-q3-fy2027.md)
+* [Wang: supplier selection with various quantity discounts (PLOS ONE)](sources/plos-quantity-discounts-2023.md)
 * [Product-led sales AMA with Kyle Poyar](sources/pocus-poyar-pls-2023.md)
 * [Pocus: definitive PQL guide, part 3](sources/pocus-pql-guide-2021.md)
 * [Scaling Go-to-Market: Lessons from Building a Revenue Engine at Ramp](sources/pocus-ramp-megan-yen-2024.md)
@@ -890,12 +924,15 @@ license: MIT
 * [Progress Software: preliminary fourth quarter fiscal 2026 results](sources/progress-q4-fy2026-preliminary.md)
 * [Progyny: 10-K for 2025](sources/progyny-10k-2025.md)
 * [Everpure (PSTG): 10-K for fiscal 2026](sources/pstg-10k-fy2026.md)
+* [PwC Viewpoint: unexercised rights (breakage)](sources/pwc-viewpoint-breakage-2025.md)
+* [PwC Viewpoint: contract modifications under ASC 606](sources/pwc-viewpoint-contract-modifications-2026.md)
 * [PwC Viewpoint revenue guide: 2.6 Identifying the contract (2025)](sources/pwc-viewpoint-identifying-contract-2025.md)
 * [Qualtrics: Transactional vs relational NPS](sources/qualtrics-relational-transactional-nps-2021.md)
 * [QuotaPath: clawback policy playbook](sources/quotapath-clawbacks.md)
 * [Rackham: SPIN Selling, and Huthwaite on the research behind it](sources/rackham-spin-selling.md)
 * [Ramp at $60B: The End of the Beginning](sources/ramp-60b-2026.md)
 * [Ramp careers: job postings](sources/ramp-postings-2026.md)
+* [Recurly: quantity-based pricing](sources/recurly-quantity-based-pricing.md)
 * [Seizing Opportunity in Data Quality](sources/redman-mitsmr-data-quality-2017.md)
 * [Reichheld: The one number you need to grow (HBR, 2003)](sources/reichheld-hbr-2003-one-number.md)
 * [Retool: Failed payment recovery source](sources/retool-payment-recovery.md)
@@ -960,6 +997,7 @@ license: MIT
 * [Salesforce Architects: record-triggered automation decision guide](sources/salesforce-architects-record-triggered.md)
 * [Salesforce Help: set up assignment rules](sources/salesforce-assignment-rules.md)
 * [Salesforce blog: the Challenger sales model](sources/salesforce-challenger-summary.md)
+* [Salesforce CPQ help: discount schedules and block pricing](sources/salesforce-cpq-discount-schedules.md)
 * [Salesforce press release: Sales Cloud Einstein Forecasting](sources/salesforce-einstein-forecasting-2017.md)
 * [Salesforce: how Salesforce forecasts](sources/salesforce-forecasting-blog-2023.md)
 * [Salesforce Help: forecasting elements](sources/salesforce-forecasting-elements.md)
@@ -1023,10 +1061,13 @@ license: MIT
 * [Stripe: SaaS renewal rate](sources/stripe-saas-renewal-rate.md)
 * [All systems grow: Unifying product, pricing, payments, and distribution](sources/stripe-sessions-2025-all-systems-grow.md)
 * [Inside the AI economy: What Stripe's data reveals](sources/stripe-sessions-2026-ai-economy.md)
+* [Stripe: set up tiered pricing](sources/stripe-tiered-pricing-docs.md)
 * [Customer Success Coverage Data - The Retention Reckoning](sources/successcoaching-kbcm-coverage.md)
 * [Survicate: NPS benchmarks 2026](sources/survicate-nps-benchmarks-2026.md)
+* [Swiftwater: contract intelligence, extraction, metadata and reporting](sources/swiftwater-contract-intelligence-2026.md)
 * [2025 State of Cloud GTM Report](sources/tackle-state-cloud-gtm-2025.md)
 * [Tarbuck v Peninsula Business Services Ltd (Employment Tribunal, Manchester, 2017)](sources/tarbuck-v-peninsula-2017.md)
+* [Target: Form 10-K for fiscal 2023](sources/target-10k-fy2023.md)
 * [a16z- and Benchmark-backed 11x has been claiming customers it doesn't have](sources/techcrunch-11x-2025.md)
 * [How to combine PLG and enterprise sales to improve your funnel](sources/techcrunch-calendly-plg-2022.md)
 * [Glean's top line crosses $300M as AI budget-cutting becomes its major selling point](sources/techcrunch-glean-300m-2026.md)
@@ -1073,6 +1114,7 @@ license: MIT
 * [The first 100 days of building a RevOps engine with Rosalyn Santa Elena](sources/usergems-santa-elena-revops.md)
 * [Validity: the state of CRM data management in 2024](sources/validity-crm-data-2024.md)
 * [Validity Releases State of CRM Data Management in 2025 Report](sources/validity-crm-data-2025.md)
+* [van Strien et al.: assessing the impact of OCR quality on downstream NLP tasks](sources/van-strien-ocr-quality-2020.md)
 * [Veeva Systems Form 10-K for year ended 31 Jan 2026](sources/veeva-10k-fy26.md)
 * [Vercel careers: job postings](sources/vercel-postings-2026.md)
 * [VERITAS Software: 10-K for fiscal 2004](sources/veritas-fy2004-10k.md)

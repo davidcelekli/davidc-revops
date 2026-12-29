@@ -397,7 +397,7 @@ Read GRR, NRR and logo churn together: NRR can hide churn behind expansion, whil
 ## Auditor questions
 
 - **REN-Q01** How many days before the renewal date does renewal work start, and does it start earlier for at-risk accounts?
-  - Listen for: [Renewals worked late, through new-business stages](../failure-modes/renewals-worked-late.md), [Contact only at renewal](../failure-modes/contact-only-at-renewal.md)
+  - Listen for: [Renewals worked late, through new-business stages](../failure-modes/renewals-worked-late.md), [Contact only at renewal](../failure-modes/contact-only-at-renewal.md), [Commitments and notice dates untracked after signing](../failure-modes/commitments-and-notice-dates-untracked.md)
   - Follow-up: if "it depends on the CSM", ask for the median lead time last quarter.
 - **REN-Q02** How often does someone talk to a customer between onboarding and the renewal conversation, and what makes that more frequent?
   - Listen for: [Contact only at renewal](../failure-modes/contact-only-at-renewal.md)

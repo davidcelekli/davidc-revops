@@ -320,7 +320,7 @@ What shortens it:
   - Listen for: [Usage delivered but not billed](../failure-modes/unbilled-usage.md)
 - **BIL-Q04** What happens to unused credits or commitment at the end of a term, and where is that written?
   - Ask if: [Usage-based](../segments/usage-based.md), [Hybrid pricing](../segments/hybrid-pricing.md)
-  - Listen for: [Usage delivered but not billed](../failure-modes/unbilled-usage.md), [Side terms agreed outside the deal desk](../failure-modes/side-terms-outside-deal-desk.md)
+  - Listen for: [Usage delivered but not billed](../failure-modes/unbilled-usage.md), [Side terms agreed outside the deal desk](../failure-modes/side-terms-outside-deal-desk.md), [Commitments and notice dates untracked after signing](../failure-modes/commitments-and-notice-dates-untracked.md)
 - **BIL-Q05** Can customers see their usage or credit balance before the invoice arrives?
   - Ask if: [Usage-based](../segments/usage-based.md), [Hybrid pricing](../segments/hybrid-pricing.md), [Product-led](../segments/plg.md)
   - Listen for: [Pricing or meter change surprises customers](../failure-modes/pricing-change-surprises-customers.md)

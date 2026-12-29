@@ -850,6 +850,18 @@
    ]
   },
   {
+   "id": "CPQ-Q11",
+   "status": "ask",
+   "reasons": [],
+   "notes": [],
+   "page": "references/wiki/areas/cpq-quoting.md",
+   "stage": "references/wiki/stages/sales-deal-execution.md",
+   "text": "For products priced in brackets, does every unit get the bracket's price or only the units inside it, and do the quote tool and billing agree at each boundary?",
+   "listen_for": [
+    "tiered-and-volume-pricing-confused"
+   ]
+  },
+  {
    "id": "DDK-Q01",
    "status": "ask",
    "reasons": [],
@@ -1786,7 +1798,8 @@
    "text": "What happens to unused credits or commitment at the end of a term, and where is that written?",
    "listen_for": [
     "unbilled-usage",
-    "side-terms-outside-deal-desk"
+    "side-terms-outside-deal-desk",
+    "commitments-and-notice-dates-untracked"
    ]
   },
   {
@@ -1885,7 +1898,8 @@
    "stage": "references/wiki/stages/contract-to-cash.md",
    "text": "Who compares a won deal with the signed paper, and how often does the check find a difference?",
    "listen_for": [
-    "booked-deal-differs-from-contract"
+    "booked-deal-differs-from-contract",
+    "contract-terms-answered-without-clause-evidence"
    ]
   },
   {
@@ -2560,7 +2574,8 @@
    "text": "How many days before the renewal date does renewal work start, and does it start earlier for at-risk accounts?",
    "listen_for": [
     "renewals-worked-late",
-    "contact-only-at-renewal"
+    "contact-only-at-renewal",
+    "commitments-and-notice-dates-untracked"
    ]
   },
   {
@@ -3656,6 +3671,20 @@
    ]
   },
   {
+   "id": "RPT-Q13",
+   "status": "skip",
+   "reasons": [
+    "Ask if: only for Physical product"
+   ],
+   "notes": [],
+   "page": "references/wiki/connective/reporting-dashboards.md",
+   "stage": "references/wiki/stages/revops-operating-system.md",
+   "text": "Does your fiscal year have 52 or 53 weeks, and how do reports, plan phasing and quotas handle a 53-week year or a 14-week quarter?",
+   "listen_for": [
+    "53-week-year-compared-as-52"
+   ]
+  },
+  {
    "id": "RTD-Q01",
    "status": "ask",
    "reasons": [],
@@ -3850,7 +3879,9 @@
    "page": "references/wiki/connective/systems.md",
    "stage": "references/wiki/stages/revops-operating-system.md",
    "text": "Which deal fields are filled from call recordings or transcripts? Who checks them before they count, and how often are they changed?",
-   "listen_for": []
+   "listen_for": [
+    "ai-follows-instructions-in-customer-text"
+   ]
   },
   {
    "id": "SYS-Q09",
@@ -3897,7 +3928,8 @@
    "text": "Which AI agents act on your leads, customers or CRM records? For each, who owns it, what may it change, when does it hand off to a person, and what are its resolution, handoff and \"I don't know\" rates?",
    "listen_for": [
     "untested-automation-changes",
-    "undocumented-crm-fields"
+    "undocumented-crm-fields",
+    "ai-follows-instructions-in-customer-text"
    ]
   },
   {

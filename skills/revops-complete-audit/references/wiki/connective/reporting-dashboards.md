@@ -691,6 +691,9 @@ dbt documents a semantic layer for defining metrics centrally and reusing them a
 - **RPT-Q12** Are SLA breaches for lead response, handoffs and support visible on a dashboard, and who
   is alerted?
   - Listen for: [SLA breaches not tracked](../failure-modes/sla-breaches-not-tracked.md)
+- **RPT-Q13** Does your fiscal year have 52 or 53 weeks, and how do reports, plan phasing and quotas handle a 53-week year or a 14-week quarter?
+  - Ask if: [Physical product](../segments/physical-product.md)
+  - Listen for: [53-week year compared as if it were 52](../failure-modes/53-week-year-compared-as-52.md)
 
 ## Evidence gaps
 

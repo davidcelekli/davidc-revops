@@ -481,6 +481,9 @@ the other three belong to [Closed-won handoff](closed-won-handoff.md) and [Deal 
 - **CPQ-Q10** Can an approved quote be changed before it is sent, and are any terms agreed outside the quote?
   - Ask if: [Mid-market](../segments/mid-market.md), [Enterprise](../segments/enterprise.md), [Complex deals](../segments/complex-deal.md)
   - Listen for: [Side terms agreed outside the deal desk](../failure-modes/side-terms-outside-deal-desk.md), [Quote, order and invoice don't match](../failure-modes/quote-order-mismatch.md)
+- **CPQ-Q11** For products priced in brackets, does every unit get the bracket's price or only the units inside it, and do the quote tool and billing agree at each boundary?
+  - Listen for: [Tiered and volume pricing confused](../failure-modes/tiered-and-volume-pricing-confused.md)
+  - Follow-up: if unsure, price one quantity on each side of a boundary in both systems.
 
 ## Maturity rubric
 

@@ -103,6 +103,11 @@ FIRST_PROOF = {
     "untested-automation-changes": ("share tested outside the live system, signed off and written down", "automation changes made in the last 30 days"),
     "untiered-support-load": ("share answered within one working day", "tickets from the 20 highest-paying customers in the last 30 days"),
     "usage-forecast-as-bookings": ("share dated by when it will be delivered or used, not by when it was signed", "revenue in the current forecast"),
+    "53-week-year-compared-as-52": ("share that state the number of weeks in each period compared", "growth figures in the last board or management report"),
+    "ai-follows-instructions-in-customer-text": ("share where a planted instruction in the text changed nothing", "AI steps that read customer emails, calls or documents, tested this month"),
+    "commitments-and-notice-dates-untracked": ("share with notice deadline, renewal terms and any minimum commitment entered in the CRM", "contracts that end in the next 180 days"),
+    "contract-terms-answered-without-clause-evidence": ("share that name the document, section and page they rest on", "answers about contract terms given in the last 30 days"),
+    "tiered-and-volume-pricing-confused": ("share where the quote tool and billing give the same total on each side of every bracket boundary", "products priced in brackets"),
 }
 FALLS = {"comp-pays-wrong-behaviour", "early-discounting", "idle-owned-accounts", "stale-pipeline", "uneven-lead-distribution"}
 
@@ -169,6 +174,9 @@ PRACTICE = {
     "undocumented-crm-fields": "DMO-Q08", "unenforced-stage-requirements": "PIP-Q03 SYS-Q07", "uneven-lead-distribution": "LLC-Q14",
     "unplanned-ramp-and-attrition": "PLN-Q02 PLN-Q04", "unreliable-loss-reasons": "PIP-Q07", "untested-automation-changes": "SYS-Q04 DMO-Q11 RTD-Q06",
     "untiered-support-load": "SUP-Q02", "usage-forecast-as-bookings": "FCS-Q07 FIN-Q05 REN-Q11",
+    "53-week-year-compared-as-52": "RPT-Q13", "ai-follows-instructions-in-customer-text": "SYS-Q08",
+    "commitments-and-notice-dates-untracked": "BIL-Q04", "contract-terms-answered-without-clause-evidence": "CWH-Q02",
+    "tiered-and-volume-pricing-confused": "CPQ-Q11",
 }
 PRACTICE = {k: tuple(v.split()) for k, v in PRACTICE.items()}
 

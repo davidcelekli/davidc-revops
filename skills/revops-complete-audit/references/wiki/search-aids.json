@@ -851,6 +851,16 @@
    "How do we govern AI agents working inside our go-to-market tools?",
    "Our tech stack integrations are a tangle; what are good rules for connecting them?"
   ],
+  "failure-modes/53-week-year-compared-as-52.md": [
+   "Why did sales jump last quarter and then disappear once we looked at it week by week?",
+   "Our fiscal year has an extra week this time. How should we report growth fairly?",
+   "This year looks weak against last year, but last year was longer. How do I explain that?",
+   "Some months are four weeks and others five. Why does pace to target keep swinging?",
+   "Should we raise quotas and bonus targets when the year has one more week in it?",
+   "What should I check before comparing this fourth quarter with the one a year ago?",
+   "Finance adjusted the board slides for the longer year, but dashboards still look off. What's wrong?",
+   "Our retail customers use a different calendar from us. How do we line up their periods with ours?"
+  ],
   "failure-modes/account-hierarchy-missing.md": [
    "Why does a division of a huge enterprise show up as SMB?",
    "Same company appears five times in our CRM, how do I fix it?",
@@ -870,6 +880,16 @@
    "We have like a dozen copilots touching leads and no one knows who changed what. Where do I start?",
    "How do I put change control around our AI agents?",
    "The assistant's answers don't match our published pricing and nobody is on the hook for fixing it."
+  ],
+  "failure-modes/ai-follows-instructions-in-customer-text.md": [
+   "Can a prospect's email or attachment trick our AI assistant into changing a deal?",
+   "Our bot reads call transcripts and updates the CRM. What could go wrong, security-wise?",
+   "An agent moved a deal stage and nobody asked it to. Where should I look?",
+   "How do we stop an AI tool from sending our price list to someone outside the company?",
+   "Which fields should an automated assistant be allowed to write without a person approving first?",
+   "How can I test whether hidden text in a document can boss our AI around?",
+   "Is it safe to let an assistant score leads from documents that the leads sent us?",
+   "What guardrails do we need before letting AI draft and send replies to incoming customer messages?"
   ],
   "failure-modes/ai-sdr-without-baseline.md": [
    "We turned on a robot BDR and can't tell if it's working.",
@@ -910,6 +930,16 @@
    "Do we need to log downgrades separately from lost customers?",
    "CSMs close lost renewals with one word and move on. How do I enforce something better?",
    "Can't tell acquisitions and bankruptcies apart from customers we could have saved."
+  ],
+  "failure-modes/commitments-and-notice-dates-untracked.md": [
+   "A contract renewed automatically and the customer is furious. How do we stop surprises like that?",
+   "We missed the deadline to raise a customer's price. How should we track those dates?",
+   "Which dates and amounts should we pull out of a signed contract right after closing?",
+   "Customers promised to spend a certain amount and are way behind. When should we step in?",
+   "What happens to money prepaid for usage that the customer never gets round to using?",
+   "Do we legally have to remind business customers before their subscription rolls over?",
+   "Cancellation windows only live in PDFs right now. Who should own them and where?",
+   "What should I check across recent deals to be sure no renewal or commitment slips past us?"
   ],
   "failure-modes/comp-change-without-required-steps.md": [
    "Can we just announce a new commission plan to reps in Europe?",
@@ -960,6 +990,16 @@
    "Reps write one line in the transition notes just to get past the required field.",
    "When should the account manager get involved, before or after signature?",
    "The implementation team passes clients to their long-term success owner and the goals get lost along the way. How do we stop that?"
+  ],
+  "failure-modes/contract-terms-answered-without-clause-evidence.md": [
+   "Someone asked what notice period the customer agreed to, and we answered from memory. Is that risky?",
+   "How do I prove where a price cap or minimum actually comes from before we tell the customer?",
+   "Our CRM says one thing and the signed PDF says another. Which one do we trust?",
+   "The master agreement, order form and statement of work all disagree. Which one wins?",
+   "Can we rely on an AI summary of a contract to answer questions about termination rights?",
+   "We invoiced the old price because nobody noticed a later change to the deal. How do we stop that?",
+   "What should I check when terms were pulled automatically from blurry, scanned agreements?",
+   "How should we organise amendments and order forms so the team finds the current terms quickly?"
   ],
   "failure-modes/custom-deal-without-feasibility-check.md": [
    "Sales sold a feature that doesn't exist yet.",
@@ -1450,6 +1490,16 @@
    "AEs keep rejecting qualified leads as bad fit, more than they used to. Is the points system broken?",
    "Should fit and behavior be scored separately or as one number?",
    "We want predictive lead scoring but haven't closed many deals yet. Is that a good idea?"
+  ],
+  "failure-modes/tiered-and-volume-pricing-confused.md": [
+   "Does the lower price apply to every unit, or just the units above the threshold?",
+   "Why does the invoice total not match the quote when we price in quantity brackets?",
+   "A customer noticed ordering one more seat makes the whole bill cheaper. Is that a mistake?",
+   "What should I check before loading our price breaks into both quoting and billing systems?",
+   "If someone buys exactly 10 units, which price band do they fall into?",
+   "Buyers keep ordering just enough to reach the next discount. Should we change how we charge?",
+   "Should we count one order line, the whole quote or past purchases when picking the discount level?",
+   "How do I test that our quantity discounts calculate the same way everywhere after a price change?"
   ],
   "failure-modes/unassigned-leads.md": [
    "Some inbound leads have no owner and nobody notices.",

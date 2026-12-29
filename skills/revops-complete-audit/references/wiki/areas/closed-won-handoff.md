@@ -310,7 +310,7 @@ What must travel to onboarding and customer success (goals and success measures,
   - Listen for: [Stage requirements that aren't enforced](../failure-modes/unenforced-stage-requirements.md), [Booked deal differs from the contract](../failure-modes/booked-deal-differs-from-contract.md)
   - Follow-up: if "a signed contract", ask whether the CRM checks for it.
 - **CWH-Q02** Who compares a won deal with the signed paper, and how often does the check find a difference?
-  - Listen for: [Booked deal differs from the contract](../failure-modes/booked-deal-differs-from-contract.md)
+  - Listen for: [Booked deal differs from the contract](../failure-modes/booked-deal-differs-from-contract.md), [Contract terms answered without clause evidence](../failure-modes/contract-terms-answered-without-clause-evidence.md)
   - Follow-up: if nobody, ask CWH-Q03.
 - **CWH-Q03** How does finance find out about terms agreed outside the standard order form, such as hand-added lines, side letters or emails?
   - Ask if: [Mid-market](../segments/mid-market.md), [Enterprise](../segments/enterprise.md), [Complex deal](../segments/complex-deal.md), [Physical product](../segments/physical-product.md)

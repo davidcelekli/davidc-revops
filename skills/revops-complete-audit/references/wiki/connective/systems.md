@@ -489,6 +489,7 @@ Only segments where practice really differs.
   - Listen for: [Stage requirements that aren't enforced](../failure-modes/unenforced-stage-requirements.md)
 - **SYS-Q08** Which deal fields are filled from call recordings or transcripts? Who checks them
   before they count, and how often are they changed?
+  - Listen for: [AI follows instructions hidden in customer text](../failure-modes/ai-follows-instructions-in-customer-text.md)
 - **SYS-Q09** Who owns CRM data quality, how much of their time is it, and which exception reports
   do they review each week?
   - Listen for: [Stale pipeline left open](../failure-modes/stale-pipeline.md), [Undocumented CRM fields](../failure-modes/undocumented-crm-fields.md)
@@ -500,7 +501,7 @@ Only segments where practice really differs.
 - **SYS-Q12** Which AI agents act on your leads, customers or CRM records? For each, who owns it,
   what may it change, when does it hand off to a person, and what are its resolution, handoff and
   "I don't know" rates?
-  - Listen for: [Automation changes made without testing](../failure-modes/untested-automation-changes.md), [Undocumented CRM fields](../failure-modes/undocumented-crm-fields.md)
+  - Listen for: [Automation changes made without testing](../failure-modes/untested-automation-changes.md), [Undocumented CRM fields](../failure-modes/undocumented-crm-fields.md), [AI follows instructions hidden in customer text](../failure-modes/ai-follows-instructions-in-customer-text.md)
 - **SYS-Q13** How many RevOps people support how many AEs, who do they report to, and do they control
   the tools they run? (Ratios and reporting lines: [RevOps team design](revops-team-design.md).)
   - Listen for: [Automation changes made without testing](../failure-modes/untested-automation-changes.md)
