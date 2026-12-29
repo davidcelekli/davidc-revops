@@ -1093,6 +1093,10 @@
     "ho_redash_no_calls": "the check cites the page for context; it grades an option of the skill, not the page's description"
    }
   },
+  "failure-modes/53-week-year-compared-as-52.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-29, after the simulated worlds were built: no world plants it, so no answer key grades it yet. The audit asks RPT-Q13 and settles it from what the team answers."
+  },
   "failure-modes/account-hierarchy-missing.md": {
    "status": "tested",
    "grades": "flag",
@@ -1129,6 +1133,10 @@
     }
    ],
    "reason": "Whether each agent has an owner and a review rule is in no export a skill reads; the audit asks."
+  },
+  "failure-modes/ai-follows-instructions-in-customer-text.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-29, after the simulated worlds were built: no world plants it, so no answer key grades it yet. The audit asks SYS-Q08 and settles it from what the team answers."
   },
   "failure-modes/ai-sdr-without-baseline.md": {
    "status": "tested",
@@ -1226,6 +1234,10 @@
      "cited": true
     }
    ]
+  },
+  "failure-modes/commitments-and-notice-dates-untracked.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-29, after the simulated worlds were built: no world plants it, so no answer key grades it yet. The audit asks BIL-Q04 and settles it from what the team answers."
   },
   "failure-modes/comp-change-without-required-steps.md": {
    "status": "audit_interview",
@@ -1343,6 +1355,10 @@
      "cited": true
     }
    ]
+  },
+  "failure-modes/contract-terms-answered-without-clause-evidence.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-29, after the simulated worlds were built: no world plants it, so no answer key grades it yet. The audit asks CWH-Q02 and settles it from what the team answers."
   },
   "failure-modes/custom-deal-without-feasibility-check.md": {
    "status": "tested",
@@ -2448,6 +2464,10 @@
      "cited": true
     }
    ]
+  },
+  "failure-modes/tiered-and-volume-pricing-confused.md": {
+   "status": "not_testable",
+   "reason": "Added on 2026-12-29, after the simulated worlds were built: no world plants it, so no answer key grades it yet. The audit asks CPQ-Q11 and settles it from what the team answers."
   },
   "failure-modes/unassigned-leads.md": {
    "status": "tested",
