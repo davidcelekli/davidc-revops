@@ -24,9 +24,7 @@
   "audit-lower-maturity": [
    "areas/sales.md"
   ],
-  "audit-resource-priority": [
-   "templates/revops-intake-and-prioritisation.md"
-  ],
+  "audit-resource-priority": [],
   "auto-support-ack": [
    "metrics/first-response-time.md",
    "metrics/sla-compliance-rate.md"
@@ -357,12 +355,12 @@
  "limit": 10,
  "schema": "revops-bench.search-recall.v1",
  "totals": {
-  "mrr": 0.617,
-  "page_recall": 0.807,
-  "page_recall_top5": 0.69,
+  "mrr": 0.611,
+  "page_recall": 0.802,
+  "page_recall_top5": 0.679,
   "pages": 187,
-  "pages_found": 151,
-  "pages_found_top5": 129,
+  "pages_found": 150,
+  "pages_found_top5": 127,
   "questions": 106,
   "questions_complete": 75
  }

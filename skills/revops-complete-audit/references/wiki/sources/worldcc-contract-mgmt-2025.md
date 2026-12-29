@@ -21,6 +21,7 @@ A whitepaper landing page by Sally Guyer and Tim Cummins of World Commerce & Con
 ## What it supports
 
 - Average value erosion from contracts is 8.6%; the best performers lose about 3% and the worst 15% or more.
+- Missed entitlements are among the causes of erosion it lists, and contract data sits in 24 different systems on average.
 
 ## Limits and bias
 

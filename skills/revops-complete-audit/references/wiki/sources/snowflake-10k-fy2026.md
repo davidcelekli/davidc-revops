@@ -26,6 +26,7 @@ Snowflake's annual report filed with the US SEC.
 - RPO was about $9.8B at Jan 31, 2026; about 46% expected to be recognised in the next 12 months based on historical consumption patterns
 - Weighted-average remaining life of capacity contracts was 2.7 years at Jan 31, 2026
 - Customers typically sign capacity arrangements of one to four years, or consume on-demand billed monthly in arrears
+- Capacity contracts are generally non-cancellable during the term, except for material breach
 - Customers may roll over unused capacity, generally upon purchase of additional capacity at renewal; company says deferred revenue is not a meaningful indicator of future revenue
 - Consumption for most customers accelerates over the term and often exceeds initial commitment; customers can amend to buy more capacity or renew early
 - RPO excludes on-demand arrangements and certain time-and-materials contracts billed in arrears

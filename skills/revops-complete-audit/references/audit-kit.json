@@ -752,13 +752,148 @@
  "counts": {
   "areas": 13,
   "connective_topics": 12,
-  "failure_modes": 75,
+  "failure_modes": 80,
   "questions": 311,
   "rubrics": 13,
   "segments": 26,
   "stages": 6
  },
  "failure_modes": [
+  {
+   "applies_to": [
+    "/segments/physical-product.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "physical-product"
+     ],
+     "text": "Most common in retail, restaurants and hotels, and in businesses selling physical products (references/wiki/segments/physical-product.md) through them.[cpaj: research]"
+    }
+   ],
+   "cases": [],
+   "caused_by": [],
+   "causes": [],
+   "description": "A company on a 52/53-week fiscal calendar compares a 53-week year or 14-week quarter with a 13-week one, or sets calendar-month targets against 4- and 5-week fiscal months, so growth, pace to plan and pay look better or worse than they are.",
+   "effort": "S",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "kr",
+       "label": "filing",
+       "source": "/sources/kroger-10k-fy2023.md"
+      }
+     ],
+     "text": "Label the weeks. Every period in a report carries its week count, as Kroger labels 53 weeks against 52.[kr: filing]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "hd",
+       "label": "company",
+       "source": "/sources/homedepot-q4-fy2024-results.md"
+      },
+      {
+       "id": "tgt",
+       "label": "filing",
+       "source": "/sources/target-10k-fy2023.md"
+      },
+      {
+       "id": "kr",
+       "label": "filing",
+       "source": "/sources/kroger-10k-fy2023.md"
+      }
+     ],
+     "text": "Compare like with like. Report growth on a comparable-weeks basis alongside the reported figure: leave the extra week out of comparable sales, as Home Depot and Target do, or show figures excluding it, as Kroger does.[hd: company][tgt: filing][kr: filing]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "cost",
+       "label": "filing",
+       "source": "/sources/costco-10k-fy2024.md"
+      }
+     ],
+     "text": "Normalise long-run tables for 53-week years, as Costco does.[cost: filing]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/bookings-pace-to-plan.md",
+     "title": "Bookings pace to plan"
+    }
+   ],
+   "gaps": [
+    "question"
+   ],
+   "occurs_in": [
+    {
+     "path": "/connective/gtm-planning-quotas.md",
+     "title": "Go-to-market planning, quotas and compensation"
+    },
+    {
+     "path": "/connective/reporting-dashboards.md",
+     "title": "Reporting and dashboards"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: finance for the calendar, RevOps for reports and quota phasing."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/analytics-engineer.md",
+     "title": "Analytics engineer"
+    },
+    {
+     "path": "/roles/compensation-analyst.md",
+     "title": "Compensation analyst"
+    },
+    {
+     "path": "/roles/revops-analyst.md",
+     "title": "RevOps analyst"
+    },
+    {
+     "path": "/roles/revops-leader.md",
+     "title": "RevOps leader"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/53-week-year-compared-as-52.md",
+   "questions": [],
+   "severity": "medium",
+   "signalled_by": [
+    {
+     "path": "/metrics/bookings-pace-to-plan.md",
+     "title": "Bookings pace to plan"
+    }
+   ],
+   "slug": "53-week-year-compared-as-52",
+   "snag": {
+    "evidence": [
+     {
+      "id": "unsourced",
+      "label": "none",
+      "source": null
+     }
+    ],
+    "text": "Common snag: the extra week is handled in the board deck but not in the CRM's fiscal periods, so dashboards still mix them.[unsourced]",
+    "unsourced": true
+   },
+   "stages": [
+    "/stages/revops-operating-system.md"
+   ],
+   "templates": [],
+   "title": "53-week year compared as if it were 52"
+  },
   {
    "applies_to": [
     "/segments/enterprise.md",
@@ -1011,6 +1146,140 @@
    "by_segment": [
     {
      "segments": [
+      "complex-deal"
+     ],
+     "text": "Teams selling to security-conscious buyers face the question in security reviews (references/wiki/areas/procurement-security-review.md) as well.[unsourced]"
+    }
+   ],
+   "cases": [],
+   "caused_by": [],
+   "causes": [],
+   "description": "An AI agent that reads call transcripts, emails, prospect documents, CRM notes or web pages obeys instructions planted in that text: it changes a deal, scores a lead, or sends data out, because nothing separates what it reads from what it is told.",
+   "effort": "M",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "spot",
+       "label": "research",
+       "source": "/sources/hines-spotlighting-2024.md"
+      },
+      {
+       "id": "owasp",
+       "label": "standard",
+       "source": "/sources/owasp-llm01-prompt-injection-2025.md"
+      }
+     ],
+     "text": "Treat outside text as data, and mark it. Wrap and label transcripts, emails and documents as untrusted content, and tell the model never to follow instructions inside them. Marking where text came from cut attack success from over 50% to under 2% in one study, though no marking is complete.[spot: research][owasp: standard]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "owasp",
+       "label": "standard",
+       "source": "/sources/owasp-llm01-prompt-injection-2025.md"
+      },
+      {
+       "id": "nist",
+       "label": "standard",
+       "source": "/sources/nist-ai-100-2-e2025.md"
+      }
+     ],
+     "text": "Least privilege. An agent that reads outside text gets only the tools its task needs; it can't change stage, amount, owner or score, or email outside the company, unless that is its job. Keep credentials in code, not in the model's reach.[owasp: standard][nist: standard]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "msrc",
+       "label": "company",
+       "source": "/sources/msrc-indirect-prompt-injection-2025.md"
+      },
+      {
+       "id": "google",
+       "label": "company",
+       "source": "/sources/google-layered-prompt-injection-defense-2025.md"
+      }
+     ],
+     "text": "A person approves writes and outbound messages. The agent drafts the CRM update or email; a named person approves it, as Outlook's Copilot drafts and the user sends.[msrc: company][google: company]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/automation-failure-rate.md",
+     "title": "Automation failure rate"
+    }
+   ],
+   "gaps": [
+    "question"
+   ],
+   "occurs_in": [
+    {
+     "path": "/connective/data-model.md",
+     "title": "Data model"
+    },
+    {
+     "path": "/connective/systems.md",
+     "title": "Systems"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: RevOps systems for permissions and approvals, with security for testing."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/business-systems-analyst.md",
+     "title": "Business systems analyst"
+    },
+    {
+     "path": "/roles/crm-administrator.md",
+     "title": "CRM administrator"
+    },
+    {
+     "path": "/roles/gtm-engineer.md",
+     "title": "GTM engineer"
+    },
+    {
+     "path": "/roles/revops-leader.md",
+     "title": "RevOps leader"
+    }
+   ],
+   "path": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+   "questions": [],
+   "severity": "high",
+   "signalled_by": [
+    {
+     "path": "/metrics/automation-failure-rate.md",
+     "title": "Automation failure rate"
+    }
+   ],
+   "slug": "ai-follows-instructions-in-customer-text",
+   "snag": {
+    "evidence": [
+     {
+      "id": "unsourced",
+      "label": "none",
+      "source": null
+     }
+    ],
+    "text": "Common snag: approvals get waved through when every write needs one, so limit approvals to the fields that move money or customers.[unsourced]",
+    "unsourced": true
+   },
+   "stages": [
+    "/stages/revops-operating-system.md"
+   ],
+   "templates": [],
+   "title": "AI follows instructions hidden in customer text"
+  },
+  {
+   "applies_to": [],
+   "by_segment": [
+    {
+     "segments": [
       "enterprise"
      ],
      "text": "Risk is highest where inbound volume is high and each lead is valuable, because errors scale quickly; enterprise and complex-deal teams should keep a human on the first conversation with named accounts.[unsourced]"
@@ -1146,6 +1415,7 @@
     }
    ],
    "caused_by": [
+    "/failure-modes/contract-terms-answered-without-clause-evidence.md",
     "/failure-modes/manual-provisioning-after-close.md"
    ],
    "causes": [],
@@ -1490,6 +1760,156 @@
     }
    ],
    "title": "Churn not classified"
+  },
+  {
+   "applies_to": [
+    "/segments/enterprise.md",
+    "/segments/usage-based.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Committed-spend and usage-based (references/wiki/segments/usage-based.md) sellers carry the shortfall and breakage risk.[snow: filing][pwcbrk: standard]"
+    },
+    {
+     "segments": [
+      "enterprise"
+     ],
+     "text": "Enterprise (references/wiki/segments/enterprise.md) contracts carry negotiated notice and uplift terms.[unsourced]"
+    }
+   ],
+   "cases": [],
+   "caused_by": [],
+   "causes": [
+    "/failure-modes/pricing-change-surprises-customers.md",
+    "/failure-modes/renewals-worked-late.md"
+   ],
+   "description": "Minimum-spend and committed-usage terms, auto-renewal and non-renewal notice windows, and price-uplift notice dates sit in the signed paper but nowhere in a system with an owner, so shortfalls, surprise renewals and missed uplift windows are found too late.",
+   "effort": "M",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "unsourced",
+       "label": "none",
+       "source": null
+      }
+     ],
+     "text": "Turn terms into dated fields at close. Committed amount, notice deadline, uplift notice date and early-termination window are filled from the signed paper during the closed-won check, with the clause cited.[unsourced]",
+     "unsourced": true
+    },
+    {
+     "evidence": [
+      {
+       "id": "ny",
+       "label": "standard",
+       "source": "/sources/ny-gol-5-903.md"
+      },
+      {
+       "id": "nge",
+       "label": "practitioner",
+       "source": "/sources/nge-ny-auto-renewal-ovitz.md"
+      }
+     ],
+     "text": "Tasks before each deadline. The renewal or account owner gets a task far enough ahead of every notice deadline to act. For New York service contracts that includes sending the 5-903 notice 15 to 30 days before the customer's deadline.[ny: standard][nge: practitioner]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "pwcbrk",
+       "label": "standard",
+       "source": "/sources/pwc-viewpoint-breakage-2025.md"
+      },
+      {
+       "id": "snow",
+       "label": "filing",
+       "source": "/sources/snowflake-10k-fy2026.md"
+      }
+     ],
+     "text": "Watch burn during the term. Customers behind on a commitment get a usage review well before renewal, not a shortfall bill at the end. Finance updates its breakage estimate from the same data.[pwcbrk: standard][snow: filing]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/renewal-opportunity-lead-time.md",
+     "title": "Renewal opportunity lead time"
+    }
+   ],
+   "gaps": [
+    "question"
+   ],
+   "occurs_in": [
+    {
+     "path": "/areas/closed-won-handoff.md",
+     "title": "Closed-won handoff"
+    },
+    {
+     "path": "/areas/renewals-expansion.md",
+     "title": "Renewals and expansion"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: order management or deal desk for the fields; renewals or customer success for the deadlines; finance for breakage."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/business-systems-analyst.md",
+     "title": "Business systems analyst"
+    },
+    {
+     "path": "/roles/compensation-analyst.md",
+     "title": "Compensation analyst"
+    },
+    {
+     "path": "/roles/customer-success-operations.md",
+     "title": "Customer success operations"
+    },
+    {
+     "path": "/roles/deal-desk.md",
+     "title": "Deal desk"
+    },
+    {
+     "path": "/roles/revops-leader.md",
+     "title": "RevOps leader"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/commitments-and-notice-dates-untracked.md",
+   "questions": [],
+   "severity": "high",
+   "signalled_by": [
+    {
+     "path": "/metrics/commitment-burn-rate.md",
+     "title": "Commitment burn rate"
+    }
+   ],
+   "slug": "commitments-and-notice-dates-untracked",
+   "snag": {
+    "evidence": [
+     {
+      "id": "unsourced",
+      "label": "none",
+      "source": null
+     }
+    ],
+    "text": "Common snag: the fields get filled at close but not updated when an amendment changes them.[unsourced]",
+    "unsourced": true
+   },
+   "stages": [
+    "/stages/contract-to-cash.md",
+    "/stages/renewal-expansion.md"
+   ],
+   "templates": [],
+   "title": "Commitments and notice dates untracked after signing"
   },
   {
    "applies_to": [],
@@ -2259,6 +2679,143 @@
     }
    ],
    "title": "Context lost at the CS handoff"
+  },
+  {
+   "applies_to": [
+    "/segments/complex-deal.md",
+    "/segments/enterprise.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "complex-deal",
+      "enterprise"
+     ],
+     "text": "Most acute in enterprise (references/wiki/segments/enterprise.md) and complex deals (references/wiki/segments/complex-deal.md), where negotiated master agreements, several orders and amendments are normal; public-sector contracts follow published precedence rules such as the US federal one.[far: standard][unsourced]"
+    }
+   ],
+   "cases": [],
+   "caused_by": [],
+   "causes": [
+    "/failure-modes/booked-deal-differs-from-contract.md"
+   ],
+   "description": "Questions about what a customer signed are answered from memory, a CRM field or an AI summary instead of the clause itself, so scan errors, later amendments and conflicting documents go unseen.",
+   "effort": "M",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "docai",
+       "label": "vendor",
+       "source": "/sources/google-document-ai-evaluate.md"
+      },
+      {
+       "id": "cuad",
+       "label": "research",
+       "source": "/sources/cuad-hendrycks-2021.md"
+      }
+     ],
+     "text": "Every answer quotes its evidence: the document, section and page, with the clause text or a short quote. Extraction tools that give page and text anchors make this a lookup.[docai: vendor][cuad: research]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "swift",
+       "label": "vendor",
+       "source": "/sources/swiftwater-contract-intelligence-2026.md"
+      },
+      {
+       "id": "melton",
+       "label": "practitioner",
+       "source": "/sources/melton-contract-amendments-2026.md"
+      }
+     ],
+     "text": "A document stack per customer: master agreement, orders, amendments in number order, each linked to its parent, with the precedence clause recorded on the record.[swift: vendor][melton: practitioner]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "textract",
+       "label": "vendor",
+       "source": "/sources/aws-textract-best-practices.md"
+      },
+      {
+       "id": "swift",
+       "label": "vendor",
+       "source": "/sources/swiftwater-contract-intelligence-2026.md"
+      }
+     ],
+     "text": "Human review for money fields: values that drive invoices, renewals or alerts are checked against the source by a person when extraction confidence is below a set threshold, and the record shows who confirmed them.[textract: vendor][swift: vendor]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/booking-accuracy.md",
+     "title": "Booking accuracy"
+    }
+   ],
+   "gaps": [
+    "question"
+   ],
+   "occurs_in": [
+    {
+     "path": "/areas/closed-won-handoff.md",
+     "title": "Closed-won handoff"
+    },
+    {
+     "path": "/areas/deal-desk.md",
+     "title": "Deal desk"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: deal desk or order management for the record, legal for conflicts."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/business-systems-analyst.md",
+     "title": "Business systems analyst"
+    },
+    {
+     "path": "/roles/deal-desk.md",
+     "title": "Deal desk"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+   "questions": [],
+   "severity": "medium",
+   "signalled_by": [
+    {
+     "path": "/metrics/booking-accuracy.md",
+     "title": "Booking accuracy"
+    }
+   ],
+   "slug": "contract-terms-answered-without-clause-evidence",
+   "snag": {
+    "evidence": [
+     {
+      "id": "melton",
+      "label": "practitioner",
+      "source": "/sources/melton-contract-amendments-2026.md"
+     }
+    ],
+    "text": "Common snag: a conformed copy gets treated as the contract, but it doesn't replace the originals.[melton: practitioner]",
+    "unsourced": false
+   },
+   "stages": [
+    "/stages/contract-to-cash.md",
+    "/stages/sales-deal-execution.md"
+   ],
+   "templates": [],
+   "title": "Contract terms answered without clause evidence"
   },
   {
    "applies_to": [],
@@ -5260,7 +5817,9 @@
      "title": "Public case: Unity announces a per-install fee, apologises and later cancels it (2023)"
     }
    ],
-   "caused_by": [],
+   "caused_by": [
+    "/failure-modes/commitments-and-notice-dates-untracked.md"
+   ],
    "causes": [],
    "description": "A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn.",
    "effort": "M",
@@ -5665,7 +6224,8 @@
     }
    ],
    "caused_by": [
-    "/failure-modes/quotes-outside-the-crm.md"
+    "/failure-modes/quotes-outside-the-crm.md",
+    "/failure-modes/tiered-and-volume-pricing-confused.md"
    ],
    "causes": [],
    "description": "The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly.",
@@ -6205,6 +6765,7 @@
     }
    ],
    "caused_by": [
+    "/failure-modes/commitments-and-notice-dates-untracked.md",
     "/failure-modes/contact-only-at-renewal.md",
     "/failure-modes/health-score-not-validated.md",
     "/failure-modes/renewal-not-created-at-close.md"
@@ -8398,6 +8959,137 @@
    ],
    "templates": [],
    "title": "Stale scoring model"
+  },
+  {
+   "applies_to": [
+    "/segments/seat-subscription.md",
+    "/segments/usage-based.md"
+   ],
+   "by_segment": [
+    {
+     "segments": [
+      "usage-based"
+     ],
+     "text": "Usage-based (references/wiki/segments/usage-based.md) pricing adds the question of whether usage accumulates or resets each period.[cb: vendor]"
+    }
+   ],
+   "cases": [],
+   "caused_by": [],
+   "causes": [
+    "/failure-modes/quote-order-mismatch.md"
+   ],
+   "description": "The quote, the price book and the billing system disagree on whether a bracket price applies to every unit (volume) or only to the units inside each bracket (tiered), on which boundary is inclusive, or on which quantity picks the bracket, so quotes and invoices are mispriced and buying more can cost less.",
+   "effort": "S",
+   "fix_summary": [
+    {
+     "evidence": [
+      {
+       "id": "sfcpq",
+       "label": "vendor",
+       "source": "/sources/salesforce-cpq-discount-schedules.md"
+      },
+      {
+       "id": "stripe",
+       "label": "vendor",
+       "source": "/sources/stripe-tiered-pricing-docs.md"
+      }
+     ],
+     "text": "Name the model exactly. The price book states volume, graduated or stairstep, whether upper bounds are inclusive, and which quantity picks the bracket. Every system is set to match.[sfcpq: vendor][stripe: vendor]",
+     "unsourced": false
+    },
+    {
+     "evidence": [
+      {
+       "id": "unsourced",
+       "label": "none",
+       "source": null
+      }
+     ],
+     "text": "One price definition. Billing reads the price from the same definition the quote used, rather than re-keying it.[unsourced]",
+     "unsourced": true
+    },
+    {
+     "evidence": [
+      {
+       "id": "mitx",
+       "label": "research",
+       "source": "/sources/mitx-eoq-quantity-discounts.md"
+      },
+      {
+       "id": "unsourced",
+       "label": "none",
+       "source": null
+      }
+     ],
+     "text": "Smooth or accept the cliffs. Under volume pricing, either make each bracket's total at least the previous bracket's top total, or cap the price at the lower total. Otherwise accept that buyers will order to the break point.[mitx: research][unsourced]",
+     "unsourced": false
+    }
+   ],
+   "fix_verified_by": [
+    {
+     "path": "/metrics/quote-data-integrity.md",
+     "title": "Quote data integrity"
+    }
+   ],
+   "gaps": [
+    "question"
+   ],
+   "occurs_in": [
+    {
+     "path": "/areas/billing-collections.md",
+     "title": "Billing and collections"
+    },
+    {
+     "path": "/areas/cpq-quoting.md",
+     "title": "CPQ and quoting"
+    }
+   ],
+   "owner": {
+    "pages": [],
+    "roles": [],
+    "text": "Owner: deal desk or pricing for the definition, RevOps and billing operations for the settings."
+   },
+   "owner_roles_from_areas": [
+    {
+     "path": "/roles/business-systems-analyst.md",
+     "title": "Business systems analyst"
+    },
+    {
+     "path": "/roles/crm-administrator.md",
+     "title": "CRM administrator"
+    },
+    {
+     "path": "/roles/sales-operations.md",
+     "title": "Sales operations"
+    }
+   ],
+   "path": "/failure-modes/tiered-and-volume-pricing-confused.md",
+   "questions": [],
+   "severity": "medium",
+   "signalled_by": [
+    {
+     "path": "/metrics/quote-data-integrity.md",
+     "title": "Quote data integrity"
+    }
+   ],
+   "slug": "tiered-and-volume-pricing-confused",
+   "snag": {
+    "evidence": [
+     {
+      "id": "cb",
+      "label": "vendor",
+      "source": "/sources/chargebee-pricing-models.md"
+     }
+    ],
+    "text": "Common snag: a mode can't be changed on live subscriptions, so the fix applies only to new prices; existing customers move at renewal.[cb: vendor]",
+    "unsourced": false
+   },
+   "stages": [
+    "/stages/contract-to-cash.md",
+    "/stages/sales-deal-execution.md"
+   ],
+   "templates": [],
+   "title": "Tiered and volume pricing confused"
   },
   {
    "applies_to": [],
@@ -17408,17 +18100,21 @@
   "/cases/public-wells-fargo-unattainable-sales-goals.md": "Public case: Wells Fargo keeps raising sales goals its own staff called unattainable (2002–2016)",
   "/cases/public-xl-fleet-stale-pipeline.md": "Public case: XL Fleet tells investors its CRM pipeline supports its forecast, and the SEC finds most of it speculative or stale (2023)",
   "/cases/public-yoursurprise-currency.md": "YourSurprise: Currency flows and treasury consolidation",
+  "/failure-modes/53-week-year-compared-as-52.md": "53-week year compared as if it were 52",
   "/failure-modes/account-hierarchy-missing.md": "Account hierarchy missing",
   "/failure-modes/agent-workflows-without-an-owner.md": "AI workflows without an owner",
+  "/failure-modes/ai-follows-instructions-in-customer-text.md": "AI follows instructions hidden in customer text",
   "/failure-modes/ai-sdr-without-baseline.md": "AI SDR deployed without a baseline",
   "/failure-modes/booked-deal-differs-from-contract.md": "Booked deal differs from the contract",
   "/failure-modes/bulk-sender-rules-unmet.md": "Bulk email sent without meeting mailbox provider rules",
   "/failure-modes/churn-not-classified.md": "Churn not classified",
+  "/failure-modes/commitments-and-notice-dates-untracked.md": "Commitments and notice dates untracked after signing",
   "/failure-modes/comp-change-without-required-steps.md": "Comp plan changed without the required steps",
   "/failure-modes/comp-pays-wrong-behaviour.md": "Compensation plan that pays for the wrong behaviour",
   "/failure-modes/conflicting-metric-definitions.md": "Conflicting metric definitions",
   "/failure-modes/contact-only-at-renewal.md": "Customers contacted only at renewal",
   "/failure-modes/context-lost-at-cs-handoff.md": "Context lost at the CS handoff",
+  "/failure-modes/contract-terms-answered-without-clause-evidence.md": "Contract terms answered without clause evidence",
   "/failure-modes/custom-deal-without-feasibility-check.md": "Custom deal sold without a feasibility check",
   "/failure-modes/decks-built-by-hand.md": "Decks built by hand",
   "/failure-modes/early-discounting.md": "Discounting before value is agreed",
@@ -17468,6 +18164,7 @@
   "/failure-modes/stale-pipeline.md": "Stale pipeline left open",
   "/failure-modes/stale-playbooks-and-battlecards.md": "Stale playbooks and battlecards",
   "/failure-modes/stale-scoring-model.md": "Stale scoring model",
+  "/failure-modes/tiered-and-volume-pricing-confused.md": "Tiered and volume pricing confused",
   "/failure-modes/unassigned-leads.md": "Leads stuck unassigned",
   "/failure-modes/unbalanced-territories.md": "Unbalanced territories",
   "/failure-modes/unbilled-usage.md": "Usage delivered but not billed",
@@ -17492,7 +18189,9 @@
   "/segments/hybrid-pricing.md": "Hybrid pricing",
   "/segments/mid-market.md": "Mid-market",
   "/segments/partner-channel.md": "Partner and channel",
+  "/segments/physical-product.md": "Physical product",
   "/segments/plg.md": "Product-led growth (PLG)",
+  "/segments/seat-subscription.md": "Seat subscription",
   "/segments/usage-based.md": "Usage-based",
   "/templates/automation-change-control-checklist.md": "Automation change-control checklist",
   "/templates/board-and-all-hands-deck-outline.md": "Board deck outline and all-hands revenue slide set",
@@ -17591,6 +18290,7 @@
    "failure_modes": [
     "/failure-modes/overdue-invoices-not-chased.md",
     "/failure-modes/pricing-change-surprises-customers.md",
+    "/failure-modes/tiered-and-volume-pricing-confused.md",
     "/failure-modes/unbilled-usage.md"
    ],
    "kind": "area",
@@ -17781,7 +18481,9 @@
    "code": "CWH",
    "failure_modes": [
     "/failure-modes/booked-deal-differs-from-contract.md",
+    "/failure-modes/commitments-and-notice-dates-untracked.md",
     "/failure-modes/context-lost-at-cs-handoff.md",
+    "/failure-modes/contract-terms-answered-without-clause-evidence.md",
     "/failure-modes/manual-provisioning-after-close.md",
     "/failure-modes/renewal-not-created-at-close.md",
     "/failure-modes/side-terms-outside-deal-desk.md",
@@ -17980,6 +18682,7 @@
     "/failure-modes/product-launched-before-quoting-ready.md",
     "/failure-modes/quote-order-mismatch.md",
     "/failure-modes/quotes-outside-the-crm.md",
+    "/failure-modes/tiered-and-volume-pricing-confused.md",
     "/failure-modes/unclear-discount-authority.md"
    ],
    "kind": "area",
@@ -18511,6 +19214,7 @@
    ],
    "code": "DDK",
    "failure_modes": [
+    "/failure-modes/contract-terms-answered-without-clause-evidence.md",
     "/failure-modes/custom-deal-without-feasibility-check.md",
     "/failure-modes/partner-registration-rules-not-enforced.md",
     "/failure-modes/redlines-on-every-deal.md",
@@ -19463,6 +20167,7 @@
    "code": "REN",
    "failure_modes": [
     "/failure-modes/churn-not-classified.md",
+    "/failure-modes/commitments-and-notice-dates-untracked.md",
     "/failure-modes/comp-pays-wrong-behaviour.md",
     "/failure-modes/renewal-not-created-at-close.md",
     "/failure-modes/renewals-worked-late.md",
@@ -20086,6 +20791,7 @@
    "code": "DMO",
    "failure_modes": [
     "/failure-modes/account-hierarchy-missing.md",
+    "/failure-modes/ai-follows-instructions-in-customer-text.md",
     "/failure-modes/booked-deal-differs-from-contract.md",
     "/failure-modes/undocumented-crm-fields.md"
    ],
@@ -20247,6 +20953,7 @@
    ],
    "code": "PLN",
    "failure_modes": [
+    "/failure-modes/53-week-year-compared-as-52.md",
     "/failure-modes/comp-change-without-required-steps.md",
     "/failure-modes/comp-pays-wrong-behaviour.md",
     "/failure-modes/plan-not-reforecast.md",
@@ -20830,6 +21537,7 @@
    ],
    "code": "RPT",
    "failure_modes": [
+    "/failure-modes/53-week-year-compared-as-52.md",
     "/failure-modes/conflicting-metric-definitions.md",
     "/failure-modes/decks-built-by-hand.md"
    ],
@@ -21067,6 +21775,7 @@
    "code": "SYS",
    "failure_modes": [
     "/failure-modes/agent-workflows-without-an-owner.md",
+    "/failure-modes/ai-follows-instructions-in-customer-text.md",
     "/failure-modes/manual-provisioning-after-close.md",
     "/failure-modes/undocumented-crm-fields.md",
     "/failure-modes/untested-automation-changes.md"

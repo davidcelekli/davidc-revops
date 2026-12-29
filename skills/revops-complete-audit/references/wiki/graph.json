@@ -1350,6 +1350,19 @@
       ]
     },
     {
+      "path": "/failure-modes/53-week-year-compared-as-52.md",
+      "type": "Failure Mode",
+      "title": "53-week year compared as if it were 52",
+      "description": "A company on a 52/53-week fiscal calendar compares a 53-week year or 14-week quarter with a 13-week one, or sets calendar-month targets against 4- and 5-week fiscal months, so growth, pace to plan and pay look better or worse than they are.",
+      "status": "draft",
+      "tags": [
+        "reporting",
+        "planning",
+        "fiscal-calendar",
+        "retail"
+      ]
+    },
+    {
       "path": "/failure-modes/account-hierarchy-missing.md",
       "type": "Failure Mode",
       "title": "Account hierarchy missing",
@@ -1370,6 +1383,20 @@
         "revops-team",
         "ai",
         "automation"
+      ]
+    },
+    {
+      "path": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "type": "Failure Mode",
+      "title": "AI follows instructions hidden in customer text",
+      "description": "An AI agent that reads call transcripts, emails, prospect documents, CRM notes or web pages obeys instructions planted in that text: it changes a deal, scores a lead, or sends data out, because nothing separates what it reads from what it is told.",
+      "status": "draft",
+      "tags": [
+        "systems",
+        "ai",
+        "automation",
+        "security",
+        "prompt-injection"
       ]
     },
     {
@@ -1418,6 +1445,20 @@
         "renewals",
         "retention",
         "customer-success"
+      ]
+    },
+    {
+      "path": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "type": "Failure Mode",
+      "title": "Commitments and notice dates untracked after signing",
+      "description": "Minimum-spend and committed-usage terms, auto-renewal and non-renewal notice windows, and price-uplift notice dates sit in the signed paper but nowhere in a system with an owner, so shortfalls, surprise renewals and missed uplift windows are found too late.",
+      "status": "draft",
+      "tags": [
+        "closed-won",
+        "renewals",
+        "contracts",
+        "billing",
+        "usage"
       ]
     },
     {
@@ -1477,6 +1518,20 @@
         "onboarding",
         "customer-success",
         "handoff"
+      ]
+    },
+    {
+      "path": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "type": "Failure Mode",
+      "title": "Contract terms answered without clause evidence",
+      "description": "Questions about what a customer signed are answered from memory, a CRM field or an AI summary instead of the clause itself, so scan errors, later amendments and conflicting documents go unseen.",
+      "status": "draft",
+      "tags": [
+        "closed-won",
+        "deal-desk",
+        "contracts",
+        "order-management",
+        "ai"
       ]
     },
     {
@@ -2032,6 +2087,19 @@
       "status": "stable",
       "tags": [
         "lead-lifecycle"
+      ]
+    },
+    {
+      "path": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "type": "Failure Mode",
+      "title": "Tiered and volume pricing confused",
+      "description": "The quote, the price book and the billing system disagree on whether a bracket price applies to every unit (volume) or only to the units inside each bracket (tiered), on which boundary is inclusive, or on which quantity picks the bracket, so quotes and invoices are mispriced and buying more can cost less.",
+      "status": "draft",
+      "tags": [
+        "cpq",
+        "pricing",
+        "billing",
+        "quoting"
       ]
     },
     {
@@ -4888,6 +4956,17 @@
       ]
     },
     {
+      "path": "/sources/aws-textract-best-practices.md",
+      "type": "Source",
+      "title": "Amazon Textract: best practices",
+      "description": "AWS documentation on confidence scores and human review for extracted document text (undated).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/baehre-2022-jams-nps-sales-growth.md",
       "type": "Source",
       "title": "Baehre et al.: The use of Net Promoter Score to predict sales growth (2022)",
@@ -5290,6 +5369,18 @@
       ]
     },
     {
+      "path": "/sources/ca-automatic-renewal-law.md",
+      "type": "Source",
+      "title": "California Automatic Renewal Law (Bus. & Prof. Code 17600-17606)",
+      "description": "California's consumer auto-renewal statute, as amended by AB 2863 for contracts from 1 July 2025.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/ca-labor-code-2751.md",
       "type": "Source",
       "title": "California: Labor Code section 2751 (commission contracts)",
@@ -5386,6 +5477,18 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/chargebee-pricing-models.md",
+      "type": "Source",
+      "title": "Chargebee: pricing models for plans, add-ons and charges",
+      "description": "Chargebee knowledge-base page and API reference on its six pricing models (undated).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq",
+        "pricing"
       ]
     },
     {
@@ -5872,6 +5975,30 @@
       ]
     },
     {
+      "path": "/sources/costco-10k-fy2024.md",
+      "type": "Source",
+      "title": "Costco: Form 10-K for fiscal 2024",
+      "description": "Costco's annual report for the 52-week year after its 53-week fiscal 2023 (filed 9 October 2024).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting",
+        "fiscal-calendar"
+      ]
+    },
+    {
+      "path": "/sources/cpa-journal-52-53-week-2022.md",
+      "type": "Source",
+      "title": "The CPA Journal: how long is a year? 52/53-week reporting conventions",
+      "description": "Filzen, Hartt and Hyatt on the use and effects of 52/53-week fiscal years (March 2022).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting",
+        "fiscal-calendar"
+      ]
+    },
+    {
       "path": "/sources/crayon-ci-2024.md",
       "type": "Source",
       "title": "Crayon: state of competitive intelligence 2024",
@@ -5963,6 +6090,18 @@
       ]
     },
     {
+      "path": "/sources/crowell-ny-auto-renewal-2021.md",
+      "type": "Source",
+      "title": "Crowell & Moring: New York toughens its laws on automatically renewing contracts",
+      "description": "Law firm alert on New York's 2021 consumer auto-renewal law and how it differs from GOL 5-903 (5 January 2021).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/crtc-casl-faq.md",
       "type": "Source",
       "title": "CRTC: Canada's anti-spam legislation FAQ and the Act",
@@ -6005,6 +6144,17 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/cuad-hendrycks-2021.md",
+      "type": "Source",
+      "title": "CUAD: the Contract Understanding Atticus Dataset",
+      "description": "Hendrycks et al.'s lawyer-labelled dataset of clause types in commercial contracts (NeurIPS 2021).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
       ]
     },
     {
@@ -6345,6 +6495,18 @@
       ]
     },
     {
+      "path": "/sources/ecfr-26-cfr-1-441-2.md",
+      "type": "Source",
+      "title": "26 CFR 1.441-2: election of a 52-53 week taxable year",
+      "description": "US Treasury regulation on fiscal years of 52 to 53 weeks (eCFR text current to December 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting",
+        "fiscal-calendar"
+      ]
+    },
+    {
       "path": "/sources/echai-hybrid-comp.md",
       "type": "Source",
       "title": "How the best companies pay reps in a hybrid or product-led motion",
@@ -6444,6 +6606,17 @@
       "tags": [
         "source",
         "deal-desk"
+      ]
+    },
+    {
+      "path": "/sources/far-52-215-8-order-of-precedence.md",
+      "type": "Source",
+      "title": "FAR 52.215-8: order of precedence, uniform contract format",
+      "description": "The US Federal Acquisition Regulation clause ranking contract parts when they conflict (October 1997).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
       ]
     },
     {
@@ -6985,6 +7158,18 @@
         "references",
         "marketing",
         "compliance"
+      ]
+    },
+    {
+      "path": "/sources/ftc-negative-option-rule-2026.md",
+      "type": "Source",
+      "title": "FTC: Negative Option Rule restored to its pre-2024 form",
+      "description": "Federal Register final rule conforming the Negative Option Rule to the Eighth Circuit's vacatur of the 2024 click-to-cancel amendments (12 February 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals",
+        "contracts"
       ]
     },
     {
@@ -7813,6 +7998,17 @@
       ]
     },
     {
+      "path": "/sources/google-document-ai-evaluate.md",
+      "type": "Source",
+      "title": "Google Document AI: evaluate performance and the Document reference",
+      "description": "Google Cloud documentation on confidence thresholds and page anchors for extracted fields (undated).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/google-email-sender-guidelines.md",
       "type": "Source",
       "title": "Google: email sender guidelines and FAQ",
@@ -7822,6 +8018,18 @@
         "source",
         "compliance",
         "outbound"
+      ]
+    },
+    {
+      "path": "/sources/google-layered-prompt-injection-defense-2025.md",
+      "type": "Source",
+      "title": "Google: mitigating prompt injection with a layered defence",
+      "description": "Google security blog on the layers it uses against indirect injection in Gemini (13 June 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai",
+        "vendor"
       ]
     },
     {
@@ -7845,6 +8053,17 @@
         "source",
         "research",
         "marketing"
+      ]
+    },
+    {
+      "path": "/sources/greshake-indirect-prompt-injection-2023.md",
+      "type": "Source",
+      "title": "Greshake et al.: compromising LLM-integrated applications with indirect prompt injection",
+      "description": "The arXiv paper that introduced indirect prompt injection (February 2023).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai"
       ]
     },
     {
@@ -8028,6 +8247,17 @@
       ]
     },
     {
+      "path": "/sources/hines-spotlighting-2024.md",
+      "type": "Source",
+      "title": "Hines et al.: defending against indirect prompt injection with spotlighting",
+      "description": "arXiv paper by Microsoft researchers on marking untrusted input so the model knows where it came from (March 2024).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai"
+      ]
+    },
+    {
       "path": "/sources/hockeystack-acv-2025.md",
       "type": "Source",
       "title": "HockeyStack Labs: ACV, sales cycles and sales reps",
@@ -8048,6 +8278,18 @@
       "tags": [
         "source",
         "marketing"
+      ]
+    },
+    {
+      "path": "/sources/homedepot-q4-fy2024-results.md",
+      "type": "Source",
+      "title": "Home Depot: fourth quarter and fiscal 2024 results",
+      "description": "Home Depot's earnings release for the 53-week fiscal 2024, with the extra week's effect (25 February 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting",
+        "fiscal-calendar"
       ]
     },
     {
@@ -8851,6 +9093,17 @@
       ]
     },
     {
+      "path": "/sources/kohler-msa-vs-sow-2026.md",
+      "type": "Source",
+      "title": "Kohler Law: MSA vs SOW, how master agreements and statements of work fit together",
+      "description": "Law firm article on order-of-precedence clauses between master agreements and statements of work (October 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/kpn-works-council-2009-target-threshold.md",
       "type": "Source",
       "title": "KPN Telecom Retail works council v. KPN (The Hague Court of Appeal, 2009)",
@@ -8859,6 +9112,18 @@
       "tags": [
         "source",
         "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/kroger-10k-fy2023.md",
+      "type": "Source",
+      "title": "Kroger: Form 10-K for fiscal 2023",
+      "description": "Kroger's annual report for the 53-week year ended 3 February 2024 (filed 2 April 2024).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting",
+        "fiscal-calendar"
       ]
     },
     {
@@ -9233,6 +9498,17 @@
       ]
     },
     {
+      "path": "/sources/melton-contract-amendments-2026.md",
+      "type": "Source",
+      "title": "Rob Melton: contract amendment best practices",
+      "description": "Attorney's guide to amending agreements without creating conflicting terms (July 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/meritage-field-coverage.md",
       "type": "Source",
       "title": "Meritage Homes: Field coverage and seller incentives source",
@@ -9344,6 +9620,18 @@
       ]
     },
     {
+      "path": "/sources/mitx-eoq-quantity-discounts.md",
+      "type": "Source",
+      "title": "MITx: EOQ extensions, quantity discounts",
+      "description": "MIT supply chain course notes defining all-units and incremental quantity discounts (course run 2015).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq",
+        "pricing"
+      ]
+    },
+    {
       "path": "/sources/mongodb-10k-fy2026.md",
       "type": "Source",
       "title": "MongoDB 10-K (fiscal 2026)",
@@ -9378,6 +9666,30 @@
       ]
     },
     {
+      "path": "/sources/ms-learn-agent-injection-testing-2026.md",
+      "type": "Source",
+      "title": "Microsoft Learn: testing whether an AI agent follows instructions hidden in tool responses",
+      "description": "Microsoft documentation for its Dev Proxy tool on canary tests for indirect injection (December 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai",
+        "vendor"
+      ]
+    },
+    {
+      "path": "/sources/msrc-indirect-prompt-injection-2025.md",
+      "type": "Source",
+      "title": "Microsoft MSRC: how Microsoft defends against indirect prompt injection",
+      "description": "Microsoft Security Response Center blog on where indirect injection comes from and its layered defences (29 July 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai",
+        "vendor"
+      ]
+    },
+    {
       "path": "/sources/murphy-handoff-2026.md",
       "type": "Source",
       "title": "Lincoln Murphy: the handoff is where CS goes to die",
@@ -9397,6 +9709,17 @@
       "tags": [
         "source",
         "planning"
+      ]
+    },
+    {
+      "path": "/sources/nassi-promptware-calendar-2025.md",
+      "type": "Source",
+      "title": "Nassi, Cohen and Yair: promptware attacks against LLM-powered assistants",
+      "description": "arXiv paper showing indirect injection through calendar invites, emails and shared documents against Gemini assistants (August 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai"
       ]
     },
     {
@@ -9458,6 +9781,18 @@
       ]
     },
     {
+      "path": "/sources/nge-ny-auto-renewal-ovitz.md",
+      "type": "Source",
+      "title": "Neal, Gerber & Eisenberg: contract auto-renewals not necessarily automatic",
+      "description": "Law firm note on GOL 5-903 and Ovitz v. Bloomberg (written about 2012, reposted 2018).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/nielsen-annual-marketing-report-2024.md",
       "type": "Source",
       "title": "Nielsen: 2024 Annual Marketing Report (press release)",
@@ -9491,6 +9826,17 @@
       ]
     },
     {
+      "path": "/sources/nist-ai-100-2-e2025.md",
+      "type": "Source",
+      "title": "NIST AI 100-2 E2025: adversarial machine learning taxonomy",
+      "description": "NIST's taxonomy of attacks on AI systems; section 3.4 covers indirect prompt injection (March 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai"
+      ]
+    },
+    {
       "path": "/sources/nist-ai-rmf-1.md",
       "type": "Source",
       "title": "NIST AI Risk Management Framework",
@@ -9499,6 +9845,41 @@
       "tags": [
         "source",
         "framework"
+      ]
+    },
+    {
+      "path": "/sources/nrf-4-5-4-calendar.md",
+      "type": "Source",
+      "title": "NRF: 4-5-4 retail calendar",
+      "description": "The National Retail Federation's 4-5-4 merchandising calendar and its 2026-2028 edition (undated page).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting",
+        "fiscal-calendar"
+      ]
+    },
+    {
+      "path": "/sources/nvd-cve-2025-32711-echoleak.md",
+      "type": "Source",
+      "title": "NVD: CVE-2025-32711 (EchoLeak), AI command injection in Microsoft 365 Copilot",
+      "description": "The US National Vulnerability Database record for the zero-click email injection in Microsoft 365 Copilot (June 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai"
+      ]
+    },
+    {
+      "path": "/sources/ny-gol-5-903.md",
+      "type": "Source",
+      "title": "New York General Obligations Law 5-903",
+      "description": "New York's rule that automatic renewal clauses in service contracts bind a customer only after written notice (undated page).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals",
+        "contracts"
       ]
     },
     {
@@ -9658,6 +10039,17 @@
       ]
     },
     {
+      "path": "/sources/owasp-llm01-prompt-injection-2025.md",
+      "type": "Source",
+      "title": "OWASP Top 10 for LLM Applications 2025: LLM01 Prompt Injection",
+      "description": "The OWASP Gen AI Security Project's entry on prompt injection, direct and indirect, with mitigations (18 November 2024).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "ai"
+      ]
+    },
+    {
       "path": "/sources/pagerduty-s1-2019.md",
       "type": "Source",
       "title": "PagerDuty: Form S-1",
@@ -9744,6 +10136,18 @@
       "tags": [
         "source",
         "revival-replan-comp-law"
+      ]
+    },
+    {
+      "path": "/sources/plos-quantity-discounts-2023.md",
+      "type": "Source",
+      "title": "Wang: supplier selection with various quantity discounts (PLOS ONE)",
+      "description": "Peer-reviewed operations-research paper modelling all-units, incremental and carload discounts (March 2023).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq",
+        "pricing"
       ]
     },
     {
@@ -10024,6 +10428,29 @@
       ]
     },
     {
+      "path": "/sources/pwc-viewpoint-breakage-2025.md",
+      "type": "Source",
+      "title": "PwC Viewpoint: unexercised rights (breakage)",
+      "description": "PwC's revenue guide section on ASC 606 breakage for prepaid rights customers don't use (September 2025).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "renewals",
+        "contracts"
+      ]
+    },
+    {
+      "path": "/sources/pwc-viewpoint-contract-modifications-2026.md",
+      "type": "Source",
+      "title": "PwC Viewpoint: contract modifications under ASC 606",
+      "description": "PwC's revenue guide section 2.9 on when a change to a contract is a modification and how it is accounted for (November 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/pwc-viewpoint-identifying-contract-2025.md",
       "type": "Source",
       "title": "PwC Viewpoint revenue guide: 2.6 Identifying the contract (2025)",
@@ -10091,6 +10518,18 @@
       "tags": [
         "source",
         "research-v2"
+      ]
+    },
+    {
+      "path": "/sources/recurly-quantity-based-pricing.md",
+      "type": "Source",
+      "title": "Recurly: quantity-based pricing",
+      "description": "Recurly documentation on tiered, volume and stairstep pricing (modified June 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq",
+        "pricing"
       ]
     },
     {
@@ -10803,6 +11242,18 @@
       ]
     },
     {
+      "path": "/sources/salesforce-cpq-discount-schedules.md",
+      "type": "Source",
+      "title": "Salesforce CPQ help: discount schedules and block pricing",
+      "description": "Salesforce CPQ help documentation on Range and Slab discount schedules, bounds and block prices (undated PDF).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq",
+        "pricing"
+      ]
+    },
+    {
       "path": "/sources/salesforce-einstein-forecasting-2017.md",
       "type": "Source",
       "title": "Salesforce press release: Sales Cloud Einstein Forecasting",
@@ -11509,6 +11960,18 @@
       ]
     },
     {
+      "path": "/sources/stripe-tiered-pricing-docs.md",
+      "type": "Source",
+      "title": "Stripe: set up tiered pricing",
+      "description": "Stripe Billing documentation on graduated and volume tiers (undated docs).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "cpq",
+        "pricing"
+      ]
+    },
+    {
       "path": "/sources/successcoaching-kbcm-coverage.md",
       "type": "Source",
       "title": "Customer Success Coverage Data - The Retention Reckoning",
@@ -11532,6 +11995,17 @@
       ]
     },
     {
+      "path": "/sources/swiftwater-contract-intelligence-2026.md",
+      "type": "Source",
+      "title": "Swiftwater: contract intelligence, extraction, metadata and reporting",
+      "description": "Legal-operations consultancy guide to contract abstraction with human verification (November 2026).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
+      ]
+    },
+    {
       "path": "/sources/tackle-state-cloud-gtm-2025.md",
       "type": "Source",
       "title": "2025 State of Cloud GTM Report",
@@ -11552,6 +12026,18 @@
         "source",
         "lead-lifecycle",
         "routing"
+      ]
+    },
+    {
+      "path": "/sources/target-10k-fy2023.md",
+      "type": "Source",
+      "title": "Target: Form 10-K for fiscal 2023",
+      "description": "Target's annual report for the 53-week year ended 3 February 2024 (filed 13 March 2024).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "reporting",
+        "fiscal-calendar"
       ]
     },
     {
@@ -12062,6 +12548,17 @@
       "tags": [
         "source",
         "deep-research"
+      ]
+    },
+    {
+      "path": "/sources/van-strien-ocr-quality-2020.md",
+      "type": "Source",
+      "title": "van Strien et al.: assessing the impact of OCR quality on downstream NLP tasks",
+      "description": "Peer-reviewed study of how OCR errors degrade later text processing (ICAART 2020).",
+      "status": "stable",
+      "tags": [
+        "source",
+        "contracts"
       ]
     },
     {
@@ -29603,6 +30100,90 @@
       "note": ""
     },
     {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/segments/physical-product.md",
+      "rel": "applies_to",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/sources/costco-10k-fy2024.md",
+      "rel": "cites",
+      "note": "cost"
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/sources/cpa-journal-52-53-week-2022.md",
+      "rel": "cites",
+      "note": "cpaj"
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/sources/ecfr-26-cfr-1-441-2.md",
+      "rel": "cites",
+      "note": "cfr"
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/sources/homedepot-q4-fy2024-results.md",
+      "rel": "cites",
+      "note": "hd"
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/sources/kroger-10k-fy2023.md",
+      "rel": "cites",
+      "note": "kr"
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/sources/nrf-4-5-4-calendar.md",
+      "rel": "cites",
+      "note": "nrf"
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/sources/target-10k-fy2023.md",
+      "rel": "cites",
+      "note": "tgt"
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/segments/physical-product.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/connective/gtm-planning-quotas.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/connective/reporting-dashboards.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/53-week-year-compared-as-52.md",
+      "to": "/metrics/bookings-pace-to-plan.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
       "from": "/failure-modes/account-hierarchy-missing.md",
       "to": "/segments/enterprise.md",
       "rel": "applies_to",
@@ -29820,6 +30401,102 @@
     },
     {
       "from": "/failure-modes/agent-workflows-without-an-owner.md",
+      "to": "/metrics/automation-failure-rate.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/google-layered-prompt-injection-defense-2025.md",
+      "rel": "cites",
+      "note": "google"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/greshake-indirect-prompt-injection-2023.md",
+      "rel": "cites",
+      "note": "greshake"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/hines-spotlighting-2024.md",
+      "rel": "cites",
+      "note": "spot"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/ms-learn-agent-injection-testing-2026.md",
+      "rel": "cites",
+      "note": "mslearn"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/msrc-indirect-prompt-injection-2025.md",
+      "rel": "cites",
+      "note": "msrc"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/nassi-promptware-calendar-2025.md",
+      "rel": "cites",
+      "note": "invite"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/nist-ai-100-2-e2025.md",
+      "rel": "cites",
+      "note": "nist"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/nvd-cve-2025-32711-echoleak.md",
+      "rel": "cites",
+      "note": "echoleak"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/sources/owasp-llm01-prompt-injection-2025.md",
+      "rel": "cites",
+      "note": "owasp"
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/metrics/automation-failure-rate.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/areas/procurement-security-review.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/failure-modes/agent-workflows-without-an-owner.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/metrics/automation-failure-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/connective/data-model.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
+      "to": "/connective/systems.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/ai-follows-instructions-in-customer-text.md",
       "to": "/metrics/automation-failure-rate.md",
       "rel": "signalled_by",
       "note": ""
@@ -30163,6 +30840,132 @@
     {
       "from": "/failure-modes/churn-not-classified.md",
       "to": "/metrics/loss-reason-quality.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/segments/enterprise.md",
+      "rel": "applies_to",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/segments/usage-based.md",
+      "rel": "applies_to",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/failure-modes/pricing-change-surprises-customers.md",
+      "rel": "causes",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/failure-modes/renewals-worked-late.md",
+      "rel": "causes",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/sources/ca-automatic-renewal-law.md",
+      "rel": "cites",
+      "note": "carl"
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/sources/crowell-ny-auto-renewal-2021.md",
+      "rel": "cites",
+      "note": "crowell"
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/sources/ftc-negative-option-rule-2026.md",
+      "rel": "cites",
+      "note": "ftc"
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/sources/nge-ny-auto-renewal-ovitz.md",
+      "rel": "cites",
+      "note": "nge"
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/sources/ny-gol-5-903.md",
+      "rel": "cites",
+      "note": "ny"
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/sources/pwc-viewpoint-breakage-2025.md",
+      "rel": "cites",
+      "note": "pwcbrk"
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/sources/snowflake-10k-fy2026.md",
+      "rel": "cites",
+      "note": "snow"
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/sources/worldcc-contract-mgmt-2025.md",
+      "rel": "cites",
+      "note": "worldcc"
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/metrics/renewal-opportunity-lead-time.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/failure-modes/pricing-change-surprises-customers.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/metrics/commitment-burn-rate.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/metrics/renewal-opportunity-lead-time.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/segments/enterprise.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/segments/usage-based.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/areas/closed-won-handoff.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/areas/renewals-expansion.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/commitments-and-notice-dates-untracked.md",
+      "to": "/metrics/commitment-burn-rate.md",
       "rel": "signalled_by",
       "note": ""
     },
@@ -30889,6 +31692,126 @@
     {
       "from": "/failure-modes/context-lost-at-cs-handoff.md",
       "to": "/metrics/time-to-value.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/segments/complex-deal.md",
+      "rel": "applies_to",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/segments/enterprise.md",
+      "rel": "applies_to",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/failure-modes/booked-deal-differs-from-contract.md",
+      "rel": "causes",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/aws-textract-best-practices.md",
+      "rel": "cites",
+      "note": "textract"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/cuad-hendrycks-2021.md",
+      "rel": "cites",
+      "note": "cuad"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/far-52-215-8-order-of-precedence.md",
+      "rel": "cites",
+      "note": "far"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/google-document-ai-evaluate.md",
+      "rel": "cites",
+      "note": "docai"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/kohler-msa-vs-sow-2026.md",
+      "rel": "cites",
+      "note": "kohler"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/melton-contract-amendments-2026.md",
+      "rel": "cites",
+      "note": "melton"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/pwc-viewpoint-contract-modifications-2026.md",
+      "rel": "cites",
+      "note": "pwcmod"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/swiftwater-contract-intelligence-2026.md",
+      "rel": "cites",
+      "note": "swift"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/sources/van-strien-ocr-quality-2020.md",
+      "rel": "cites",
+      "note": "ocr"
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/metrics/booking-accuracy.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/failure-modes/booked-deal-differs-from-contract.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/metrics/booking-accuracy.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/segments/complex-deal.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/segments/enterprise.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/areas/closed-won-handoff.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/areas/deal-desk.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/contract-terms-answered-without-clause-evidence.md",
+      "to": "/metrics/booking-accuracy.md",
       "rel": "signalled_by",
       "note": ""
     },
@@ -35251,6 +36174,102 @@
     {
       "from": "/failure-modes/stale-scoring-model.md",
       "to": "/metrics/mql-acceptance-rate.md",
+      "rel": "signalled_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/segments/seat-subscription.md",
+      "rel": "applies_to",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/segments/usage-based.md",
+      "rel": "applies_to",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/failure-modes/quote-order-mismatch.md",
+      "rel": "causes",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/sources/chargebee-pricing-models.md",
+      "rel": "cites",
+      "note": "cb"
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/sources/mitx-eoq-quantity-discounts.md",
+      "rel": "cites",
+      "note": "mitx"
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/sources/plos-quantity-discounts-2023.md",
+      "rel": "cites",
+      "note": "plos"
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/sources/recurly-quantity-based-pricing.md",
+      "rel": "cites",
+      "note": "recurly"
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/sources/salesforce-cpq-discount-schedules.md",
+      "rel": "cites",
+      "note": "sfcpq"
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/sources/stripe-tiered-pricing-docs.md",
+      "rel": "cites",
+      "note": "stripe"
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/metrics/quote-data-integrity.md",
+      "rel": "fix_verified_by",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/metrics/quote-data-integrity.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/segments/seat-subscription.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/segments/usage-based.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/areas/billing-collections.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/areas/cpq-quoting.md",
+      "rel": "occurs_in",
+      "note": ""
+    },
+    {
+      "from": "/failure-modes/tiered-and-volume-pricing-confused.md",
+      "to": "/metrics/quote-data-integrity.md",
       "rel": "signalled_by",
       "note": ""
     },
