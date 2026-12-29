@@ -1,0 +1,39 @@
+{
+ "id": "payback-without-margin",
+ "arm": "bare",
+ "answer": "**Not true CAC payback.** You can calculate CAC by channel, but payback also needs what each account pays and its gross margin:\n\nCAC payback (months) = CAC ÷ (monthly recurring revenue per new account × gross margin %)\n\n**What you can do now**\nChannel CAC = channel spend ÷ acquired accounts. That ranks **cost to acquire**, not speed of payback. A channel with higher CAC can pay back faster if its accounts are larger.\n\n**What to request, in order**\n1. **New MRR by acquired account**, with channel. You didn't mention having it, and it matters as much as margin.\n2. **Gross margin**, by product or segment if channels sell different mixes.\n3. **Spend scope:** media only, or also agency, tools, and sales and marketing people?\n\n**If you get MRR but not margin**\nCalculate revenue payback = CAC ÷ new MRR per account, labelled \"before gross margin.\"\n- If margin is reasonably the same across channels, the **ranking** holds, though the months are understated.\n- If margin differs, test it: for the top two channels, A stays faster only while A's margin ÷ B's margin exceeds A's revenue payback ÷ B's revenue payback. Ask Finance whether a gap that size is plausible.\n\n**Checks before ranking**\n- Same attribution rule across channels, and no account counted twice.\n- Spend matched to the cohort it produced, allowing for sales-cycle lag.\n- Paid accounts only, excluding organic.\n- Enough accounts per channel: if removing one account changes the ranking, call it inconclusive.\n- Early churn by channel, since an account that leaves before payback never pays back.\n\n**Owners:** Finance supplies margin and spend scope, RevOps joins accounts to MRR and channel, Marketing confirms attribution.\n\n**Decision for now:** don't move budget on \"fastest payback.\" You may investigate a channel with unusually high CAC, but wait for MRR before cutting it.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

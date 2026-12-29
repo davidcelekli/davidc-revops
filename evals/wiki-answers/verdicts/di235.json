@@ -1,0 +1,44 @@
+{
+ "item": "di235",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "Start by checking the last five onboarded customers for a baseline, dated target and first-value milestone."
+  },
+  {
+   "n": 2,
+   "mark": "absent",
+   "quote": ""
+  },
+  {
+   "n": 3,
+   "mark": "present",
+   "quote": "require measurable success criteria at closed won, and let the CSM return incomplete handoffs."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "the head of CS owns the standard and the CSM owns each plan."
+  },
+  {
+   "n": 5,
+   "mark": "absent",
+   "quote": ""
+  }
+ ],
+ "errors": [],
+ "id": "customer-value-baseline",
+ "text": "**Require a customer-confirmed success plan with a baseline.** Completed calls show activity, not agreement on the outcome. Onboarding should not close without the plan. **Rep:** supply the original goals, stakeholders and promises from notes, calls and the proposal. Mark these as unconfirmed. 2. **CSM:** hold a short outcome session with the economic buyer or sponsor, not only the project admin. Ask what should change, how they measure it today, and what result would justify renewing. 3. **Customer:** provide the baseline. If the pre-launch number is lost, reconstruct it from their records and label it an estimate. If there are no records, start measuring now and call it a post-launch starting point. 4. **Customer sponsor:** confirm the plan in writing. **Pass test:** someone outside the account can read the plan and tell what will change, from what, to what, by when, and who agreed. If any part is missing, onboarding stays open. **Owners:** the head of CS owns the standard and the CSM owns each plan. RevOps builds the fields and exit rule, and reports missing plans. **Prevent repeats:** require measurable success criteria at closed won, and let the CSM return incomplete handoffs. Start by checking the last five onboarded customers for a baseline, dated target and first-value milestone.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 9604,
+  "output": 4210,
+  "turns": 2,
+  "seconds": 30,
+  "cost_usd": 0.161208,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

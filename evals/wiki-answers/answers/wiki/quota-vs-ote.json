@@ -1,0 +1,29 @@
+{
+ "id": "quota-vs-ote",
+ "arm": "wiki",
+ "answer": "**Treat 6× as unproven until your own ramped reps' results support it.** It is above the 2026 AE survey median of 4.6×. Practitioner rules run from about 3× (SMB) and 4–5× (mid-market and enterprise) to 6–8× for high performers only [1].\n\n**Check in this order:**\n\n1. **What moved (RevOps, Finance).** Did quota double, or did OTE fall? Confirm both plans use the same measure (annual recurring value, not total contract value) and the same mix of new, expansion and renewal. If OTE is flat, quota has doubled. At an unchanged pay mix, the base commission rate halves.\n2. **Attainment history (RevOps).** Take reps who were ramped and in seat all year. Divide each one's credited bookings by the new quota, then report the median, the spread and the share at 100%.\n   - Planning norms expect 60–75% median attainment [2]. If quota doubled, that needs a median of 120–150% on the *old* quota.\n   - If only the top one or two reps clear it, 6× describes your stars, not the plan.\n3. **Pipeline (Sales Ops).** Deals needed per rep = new quota ÷ average deal size ÷ win rate. Compare that with the qualified deals each rep actually received and could work.\n4. **What changed (CRO).** Ask for measured evidence of higher prices, larger deals, better win rates or richer territories. Hoped-for gains don't count.\n5. **Capacity (RevOps, Finance).** Ramped reps × median productivity should roughly cover the bookings target. Quotas should exceed that only by a written over-assignment [3].\n\n**Decision**\n- **Go:** the re-scored median is at least 60% and the pipeline supports it.\n- **Otherwise:** lower the quota, or phase the increase as each productivity gain is proven.\n\nThe CRO and Finance should sign off before launch, because announced plans shouldn't change mid-year [4]. Write the review trigger now, for example fewer than 30% of reps on track year to date [2].\n\n**To run this, send me:** old and new quota and OTE, role and segment, and bookings by rep.\n\n**Wiki pages** (davidcelekli.com/wiki/…): [1] metrics/quota-to-ote-ratio; [2] metrics/quota-attainment; [3] failure-modes/quota-without-capacity; [4] connective/gtm-planning-quotas",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Our new compensation plan lifts quota-to-OTE from 3× to 6×. What evidence would tell us whether it is realistic?\" --also \"quota to OTE ratio benchmark\" --also \"quota setting realism attainment distribution\" --also \"compensation plan design unrealistic quota\"",
+  "python3 scripts/wiki.py ask \"The only fully ramped rep closed \\$60K of new bookings each month last year. We set a \\$1.2M quota and expect no hires. Are we covered?\" --also \"sales capacity plan ramped rep productivity vs target\" --also \"quota coverage capacity gap hiring\" --also \"single rep dependency attrition capacity\"",
+  "python3 scripts/wiki.py ask \"We set everyone the same quarterly target, yet reseller bookings peak in one quarter every year. Is quota attainment the wrong metric?\" --also \"quota attainment seasonality\" --also \"partner reseller channel bookings seasonal quota\" --also \"seasonal capacity planning quarterly target phasing\"",
+  "python3 scripts/wiki.py ask \"Each rep has eighty customer accounts. Which ones should they work this week, and with whom?\" --also \"account prioritization scoring existing customers expansion\" --also \"book of business account tiering next best action\" --also \"multithreading stakeholders buying committee customer accounts\""
+ ],
+ "batch": [
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 14,
+  "cache_read": 183133,
+  "cache_write": 46038,
+  "output": 6595,
+  "turns": 18,
+  "seconds": 99,
+  "cost_usd": 0.5368866,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 13
+}

@@ -1,0 +1,44 @@
+{
+ "item": "i637",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "Mix changes the expected amount; leakage is the gap between expected and invoiced."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "Apply the increase only where the notice, effective date and renewal terms allow it."
+  },
+  {
+   "n": 3,
+   "mark": "present",
+   "quote": "billed by the old entity, or by both."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "For each account, entity and service period: contracted quantity × the contract rate in force."
+  },
+  {
+   "n": 5,
+   "mark": "partial",
+   "quote": "Show existing entities separately from new EU ones."
+  }
+ ],
+ "errors": [],
+ "id": "new-billing-rollout",
+ "text": "Compare invoices with what each contract says should have been billed, not with last month's revenue. Mix changes the expected amount; leakage is the gap between expected and invoiced.\n\n**1. Build expected billing (RevOps supplies terms, Billing Ops runs it)**\nFor each account, entity and service period: contracted quantity × the contract rate in force. Apply the increase only where the notice, effective date and renewal terms allow it. Use local currency, excluding VAT.\n\n**2. Match to invoices (Billing Ops)**\nNet off credit notes, then classify each gap:\n- **No invoice:** active account, nothing issued.\n- **Wrong rate:** old price, missed uplift or expired discount.\n- **Wrong quantity:** seats or usage short.\n- **Timing:** not yet due, or late usage. Not leakage yet.\n- **Migration:** billed by the old entity, or by both.\n\n**3. Bridge the revenue change (Finance)**\n- **Price:** same accounts and products, new minus old contract rate.\n- **Volume and mix:** changes in quantity, product, country and entity at old rates.\n- **FX:** isolate it by holding rates constant.\n- **Leakage:** invoiced minus expected, after timing items clear.\n\nShow existing entities separately from new EU ones. Accounts moved between entities are not new business.\n\n**Decision test**\n- Expected billing explains the change and invoices match it: mix, price or volume.\n- An overdue-to-bill gap remains against signed terms: leakage.\n- Gaps only in new entities suggest setup. Gaps in old and new entities among uplifted accounts suggest the price load.\n\n**Start here:** count active accounts with no invoice, by entity. Any count above zero gets an owner and date. Then check ten won deals per new entity: signed quote, order, provisioning and first two invoices. Repeat until three billing cycles are clean.\n\nDon't use the guidance 3–5% leakage figure as your estimate; it is a general analyst framing. the guidance has no price-mix bridge, so step 3 is my method.",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 10640,
+  "output": 3732,
+  "turns": 2,
+  "seconds": 31,
+  "cost_usd": 0.159768,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

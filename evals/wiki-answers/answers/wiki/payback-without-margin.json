@@ -1,0 +1,39 @@
+{
+ "id": "payback-without-margin",
+ "arm": "wiki",
+ "answer": "No. Spend and acquired accounts give you CAC by channel, not payback. You are missing two inputs: gross margin and new recurring revenue per channel.\n\n**Formula:** payback months = sales and marketing spend ÷ (new MRR × gross margin).\n\n**What you can report now:** paid CAC by channel = spend ÷ new accounts. Label it \"cheapest acquisition\", not \"fastest payback\". A channel with low CAC can pay back slower if its customers buy smaller or lower-margin plans.\n\n**Check in this order**\n1. **Spend scope (Finance).** Is it media only, or does it include salaries, commissions, agencies and tools? Use the same scope for every channel.\n2. **Account credit (Marketing Ops).** Count new customers only, once each, under one attribution rule. Keep organic accounts out.\n3. **Timing (RevOps).** Lag spend by each channel's sales cycle.\n4. **New MRR by channel (RevOps).** Join acquired account IDs to starting MRR, excluding services.\n5. **Gross margin (Finance).** Request subscription gross margin by product or plan, then weight it by each channel's mix.\n\n**Can you rank without margin?**\n- **With MRR, if margin is genuinely similar across channels:** yes. Rank on spend ÷ new MRR. The order holds, but the figure is not payback months and understates them.\n- **If margin may differ:** test the lead. Channel A stays faster than B only if A's margin ÷ B's margin exceeds A's spend-per-MRR ÷ B's spend-per-MRR. If Finance can't rule out a margin gap that flips it, call it undecided.\n- **Without MRR:** no payback ranking.\n\nDon't fill the gap with a benchmark margin; at most, show it as a labelled scenario.\n\n**Before moving budget:** confirm with cohorts. Observed payback is the first month when cumulative gross profit reaches acquisition cost. Mark immature cohorts \"not yet recovered\".\n\n**Next step:** ask Finance for margin by plan and RevOps for starting MRR by account.\n\n**Wiki pages:**\n- https://davidcelekli.com/wiki/metrics/cac-payback-period\n- https://davidcelekli.com/wiki/metrics/customer-acquisition-cost\n- https://davidcelekli.com/wiki/metrics/gross-margin",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Buyers fell but marketplace revenue and take rate rose. How should we tell whether matching improved?\" --also \"marketplace take rate GMV liquidity\" --also \"buyer-seller match rate, fill rate, search to transaction\" --also \"take rate increase masking falling buyers\"",
+  "python3 scripts/wiki.py ask \"These aging exports include USD and JPY invoices. Can I total the amount overdue?\" --also \"accounts receivable aging multi-currency\" --also \"FX conversion mixed currency totals\" --also \"overdue invoices DSO collections\"",
+  "python3 scripts/wiki.py ask \"New EU entities went live in billing the same month as a price increase. How can we distinguish leakage from mix?\" --also \"revenue leakage billing reconciliation contract to invoice\" --also \"price volume mix analysis price increase\" --also \"new legal entity billing rollout VAT currency\"",
+  "python3 scripts/wiki.py ask \"Can we tell which paid channel has the fastest CAC payback if Finance supplied spend and acquired accounts but no gross margin?\" --also \"CAC payback period gross margin formula\" --also \"CAC by channel paid spend new customers\" --also \"missing gross margin payback ranking\"",
+  "python3 scripts/wiki.py read segments/marketplace.md",
+  "python3 scripts/wiki.py read segments/transactional.md",
+  "python3 scripts/wiki.py read metrics/customer-acquisition-cost.md",
+  "python3 scripts/wiki.py read cases/public-yoursurprise-currency.md",
+  "python3 scripts/wiki.py read failure-modes/overdue-invoices-not-chased.md",
+  "python3 scripts/wiki.py read metrics/unbilled-usage-rate.md",
+  "python3 scripts/wiki.py read failure-modes/booked-deal-differs-from-contract.md",
+  "python3 scripts/wiki.py read cases/public-jackson-water-unbilled.md",
+  "python3 scripts/wiki.py read areas/billing-collections.md",
+  "python3 scripts/wiki.py read failure-modes/quote-order-mismatch.md"
+ ],
+ "batch": [
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin"
+ ],
+ "usage": {
+  "input": 8,
+  "cache_read": 50987,
+  "cache_write": 36551,
+  "output": 5171,
+  "turns": 18,
+  "seconds": 73,
+  "cost_usd": 0.4060574,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 3
+}

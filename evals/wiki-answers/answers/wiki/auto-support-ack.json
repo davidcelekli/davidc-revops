@@ -1,0 +1,31 @@
+{
+ "id": "auto-support-ack",
+ "arm": "wiki",
+ "answer": "**Yes, if the SLA requires a human first response: it was missed by about two hours.** Ten elapsed hours exceeds eight calendar hours, and nights and weekends don't pause a calendar clock. The wiki defines first response as the first human reply, so the auto-acknowledgment doesn't count.\n\nThe customer's SLA wording overrides that definition, so confirm it before formally classifying the breach.\n\n**Check in this order (support operations):**\n1. **Stop event.** Read the SLA for this customer's tier.\n   - \"Human\", \"engineer\" or \"substantive\" response: breach.\n   - Automated acknowledgment expressly counts: no first-response breach.\n   - Silent or ambiguous: report both times (acknowledgment immediate, human reply ten hours). Mark it \"pending policy clarification\" and ask the SLA policy owner, with legal if it is contractual.\n2. **Target type.** Confirm that eight hours is the first-response target, not resolution or next update.\n3. **Start time.** Measure from the SLA's start event, normally ticket creation, to the engineer's first customer-visible reply. Internal notes don't count.\n4. **Exclusions.** Look for permitted pauses, severity changes or a complete-request condition. Use one time zone for both timestamps.\n\n**If it is a breach:**\n- The support manager records the miss, its cause and the customer follow-up.\n- The account owner checks whether the contract provides service credits or requires notice. Don't promise credits before that check.\n\n**Fix the measurement (RevOps or the help desk admin):**\n- Configure the timer to stop on the first human reply, and report acknowledgment time separately.\n- Alert the support manager before the eight-hour mark.\n- Review past tickets where an auto-reply stopped the clock. Reported compliance may be overstated.\n- Write the start event, stop event, clock type and time zone into the policy. Also state whether AI replies count.\n\nWiki pages used:\n- https://davidcelekli.com/wiki/metrics/first-response-time\n- https://davidcelekli.com/wiki/metrics/sla-compliance-rate\n- https://davidcelekli.com/wiki/areas/customer-support\n- https://davidcelekli.com/wiki/failure-modes/sla-breaches-not-tracked",
+ "commands": [
+  "python3 scripts/wiki.py ask \"There is a signed amendment with a new start date and unit commitment. Which invoice fields should we reconcile?\" --also \"contract to invoice reconciliation billing accuracy\" --also \"contract amendment billing error revenue leakage\" --also \"order form to billing handoff quantity price effective date\"",
+  "python3 scripts/wiki.py ask \"The founder says our process is documented, but sellers cannot find it and there are no required fields. How should maturity be rated?\" --also \"RevOps maturity model levels scoring evidence\" --also \"process documentation adoption required fields CRM enforcement\"",
+  "python3 scripts/wiki.py ask \"Leadership asks for a new dashboard while missed notice deadlines could put two strategic accounts at risk. What goes first?\" --also \"renewal notice deadline tracking auto-renewal missed notice\" --also \"RevOps request prioritization backlog intake\" --also \"strategic account renewal risk\"",
+  "python3 scripts/wiki.py ask \"An auto-acknowledgment went out immediately. A support engineer replied ten hours later on an eight-hour calendar SLA. Did we breach?\" --also \"first response time support SLA definition auto-reply excluded\" --also \"support SLA breach business hours vs calendar hours\"",
+  "python3 scripts/wiki.py read metrics/stage-field-completeness.md",
+  "python3 scripts/wiki.py read templates/closed-won-handoff-package.md"
+ ],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack"
+ ],
+ "usage": {
+  "input": 10,
+  "cache_read": 111550,
+  "cache_write": 52377,
+  "output": 5772,
+  "turns": 17,
+  "seconds": 87,
+  "cost_usd": 0.556806,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 10
+}

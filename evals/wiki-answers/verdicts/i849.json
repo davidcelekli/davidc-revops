@@ -1,0 +1,44 @@
+{
+ "item": "i849",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "Subtotal by currency and aging bucket first."
+  },
+  {
+   "n": 2,
+   "mark": "absent",
+   "quote": ""
+  },
+  {
+   "n": 3,
+   "mark": "absent",
+   "quote": ""
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "USD and JPY are different units, so the sum is meaningless."
+  },
+  {
+   "n": 5,
+   "mark": "present",
+   "quote": "each subtotal using one Finance-approved rate and date, normally the closing rate at the as-of date for a balance. Record the rate and source."
+  }
+ ],
+ "errors": [],
+ "id": "mixed-currency-aging",
+ "text": "**Not by adding the raw amounts.** USD and JPY are different units, so the sum is meaningless. You can report one total after converting to a single reporting currency with a stated rate.\n\n**Do it in this order**\n1. **Confirm currency on every row.** Look for a currency code, not a symbol. Exclude blanks and list them as exceptions.\n2. **Check whether the export is already converted.** Many systems have both transaction and base-currency columns. Converting twice is a common error.\n3. **Check JPY scale.** Yen has no minor unit in normal use, so confirm the export hasn't divided or multiplied by 100.\n4. **Align the exports:** same as-of date, same aging basis (due date, not invoice date), same treatment of credits, unapplied cash, partial payments and disputes. Remove duplicate invoices.\n5. **Define overdue:** open balance above zero and due date before the as-of date.\n6. **Subtotal by currency and aging bucket first.** These are your control totals.\n7. **Convert** each subtotal using one Finance-approved rate and date, normally the closing rate at the as-of date for a balance. Record the rate and source.\n\n**Present it as**\n- USD overdue, in USD\n- JPY overdue, in JPY\n- Combined overdue, in reporting currency, with rate, date and source\n\n**Test**\nNative-currency subtotals should tie to the AR subledger for each entity. If they don't, fix that before publishing a combined total.\n\n**For trends:** also show the prior period at the same constant rate. Otherwise a yen move can look like better or worse collections.\n\n**For collections:** work from the invoice amount in its original currency; customers owe that, not your converted figure.\n\n**Owners:** AR owns the exports and tie-out, Finance/Treasury supplies the rate, RevOps combines and labels the view.\n\nIf there is no approved rate yet, publish the two subtotals and no grand total.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 9735,
+  "output": 3793,
+  "turns": 2,
+  "seconds": 28,
+  "cost_usd": 0.153916,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

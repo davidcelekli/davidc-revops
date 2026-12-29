@@ -1,0 +1,39 @@
+{
+ "id": "amendment-comparison",
+ "arm": "bare",
+ "answer": "Start with precedence: confirm the amendment is fully signed, which order form or MSA it modifies, and whether it replaces or adds to the original units. Then reconcile in this order.\n\n1. **Identity:** legal entity, bill-to, account ID, contract/amendment number, PO number.\n2. **Dates:** amendment effective date against billing start date, service period start and end on each line, and invoice date. Check whether the term end moved or stayed co-terminous.\n3. **Quantity:** committed units against billed units, unit of measure, and commitment period (monthly, annual, term). A monthly commitment billed as annual is easy to miss.\n4. **Price:** unit price, tier, discount and its expiry, overage rate, currency.\n5. **Usage above or below commitment:** the minimum should bill even when usage is lower; overage should start only above the new commitment.\n6. **Proration and credits:** the partial period around the new start date, plus credits for anything already invoiced on old terms.\n7. **Totals and terms:** line extension, tax, billing frequency, payment terms, due date.\n\n**Test:** recompute the expected invoice from the signed terms, then compare line by line. Any date, quantity or price mismatch is an exception, even if the total agrees, because errors can offset. Allow only a rounding tolerance set by Finance.\n\n**Check three invoices:** the last before the effective date, the one spanning it, and the first full period after. Look for both old and new subscription lines billing at once.\n\n**Classify each variance:** underbilled, overbilled, timing only, or contract ambiguous. Send ambiguous wording to Legal before rebilling.\n\n**Owners:** Billing Ops reconciles, Deal Desk or Legal confirms interpretation, RevOps corrects the CRM/CPQ subscription record, and Finance approves credits or rebills. The account owner tells the customer before a corrected invoice lands.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

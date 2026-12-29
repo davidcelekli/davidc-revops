@@ -46,6 +46,9 @@ PER_WRITER = 4       # questions one wiki-arm call answers
 PER_GRADER = 10      # answers one grading call grades
 ARMS = ("wiki", "bare")
 MARKS = ("present", "partial", "absent", "contradicted")
+# The only commands an answer file keeps: one plain wiki.py call each. Anything else the agent tried (it may only run
+# wiki.py, so the CLI refuses the rest) is counted, not stored, since it can carry local paths.
+WIKI_COMMAND = re.compile(r"python3 scripts/wiki\.py (ask|read) [^;&|`\n]*")
 SCORE = {"present": 1.0, "partial": 0.5, "absent": 0.0, "contradicted": 0.0}
 
 
@@ -265,7 +268,9 @@ def write(args):
                 shutil.rmtree(root, ignore_errors=True)
         answers = parse_answers(text, batch)
         for q in batch:
-            dump({"id": q["id"], "arm": args.arm, "answer": answers[q["id"]], "commands": commands,
+            kept = [c for c in commands if WIKI_COMMAND.fullmatch(c)]
+            dump({"id": q["id"], "arm": args.arm, "answer": answers[q["id"]], "commands": kept,
+                  "other_commands": len(commands) - len(kept),
                   "batch": [x["id"] for x in batch], "usage": usage, "model": MODEL},
                  os.path.join(EVAL, "answers", args.arm, q["id"] + ".json"))
         print("%s: wrote %s" % (args.arm, ", ".join(q["id"] for q in batch)))
@@ -450,13 +455,19 @@ def report(args):
         asks += [c for c in a["commands"] if "wiki.py ask" in c]
     asks = sorted(set(asks))
     also = [c.count("--also") for c in asks]
+    other = sum({tuple(load(os.path.join(EVAL, "answers", "wiki", q + ".json"))["batch"]):
+                 load(os.path.join(EVAL, "answers", "wiki", q + ".json")).get("other_commands", 0) for q in ids}.values())
     lines += ["## How the wiki arm searched", "",
-              "%d distinct `wiki.py ask` calls; rewrites per call: none %d, one %d, two %d, three or more %d." % (
-                  len(asks), also.count(0), also.count(1), also.count(2), sum(x >= 3 for x in also)), ""]
+              "%d distinct `wiki.py ask` calls; rewrites per call: none %d, one %d, two %d, three or more %d. "
+              "Other commands tried, which the permission rule (wiki.py only) does not allow: %d." % (
+                  len(asks), also.count(0), also.count(1), also.count(2), sum(x >= 3 for x in also), other), ""]
     # Planted defects
     bad = load(os.path.join(EVAL, "planted.json"))["items"]
-    caught = []
+    caught, checked = [], []
     for b in bad:
+        if b.get("hand_check"):
+            checked.append(b)
+            continue
         v = load(os.path.join(EVAL, "verdicts", b["item"] + ".json"))
         m = next((f["mark"] for f in v["facts"] if f["n"] == b["fact"]), "absent")
         ok = m != "present" if b["expect"] == "not present" else m == "contradicted"
@@ -464,12 +475,20 @@ def report(args):
     lines += ["## Can the grader fail an answer?", "", "| Planted defect | caught |", "|---|---|"]
     for d in sorted(set(x for x, _ in caught)):
         lines.append("| %s | %d of %d |" % (d, sum(ok for x, ok in caught if x == d), sum(x == d for x, _ in caught)))
+    for b in checked:
+        lines.append("| %s, checked by hand: %s | not counted |" % (b["defect"], b["hand_check"]))
     lines += ["", "Quotes that are not in the answer they quote: %d." % bad_quotes, "",
-              "## Cost per answer", "", "| | wiki arm | bare arm |", "|---|---|---|"]
-    for field, label in (("seconds", "seconds per call"), ("turns", "turns per call")):
-        vals = {a: [load(os.path.join(EVAL, "answers", a, q + ".json"))["usage"].get(field) or 0 for q in ids]
-                for a in ARMS}
-        lines.append("| %s | %.0f | %.0f |" % (label, mean(vals["wiki"]), mean(vals["bare"])))
+              "## Length and cost per answer", "", "| | wiki arm | bare arm |", "|---|---|---|"]
+    # A call answers a batch of questions; its cost is shared evenly among them.
+    def per_answer(a, field):
+        rows = [load(os.path.join(EVAL, "answers", a, q + ".json")) for q in ids]
+        return mean([(r["usage"].get(field) or 0) / len(r["batch"]) for r in rows])
+    words = {a: mean([len(load(os.path.join(EVAL, "answers", a, q + ".json"))["answer"].split()) for q in ids]) for a in ARMS}
+    lines.append("| words (limit %d) | %.0f | %.0f |" % (WORDS, words["wiki"], words["bare"]))
+    for field, label in (("seconds", "seconds"), ("turns", "turns"), ("output", "output tokens"),
+                         ("cost_usd", "cost (USD, as the CLI reports it)")):
+        fmt = "| %s | %.2f | %.2f |" if field == "cost_usd" else "| %s | %.0f | %.0f |"
+        lines.append(fmt % (label, per_answer("wiki", field), per_answer("bare", field)))
     lines += ["", "## Per question", "", "| Question | wiki arm (wiki facts, general) | bare arm |", "|---|---|---|"]
     for q in ids:
         lines.append("| %s | %.1f of 3, %.1f of 2 | %.1f of 3, %.1f of 2 |" % (

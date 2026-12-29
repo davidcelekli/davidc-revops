@@ -1,0 +1,39 @@
+{
+ "id": "which-accounts-this-week",
+ "arm": "bare",
+ "answer": "Don't score all eighty equally. Pick by **deadline first, then risk, then opportunity**, and stop at what a rep can properly work. Ten is a reasonable starting cap; adjust to actual capacity.\n\n**Selection order**\n1. **Dated events:** contract notice or renewal date inside your renewal lead time, with no confirmed next step.\n2. **Active risk:** sharp usage drop against the account's own baseline, sponsor departure, unresolved severe ticket, overdue invoice or a downgrade request.\n3. **Live expansion:** open opportunity with a buyer action due, or usage near its contracted limit.\n4. **Neglect:** high ARR with no two-way contact in the past quarter.\n\nWithin each tier, sort by nearest date, then ARR. If tier 1 alone exceeds capacity, the manager reassigns accounts; don't quietly drop them.\n\n**Who to work with**\n\n| Trigger | Customer contact | Internal partner |\n|---|---|---|\n| Renewal or notice | Economic buyer, procurement | CSM, Legal |\n| Usage drop | Admin, team lead | CSM |\n| Sponsor left | New leader, former sponsor's manager | Executive sponsor |\n| Severe ticket | Affected owner | Support lead |\n| Overdue invoice | AP and business owner | Finance |\n| Expansion | Budget owner, champion | SE or CSM |\n\n**Each row on the list needs**\nAccount, trigger, evidence and date, named contact, internal partner, one next action, due date. No trigger or no named contact means it isn't ready; finding the contact becomes the action.\n\n**Weekly rhythm**\n- **Monday:** RevOps publishes the list; the rep may swap accounts with a stated reason.\n- **Midweek:** manager clears blockers.\n- **Friday:** record the outcome: customer action secured, risk changed, or no response.\n\nLow-priority accounts go to pooled or automated coverage, with triggers that bring them back.\n\n**Start now:** export the eighty accounts with ARR, renewal and notice dates, last two-way contact, usage trend, open tickets, overdue balance and open opportunities. If data is incomplete, notice dates and ARR are enough for week one.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "burn-with-contraction",
+ "arm": "bare",
+ "answer": "**Not meaningfully.** Burn multiple is net burn divided by net new ARR. With a denominator near zero, a small ARR change swings the ratio wildly, and if net new ARR is negative the ratio has no useful interpretation. Report this month as \"not meaningful\" and show the components.\n\nIt is still a real signal. Don't remove the contraction to make the number look better.\n\n**What to show instead**\n1. Net burn in dollars.\n2. The ARR bridge: new + expansion − contraction − churn = net new ARR.\n3. Burn multiple over a trailing three-month and trailing twelve-month window, computed as **total burn ÷ total net new ARR**. Don't average monthly ratios.\n4. Optionally, burn ÷ gross new ARR (new plus expansion), clearly labelled as a separate metric. It helps separate a sales efficiency problem from a retention one.\n\n**Checks before drawing conclusions**\n- Were the contractions effective this month, or just recorded this month? Move them only if your ARR policy says so.\n- Are they true downgrades, or corrections, currency effects or reclassifications?\n- Is burn distorted by one-offs such as annual prepayments, bonuses or collections timing?\n- Are the numerator and denominator on the same period and entity scope?\n\n**Decision test**\nRecalculate after moving one typical-sized deal in or out of the month. If that changes your conclusion, the monthly ratio isn't decision-grade, so use the trailing window.\n\n**How to read it**\n- Gross new ARR steady, contraction up: a retention issue. CS leads on cause by account, segment and reason.\n- Gross new ARR also down: a demand or sales productivity issue as well.\n- Contraction concentrated in a few accounts: review them individually before calling it a trend.\n\n**Owners:** Finance owns burn and the published metric, RevOps owns the ARR bridge, CS owns contraction reasons.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

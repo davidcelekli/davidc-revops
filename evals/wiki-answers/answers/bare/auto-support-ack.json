@@ -1,0 +1,39 @@
+{
+ "id": "auto-support-ack",
+ "arm": "bare",
+ "answer": "**Probably yes, if the SLA is for first human response.** On a calendar clock, nights and weekends count, so ten hours exceeds eight by two hours. The auto-acknowledgment only saves you if the contract says an automated reply counts.\n\n**Check in this order**\n1. **Contract definition.** Find \"response\" or \"initial response\" in the signed SLA. If it requires a qualified engineer or a substantive reply, the auto-ack doesn't count. If it says \"acknowledgment\" and doesn't exclude automation, you may have met it. If it is silent, ask Legal and report it internally as a miss meanwhile.\n2. **Clock.** Confirm the eight hours are calendar hours for this customer's plan and this severity, not business hours.\n3. **Start time.** Use the contractual trigger, which might be ticket receipt, creation, or severity assignment. Check time zones.\n4. **Pauses.** Subtract time only where the contract allows it, such as waiting on the customer. An internal queue or reassignment isn't a pause.\n5. **Stop time.** Use the first qualifying human reply visible to the customer, not an internal note.\n\n**Decision**\nQualifying elapsed time above eight hours is a breach; eight or less is met. On the facts given, with no valid pause and a human-response definition, it is a breach by two hours.\n\n**Next actions**\n- **Support lead:** record the breach and its cause (routing, coverage, or severity).\n- **CSM:** tell the customer if the contract or relationship requires it.\n- **Finance and Legal:** check whether service credits apply and whether the customer must claim them.\n- **Support Ops:** stop the auto-ack from satisfying the first-response metric, then re-run past tickets. If the tool has been counting auto-acks, your reported attainment is overstated.\n\nReport acknowledgment time and first human response as two separate metrics from now on.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

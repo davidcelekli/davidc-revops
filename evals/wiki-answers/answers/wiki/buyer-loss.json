@@ -1,0 +1,31 @@
+{
+ "id": "buyer-loss",
+ "arm": "wiki",
+ "answer": "**Use the CRM export to size and segment losses, and the interviews to test why they happened.** Don't merge them into one tally or overwrite the seller's reason. Until matched deals are checked, treat \"price\" as a seller hypothesis, not grounds for discounting.\n\n**Work in this order**\n1. **RevOps: join on opportunity ID.** Keep seller reason, buyer reason, both dates, segment, amount and competitor. Compare only deals in both exports.\n2. **RevOps: check who was interviewed.** Compare interviewed and all lost deals by segment, size, period and seller reason. If they differ, don't apply the interview percentage to all losses.\n3. **Product marketing: code buyer accounts consistently,** ideally without seeing the seller's reason. Separate two fields:\n   - **Outcome:** chose a competitor, or made no decision.\n   - **Cause:** price, no urgency, indecision, missing approver, and so on.\n\n   \"No decision\" is an outcome, so price may still have caused it.\n4. **RevOps: calculate the truth rate:** matched deals where the main reasons agree ÷ matched deals with both reasons. Show the count.\n\n**How to read each \"price\" loss**\n\n| Buyer evidence | Action |\n|---|---|\n| Bought a cheaper rival | Review price and packaging |\n| Bought nothing; couldn't justify the cost | Fix the business case |\n| Bought nothing; price wasn't raised | Fix qualification, urgency or access to the approver |\n\n**Decision rule:** change pricing only if buyers repeatedly name price as the cause within a segment. One vendor suggests 25–30 interviews per segment to show a pattern; with fewer, call findings directional.\n\n**Fix the capture**\n- RevOps adds a separate no-decision outcome, cause-level reasons and a buyer-confirmed field.\n- Product marketing arranges neutral interviews within 30 days of loss.\n- Sales, product and marketing review results quarterly.\n- Keep no-decision deals in the broad win rate.\n\n**Wiki pages used:**\n- https://davidcelekli.com/wiki/failure-modes/unreliable-loss-reasons\n- https://davidcelekli.com/wiki/metrics/loss-reason-quality\n- https://davidcelekli.com/wiki/metrics/opportunity-win-rate",
+ "commands": [
+  "python3 scripts/wiki.py ask \"A competitor changed its packaging last quarter, but sales still sends the old battlecard. Who should own evidence refresh?\" --also \"battlecard ownership and refresh cadence\" --also \"competitive intelligence stale content governance\" --also \"sales enablement content freshness\"",
+  "python3 scripts/wiki.py ask \"Our net new ARR was near zero because several accounts contracted. Is this month's burn multiple meaningfully comparable?\" --also \"burn multiple formula near-zero denominator\" --also \"net new ARR contraction and churn\" --also \"capital efficiency trailing period\"",
+  "python3 scripts/wiki.py ask \"Sellers mark losses price, but recent buyer interviews mostly say no decision. How should we use the two exports?\" --also \"win loss analysis closed lost reason accuracy\" --also \"no decision loss rate\" --also \"buyer interviews versus CRM loss reasons\"",
+  "python3 scripts/wiki.py ask \"A rep's current quarter commit is below the revenue already marked closed won. Which checks would you run before calling it sandbagging?\" --also \"sandbagging forecast commit\" --also \"forecast category commit includes closed won\" --also \"rep forecast accuracy bias\"",
+  "python3 scripts/wiki.py read connective/revenue-forecasting.md",
+  "python3 scripts/wiki.py ask \"commit submission includes closed won or open deals only\" --also \"forecast roll-up cumulative category closed\" --also \"closed won without signature booking date\""
+ ],
+ "batch": [
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won"
+ ],
+ "usage": {
+  "input": 10,
+  "cache_read": 91567,
+  "cache_write": 41926,
+  "output": 4901,
+  "turns": 13,
+  "seconds": 83,
+  "cost_usd": 0.4517814,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 6
+}

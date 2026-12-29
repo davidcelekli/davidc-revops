@@ -1,0 +1,31 @@
+{
+ "id": "burn-with-contraction",
+ "arm": "wiki",
+ "answer": "**No. Don't compare this month's multiple with prior months or benchmarks.** Burn multiple is net burn ÷ net new ARR, so a near-zero denominator makes it explode on small ARR changes. At zero or below it is undefined. The wiki's window is a quarter or year, not a month.\n\nIllustration: $500k burn on $50k net new ARR is 10x; on $25k it is 20x. The $25k swing doubled the ratio while spending stayed the same.\n\nThe contraction is still real. Don't remove it to produce a better multiple.\n\n**Check in this order**\n1. **Finance and RevOps: reconcile the ARR bridge.** Starting ARR + new + expansion − contraction − churn must equal ending ARR.\n2. **RevOps: validate each contraction.** Confirm the signed amendment, effective date and amount. Look for late-booked changes, corrections, or usage dips recorded as contraction. Restate the correct month if the timing is wrong.\n3. **Finance: check net burn** for one-offs such as annual prepayments or collections timing.\n4. **Finance: recalculate** for the quarter and trailing 12 months, using matching periods for burn and ARR.\n\n**What to report**\n- **Net new ARR zero or negative:** \"not meaningful\", with burn and net new ARR in dollars.\n- **Positive but tiny:** move the smallest contraction into the next month. If that changes your conclusion, mark the month not meaningful. This is my test, not a wiki threshold.\n- **Trailing 12 months positive and stable:** lead with that. Compare it only with prior trailing periods on the same definitions.\n\nShow the bridge and gross revenue retention beside it. That separates a retention problem from weak new sales or overspending.\n\n**Then act on the cause:** the customer success lead reviews the contracted accounts by reason, segment and renewal date. If they share a cause, check the remaining accounts exposed to it before next month's forecast.\n\n**Wiki pages used:**\n- https://davidcelekli.com/wiki/metrics/burn-multiple\n- https://davidcelekli.com/wiki/metrics/net-new-arr\n- https://davidcelekli.com/wiki/metrics/arr-bridge\n- https://davidcelekli.com/wiki/metrics/gross-revenue-retention",
+ "commands": [
+  "python3 scripts/wiki.py ask \"A competitor changed its packaging last quarter, but sales still sends the old battlecard. Who should own evidence refresh?\" --also \"battlecard ownership and refresh cadence\" --also \"competitive intelligence stale content governance\" --also \"sales enablement content freshness\"",
+  "python3 scripts/wiki.py ask \"Our net new ARR was near zero because several accounts contracted. Is this month's burn multiple meaningfully comparable?\" --also \"burn multiple formula near-zero denominator\" --also \"net new ARR contraction and churn\" --also \"capital efficiency trailing period\"",
+  "python3 scripts/wiki.py ask \"Sellers mark losses price, but recent buyer interviews mostly say no decision. How should we use the two exports?\" --also \"win loss analysis closed lost reason accuracy\" --also \"no decision loss rate\" --also \"buyer interviews versus CRM loss reasons\"",
+  "python3 scripts/wiki.py ask \"A rep's current quarter commit is below the revenue already marked closed won. Which checks would you run before calling it sandbagging?\" --also \"sandbagging forecast commit\" --also \"forecast category commit includes closed won\" --also \"rep forecast accuracy bias\"",
+  "python3 scripts/wiki.py read connective/revenue-forecasting.md",
+  "python3 scripts/wiki.py ask \"commit submission includes closed won or open deals only\" --also \"forecast roll-up cumulative category closed\" --also \"closed won without signature booking date\""
+ ],
+ "batch": [
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won"
+ ],
+ "usage": {
+  "input": 10,
+  "cache_read": 91567,
+  "cache_write": 41926,
+  "output": 4901,
+  "turns": 13,
+  "seconds": 83,
+  "cost_usd": 0.4517814,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 6
+}

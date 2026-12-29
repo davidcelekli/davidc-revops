@@ -1,0 +1,39 @@
+{
+ "id": "data-fields-unused",
+ "arm": "bare",
+ "answer": "Low fill makes a field a **candidate**, not a retirement decision. A sparsely filled field may drive an integration, compensation or a legal report. I can't name the fields without the export, but this will sort them.\n\n**1. Build the inventory (RevOps/CRM admin)**\nFor each field: created date, type, owner, fill rate on opportunities created since the field existed, last-changed date, and who fills it (human, automation, integration). Segment by record type and stage; a renewal-only field looks empty across all deals.\n\n**2. Check dependencies**\nValidation rules, flows, code, page layouts, reports, dashboards, integrations, warehouse models, CPQ, commissions, forecasting.\n\n**3. Ask one question**\n\"What decision or process changes because of this field, and who owns it?\"\n\n**4. Decide**\n- **Retire:** no dependency, no named decision, no owner, no retention need.\n- **Merge:** duplicates another field. Choose one source and migrate values.\n- **Automate:** needed, but derivable from another system. Remove manual entry.\n- **Fix:** needed and human-only, but poorly filled. Move it to the stage where the answer is known, and require it only there.\n- **Keep, hide from sellers:** used by systems or audit only.\n\nStart with fields that are empty, unreferenced and unowned; then duplicates; then newer unused fields. For the newer ones, ask the requester why they were added. Low fill may mean poor rollout.\n\n**5. Retire safely**\n1. Export values and metadata.\n2. Hide from layouts and make read-only.\n3. Wait through at least one full quarter close, so quarterly reports and commissions run.\n4. If nothing breaks and nobody objects, delete.\n\n**Owners:** RevOps decides, the CRM admin executes, and Finance, Legal and Data sign off on fields they touch.\n\n**Prevent regrowth:** every new field needs an owner, a decision it supports and a review date.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

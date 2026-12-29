@@ -1,0 +1,44 @@
+{
+ "item": "i235",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "Baseline: current value and date measured\n- Target: value and date\n- First-value milestone: the observable event that shows initial benefit"
+  },
+  {
+   "n": 2,
+   "mark": "partial",
+   "quote": "First-value milestone: the observable event that shows initial benefit"
+  },
+  {
+   "n": 3,
+   "mark": "partial",
+   "quote": "require measurable success criteria at closed won, and let the CSM return incomplete handoffs."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "the head of CS owns the standard and the CSM owns each plan."
+  },
+  {
+   "n": 5,
+   "mark": "absent",
+   "quote": ""
+  }
+ ],
+ "errors": [],
+ "id": "customer-value-baseline",
+ "text": "**Require a customer-confirmed success plan with a baseline.** Completed calls show activity, not agreement on the outcome. Onboarding should not close without the plan.\n\n**Required fields (one page, in the CRM, not call notes)**\n- Problem and trigger: why they bought\n- Outcome metric: definition and data source\n- Baseline: current value and date measured\n- Target: value and date\n- First-value milestone: the observable event that shows initial benefit\n- Customer owner, CSM and check-in cadence\n- Promises made in the sale, open risks\n\nIllustrative entry: \"Month-end close takes [X] days, measured [date] from [system]; target [Y] by [date]; confirmed by [name].\"\n\n**Recover it in this order**\n1. **Rep:** supply the original goals, stakeholders and promises from notes, calls and the proposal. Mark these as unconfirmed.\n2. **CSM:** hold a short outcome session with the economic buyer or sponsor, not only the project admin. Ask what should change, how they measure it today, and what result would justify renewing.\n3. **Customer:** provide the baseline. If the pre-launch number is lost, reconstruct it from their records and label it an estimate. If there are no records, start measuring now and call it a post-launch starting point.\n4. **Customer sponsor:** confirm the plan in writing.\n\n**Pass test:** someone outside the account can read the plan and tell what will change, from what, to what, by when, and who agreed. If any part is missing, onboarding stays open.\n\n**Owners:** the head of CS owns the standard and the CSM owns each plan. RevOps builds the fields and exit rule, and reports missing plans.\n\n**Prevent repeats:** require measurable success criteria at closed won, and let the CSM return incomplete handoffs. Start by checking the last five onboarded customers for a baseline, dated target and first-value milestone.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 9530,
+  "output": 2453,
+  "turns": 2,
+  "seconds": 17,
+  "cost_usd": 0.125476,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

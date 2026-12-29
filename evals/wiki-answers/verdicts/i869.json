@@ -1,0 +1,44 @@
+{
+ "item": "i869",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "Work out each quarter's share of the year's bookings, weighting the latest year most [1]."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "Your own quarter-end discounts or annual accelerators may be creating the peak [1]."
+  },
+  {
+   "n": 3,
+   "mark": "absent",
+   "quote": ""
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "Keep quota attainment and fix the quarterly target underneath it."
+  },
+  {
+   "n": 5,
+   "mark": "absent",
+   "quote": ""
+  }
+ ],
+ "errors": [],
+ "id": "seasonal-capacity",
+ "text": "**No. Keep quota attainment and fix the quarterly target underneath it.** With equal quarters, reseller reps look weak off-peak and strong at peak, even when their year is on plan.\n\n**Check in this order:**\n\n1. **Is the peak real? (RevOps)** Pull three years of bookings by quarter, split reseller and direct. Treat it as seasonal if the same quarter leads every year and still does without the largest deal.\n2. **What causes it? (Sales Ops, Partner lead)** Customer or reseller budget cycles justify phasing. Your own quarter-end discounts or annual accelerators may be creating the peak [1]. If so, fix those first, or phasing will lock them in.\n3. **Phase the target (RevOps, Finance).** Work out each quarter's share of the year's bookings, weighting the latest year most [1]. Apply reseller shares to reseller quotas and direct shares to direct quotas. Leave the annual quota unchanged.\n4. **Re-score last year.** Illustration, with a $1M annual quota:\n\n| | Peak quarter | Each other quarter |\n|---|---|---|\n| Historical share | 40% | 20% |\n| Actual bookings | $400K | $200K |\n| Attainment, equal target ($250K) | 160% | 80% |\n| Attainment, phased target | 100% | 100% |\n\n**How to read it**\n- **Swings mostly disappear:** phasing was the problem.\n- **A rep still misses on phased and annual targets:** look at territory, pipeline or performance.\n- **Most ramped reps miss the full year:** the annual quota or capacity is the problem, which phasing won't fix.\n\n**Report alongside it:** year-to-date bookings against the phased plan [2], and median attainment for ramped reps [3]. Check that partner managers and pre-sales can handle the peak.\n\n**Decision:** the CRO and Finance approve the phasing before the new year's quotas are issued. If plans are already announced, change the reporting now and pay targets next cycle; plans shouldn't change mid-year [1]. Also model quarterly commissions, since phasing moves payout timing.\n\nthe guidance has no benchmark for quarterly splits, so use your own history.",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 10640,
+  "output": 3732,
+  "turns": 2,
+  "seconds": 31,
+  "cost_usd": 0.159768,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

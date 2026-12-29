@@ -1,0 +1,46 @@
+{
+ "item": "i737",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "Leakage = expected − invoiced, after legitimate credits, proration and timing."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "Include the price increase only where the contract permits it and its effective date has arrived."
+  },
+  {
+   "n": 3,
+   "mark": "present",
+   "quote": "Active contracts with no invoice, or invoiced by both old and new entity."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "For each active contract line: contracted quantity × price in force × billable period, in contract currency."
+  },
+  {
+   "n": 5,
+   "mark": "partial",
+   "quote": "New EU entities, migrated customers: tests the rollout."
+  }
+ ],
+ "errors": [
+  "\"If every line matches expected and average price still moved, it is mix\" is wrong: a correctly billed price increase (or FX) would also move average price with every line matching expected."
+ ],
+ "id": "new-billing-rollout",
+ "text": "Don't infer it from total revenue or average price, because both changes hit the same month. Separate them at **customer and invoice-line level**: leakage is expected billing that didn't happen; mix is a change in who or what was billed correctly.\n\n**1. Split the population**\n- Existing entities, continuing customers: isolates the price increase.\n- New EU entities, migrated customers: tests the rollout.\n- New EU entities, genuinely new customers: mix.\n- Churned or not migrated: reconcile by name.\n\n**2. Build expected billing**\nFor each active contract line: contracted quantity × price in force × billable period, in contract currency. Include the price increase only where the contract permits it and its effective date has arrived.\n\n**3. Compare expected with invoiced**\nLeakage = expected − invoiced, after legitimate credits, proration and timing. Mix never appears here, because expected already reflects each customer's actual terms.\n\n**4. Check likely rollout failures**\n- Active contracts with no invoice, or invoiced by both old and new entity.\n- Old price still applied, or increase applied too early.\n- Wrong currency, or VAT included in revenue on one side.\n- Missing usage, lost discounts, changed billing dates.\n\n**5. Bridge the month**\nPrior billing + price (same customers, same quantities) + volume + mix (new entities, products) + FX + timing − leakage = current billing. Hold FX constant so it doesn't pose as price.\n\n**Decision test**\nA gap is leakage only if it traces to a contract line that should have billed and didn't. If every line matches expected and average price still moved, it is mix. Anything untraced stays \"unexplained,\" not assigned to either.\n\n**Order:** test all new-entity contracts first if volume allows; otherwise the largest ones plus a random sample. Then sample existing entities for price uplift.\n\n**Owners:** Billing Ops reconciles, Finance owns the bridge, FX and VAT, Deal Desk confirms price eligibility, RevOps supplies contract data. Correct errors before the next billing run.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 9983,
+  "output": 4539,
+  "turns": 2,
+  "seconds": 33,
+  "cost_usd": 0.17082,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

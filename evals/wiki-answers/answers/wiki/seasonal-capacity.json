@@ -1,0 +1,29 @@
+{
+ "id": "seasonal-capacity",
+ "arm": "wiki",
+ "answer": "**No. Keep quota attainment and fix the quarterly target underneath it.** With equal quarters, reseller reps look weak off-peak and strong at peak, even when their year is on plan.\n\n**Check in this order:**\n\n1. **Is the peak real? (RevOps)** Pull three years of bookings by quarter, split reseller and direct. Treat it as seasonal if the same quarter leads every year and still does without the largest deal.\n2. **What causes it? (Sales Ops, Partner lead)** Customer or reseller budget cycles justify phasing. Your own quarter-end discounts or annual accelerators may be creating the peak [1]. If so, fix those first, or phasing will lock them in.\n3. **Phase the target (RevOps, Finance).** Work out each quarter's share of the year's bookings, weighting the latest year most [1]. Apply reseller shares to reseller quotas and direct shares to direct quotas. Leave the annual quota unchanged.\n4. **Re-score last year.** Illustration, with a $1M annual quota:\n\n| | Peak quarter | Each other quarter |\n|---|---|---|\n| Historical share | 40% | 20% |\n| Actual bookings | $400K | $200K |\n| Attainment, equal target ($250K) | 160% | 80% |\n| Attainment, phased target | 100% | 100% |\n\n**How to read it**\n- **Swings mostly disappear:** phasing was the problem.\n- **A rep still misses on phased and annual targets:** look at territory, pipeline or performance.\n- **Most ramped reps miss the full year:** the annual quota or capacity is the problem, which phasing won't fix.\n\n**Report alongside it:** year-to-date bookings against the phased plan [2], and median attainment for ramped reps [3]. Check that partner managers and pre-sales can handle the peak.\n\n**Decision:** the CRO and Finance approve the phasing before the new year's quotas are issued. If plans are already announced, change the reporting now and pay targets next cycle; plans shouldn't change mid-year [1]. Also model quarterly commissions, since phasing moves payout timing.\n\nThe wiki has no benchmark for quarterly splits, so use your own history.\n\n**Wiki pages** (davidcelekli.com/wiki/…): [1] connective/gtm-planning-quotas; [2] metrics/bookings-pace-to-plan; [3] metrics/quota-attainment",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Our new compensation plan lifts quota-to-OTE from 3× to 6×. What evidence would tell us whether it is realistic?\" --also \"quota to OTE ratio benchmark\" --also \"quota setting realism attainment distribution\" --also \"compensation plan design unrealistic quota\"",
+  "python3 scripts/wiki.py ask \"The only fully ramped rep closed \\$60K of new bookings each month last year. We set a \\$1.2M quota and expect no hires. Are we covered?\" --also \"sales capacity plan ramped rep productivity vs target\" --also \"quota coverage capacity gap hiring\" --also \"single rep dependency attrition capacity\"",
+  "python3 scripts/wiki.py ask \"We set everyone the same quarterly target, yet reseller bookings peak in one quarter every year. Is quota attainment the wrong metric?\" --also \"quota attainment seasonality\" --also \"partner reseller channel bookings seasonal quota\" --also \"seasonal capacity planning quarterly target phasing\"",
+  "python3 scripts/wiki.py ask \"Each rep has eighty customer accounts. Which ones should they work this week, and with whom?\" --also \"account prioritization scoring existing customers expansion\" --also \"book of business account tiering next best action\" --also \"multithreading stakeholders buying committee customer accounts\""
+ ],
+ "batch": [
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 14,
+  "cache_read": 183133,
+  "cache_write": 46038,
+  "output": 6595,
+  "turns": 18,
+  "seconds": 99,
+  "cost_usd": 0.5368866,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 13
+}

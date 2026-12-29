@@ -1,0 +1,31 @@
+{
+ "id": "audit-resource-priority",
+ "arm": "wiki",
+ "answer": "**The notice deadlines go first.** They carry fixed external dates and revenue at risk. The dashboard can wait unless it has a comparable hard deadline.\n\n**1. Today: contain the two accounts (renewals or CS owner, with legal).**\n- Pull the signed contract and latest amendment. Don't rely on the CRM date.\n- Record the notice type (non-renewal, uplift or termination), who must give it, the deadline, the delivery method and the clause.\n- **Deadline still open:** name one owner per account and send the notice, or get the renewal decision, before the date. Keep proof of delivery.\n- **Deadline passed:** legal confirms the consequence and options before anyone contacts the customer about it. The account executive or CSM and an executive sponsor then agree the approach.\n\n**2. Next: find other exposed contracts (RevOps with deal desk).** List contracts by notice deadline, nearest first, starting with strategic accounts. Then sample 20 recent contracts. Each commitment and notice date should be a dated field with an owner.\n\n**3. Then: fix the control.** Deal desk or order management fills the dates from signed paper at close and updates them on every amendment. Renewals or CS gets a task early enough to act.\n\n**4. Score the dashboard openly (RevOps lead).** Use impact × reach × urgency ÷ effort, each scored 1–5, and apply it to executive requests too. A low-effort dashboard can score well, so don't let the formula override an imminent contractual deadline. Ask what decision the dashboard supports and what happens without it. If it would show renewal risk, start with a simple list of notice dates and owners.\n\n**What to tell leadership:** \"We are securing two strategic accounts first. The dashboard will be scoped at the next weekly triage.\" Add the renewable amount and deadline for each account.\n\n**What would change the order:** legal confirms no notice is needed or no consequence follows, or the dashboard serves a nearer deadline with more at stake.\n\n**Done when:** both accounts have a documented outcome, and every contract in the repeat sample has an owned date.\n\nWiki pages used:\n- https://davidcelekli.com/wiki/failure-modes/commitments-and-notice-dates-untracked\n- https://davidcelekli.com/wiki/templates/revops-intake-and-prioritisation\n- https://davidcelekli.com/wiki/metrics/renewal-opportunity-lead-time",
+ "commands": [
+  "python3 scripts/wiki.py ask \"There is a signed amendment with a new start date and unit commitment. Which invoice fields should we reconcile?\" --also \"contract to invoice reconciliation billing accuracy\" --also \"contract amendment billing error revenue leakage\" --also \"order form to billing handoff quantity price effective date\"",
+  "python3 scripts/wiki.py ask \"The founder says our process is documented, but sellers cannot find it and there are no required fields. How should maturity be rated?\" --also \"RevOps maturity model levels scoring evidence\" --also \"process documentation adoption required fields CRM enforcement\"",
+  "python3 scripts/wiki.py ask \"Leadership asks for a new dashboard while missed notice deadlines could put two strategic accounts at risk. What goes first?\" --also \"renewal notice deadline tracking auto-renewal missed notice\" --also \"RevOps request prioritization backlog intake\" --also \"strategic account renewal risk\"",
+  "python3 scripts/wiki.py ask \"An auto-acknowledgment went out immediately. A support engineer replied ten hours later on an eight-hour calendar SLA. Did we breach?\" --also \"first response time support SLA definition auto-reply excluded\" --also \"support SLA breach business hours vs calendar hours\"",
+  "python3 scripts/wiki.py read metrics/stage-field-completeness.md",
+  "python3 scripts/wiki.py read templates/closed-won-handoff-package.md"
+ ],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack"
+ ],
+ "usage": {
+  "input": 10,
+  "cache_read": 111550,
+  "cache_write": 52377,
+  "output": 5772,
+  "turns": 17,
+  "seconds": 87,
+  "cost_usd": 0.556806,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 10
+}

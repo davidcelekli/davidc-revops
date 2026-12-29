@@ -1,0 +1,39 @@
+{
+ "id": "marketplace-fee-yield",
+ "arm": "bare",
+ "answer": "Revenue and take rate can't tell you. **Marketplace revenue = GMV × take rate**, so revenue can rise from higher fees while matching stays flat or worsens. Fewer buyers makes that worth testing.\n\n**1. Decompose revenue**\nGMV = active buyers × orders per buyer × average order value. Compare both periods, then hold take rate at the prior level: prior take rate × current GMV. If that is at or below prior revenue, the growth came from fees rather than volume.\n\n**2. Check what moved take rate**\nFee increase, category or seller mix, new ads or service fees, fewer subsidies, or refunds accounting. Compare within the same category and seller tier.\n\n**3. Measure matching directly**\n- Buyer fill rate: searches or requests resulting in a completed transaction ÷ qualified searches or requests.\n- Time to match.\n- Zero-result or no-response rate.\n- Seller side: share of active listings or sellers getting a transaction.\n- Match quality: cancellations, refunds, repeat purchase.\n\n**4. Control for mix**\nLow-intent buyers leaving would raise average conversion without better matching. Compare the same category, geography, and new versus returning buyer cohort across periods.\n\n**Decision test**\nMatching improved only if fill rate rises **within comparable cohorts**, and time to match and cancellations don't worsen.\n- Fill flat, take rate up: monetization, not matching.\n- Fill up only in aggregate: mix shift.\n- Fill down, take rate up: possible fee damage. Check seller exits, price increases passed to buyers, and off-platform leakage.\n\nFor causality, use a staggered fee or matching change, or a holdout, if available.\n\n**Owners:** Marketplace Analytics owns the decomposition and cohorts, Product owns matching instrumentation, Finance confirms net revenue and GMV definitions, and the GM decides on fees.\n\nUntil fill rate is available, tell leadership: \"Monetization per dollar of GMV rose; matching is unproven.\"",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

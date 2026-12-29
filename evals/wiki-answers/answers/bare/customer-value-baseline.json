@@ -1,0 +1,39 @@
+{
+ "id": "customer-value-baseline",
+ "arm": "bare",
+ "answer": "Require a one-page **customer-confirmed success plan with a baseline**. Completed calls show activity; this shows what the customer is trying to change and how both sides will know.\n\n**Required contents**\n- **Business outcome** in the buyer's own words, and why it matters now.\n- **Economic buyer and day-to-day owner**, by name.\n- **One to three measures.** For each: definition, current value, date measured, data source, target, target date.\n- **First value milestone:** the earliest observable event showing progress.\n- **Dependencies and risks** on both sides.\n- **Review date**, and written customer confirmation.\n\nIf no baseline exists, write \"unknown,\" then name who will measure it and by when. Don't reconstruct a flattering number later.\n\n**How to recover it now**\n1. Search the sales handoff, business case, proposal and call recordings for stated goals.\n2. Draft the plan from that evidence, marking assumptions.\n3. Hold a short call with the buyer, not only the implementation contact. Ask: \"What prompted the purchase? What would make you renew? How do you measure that today?\"\n4. Send the plan and get written confirmation.\n\n**Gate**\nImplementation isn't complete until the plan has a named outcome, at least one measure with a baseline or a dated plan to get one, and buyer confirmation. If the buyer won't engage, flag the account as a risk rather than closing the task.\n\n**Owners**\n- CSM owns the plan and confirmation.\n- The AE supplies the original purchase reason and introduces the buyer.\n- Implementation supplies technical milestones.\n- RevOps adds structured fields and reports accounts lacking a confirmed plan.\n\n**Order for existing accounts:** start with the nearest renewals, then largest ARR. For new deals, move outcome and sponsor capture into the closed-won handoff, so CS confirms it rather than discovering it.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

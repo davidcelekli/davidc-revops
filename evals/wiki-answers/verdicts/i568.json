@@ -1,0 +1,44 @@
+{
+ "item": "i568",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "payback months = sales and marketing spend ÷ (new MRR × gross margin)."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "The order holds, but the figure is not payback months and understates them."
+  },
+  {
+   "n": 3,
+   "mark": "present",
+   "quote": "Observed payback is the first month when cumulative gross profit reaches acquisition cost."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "Request subscription gross margin by product or plan, then weight it by each channel's mix."
+  },
+  {
+   "n": 5,
+   "mark": "present",
+   "quote": "No. Spend and acquired accounts give you CAC by channel, not payback."
+  }
+ ],
+ "errors": [],
+ "id": "payback-without-margin",
+ "text": "No. Spend and acquired accounts give you CAC by channel, not payback. You are missing two inputs: gross margin and new recurring revenue per channel.\n\n**Formula:** payback months = sales and marketing spend ÷ (new MRR × gross margin).\n\n**What you can report now:** paid CAC by channel = spend ÷ new accounts. Label it \"cheapest acquisition\", not \"fastest payback\". A channel with low CAC can pay back slower if its customers buy smaller or lower-margin plans.\n\n**Check in this order**\n1. **Spend scope (Finance).** Is it media only, or does it include salaries, commissions, agencies and tools? Use the same scope for every channel.\n2. **Account credit (Marketing Ops).** Count new customers only, once each, under one attribution rule. Keep organic accounts out.\n3. **Timing (RevOps).** Lag spend by each channel's sales cycle.\n4. **New MRR by channel (RevOps).** Join acquired account IDs to starting MRR, excluding services.\n5. **Gross margin (Finance).** Request subscription gross margin by product or plan, then weight it by each channel's mix.\n\n**Can you rank without margin?**\n- **With MRR, if margin is genuinely similar across channels:** yes. Rank on spend ÷ new MRR. The order holds, but the figure is not payback months and understates them.\n- **If margin may differ:** test the lead. Channel A stays faster than B only if A's margin ÷ B's margin exceeds A's spend-per-MRR ÷ B's spend-per-MRR. If Finance can't rule out a margin gap that flips it, call it undecided.\n- **Without MRR:** no payback ranking.\n\nDon't fill the gap with a benchmark margin; at most, show it as a labelled scenario.\n\n**Before moving budget:** confirm with cohorts. Observed payback is the first month when cumulative gross profit reaches acquisition cost. Mark immature cohorts \"not yet recovered\".\n\n**Next step:** ask Finance for margin by plan and RevOps for starting MRR by account.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 9983,
+  "output": 4539,
+  "turns": 2,
+  "seconds": 33,
+  "cost_usd": 0.17082,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

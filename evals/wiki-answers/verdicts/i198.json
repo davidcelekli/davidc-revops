@@ -1,0 +1,44 @@
+{
+ "item": "i198",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "list each field's creation date, type, description, page layouts, edit permissions and last populated date."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "then hide the field and stop new writes. Wait through at least one full reporting cycle, including quarter-end."
+  },
+  {
+   "n": 3,
+   "mark": "partial",
+   "quote": "each new field needs a definition, owner, named use and change ticket."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "reports, automations, validation rules, formulas, integrations, warehouse models, commissions and finance."
+  },
+  {
+   "n": 5,
+   "mark": "present",
+   "quote": "Low fill alone doesn't qualify a field"
+  }
+ ],
+ "errors": [],
+ "id": "data-fields-unused",
+ "text": "**Retire fields that have no current use, no dependency and no owner who can defend them.** Low fill alone doesn't qualify a field, and I can't name specific ones without your field export.\n\n**Check in this order**\n1. **Inventory (CRM admin):** list each field's creation date, type, description, page layouts, edit permissions and last populated date.\n2. **Measure fill fairly (RevOps analyst):** count only opportunities created after the field existed, in the record types and stages where it applies. Otherwise newer fields look emptier than they are. Sample values for placeholders, and separate seller entry from integration or automation.\n3. **Check whether sellers could fill it:** a field missing from the layout, or locked, has a setup problem.\n4. **Trace dependencies (admin and system owners):** reports, automations, validation rules, formulas, integrations, warehouse models, commissions and finance.\n5. **Ask for the decision (business owner):** who uses this field, and for what?\n\n| Finding | Action |\n|---|---|\n| No use, dependency or owner | Retire |\n| Duplicate of another field | Pick one, migrate values and references, retire the other |\n| Needed but rarely filled | Fix the layout, automate it, or ask at the right stage |\n| Rare by design, such as a legal exception | Keep; show only when relevant |\n| Contract, audit or historical reporting use | Keep or archive; hide from sellers |\n\n**Retire safely:** export the values and field definition, then hide the field and stop new writes. Wait through at least one full reporting cycle, including quarter-end. Delete only if nothing broke and the owner signs off. The waiting period is my judgement, not a the guidance benchmark.\n\n**Start with** the newer, seller-entered fields that have no dependencies. The RevOps lead approves the retirement list.\n\n**Prevent regrowth:** each new field needs a definition, owner, named use and change ticket.\n\nthe guidance has no fill-rate threshold for retirement.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 9735,
+  "output": 3793,
+  "turns": 2,
+  "seconds": 28,
+  "cost_usd": 0.153916,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

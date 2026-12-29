@@ -1,0 +1,44 @@
+{
+ "item": "i122",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "approve dated hires, prove a productivity gain, or lower the target."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "Don't close the gap by raising this rep's quota: that changes the spreadsheet, not capacity [3]."
+  },
+  {
+   "n": 3,
+   "mark": "present",
+   "quote": "Time to hire [1] | about 3 months"
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "$60K × 12 = $720K, which is 60% of $1.2M."
+  },
+  {
+   "n": 5,
+   "mark": "partial",
+   "quote": "confirm it is all new bookings if the quota is new-only"
+  }
+ ],
+ "errors": [],
+ "id": "rep-hire",
+ "text": "**No, not on this rep alone.** $60K × 12 = $720K, which is 60% of $1.2M. You are **$480K short**. The rep would need $100K a month, about 1.7 times last year's pace.\n\n**Check in this order:**\n\n1. **Is $1.2M the quota or the bookings target? (Finance)** Coverage is measured against the target [1]. If the quota includes a 20% buffer, the target is $1.0M and coverage is still only 72%.\n2. **Is anyone still ramping? (RevOps)** \"Only fully ramped rep\" suggests there may be others. Count each at their expected share of $60K, month by month. Together they must add **8 ramped-rep months** ($480K ÷ $60K).\n3. **Is $60K repeatable? (Sales manager)** Use the median month, remove one-off deals, and confirm it is all new bookings if the quota is new-only.\n4. **What if this rep leaves? (CRO)** Each lost month costs $60K, plus hiring and ramp time for a replacement.\n\n**Would one hire fix it?** Not fully. Illustration:\n\n| Step | Timing or value |\n|---|---|\n| Time to hire [1] | about 3 months |\n| AE ramp, 2026 survey average [2] | 6.2 months (rounded to 6) |\n| Bookings while ramping, assuming a straight line | about $180K |\n| Three full months at $60K | $180K |\n| **Year total with the current rep** | **about $1.08M (90%)** |\n\nThat assumes recruiting starts at once and the hire matches your current rep. Replace the ramp with your own measured figure.\n\n**Decision (CRO and Finance, before quotas are issued)**\n- **Coverage near 1.0 with ramping reps included:** keep the number.\n- **Below that:** approve dated hires, prove a productivity gain, or lower the target. With no hires and no ramping reps, the supportable figure is about $720K.\n\nDon't close the gap by raising this rep's quota: that changes the spreadsheet, not capacity [3].",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 10640,
+  "output": 3732,
+  "turns": 2,
+  "seconds": 31,
+  "cost_usd": 0.159768,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

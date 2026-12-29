@@ -1,0 +1,39 @@
+{
+ "id": "new-billing-rollout",
+ "arm": "wiki",
+ "answer": "Compare invoices with what each contract says should have been billed, not with last month's revenue. Mix changes the expected amount; leakage is the gap between expected and invoiced.\n\n**1. Build expected billing (RevOps supplies terms, Billing Ops runs it)**\nFor each account, entity and service period: contracted quantity × the contract rate in force. Apply the increase only where the notice, effective date and renewal terms allow it. Use local currency, excluding VAT.\n\n**2. Match to invoices (Billing Ops)**\nNet off credit notes, then classify each gap:\n- **No invoice:** active account, nothing issued.\n- **Wrong rate:** old price, missed uplift or expired discount.\n- **Wrong quantity:** seats or usage short.\n- **Timing:** not yet due, or late usage. Not leakage yet.\n- **Migration:** billed by the old entity, or by both.\n\n**3. Bridge the revenue change (Finance)**\n- **Price:** same accounts and products, new minus old contract rate.\n- **Volume and mix:** changes in quantity, product, country and entity at old rates.\n- **FX:** isolate it by holding rates constant.\n- **Leakage:** invoiced minus expected, after timing items clear.\n\nShow existing entities separately from new EU ones. Accounts moved between entities are not new business.\n\n**Decision test**\n- Expected billing explains the change and invoices match it: mix, price or volume.\n- An overdue-to-bill gap remains against signed terms: leakage.\n- Gaps only in new entities suggest setup. Gaps in old and new entities among uplifted accounts suggest the price load.\n\n**Start here:** count active accounts with no invoice, by entity. Any count above zero gets an owner and date. Then check ten won deals per new entity: signed quote, order, provisioning and first two invoices. Repeat until three billing cycles are clean.\n\nDon't use the wiki's 3–5% leakage figure as your estimate; it is a general analyst framing. The wiki has no price-mix bridge, so step 3 is my method.\n\n**Wiki pages:**\n- https://davidcelekli.com/wiki/failure-modes/quote-order-mismatch\n- https://davidcelekli.com/wiki/metrics/unbilled-usage-rate\n- https://davidcelekli.com/wiki/failure-modes/pricing-change-surprises-customers\n- https://davidcelekli.com/wiki/cases/public-jackson-water-unbilled",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Buyers fell but marketplace revenue and take rate rose. How should we tell whether matching improved?\" --also \"marketplace take rate GMV liquidity\" --also \"buyer-seller match rate, fill rate, search to transaction\" --also \"take rate increase masking falling buyers\"",
+  "python3 scripts/wiki.py ask \"These aging exports include USD and JPY invoices. Can I total the amount overdue?\" --also \"accounts receivable aging multi-currency\" --also \"FX conversion mixed currency totals\" --also \"overdue invoices DSO collections\"",
+  "python3 scripts/wiki.py ask \"New EU entities went live in billing the same month as a price increase. How can we distinguish leakage from mix?\" --also \"revenue leakage billing reconciliation contract to invoice\" --also \"price volume mix analysis price increase\" --also \"new legal entity billing rollout VAT currency\"",
+  "python3 scripts/wiki.py ask \"Can we tell which paid channel has the fastest CAC payback if Finance supplied spend and acquired accounts but no gross margin?\" --also \"CAC payback period gross margin formula\" --also \"CAC by channel paid spend new customers\" --also \"missing gross margin payback ranking\"",
+  "python3 scripts/wiki.py read segments/marketplace.md",
+  "python3 scripts/wiki.py read segments/transactional.md",
+  "python3 scripts/wiki.py read metrics/customer-acquisition-cost.md",
+  "python3 scripts/wiki.py read cases/public-yoursurprise-currency.md",
+  "python3 scripts/wiki.py read failure-modes/overdue-invoices-not-chased.md",
+  "python3 scripts/wiki.py read metrics/unbilled-usage-rate.md",
+  "python3 scripts/wiki.py read failure-modes/booked-deal-differs-from-contract.md",
+  "python3 scripts/wiki.py read cases/public-jackson-water-unbilled.md",
+  "python3 scripts/wiki.py read areas/billing-collections.md",
+  "python3 scripts/wiki.py read failure-modes/quote-order-mismatch.md"
+ ],
+ "batch": [
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin"
+ ],
+ "usage": {
+  "input": 8,
+  "cache_read": 50987,
+  "cache_write": 36551,
+  "output": 5171,
+  "turns": 18,
+  "seconds": 73,
+  "cost_usd": 0.4060574,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 3
+}
