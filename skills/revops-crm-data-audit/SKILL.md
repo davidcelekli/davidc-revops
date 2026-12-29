@@ -19,11 +19,14 @@ Do this before you analyse data, build your own method, define a metric, explain
 whether you run this skill's script or do the work yourself. From this skill's folder:
 
 ```bash
-python3 scripts/wiki.py ask "<the question as the user put it>" --also "<the metric, process or problem it is about>"
+python3 scripts/wiki.py ask "<the question as the user put it>" --also "<rewrite>" --also "<rewrite>"
 ```
 
-It searches the RevOps wiki on this computer (nothing is sent anywhere) and prints what the best pages say:
-definition, formula, benchmarks, checks and fixes, with sources. Then `python3 scripts/wiki.py read <page>` prints
+Give two or three rewrites that name what the question is about in the wiki's terms: the metric, the process or
+area, the failure mode or the template. A question rarely uses the words of the page that answers it, and the
+rewrites are what find that page. It searches the RevOps wiki on this computer (nothing is sent anywhere) and prints
+what the best pages say: definition, formula, benchmarks, checks and fixes, with sources, then further pages and the
+metrics that signal the top failure mode and prove its fix. Then `python3 scripts/wiki.py read <page>` prints
 any other page it lists that fits better. Do this for each separate question, and again for the main findings after
 a run. Use the wiki's definitions and formulas, cite the pages you used, and put the company's own data ahead of
 a general benchmark. If the wiki has nothing on it, say so.

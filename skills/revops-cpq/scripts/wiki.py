@@ -6,8 +6,10 @@
   wiki.py read metrics/gross-revenue-retention.md --section Formula
 
 `ask` prints the parts of the best three pages that answer most questions (a metric's definition, formula and
-benchmarks; a failure mode's signal, check and fix), then the next pages by name. Read those cards too: the page
-you need is often among them, and `read` prints any of them. Worked cases are listed, not printed.
+benchmarks; a failure mode's signal, check and fix), then the next pages by name, then the metrics that signal the
+top failure mode and prove its fix. Read those cards too: the page you need is often among them, and `read` prints
+any of them. Worked cases are listed, not printed. Pass two or three --also rewrites that name the metric, process,
+failure mode or template the question is about, in the wiki's terms: a question rarely uses the words of its page.
 
 Every skill in this pack carries this same file. It uses the whole wiki when revops-complete-audit is installed
 next to this skill, and otherwise the pages bundled with this skill (references/wiki-pages.json). The first line
@@ -34,6 +36,7 @@ SECTIONS = {
 }
 OPEN = 3            # pages printed by `ask`
 MORE = 12           # further pages listed by `ask`
+FOLLOW = (("signalled_by", "signals"), ("fix_verified_by", "proves the fix of"))  # links `ask` follows from a failure mode
 SECTION_MAX = 1800  # characters of one section that `ask` prints
 STOP = set("a an and are as at be but by can do does for from has have how i if in is it its me my no not of on or "
            "our should so than that the their them then there they this to too us was we were what when which who why "
@@ -121,6 +124,10 @@ class Full:
         p = self.w.resolve(ref)
         return p.lstrip("/") if p else None
 
+    def linked(self, path, rel):
+        """Pages `path` points to by `rel` (for a failure mode: signalled_by, fix_verified_by)."""
+        return [h for h in self.w.neighbors("/" + path, rel=rel, direction="out")]
+
     def file(self, path):
         with open(os.path.join(self.w.root, path.lstrip("/")), encoding="utf-8") as fh:
             return fh.read()
@@ -200,6 +207,9 @@ class Bundle:
     def page(self, path):
         return self.pages[path]
 
+    def linked(self, path, rel):
+        return []  # the bundle carries no links; the full wiki does
+
 
 def open_wiki(here=HERE):
     scripts = find_audit(here)
@@ -242,6 +252,17 @@ def ask(wiki, query, also):
     if rest:
         out += ["", "# More pages that may hold the answer (print one with: read <path>)"]
         out += ["- %s [%s] %s: %s" % (h["path"], h["type"], h["title"], h["description"]) for h in rest]
+    fm = next((h for h in hits if h["type"] == "Failure Mode"), None)
+    if fm:  # the metrics that show the top failure mode and prove its fix: often the page the question needs
+        seen, links = {h["path"] for h in hits}, []
+        for rel, says in FOLLOW:
+            for h in wiki.linked(fm["path"], rel):
+                if h["path"] not in seen:
+                    seen.add(h["path"])
+                    links.append("- %s [%s] %s (%s %s): %s" % (h["path"], h["type"], h["title"], says, fm["title"],
+                                                              h["description"]))
+        if links:
+            out += ["", "# Metrics linked to %s" % fm["path"]] + links
     return out, 0
 
 

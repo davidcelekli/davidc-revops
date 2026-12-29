@@ -125,6 +125,22 @@ class Text(unittest.TestCase):
         self.assertFalse([h for h in heads if "[Case Study]" in h])
         self.assertTrue([line for line in lines if line.startswith("- cases/")])
 
+    def test_ask_lists_the_metrics_of_the_top_failure_mode(self):
+        lines, code = wiki.ask(self.full, "why do deals slip", [])
+        self.assertEqual(code, 0)
+        listed = [line.split()[1] for line in lines if line.startswith("- ")]
+        self.assertEqual(len(listed), len(set(listed)))  # a linked metric already listed is not repeated
+        at = [i for i, line in enumerate(lines) if line.startswith("# Metrics linked to failure-modes/")]
+        self.assertEqual(len(at), 1)
+        fm = "/" + lines[at[0]].rsplit(" ", 1)[1]
+        want = {e["to"].lstrip("/") for e in self.full.w.edges
+                if e["from"] == fm and e["rel"] in ("signalled_by", "fix_verified_by")}
+        linked = [line.split()[1] for line in lines[at[0] + 1:] if line.startswith("- ")]
+        self.assertTrue(linked)
+        self.assertLessEqual(set(linked), want)
+        self.assertEqual(wiki.Bundle(os.path.join(AUDIT, "..", "..", "revops-cpq", "references",
+                                                  "wiki-pages.json")).linked("x.md", "signalled_by"), [])
+
     def test_unknown_page_and_no_match(self):
         lines, code = wiki.read(self.full, ["no-such-page-at-all"], None)
         self.assertEqual(code, 1)

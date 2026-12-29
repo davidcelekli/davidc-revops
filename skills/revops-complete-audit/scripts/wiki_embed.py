@@ -207,6 +207,9 @@ def build(snapshot, out=DEFAULT):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv in (["-h"], ["--help"]):
+        print(__doc__)
+        return 0
     if len(argv) >= 2 and argv[0] == "build":
         print(build(argv[1], *(argv[2:3] or [DEFAULT])))
         return 0

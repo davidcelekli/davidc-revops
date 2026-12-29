@@ -48,7 +48,7 @@ If these stay in the PDF and never become dated fields with an owner, three thin
 - **California.** The law applies to consumers buying for personal, family or household purposes. For those, a renewal notice must go out 15 to 45 days before an annual term renews, and a price change needs 7 to 30 days' notice.[^carl]
 - **New York, consumers.** New York's 2021 consumer law excludes commercial contracts.[^crowell]
 - **New York, businesses.** General Obligations Law 5-903 does reach business customers. An auto-renewal clause in a service, maintenance or repair contract can't be enforced unless the provider gives written notice 15 to 30 days before the customer's notice deadline.[^ny] Bloomberg conceded a data subscription's auto-renewal couldn't be enforced for lack of that notice and waived its early-termination fees.[^nge]
-- **Federal.** The FTC's 2024 click-to-cancel rule was vacated in July 2025. As of December 2026, a new rule is still at the comment stage.[^ftc]
+- **Federal.** A federal appeals court vacated the FTC's 2024 click-to-cancel rule in 2025. The FTC has since published only an advance notice for a new rule: its comment period closed in April 2026, and as of December 2026 no proposed rule has followed.[^ftc]
 
 For most business contracts, the notice windows are whatever the contract says, so the contract record is the only place they live.[^ny][^unsourced]
 
