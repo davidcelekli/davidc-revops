@@ -6,7 +6,10 @@ from GitHub's API alone (it never reads a skill's body) and writes one JSON
 snapshot: every candidate, every field the rule uses, and the verdict.
 
 Needs the GitHub CLI (`gh`) signed in. Usage:
-    python3 select_packs.py --out snapshot.json
+    python3 select_packs.py --out snapshot.json --scope-version 3
+
+The owner picks the scope version when approving the plan. The default is not
+a recommendation; pass the approved one explicitly.
 """
 import argparse
 import base64
@@ -15,7 +18,6 @@ import json
 import re
 import subprocess
 
-RULE_VERSION = "2"
 QUERIES = [
     "revops skills",
     "revenue operations skills",
@@ -67,22 +69,28 @@ def tree(repo, sha):
     return [t["path"] for t in gh_json("api", f"repos/{repo}/git/trees/{sha}?recursive=1")["tree"]]
 
 
-# Scope rule 2 (adopted 29 December, after rule 1's output was seen; PLAN.md
-# section 3 says why). Rule 1 was: strong >= 1 or weak >= 5. Both counts are
-# kept in the snapshot, so either rule can be recomputed from it.
-STRONG_MIN = 3
+# Scope test, three versions (PLAN.md section 3.1). Version 1 was written
+# first; 2 and 3 after its output was seen. Both counts are kept in the
+# snapshot, so every version can be recomputed from it.
+SCOPE_VERSION = 3
+
+
+def in_scope_for(strong, weak, version):
+    return {1: strong >= 1 or weak >= 5, 2: strong >= 1, 3: strong >= 3}[version]
 
 
 def scope(text):
     strong = len(SCOPE_STRONG.findall(text))
     weak = len(SCOPE_WEAK.findall(text))
-    return strong, weak, strong >= STRONG_MIN
+    return strong, weak, in_scope_for(strong, weak, SCOPE_VERSION)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--scope-version", type=int, choices=[1, 2, 3], default=SCOPE_VERSION)
     args = ap.parse_args()
+    globals()["SCOPE_VERSION"] = args.scope_version
     today = dt.date.today()
     found = {}
     for q in QUERIES:
@@ -95,7 +103,12 @@ def main():
 
     rows = []
     for repo, queries in sorted(found.items()):
-        meta = gh_json("api", f"repos/{repo}")
+        try:
+            meta = gh_json("api", f"repos/{repo}")
+        except subprocess.CalledProcessError:
+            rows.append({"repo": repo, "url": f"https://github.com/{repo}", "stars": -1,
+                         "found_by": queries, "excluded": ["repository not readable"]})
+            continue
         lic = (meta.get("license") or {}).get("spdx_id") or "none"
         desc = meta.get("description") or ""
         pushed = dt.date.fromisoformat(meta["pushed_at"][:10])
@@ -150,9 +163,8 @@ def main():
         r["rank"] = i + 1
         r["role"] = "pack" if i < N_PACKS else ("reserve" if i < N_PACKS + N_RESERVE else "eligible")
     snap = {
-        "rule_version": RULE_VERSION, "date": str(today), "queries": QUERIES, "per_query": PER_QUERY,
+        "scope_version": SCOPE_VERSION, "date": str(today), "queries": QUERIES, "per_query": PER_QUERY,
         "official_dirs": OFFICIAL_DIRS, "min_skills": MIN_SKILLS, "n_packs": N_PACKS,
-        "strong_min": STRONG_MIN,
         "candidates": sorted(rows, key=lambda r: (-r["stars"], r["repo"])),
     }
     with open(args.out, "w") as f:

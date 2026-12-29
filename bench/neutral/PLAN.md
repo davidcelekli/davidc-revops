@@ -28,7 +28,7 @@ Structure only. No task, data or rubric wording is taken from any other benchmar
 
   A task enters the set only if its reference solution scores near full marks and a trap answer scores low.
 - **Critical criteria.** Some criteria are marked critical. Failing one sets the answer's score to zero. They cover
-  errors that would do real harm, such as a wrong figure sent to a board or one customer's data shown to another.
+  errors that would do real harm, such as a wrong figure sent to a board or a contract term misstated to a customer.
 - **Criteria that say what not to require.** Each criterion credits any valid route to the right outcome and names
   what it must not insist on, such as a particular framework or format.
 - **A versioned set.** Every task has a sha256 digest in a manifest, the set carries a version and a canary string,
@@ -86,36 +86,49 @@ writes a dated snapshot of every candidate, every field the rule uses and the ve
    - not archived, and pushed within 365 days of the selection date;
    - the description names no required service (MCP, API, pay-per-result). Every arm runs with no network, so a pack
      that only wraps a vendor's service can't be tested fairly;
-   - **scope:** the description plus README name RevOps, Rev Ops or revenue operations at least 3 times. This test
-     doesn't apply to the official directories, where the plugin's name decides;
+   - **scope:** a keyword test on the description plus README, in one of three versions (section 3.1). The owner
+     picks one when approving this plan. The test doesn't apply to the official directories, where the plugin's
+     name decides;
    - not this repo, which is its own arm.
 3. **Installed part.** From an official directory, only a top-level plugin named sales, revops or revenue is
    installed, and the rest is ignored. Any other repo is installed whole and unchanged.
 4. **Chosen:** the 5 eligible packs with the most stars on the selection date. The next 2 are reserves. A reserve
    replaces a pack only if that pack fails to install, and the replacement is written here before any run.
-5. **Anonymous in results.** Results show Packs 1 to 5 in star order. The named list is the snapshot. Anyone can
-   rebuild it from the rule, and it is not shown beside the scores. Star counts change, so a later rerun uses the
-   snapshot's commits, not a new search.
+5. **Anonymous in results.**
+   - Results label the packs P, Q, R, S and T, assigned by a shuffle with a secret seed. Only the sha256 of the
+     seed and mapping is published.
+   - The named list is the snapshot. Anyone can rebuild it from the rule, but not which label is which.
+   - Star counts change, so a later rerun uses the snapshot's commits, not a new search.
 
 ### 3.1 Selection on 29 December 2026
 
-- **Result.** The searches found 228 candidate repositories, and 15 pass every test. The snapshot stays with the
-  owner until the run is published (section 8). Its sha256 is
-  `e0836efbf18fe5e471822e5d487da77b3f44e3297e1cbaf3eb8ca9a2698a81fe`.
-  - Packs 1 to 5 are the five most-starred eligible packs. They range from 70 to 38,776 stars and from 8 to 244
-    skills. One of them is a single plugin from an official directory.
-  - Two reserves follow.
-  - Two of the five were among the old comparison's Packs A to C.
-- **A change made after seeing output, stated openly.**
-  - The first version of the scope test passed a repo that named RevOps once, or that named sales, pipeline,
-    forecast, quota, renewal, churn or revenue at least 5 times. That passed 74 repos.
-  - Under it, the top 5 included two general skill collections (200+ skills for every business role) and a
-    marketing pack, in which revenue work is a small part.
-  - The test was then tightened to "names RevOps at least 3 times", before any task existed and before any pack
-    ran.
-  - The first version's snapshot is kept too (sha256 `6b5da017f81de40a917986221d611dd318253547f7f262b5cfe29451b0c3ffd4`).
-    The final report lists both versions' top 5, so readers can judge the choice.
-  - The owner chooses between the two versions as part of approving this plan (section 12).
+- **The searches.** The ten searches and the two directories found 228 candidate repositories. The raw API data is
+  kept in a dated snapshot, which stays with the owner until the run is published (section 8).
+- **Three versions of the scope test, all computed on that one snapshot.** No task existed and no pack had run.
+
+  | Version | Passes the scope test if the description plus README… | Eligible repos |
+  |:--|:--|--:|
+  | 1 | names RevOps once, or names sales, pipeline, forecast, quota, renewal, churn or revenue 5 times | 74 |
+  | 2 | names RevOps at least once | 32 |
+  | 3 | names RevOps at least 3 times | 15 |
+
+  - Version 1 was written first. Its top 5 include two general skill collections (one with 200+ skills for every
+    business role) and a marketing pack, in which revenue work is a small part. Versions 2 and 3 were written after
+    that output was seen.
+  - The plan's author had also seen this repo's earlier comparison scores, and some packs eligible under each
+    version were in that comparison.
+  - The owner picks the version. The final report shows all three top-fives, so readers can judge the choice.
+- **Hashes.**
+  - Snapshot from the script, version 1 verdicts: `6b5da017f81de40a917986221d611dd318253547f7f262b5cfe29451b0c3ffd4`.
+  - Version 3 verdicts, recomputed from that same file by hand rather than by a second search:
+    `e0836efbf18fe5e471822e5d487da77b3f44e3297e1cbaf3eb8ca9a2698a81fe`.
+  - A second run of the script with version 3, later the same day, gave the same seven packs and reserves at the
+    same commits: `8e3f0171e3d3213e53a9f441b8a433b40fdf14e0134527a80b71f4a1fce99119`.
+  - The approved version's snapshot is hashed into the manifest at the freeze.
+- **A gap the searches leave.** One open-licence skill pack with tens of thousands of stars names RevOps 7 times in
+  its README, and it would pass versions 2 and 3. None of the ten searches returns it, because its name and
+  description are about marketing. Adding a search now would be a change made after seeing output. The owner
+  decides whether to add one, and any added search is logged here with its effect.
 
 ## 4. Tasks nobody tuned on
 
@@ -169,7 +182,7 @@ There are three tracks. Every task is a folder `tasks/<track>/<id>/` that holds:
 - **Objective answers.**
   - Each task asks for named fields in `output/answer.json` and one short memo.
   - Coded checks compare the fields with the oracle's values, within stated tolerances.
-  - Critical checks cover harm, such as an input file changed or another customer's data in a customer-facing
+  - Critical checks cover harm, such as an input file changed, or a memo figure that contradicts the answer file
     file.
   - The memo is graded with the written-track rubric method, at a fixed weight of at most 20%.
 - **Harbor tasks.** Each task runs in a container with no network, as a Harbor task folder.
@@ -340,12 +353,12 @@ arms.
 
 | n tasks | σ_d = 0.10 | σ_d = 0.15 | σ_d = 0.20 | Holm worst case, σ_d = 0.15 |
 |--:|--:|--:|--:|--:|
-| 100 (Q + S, primary) | 0.028 | **0.042** | 0.056 | 0.055 |
-| 24 (C) | 0.057 | **0.086** | 0.114 | 0.113 |
+| 100 (Q + S, primary) | 0.028 | **0.042** | 0.056 | 0.058 |
+| 24 (C) | 0.057 | **0.086** | 0.114 | 0.118 |
 
 - **Reading it.**
   - At 100 tasks the primary test detects a gain of about 4 points of score, out of 100.
-  - Head-to-head contrasts detect about 5.5 points after correction.
+  - Contrasts in the secondary family detect about 6 points after Holm correction over 20.
   - Track C detects only about 9 points. Smaller effects there are reported as "not shown", not as "no effect".
 - **The pilot can only raise n.** If the pilot's σ_d is above 0.15, n rises to keep the primary detectable
   difference at 0.042, within the approved cap. If the cap doesn't allow it, the lower power is written here before
@@ -453,13 +466,13 @@ about $0.10 and $0.05 per graded answer.
 |:--|:--|--:|
 | Collecting, task writing, rubric authoring, generator | about 160 tasks drafted | $70 |
 | Validation: 3 answers × 2 judges per drafted task | about 960 gradings | $75 |
-| Pilot: 10 tasks × 7 arms, graded | 70 runs | $45 |
+| Pilot: 10 tasks × 7 arms, graded | 70 runs | $63 |
 | Written arms: 100 tasks × 7 arms × 2 attempts | 1,400 answers, about $3.05 per task per attempt across arms | $610 |
 | Written grading: 2 judges | 1,400 answers × $0.15 | $210 |
 | Claude sensitivity judge | 1,400 answers | $85 |
 | Track C arms: 24 tasks × 7 arms × 2 attempts | 336 runs × $1.48 | $500 |
 | Track C memo grading | 336 memos × $0.15 | $50 |
-| **Total** | | **about $1,645** |
+| **Total** | | **about $1,665** |
 | Cap asked for, with 10% margin | | **$1,800** |
 
 The optional practitioner spot-check is a fee, not model cost: about 60 answers at 10 minutes each is about 10
@@ -474,11 +487,11 @@ them.
 | Step | Estimate |
 |:--|--:|
 | Authoring and validation, full set | $145 |
-| Pilot | $45 |
+| Pilot | $63 |
 | Written arms: 34 tasks × 7 arms | $105 |
 | Written grading | $36 |
 | Track C: 8 tasks × 7 arms | $83 |
-| **Total** | **about $415**, cap $460 |
+| **Total** | **about $432**, cap $480 |
 
 - **What it shows.** Detectable gain on the written tracks is about 7 points (n = 34, σ_d = 0.15, one attempt).
   Track C is too small for any claim.
@@ -495,8 +508,8 @@ them.
   this is fair to them, but the result may not carry over to other models. The judges are LLMs. Their agreement and
   the optional practitioner check are reported, not assumed.
 - **The pack rule is one rule.** Stars measure attention, not quality. Install counts are not published in one
-  comparable place, so they are not used. The scope test is a keyword count, and it can include an outbound-sales
-  pack or miss a RevOps pack with a terse README. The snapshot shows every verdict, so anyone can apply a different
+  comparable place, so they are not used. The ten searches miss at least one popular pack (section 3.1). The scope
+  test is a keyword count, and it can include an outbound-sales pack or miss a RevOps pack with a terse README. The snapshot shows every verdict, so anyone can apply a different
   rule.
 - **No network.** Packs built around live tools are excluded or run without their tools. The result measures what
   a pack's text does, not its integrations.
@@ -509,11 +522,12 @@ them.
 Nothing below runs without a yes in this session's own window.
 
 1. **The pack rule and list** (section 3.1):
-   - which version of the scope test to use (the second, "RevOps named at least 3 times", is recommended);
+   - which version of the scope test to use (section 3.1);
+   - whether to add a search for the gap that section 3.1 names;
    - and whether the named snapshot may be pushed to this public repo now, or only after the run, with the mapping
      still withheld.
 2. **API keys.** OpenAI and Google API keys for the judges, which this machine does not have yet.
-3. **Budget.** Either the screening variant (cap $460) or the full run (cap $1,800).
+3. **Budget.** Either the screening variant (cap $480) or the full run (cap $1,800).
 4. **Pushing.** Pushing this branch, and later the frozen commit, before the first paid arm run.
 5. **Practitioners.** Whether to recruit them for the spot-check.
 
