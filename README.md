@@ -10,7 +10,7 @@ interviews to resolve evidence gaps. Call notes can apply explicitly approved ch
 or a CSV import file with `--execute` after writing a rollback file. The other skills are read-only.
 
 [Read the RevOps wiki](https://davidcelekli.com/wiki/) · [Run the complete audit](skills/revops-complete-audit/SKILL.md) ·
-[Do the skills help?](bench/skills-ab/README.md)
+[Do the skills help?](bench/skills-ab/README.md) · [Compared with other packs](https://davidcelekli.com/benchmark)
 
 | Skill | Question it answers | Status |
 |---|---|---|
@@ -375,6 +375,25 @@ If a shared helper such as `revops_labels.py` is edited in one skill,
 the others; when there is no majority it refuses and names the copies.
 
 ## Benchmark
+
+### Against other skill packs
+
+These skills were compared with three public RevOps skill packs, kept anonymous, and with no skills, using Claude
+Opus 5.6. [Results, method and limits](https://davidcelekli.com/benchmark).
+
+| Checks gained over no skills, of 300 | These skills | Pack A | Pack B | Pack C |
+|:--|--:|--:|--:|--:|
+| Written advice, 50 scenarios | **+10.5** | +5 | +3.5 | −2 |
+| 95% range | +5 to +16.5 | −0.5 to +10.5 | −1.5 to +8.5 | −8 to +4 |
+
+- **Written advice:** only these skills had a clear gain. Head to head they led Packs A and C, with no clear
+  difference from Pack B.
+- **Hands-on work:** no measurable difference. Over six longer jobs the average score, out of 1, was 0.707 with these
+  skills, 0.694 with Pack A and 0.702 with no skills. Packs B and C weren't tested.
+- **Main limit:** these skills had been tuned on the same six checks the written test uses, on other scenarios, and
+  the same person built the skills and the tests.
+
+### Every evaluation so far
 
 The [blind paired retrieval evaluation](bench/HELD-OUT-LIVE-RETRIEVAL.md) compared 100 reports on 50 new
 synthetic scenarios. GPT-6.2 Sol with live skill and wiki retrieval passed 291 of 300 rubric checks.
