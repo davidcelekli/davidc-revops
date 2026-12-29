@@ -8,8 +8,8 @@ snapshot: every candidate, every field the rule uses, and the verdict.
 Needs the GitHub CLI (`gh`) signed in. Usage:
     python3 select_packs.py --out snapshot.json --scope-version 3
 
-The owner picks the scope version when approving the plan. The default is not
-a recommendation; pass the approved one explicitly.
+The owner approved scope version 3 on 29 December 2026 (PLAN.md section 12.1),
+so 3 is the default.
 """
 import argparse
 import base64

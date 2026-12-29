@@ -531,6 +531,22 @@ Nothing below runs without a yes in this session's own window.
 4. **Pushing.** Pushing this branch, and later the frozen commit, before the first paid arm run.
 5. **Practitioners.** Whether to recruit them for the spot-check.
 
+### 12.1 Decisions so far
+
+- **29 December 2026, the owner in the planning session:** "Version 3, screening".
+  - The scope test is version 3 (RevOps named at least 3 times).
+  - The packs are the five in the private snapshot (sha256
+    `e0836efbf18fe5e471822e5d487da77b3f44e3297e1cbaf3eb8ca9a2698a81fe`), with its two reserves.
+  - The budget is the screening variant, capped at $480 for every step through to its analysis. A full run needs a
+    new approval.
+- **Still open:**
+  - the judge keys;
+  - pushing;
+  - whether the named snapshot is public before the run;
+  - practitioners;
+  - whether to add a search for the gap that section 3.1 names. No search is added unless the owner asks before the
+    freeze.
+
 Phase 2 then runs in this order, with a stop after each step:
 1. collect sources;
 2. write tasks;
