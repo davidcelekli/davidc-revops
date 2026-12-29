@@ -50,6 +50,11 @@ difference on each kind, not only the total.
 The wiki arm's answers ran about 9% longer than the limit allows (325 words against 299 for the bare arm), which helps
 it cover more facts. With 20 paired questions the eval can detect a difference of about 11 points or more.
 
+In this round the answer files keep only commands that were a plain `wiki.py` call, so they hold 21 distinct `ask`
+calls. Counted from the full command log during the run there were 28: 18 with three or more rewrites, 7 with two, 3
+with one and none without. The 7 left out were inside compound commands. `write` now keeps the `wiki.py` part of a
+compound command, so a new round stores every call.
+
 ## Files
 
 | File | What it is |

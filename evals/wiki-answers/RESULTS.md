@@ -21,7 +21,7 @@ Questions where the wiki arm covered more facts: 13; fewer: 1; the same: 6 (sign
 
 ## How the wiki arm searched
 
-21 distinct `wiki.py ask` calls; rewrites per call: none 0, one 0, two 3, three or more 18. Other commands tried, which the permission rule (wiki.py only) does not allow: 43.
+21 distinct `wiki.py ask` calls; rewrites per call: none 0, one 0, two 3, three or more 18. Commands that were not a plain wiki.py call (not stored): 43.
 
 ## Can the grader fail an answer?
 

@@ -45,9 +45,9 @@ PER_WRITER = 4       # questions one wiki-arm call answers
 PER_GRADER = 10      # answers one grading call grades
 ARMS = ("wiki", "bare")
 MARKS = ("present", "partial", "absent", "contradicted")
-# The only commands an answer file keeps: one plain wiki.py call each. Anything else the agent tried (it may only run
-# wiki.py, so the CLI refuses the rest) is counted, not stored, since it can carry local paths.
-WIKI_COMMAND = re.compile(r"python3 scripts/wiki\.py (ask|read) [^;&|`\n]*")
+# What an answer file keeps of each command: its plain wiki.py calls, cut out of a compound command (pipes, ;, &&) so
+# that the rest, which can carry local paths, is never stored. A command with no wiki.py call is counted, not stored.
+WIKI_COMMAND = re.compile(r"python3 scripts/wiki\.py (?:ask|read) (?:\"[^\"]*\"|'[^']*'|[^;&|`\n\"'])*")
 SCORE = {"present": 1.0, "partial": 0.5, "absent": 0.0, "contradicted": 0.0}
 
 
@@ -267,9 +267,9 @@ def write(args):
                 shutil.rmtree(root, ignore_errors=True)
         answers = parse_answers(text, batch)
         for q in batch:
-            kept = [c for c in commands if WIKI_COMMAND.fullmatch(c)]
+            kept = [m.group(0).strip() for c in commands for m in WIKI_COMMAND.finditer(c)]
             dump({"id": q["id"], "arm": args.arm, "answer": answers[q["id"]], "commands": kept,
-                  "other_commands": len(commands) - len(kept),
+                  "other_commands": sum(not WIKI_COMMAND.search(c) for c in commands),
                   "batch": [x["id"] for x in batch], "usage": usage, "model": MODEL},
                  os.path.join(EVAL, "answers", args.arm, q["id"] + ".json"))
         print("%s: wrote %s" % (args.arm, ", ".join(q["id"] for q in batch)))
@@ -458,7 +458,7 @@ def report(args):
                  load(os.path.join(EVAL, "answers", "wiki", q + ".json")).get("other_commands", 0) for q in ids}.values())
     lines += ["## How the wiki arm searched", "",
               "%d distinct `wiki.py ask` calls; rewrites per call: none %d, one %d, two %d, three or more %d. "
-              "Other commands tried, which the permission rule (wiki.py only) does not allow: %d." % (
+              "Commands that were not a plain wiki.py call (not stored): %d." % (
                   len(asks), also.count(0), also.count(1), also.count(2), sum(x >= 3 for x in also), other), ""]
     # Planted defects
     bad = load(os.path.join(EVAL, "planted.json"))["items"]
