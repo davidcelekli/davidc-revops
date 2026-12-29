@@ -1,0 +1,47 @@
+{
+ "id": "rep-hire",
+ "question": "The only fully ramped rep closed $60K of new bookings each month last year. We set a $1.2M quota and expect no hires. Are we covered?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Capacity coverage below 1 calls for more or earlier hires, higher productivity, or a lower target.",
+   "page": "metrics/capacity-coverage.md",
+   "support": "Under 1, the target needs more or earlier hires, higher productivity, or a lower target."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Build capacity from ramped reps and their historical productivity, not from the quota assigned.",
+   "page": "metrics/capacity-coverage.md",
+   "support": "Capacity is built from ramped rep equivalents and historical steady-state productivity for each rep type, not from the sum of quotas."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Allow about three months to hire a rep.",
+   "page": "metrics/capacity-coverage.md",
+   "support": "Allow about three months to hire."
+  },
+  {
+   "kind": "general",
+   "fact": "No: $60K a month gives $720K a year, which is 60% of the $1.2M target and leaves a $480K gap.",
+   "page": "review",
+   "support": "At steady state and zero attrition, observed annual capacity is $720K, 60% of target and a $480K gap."
+  },
+  {
+   "kind": "general",
+   "fact": "Check which booking types the $1.2M includes, because the $60K a month covers new bookings only.",
+   "page": "review",
+   "support": "Separate quota, booking types and uncertainty."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 780,
+  "cache_write": 53116,
+  "output": 7421,
+  "turns": 2,
+  "seconds": 53,
+  "cost_usd": 0.573512,
+  "model": "claude-opus-5-6"
+ }
+}

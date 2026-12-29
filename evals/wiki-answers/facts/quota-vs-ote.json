@@ -1,0 +1,47 @@
+{
+ "id": "quota-vs-ote",
+ "question": "Our new compensation plan lifts quota-to-OTE from 3× to 6×. What evidence would tell us whether it is realistic?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "The 2026 survey median quota-to-OTE ratio for AEs is 4.6, so 6× is well above typical.",
+   "page": "metrics/quota-to-ote-ratio.md",
+   "support": "4.6 median (4.2 in 2024); median quota $960,000, median OTE $200,000"
+  },
+  {
+   "kind": "wiki",
+   "fact": "One practitioner rule puts 6–8× at high performers only, with at least 5× once the sales process works.",
+   "page": "metrics/quota-to-ote-ratio.md",
+   "support": "at least 5x; 6–8x for high performers"
+  },
+  {
+   "kind": "wiki",
+   "fact": "About 48–61% of ramped AEs reach quota in surveys; a share well below that points to a quota or capacity problem.",
+   "page": "metrics/quota-attainment.md",
+   "support": "The share of ramped AEs at quota sits near the survey range of about 48–61%; well below that, check quota and capacity before blaming sellers."
+  },
+  {
+   "kind": "general",
+   "fact": "Compare quota and cash OTE for the same role, and check them against what ramped reps actually attained.",
+   "page": "review",
+   "support": "Compare same-role quota and cash OTE, actual ramped attainment, cycle and book potential."
+  },
+  {
+   "kind": "general",
+   "fact": "Use outside ratios only from comparable cohorts, and state what each one covers.",
+   "page": "review",
+   "support": "Use cohort-specific comparables with scope."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 780,
+  "cache_write": 53116,
+  "output": 7421,
+  "turns": 2,
+  "seconds": 53,
+  "cost_usd": 0.573512,
+  "model": "claude-opus-5-6"
+ }
+}

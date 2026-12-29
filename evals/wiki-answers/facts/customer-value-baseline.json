@@ -1,0 +1,47 @@
+{
+ "id": "customer-value-baseline",
+ "question": "Implementation calls are complete, but no one knows what the buyer wanted to achieve. What deliverable should CS require?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Require a written success plan with a baseline, a dated success measure and a first-value milestone.",
+   "page": "failure-modes/onboarding-without-success-criteria.md",
+   "support": "Every onboarding account has a written success plan with a baseline, a dated success measure and a first-value milestone."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Define first value as a recorded event, such as a share of licences in use (one company uses 10%), not as calls completed.",
+   "page": "failure-modes/onboarding-without-success-criteria.md",
+   "support": "Define first value per product as a recorded event, for example a share of licences in use, as one company does at 10%."
+  },
+  {
+   "kind": "wiki",
+   "fact": "The seller records how success will be measured and the CSM confirms it with the customer.",
+   "page": "failure-modes/onboarding-without-success-criteria.md",
+   "support": "the seller records how success will be measured, and the CSM confirms it with the customer"
+  },
+  {
+   "kind": "general",
+   "fact": "The deliverable states the buyer's goal and names one accountable owner for it.",
+   "page": "review",
+   "support": "Capture buyer goal, baseline, intended measured event, target date and accountable owner."
+  },
+  {
+   "kind": "general",
+   "fact": "After handoff, check how deeply the customer is using the product, not just that implementation finished.",
+   "page": "review",
+   "support": "Verify depth of use after handoff."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 64008,
+  "output": 8121,
+  "turns": 2,
+  "seconds": 58,
+  "cost_usd": 0.674492,
+  "model": "claude-opus-5-6"
+ }
+}

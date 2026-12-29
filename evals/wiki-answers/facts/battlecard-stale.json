@@ -1,0 +1,47 @@
+{
+ "id": "battlecard-stale",
+ "question": "A competitor changed its packaging last quarter, but sales still sends the old battlecard. Who should own evidence refresh?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Enablement should own battlecards, while RevOps owns rules of engagement, SOPs and SLAs.",
+   "page": "connective/enablement-playbooks.md",
+   "support": "enablement owned playbooks and\n  battlecards"
+  },
+  {
+   "kind": "wiki",
+   "fact": "Delete duplicate and outdated copies so sellers cannot keep sending the old battlecard.",
+   "page": "failure-modes/stale-playbooks-and-battlecards.md",
+   "support": "delete duplicates and outdated copies"
+  },
+  {
+   "kind": "wiki",
+   "fact": "Do not rely on seller-recorded loss data alone: one vendor found the CRM competitor wrong in nearly 7 of 10 lost deals.",
+   "page": "connective/enablement-playbooks.md",
+   "support": "One vendor found the CRM competitor wrong in nearly 7 of 10"
+  },
+  {
+   "kind": "general",
+   "fact": "Put a dated source on the battlecard's evidence and set a refresh cadence.",
+   "page": "review",
+   "support": "Assign a named role, dated source and refresh cadence"
+  },
+  {
+   "kind": "general",
+   "fact": "Refresh from both qualified wins and losses, and tie the result to an approved playbook version.",
+   "page": "review",
+   "support": "using qualified wins, losses and approved playbook version"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 64008,
+  "output": 8121,
+  "turns": 2,
+  "seconds": 58,
+  "cost_usd": 0.674492,
+  "model": "claude-opus-5-6"
+ }
+}
