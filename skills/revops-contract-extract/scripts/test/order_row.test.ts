@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { before, describe, test } from "node:test";
@@ -41,6 +41,7 @@ let pdf = "";
 let md = "";
 before(() => {
   dir = mkdtempSync(join(tmpdir(), "doc-extract-order-row-"));
+  process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
   pdf = parsed(join(SAMPLES, "order_form.pdf"), "pdf");
   md = parsed(join(SAMPLES, "order_form.md"), "md");
 });

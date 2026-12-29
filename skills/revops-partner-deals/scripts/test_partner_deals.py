@@ -1,6 +1,7 @@
 """Tests for partner_deals.py: protection windows, time zones, conflicts, credit, discounts, SLA, tenders,
 marketplace and booking reconciliation, incumbency, related deals, safety, and the planted sample."""
 
+import atexit
 import csv
 import filecmp
 import importlib.util
@@ -43,7 +44,9 @@ def write(path, base, rows, drop=()):
 
 
 def run_skill(regs, opps=(), books=None, config=None, as_of="2026-12-15", drop_reg=(), drop_opp=(), tmp=None):
-    tmp = tmp or tempfile.mkdtemp()
+    if tmp is None:
+        tmp = tempfile.mkdtemp()
+        atexit.register(shutil.rmtree, tmp, ignore_errors=True)
     rp, op = os.path.join(tmp, "regs.csv"), os.path.join(tmp, "opps.csv")
     write(rp, REG, regs, drop_reg)
     write(op, OPP, opps, drop_opp)
@@ -174,6 +177,7 @@ class TimeZones(unittest.TestCase):
 
     def test_no_zone_configured_is_noted_and_a_bad_zone_is_an_error(self):
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         rp, op = os.path.join(tmp, "r.csv"), os.path.join(tmp, "o.csv")
         write(rp, REG, [{"registration_id": "R1"}])
         write(op, OPP, [{"opportunity_id": "O1"}])
@@ -443,6 +447,7 @@ class Incumbency(unittest.TestCase):
         opps = [{"opportunity_id": "O1", "deal_type": "Renewal", "partner": "Beta", "source": "Co-Sell",
                  "incumbent_partner": "Gamma"}]
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         base = dict(OPP, incumbent_partner="")
         rp, op = os.path.join(tmp, "r.csv"), os.path.join(tmp, "o.csv")
         write(rp, REG, [{"registration_id": "R9", "account_domain": "z.example"}])
@@ -613,6 +618,7 @@ class Sample(unittest.TestCase):
 
     def test_prep_runs_and_proposes(self):
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         with redirect_stdout(io.StringIO()):
             code = pd.main(["--prep", "--registrations", os.path.join(SAMPLE, "registrations.csv"),
                             "--opportunities", os.path.join(SAMPLE, "opportunities.csv"),

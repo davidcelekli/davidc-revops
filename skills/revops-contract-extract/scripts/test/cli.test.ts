@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -29,6 +29,7 @@ function run(script: string, args: string[]): { code: number; json: Record<strin
 
 before(() => {
   dir = mkdtempSync(join(tmpdir(), "doc-extract-cli-"));
+  process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
   for (const f of FIXTURES) writeFileSync(join(dir, f.file), f.build());
   writeFileSync(join(dir, "order_form.md"), ORDER_FORM_MD);
   writeFileSync(join(dir, "claims.json"), JSON.stringify(SAMPLE_CLAIMS));

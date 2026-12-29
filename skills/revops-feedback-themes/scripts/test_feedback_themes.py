@@ -1,6 +1,7 @@
 """Tests for feedback_themes.py: theme matching, accounts counted once, revenue without cross-currency sums, duplicates,
 gap / gated / shipped, the trend minimum, account keys, row-order invariance, safety, prep and the planted sample."""
 
+import atexit
 import csv
 import io
 import json
@@ -46,7 +47,9 @@ def read(path):
 
 def run_skill(fb, acc=None, lost=None, ent=None, rel=None, themes=THEMES, config=None, as_of="2026-12-31",
               drop_fb=(), extra=(), tmp=None):
-    tmp = tmp or tempfile.mkdtemp()
+    if tmp is None:
+        tmp = tempfile.mkdtemp()
+        atexit.register(shutil.rmtree, tmp, ignore_errors=True)
     fp = os.path.join(tmp, "fb.csv")
     write(fp, FB, fb, drop_fb)
     argv = ["--feedback", fp, "--out", os.path.join(tmp, "out")]
@@ -327,6 +330,7 @@ class InputsAndErrors(unittest.TestCase):
 
     def test_objections_file_counts_in_themes_but_not_trends(self):
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         op = os.path.join(tmp, "objections.csv")
         with open(op, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)

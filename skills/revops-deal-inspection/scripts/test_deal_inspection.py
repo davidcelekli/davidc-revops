@@ -1,5 +1,6 @@
 """Tests for deal_inspection.py: the evidence rule, quote checks, categories, closed won, reconciliation, safety."""
 
+import atexit
 import csv
 import filecmp
 import io
@@ -35,6 +36,7 @@ READ_FULL = [("economic_buyer", "confirmed", "I am the budget owner and I will s
 
 def run_skill(opps, evidence=(), readings=(), previous=None, config=None, as_of="2026-12-15", extra=()):
     tmp = tempfile.mkdtemp()
+    atexit.register(shutil.rmtree, tmp, ignore_errors=True)
     op = os.path.join(tmp, "opps.csv")
     with open(op, "w", newline="") as fh:
         w = csv.DictWriter(fh, OPP_COLS)
@@ -429,6 +431,7 @@ class Sample(unittest.TestCase):
 
     def test_prep_runs_and_proposes(self):
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         with redirect_stdout(io.StringIO()):
             code = di.main(["--prep", "--opportunities", os.path.join(SAMPLE, "opportunities.csv"),
                             "--evidence", os.path.join(SAMPLE, "evidence.csv"), "--out", tmp])

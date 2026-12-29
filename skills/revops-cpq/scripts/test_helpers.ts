@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -7,7 +7,22 @@ import { SKILL_DIR } from "./lib/pipeline.ts";
 
 /** Shared by the tests: a scratch folder, small input files, and a CLI run that returns its JSON and exit code. */
 
-export const scratch = (): string => mkdtempSync(join(tmpdir(), "revops-cpq-test-"));
+const scratched: string[] = [];
+process.on("exit", () => {
+  for (const dir of scratched) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+    } catch {
+      // a folder that cannot be removed must not fail a passing test, or keep the others
+    }
+  }
+});
+/** A new folder in the system temp folder, removed when this test process ends, also when a test fails. */
+export function scratch(): string {
+  const dir = mkdtempSync(join(tmpdir(), "revops-cpq-test-"));
+  scratched.push(dir);
+  return dir;
+}
 export const SAMPLES = join(SKILL_DIR, "examples-input");
 
 export function writeJson(dir: string, name: string, value: unknown): string {

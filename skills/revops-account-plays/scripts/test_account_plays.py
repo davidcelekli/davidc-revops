@@ -1,5 +1,6 @@
 """Tests for account_plays.py: the play order, headroom, signals, holds, contacts, capacity, safety and the sample."""
 
+import atexit
 import csv
 import filecmp
 import io
@@ -55,6 +56,7 @@ def con(aid, name, role, date="2026-12-01", title="VP"):
 
 def run_skill(accounts, signals=(), contacts=(), holds=(), config=None, catalog=CAT, as_of=AS_OF, extra_cat_cols=False):
     tmp = tempfile.mkdtemp()
+    atexit.register(shutil.rmtree, tmp, ignore_errors=True)
     ap_ = os.path.join(tmp, "accounts.csv")
     write(ap_, ACC_COLS, accounts)
     argv = ["--accounts", ap_, "--as-of", as_of, "--out", os.path.join(tmp, "out")]
@@ -369,6 +371,7 @@ class Safety(unittest.TestCase):
 
     def test_missing_required_column_names_it(self):
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         p = os.path.join(tmp, "a.csv")
         write(p, ["company"], [{"company": "X"}])
         buf = io.StringIO()
@@ -490,6 +493,7 @@ class Sample(unittest.TestCase):
 
     def test_prep_runs_and_proposes(self):
         tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         with redirect_stdout(io.StringIO()):
             code = ap.main(["--prep"] + [a for a in self.ARGS if a not in ("--as-of", "2026-12-15")] + ["--out", tmp])
         self.assertEqual(code, 0)

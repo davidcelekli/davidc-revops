@@ -344,8 +344,9 @@ class ReaderFacing(unittest.TestCase):
     def test_currency_given_for_the_run(self):
         for extra, cfg in ((("--currency", "EUR"), None), ((), {"currency": "EUR"})):
             with tempfile.TemporaryDirectory() as d:
-                self.assertEqual(run(d, *extra, config=cfg).returncode, 0)
-                text = read(d)
+                out = os.path.join(d, "o")   # run() writes the config beside --out, so keep both inside d
+                self.assertEqual(run(out, *extra, config=cfg).returncode, 0)
+                text = read(out)
             self.assertIn("Amounts are in EUR", text)
             self.assertEqual(reader_leaks(text), [], extra)
 
