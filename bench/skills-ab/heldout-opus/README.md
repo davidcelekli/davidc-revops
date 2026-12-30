@@ -353,3 +353,42 @@ running the search adds little to these answers. Median time per report rose fro
 Files: `summary-dev-*.json`, `summary-shell-vs-main.json`, `summary-cand*-vs-main*.json` and `summary-final.json`,
 with the matching verdict files, without the judge's reasons. The development scenarios and keys stay held back
 with the held-out set.
+
+## Slimmed skills (30 December 2026)
+
+[`PLAN-slim.md`](PLAN-slim.md) was committed and pushed before any report in this round was written. Every
+`SKILL.md` was cut to its trigger (routing table), workflow with exact commands, rules, decision and verification
+sections and outputs; inputs, step detail, lenses, examples and grounding moved, line for line, to
+`references/guide-*.md` files that the body names and loads only when needed. No skill was merged: the four
+"overlapping" pairs a review named were old and new folder names of the same skill (renamed on 11 December).
+
+Two new arms, written the same day, same model (`claude-opus-5-6`, low effort), prompt, tools, isolation and
+parallelism (5): **candbase**, the skills at `main` `23ee42f7`, and **candslim**, the slimmed skills. The reports
+without skills are the 25 December ones.
+
+| 50 held-out scenarios, average of both gradings | Slimmed | Skills at main |
+|:--|--:|--:|
+| Words in `SKILL.md`, all 24 skills | **37,539** | 83,280 |
+| Words per `SKILL.md`, mean (range) | **1,564** (1,407–2,356) | 3,470 (2,080–6,029) |
+| Model cost, 50 reports | **$21.21** | $25.54 |
+| Input tokens per report, median | **114,122** | 131,684 |
+| Median time per report | 34.9 s | 34.7 s |
+| Head to head: six checks, of 300 (primary) | 298 | 297.5 |
+| Head to head: profile expectations, of 200 (primary) | 179.5 | 183 |
+| Head to head: reports passing all six | 48 | 47.5 |
+| Head to head: judge preferred, first / second grading | 22 / 23 | 28 / 27 |
+| Against the reports without skills: six checks, with / without | 297 / 279.5 | 299 / 282 |
+| Against the reports without skills: profile, with / without | 179 / 179.5 | 181.5 / 179.5 |
+
+- **Not worse, by the plan's rule.** Both primary gaps (+0.5 on the six checks, −3.5 on profile) are inside the
+  6-point bound fixed in the plan. That bound is the spread seen between two writings of identical skills; the
+  check verdicts that changed between the two gradings were 2 and 3 (six checks) and 1 and 2 (profile).
+- **Cheaper.** 17% lower model cost and 13% fewer input tokens per report. The skill text is a part of the cost;
+  wiki pages, web fetches and the model's own turns are the rest, so halving the skill text does not halve cost.
+- **The gain over no skills holds:** +17.5 checks for the slimmed skills, +17 for main, in their own pairings.
+- Every slimmed report used the skills: 47 opened them with the Skill tool and 3 read the SKILL.md files directly.
+
+Cost of this round: $46.75 for the 100 reports and $16.06 for the six gradings. Files:
+[`summary-candslim-vs-candbase.json`](summary-candslim-vs-candbase.json),
+[`summary-candslim.json`](summary-candslim.json), [`summary-candbase.json`](summary-candbase.json) and the matching
+`verdicts-*.json`, without the judge's reasons.
