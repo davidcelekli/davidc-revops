@@ -392,3 +392,28 @@ Cost of this round: $46.75 for the 100 reports and $16.06 for the six gradings. 
 [`summary-candslim-vs-candbase.json`](summary-candslim-vs-candbase.json),
 [`summary-candslim.json`](summary-candslim.json), [`summary-candbase.json`](summary-candbase.json) and the matching
 `verdicts-*.json`, without the judge's reasons.
+
+### Hands-on tasks
+
+The same two skill versions on the six private hands-on tasks of the 27 December skills test: two long companies
+of one year, two medium results tasks, a forecast case and a handover case, all code-scored from 0 to 1. Opus 5.6
+at medium effort, the same runner, task copies (hashes checked), Claude Code version and skills sentence as that
+test, two repeats, 24 runs. The plan, with the bar "the slimmed skills average no more than 0.05 below main", was
+written before the first run. The tasks hold answer keys, so they, the plan and the transcripts stay private.
+
+| Six hands-on tasks, mean score | No skills (27 Dec) | Older skills (27 Dec) | Skills at main | Slimmed |
+|:--|--:|--:|--:|--:|
+| Long company, one year (a) | 0.60 | 0.48 | 0.62 | 0.53 |
+| Long company, one year (b) | 0.52 | 0.61 | 0.63 | 0.65 |
+| Results, medium (a) | 0.70 | 0.69 | 0.59 | 0.79 |
+| Results, medium (b) | 0.68 | 0.69 | 0.65 | 0.62 |
+| Forecast case | 0.89 | 0.96 | 0.82 | 0.90 |
+| Handover case | 0.82 | 0.82 | 0.77 | 0.81 |
+| **Mean over tasks** | 0.702 | 0.707 | 0.681 | **0.717** |
+| Cost per run | $2.59 | $2.40 | $2.60 | $2.43 |
+
+- **Not worse, by the plan's rule:** slimmed minus main is +0.036 (95% interval −0.033 to +0.111, sign-flip
+  p 0.47), above the −0.05 bar. By task: −0.09, +0.03, +0.20, −0.04, +0.08, +0.04.
+- **No measurable difference from no skills,** as on 27 December: slimmed +0.015 (−0.046 to +0.079), main −0.021
+  (−0.070 to +0.037). Two repeats differ by about 0.06, so six tasks can't show a gain this small.
+- Skills were opened in 11 of 12 slimmed runs and 12 of 12 main runs; no run broke. Cost: $60.35 for the 24 runs.
