@@ -39,6 +39,15 @@ or a CSV import file with `--execute` after writing a rollback file. The other s
 | [`revops-win-loss`](skills/revops-win-loss/SKILL.md) | Why do we win and lose: are loss reasons usable, how do we do against each competitor, where and why do deals die, are battlecards current, and which lost deals are due a second look? | ready |
 | [`revops-complete-audit`](skills/revops-complete-audit/SKILL.md) | How healthy is the whole revenue engine against the wiki, from first touch to renewal, using the skills above as evidence? | ready |
 
+Former names, renamed on 11 December 2026: `revops-pipeline-forecast` is now `revops-pipeline-health-forecast`,
+`revops-data-audit` is `revops-crm-data-audit`, `revops-call-notes` is `revops-call-notes-to-crm`,
+`revops-deal-journeys` is `revops-stage-conversion`, `revops-doc-extract` is `revops-contract-extract` and
+`revops-claim-check` is `revops-board-deck-check`. Each was renamed, not merged: the skill behind the old name is
+the same.
+
+Each `SKILL.md` holds the trigger, workflow, rules and outputs. Full input lists, step detail, lenses and worked
+examples are in the skill's `references/guide-*.md` files, which the body names and loads only when needed.
+
 Across the pack:
 
 - **Every rate has its sample size.** Win rates, conversion and retention come with n and a 95% Wilson interval,
