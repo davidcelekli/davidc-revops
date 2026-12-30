@@ -326,8 +326,10 @@ says out of date, run `python3 scripts/build_audit_kit.py` to regenerate the kit
   `references/wiki/graph.json` (`hands_off_to`, `governed_by`, `runs_on`, `reviewed_in`,
   `input_to`, `leading_indicator_of`).
 - **Look up and read in one step.** `python3 scripts/wiki.py ask "<question>" --also "<rewrite>" --also "<rewrite>"`
-  searches the wiki and prints what the best three pages say (definition, formula, benchmarks, checks, fixes), the
-  next pages by name, and the metrics that signal the top failure mode and prove its fix; `python3 scripts/wiki.py read <page>` prints any page. Use it for a single question.
+  searches the wiki and prints what the best three pages say (definition, formula, benchmarks, checks, fixes, and the
+  section that best matches the question), the next pages by name with their best-matching section, and the metrics
+  that signal the top failure mode and prove its fix; `python3 scripts/wiki.py read <page> --section <section>` prints
+  one section of any page, and `read <page>` the whole page. Use it for a single question.
 - **Query instead of reading whole files.** `python3 scripts/wiki_query.py` prints one JSON
   document: `search "<words>"` (titles, synonyms, IDs, tags, then linked pages), `metric <name or
   acronym>` (ID, hint, spec and the skill that computes it), `get <page> --section <heading>`,
