@@ -403,11 +403,11 @@ written before the first run. The tasks hold answer keys, so they, the plan and 
 
 | Six hands-on tasks, mean score | No skills (27 Dec) | Older skills (27 Dec) | Skills at main | Slimmed |
 |:--|--:|--:|--:|--:|
-| Long company, one year (a) | 0.61 | 0.48 | 0.62 | 0.53 |
+| Long company, one year (a) | 0.60 | 0.48 | 0.62 | 0.53 |
 | Long company, one year (b) | 0.52 | 0.61 | 0.63 | 0.65 |
 | Results, medium (a) | 0.70 | 0.69 | 0.59 | 0.79 |
-| Results, medium (b) | 0.69 | 0.69 | 0.65 | 0.62 |
-| Forecast case | 0.90 | 0.96 | 0.82 | 0.90 |
+| Results, medium (b) | 0.68 | 0.69 | 0.65 | 0.62 |
+| Forecast case | 0.89 | 0.96 | 0.82 | 0.90 |
 | Handover case | 0.82 | 0.82 | 0.77 | 0.81 |
 | **Mean over tasks** | 0.702 | 0.707 | 0.681 | **0.717** |
 | Cost per run | $2.59 | $2.40 | $2.60 | $2.43 |
