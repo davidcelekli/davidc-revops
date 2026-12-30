@@ -94,9 +94,16 @@ def bad_items():
 
 # ---------------------------------------------------------------- snapshot
 
+def full_skill_text(skill):
+    """SKILL.md and the references/guide-*.md files its detail moved to, body first."""
+    base = os.path.join(ROOT, "skills", skill)
+    guides = sorted(glob.glob(os.path.join(base, "references", "guide-*.md")))
+    return "\n\n".join(read_text(p) for p in [os.path.join(base, "SKILL.md")] + guides)
+
+
 def skill_instruction(skill):
-    """The SKILL.md text about --profile: the table row or paragraph that names it."""
-    text = read_text(os.path.join(ROOT, "skills", skill, "SKILL.md"))
+    """The SKILL.md text about --profile (body or guide files): the table row or paragraph that names it."""
+    text = full_skill_text(skill)
     hits = [ln.strip() for ln in text.splitlines() if "--profile" in ln and ("adapt" in ln or "exact" in ln)]
     if not hits:
         hits = [ln.strip() for ln in text.splitlines() if "--profile" in ln]
@@ -232,7 +239,7 @@ def writer_task(inp, skill_text="row"):
                 "adaptation for this company from the \"For a company like this\" section: the advice you would "
                 "put in front of the company's RevOps lead. Use markdown, start with the heading \"## For a company "
                 "like this: what to do\", and keep it under 350 words." % (
-                    inp["skill"], read_text(os.path.join(ROOT, "skills", inp["skill"], "SKILL.md"))))
+                    inp["skill"], full_skill_text(inp["skill"])))
     return ("The skill was %s. Its SKILL.md says this about the company profile:\n\n%s\n\nWrite the final "
             "adaptation for this company from the \"For a company like this\" section: the advice you would put "
             "in front of the company's RevOps lead. Use markdown, start with the heading \"## For a company "

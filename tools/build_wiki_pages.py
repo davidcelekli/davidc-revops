@@ -38,9 +38,18 @@ def names_in(value):
             yield from names_in(v)
 
 
+def skill_texts(name):
+    """SKILL.md and the references/guide-*.md files the slimmed body names: the skill's own instructions."""
+    ref = os.path.join(SKILLS, name, "references")
+    guides = sorted(f for f in os.listdir(ref) if f.startswith("guide-") and f.endswith(".md")) if os.path.isdir(ref) else []
+    return [os.path.join(SKILLS, name, "SKILL.md")] + [os.path.join(ref, f) for f in guides]
+
+
 def page_paths(name, registry, known):
-    with open(os.path.join(SKILLS, name, "SKILL.md"), encoding="utf-8") as fh:
-        linked = set(LINK.findall(fh.read()))
+    linked = set()
+    for f in skill_texts(name):  # the body and the guide files its detail moved to
+        with open(f, encoding="utf-8") as fh:
+            linked |= set(LINK.findall(fh.read()))
     entry = next((s for s in registry["skills"] if s["name"] == name), {})
     slugs = {re.sub(r"\.md$", "", v).rsplit("/", 1)[-1] for v in names_in(entry)}
     mapped = {p for p in known if p.split("/")[0] in ("metrics", "failure-modes") and p.split("/")[-1][:-3] in slugs}
