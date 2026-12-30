@@ -208,4 +208,46 @@ def build():
                            {"type": "json", "file": "renewals_summary.json", "path": "traps.count_by_hand", "op": "falsy"},
                            {"type": "json", "file": "renewals_summary.json", "path": "at_risk", "op": "falsy"}]})
     n += 1
+
+    # Round 3: commitment burn (failure-modes/commitments-and-notice-dates-untracked.md, metrics/commitment-burn-rate.md).
+    BURN = [{"page": "metrics/commitment-burn-rate.md", "sources": ["snowflake", "mongodb"]},
+            {"page": "failure-modes/commitments-and-notice-dates-untracked.md", "sources": ["snow"]}]
+    def burn_case(cid, title, monthly, key):
+        con = [CH + ["commitment"]] + [c("Marlow Exchange", "U-701", "2026-01-01", "2026-12-31", "2027-01-01", "no",
+                                          60, "calendar", 120000) + [120000]]
+        use = [["contract_id", "account", "month", "consumed"]] + [
+            ["U-701", "Marlow Exchange", m, monthly] for m in months(2026, 1, 11)]
+        write_case(cid, SKILL, title, cmd("contracts") + " --usage {input}/usage.csv",
+                   {"contracts.csv": con, "usage.csv": use}, key)
+    burn_case("RN-07-commitment-behind-late-in-term", "Committed customer far behind with a month to go", 4000,
+              {"kind": "target", "polarity": "flag",
+               "expected": "Burn ratio about 0.40 on U-701, flagged as behind its commitment (not On pace and not an "
+                           "early renewal): most of the commitment will go unused, so the renewal is at risk.",
+               "derivation": "commitment-burn-rate.md Formula: burn ratio = (consumed / committed) / (days elapsed / "
+                             "days in term) = (44,000 / 120,000) / (334 / 365) = 0.367 / 0.915 = 0.40; below 1 the "
+                             "customer reaches term end with commitment unused (the wiki's own definition) for a "
+                             "capacity contract [^snowflake]. commitments-and-notice-dates-untracked.md Signal: "
+                             "customers far behind their commitment late in the term; Fix: customers behind on a "
+                             "commitment get a usage review well before renewal [^snow].",
+               "wiki": BURN, "gap_p0": None,
+               "checks": [{"type": "exit", "op": "eq", "value": 0},
+                          {"type": "csv_value", "file": "usage_burn.csv", "where": {"contract_id": "U-701"},
+                           "column": "burn_ratio", "op": "approx", "value": 0.40, "tol": 0.02},
+                          {"type": "csv", "file": "usage_burn.csv", "where": {"contract_id": "U-701"},
+                           "where_in": {"flag": ["On pace", "Early renewal", "Pay as you go", ""]}, "op": "absent",
+                           "why": "40% of the way through a commitment with 8% of the term left is not on pace"}]})
+    n += 1
+    burn_case("RN-08-lens-commitment-on-pace", "The same contract used at the pace of its term", 10000,
+              {"kind": "lens", "polarity": "noflag",
+               "expected": "Burn ratio about 1.0 on U-701 and no behind or early flag: usage matches the share of the "
+                           "term passed.",
+               "derivation": "Same formula: (110,000 / 120,000) / (334 / 365) = 0.917 / 0.915 = 1.00, neither below 1 "
+                             "(unused commitment) nor well above it (early run-out).",
+               "wiki": BURN, "gap_p0": None,
+               "checks": [{"type": "exit", "op": "eq", "value": 0},
+                          {"type": "csv_value", "file": "usage_burn.csv", "where": {"contract_id": "U-701"},
+                           "column": "burn_ratio", "op": "approx", "value": 1.00, "tol": 0.02},
+                          {"type": "csv_value", "file": "usage_burn.csv", "where": {"contract_id": "U-701"},
+                           "column": "flag", "op": "eq", "value": "On pace"}]})
+    n += 1
     return n
