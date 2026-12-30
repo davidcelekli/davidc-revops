@@ -4934,6 +4934,17 @@
       ]
     },
     {
+      "path": "/sources/aws-marketplace-amending-agreements.md",
+      "type": "Source",
+      "title": "AWS: Amending agreements in AWS Marketplace",
+      "description": "Seller guide on upgrades, renewals and amendments of AWS Marketplace agreements.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "operations"
+      ]
+    },
+    {
       "path": "/sources/aws-marketplace-private-offers-docs.md",
       "type": "Source",
       "title": "Preparing a private offer for your AWS Marketplace product",
@@ -7181,6 +7192,17 @@
       "tags": [
         "source",
         "pipeline"
+      ]
+    },
+    {
+      "path": "/sources/funnelcast-forecast-accuracy-claims.md",
+      "type": "Source",
+      "title": "Funnelcast: How to reality-check hyper-accurate sales forecast claims",
+      "description": "Bill Kantor, Funnelcast blog, 19 Oct 2025",
+      "status": "stable",
+      "tags": [
+        "source",
+        "forecasting"
       ]
     },
     {
@@ -11960,6 +11982,17 @@
       ]
     },
     {
+      "path": "/sources/stripe-smart-retries.md",
+      "type": "Source",
+      "title": "Stripe: Automate payment retries",
+      "description": "Payments vendor documentation for retrying failed subscription and invoice payments.",
+      "status": "stable",
+      "tags": [
+        "source",
+        "operations"
+      ]
+    },
+    {
       "path": "/sources/stripe-tiered-pricing-docs.md",
       "type": "Source",
       "title": "Stripe: set up tiered pricing",
@@ -13568,6 +13601,12 @@
       "to": "/sources/stripe-billing-analytics.md",
       "rel": "cites",
       "note": "stripe"
+    },
+    {
+      "from": "/areas/billing-collections.md",
+      "to": "/sources/stripe-smart-retries.md",
+      "rel": "cites",
+      "note": "stripesr"
     },
     {
       "from": "/areas/billing-collections.md",
@@ -18482,6 +18521,12 @@
       "to": "/sources/atlassian-10k-fy2026.md",
       "rel": "cites",
       "note": "atlassian"
+    },
+    {
+      "from": "/areas/renewals-expansion.md",
+      "to": "/sources/aws-marketplace-amending-agreements.md",
+      "rel": "cites",
+      "note": "awsamend"
     },
     {
       "from": "/areas/renewals-expansion.md",
@@ -28625,6 +28670,12 @@
     },
     {
       "from": "/connective/revenue-forecasting.md",
+      "to": "/sources/funnelcast-forecast-accuracy-claims.md",
+      "rel": "cites",
+      "note": "funnelcast"
+    },
+    {
+      "from": "/connective/revenue-forecasting.md",
       "to": "/sources/gainsight-cs-index-2023.md",
       "rel": "cites",
       "note": "gsindex"
@@ -28664,6 +28715,12 @@
       "to": "/sources/guidewire-10k-fy2023.md",
       "rel": "cites",
       "note": "guidewire"
+    },
+    {
+      "from": "/connective/revenue-forecasting.md",
+      "to": "/sources/hackernoon-health-score.md",
+      "rel": "cites",
+      "note": "hackernoon"
     },
     {
       "from": "/connective/revenue-forecasting.md",
@@ -28860,6 +28917,12 @@
     {
       "from": "/connective/revenue-forecasting.md",
       "to": "/failure-modes/forecast-without-category-rules.md",
+      "rel": "link",
+      "note": ""
+    },
+    {
+      "from": "/connective/revenue-forecasting.md",
+      "to": "/failure-modes/health-score-not-validated.md",
       "rel": "link",
       "note": ""
     },
