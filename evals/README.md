@@ -17,7 +17,7 @@ and doc-extract), so anyone can regenerate them and check the skills against the
 The six companies check twenty skills, listed under [Results](#results); the others are tested by their own suites and
 by [`wiki/`](wiki/README.md).
 
-[`wiki/`](wiki/README.md) is a separate held-out set: 91 small cases, each with an answer key derived from the
+[`wiki/`](wiki/README.md) is a separate held-out set: 95 small cases, each with an answer key derived from the
 sourced RevOps wiki, that check whether a skill's method is right rather than whether it follows its own method.
 Run it with `python3 evals/wiki/check_wiki_evals.py --repo . --mutants --work out/wiki-evals`.
 

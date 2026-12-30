@@ -1,0 +1,59 @@
+{
+ "id": "RN-07-commitment-behind-late-in-term",
+ "skill": "revops-renewals",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "Burn ratio about 0.40 on U-701, flagged as behind its commitment (not On pace and not an early renewal): most of the commitment will go unused, so the renewal is at risk.",
+ "derivation": "commitment-burn-rate.md Formula: burn ratio = (consumed / committed) / (days elapsed / days in term) = (44,000 / 120,000) / (334 / 365) = 0.367 / 0.915 = 0.40; below 1 the customer reaches term end with commitment unused (the wiki's own definition) for a capacity contract [^snowflake]. commitments-and-notice-dates-untracked.md Signal: customers far behind their commitment late in the term; Fix: customers behind on a commitment get a usage review well before renewal [^snow].",
+ "wiki": [
+  {
+   "page": "metrics/commitment-burn-rate.md",
+   "sources": [
+    "snowflake",
+    "mongodb"
+   ]
+  },
+  {
+   "page": "failure-modes/commitments-and-notice-dates-untracked.md",
+   "sources": [
+    "snow"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "usage_burn.csv",
+   "where": {
+    "contract_id": "U-701"
+   },
+   "column": "burn_ratio",
+   "op": "approx",
+   "value": 0.4,
+   "tol": 0.02
+  },
+  {
+   "type": "csv",
+   "file": "usage_burn.csv",
+   "where": {
+    "contract_id": "U-701"
+   },
+   "where_in": {
+    "flag": [
+     "On pace",
+     "Early renewal",
+     "Pay as you go",
+     ""
+    ]
+   },
+   "op": "absent",
+   "why": "40% of the way through a commitment with 8% of the term left is not on pace"
+  }
+ ]
+}

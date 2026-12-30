@@ -1,0 +1,52 @@
+{
+ "id": "RN-08-lens-commitment-on-pace",
+ "skill": "revops-renewals",
+ "kind": "lens",
+ "polarity": "noflag",
+ "expected": "Burn ratio about 1.0 on U-701 and no behind or early flag: usage matches the share of the term passed.",
+ "derivation": "Same formula: (110,000 / 120,000) / (334 / 365) = 0.917 / 0.915 = 1.00, neither below 1 (unused commitment) nor well above it (early run-out).",
+ "wiki": [
+  {
+   "page": "metrics/commitment-burn-rate.md",
+   "sources": [
+    "snowflake",
+    "mongodb"
+   ]
+  },
+  {
+   "page": "failure-modes/commitments-and-notice-dates-untracked.md",
+   "sources": [
+    "snow"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "usage_burn.csv",
+   "where": {
+    "contract_id": "U-701"
+   },
+   "column": "burn_ratio",
+   "op": "approx",
+   "value": 1.0,
+   "tol": 0.02
+  },
+  {
+   "type": "csv_value",
+   "file": "usage_burn.csv",
+   "where": {
+    "contract_id": "U-701"
+   },
+   "column": "flag",
+   "op": "eq",
+   "value": "On pace"
+  }
+ ]
+}

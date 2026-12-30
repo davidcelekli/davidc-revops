@@ -16,5 +16,14 @@
   "find": "\"trap_window_days\": 30,",
   "replace": "\"trap_window_days\": 400,",
   "note": "over-flagging: trap window widened from 30 to 400 days, so far-off renewals read as deadline traps"
+ },
+ {
+  "id": "RN-m4",
+  "skill": "revops-renewals",
+  "case": "RN-07-commitment-behind-late-in-term",
+  "file": "scripts/renewals.py",
+  "find": "                    elif ratio <= cfg[\"burn_slow\"]:",
+  "replace": "                    elif False:",
+  "note": "a commitment far behind its term is no longer flagged"
  }
 ]

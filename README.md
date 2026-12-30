@@ -366,7 +366,7 @@ Last updated 17 December 2026 (Python 3, Node 24):
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `tools/test_invariance.py`, `tools/test_adversarial.py` (shuffled, reordered, shifted, scaled and hostile input across the skills) | 14 | pass |
 | `bench/tests` | 507 | 507 pass |
-| `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
+| `evals/wiki/` (wiki eval set) | 95 cases, 26 mutants | 94 pass (63/64 original, 27/27 new-skill, 4/4 round 3), 1 known failure (`DA-04`); 26 of 26 mutants caught |
 
 CI runs the same script on every push and pull request, on the oldest supported
 Python and Node (3.9, 22.18) and on current ones (3.13, 24).
@@ -435,7 +435,7 @@ with reformatted exports and runs in CI.
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
 six simulated companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
 `python3 tools/check_eval_data.py` runs the skills against the keys (737 findings pass).
-[`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
+[`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 95 small
 cases that checks each skill's output against the RevOps wiki's sourced definitions (see [The RevOps wiki](#the-revops-wiki)
 above).
 
