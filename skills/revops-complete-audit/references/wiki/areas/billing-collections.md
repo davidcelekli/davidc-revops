@@ -9,6 +9,7 @@ stale_after: "2027-12-11"
 sources:
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
+  - { id: stripesr, resource: /sources/stripe-smart-retries.md }
   - { id: salesforce, resource: /sources/salesforce-10k-fy2026.md }
   - { id: sfflex, resource: /sources/salesforce-agentforce-flex-credits-2025.md }
   - { id: sfprice, resource: /sources/salesforce-pricing-update-2025.md }
@@ -125,7 +126,7 @@ These are firsthand operator accounts. The checks are suggested audit procedures
 
 | Segment | What changes | What good looks like | Warning sign |
 |---|---|---|---|
-| [SMB](../segments/smb.md) | Many small accounts paying by card.[^upflow] | Card on file, with failed payments retried.[^unsourced] | Small invoices chased by hand.[^unsourced] |
+| [SMB](../segments/smb.md) | Many small accounts paying by card.[^upflow] | Card on file, with failed payments retried; Stripe retries by default on new accounts, but hard declines need a new payment method.[^stripesr] | Small invoices chased by hand.[^unsourced] |
 | [Mid-market](../segments/mid-market.md) | Net terms, sometimes added by hand to order forms.[^operator] | Payment and billing terms reach billing as fields, not from the PDF.[^operator] | Terms on the order form that billing never saw.[^unsourced] |
 | [Enterprise](../segments/enterprise.md) | Annual invoices in advance on typical 30-day terms, as at Salesforce;[^salesforce] buyers need banking and tax details before paying a new supplier.[^gitproc] | Supplier set-up done before the first invoice.[^gitproc] | First invoice stuck in the buyer's supplier set-up.[^gitproc] |
 | [Hybrid motion](../segments/hybrid-motion.md) and [Product-led](../segments/plg.md) | The same product billed by card and by invoice; MongoDB bills self-serve monthly in arrears and sales-led customers on annual contracts.[^mongoq] | One account view of both; at Elastic, monthly cloud is 10% of revenue against 41% annual.[^elasticq] | A customer billed twice after moving to a contract.[^unsourced] |
@@ -420,3 +421,4 @@ Inbound: CWH-H03 on [Closed-won handoff](closed-won-handoff.md) (invoice schedul
 [^revengine]: Ignacio, "Forecasting in a usage based world", RevOps Impact, 2026-01-31.
 [^forrester]: Forrester for Salesforce, "The Revenue Operations Maturity Index", 2021 (vendor-commissioned survey).
 [^gljobs]: GitLab Handbook, "Sales job families", 2026-03-04.
+[^stripesr]: Stripe, "Automate payment retries" documentation, undated, read 2026-12-29 (vendor).

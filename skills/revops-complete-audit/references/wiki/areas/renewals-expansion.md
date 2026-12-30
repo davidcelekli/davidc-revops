@@ -10,6 +10,7 @@ sources:
   - { id: gitlab-renewal, resource: /sources/gitlab-csm-renewals.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
+  - { id: awsamend, resource: /sources/aws-marketplace-amending-agreements.md }
   - { id: glrenew, resource: /sources/gitlab-csm-renewals.md }
   - { id: glcadence, resource: /sources/gitlab-csm-cadence-ebr.md }
   - { id: glcommercial, resource: /sources/gitlab-commercial-enablement.md }
@@ -140,7 +141,7 @@ Only segments where practice really differs. Retention benchmarks by segment are
 | [Product-led](../segments/plg.md), [Hybrid motion](../segments/hybrid-motion.md) | Self-serve accounts renew in billing.[^phsales] Atlassian's first sales team focused on renewals.[^dietrich] | Usage thresholds route growing accounts to a person; expansion ARR drives seller pay.[^phsales][^verna] | Self-serve and sales both claim one expansion. |
 | [Usage-based](../segments/usage-based.md), [Hybrid pricing](../segments/hybrid-pricing.md), [API product](../segments/api-product.md) | Customers control when they consume.[^snowflake] | Commitment burn is tracked; fast burn opens an early renewal.[^operator] | Rollover terms make renewal quotas unreachable, as at early Snowflake.[^degnan] |
 | [Seat subscription](../segments/seat-subscription.md) | Renewal turns on seats and tier.[^glcommercial] | Licence use reviewed at day 270, before the quote.[^glcommercial] | Paid seats unused until cut at renewal.[^unsourced] |
-| [Partner channel](../segments/partner-channel.md), [Marketplace](../segments/marketplace.md) | The partner or marketplace may hold the renewal.[^unsourced] Confluent customers draw down cloud-provider commitments through marketplaces.[^cflt] | These renewals appear in the CRM with the same outcomes as direct ones.[^unsourced] | Marketplace churn missing from retention reports.[^unsourced] |
+| [Partner channel](../segments/partner-channel.md), [Marketplace](../segments/marketplace.md) | The partner or marketplace may hold the renewal: on AWS Marketplace, channel partners as well as the vendor can offer renewals, and an amended renewal offer doesn't auto-renew even if the original did.[^awsamend] Confluent customers draw down cloud-provider commitments through marketplaces.[^cflt] | These renewals appear in the CRM with the same outcomes as direct ones.[^unsourced] | Marketplace churn missing from retention reports.[^unsourced] |
 
 ### Public comparison: GitLab’s renewal planning prompts
 
@@ -547,3 +548,4 @@ The inbound handoff (closed won → renewal opportunity) is CWH-H06 on [Closed-w
 [^gitlab-renewal]: GitLab Handbook, CSM renewals.
 
 [^gneiting-raftery-proper-scores]: Gneiting and Raftery’s Journal of the American Statistical Association paper.
+[^awsamend]: AWS, "Amending agreements in AWS Marketplace", seller guide, undated, read 2026-12-29 (vendor).

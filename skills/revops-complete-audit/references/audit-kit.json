@@ -18275,7 +18275,7 @@
      "segments": [
       "smb"
      ],
-     "text": "SMB (references/wiki/segments/smb.md): What changes: Many small accounts paying by card.[upflow: vendor]; What good looks like: Card on file, with failed payments retried.[unsourced]; Warning sign: Small invoices chased by hand.[unsourced]"
+     "text": "SMB (references/wiki/segments/smb.md): What changes: Many small accounts paying by card.[upflow: vendor]; What good looks like: Card on file, with failed payments retried; Stripe retries by default on new accounts, but hard declines need a new payment method.[stripesr: vendor]; Warning sign: Small invoices chased by hand.[unsourced]"
     },
     {
      "segments": [
@@ -20203,7 +20203,7 @@
       "marketplace",
       "partner-channel"
      ],
-     "text": "Partner channel (references/wiki/segments/partner-channel.md), Marketplace (references/wiki/segments/marketplace.md): What changes: The partner or marketplace may hold the renewal.[unsourced] Confluent customers draw down cloud-provider commitments through marketplaces.[cflt: filing]; What good looks like: These renewals appear in the CRM with the same outcomes as direct ones.[unsourced]; Warning sign: Marketplace churn missing from retention reports.[unsourced]"
+     "text": "Partner channel (references/wiki/segments/partner-channel.md), Marketplace (references/wiki/segments/marketplace.md): What changes: The partner or marketplace may hold the renewal: on AWS Marketplace, channel partners as well as the vendor can offer renewals, and an amended renewal offer doesn't auto-renew even if the original did.[awsamend: vendor] Confluent customers draw down cloud-provider commitments through marketplaces.[cflt: filing]; What good looks like: These renewals appear in the CRM with the same outcomes as direct ones.[unsourced]; Warning sign: Marketplace churn missing from retention reports.[unsourced]"
     }
    ],
    "cases": [
@@ -21639,7 +21639,7 @@
      "segments": [
       "early-stage"
      ],
-     "text": "Early-stage (references/wiki/segments/early-stage.md): Roll-up: founder or leader reviews the forecast weekly against commitments[pointnine: practitioner]; Main model: deal by deal; too little history for weights[unsourced]; Categories and rules: forecast = closed + commit + a conservative share of upside[pointnine: practitioner]; Accuracy focus: ranges, not points[unsourced]"
+     "text": "Early-stage (references/wiki/segments/early-stage.md): Roll-up: founder or leader reviews the forecast weekly against commitments[pointnine: practitioner]; Main model: deal by deal; one vendor's rule of thumb is 25+ closed deals a period, from a pipeline of 100+, for a business to start to be forecastable, and still not hyper-accurately[funnelcast: vendor]; Categories and rules: forecast = closed + commit + a conservative share of upside[pointnine: practitioner]; Accuracy focus: ranges, not points[unsourced]"
     },
     {
      "segments": [

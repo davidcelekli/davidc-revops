@@ -9,6 +9,8 @@ sources:
   - { id: gitlab-rhythm, resource: /sources/gitlab-commercial-manager-operating-rhythm.md }
   - { id: operator, resource: "operator interview, anonymised", x-revops-evidence: operator }
   - { id: unsourced, resource: "needs a source", x-revops-evidence: none }
+  - { id: funnelcast, resource: /sources/funnelcast-forecast-accuracy-claims.md }
+  - { id: hackernoon, resource: /sources/hackernoon-health-score.md }
   - { id: sfforecast, resource: /sources/salesforce-forecasting-elements.md }
   - { id: sfth, resource: /sources/salesforce-trailhead-forecasting-setup.md }
   - { id: hsfc, resource: /sources/hubspot-forecast-tool.md }
@@ -206,17 +208,17 @@ The main CRMs ship the same core categories. In Salesforce each stage maps to on
 
 - **Ownership follows company size.** CS teams owned renewals at 75% of companies under $5 million revenue and 59% at $5–49 million; larger companies moved them to dedicated teams or account managers.[^czlead] Another vendor survey put renewal ownership at 42% CS, 33% account management and 15% sales.[^gsindex] 38% of AEs own renewal or expansion, mostly below about $25,000 average deal size, and then the forecast moves into the sales roll-up.[^bridgeae]
 - **Three common set-ups (operator view):** most commonly, a CSM owns renewals and churn risk and the seller owns expansion as pipeline; at smaller companies and lower-value segments, a commercial CSM owns both, so separate the two numbers; at larger companies, a dedicated renewals team calls renewals with CSM health and usage as inputs.[^operator]
-- **Make the inputs explicit:** keep the CSM's call, the usage-based adjustment and the final number side by side, like the sales roll-up.[^ktri][^operator] Check whether health scores predicted the renewals that happened before trusting a forecast built on them.[^unsourced]
+- **Make the inputs explicit:** keep the CSM's call, the usage-based adjustment and the final number side by side, like the sales roll-up.[^ktri][^operator] Check whether health scores predicted the churn that happened before trusting a forecast built on them: test past score snapshots against churn in the following 90 days, not today's score against past churn.[^hackernoon]
 - **Finance's role:** where revenue isn't locked at signature, RevOps reporting into finance is relatively common, so the CFO sees forecast assumptions.[^iconiqorg] GitLab's account view shows health, usage, billing and open opportunities together.[^gitcmr]
 
-**Goes wrong:** nobody owns the expansion number;[^czlead] health score never tested against churn;[^unsourced] usage adjustments undocumented.[^fildes07]
+**Goes wrong:** nobody owns the expansion number;[^czlead] [health score never tested against churn](../failure-modes/health-score-not-validated.md);[^hackernoon] usage adjustments undocumented.[^fildes07]
 
 ### Measuring forecast accuracy
 
 - **Compare like with like:** the forecast at a fixed snapshot against the result, for each stream. Keep the sign: a run of under-forecasts is sandbagging, a run of over-forecasts optimism.[^fpp3]
 - **Use several measures:** percentage error breaks down for small or zero actuals, so also report error in currency and a scaled error against a naive benchmark (below 1 means better).[^fpp3]
 - **Measure each method and forecaster separately,** and correct consistent bias.[^ktri][^einstein]
-- **Targets:** practitioners measure new-business accuracy as the week-3 forecast against the result.[^balderton] At VP level, one practitioner wants a number with 90% confidence of being beaten.[^kboard] Targets should widen when a few large deals decide the quarter.[^unsourced] Survey figures, which disagree, are on [Forecast accuracy](../metrics/forecast-accuracy.md): 20% of respondents in one vendor survey said they usually land within 5%.[^xactly]
+- **Targets:** practitioners measure new-business accuracy as the week-3 forecast against the result.[^balderton] At VP level, one practitioner wants a number with 90% confidence of being beaten.[^kboard] When a handful of large deals make up much of the quarter, it's very hard to forecast accurately,[^funnelcast] so targets should widen.[^unsourced] Survey figures, which disagree, are on [Forecast accuracy](../metrics/forecast-accuracy.md): 20% of respondents in one vendor survey said they usually land within 5%.[^xactly]
 - **Say whose forecast:** finance and sales report different accuracy in the same survey.[^xactly]
 - **Check margin:** report quarter-end discounts next to accuracy, because steep accelerators lead sellers to accept lower prices.[^larkin]
 
@@ -228,7 +230,7 @@ Segments with no source at all were dropped; cells marked unsourced are reasonin
 
 | Segment | Roll-up | Main model | Categories and rules | Accuracy focus |
 |---|---|---|---|---|
-| [Early-stage](../segments/early-stage.md) | founder or leader reviews the forecast weekly against commitments[^pointnine] | deal by deal; too little history for weights[^unsourced] | forecast = closed + commit + a conservative share of upside[^pointnine] | ranges, not points[^unsourced] |
+| [Early-stage](../segments/early-stage.md) | founder or leader reviews the forecast weekly against commitments[^pointnine] | deal by deal; one vendor's rule of thumb is 25+ closed deals a period, from a pipeline of 100+, for a business to start to be forecastable, and still not hyper-accurately[^funnelcast] | forecast = closed + commit + a conservative share of upside[^pointnine] | ranges, not points[^unsourced] |
 | [Enterprise](../segments/enterprise.md) and [complex deals](../segments/complex-deal.md) | weekly calls plus monthly consults on selected deals with the full account team[^gitent] | manager call, checked against weighted views[^ktri] | commit needs the signing process known and started[^operator] | a few deals decide the quarter; watch quarter-end discounting[^larkin] |
 | [Product-led](../segments/plg.md) and [hybrid motion](../segments/hybrid-motion.md) | self-serve forecast apart from sellers'[^unsourced] | historical for self-serve, pipeline for sales-assisted deals[^unsourced] | no double count of self-serve revenue in seller accounts[^echai] | error by lane[^unsourced] |
 | [Usage-based](../segments/usage-based.md) and [hybrid pricing](../segments/hybrid-pricing.md) | finance-led, with RevOps relatively often reporting to finance[^iconiqorg] | committed, expected and variable consumption, as ranges[^revengine] | categories only for new committed deals[^revengine] | consumption error apart from bookings[^unsourced]; visibility is limited[^mongodb] |
@@ -356,3 +358,5 @@ GitLab’s commercial managers review Commit and Best Case weekly and use separa
 [^guidewire]: Guidewire Software, 10-K for fiscal 2023.
 
 [^gitlab-rhythm]: GitLab Handbook, Commercial Sales Manager Operating Rhythm.
+[^funnelcast]: Kantor, "How to reality-check hyper-accurate sales forecast claims", Funnelcast, 2025-10-19 (vendor).
+[^hackernoon]: Damiri, Hackernoon, "Your customer health score is probably astrology: here's how to test it", 2026-10-27 (practitioner; simulated data).
