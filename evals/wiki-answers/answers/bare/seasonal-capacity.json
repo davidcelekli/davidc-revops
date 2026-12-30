@@ -1,0 +1,39 @@
+{
+ "id": "seasonal-capacity",
+ "arm": "bare",
+ "answer": "**Attainment isn't the wrong metric; the flat quarterly target is the wrong denominator.** With equal targets, reps look weak in three quarters and strong at the peak even when performance hasn't changed.\n\n**1. Prove the seasonality**\nTake reseller bookings by quarter for at least two, preferably three, years. Does the same quarter peak each year? Remove the largest deals and check again. If the peak disappears, it was deal timing, not a season.\n\n**2. Find the cause**\nReseller fiscal year-end, end-customer budgets, or your own promotions and quarter-end discounts? If your incentives create the peak, fix those rather than building them into targets.\n\n**3. Set seasonal targets**\nQuarter weight = that quarter's average share of annual bookings. Quarterly target = annual quota × weight. Weights must total 100%, so annual quota doesn't change. Set weights separately for reseller and direct if their patterns differ.\n\n**4. Back-test**\nRestate last year's attainment using weights derived from **earlier** years. If quarter-to-quarter swings shrink and rep rankings look sensible, adopt it. If not, keep annual quota and judge on year-to-date.\n\n**5. Read these alongside attainment**\n- Year-to-date attainment against the seasonal plan.\n- Same quarter versus last year.\n- Pipeline created before the peak, allowing for sales-cycle length.\n- Active resellers and deal registrations.\n\n**Capacity implication**\nStaff for the peak: new reps and resellers must be ramped **before** it, so count back by ramp time. Schedule enablement and territory changes in low quarters.\n\n**Compensation**\nCheck quarterly accelerators. Flat targets may overpay at the peak and underpay otherwise; annual or cumulative measurement reduces this. Don't change a live plan midyear without HR and Legal.\n\n**Owners:** RevOps calculates weights and the back-test, the channel leader validates causes, Finance aligns the plan, the CRO approves.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

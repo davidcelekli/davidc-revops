@@ -1,0 +1,47 @@
+{
+ "id": "marketplace-fee-yield",
+ "question": "Buyers fell but marketplace revenue and take rate rose. How should we tell whether matching improved?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Take rate can rise because of ads and other monetization products, as Upwork reported, so a higher rate does not prove better matching.",
+   "page": "segments/marketplace.md",
+   "support": "Upwork reported a higher Marketplace take rate and explained that ads and other monetization products contributed."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Calculate take rate with revenue and volume from the same eligible transactions, and state how refunds, fees, ads and incentives are treated.",
+   "page": "segments/marketplace.md",
+   "support": "For take rate, use revenue and volume from the same eligible transactions and disclose the treatment of refunds, fees, ads and incentives."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Test matching with fill rate, time to match, cancellations and repeat orders.",
+   "page": "segments/marketplace.md",
+   "support": "Investigate fill rate, time to match, cancellations and repeat orders by market or category."
+  },
+  {
+   "kind": "general",
+   "fact": "Report gross transaction volume, fee mix and recognized platform revenue separately from buyer and seller activity.",
+   "page": "review",
+   "support": "Separate eligible gross volume, fee mix and recognized platform revenue from buyer and seller activity"
+  },
+  {
+   "kind": "general",
+   "fact": "Compare before and after within the same category, time window and transaction scope.",
+   "page": "review",
+   "support": "Compare the same category, window and transaction scope."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 780,
+  "cache_write": 53116,
+  "output": 7421,
+  "turns": 2,
+  "seconds": 53,
+  "cost_usd": 0.573512,
+  "model": "claude-opus-5-6"
+ }
+}

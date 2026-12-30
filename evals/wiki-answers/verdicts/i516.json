@@ -1,0 +1,44 @@
+{
+ "item": "i516",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "Exit criteria, qualification checklist and role ownership are written"
+  },
+  {
+   "n": 2,
+   "mark": "partial",
+   "quote": "CRM requires key evidence before late stages | Ruled out: no required fields"
+  },
+  {
+   "n": 3,
+   "mark": "absent",
+   "quote": ""
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "The founder's statement is a lead, not evidence."
+  },
+  {
+   "n": 5,
+   "mark": "partial",
+   "quote": "Unproven until the document is produced"
+  }
+ ],
+ "errors": [],
+ "id": "audit-lower-maturity",
+ "text": "**Rate it Level 1 (Informal) provisionally, assuming stages exist in the CRM.** The founder's statement is a lead, not evidence. The audit rule is to pick the highest level whose observable statement is true.\n\n| Level in the sales rubric | Evidence needed | Status |\n|---|---|---|\n| 0 None | No written stages or qualification; deals live in heads or spreadsheets | Applies if there are no stages either |\n| 1 Informal | Stages exist, but reps move deals on activity | Provisional rating |\n| 2 Written | Exit criteria, qualification checklist and role ownership are written | Unproven until the document is produced |\n| 3 Enforced | CRM requires key evidence before late stages | Ruled out: no required fields |\n\n**Check in this order (RevOps lead):**\n1. Ask the founder for the document link, owner and last-updated date. Confirm it contains the Level 2 items, not just stage names.\n2. Ask a few sellers, separately, to find it and state the exit criteria for one stage.\n3. Have the CRM admin export the stage settings and validation rules. On-screen guidance doesn't count as enforcement.\n4. Sample recent stage moves for blank or placeholder values.\n\n**Decision rule:**\n- **No complete document:** stay at Level 1.\n- **Complete, current document exists:** Level 2 is defensible on the rubric's wording, with \"sellers cannot find it\" logged as an adoption finding. I would hold at Level 1 until sellers can find and use it. That is my stricter judgement, so state it in the audit.\n- **Either way:** it cannot be Level 3.\n\n**To move up:**\n- **Level 2:** RevOps publishes one version in one home with a named owner. Sales managers confirm that reps can find it.\n- **Level 3:** the CRM admin enforces the few fields that prove each stage's exit criteria. Start small, because too many required fields produce placeholders. Verify that new stage moves are near 100% complete with few placeholders.\n\nRecord the founder's view and the seller evidence side by side. Score each area separately rather than giving one company-wide number.",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 10640,
+  "output": 3732,
+  "turns": 2,
+  "seconds": 31,
+  "cost_usd": 0.159768,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

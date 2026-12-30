@@ -1,0 +1,29 @@
+{
+ "id": "late-renewal-contract",
+ "arm": "wiki",
+ "answer": "**Signed customers stay missing from the renewal pipeline until launch, and those stuck in implementation may never appear.** Create the renewal at closed won; let go-live drive onboarding status.\n\n**What breaks**\n- **Forecast and retention:** contracts due are missing from the renewal base, so retention can look better than it is.\n- **Risk visibility:** delayed launches are renewal risks, yet they are the records you can't see.\n- **Dates:** if term runs from signature or a fixed start date, a go-live-based renewal date will be late. Notice and uplift deadlines can pass.\n- **Add-ons:** pre-launch upsells have no renewal to update, so the renewable amount is wrong.\n\n**Check first**\n1. **RevOps:** list all closed-won contracts without a linked renewal, including those not live. Sort by notice deadline, then term end.\n2. **Deal desk:** confirm from the signed paper what starts the term, plus end date, notice period, auto-renewal and amount.\n3. **Renewal owner:** immediately work any contract whose notice deadline has passed or that is inside your renewal window. The wiki's default start is 120 days before renewal; start earlier if notice terms require it.\n\n**Fix (RevOps builds, renewal owner checks)**\n- Trigger one linked renewal at closed won, with a duplicate check.\n- Store contract start, term end, notice deadline, go-live and expected close as separate dates.\n- If the contract starts the term at go-live or acceptance, still create the record at signature. Use a provisional date flagged as such, then update it when the contractual event occurs.\n- Keep early renewals in a \"not yet due\" stage, outside the active forecast.\n- Backfill existing contracts, then switch off the go-live trigger.\n\n**Pass test:** every new won contract has one linked renewal the same day, and its dates and amount match the signed paper. Review exceptions weekly.\n\n**Wiki pages:**\n- https://davidcelekli.com/wiki/failure-modes/renewal-not-created-at-close\n- https://davidcelekli.com/wiki/failure-modes/commitments-and-notice-dates-untracked\n- https://davidcelekli.com/wiki/templates/renewal-playbook-and-churn-codes\n- https://davidcelekli.com/wiki/metrics/renewal-opportunity-lead-time",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Implementation calls are complete, but no one knows what the buyer wanted to achieve. What deliverable should CS require?\" --also \"sales to CS handoff desired outcome success plan\" --also \"customer value baseline template\" --also \"onboarding business outcome not captured\"",
+  "python3 scripts/wiki.py ask \"We inherited 400 opportunity fields, and sellers fill almost none of the newer ones. Which can we retire?\" --also \"CRM field audit fill rate unused fields\" --also \"field sprawl deprecation\" --also \"CRM data hygiene required fields adoption\"",
+  "python3 scripts/wiki.py ask \"Hospital devices shipped and the account was marked live. What evidence tells us the customer reached first value?\" --also \"time to first value definition hardware\" --also \"go-live versus activation milestone evidence\" --also \"medical device onboarding implementation\"",
+  "python3 scripts/wiki.py ask \"New customers have already signed before launch, but the CRM creates their renewal opportunities only after they go live. What breaks?\" --also \"renewal opportunity creation at closed won\" --also \"renewal pipeline coverage forecast missing renewals\" --also \"contract start date versus go-live date renewal date\""
+ ],
+ "batch": [
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract"
+ ],
+ "usage": {
+  "input": 8,
+  "cache_read": 43764,
+  "cache_write": 33752,
+  "output": 5108,
+  "turns": 16,
+  "seconds": 77,
+  "cost_usd": 0.3809608,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 11
+}

@@ -1,0 +1,47 @@
+{
+ "id": "new-billing-rollout",
+ "question": "New EU entities went live in billing the same month as a price increase. How can we distinguish leakage from mix?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Count as leakage billable usage with no matching invoice line, plus any shortfall where it was billed below the contract rate.",
+   "page": "metrics/unbilled-usage-rate.md",
+   "support": "value, at the contract rate, of billable usage with no matching invoice line, plus the shortfall where it was billed at a lower rate."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Check each customer against the price change's effective date and the rule for when that customer moves to the new price.",
+   "page": "areas/billing-collections.md",
+   "support": "Each change has a dated notice, an effective date and a rule for when each customer moves."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Check the moved accounts for duplicate charges, omitted charges, credits and wrong effective rates.",
+   "page": "areas/billing-collections.md",
+   "support": "Check duplicate and omitted charges, credits and effective rates."
+  },
+  {
+   "kind": "general",
+   "fact": "Reconcile contracts to billing for each entity by currency, service period and price version.",
+   "page": "review",
+   "support": "Reconcile contract version and entity by currency, service period and price version."
+  },
+  {
+   "kind": "general",
+   "fact": "Split confirmed billing exceptions by cohort, such as new EU entities versus existing ones, and check that the data covers all accounts.",
+   "page": "review",
+   "support": "Stratify actual exceptions by cohort and validate coverage."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 780,
+  "cache_write": 53116,
+  "output": 7421,
+  "turns": 2,
+  "seconds": 53,
+  "cost_usd": 0.573512,
+  "model": "claude-opus-5-6"
+ }
+}

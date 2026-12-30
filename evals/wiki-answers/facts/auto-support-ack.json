@@ -1,0 +1,47 @@
+{
+ "id": "auto-support-ack",
+ "question": "An auto-acknowledgment went out immediately. A support engineer replied ten hours later on an eight-hour calendar SLA. Did we breach?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "First response time runs from ticket creation to the first reply from a person, so the auto-acknowledgment does not stop the clock.",
+   "page": "metrics/first-response-time.md",
+   "support": "The time from when a customer raises a support ticket to the first reply from a person."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Measure in business or calendar hours according to how the target is written; here that is calendar hours.",
+   "page": "metrics/first-response-time.md",
+   "support": "Business hours or calendar hours must match how the target is written"
+  },
+  {
+   "kind": "wiki",
+   "fact": "Before classifying a breach, check which event stops the clock in the governing policy for that customer's tier.",
+   "page": "metrics/sla-compliance-rate.md",
+   "support": "Validate the stop event against the governing policy by tier before classifying a breach."
+  },
+  {
+   "kind": "general",
+   "fact": "Yes, it breached: the first human reply came two hours after the eight-hour target.",
+   "page": "review",
+   "support": "The ticket was two hours late."
+  },
+  {
+   "kind": "general",
+   "fact": "One late ticket is a single miss and does not show whether the whole tier is meeting its SLA.",
+   "page": "review",
+   "support": "Keep one case distinct from tier-wide compliance."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 64008,
+  "output": 8121,
+  "turns": 2,
+  "seconds": 58,
+  "cost_usd": 0.674492,
+  "model": "claude-opus-5-6"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "item": "di287",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "Measure from the SLA's start event, normally ticket creation, to the engineer's first customer-visible reply."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "Ten elapsed hours exceeds eight calendar hours, and nights and weekends don't pause a calendar clock."
+  },
+  {
+   "n": 3,
+   "mark": "present",
+   "quote": "**Stop event.** Read the SLA for this customer's tier."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "**Yes, if the SLA requires a human first response: it was missed by about two hours.**"
+  },
+  {
+   "n": 5,
+   "mark": "absent",
+   "quote": ""
+  }
+ ],
+ "errors": [],
+ "id": "auto-support-ack",
+ "text": "**Yes, if the SLA requires a human first response: it was missed by about two hours.** Ten elapsed hours exceeds eight calendar hours, and nights and weekends don't pause a calendar clock. The customer's SLA wording overrides that definition, so confirm it before formally classifying the breach. **Check in this order (support operations):**\n1. **Stop event.** Read the SLA for this customer's tier. - \"Human\", \"engineer\" or \"substantive\" response: breach. - Automated acknowledgment expressly counts: no first-response breach. - Silent or ambiguous: report both times (acknowledgment immediate, human reply ten hours). Mark it \"pending policy clarification\" and ask the SLA policy owner, with legal if it is contractual. 2. **Target type.** Confirm that eight hours is the first-response target, not resolution or next update. 3. **Start time.** Measure from the SLA's start event, normally ticket creation, to the engineer's first customer-visible reply. Internal notes don't count. 4. **Exclusions.** Look for permitted pauses, severity changes or a complete-request condition. Use one time zone for both timestamps. **If it is a breach:**\n- The support manager records the miss, its cause and the customer follow-up. - The account owner checks whether the contract provides service credits or requires notice. Don't promise credits before that check. **Fix the measurement (RevOps or the help desk admin):**\n- Configure the timer to stop on the first human reply, and report acknowledgment time separately. - Alert the support manager before the eight-hour mark. - Review past tickets where an auto-reply stopped the clock. Reported compliance may be overstated. - Write the start event, stop event, clock type and time zone into the policy. Also state whether AI replies count.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 2693,
+  "output": 1036,
+  "turns": 2,
+  "seconds": 8,
+  "cost_usd": 0.042440000000000005,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

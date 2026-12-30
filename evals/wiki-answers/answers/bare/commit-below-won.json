@@ -1,0 +1,39 @@
+{
+ "id": "commit-below-won",
+ "arm": "bare",
+ "answer": "Treat it as a **definition or data problem first**. If commit is meant to include closed won, a commit below it is logically impossible, so the number is wrong or means something else.\n\n**Run in this order**\n1. **Definition.** Does commit mean total quarter landing (won plus remaining), or only open deals still to close? If it is open-only, there is no conflict: add the two.\n2. **Timestamp.** Was commit submitted before the latest deals closed? Compare the submission time with close timestamps.\n3. **Period.** Same fiscal quarter, time zone and close-date basis?\n4. **Measure.** Same amount field: ARR, ACV, TCV or bookings? Same currency and conversion rate? New business only, or renewals included?\n5. **Ownership.** Are splits, overlays, transferred accounts or team rollups credited in won but not in commit?\n6. **Won quality.** Are any won deals duplicates, unsigned, misdated or likely to be reversed? The rep may be right and the CRM wrong.\n7. **Tool behavior.** Does the forecast category drop deals once they close, or did a manager override apply?\n\n**Decision**\n- Explained by any check: fix it and resubmit. No conduct conversation.\n- Unexplained: ask the rep neutrally, \"Walk me from closed won to your commit.\"\n- Consider sandbagging only if there is a **repeated pattern**: across several quarters, final results materially exceed commit, and the deals that closed were already late-stage with buyer confirmation when commit was submitted. One quarter doesn't establish it.\n\n**Owners:** RevOps runs checks 1–5 and 7, Deal Desk or Finance confirms won quality, and the sales manager has the conversation.\n\n**Prevent it**\nSet commit as total landing, display won, open commit and total separately, and add a validation that blocks submission below valid closed won. Until this is resolved, use verified closed won as the floor for this rep in the rollup.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

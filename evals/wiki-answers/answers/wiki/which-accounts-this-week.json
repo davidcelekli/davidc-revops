@@ -1,0 +1,29 @@
+{
+ "id": "which-accounts-this-week",
+ "arm": "wiki",
+ "answer": "**Work about 10 of the 80 this week: protect revenue first, then expand where there is a fresh signal.** I can't name accounts without your data, but this rule will.\n\n**1. Set the cap (sales manager).** Weekly selling hours ÷ hours per account play. The wiki's example is 30 ÷ 3 ≈ 10 [1]. The three hours is an assumption, so use your own figure.\n\n**2. Fill the slots in this order (RevOps builds the list each Monday)**\n\n| Order | Account qualifies if | Meet with |\n|---|---|---|\n| 1. Protect | Renewal within 120 days [2] **and** usage falling, champion gone or serious open ticket | Economic buyer and champion; bring the CSM |\n| 2. Renew | Renewal within 120 days, no risk sign | Champion, then confirm who signs |\n| 3. Expand | Room to buy more **and** a recent signal: seats over licence, usage growth or a direct request | Owner of that need, plus the economic buyer |\n| 4. Reconnect | No real meeting in 60–90 days [3] | Main contact; ask who else is involved |\n\nWithin each group, rank by renewal value or expansion headroom, then by nearest date. Headroom without a signal is a question for the account owner, not a play [4]. Automated emails don't count as contact.\n\n**3. Make each line usable.** Show the account, the reason, the named person, the next step and the owner. If no economic buyer is on file, finding them is the first step. LinkedIn's reps said a score without reasons wasn't much help [5].\n\n**4. Settle ownership (CRO and CS lead).** Name one lead per account, rep or CSM, for renewal and for expansion.\n\n**5. Defer the rest** to a named week. If protect and renew accounts alone exceed the cap for several weeks, the book is too big: move accounts or add coverage.\n\n**Test it:** hold out a random half of each rep's eligible *expand* accounts for one sales cycle, then compare results [5].\n\n**To produce the list, send me:** account, owner, ARR, renewal date, usage trend, products and seats, last meeting, and contacts with roles.\n\n**Wiki pages** (davidcelekli.com/wiki/…): [1] metrics/plays-per-rep-week; [2] areas/renewals-expansion; [3] failure-modes/contact-only-at-renewal; [4] metrics/expansion-headroom; [5] cases/public-linkedin-account-prioritizer",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Our new compensation plan lifts quota-to-OTE from 3× to 6×. What evidence would tell us whether it is realistic?\" --also \"quota to OTE ratio benchmark\" --also \"quota setting realism attainment distribution\" --also \"compensation plan design unrealistic quota\"",
+  "python3 scripts/wiki.py ask \"The only fully ramped rep closed \\$60K of new bookings each month last year. We set a \\$1.2M quota and expect no hires. Are we covered?\" --also \"sales capacity plan ramped rep productivity vs target\" --also \"quota coverage capacity gap hiring\" --also \"single rep dependency attrition capacity\"",
+  "python3 scripts/wiki.py ask \"We set everyone the same quarterly target, yet reseller bookings peak in one quarter every year. Is quota attainment the wrong metric?\" --also \"quota attainment seasonality\" --also \"partner reseller channel bookings seasonal quota\" --also \"seasonal capacity planning quarterly target phasing\"",
+  "python3 scripts/wiki.py ask \"Each rep has eighty customer accounts. Which ones should they work this week, and with whom?\" --also \"account prioritization scoring existing customers expansion\" --also \"book of business account tiering next best action\" --also \"multithreading stakeholders buying committee customer accounts\""
+ ],
+ "batch": [
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 14,
+  "cache_read": 183133,
+  "cache_write": 46038,
+  "output": 6595,
+  "turns": 18,
+  "seconds": 99,
+  "cost_usd": 0.5368866,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 13
+}

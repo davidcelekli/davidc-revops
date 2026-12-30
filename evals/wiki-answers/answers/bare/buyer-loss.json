@@ -1,0 +1,39 @@
+{
+ "id": "buyer-loss",
+ "arm": "bare",
+ "answer": "Use the CRM export for **coverage** and the interviews for **cause**. Don't merge them into one percentage: \"price\" is the seller's account, while interviews are closer to the buyer's reasoning but come from a smaller, possibly skewed sample.\n\n**Steps**\n1. **Match on opportunity ID.** Keep three groups: in both, CRM only, interview only.\n2. **Cross-tabulate the matched deals:** seller reason against buyer reason. The key figure is how many \"price\" losses the buyer called \"no decision.\"\n3. **Split outcome from reason.** \"No decision\" is an outcome; \"price\" is a reason. A buyer can stall because the value didn't justify the cost, so both may be partly right. Record outcome (competitor, no decision, in-house build) separately from primary and secondary reason.\n4. **Check bias.** Compare interviewed and non-interviewed losses by segment, deal size, stage lost, rep and date. \"Recent\" interviews may also cover a different period from the CRM export.\n5. **Look for corroboration** in conflicting deals: was a competitor chosen, was a discount offered and refused, did activity simply stop, was there an economic buyer?\n\n**Decision rule**\n- For matched deals, use the buyer's reason as primary and retain the seller's.\n- For unmatched deals, label the reason \"seller-reported, unverified.\" Don't recode them by extrapolating from interviews.\n- Don't change pricing on the \"price\" tag alone. Require buyer confirmation or evidence of loss to a cheaper alternative.\n\n**What to do if the pattern holds**\nWork on qualification, business case, urgency and access to the decision maker before discounting. Test it on open late-stage deals: is there a dated buyer event and a named approver?\n\n**Owners:** RevOps does the match and field redesign, PMM or a neutral interviewer runs interviews, sales managers validate conflicts, and Pricing joins only for confirmed price losses.\n\nReport matched count, interview count and total losses beside every finding.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

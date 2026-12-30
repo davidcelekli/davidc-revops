@@ -1,0 +1,44 @@
+{
+ "item": "i712",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "the guidance assigns battlecards to enablement and SOPs to RevOps."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "remove the old file from shared folders and email templates"
+  },
+  {
+   "n": 3,
+   "mark": "present",
+   "quote": "Sample the competitor field first; one vendor found it wrong in nearly 7 of 10 lost deals."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "Record source, date checked and confidence for each claim."
+  },
+  {
+   "n": 5,
+   "mark": "partial",
+   "quote": "rebuild from recent won and lost calls and buyer feedback, publish one version, and brief reps."
+  }
+ ],
+ "errors": [],
+ "id": "battlecard-stale",
+ "text": "**Make one enablement manager the accountable owner of the battlecard and its evidence refresh.** the guidance assigns battlecards to enablement and SOPs to RevOps. If you have no enablement manager, name one product marketer. Don't assign it to a team or a shared channel.\n\nThe split below is my recommendation:\n\n| Job | Owner |\n|---|---|\n| Accuracy, review date, publishing, retiring old copies | Enablement |\n| Confirming the competitor's new packaging | Product marketing |\n| Competitor field, deal list, overdue report | RevOps |\n| Stopping reps sending old copies | Sales managers |\n\n**Do this in order**\n1. **Today, enablement:** mark the packaging and pricing sections \"do not use\" and remove the old file from shared folders and email templates. Check whether reps were sending an internal card to buyers. If so, create a separate buyer-safe version.\n2. **This week, product marketing:** confirm the change from the competitor's current pricing page or a dated buyer quote. Record source, date checked and confidence for each claim. An unsourced claim comes off the card.\n3. **RevOps:** list open deals naming this competitor, so managers can correct anything already sent. Sample the competitor field first; one vendor found it wrong in nearly 7 of 10 lost deals.\n4. **Enablement:** rebuild from recent won and lost calls and buyer feedback, publish one version, and brief reps.\n\n**Stop it recurring**\n- Refresh on an event: a competitor packaging or price change, or repeated new objections. Suggested deadline: five working days.\n- Add a review date as backstop, quarterly for your most frequent competitors. RevOps reports overdue cards.\n\n**Test of the fix:** every live claim has a source and date, only one version is reachable, and sampled recent deals use it. Watch competitive win rate as a trend, not proof.",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 10640,
+  "output": 3732,
+  "turns": 2,
+  "seconds": 31,
+  "cost_usd": 0.159768,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

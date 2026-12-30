@@ -1,0 +1,39 @@
+{
+ "id": "audit-resource-priority",
+ "arm": "bare",
+ "answer": "**The notice deadlines go first.** A missed deadline can be irreversible; a dashboard can wait. The exception is a dashboard needed for a dated legal, board or financing obligation, and even then the deadline check starts today.\n\n**Today**\n1. Pull both signed contracts, including amendments. Don't rely on CRM dates.\n2. Record the renewal date, notice window, who must give notice, the delivery method, and what happens if nobody acts (auto-renews, lapses, or reprices).\n3. Classify each account:\n   - **Deadline ahead:** assign one owner and send or prepare notice by the contractual method, with proof of delivery.\n   - **Deadline passed:** Legal advises on waiver, extension or a short bridge amendment before anyone contacts the customer about terms.\n4. Name an executive sponsor for each account.\n\n**This week**\n5. Check every other contract with a notice date in the next two quarters. Two misses suggest a process gap, not bad luck.\n6. Build a simple list: account, ARR, notice date, owner, next action, status. Review it weekly until it is empty of unowned rows.\n\n**Then the dashboard**\nAsk leadership which decision it supports, who will use it, and what happens if it arrives later. If no decision is named, it stays in the backlog. If it is a renewal-risk view, the list above is version one.\n\n**Owners:** CS or Account Management owns customer action, Legal owns interpretation, RevOps owns dates and alerts, and the CRO settles the trade-off.\n\n**What to tell leadership**\n\"We are pausing the dashboard until both strategic accounts have a confirmed notice position and an owner. The dashboard starts once those are closed. Exposure is [ARR from the contracts].\"\n\nFill in that ARR figure from the signed contracts before sending, since it makes the trade-off clear.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

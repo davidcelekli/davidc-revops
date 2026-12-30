@@ -1,0 +1,47 @@
+{
+ "id": "hardware-first-value",
+ "question": "Hospital devices shipped and the account was marked live. What evidence tells us the customer reached first value?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "First value must be a predefined event recorded in the product or CRM, not a CSM's judgement.",
+   "page": "metrics/time-to-value.md",
+   "support": "First value is defined per product as an event recorded in the product or CRM, not a CSM's judgement."
+  },
+  {
+   "kind": "wiki",
+   "fact": "For a workflow product, the first-value event is the first real workflow run end to end.",
+   "page": "metrics/time-to-value.md",
+   "support": "workflow product: the first real workflow run end to end"
+  },
+  {
+   "kind": "wiki",
+   "fact": "Report the share of customers that missed first value by their target date next to the time-to-value figure.",
+   "page": "metrics/time-to-value.md",
+   "support": "Report next to it the share of the cohort that has not reached first value by its target date."
+  },
+  {
+   "kind": "general",
+   "fact": "Shipment, provisioning or a live status does not prove first value; a verified first use of the devices does.",
+   "page": "review",
+   "support": "Separate shipment and provisioning from the first verified use event."
+  },
+  {
+   "kind": "general",
+   "fact": "Set the clock's start and end events separately for each contract and product.",
+   "page": "review",
+   "support": "Define start and endpoint by contract and product"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 780,
+  "cache_write": 53116,
+  "output": 7421,
+  "turns": 2,
+  "seconds": 53,
+  "cost_usd": 0.573512,
+  "model": "claude-opus-5-6"
+ }
+}

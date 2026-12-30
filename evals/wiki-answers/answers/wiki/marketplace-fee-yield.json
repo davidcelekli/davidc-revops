@@ -1,0 +1,39 @@
+{
+ "id": "marketplace-fee-yield",
+ "arm": "wiki",
+ "answer": "You can't tell from those three numbers. Higher revenue and take rate can come from ads, fee changes or bigger spenders with no change in matching. Upwork's FY2025 shows the pattern: active clients fell while spend per client and take rate rose, and it credited ads and other monetization products for part of the take-rate gain.\n\n**Check in this order**\n1. **Reconcile take rate (Finance).** Divide revenue by gross transaction value (GTV) for the same eligible transactions, in both periods. Treat refunds, incentives and cancellations the same way each time.\n2. **Split the revenue (Finance and RevOps).** Separate transaction fees, ads, subscriptions and other fees. Recompute take rate on transaction fees only, at constant category and fee-tier mix. If the rise disappears, it came from monetization or mix.\n3. **Bridge the volume (RevOps).** GTV = active buyers × orders per buyer × average order value. Check whether a few large buyers drove the increase.\n4. **Test matching directly (Marketplace Ops or Product).** By category, market and buyer cohort, compare:\n   - fill rate: requests fulfilled ÷ eligible requests\n   - median time to match, with unmatched requests reported alongside\n   - cancellation rate\n   - buyers' first-to-second purchase rate\n   - sellers' time to first fulfilled order\n\n**Decision test**\n- **Matching improved:** fill rate rose within the same categories and buyer cohorts, without worse time to match, cancellations or repeat purchase.\n- **Monetization improved:** fee yield rose but those measures stayed flat.\n- **Warning:** fill rate rose only because low-intent or hard-to-fill buyers left. Hold request mix constant, and check the absolute number of fulfilled matches.\n\nSet the minimum meaningful change from your own normal month-to-month variation. The wiki has no comparable match-conversion or take-rate ranges by category.\n\n**Next step:** report \"monetization up, matching unproven\" until step 4 is complete. The fixed-mix tests are my method; the wiki supplies the measures.\n\n**Wiki pages:**\n- https://davidcelekli.com/wiki/segments/marketplace\n- https://davidcelekli.com/wiki/segments/transactional",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Buyers fell but marketplace revenue and take rate rose. How should we tell whether matching improved?\" --also \"marketplace take rate GMV liquidity\" --also \"buyer-seller match rate, fill rate, search to transaction\" --also \"take rate increase masking falling buyers\"",
+  "python3 scripts/wiki.py ask \"These aging exports include USD and JPY invoices. Can I total the amount overdue?\" --also \"accounts receivable aging multi-currency\" --also \"FX conversion mixed currency totals\" --also \"overdue invoices DSO collections\"",
+  "python3 scripts/wiki.py ask \"New EU entities went live in billing the same month as a price increase. How can we distinguish leakage from mix?\" --also \"revenue leakage billing reconciliation contract to invoice\" --also \"price volume mix analysis price increase\" --also \"new legal entity billing rollout VAT currency\"",
+  "python3 scripts/wiki.py ask \"Can we tell which paid channel has the fastest CAC payback if Finance supplied spend and acquired accounts but no gross margin?\" --also \"CAC payback period gross margin formula\" --also \"CAC by channel paid spend new customers\" --also \"missing gross margin payback ranking\"",
+  "python3 scripts/wiki.py read segments/marketplace.md",
+  "python3 scripts/wiki.py read segments/transactional.md",
+  "python3 scripts/wiki.py read metrics/customer-acquisition-cost.md",
+  "python3 scripts/wiki.py read cases/public-yoursurprise-currency.md",
+  "python3 scripts/wiki.py read failure-modes/overdue-invoices-not-chased.md",
+  "python3 scripts/wiki.py read metrics/unbilled-usage-rate.md",
+  "python3 scripts/wiki.py read failure-modes/booked-deal-differs-from-contract.md",
+  "python3 scripts/wiki.py read cases/public-jackson-water-unbilled.md",
+  "python3 scripts/wiki.py read areas/billing-collections.md",
+  "python3 scripts/wiki.py read failure-modes/quote-order-mismatch.md"
+ ],
+ "batch": [
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin"
+ ],
+ "usage": {
+  "input": 8,
+  "cache_read": 50987,
+  "cache_write": 36551,
+  "output": 5171,
+  "turns": 18,
+  "seconds": 73,
+  "cost_usd": 0.4060574,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 3
+}

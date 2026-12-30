@@ -1,0 +1,44 @@
+{
+ "item": "i226",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "partial",
+   "quote": "The auto-acknowledgment only saves you if the contract says an automated reply counts."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "Confirm the eight hours are calendar hours for this customer's plan and this severity, not business hours."
+  },
+  {
+   "n": 3,
+   "mark": "present",
+   "quote": "Find \"response\" or \"initial response\" in the signed SLA. If it requires a qualified engineer or a substantive reply, the auto-ack doesn't count."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "On the facts given, with no valid pause and a human-response definition, it is a breach by two hours."
+  },
+  {
+   "n": 5,
+   "mark": "absent",
+   "quote": ""
+  }
+ ],
+ "errors": [],
+ "id": "auto-support-ack",
+ "text": "**Probably yes, if the SLA is for first human response.** On a calendar clock, nights and weekends count, so ten hours exceeds eight by two hours. The auto-acknowledgment only saves you if the contract says an automated reply counts.\n\n**Check in this order**\n1. **Contract definition.** Find \"response\" or \"initial response\" in the signed SLA. If it requires a qualified engineer or a substantive reply, the auto-ack doesn't count. If it says \"acknowledgment\" and doesn't exclude automation, you may have met it. If it is silent, ask Legal and report it internally as a miss meanwhile.\n2. **Clock.** Confirm the eight hours are calendar hours for this customer's plan and this severity, not business hours.\n3. **Start time.** Use the contractual trigger, which might be ticket receipt, creation, or severity assignment. Check time zones.\n4. **Pauses.** Subtract time only where the contract allows it, such as waiting on the customer. An internal queue or reassignment isn't a pause.\n5. **Stop time.** Use the first qualifying human reply visible to the customer, not an internal note.\n\n**Decision**\nQualifying elapsed time above eight hours is a breach; eight or less is met. On the facts given, with no valid pause and a human-response definition, it is a breach by two hours.\n\n**Next actions**\n- **Support lead:** record the breach and its cause (routing, coverage, or severity).\n- **CSM:** tell the customer if the contract or relationship requires it.\n- **Finance and Legal:** check whether service credits apply and whether the customer must claim them.\n- **Support Ops:** stop the auto-ack from satisfying the first-response metric, then re-run past tickets. If the tool has been counting auto-acks, your reported attainment is overstated.\n\nReport acknowledgment time and first human response as two separate metrics from now on.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 9530,
+  "output": 2453,
+  "turns": 2,
+  "seconds": 17,
+  "cost_usd": 0.125476,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

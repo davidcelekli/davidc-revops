@@ -1,0 +1,47 @@
+{
+ "id": "late-renewal-contract",
+ "question": "New customers have already signed before launch, but the CRM creates their renewal opportunities only after they go live. What breaks?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Renewals surface late and renewal rates are calculated on the wrong base.",
+   "page": "failure-modes/renewal-not-created-at-close.md",
+   "support": "Renewals then surface late, and renewal rates are calculated on the wrong base."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Create the renewal opportunity automatically when the new-business deal is won, linked to the parent deal, with its close date at term end.",
+   "page": "failure-modes/renewal-not-created-at-close.md",
+   "support": "Create the renewal opportunity automatically when a new-business deal is won: linked to the parent deal, in the first renewal stage, with a close date at term end"
+  },
+  {
+   "kind": "wiki",
+   "fact": "Audit past won deals by counting the share with a linked renewal opportunity created within a day of close.",
+   "page": "failure-modes/renewal-not-created-at-close.md",
+   "support": "Count the share with a linked renewal opportunity created within a day of close."
+  },
+  {
+   "kind": "general",
+   "fact": "Notice deadlines set by the signed contract go untracked while the customer has no renewal record.",
+   "page": "review",
+   "support": "Show missing renewal records and notice deadlines from signed terms."
+  },
+  {
+   "kind": "general",
+   "fact": "Assign a renewal owner and set renewal milestones at close, not at go-live.",
+   "page": "review",
+   "support": "Create ownership and renewal milestones at close."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 780,
+  "cache_write": 53116,
+  "output": 7421,
+  "turns": 2,
+  "seconds": 53,
+  "cost_usd": 0.573512,
+  "model": "claude-opus-5-6"
+ }
+}

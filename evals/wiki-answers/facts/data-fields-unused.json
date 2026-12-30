@@ -1,0 +1,47 @@
+{
+ "id": "data-fields-unused",
+ "question": "We inherited 400 opportunity fields, and sellers fill almost none of the newer ones. Which can we retire?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Measure each field's share of blanks and its last-modified date to find retirement candidates.",
+   "page": "failure-modes/undocumented-crm-fields.md",
+   "support": "Measure completeness (share of blanks) and age (last modified) for each."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Hide unused fields for a period before deleting them.",
+   "page": "failure-modes/undocumented-crm-fields.md",
+   "support": "hide unused fields for a period before"
+  },
+  {
+   "kind": "wiki",
+   "fact": "Put each field change through change control and update its data dictionary entry in the same change.",
+   "page": "failure-modes/undocumented-crm-fields.md",
+   "support": "Put field and automation changes through change control,** with the dictionary entry in the"
+  },
+  {
+   "kind": "general",
+   "fact": "Check each field for dependencies in rules, reports and integrations before retiring it.",
+   "page": "review",
+   "support": "Inventory owners, usage, definitions and dependencies in rules, reports and integrations."
+  },
+  {
+   "kind": "general",
+   "fact": "Low fill alone is not enough to retire a field; confirm its purpose first.",
+   "page": "review",
+   "support": "Confirm field purpose before deprecation."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 64008,
+  "output": 8121,
+  "turns": 2,
+  "seconds": 58,
+  "cost_usd": 0.674492,
+  "model": "claude-opus-5-6"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "battlecard-stale",
+ "arm": "bare",
+ "answer": "**Product Marketing should own it**, with one named person rather than a team. If you have a competitive intelligence role, use that. If you have neither, the sales leader names an owner and RevOps runs the reminder process. RevOps shouldn't own the claims themselves.\n\n**Split of responsibilities**\n- **PMM:** verifies evidence, updates claims, approves publication.\n- **Sellers and SEs:** submit field evidence such as quotes, proposals and call notes, with date and source.\n- **Product:** validates technical comparisons.\n- **Legal:** reviews contentious public or pricing claims.\n- **Enablement/RevOps:** controls distribution, archives old versions, tracks use.\n\n**Do now**\n1. Pull the old card, or mark its packaging and pricing sections \"do not use.\" A wrong claim in front of a buyer costs more than a gap.\n2. Find copies in decks, email templates and sequences, not just the content library.\n3. Check the competitor's current packaging page and recent field quotes. Save the link, capture date and a screenshot.\n4. Rewrite only the affected claims: packaging, price comparison, objection handling and landmines.\n5. List open opportunities where this competitor is present, and have managers alert those reps first.\n\n**Standing rule**\n- Each claim carries a source, a verified date and an owner.\n- Refresh is triggered by any competitor pricing, packaging or major product change, plus a quarterly review as a starting cadence.\n- A claim with no source, or past its review date, is hidden until reverified.\n- Hearsay from one deal is labelled \"field report\" until a second source confirms it.\n\n**Test that it worked**\nAsk a few sellers to pull the card unprompted. All should reach the same current version, and old links should redirect or fail. Then check recent competitive deals for old attachments still being sent.",
+ "commands": [],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack",
+  "battlecard-stale",
+  "burn-with-contraction",
+  "buyer-loss",
+  "commit-below-won",
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract",
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin",
+  "quota-vs-ote",
+  "rep-hire",
+  "seasonal-capacity",
+  "which-accounts-this-week"
+ ],
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 2411,
+  "output": 13203,
+  "turns": 1,
+  "seconds": 119,
+  "cost_usd": 0.28335599999999994,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

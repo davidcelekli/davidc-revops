@@ -1,0 +1,47 @@
+{
+ "id": "amendment-comparison",
+ "question": "There is a signed amendment with a new start date and unit commitment. Which invoice fields should we reconcile?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Compare the opportunity, the billing schedule and the signed paper line by line, not just the totals.",
+   "page": "failure-modes/booked-deal-differs-from-contract.md",
+   "support": "compare the opportunity, the billing schedule and the signed paper line by line"
+  },
+  {
+   "kind": "wiki",
+   "fact": "Check that the invoice uses the right rate and has not missed a ramp step.",
+   "page": "failure-modes/quote-order-mismatch.md",
+   "support": "Billing charges the wrong rate, misses a ramp step, or never bills usage run through spreadsheets."
+  },
+  {
+   "kind": "wiki",
+   "fact": "A change to an approved quote must be a new version that goes through approval again, not an edit to the old one.",
+   "page": "failure-modes/quote-order-mismatch.md",
+   "support": "Lock approved quotes; any change is a new version that goes through approval again."
+  },
+  {
+   "kind": "general",
+   "fact": "First establish the amendment's effective period and which document takes precedence over the original order.",
+   "page": "review",
+   "support": "Identify amendment effective period and precedence."
+  },
+  {
+   "kind": "general",
+   "fact": "Reconcile dates, units, price and bill cycle across the amendment, source order and invoice.",
+   "page": "review",
+   "support": "Compare operative dates, units, price and bill cycle to source order and invoice."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 64008,
+  "output": 8121,
+  "turns": 2,
+  "seconds": 58,
+  "cost_usd": 0.674492,
+  "model": "claude-opus-5-6"
+ }
+}

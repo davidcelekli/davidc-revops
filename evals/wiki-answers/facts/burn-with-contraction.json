@@ -1,0 +1,47 @@
+{
+ "id": "burn-with-contraction",
+ "question": "Our net new ARR was near zero because several accounts contracted. Is this month's burn multiple meaningfully comparable?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Burn multiple is not defined when net new ARR is zero or negative, so do not report a number in that case.",
+   "page": "metrics/burn-multiple.md",
+   "support": "or when net new ARR is zero or negative, where it is not defined."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Calculate burn multiple over a quarter or a year, not a single month.",
+   "page": "metrics/burn-multiple.md",
+   "support": "quarter or year; use the same period for burn and ARR."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Show the ARR bridge: starting ARR + new + expansion + resurrected − contraction − churned = ending ARR.",
+   "page": "metrics/arr-bridge.md",
+   "support": "starting ARR + new + expansion + resurrected − contraction − churned = ending ARR."
+  },
+  {
+   "kind": "general",
+   "fact": "A near-zero denominator makes the ratio unstable, so small ARR changes swing it wildly and this month is not meaningfully comparable.",
+   "page": "review",
+   "support": "Explain the unstable near-zero denominator"
+  },
+  {
+   "kind": "general",
+   "fact": "Net burn and net new ARR must cover the same dates in every period being compared.",
+   "page": "review",
+   "support": "Use consistent burn and net new ARR periods."
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 0,
+  "cache_write": 64008,
+  "output": 8121,
+  "turns": 2,
+  "seconds": 58,
+  "cost_usd": 0.674492,
+  "model": "claude-opus-5-6"
+ }
+}

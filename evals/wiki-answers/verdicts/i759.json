@@ -1,0 +1,44 @@
+{
+ "item": "i759",
+ "facts": [
+  {
+   "n": 1,
+   "mark": "present",
+   "quote": "**Net new ARR zero or negative:** \"not meaningful\", with burn and net new ARR in dollars."
+  },
+  {
+   "n": 2,
+   "mark": "present",
+   "quote": "the guidance window is a quarter or year, not a month."
+  },
+  {
+   "n": 3,
+   "mark": "partial",
+   "quote": "Starting ARR + new + expansion − contraction − churn must equal ending ARR."
+  },
+  {
+   "n": 4,
+   "mark": "present",
+   "quote": "a near-zero denominator makes it explode on small ARR changes."
+  },
+  {
+   "n": 5,
+   "mark": "present",
+   "quote": "using matching periods for burn and ARR."
+  }
+ ],
+ "errors": [],
+ "id": "burn-with-contraction",
+ "text": "**No. Don't compare this month's multiple with prior months or benchmarks.** Burn multiple is net burn ÷ net new ARR, so a near-zero denominator makes it explode on small ARR changes. At zero or below it is undefined. the guidance window is a quarter or year, not a month.\n\nIllustration: $500k burn on $50k net new ARR is 10x; on $25k it is 20x. The $25k swing doubled the ratio while spending stayed the same.\n\nThe contraction is still real. Don't remove it to produce a better multiple.\n\n**Check in this order**\n1. **Finance and RevOps: reconcile the ARR bridge.** Starting ARR + new + expansion − contraction − churn must equal ending ARR.\n2. **RevOps: validate each contraction.** Confirm the signed amendment, effective date and amount. Look for late-booked changes, corrections, or usage dips recorded as contraction. Restate the correct month if the timing is wrong.\n3. **Finance: check net burn** for one-offs such as annual prepayments or collections timing.\n4. **Finance: recalculate** for the quarter and trailing 12 months, using matching periods for burn and ARR.\n\n**What to report**\n- **Net new ARR zero or negative:** \"not meaningful\", with burn and net new ARR in dollars.\n- **Positive but tiny:** move the smallest contraction into the next month. If that changes your conclusion, mark the month not meaningful. This is my test, not a the guidance threshold.\n- **Trailing 12 months positive and stable:** lead with that. Compare it only with prior trailing periods on the same definitions.\n\nShow the bridge and gross revenue retention beside it. That separates a retention problem from weak new sales or overspending.\n\n**Then act on the cause:** the customer success lead reviews the contracted accounts by reason, segment and renewal date. If they share a cause, check the remaining accounts exposed to it before next month's forecast.",
+ "usage": {
+  "input": 2,
+  "cache_read": 840,
+  "cache_write": 9530,
+  "output": 2453,
+  "turns": 2,
+  "seconds": 17,
+  "cost_usd": 0.125476,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6"
+}

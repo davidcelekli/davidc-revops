@@ -1,0 +1,31 @@
+{
+ "id": "amendment-comparison",
+ "arm": "wiki",
+ "answer": "Reconcile every field the amendment changes, plus the fields that depend on them. Use the signed amendment as the source, not the CRM or the original order.\n\n**1. Establish the governing terms (deal desk; legal for conflicts).** Confirm the signatures and effective date. Check which document wins under the precedence clause, and whether the amendment replaces the pricing exhibit or only changes quantity. Record the document, section and page for each term.\n\n**2. Compare line by line (billing operations).**\n\n| Invoice or billing field | Test against signed terms |\n|---|---|\n| Legal entity, billing account, contract/amendment reference | Same customer and current amendment |\n| Service period start and end | Starts on the new date; no gap or overlap with the old terms |\n| Product and unit of measure | Same billable unit |\n| Committed quantity | Equals the new commitment, not the old one or actual usage |\n| Unit price, tier, discount | Rate in force for that service period |\n| Overage quantity and rate, credits, rollover | Only usage above the new commitment is billed as overage |\n| Proration, if the date falls mid-period | Follows the contract's method |\n| Billing frequency, payment terms, PO | Match the amendment, or the original if unchanged |\n| Credits/rebills and line total | Old-term charges reversed once; quantity × rate recalculates |\n\nInvoice date and service start can legitimately differ, so test the service period.\n\n**3. Check the invoices around the change.** Review the last invoice before the effective date and the first two after it. Also check the billing schedule, so the error doesn't recur.\n\n**4. Decide.** Any unexplained difference in date, quantity or rate is an exception. Hold an unsent invoice. If it has been sent, finance decides on a credit and rebill. If the amendment is ambiguous, send it to legal rather than choosing a reading.\n\n**5. Update linked records.** RevOps corrects the CRM order, renewal amount, term end and notice dates. Finance assesses the contract modification for revenue recognition.\n\nThe wiki has no amendment-specific invoice checklist. This combines its handoff and mismatch checks with my additions on proration and credit/rebill.\n\nWiki pages used:\n- https://davidcelekli.com/wiki/failure-modes/quote-order-mismatch\n- https://davidcelekli.com/wiki/failure-modes/contract-terms-answered-without-clause-evidence\n- https://davidcelekli.com/wiki/templates/closed-won-handoff-package\n- https://davidcelekli.com/wiki/metrics/unbilled-usage-rate",
+ "commands": [
+  "python3 scripts/wiki.py ask \"There is a signed amendment with a new start date and unit commitment. Which invoice fields should we reconcile?\" --also \"contract to invoice reconciliation billing accuracy\" --also \"contract amendment billing error revenue leakage\" --also \"order form to billing handoff quantity price effective date\"",
+  "python3 scripts/wiki.py ask \"The founder says our process is documented, but sellers cannot find it and there are no required fields. How should maturity be rated?\" --also \"RevOps maturity model levels scoring evidence\" --also \"process documentation adoption required fields CRM enforcement\"",
+  "python3 scripts/wiki.py ask \"Leadership asks for a new dashboard while missed notice deadlines could put two strategic accounts at risk. What goes first?\" --also \"renewal notice deadline tracking auto-renewal missed notice\" --also \"RevOps request prioritization backlog intake\" --also \"strategic account renewal risk\"",
+  "python3 scripts/wiki.py ask \"An auto-acknowledgment went out immediately. A support engineer replied ten hours later on an eight-hour calendar SLA. Did we breach?\" --also \"first response time support SLA definition auto-reply excluded\" --also \"support SLA breach business hours vs calendar hours\"",
+  "python3 scripts/wiki.py read metrics/stage-field-completeness.md",
+  "python3 scripts/wiki.py read templates/closed-won-handoff-package.md"
+ ],
+ "batch": [
+  "amendment-comparison",
+  "audit-lower-maturity",
+  "audit-resource-priority",
+  "auto-support-ack"
+ ],
+ "usage": {
+  "input": 10,
+  "cache_read": 111550,
+  "cache_write": 52377,
+  "output": 5772,
+  "turns": 17,
+  "seconds": 87,
+  "cost_usd": 0.556806,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 10
+}

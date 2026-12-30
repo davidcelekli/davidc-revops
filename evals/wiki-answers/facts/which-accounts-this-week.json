@@ -1,0 +1,47 @@
+{
+ "id": "which-accounts-this-week",
+ "question": "Each rep has eighty customer accounts. Which ones should they work this week, and with whom?",
+ "facts": [
+  {
+   "kind": "wiki",
+   "fact": "Point each rep at the accounts with the largest headroom that also show a first-party signal.",
+   "page": "metrics/expansion-headroom.md",
+   "support": "Each rep's plays point at the largest headroom that also has a first-party signal."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Measure headroom as what the customer could still buy at list price across products, seats and edition.",
+   "page": "metrics/expansion-headroom.md",
+   "support": "What an existing customer could still buy at list price, on three axes: products, seats and edition."
+  },
+  {
+   "kind": "wiki",
+   "fact": "Every expansion play names who signs; if that person is unknown, finding them is the first step.",
+   "page": "metrics/economic-buyer-coverage.md",
+   "support": "Every expand play names who signs, or the first step of the play is finding them."
+  },
+  {
+   "kind": "general",
+   "fact": "Work to protect at-risk accounts before trying to expand them.",
+   "page": "review",
+   "support": "protect at-risk accounts before expanding them"
+  },
+  {
+   "kind": "general",
+   "fact": "Intent data alone should not start a play.",
+   "page": "review",
+   "support": "keep intent alone from starting a play"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "usage": {
+  "input": 2,
+  "cache_read": 780,
+  "cache_write": 53116,
+  "output": 7421,
+  "turns": 2,
+  "seconds": 53,
+  "cost_usd": 0.573512,
+  "model": "claude-opus-5-6"
+ }
+}

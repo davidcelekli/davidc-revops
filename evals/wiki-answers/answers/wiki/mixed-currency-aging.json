@@ -1,0 +1,39 @@
+{
+ "id": "mixed-currency-aging",
+ "arm": "wiki",
+ "answer": "Not by adding the amount column: USD 1,000 plus JPY 1,000 isn't 2,000 of anything. Report overdue by currency now. Produce one total only after converting at a documented rate.\n\n**Check in this order (AR or Finance owns)**\n1. **Currency field.** Every row needs an invoice currency code. Hold back rows without one; don't assume USD.\n2. **Which amount it is.** Confirm whether the column is transaction currency or already converted to reporting currency. Converting twice is as wrong as not converting.\n3. **Yen scale.** JPY has no minor unit. If the system exports amounts in minor units, dividing yen by 100 understates them 100-fold. Trace a few JPY invoices to the PDFs.\n4. **Same basis.** Use one as-of date, open balance rather than original amount, and the same due-date rule. Show credits and unapplied cash separately, and remove duplicates across exports.\n5. **Tie-out.** Reconcile opening and ending balances to the AR ledger by entity and currency. Explain any difference before publishing.\n\n**To get one total**\n- Ask Finance for the reporting currency, rate source and rate date. For a balance at a point in time, the usual choice is the closing rate on the as-of date.\n- Convert each open balance, then sum. Show the rate and the original-currency subtotals beside the total.\n- For trends, also show a constant-rate view, so a yen move isn't read as better or worse collections.\n\n**What you can use today**\n- Overdue amount and aging buckets, per currency.\n- Invoice counts across currencies, including those over 60 days overdue, with a named owner for each.\n- Percentage overdue within each currency. Don't average the two percentages.\n\n**Decision rule:** without a confirmed currency on every row and a Finance-approved rate and date, publish two subtotals and no grand total.\n\nThe wiki covers reconciliation and FX documentation. The yen-scale and closing-rate points are general practice, not from the wiki.\n\n**Wiki pages:**\n- https://davidcelekli.com/wiki/cases/public-yoursurprise-currency\n- https://davidcelekli.com/wiki/failure-modes/overdue-invoices-not-chased",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Buyers fell but marketplace revenue and take rate rose. How should we tell whether matching improved?\" --also \"marketplace take rate GMV liquidity\" --also \"buyer-seller match rate, fill rate, search to transaction\" --also \"take rate increase masking falling buyers\"",
+  "python3 scripts/wiki.py ask \"These aging exports include USD and JPY invoices. Can I total the amount overdue?\" --also \"accounts receivable aging multi-currency\" --also \"FX conversion mixed currency totals\" --also \"overdue invoices DSO collections\"",
+  "python3 scripts/wiki.py ask \"New EU entities went live in billing the same month as a price increase. How can we distinguish leakage from mix?\" --also \"revenue leakage billing reconciliation contract to invoice\" --also \"price volume mix analysis price increase\" --also \"new legal entity billing rollout VAT currency\"",
+  "python3 scripts/wiki.py ask \"Can we tell which paid channel has the fastest CAC payback if Finance supplied spend and acquired accounts but no gross margin?\" --also \"CAC payback period gross margin formula\" --also \"CAC by channel paid spend new customers\" --also \"missing gross margin payback ranking\"",
+  "python3 scripts/wiki.py read segments/marketplace.md",
+  "python3 scripts/wiki.py read segments/transactional.md",
+  "python3 scripts/wiki.py read metrics/customer-acquisition-cost.md",
+  "python3 scripts/wiki.py read cases/public-yoursurprise-currency.md",
+  "python3 scripts/wiki.py read failure-modes/overdue-invoices-not-chased.md",
+  "python3 scripts/wiki.py read metrics/unbilled-usage-rate.md",
+  "python3 scripts/wiki.py read failure-modes/booked-deal-differs-from-contract.md",
+  "python3 scripts/wiki.py read cases/public-jackson-water-unbilled.md",
+  "python3 scripts/wiki.py read areas/billing-collections.md",
+  "python3 scripts/wiki.py read failure-modes/quote-order-mismatch.md"
+ ],
+ "batch": [
+  "marketplace-fee-yield",
+  "mixed-currency-aging",
+  "new-billing-rollout",
+  "payback-without-margin"
+ ],
+ "usage": {
+  "input": 8,
+  "cache_read": 50987,
+  "cache_write": 36551,
+  "output": 5171,
+  "turns": 18,
+  "seconds": 73,
+  "cost_usd": 0.4060574,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 3
+}

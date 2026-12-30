@@ -1,0 +1,29 @@
+{
+ "id": "customer-value-baseline",
+ "arm": "wiki",
+ "answer": "**Require a customer-confirmed success plan with a baseline.** Completed calls show activity, not agreement on the outcome. Onboarding should not close without the plan.\n\n**Required fields (one page, in the CRM, not call notes)**\n- Problem and trigger: why they bought\n- Outcome metric: definition and data source\n- Baseline: current value and date measured\n- Target: value and date\n- First-value milestone: the observable event that shows initial benefit\n- Customer owner, CSM and check-in cadence\n- Promises made in the sale, open risks\n\nIllustrative entry: \"Month-end close takes [X] days, measured [date] from [system]; target [Y] by [date]; confirmed by [name].\"\n\n**Recover it in this order**\n1. **Rep:** supply the original goals, stakeholders and promises from notes, calls and the proposal. Mark these as unconfirmed.\n2. **CSM:** hold a short outcome session with the economic buyer or sponsor, not only the project admin. Ask what should change, how they measure it today, and what result would justify renewing.\n3. **Customer:** provide the baseline. If the pre-launch number is lost, reconstruct it from their records and label it an estimate. If there are no records, start measuring now and call it a post-launch starting point.\n4. **Customer sponsor:** confirm the plan in writing.\n\n**Pass test:** someone outside the account can read the plan and tell what will change, from what, to what, by when, and who agreed. If any part is missing, onboarding stays open.\n\n**Owners:** the head of CS owns the standard and the CSM owns each plan. RevOps builds the fields and exit rule, and reports missing plans.\n\n**Prevent repeats:** require measurable success criteria at closed won, and let the CSM return incomplete handoffs. Start by checking the last five onboarded customers for a baseline, dated target and first-value milestone.\n\n**Wiki pages:**\n- https://davidcelekli.com/wiki/failure-modes/onboarding-without-success-criteria\n- https://davidcelekli.com/wiki/areas/onboarding-implementation\n- https://davidcelekli.com/wiki/templates/closed-won-handoff-package",
+ "commands": [
+  "python3 scripts/wiki.py ask \"Implementation calls are complete, but no one knows what the buyer wanted to achieve. What deliverable should CS require?\" --also \"sales to CS handoff desired outcome success plan\" --also \"customer value baseline template\" --also \"onboarding business outcome not captured\"",
+  "python3 scripts/wiki.py ask \"We inherited 400 opportunity fields, and sellers fill almost none of the newer ones. Which can we retire?\" --also \"CRM field audit fill rate unused fields\" --also \"field sprawl deprecation\" --also \"CRM data hygiene required fields adoption\"",
+  "python3 scripts/wiki.py ask \"Hospital devices shipped and the account was marked live. What evidence tells us the customer reached first value?\" --also \"time to first value definition hardware\" --also \"go-live versus activation milestone evidence\" --also \"medical device onboarding implementation\"",
+  "python3 scripts/wiki.py ask \"New customers have already signed before launch, but the CRM creates their renewal opportunities only after they go live. What breaks?\" --also \"renewal opportunity creation at closed won\" --also \"renewal pipeline coverage forecast missing renewals\" --also \"contract start date versus go-live date renewal date\""
+ ],
+ "batch": [
+  "customer-value-baseline",
+  "data-fields-unused",
+  "hardware-first-value",
+  "late-renewal-contract"
+ ],
+ "usage": {
+  "input": 8,
+  "cache_read": 43764,
+  "cache_write": 33752,
+  "output": 5108,
+  "turns": 16,
+  "seconds": 77,
+  "cost_usd": 0.3809608,
+  "model": "claude-opus-5-6"
+ },
+ "model": "claude-opus-5-6",
+ "other_commands": 11
+}
