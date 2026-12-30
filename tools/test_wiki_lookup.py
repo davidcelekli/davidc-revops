@@ -141,6 +141,22 @@ class Text(unittest.TestCase):
         self.assertEqual(wiki.Bundle(os.path.join(AUDIT, "..", "..", "revops-cpq", "references",
                                                   "wiki-pages.json")).linked("x.md", "signalled_by"), [])
 
+    def test_ask_prints_the_section_that_matches_the_question(self):
+        page = {"text": "## Definition\nA rate.\n\n## Maturity rubric\nLevel 1: renewals tracked in a spreadsheet.\n"}
+        self.assertEqual(wiki.best_sections(page, wiki.words("renewal maturity"), 1), ["Maturity rubric"])
+        self.assertEqual(wiki.best_sections(page, wiki.words("zebra"), 1), [])
+        # A Funnel Area prints its first two sections, then the one the question is about.
+        lines, code = wiki.ask(self.full, "renewals expansion maturity rubric levels", [])
+        self.assertEqual(code, 0)
+        self.assertIn("\n\n## Maturity rubric\n", "\n".join(lines))
+        # A listed page names its best-matching section, which read --section prints.
+        listed = [line for line in lines if line.startswith("- ") and " Best section: " in line]
+        self.assertTrue(listed)
+        path, sec = listed[0].split()[1], listed[0].rsplit(" Best section: ", 1)[1].rstrip(".")
+        text, code = wiki.read(self.full, [path], sec)
+        self.assertEqual(code, 0)
+        self.assertIn("## " + sec + "\n", "\n".join(text))
+
     def test_unknown_page_and_no_match(self):
         lines, code = wiki.read(self.full, ["no-such-page-at-all"], None)
         self.assertEqual(code, 1)

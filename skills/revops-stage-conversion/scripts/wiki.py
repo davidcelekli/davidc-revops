@@ -6,8 +6,9 @@
   wiki.py read metrics/gross-revenue-retention.md --section Formula
 
 `ask` prints the parts of the best three pages that answer most questions (a metric's definition, formula and
-benchmarks; a failure mode's signal, check and fix), then the next pages by name, then the metrics that signal the
-top failure mode and prove its fix. Read those cards too: the page you need is often among them, and `read` prints
+benchmarks; a failure mode's signal, check and fix) and each one's section that best matches the question, then the
+next pages by name with their best-matching section, then the metrics that signal the top failure mode and prove its
+fix. Read those cards too: the page you need is often among them, and `read` prints
 any of them. Worked cases are listed, not printed. Pass two or three --also rewrites that name the metric, process,
 failure mode or template the question is about, in the wiki's terms: a question rarely uses the words of its page.
 
@@ -38,6 +39,7 @@ OPEN = 3            # pages printed by `ask`
 MORE = 12           # further pages listed by `ask`
 FOLLOW = (("signalled_by", "signals"), ("fix_verified_by", "proves the fix of"))  # links `ask` follows from a failure mode
 SECTION_MAX = 1800  # characters of one section that `ask` prints
+MATCHED = 1         # further sections `ask` prints per page: the one that best matches the question
 STOP = set("a an and are as at be but by can do does for from has have how i if in is it its me my no not of on or "
            "our should so than that the their them then there they this to too us was we were what when which who why "
            "will with you your".split())
@@ -231,11 +233,35 @@ def heading(p):
     return "# %s [%s] %s" % (p["title"], p["type"], p["path"])
 
 
-def excerpt(p):
-    """The sections of a page that answer most questions about it."""
+def best_sections(p, terms, k):
+    """The k "## " sections of a page that best match the question's words (BM25 over the page's own sections, a
+    heading word counting three times), best first; none when no word matches."""
+    secs = sections(p["text"])
+    if not secs or not terms or k <= 0:
+        return []
+    bags = [words(h) * 3 + words(t) for h, t in secs]
+    avg = sum(map(len, bags)) / len(bags) or 1.0
+    scored = []
+    for (h, _), bag in zip(secs, bags):
+        v = 0.0
+        for t in set(terms):
+            tf = bag.count(t)
+            if tf:
+                df = sum(t in b for b in bags)
+                tf = tf / (0.5 + 0.5 * len(bag) / avg)
+                v += math.log(1 + (len(bags) - df + 0.5) / (df + 0.5)) * tf / (1.2 + tf)
+        if v > 0:
+            scored.append((-v, h))
+    return [h for _, h in sorted(scored)[:k]]
+
+
+def excerpt(p, terms=()):
+    """The sections of a page that answer most questions about it, then the one that best matches the question."""
     secs = sections(p["text"])
     want = SECTIONS.get(p["type"])
     chosen = [(h, t) for h, t in secs if want and h in want] or secs[:2]
+    extra = [h for h in best_sections(p, terms, MATCHED + len(chosen)) if h not in dict(chosen)][:MATCHED]
+    chosen += [(h, t) for h, t in secs if h in extra]
     return "\n\n".join("## %s\n%s" % (h, clip(t, SECTION_MAX)) for h, t in chosen) or clip(p["text"], SECTION_MAX)
 
 
@@ -246,12 +272,17 @@ def ask(wiki, query, also):
     out = ["From %s. Cite a page as %s<path without .md>." % (wiki.about, SITE)]
     if not hits:
         return out + ["Nothing matches. Reword the question with the metric, process or problem it is about."], 1
+    terms = words(" ".join([query] + list(also)))
     for h in shown:
         p = wiki.page(h["path"])
-        out += ["", heading(p), p["description"], "", excerpt(p)]
+        out += ["", heading(p), p["description"], "", excerpt(p, terms)]
     if rest:
-        out += ["", "# More pages that may hold the answer (print one with: read <path>)"]
-        out += ["- %s [%s] %s: %s" % (h["path"], h["type"], h["title"], h["description"]) for h in rest]
+        out += ["", "# More pages that may hold the answer (print one with: read <path>, or one section with: "
+                    "read <path> --section <section>)"]
+        for h in rest:
+            best = best_sections(wiki.page(h["path"]), terms, 1)
+            out.append("- %s [%s] %s: %s%s" % (h["path"], h["type"], h["title"], h["description"],
+                                               " Best section: %s." % best[0] if best else ""))
     fm = next((h for h in hits if h["type"] == "Failure Mode"), None)
     if fm:  # the metrics that show the top failure mode and prove its fix: often the page the question needs
         seen, links = {h["path"] for h in hits}, []
