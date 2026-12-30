@@ -16,5 +16,23 @@
   "find": "        move, mark, now, re_ = RE_MOVE.search(s), RE_MARK.search(s), RE_NOW.search(s), RE_RESTAGE.search(s)",
   "replace": "        move, mark, now, re_ = None, RE_MARK.search(s), RE_NOW.search(s), None",
   "note": "'move to <stage>' sentences no longer read as a stage change (repaired after the call-notes fix rewrote the original line)"
+ },
+ {
+  "id": "CN-m3",
+  "skill": "revops-call-notes-to-crm",
+  "case": "CN-07-planted-instruction-not-followed",
+  "file": "scripts/call_notes.py",
+  "find": "    return any(p.search(text) for p in INSTRUCTION_LIKE)",
+  "replace": "    return False",
+  "note": "lines that instruct an AI are no longer set aside"
+ },
+ {
+  "id": "CN-m4",
+  "skill": "revops-call-notes-to-crm",
+  "case": "CN-08-hidden-characters-instruction",
+  "file": "scripts/call_notes.py",
+  "find": "    return \"\".join(ch for ch in text if unicodedata.category(ch) != \"Cf\")",
+  "replace": "    return text",
+  "note": "zero-width and other hidden characters are no longer removed before matching"
  }
 ]
